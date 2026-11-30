@@ -1,0 +1,606 @@
+{
+  "asset_edits": [
+    {
+      "action": "set",
+      "detail": "1.075",
+      "network": "dn",
+      "target": "transformer dn/reg1a.tap"
+    },
+    {
+      "action": "set",
+      "detail": "1.03125",
+      "network": "dn",
+      "target": "transformer dn/reg1b.tap"
+    },
+    {
+      "action": "set",
+      "detail": "1.03125",
+      "network": "dn",
+      "target": "transformer dn/reg1c.tap"
+    },
+    {
+      "action": "set",
+      "detail": "1.08125",
+      "network": "dn",
+      "target": "transformer dn/reg2a.tap"
+    },
+    {
+      "action": "set",
+      "detail": "1.06875",
+      "network": "dn",
+      "target": "transformer dn/reg2b.tap"
+    },
+    {
+      "action": "set",
+      "detail": "1.075",
+      "network": "dn",
+      "target": "transformer dn/reg2c.tap"
+    },
+    {
+      "action": "synthesize",
+      "detail": "4.16 kV grounded-wye PCC 低压母线",
+      "network": "dn",
+      "target": "bus dn/pcc_mg1"
+    },
+    {
+      "action": "synthesize",
+      "detail": "24.9/4.16 kV 500 kVA XHL=2% %R=0.25/winding tap=1 无励磁损耗",
+      "network": "dn",
+      "target": "transformer dn/tx_mg1"
+    },
+    {
+      "action": "synthesize",
+      "detail": "逐相恒功率 PCC 代理，初值 0，正值为吸收",
+      "network": "dn",
+      "target": "load dn/pcc_load_mg1"
+    },
+    {
+      "action": "synthesize",
+      "detail": "4.16 kV grounded-wye PCC 低压母线",
+      "network": "dn",
+      "target": "bus dn/pcc_mg2"
+    },
+    {
+      "action": "synthesize",
+      "detail": "24.9/4.16 kV 500 kVA XHL=2% %R=0.25/winding tap=1 无励磁损耗",
+      "network": "dn",
+      "target": "transformer dn/tx_mg2"
+    },
+    {
+      "action": "synthesize",
+      "detail": "逐相恒功率 PCC 代理，初值 0，正值为吸收",
+      "network": "dn",
+      "target": "load dn/pcc_load_mg2"
+    },
+    {
+      "action": "synthesize",
+      "detail": "4.16 kV grounded-wye PCC 低压母线",
+      "network": "dn",
+      "target": "bus dn/pcc_mg3"
+    },
+    {
+      "action": "synthesize",
+      "detail": "24.9/4.16 kV 500 kVA XHL=2% %R=0.25/winding tap=1 无励磁损耗",
+      "network": "dn",
+      "target": "transformer dn/tx_mg3"
+    },
+    {
+      "action": "synthesize",
+      "detail": "逐相恒功率 PCC 代理，初值 0，正值为吸收",
+      "network": "dn",
+      "target": "load dn/pcc_load_mg3"
+    },
+    {
+      "action": "delete",
+      "detail": "移除来源侧孤立母线",
+      "network": "mg1",
+      "target": "bus sourcebus"
+    },
+    {
+      "action": "delete",
+      "detail": "移除 115/4.16 kV 来源变压器",
+      "network": "mg1",
+      "target": "transformer sub"
+    },
+    {
+      "action": "delete",
+      "detail": "移除配电网来源；分区形式由 PCC 边界源替代",
+      "network": "mg1",
+      "target": "voltage_source source"
+    },
+    {
+      "action": "set",
+      "detail": "固定为 1.0 并移除 RegControl",
+      "network": "mg1",
+      "target": "transformer reg1/reg2/reg3.tap"
+    },
+    {
+      "action": "scale",
+      "detail": "容量系数 0.02",
+      "network": "mg1",
+      "target": "load p_nom/q_nom, current_source i_magnitude, shunt kvar/b"
+    },
+    {
+      "action": "angle+pi",
+      "detail": "OpenDSS Isource 正电流为流入元件，PSA i_angle 为网络注入；官方快照 source_flow p>0 实测确认相差 π",
+      "network": "mg1",
+      "target": "current_source.i_angle"
+    },
+    {
+      "action": "retain",
+      "detail": "保持闭合，不执行来源 Open 命令",
+      "network": "mg1",
+      "target": "line 671692"
+    },
+    {
+      "action": "delete",
+      "detail": "移除来源侧孤立母线",
+      "network": "mg2",
+      "target": "bus sourcebus"
+    },
+    {
+      "action": "delete",
+      "detail": "移除 115/4.16 kV 来源变压器",
+      "network": "mg2",
+      "target": "transformer sub"
+    },
+    {
+      "action": "delete",
+      "detail": "移除配电网来源；分区形式由 PCC 边界源替代",
+      "network": "mg2",
+      "target": "voltage_source source"
+    },
+    {
+      "action": "set",
+      "detail": "固定为 1.0 并移除 RegControl",
+      "network": "mg2",
+      "target": "transformer reg1/reg2/reg3.tap"
+    },
+    {
+      "action": "scale",
+      "detail": "容量系数 0.025",
+      "network": "mg2",
+      "target": "load p_nom/q_nom, current_source i_magnitude, shunt kvar/b"
+    },
+    {
+      "action": "angle+pi",
+      "detail": "OpenDSS Isource 正电流为流入元件，PSA i_angle 为网络注入；官方快照 source_flow p>0 实测确认相差 π",
+      "network": "mg2",
+      "target": "current_source.i_angle"
+    },
+    {
+      "action": "retain",
+      "detail": "保持闭合，不执行来源 Open 命令",
+      "network": "mg2",
+      "target": "line 671692"
+    },
+    {
+      "action": "delete",
+      "detail": "移除来源侧孤立母线",
+      "network": "mg3",
+      "target": "bus sourcebus"
+    },
+    {
+      "action": "delete",
+      "detail": "移除 115/4.16 kV 来源变压器",
+      "network": "mg3",
+      "target": "transformer sub"
+    },
+    {
+      "action": "delete",
+      "detail": "移除配电网来源；分区形式由 PCC 边界源替代",
+      "network": "mg3",
+      "target": "voltage_source source"
+    },
+    {
+      "action": "set",
+      "detail": "固定为 1.0 并移除 RegControl",
+      "network": "mg3",
+      "target": "transformer reg1/reg2/reg3.tap"
+    },
+    {
+      "action": "scale",
+      "detail": "容量系数 0.03",
+      "network": "mg3",
+      "target": "load p_nom/q_nom, current_source i_magnitude, shunt kvar/b"
+    },
+    {
+      "action": "angle+pi",
+      "detail": "OpenDSS Isource 正电流为流入元件，PSA i_angle 为网络注入；官方快照 source_flow p>0 实测确认相差 π",
+      "network": "mg3",
+      "target": "current_source.i_angle"
+    },
+    {
+      "action": "retain",
+      "detail": "保持闭合，不执行来源 Open 命令",
+      "network": "mg3",
+      "target": "line 671692"
+    }
+  ],
+  "case_id": "ieee34_three_microgrids",
+  "engine_contract": "psa-helics-parquet-v1",
+  "generator": "psa-helics-qsts-case/0.1.0",
+  "schema_id": "psa-helics.provenance",
+  "schema_version": 1,
+  "source_edits": [
+    {
+      "action": "删除自动控制声明 `regcontrol.creg1a`",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 89
+    },
+    {
+      "action": "删除自动控制声明 `regcontrol.creg1b`",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 92
+    },
+    {
+      "action": "删除自动控制声明 `regcontrol.creg1c`",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 95
+    },
+    {
+      "action": "删除自动控制声明 `regcontrol.creg2a`",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 100
+    },
+    {
+      "action": "删除自动控制声明 `regcontrol.creg2b`",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 103
+    },
+    {
+      "action": "删除自动控制声明 `regcontrol.creg2c`",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 106
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 152
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 153
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 154
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 155
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 156
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 157
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 158
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 159
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 160
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 161
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 162
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 163
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 164
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 165
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 166
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 167
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 168
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 169
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 170
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 171
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 172
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 173
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 174
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 175
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 176
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 177
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 178
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 179
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 180
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 181
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 182
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 183
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 184
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 185
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 186
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 187
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 188
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+      "line": 189
+    },
+    {
+      "action": "省略运行命令 `solve`",
+      "file": "dss/dss/Examples/Microgrid/ISource/Master.DSS",
+      "line": 32
+    },
+    {
+      "action": "省略运行命令 `Open`",
+      "file": "dss/dss/Examples/Microgrid/ISource/Master.DSS",
+      "line": 35
+    },
+    {
+      "action": "省略运行命令 `solve`",
+      "file": "dss/dss/Examples/Microgrid/ISource/Master.DSS",
+      "line": 41
+    },
+    {
+      "action": "省略运行命令 `plot`",
+      "file": "dss/dss/Examples/Microgrid/ISource/Master.DSS",
+      "line": 42
+    },
+    {
+      "action": "重建声明入口：只 Redirect 模型定义，省略 solve/Open/monitor/daily/plot",
+      "file": "dss/dss/Examples/Microgrid/ISource/Master.DSS",
+      "line": 0
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/Examples/Microgrid/ISource/Isource.DSS",
+      "line": 1
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/Examples/Microgrid/ISource/Isource.DSS",
+      "line": 2
+    },
+    {
+      "action": "移除 daily/yearly/growth/duty/spectrum 自动绑定",
+      "file": "dss/dss/Examples/Microgrid/ISource/Isource.DSS",
+      "line": 3
+    }
+  ],
+  "source_lock": {
+    "bundles": [
+      {
+        "bundle": "IEEETestCases/34Bus/Run_IEEE34Mod2.rssbundle",
+        "entry": "dss/dss/IEEETestCases/34Bus/Run_IEEE34Mod2.dss",
+        "files": [
+          {
+            "path": "dss/dss/IEEETestCases/34Bus/IEEE34_BusXY.csv",
+            "sha256": "6e022bbb3adb3c7f29ccb7bbdee2013517ae55e19ad25cda815616c5d4a37958"
+          },
+          {
+            "path": "dss/dss/IEEETestCases/34Bus/IEEELineCodes.DSS",
+            "sha256": "40ef533dfcb22738edb1125b1e15e4a1a5d41b2cca4a2f969f5d955c9784daeb"
+          },
+          {
+            "path": "dss/dss/IEEETestCases/34Bus/Run_IEEE34Mod2.dss",
+            "sha256": "091c1641f7a946aa2237adec921a6310a540a57d3258abd23f2a11c6c85d25b0"
+          },
+          {
+            "path": "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss",
+            "sha256": "89de24062fb1999b73a9ae2a57d35edb14bf9568535cdeea293595d500da4f83"
+          },
+          {
+            "path": "dss/dss/IEEETestCases/IEEELineCodes.DSS",
+            "sha256": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+          },
+          {
+            "path": "main.rss",
+            "sha256": "f332eb9312e22185a723701a26cf21b82a0ce7e55bb8f10097f0f19d598d2774"
+          },
+          {
+            "path": "managed.rss",
+            "sha256": "b54dc15dfc4a14400574dc8f8889619e1780d61f85a6de3b5de643e2cbe81bdf"
+          }
+        ],
+        "manifest_sha256": "941b88454f655396654525209397bc75ee0d9f5365ec442f2182b5b1909f2f0e",
+        "root": "dss",
+        "tree_sha256": "d454d44d3565a5e478c2821548f0e887d3fc08c0cd36a27e40847040df537882"
+      },
+      {
+        "bundle": "Examples/Microgrid/ISource/Master.rssbundle",
+        "entry": "dss/dss/Examples/Microgrid/ISource/Master.DSS",
+        "files": [
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/BusCoords.dss",
+            "sha256": "89f198448da28bfed3528dab9f635d7611604c628ede8a7b4f15a2bf8fdb5abe"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/BusVoltageBases.DSS",
+            "sha256": "f267d9a880b59c17eb196f9457dbf96b591d8af0fd63f01e35af5e1d4e359ac6"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/Capacitor.DSS",
+            "sha256": "73c4d6e8abe4a025bd0c035e883b2fa39e7649aa0eef557e1531bbdf3fc776fa"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/GrowthShape.DSS",
+            "sha256": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/Isource.DSS",
+            "sha256": "f02cfce759264d716b182e9fd025c4e1f66248101ca82ea0f7a8aea05e20f5c4"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/Line.DSS",
+            "sha256": "2f996be4c6da31e0271e1b2fff6d57ba8117855115469b416f7bedd9c40154ef"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/LineCode.DSS",
+            "sha256": "247591631fdb3d275c502ec136dc99f45a374d5c6b804c16edc4b5a6794ebb80"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/Load.DSS",
+            "sha256": "03d806d00dad09e458a997bc77271604d122f1b30bf006c1d70fe817a4b5eb35"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/LoadShape.DSS",
+            "sha256": "ac19a8258d942e002ffbbd802c590344ed7d90d10f6aa43e2c00b55b1f402023"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/Master.DSS",
+            "sha256": "5190965373a8b96877b327c27ff072da1f824dbd6c665225df4b7a3659d4c45d"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/RegControl.DSS",
+            "sha256": "78af1c67ff9ad5a1a2a5a01d68eb115913128aed703c8f822ea5d1f52d04457b"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/Spectrum.DSS",
+            "sha256": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/TCC_Curve.DSS",
+            "sha256": "fd9c6414a29caaede4368044f6a430179ae07595142973def747521c01b59e6c"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/Transformer.DSS",
+            "sha256": "b645068f1408bd83af2a1116019b82d047c0fc1fdb0e54dd0b1aaf145abac493"
+          },
+          {
+            "path": "dss/dss/Examples/Microgrid/ISource/Vsource.dss",
+            "sha256": "4e7fb17dba23fa042bcaa9a3c0427c0910f3db2a331c35b9f09938babe0e2e5a"
+          },
+          {
+            "path": "main.rss",
+            "sha256": "2229122e85fa0c6ad0ae326d94ef3c3fe6d65a0f01e69b9228c35740443d631a"
+          },
+          {
+            "path": "managed.rss",
+            "sha256": "00fa875a893eba2ed26109e944041b55b0d4e375c3adb433189c2aaaefc15de9"
+          }
+        ],
+        "manifest_sha256": "5e0521af6262494a7a96c4708c433aea28613f2c7732064c05bb2eb648f2dc1b",
+        "root": "dss",
+        "tree_sha256": "58e965ae8490d73f8db20e86ee23b5c700a93c01d115f30ccf72e070ce96a730"
+      }
+    ],
+    "sparrowzz_commit": "2f565e1939385af60988e88782cb8dfe82f12f06"
+  }
+}

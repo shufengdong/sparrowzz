@@ -1,0 +1,26 @@
+case_id = "ieee34_one_microgrid"
+study = "qsts"
+engine_contract = "psa-helics-parquet-v1"
+
+[time]
+step_s = 60.0
+end_s = 3600.0
+
+[qsts]
+assets = "assets"
+variant = "one_mg"
+
+[[roles]]
+role = "psa_qsts_solver"
+federate_id = "qsts"
+config = "configs/qsts.toml"
+
+[[roles]]
+role = "coordinator"
+federate_id = "coordinator"
+config = "configs/coordinator.toml"
+
+[[roles]]
+role = "recorder"
+federate_id = "recorder"
+config = "configs/recorder.toml"
