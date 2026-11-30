@@ -13,7 +13,7 @@ eig-rs 源码或 rssbundle。
 
 ## 案例
 
-当前发布候选：
+当前发布案例：
 
 | 案例 ID | 研究 | 说明 |
 |---|---|---|
@@ -21,7 +21,8 @@ eig-rs 源码或 rssbundle。
 | `ieee34_three_microgrids` | QSTS | IEEE34 + 3 个 ISource 微电网，61 tick，60 s/tick |
 
 每个案例目录自包含资产、配置、来源说明、baseline 与 `manifest.json`。
-`catalog.json` 记录 manifest 哈希、所需能力和验收状态。
+根目录 `catalog.json` 记录 manifest 哈希、所需能力、平台与发布状态；本目录
+`catalog.json` 记录下列文档的 SHA-256 与章节索引。
 
 ## 快速开始
 
