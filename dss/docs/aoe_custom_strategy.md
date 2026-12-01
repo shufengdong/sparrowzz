@@ -106,7 +106,13 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 - `models` 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；
 - 启用策略时必须显式 `control_mode=TIME`，首版不支持非空 `fault` 或
   `execution_trace`；
-- `strategy_summary` / `strategy_step` 只在策略启用且 `para.result` 请求时出现。
+- `strategy_summary` / `strategy_step` / `strategy_audit` 只在策略启用且 `para.result`
+  请求时出现。
+
+`strategy_audit` 是命令生命周期固定长表：
+`step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason`。
+`state` 为 `requested`、`pending`、`applied`、`unchanged`、`canceled`、`failed` 或
+`skipped`；同一 `command_id` 跨时步稳定；失败时整次研究失败，不交付部分审计。
 
 不要把 `model_csv`/`points_csv` 拼进 `para`；不要假设存在新的 `ds_*aoe_strategy*`
 函数名。目录、manifest、模型/点表和所有权冲突均 fail closed。完整接口设计见

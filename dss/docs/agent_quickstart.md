@@ -147,7 +147,7 @@ strategy = select(
 | QSTS Monitor | `monitor` 或 `monitor_save` |
 | QSTS 电量计 | `energy_meter`、`meter_loss_breakdown` |
 | QSTS 跨步设备状态 | `storage_state`、`storage_controller_state`、`switch_control_state`、`fuse_state`、`recloser_state`、`relay_state`、`fault_state` |
-| QSTS AOE 策略审计 | `strategy_summary`、`strategy_step`（仅第 34 个策略表启用时） |
+| QSTS AOE 策略审计 | `strategy_summary`、`strategy_step`、`strategy_audit`（仅第 34 个策略表启用时） |
 | DSS 执行计划证据 | `execution_trace`、`diagnostics`、`events` |
 | 谐波母线结果 | `bus_voltage` |
 | 故障和故障支路电流 | `fault,branch_flow` |
