@@ -1,0 +1,2 @@
+alias,kind,element,phase,command,delay_s
+load_v,bus_vmag,loadbus,avg,false,

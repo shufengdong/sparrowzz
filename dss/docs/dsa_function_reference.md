@@ -28,10 +28,11 @@ DataFrame 研究门面的参数分类与 schema 映射以
 Radial/Newton、WLS/MNMR/MCE、网络动态/电机动态分别是独立门面。用户明确选择算法后，
 生成器禁止把函数名规范化为同族的另一个函数。
 
-AOE 自定义控制策略目前是 `psa` crate 的 Rust API，不在本参考的 `ds_*` 分派中；不要
-把策略 CSV 拼进 `para` 或假设 `ds_radial_qsts` 支持策略包。当前边界、Rust 入口和示例见
-[`aoe_custom_strategy.md`](aoe_custom_strategy.md)；后续新增 RSDss 门面时必须同时更新
-`catalog/functions.json`、`catalog/study_facades.json` 和对应测试。
+AOE 自定义控制策略通过 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
+`strategy` DataFrame 接入，不新增 `ds_*_aoe_strategy` 函数名；旧 33 参数调用保持原行为。
+不要把策略 CSV 拼进 `para`。当前边界、Rust 入口和示例见
+[`aoe_custom_strategy.md`](aoe_custom_strategy.md)；目录合同由
+`catalog/functions.json`、`catalog/study_facades.json` 和对应测试约束。
 
 | 函数组 | arity | 默认结果 | 返回数量 |
 |---|---:|---|---|

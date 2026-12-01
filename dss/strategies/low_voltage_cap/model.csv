@@ -1,0 +1,11 @@
+AOE ID,Enabled,AOE name,Trigger Type,Trigger Parameter,Variable Definition,
+70001,TRUE,low_voltage_observe,Event_Drive,,,
+,,,,,,
+AOE ID,Variable Definition,,,,,
+,,,,,,
+AOE ID,event ID,Name,Type,Timeout(ms),Expression,
+70001,1,low_voltage,Condition,0,load_v < 228,
+70001,2,done,Condition,0,1,
+,,,,,,
+AOE ID,Source and Target Node,Name,Fail Mode,Type,Action Parameters1,Action Parameters2
+70001,1;2,observe,DEFAULT,NONE,,

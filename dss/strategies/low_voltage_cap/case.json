@@ -1,0 +1,8 @@
+{
+  "case_id": "two_bus_low_voltage_cap_v1",
+  "description": "230 V single-phase two-bus network for the AOE QSTS strategy example",
+  "network": "sparrowzz/dss/models/aoe_low_voltage_cap/two_bus.dss",
+  "step_size_s": 30.0,
+  "number": 4,
+  "control_mode": "TIME"
+}

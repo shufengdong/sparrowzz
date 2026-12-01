@@ -369,11 +369,16 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 - 启用时必须显式设置 `solution.control_mode=TIME`，且首版不接受非空 `fault` 或
   `execution_trace`。
 
+「调用根」是门面求值开始时的进程当前工作目录（规范化后），不是 `.rss` 文件目录；
+`strategy_dir` 相对它解析，且目录和所有文件都不能越出该根。
+
 策略目录由 `manifest.json`、`points.csv`、`case.json` 和一个或多个模型文件组成。
-v1 manifest 使用 `files` 三文件映射；v2 使用 `points`/`case` 对象和有序 `models`
-数组。`models` 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一。
+`policy_version` 当前必须为 `1`。v1 manifest 使用 `files` 三文件映射
+（必须恰好为 `model.csv`、`points.csv`、`case.json`）；v2 使用 `points`/`case`
+对象和有序 `models` 数组，每项为 `{path, sha256}`，模型路径必须位于 `models/*.csv`。
+`models` 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一。
 `case.json` 只作为哈希校验和复现身份，不覆盖调用方的网络、`solution` 或 `para`。
-完整布局、SHA-256 和错误处理见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
+完整示例、SHA-256 重算和稳定错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 
 ## 6. 保护表
 

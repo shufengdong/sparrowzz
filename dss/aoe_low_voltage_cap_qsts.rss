@@ -1,0 +1,40 @@
+// 230 V 单相两母线低电压监测只读 AOE 策略示例。
+// 第 34 个 strategy 表指向相对调用根（进程当前工作目录）的策略目录。
+[
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage, para
+] = import_dss("sparrowzz/dss/models/aoe_low_voltage_cap/two_bus.dss");
+
+// TIME 模式 4 个 30 s 时步；加载滤波器须显式使用 TIME。
+solution = select(
+    alias("DAILY", mode),
+    alias(4.0, number),
+    alias(30.0, step_size_s),
+    alias("TIME", control_mode),
+    para
+);
+
+// 单行策略表：strategy_dir 相对进程当前工作目录解析；enabled 省略时默认 true。
+strategy = select(
+    alias("sparrowzz/dss/strategies/low_voltage_cap", strategy_dir),
+    para
+);
+
+// 请求原生电压与策略侧车；侧车必须显式列入 result。
+qsts_para = with_columns(
+    alias(exact, line_model),
+    alias("bus_phase,strategy_summary,strategy_step", result),
+    para
+);
+
+[qsts_voltage, strategy_summary, strategy_step] = ds_radial_qsts(
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage,
+    solution, spectrum, spectrum,
+    spectrum, spectrum, spectrum, spectrum, spectrum, spectrum,
+    spectrum, spectrum, spectrum, qsts_para, strategy
+);

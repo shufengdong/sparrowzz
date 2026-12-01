@@ -198,13 +198,21 @@ element/terminal/phase 稳定键，不能按行号比较。
 
 常见错误与处理：
 
-| 错误或现象 | 原因 | 处理 |
+| 错误族 | 原因 | 处理 |
 |---|---|---|
-| `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用包含 `--features with_dsa,aoe-strategy` 且带 `--no-default-features` 的构建 |
+| `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
 | `aoe_strategy_not_enabled` | 未启用策略却请求了 `strategy_summary`/`strategy_step` | 去掉侧车结果，或追加启用的第 34 个策略表 |
 | `aoe_strategy_unsupported_mode` | `solution.control_mode` 不是显式 `TIME` | 设置 `control_mode=TIME`；策略不会覆盖该模式 |
 | `aoe_strategy_unsupported_combination` | 启用策略同时使用非空 `fault` 或请求 `execution_trace` | 首版拆成两次研究，或移除该组合 |
-| manifest、policy version、路径或哈希错误 | 策略目录与 manifest 声明不一致 | 检查 `manifest.json` 的 schema、`policy_version`、相对路径和每个 SHA-256 |
+| `aoe_strategy_path_invalid` | `strategy_dir` 或声明路径不是调用根内的安全相对路径 | 去掉绝对路径、URI 和 `..`；确认符号链接不越界 |
+| `aoe_strategy_bundle_missing` | 策略目录、manifest 或声明文件缺失 | 按 manifest 声明补齐文件 |
+| `aoe_strategy_hash_mismatch` | 文件 SHA-256 与 manifest 声明不符 | 重算并更新声明，不要跳过校验 |
+| `aoe_strategy_manifest_invalid` | schema、`policy_version`、字段或声明不合法 | 按 v1/v2 结构修正；二者不能混用 |
+| `aoe_strategy_invalid_input` | strategy 表结构、CSV、绑定、只读写入或时间输入错误 | 按错误中的行列、kind 和位置修正 |
+| `aoe_strategy_unknown_target` | 目标设备不存在 | 核对 `element` 的设备类前缀和名称 |
+| `aoe_strategy_ownership_conflict` | 与原生控制或其他策略争用同一写字段 | 移除重叠写目标 |
+| `aoe_strategy_evaluation_failed` | 策略表达式或扫描运行失败 | 按位置、时步和候选版本信息检查模型 |
+| `native_time_series_failure` | 原生 QSTS 失败 | 按原生后端诊断处理，不归因于策略 |
 
 v1 包使用 `files` 映射；v2 包使用 `points`/`case` 对象和有序 `models` 数组，二者不能混用。
 `models` 顺序就是模型文件加载顺序，AOE ID 跨文件必须唯一，且目录中不能混入未声明文件。

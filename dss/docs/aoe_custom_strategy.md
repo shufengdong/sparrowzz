@@ -28,6 +28,66 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 `TimeSeriesStreamResult`。完整 API 合同见
 [`../../../psa/docs/plans/2026-11-29-psa-aoe-strategy-public-api-design.md`](../../../psa/docs/plans/2026-11-29-psa-aoe-strategy-public-api-design.md)。
 
+## 调用根、strategy 表与最小示例
+
+### 调用根
+
+`strategy_dir` 的调用根是该次 `ds_*` 门面求值开始时捕获的进程当前工作目录（规范化后），
+与 `.rss` 文件所在位置无关，门面不会在求值中改变工作目录。`strategy_dir` 必须是非空
+相对目录，拒绝绝对路径、URI/`file:` 和 `..` 分量；解析后的目录必须仍位于调用根内，
+所有声明的策略文件也不能通过符号链接越出策略目录。
+
+### strategy 表
+
+第 34 个 `strategy` 表为零行或一行。零行表示未启用（可以没有列）；非空表只允许
+`strategy_dir`、`enabled` 两列，`strategy_dir` 必填非空字符串，`enabled` 可选布尔列，
+默认 `true`。完整 34 参数调用必须给出第 34 个位置；旧 33 参数调用整体省略该位置。
+
+RSS 中构造单行、启用策略的表：
+
+```text
+strategy = select(
+    alias("sparrowzz/dss/strategies/low_voltage_cap", strategy_dir),
+    para
+);
+```
+
+省略 `enabled` 即默认启用。需要显式写入布尔列时，RSS 没有布尔字面量，可用比较表达式
+生成：`alias(gt(1.0, 0.0), enabled)` 为 `true`，`alias(gt(0.0, 1.0), enabled)` 为
+`false`。
+
+### 最小可运行示例
+
+| 文件 | 内容 |
+|---|---|
+| [`../aoe_low_voltage_cap_qsts.rss`](../aoe_low_voltage_cap_qsts.rss) | 230 V 单相两母线 QSTS + 第 34 个策略表 |
+| [`../models/aoe_low_voltage_cap/two_bus.dss`](../models/aoe_low_voltage_cap/two_bus.dss) | 网络模型 |
+| [`../strategies/low_voltage_cap/`](../strategies/low_voltage_cap/) | 策略包（manifest、model、points、case） |
+
+在仓库根目录执行（`strategy_dir` 相对进程当前工作目录）：
+
+```bash
+tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
+```
+
+示例路径按 eig-rs 主仓库根编写；若在 sparrowzz 独立仓库根运行，去掉 `sparrowzz/`
+前缀，并把 `strategy_dir` 改为 `dss/strategies/low_voltage_cap`。
+
+脚本请求 `bus_phase,strategy_summary,strategy_step`；策略在每个有资格时步采样
+`loadbus` 平均电压（低于 228 V）并执行只读动作 `NONE`，不写设备。运行轨迹：
+
+```text
+strategy_summary: scan_count=4, skipped_count=0
+strategy_step: 16 行 = 4 个时步 × (model + 2 event + action)
+  30/60/90/120 s：model=sampled，command_count=0
+  event 1（load_v < 228）与 event 2（done）均为 happened=true
+  action：NONE，action_status=success
+loadbus v_mag：四个时步均为 226.209936 V
+```
+
+这是只读咨询示例。写设备（电容、开关/线路、tap、储能、IBR）需要网络中对应设备满足
+可写合同；格式见上文 `points.csv` 的 `command=true`，完整设备约束见 PSA 使用指南。
+
 ## 可执行示例
 
 示例位于 PSA 目录：
@@ -59,6 +119,114 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 函数名。目录、manifest、模型/点表和所有权冲突均 fail closed。完整接口设计见
 [`../../../psa/docs/plans/2026-12-01-aoe-strategy-rsdss-facade-design.md`](../../../psa/docs/plans/2026-12-01-aoe-strategy-rsdss-facade-design.md)。
 
+## 策略包格式
+
+策略目录由 `manifest.json` 声明；manifest 决定 v1 单模型或 v2 多模型格式，二者不能混用。
+`policy_version` 必须等于发布常量 `AOE_STRATEGY_POLICY_VERSION`（当前为 `1`）。
+
+### v1（单模型，固定三文件）
+
+```json
+{
+  "schema": "psa.aoe.strategy.bundle.v1",
+  "policy_version": 1,
+  "files": {
+    "model.csv": "<sha256>",
+    "points.csv": "<sha256>",
+    "case.json": "<sha256>"
+  }
+}
+```
+
+`files` 必须恰好包含 `model.csv`、`points.csv`、`case.json`；缺失报
+`aoe_strategy_bundle_missing`，多余文件报 `aoe_strategy_manifest_invalid`。
+
+### v2（多模型）
+
+```json
+{
+  "schema": "psa.aoe.strategy.bundle.v2",
+  "policy_version": 1,
+  "points": { "path": "points.csv", "sha256": "<sha256>" },
+  "case": { "path": "case.json", "sha256": "<sha256>" },
+  "models": [
+    { "path": "models/model_1.csv", "sha256": "<sha256>" },
+    { "path": "models/model_2.csv", "sha256": "<sha256>" }
+  ]
+}
+```
+
+v2 不能出现 `files`；`models` 必须非空，路径必须位于 `models/*.csv` 且按数组顺序加载；
+每个文件独立解析，AOE ID 跨文件必须唯一。
+
+### points.csv
+
+```csv
+alias,kind,element,phase,command,delay_s
+cap_states,capacitor_states,Capacitor.cap1,,true,60
+load_v,bus_vmag,loadbus,avg,false,
+```
+
+第一行演示写目标格式；本仓库只读示例的 `points.csv` 只保留 `load_v`。
+按需追加 `terminal`、`winding` 列。`alias` 是表达式使用的唯一别名（最长 128 字节）；
+`kind` 决定读回和物理单位；`element` 应带设备类前缀；`command=true` 允许作为写目标；
+`delay_s` 为秒。测量单位、端口方向与写入约束见
+[`../../../psa/docs/aoe_custom_strategy.md`](../../../psa/docs/aoe_custom_strategy.md)。
+
+### model.csv
+
+七列、四块，空字段和最后的保留列也占列数：
+
+| 块 | 七列含义 |
+|---|---|
+| 模型 | AOE ID、Enabled、名称、Trigger Type、Trigger Parameter、Variable Definition、保留空列 |
+| 局部定义 | AOE ID、Variable Definition、其余五个空列 |
+| 事件 | AOE ID、event ID、Name、Type、Timeout(ms)、Expression、保留空列 |
+| 动作 | AOE ID、Source and Target Node、Name、Fail Mode、Type、Action Parameters1、Action Parameters2 |
+
+模板见
+[`../strategies/low_voltage_cap/model.csv`](../strategies/low_voltage_cap/model.csv)。
+
+### case.json 与完整性
+
+`case.json` 只作为复现身份参与哈希校验，不覆盖调用方的网络、`solution` 或 `para`。
+每次读取声明文件后都会核对 SHA-256，不一致报 `aoe_strategy_hash_mismatch`。重算 v1
+清单中的哈希：
+
+```bash
+python3 - <<'PY'
+from pathlib import Path
+import hashlib, json
+d = Path('sparrowzz/dss/strategies/low_voltage_cap')
+m = json.loads((d / 'manifest.json').read_text())
+m['files'] = {n: hashlib.sha256((d / n).read_bytes()).hexdigest()
+              for n in ('model.csv', 'points.csv', 'case.json')}
+(d / 'manifest.json').write_text(json.dumps(m, indent=2) + '\n')
+PY
+```
+
+v2 需分别更新 `points`、`case` 和每个 `models` 条目的 `sha256`。
+
+## 错误族
+
+门面稳定错误族（错误文本还包含调用根、策略目录、manifest 身份、文件位置和时步信息）：
+
+| 错误族 | 含义 | 处理 |
+|---|---|---|
+| `aoe_strategy_feature_disabled` | 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
+| `aoe_strategy_not_enabled` | 未启用策略却请求侧车 | 去掉 `strategy_summary`/`strategy_step`，或提供启用的第 34 表 |
+| `aoe_strategy_unsupported_mode` | `control_mode` 不是显式 `TIME` | 设置 `control_mode=TIME` |
+| `aoe_strategy_unsupported_combination` | 同时使用非空 `fault` 或请求 `execution_trace` | 拆分研究或移除组合 |
+| `aoe_strategy_path_invalid` | 目录或声明路径不安全、越界 | 使用调用根内的相对目录，去掉绝对路径、URI、`..` |
+| `aoe_strategy_bundle_missing` | 目录、manifest 或声明文件缺失 | 检查策略目录和声明文件名 |
+| `aoe_strategy_hash_mismatch` | 文件 SHA-256 与声明不符 | 重算清单，不要跳过校验 |
+| `aoe_strategy_manifest_invalid` | schema、policy_version、字段或声明不合法 | 按 v1/v2 结构修正 manifest |
+| `aoe_strategy_invalid_input` | strategy 表结构、CSV、绑定、只读写入或时间输入错误 | 按错误中的行列、kind 和位置修正 |
+| `aoe_strategy_unknown_target` | 目标设备不存在 | 核对 `element` 的设备类前缀和名称 |
+| `aoe_strategy_ownership_conflict` | 与原生控制或其他策略争用写字段 | 移除重叠写目标 |
+| `aoe_strategy_evaluation_failed` | 策略表达式或扫描运行失败 | 按位置和时步信息检查模型 |
+| `native_time_series_failure` | 原生 QSTS 失败 | 按原生后端诊断处理 |
+
 ## 验证
 
 ```bash
@@ -71,3 +239,15 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 ```
 
 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
+
+仓库内最小 RSDss 示例（从仓库根执行）：
+
+```bash
+tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
+```
+
+运行前确认 `tensoreval` 使用
+`--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建。
+
+示例实测结果：`qsts_voltage` 形状 `(8, 9)`、`strategy_summary` 形状 `(1, 2)`、
+`strategy_step` 形状 `(16, 15)`；`scan_count=4`、`skipped_count=0`。

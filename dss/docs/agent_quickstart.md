@@ -112,10 +112,24 @@ monitor, energy_meter, fault, para
 通用空表占位，但有真实 Spectrum 时应选择另一张确定为空的表，避免把频谱误当成控制表。
 
 需要 AOE 自定义控制策略时，在上述 33 个参数之后追加第 34 个 `strategy` DataFrame。
-该表零行表示不启用；非空时必须恰好一行，只包含 `strategy_dir`（非空安全相对目录）
-和可选的 `enabled`（默认 `true`）。启用时还要求 `solution.control_mode=TIME`，且首版
-不接受非空 `fault` 或 `execution_trace`。目录内的 `manifest.json` 可以按有序 `models`
-数组加载多个 AOE 模型文件；完整合同见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
+该表零行表示不启用；非空时必须恰好一行，只包含 `strategy_dir`（非空安全相对目录，
+相对进程当前工作目录解析）和可选的 `enabled`（默认 `true`）。启用时还要求
+`solution.control_mode=TIME`，且首版不接受非空 `fault` 或 `execution_trace`。
+目录内的 `manifest.json` 可以按有序 `models` 数组加载多个 AOE 模型文件。
+
+```text
+strategy = select(
+    alias("sparrowzz/dss/strategies/low_voltage_cap", strategy_dir),
+    para
+);
+
+// 完整 34 参数调用与侧车请求见 aoe_low_voltage_cap_qsts.rss
+```
+
+`enabled` 省略即启用；需要显式布尔列时，RSS 没有布尔字面量，可用
+`alias(gt(1.0, 0.0), enabled)`（`true`）或 `alias(gt(0.0, 1.0), enabled)`（`false`）。
+策略包格式、调用根和错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)；可运行示例为
+[`../aoe_low_voltage_cap_qsts.rss`](../aoe_low_voltage_cap_qsts.rss)。
 
 参考 [`../4bus_daily_qsts.rss`](../4bus_daily_qsts.rss)。该案例的曲线在时步起点
 `0/3600/7200 s` 采样，Solution 结果在时步结束时刻 `3600/7200/10800 s` 输出。
