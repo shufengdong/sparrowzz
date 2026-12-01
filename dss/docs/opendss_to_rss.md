@@ -409,6 +409,11 @@ monitor, energy_meter, fault, para
 迁移顺序建议是先用一个静态时点验证网络和单位，再加入曲线与时间轴，最后逐个加入
 控制、保护和计量对象。这样每一步都能定位差异来源。
 
+AOE 自定义策略是 PSA 扩展，不是 OpenDSS 对象。需要时在 `qsts_para` 之后追加第 34 个
+`strategy` 表，并显式设置 `solution.control_mode=TIME`；DSS 导入器不会根据 DLL 或
+控制器名称自动生成策略表。策略目录、多模型 manifest 和侧车结果见
+[AOE 自定义控制策略](aoe_custom_strategy.md)。
+
 如果原 DSS 已经使用 PSA 支持的 ExecutionStudy 子集，可以保留命令流并直接执行：
 
 ```text
@@ -433,7 +438,7 @@ LoadShape 绑定，并请求逐母线逐相电压；测试将 36 行复电压与
 
 | 工作目标 | RSDss 入口 |
 | --- | --- |
-| 径向/弱网静态潮流 | `ds_radial_pf` |
+| 辐射状/弱网静态潮流 | `ds_radial_pf` |
 | 通用 Newton 静态潮流 | `ds_newton_raphson_pf` |
 | Daily/Yearly/Duty 时序 | `ds_radial_qsts` / `ds_newton_raphson_qsts` |
 | 保留原 DSS Daily/Yearly/Duty/PeakDay/LD1/LD2 命令流 | `ds_dss_execution_plan`；`para.solver=radial|newton` |

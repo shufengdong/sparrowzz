@@ -83,7 +83,7 @@ Snapshot `Solve` 和 `BusCoords` 可分别降低为网络基准、潮流调用�
 |---|---|---|---|
 | Snapshot 潮流 | `ds_radial_pf` | 直接 | 适合辐射状/弱网状配电网，支持完整 20 表 |
 | Snapshot Newton 潮流 | `ds_newton_raphson_pf` | 直接 | 需要 MUMPS 或 MKL feature |
-| Daily/Yearly/Duty/PeakDay/LD1/LD2 | `ds_radial_qsts`, `ds_newton_raphson_qsts` | 显式表 | 固定 33 参数；时间、曲线、控制和计量独立成表 |
+| Daily/Yearly/Duty/PeakDay/LD1/LD2 | `ds_radial_qsts`, `ds_newton_raphson_qsts` | 显式表 | 固定 33 个研究参数，可选第 34 个 AOE `strategy` 表；时间、曲线、控制和计量独立成表 |
 | Harmonic / HarmonicT | `ds_harmonic_study`, `ds_dss_harmonic_plan`, `ds_harmonic_execution_plan` | 直接/有界 | 支持显式频谱、整数谐波和 Spectrum 驱动的非整数频率集合；DataFrame 执行计划保留基波初始化、逐 Solve 网络快照、跨 Solve mutation、Monitor 和 MonitorSave |
 | FaultStudy / 单故障求解 | `ds_fault_study` | 显式表 | 故障位置、类型和阻抗放在 `fault` |
 | 状态估计 | `ds_wls_se`, `ds_mnmr_se`, `ds_mce_se` | 显式表 | 需要 measurement；需要稀疏后端 |
@@ -95,6 +95,10 @@ Snapshot `Solve` 和 `BusCoords` 可分别降低为网络基准、潮流调用�
 | 完整网络动态 V12 | `ds_network_dynamics` | 显式表 | timeline/event/故障/保护/spec；支持 Storage、PVSystem、Generator、电机、FRT、普通控制和设备保护连接审计 |
 | Dynamic/Dynamics 命令流 | `ds_dss_dynamic_plan` → `ds_network_dynamics` | 直接/有界 | 投影 timeline、typed event、fault、保护模型、spec/para 和可选 Snapshot 初始化；固定正步长和连续时钟；运行期模型修改、未映射设置、DynamicEq/DynOut、VCCS、用户 DLL 与 EMT fail closed |
 | 多个 `Solve` 连续命令流 | 路径导入 `ds_*_dss_plan` → DataFrame `ds_*_execution_plan` | 有界 | 保留 typed continuation state；结果按 epoch 合并并携带全局 trace；受管执行不读取路径 |
+
+AOE 自定义策略是 PSA/RSDss 扩展，不是 OpenDSS 标准对象，也没有对应的 DSS 导入属性。
+它只能通过 QSTS 第 34 个 `strategy` DataFrame 启用；DSS 导入、`ds_*_dss_plan` 和
+execution-plan 投影不会自动读取策略目录。
 
 QSTS 可直接选择 PSA 当前的 typed continuation state：`storage_state`,
 `storage_controller_state`, `switch_control_state`, `fuse_state`, `recloser_state`,

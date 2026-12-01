@@ -108,7 +108,7 @@ schema v2 中，`main.rss` 是原始 DSS 生命周期的便携复放入口；`ma
 | 没有研究命令的纯模型 + `--study snapshot` | `import_dss` 后调用 `ds_radial_pf` 或 Newton 版本 | 原始模型入口必须满足 StaticPowerFlow 导入合同 |
 | `Mode=Harmonic/HarmonicT` | `ds_dss_harmonic_plan` | 满足 PSA 原生谐波执行合同 |
 | `Mode=AutoAdd` | `ds_dss_auto_add` | 满足 PSA 有界单次 AutoAdd 合同 |
-| Snapshot 后执行 `RelCalc` | `ds_dss_relcalc` | 满足 PSA 径向分区可靠性合同 |
+| Snapshot 后执行 `RelCalc` | `ds_dss_relcalc` | 满足 PSA 辐射状分区可靠性合同 |
 | 可选 Snapshot 初始化后执行 `Dynamic/Dynamics` | `ds_dss_dynamic_plan` | 固定正步长、连续时钟，且所有对象与命令满足 PSA protected Dynamic V12 合同 |
 
 转换器先解析完整命令流再分类。专用生命周期优先于其准备阶段的 Snapshot；Snapshot 初始化
