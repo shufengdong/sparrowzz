@@ -114,7 +114,8 @@ monitor, energy_meter, fault, para
 需要 AOE 自定义控制策略时，在上述 33 个参数之后追加第 34 个 `strategy` DataFrame。
 该表零行表示不启用；非空时必须恰好一行，只包含 `strategy_dir`（非空安全相对目录，
 相对进程当前工作目录解析）和可选的 `enabled`（默认 `true`）。启用时还要求
-`solution.control_mode=TIME`，且首版不接受非空 `fault` 或 `execution_trace`。
+`solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`，且首版不接受非空 `fault` 或
+`execution_trace`。
 目录内的 `manifest.json` 可以按有序 `models` 数组加载多个 AOE 模型文件。
 
 ```text

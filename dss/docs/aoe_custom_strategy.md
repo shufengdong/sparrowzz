@@ -104,8 +104,8 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 - 第 34 个 `strategy` DataFrame：可选策略输入，列为 `strategy_dir`、可选 `enabled`；
 - 策略目录使用 `manifest.json`、`points.csv`、`case.json` 和 `models` 有序数组；
 - `models` 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；
-- 启用策略时必须显式 `control_mode=TIME`，首版不支持非空 `fault` 或
-  `execution_trace`；
+- 启用策略时 `control_mode` 必须显式为 `TIME`、`STATIC` 或 `EVENT`；`OFF`、缺省和
+  非法值拒绝；首版不支持非空 `fault` 或 `execution_trace`；
 - `strategy_summary` / `strategy_step` / `strategy_audit` 只在策略启用且 `para.result`
   请求时出现。
 
@@ -277,7 +277,7 @@ v2 需分别更新 `points`、`case` 和每个 `models` 条目的 `sha256`。
 |---|---|---|
 | `aoe_strategy_feature_disabled` | 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
 | `aoe_strategy_not_enabled` | 未启用策略却请求侧车 | 去掉 `strategy_summary`/`strategy_step`，或提供启用的第 34 表 |
-| `aoe_strategy_unsupported_mode` | `control_mode` 不是显式 `TIME` | 设置 `control_mode=TIME` |
+| `aoe_strategy_unsupported_mode` | `control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
 | `aoe_strategy_unsupported_combination` | 同时使用非空 `fault` 或请求 `execution_trace` | 拆分研究或移除组合 |
 | `aoe_strategy_path_invalid` | 目录或声明路径不安全、越界 | 使用调用根内的相对目录，去掉绝对路径、URI、`..` |
 | `aoe_strategy_bundle_missing` | 目录、manifest 或声明文件缺失 | 检查策略目录和声明文件名 |

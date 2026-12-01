@@ -366,8 +366,8 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 - 零行表可以没有列，表示未启用策略；
 - 非空表必须恰好一行，未知列和显式 null 均拒绝；
 - `enabled=false` 仍校验本表结构和路径字面值，但不读取策略目录、manifest 或模型文件；
-- 启用时必须显式设置 `solution.control_mode=TIME`，且首版不接受非空 `fault` 或
-  `execution_trace`。
+- 启用时必须显式设置 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`，且首版
+  不接受非空 `fault` 或 `execution_trace`。
 
 「调用根」是门面求值开始时的进程当前工作目录（规范化后），不是 `.rss` 文件目录；
 `strategy_dir` 相对它解析，且目录和所有文件都不能越出该根。

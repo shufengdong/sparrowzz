@@ -230,7 +230,8 @@ execution_trace
 DataFrame；完整调用必须给出这一位置（可为零行），旧 33 参数调用保持原行为。策略表包含
 `strategy_dir`（相对调用根）和可选 `enabled`，一个目录内可按 manifest 的 `models`
 数组加载多个 AOE 模型文件。启用时必须
-显式 `control_mode=TIME`；非空 `fault` 和 `execution_trace` 暂不支持。策略侧车
+显式设置 `control_mode` 为 `TIME`、`STATIC` 或 `EVENT`；非空 `fault` 和
+`execution_trace` 暂不支持。策略侧车
 `strategy_summary` / `strategy_step` 只在启用且 `para.result` 请求时出现。
 详见 [`aoe_custom_strategy.md`](aoe_custom_strategy.md)。
 

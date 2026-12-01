@@ -202,7 +202,7 @@ element/terminal/phase 稳定键，不能按行号比较。
 |---|---|---|
 | `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
 | `aoe_strategy_not_enabled` | 未启用策略却请求了 `strategy_summary`/`strategy_step` | 去掉侧车结果，或追加启用的第 34 个策略表 |
-| `aoe_strategy_unsupported_mode` | `solution.control_mode` 不是显式 `TIME` | 设置 `control_mode=TIME`；策略不会覆盖该模式 |
+| `aoe_strategy_unsupported_mode` | `solution.control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
 | `aoe_strategy_unsupported_combination` | 启用策略同时使用非空 `fault` 或请求 `execution_trace` | 首版拆成两次研究，或移除该组合 |
 | `aoe_strategy_path_invalid` | `strategy_dir` 或声明路径不是调用根内的安全相对路径 | 去掉绝对路径、URI 和 `..`；确认符号链接不越界 |
 | `aoe_strategy_bundle_missing` | 策略目录、manifest 或声明文件缺失 | 按 manifest 声明补齐文件 |
@@ -264,7 +264,7 @@ Distance/TD21 只接纳完整三相端口和整端动作的有界子集。逐导
 - 模型来源明确：独立脚本使用 `import_dss`，宿主 `--input` 注入时直接引用绑定名且不重复导入；
 - 使用完整网络参数，没有依赖含糊的 legacy 短形式；
 - 所有位置参数与 DSA reference 一致；
-- 使用 AOE 策略时确认第 34 个 `strategy` 表、`TIME` 模式、目录 manifest 和侧车请求一致；
+- 使用 AOE 策略时确认第 34 个 `strategy` 表、`TIME`/`STATIC`/`EVENT` 模式、目录 manifest 和侧车请求一致；
 - OpenDSS 与 RSS 使用同一电气假设和单位；
 - 基准按稳定键覆盖全部预期行；
 - 容差来自同类 PSA 测试或有明确的数值依据；
