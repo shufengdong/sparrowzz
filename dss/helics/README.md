@@ -35,7 +35,7 @@ bin/psa-helics-federate cosim replay --run-dir /data/runs/one
 `run-report.json`、QSTS `manifest.json`、`roles/`、`recorder/messages.ndjson`、
 `comparison.json`、`replay.json`、`performance.json` 与 `report/*.parquet`。
 
-API、输入/结果 schema 与稳定错误码见 [docs/index.md](docs/index.md)。
+API、输入/结果 schema 与稳定错误码见 [docs/README.md](docs/README.md)；机器目录入口为 `docs/catalog/manifest.json`。
 
 ## 验收状态
 

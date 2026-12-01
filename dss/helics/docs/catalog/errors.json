@@ -1,0 +1,168 @@
+{
+  "schema_id": "psa-helics.catalog.errors",
+  "schema_version": 1,
+  "errors": [
+    {
+      "code": "case_root_invalid",
+      "stage": "case",
+      "recoverable": false,
+      "description": "案例根不可用或不是目录。"
+    },
+    {
+      "code": "case_manifest_invalid",
+      "stage": "case",
+      "recoverable": false,
+      "description": "manifest.json 解析或字段非法。"
+    },
+    {
+      "code": "case_schema_unsupported",
+      "stage": "case",
+      "recoverable": false,
+      "description": "案例或引擎 schema 版本不匹配。"
+    },
+    {
+      "code": "case_capability_mismatch",
+      "stage": "case",
+      "recoverable": false,
+      "description": "发行二进制缺少案例所需能力/角色/平台。"
+    },
+    {
+      "code": "case_file_missing",
+      "stage": "case",
+      "recoverable": false,
+      "description": "manifest 声明的文件缺失。"
+    },
+    {
+      "code": "case_file_size_mismatch",
+      "stage": "case",
+      "recoverable": false,
+      "description": "文件字节数与 manifest 不一致。"
+    },
+    {
+      "code": "case_file_hash_mismatch",
+      "stage": "case",
+      "recoverable": false,
+      "description": "文件 SHA-256 与 manifest 不一致。"
+    },
+    {
+      "code": "case_file_set_mismatch",
+      "stage": "case",
+      "recoverable": false,
+      "description": "案例目录存在未声明的文件或目录。"
+    },
+    {
+      "code": "case_path_invalid",
+      "stage": "case",
+      "recoverable": false,
+      "description": "路径越界、非规范化或不是普通文件。"
+    },
+    {
+      "code": "case_symlink_rejected",
+      "stage": "case",
+      "recoverable": false,
+      "description": "案例内不允许软链接。"
+    },
+    {
+      "code": "case_config_invalid",
+      "stage": "case",
+      "recoverable": false,
+      "description": "case.toml 字段、时间、角色或 QSTS 配置非法。"
+    },
+    {
+      "code": "case_input_invalid",
+      "stage": "input",
+      "recoverable": true,
+      "description": "命名输入重复、未知、缺失或文件非法。"
+    },
+    {
+      "code": "case_run_failed",
+      "stage": "run",
+      "recoverable": true,
+      "description": "角色失败、broker 失联或运行后校验失败。"
+    },
+    {
+      "code": "case_run_timeout",
+      "stage": "run",
+      "recoverable": true,
+      "description": "运行超过外部期限。"
+    },
+    {
+      "code": "case_run_cancelled",
+      "stage": "run",
+      "recoverable": true,
+      "description": "运行被用户取消。"
+    },
+    {
+      "code": "case_replay_invalid",
+      "stage": "replay",
+      "recoverable": false,
+      "description": "运行记录不可用或身份不匹配。"
+    },
+    {
+      "code": "case_replay_mismatch",
+      "stage": "replay",
+      "recoverable": false,
+      "description": "重放与记录的时间线或结果不一致。"
+    },
+    {
+      "code": "qsts_boundary_invalid",
+      "stage": "qsts",
+      "recoverable": true,
+      "description": "PCC 边界报文逐相、有限值或单位非法。"
+    },
+    {
+      "code": "qsts_coupling_nonconverged",
+      "stage": "qsts",
+      "recoverable": true,
+      "description": "固定点或最终核验不收敛，tick 不接受。"
+    },
+    {
+      "code": "qsts_protocol_error",
+      "stage": "qsts",
+      "recoverable": true,
+      "description": "报文身份/tick/轮次/提前 NEXT_STEP 等协议错误。"
+    },
+    {
+      "code": "qsts_runner_role_failed",
+      "stage": "run",
+      "recoverable": true,
+      "description": "任一 QSTS 角色非零退出。"
+    },
+    {
+      "code": "qsts_runner_startup_timeout",
+      "stage": "run",
+      "recoverable": true,
+      "description": "角色未在启动期限内全部 ready/executing。"
+    },
+    {
+      "code": "qsts_runner_broker_lost",
+      "stage": "run",
+      "recoverable": true,
+      "description": "broker 主动或意外失联。"
+    },
+    {
+      "code": "app_contract_io",
+      "stage": "contract",
+      "recoverable": false,
+      "description": "文档/合同文件读写失败。"
+    },
+    {
+      "code": "app_contract_version_unsupported",
+      "stage": "contract",
+      "recoverable": false,
+      "description": "应用合同、协议或 schema 版本不匹配。"
+    },
+    {
+      "code": "app_contract_invalid",
+      "stage": "contract",
+      "recoverable": false,
+      "description": "注册表自身不一致。"
+    },
+    {
+      "code": "app_contract_docs_mismatch",
+      "stage": "contract",
+      "recoverable": false,
+      "description": "文档与 CLI/能力不一致或哈希错误。"
+    }
+  ]
+}

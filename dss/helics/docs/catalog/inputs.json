@@ -1,0 +1,625 @@
+{
+  "schema_id": "psa-helics.catalog.inputs",
+  "schema_version": 1,
+  "studies": [
+    {
+      "study_id": "qsts",
+      "status": "available",
+      "inputs": [
+        {
+          "schema_id": "psa-helics.input.network_bus/1",
+          "name": "<network>_bus",
+          "kind": "model",
+          "scope": "network",
+          "required": true,
+          "primary_key": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "母线身份，网络内唯一"
+            },
+            {
+              "name": "terminals",
+              "dtype": "list<string>",
+              "nullable": false,
+              "description": "可用端子"
+            },
+            {
+              "name": "grounded",
+              "dtype": "list<string>",
+              "nullable": false,
+              "description": "接地端子列表"
+            },
+            {
+              "name": "voltage_base_v",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "相对中性点电压基值"
+            }
+          ],
+          "allow_additional_columns": true,
+          "mutation": "editable",
+          "description": "网络母线表；网络作用域名称由案例投影给出。"
+        },
+        {
+          "schema_id": "psa-helics.input.network_current_source/1",
+          "name": "<network>_current_source",
+          "kind": "model",
+          "scope": "network",
+          "required": false,
+          "primary_key": [
+            "name"
+          ],
+          "columns": [
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "电流源身份"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": false,
+              "description": "接入母线"
+            },
+            {
+              "name": "i_magnitude",
+              "dtype": "list<f64>",
+              "unit": "A",
+              "nullable": false,
+              "description": "逐相电流幅值"
+            },
+            {
+              "name": "i_angle",
+              "dtype": "list<f64>",
+              "unit": "rad",
+              "nullable": false,
+              "description": "逐相电流相角"
+            }
+          ],
+          "allow_additional_columns": true,
+          "mutation": "editable",
+          "description": "网络电流源表；微电网 ISource 使用该表。"
+        },
+        {
+          "schema_id": "psa-helics.input.network_line/1",
+          "name": "<network>_line",
+          "kind": "model",
+          "scope": "network",
+          "required": true,
+          "primary_key": [
+            "name"
+          ],
+          "columns": [
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "线路身份"
+            },
+            {
+              "name": "bus_from",
+              "dtype": "string",
+              "nullable": false,
+              "description": "起始母线"
+            },
+            {
+              "name": "bus_to",
+              "dtype": "string",
+              "nullable": false,
+              "description": "终止母线"
+            },
+            {
+              "name": "linecode",
+              "dtype": "string",
+              "nullable": false,
+              "description": "线路类型引用"
+            },
+            {
+              "name": "length",
+              "dtype": "f64",
+              "nullable": false,
+              "description": "线路长度，沿用 DSS 输入单位"
+            }
+          ],
+          "allow_additional_columns": true,
+          "mutation": "editable",
+          "description": "网络线路表。"
+        },
+        {
+          "schema_id": "psa-helics.input.network_linecode/1",
+          "name": "<network>_linecode",
+          "kind": "model",
+          "scope": "network",
+          "required": true,
+          "primary_key": [
+            "name"
+          ],
+          "columns": [
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "线路类型身份"
+            },
+            {
+              "name": "n_conductors",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "导体数"
+            },
+            {
+              "name": "r_series",
+              "dtype": "list<f64>",
+              "nullable": false,
+              "description": "串联电阻矩阵"
+            },
+            {
+              "name": "x_series",
+              "dtype": "list<f64>",
+              "nullable": false,
+              "description": "串联电抗矩阵"
+            }
+          ],
+          "allow_additional_columns": true,
+          "mutation": "editable",
+          "description": "网络线路类型表。"
+        },
+        {
+          "schema_id": "psa-helics.input.network_load/1",
+          "name": "<network>_load",
+          "kind": "model",
+          "scope": "network",
+          "required": true,
+          "primary_key": [
+            "name"
+          ],
+          "columns": [
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "负荷身份"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": false,
+              "description": "接入母线"
+            },
+            {
+              "name": "p_nom",
+              "dtype": "list<f64>",
+              "unit": "W",
+              "nullable": false,
+              "description": "逐相额定有功"
+            },
+            {
+              "name": "q_nom",
+              "dtype": "list<f64>",
+              "unit": "var",
+              "nullable": false,
+              "description": "逐相额定无功"
+            }
+          ],
+          "allow_additional_columns": true,
+          "mutation": "editable",
+          "description": "网络负荷表。"
+        },
+        {
+          "schema_id": "psa-helics.input.network_shunt/1",
+          "name": "<network>_shunt",
+          "kind": "model",
+          "scope": "network",
+          "required": false,
+          "primary_key": [
+            "name"
+          ],
+          "columns": [
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "并联设备身份"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": false,
+              "description": "接入母线"
+            },
+            {
+              "name": "g",
+              "dtype": "list<f64>",
+              "nullable": false,
+              "description": "并联电导参数"
+            },
+            {
+              "name": "b",
+              "dtype": "list<f64>",
+              "nullable": false,
+              "description": "并联电纳参数"
+            },
+            {
+              "name": "kvar",
+              "dtype": "f64",
+              "unit": "var",
+              "nullable": true,
+              "description": "无功；矩阵导纳表可为空"
+            }
+          ],
+          "allow_additional_columns": true,
+          "mutation": "editable",
+          "description": "网络并联设备表；发布案例中为电容/电抗器。"
+        },
+        {
+          "schema_id": "psa-helics.input.network_transformer/1",
+          "name": "<network>_transformer",
+          "kind": "model",
+          "scope": "network",
+          "required": true,
+          "primary_key": [
+            "name"
+          ],
+          "columns": [
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "变压器身份"
+            },
+            {
+              "name": "bus_from",
+              "dtype": "string",
+              "nullable": false,
+              "description": "一次侧母线"
+            },
+            {
+              "name": "bus_to",
+              "dtype": "string",
+              "nullable": false,
+              "description": "二次侧母线"
+            },
+            {
+              "name": "s_rating",
+              "dtype": "f64",
+              "unit": "VA",
+              "nullable": false,
+              "description": "额定容量"
+            }
+          ],
+          "allow_additional_columns": true,
+          "mutation": "editable",
+          "description": "网络变压器表。"
+        },
+        {
+          "schema_id": "psa-helics.input.network_voltage_source/1",
+          "name": "<network>_voltage_source",
+          "kind": "model",
+          "scope": "network",
+          "required": true,
+          "primary_key": [
+            "name"
+          ],
+          "columns": [
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "电压源身份"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": false,
+              "description": "接入母线"
+            },
+            {
+              "name": "v_magnitude",
+              "dtype": "list<f64>",
+              "unit": "V",
+              "nullable": false,
+              "description": "逐相电压幅值"
+            },
+            {
+              "name": "v_angle",
+              "dtype": "list<f64>",
+              "unit": "rad",
+              "nullable": false,
+              "description": "逐相电压相角"
+            }
+          ],
+          "allow_additional_columns": true,
+          "mutation": "editable",
+          "description": "网络电压源表。"
+        },
+        {
+          "schema_id": "psa-helics.input.distribution_load_multiplier/1",
+          "name": "scenario.distribution_load_multiplier",
+          "kind": "data",
+          "scope": "study",
+          "required": true,
+          "primary_key": [
+            "tick"
+          ],
+          "columns": [
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "物理 tick，从 0 开始"
+            },
+            {
+              "name": "multiplier",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "配网负荷倍率"
+            }
+          ],
+          "allow_additional_columns": false,
+          "mutation": "editable",
+          "description": "配网负荷逐 tick 倍率；长度必须覆盖全部 tick。"
+        },
+        {
+          "schema_id": "psa-helics.input.events/1",
+          "name": "scenario.events",
+          "kind": "data",
+          "scope": "study",
+          "required": false,
+          "primary_key": [
+            "federate_id",
+            "event_id"
+          ],
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "作用联邦成员"
+            },
+            {
+              "name": "event_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "事件稳定身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "事件接纳 tick"
+            },
+            {
+              "name": "element",
+              "dtype": "string",
+              "nullable": true,
+              "description": "作用设备；空表示成员级事件"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": true,
+              "description": "作用相别"
+            },
+            {
+              "name": "action",
+              "dtype": "string",
+              "nullable": false,
+              "description": "受控动作名"
+            },
+            {
+              "name": "value",
+              "dtype": "f64",
+              "nullable": true,
+              "description": "动作数值"
+            }
+          ],
+          "allow_additional_columns": false,
+          "mutation": "empty_only",
+          "description": "离散事件表；可为空，但必须输出带 schema 的空表。"
+        },
+        {
+          "schema_id": "psa-helics.input.microgrid_load_multiplier/1",
+          "name": "scenario.microgrid_load_multiplier",
+          "kind": "data",
+          "scope": "study",
+          "required": true,
+          "primary_key": [
+            "microgrid",
+            "tick"
+          ],
+          "columns": [
+            {
+              "name": "microgrid",
+              "dtype": "string",
+              "nullable": false,
+              "description": "微电网 federate 身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "物理 tick"
+            },
+            {
+              "name": "multiplier",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "微电网负荷倍率"
+            }
+          ],
+          "allow_additional_columns": false,
+          "mutation": "editable",
+          "description": "每个微电网的逐 tick 负荷倍率。"
+        },
+        {
+          "schema_id": "psa-helics.input.study_pcc/1",
+          "name": "study.pcc",
+          "kind": "struct",
+          "scope": "study",
+          "required": true,
+          "primary_key": [
+            "pcc_id"
+          ],
+          "columns": [
+            {
+              "name": "pcc_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "PCC 稳定身份"
+            },
+            {
+              "name": "from_federate",
+              "dtype": "string",
+              "nullable": false,
+              "description": "配网侧联邦成员"
+            },
+            {
+              "name": "to_federate",
+              "dtype": "string",
+              "nullable": false,
+              "description": "微电网侧联邦成员"
+            },
+            {
+              "name": "distribution_bus",
+              "dtype": "string",
+              "nullable": false,
+              "description": "配网侧母线"
+            },
+            {
+              "name": "microgrid_bus",
+              "dtype": "string",
+              "nullable": false,
+              "description": "微电网侧母线"
+            },
+            {
+              "name": "zb_r",
+              "dtype": "f64",
+              "unit": "ohm",
+              "nullable": false,
+              "description": "接口阻抗电阻"
+            },
+            {
+              "name": "zb_x",
+              "dtype": "f64",
+              "unit": "ohm",
+              "nullable": false,
+              "description": "接口阻抗电抗"
+            }
+          ],
+          "allow_additional_columns": false,
+          "mutation": "template_only",
+          "description": "PCC 两侧网络绑定与接口阻抗；禁止仅靠字符串拆分推断归属。"
+        },
+        {
+          "schema_id": "psa-helics.input.result_selection/1",
+          "name": "study.result_selection",
+          "kind": "struct",
+          "scope": "study",
+          "required": false,
+          "primary_key": [
+            "dataset"
+          ],
+          "columns": [
+            {
+              "name": "dataset",
+              "dtype": "string",
+              "nullable": false,
+              "description": "结果 dataset 名"
+            },
+            {
+              "name": "selected",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "是否发布到 result-dir"
+            }
+          ],
+          "allow_additional_columns": false,
+          "mutation": "editable",
+          "description": "结果选择；缺省发布 results.json 中的全部必需 dataset。"
+        },
+        {
+          "schema_id": "psa-helics.input.study_roles/1",
+          "name": "study.roles",
+          "kind": "struct",
+          "scope": "study",
+          "required": true,
+          "primary_key": [
+            "federate_id"
+          ],
+          "columns": [
+            {
+              "name": "role",
+              "dtype": "string",
+              "nullable": false,
+              "description": "受控角色名"
+            },
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦内唯一身份"
+            },
+            {
+              "name": "config",
+              "dtype": "string",
+              "nullable": false,
+              "description": "相对私有案例根的配置路径"
+            }
+          ],
+          "allow_additional_columns": false,
+          "mutation": "template_only",
+          "description": "由服务端物化的角色绑定；用户不能注入任意命令。"
+        },
+        {
+          "schema_id": "psa-helics.input.study_time/1",
+          "name": "study.time",
+          "kind": "struct",
+          "scope": "study",
+          "required": true,
+          "primary_key": [
+            "study"
+          ],
+          "columns": [
+            {
+              "name": "study",
+              "dtype": "string",
+              "nullable": false,
+              "description": "研究身份"
+            },
+            {
+              "name": "step_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "固定步长"
+            },
+            {
+              "name": "end_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "最后 tick 时间"
+            }
+          ],
+          "allow_additional_columns": false,
+          "mutation": "template_only",
+          "description": "QSTS 时间网格；`(tick_count-1)*step_s` 必须等于 `end_s`。"
+        }
+      ]
+    },
+    {
+      "study_id": "rms",
+      "status": "planned",
+      "inputs": []
+    }
+  ]
+}
