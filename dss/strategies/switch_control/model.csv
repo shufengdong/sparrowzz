@@ -1,0 +1,11 @@
+AOE ID,Enabled,AOE name,Trigger Type,Trigger Parameter,Variable Definition,
+70001,TRUE,open_aux_branch,Event_Drive,,,
+,,,,,,
+AOE ID,Variable Definition,,,,,
+,,,,,,
+AOE ID,event ID,Name,Type,Timeout(ms),Expression,
+70001,1,high_voltage,Condition,0,load_v > 228.5,
+70001,2,done,Condition,0,1,
+,,,,,,
+AOE ID,Source and Target Node,Name,Fail Mode,Type,Action Parameters1,Action Parameters2
+70001,1;2,open_aux,DEFAULT,SET_POINTS,sw_states:0,

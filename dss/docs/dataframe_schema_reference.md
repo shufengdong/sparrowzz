@@ -378,7 +378,9 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 对象和有序 `models` 数组，每项为 `{path, sha256}`，模型路径必须位于 `models/*.csv`。
 `models` 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一。
 `case.json` 只作为哈希校验和复现身份，不覆盖调用方的网络、`solution` 或 `para`。
-完整示例、SHA-256 重算和稳定错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
+完整示例、SHA-256 重算和稳定错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)；
+`points.csv` 的列定义、kind/phase 取值和 `element` 前缀规则见该页的
+[points.csv](aoe_custom_strategy.md#points-csv) 小节。
 
 ## 6. 保护表
 

@@ -56,41 +56,26 @@ strategy = select(
 生成：`alias(gt(1.0, 0.0), enabled)` 为 `true`，`alias(gt(0.0, 1.0), enabled)` 为
 `false`。
 
-### 最小可运行示例
+### 可运行案例
 
-| 文件 | 内容 |
+RSDss 门面提供两个可运行案例，目的、运行方式和预期结果见
+[`../README.md`](../README.md#aoe-自定义策略案例)：
+
+| 案例 | 内容 |
 |---|---|
-| [`../aoe_low_voltage_cap_qsts.rss`](../aoe_low_voltage_cap_qsts.rss) | 230 V 单相两母线 QSTS + 第 34 个策略表 |
-| [`../models/aoe_low_voltage_cap/two_bus.dss`](../models/aoe_low_voltage_cap/two_bus.dss) | 网络模型 |
-| [`../strategies/low_voltage_cap/`](../strategies/low_voltage_cap/) | 策略包（manifest、model、points、case） |
+| [`../aoe_low_voltage_cap_qsts.rss`](../aoe_low_voltage_cap_qsts.rss) | 只读咨询：策略包加载、状态采样、表达式/事件求值、侧车输出 |
+| [`../aoe_switch_control_qsts.rss`](../aoe_switch_control_qsts.rss) | 开关写控制：`switch_state` 延时命令、重求解与电压变化（Newton） |
 
-在仓库根目录执行（`strategy_dir` 相对进程当前工作目录）：
+两个示例都从 eig-rs 工作区根目录运行；若在 sparrowzz 独立仓库根运行，去掉
+`sparrowzz/` 前缀，并把 `strategy_dir` 改为 `dss/strategies/...`。写设备的完整约束见
+上文 `points.csv` 的 `command=true` 与 PSA 使用指南。
 
-```bash
-tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
-```
+## PSA 原生示例
 
-示例路径按 eig-rs 主仓库根编写；若在 sparrowzz 独立仓库根运行，去掉 `sparrowzz/`
-前缀，并把 `strategy_dir` 改为 `dss/strategies/low_voltage_cap`。
+**目的**：验证 AOE 与 PSA Rust API 的写控制闭环：电容投切、延时、挂起、幂等和续算前行为。
+与 RSDss 示例不同，这里直接构造网络和策略输入，不经过 DSS 导入或 DataFrame 门面。
 
-脚本请求 `bus_phase,strategy_summary,strategy_step`；策略在每个有资格时步采样
-`loadbus` 平均电压（低于 228 V）并执行只读动作 `NONE`，不写设备。运行轨迹：
-
-```text
-strategy_summary: scan_count=4, skipped_count=0
-strategy_step: 16 行 = 4 个时步 × (model + 2 event + action)
-  30/60/90/120 s：model=sampled，command_count=0
-  event 1（load_v < 228）与 event 2（done）均为 happened=true
-  action：NONE，action_status=success
-loadbus v_mag：四个时步均为 226.209936 V
-```
-
-这是只读咨询示例。写设备（电容、开关/线路、tap、储能、IBR）需要网络中对应设备满足
-可写合同；格式见上文 `points.csv` 的 `command=true`，完整设备约束见 PSA 使用指南。
-
-## 可执行示例
-
-示例位于 PSA 目录：
+**如何使用**：
 
 ```bash
 cargo run -p psa --locked --no-default-features --features aoe-strategy \
@@ -99,9 +84,17 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 
 示例模型和点表在
 [`../../../psa/examples/data/aoe_strategy`](../../../psa/examples/data/aoe_strategy)，包括
-`model.csv`、`points.csv`、`case.json` 和 `manifest.json`。使用方式、七列 CSV、
-单位/方向、动作生命周期和续算限制见
+`model.csv`、`points.csv`、`case.json` 和 `manifest.json`。`--steps 1` 只跑一个时步查看
+挂起；`--native` 对比无策略结果；`--bundle-dir` 指定完整包。七列 CSV、单位/方向、
+动作生命周期和续算限制见
 [`../../../psa/docs/aoe_custom_strategy.md`](../../../psa/docs/aoe_custom_strategy.md)。
+
+**预期结果**：
+
+- t=30/60 s：`load/1` 电压 224.651501 V，电容级数 0；
+- t=90 s：延时命令到期，电容级数 1，电压 226.210860 V，本步实际动作 1；
+- t=120 s：电压保持 226.210860 V，不再动作，末态挂起 0；
+- `--steps 1` 时末态挂起数为 1。
 
 ## 与 tensoreval/RSDss 的关系
 
@@ -118,6 +111,18 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 不要把 `model_csv`/`points_csv` 拼进 `para`；不要假设存在新的 `ds_*aoe_strategy*`
 函数名。目录、manifest、模型/点表和所有权冲突均 fail closed。完整接口设计见
 [`../../../psa/docs/plans/2026-12-01-aoe-strategy-rsdss-facade-design.md`](../../../psa/docs/plans/2026-12-01-aoe-strategy-rsdss-facade-design.md)。
+
+## 与 PLCC AOE 运行时的区别
+
+PSA 使用严格同步的 `SyncAoe`：在 QSTS 求解循环内按仿真时步执行，不等待真实时钟，
+拒绝非零 `timeout`、cron/日历触发、带确认动作、可写局部变量/动态目标和全局状态；
+任一步失败即整步回滚。
+
+PLCC 使用异步 `Dispatcher`：常驻进程、量测驱动，支持事件超时、cron、确认链、
+共享 `GlobalContext`、暂停/恢复和主备切换。
+
+因此 PLCC 中常见的带超时、确认或 cron 的 AOE 模型不能直接交给 PSA；完整对比见
+[PSA 使用指南](../../../psa/docs/aoe_custom_strategy.md#与-plcc-aoe-运行时的区别)。
 
 ## 策略包格式
 
@@ -161,16 +166,67 @@ v2 不能出现 `files`；`models` 必须非空，路径必须位于 `models/*.c
 
 ### points.csv
 
+点表每行一个测点或写目标；`kind`、`element` 两列必须存在，其余列按名匹配、顺序不限：
+
 ```csv
 alias,kind,element,phase,command,delay_s
-cap_states,capacitor_states,Capacitor.cap1,,true,60
 load_v,bus_vmag,loadbus,avg,false,
+cap_states,capacitor_states,Capacitor.cap1,,true,60
 ```
 
-第一行演示写目标格式；本仓库只读示例的 `points.csv` 只保留 `load_v`。
-按需追加 `terminal`、`winding` 列。`alias` 是表达式使用的唯一别名（最长 128 字节）；
-`kind` 决定读回和物理单位；`element` 应带设备类前缀；`command=true` 允许作为写目标；
-`delay_s` 为秒。测量单位、端口方向与写入约束见
+| 列 | 必需 | 默认 | 规则 |
+|---|---|---|---|
+| `alias` | 否 | 自动生成 | 表达式使用的唯一别名，最长 128 字节；省略时按物理目标生成稳定标识符并检测碰撞 |
+| `kind` | 是 | — | 24 种点种类之一，见下表 |
+| `element` | 是 | — | 设备或母线名称；可带 `Class.` 前缀，短名跨设备类歧义会拒绝 |
+| `phase` | 否 | 视 `kind` | `avg`、`max`、`total`、`all` 或单相标签 `a/b/c/n/1/2/3` |
+| `terminal` | 否 | 支路为 1，其余省略 | bus 点禁止；支路点只能 1 或 2；其他设备从 1 开始 |
+| `winding` | 否 | 省略 | 仅 `regulator_tap` 允许，从 1 开始 |
+| `command` | 否 | `false` | 接受 `true/false`、`1/0`、`yes/no`；`true` 仅限可写 kind |
+| `delay_s` | 否 | `0` | 秒，有限非负；**非 command 行必须留空** |
+
+#### kind、单位与 phase
+
+| kind | 单位 / 方向 | phase 允许值 | 可写 |
+|---|---|---|---|
+| `bus_vmag` | V | 空/`avg` 或单相 | 否 |
+| `bus_vang_deg` | 度，相对参考相角 | 必须单相 | 否 |
+| `branch_p` / `branch_q` | W / var，正值从所选端口母线流入元件 | 空/`total` 或单相 | 否 |
+| `branch_i` | A，所选端口电流幅值 | 空/`max` 或单相 | 否 |
+| `branch_p_loss` / `branch_q_loss` | W / var，两端流入功率之和 | 空/`total` 或单相 | 否 |
+| `load_p` / `load_q` | W / var，实际已供负荷 | 空/`total` 或单相 | 否 |
+| `generator_p` / `generator_q` | W / var，设备向网络注入 | 空/`total` 或单相 | 否 |
+| `ibr_p` / `ibr_q` | W / var | 空/`total` 或单相 | 否 |
+| `source_p` / `source_q` | W / var，正值为源向网络供电 | 空/`total` 或单相 | 否 |
+| `storage_p` | W，正放电、负充电 | 空/`total` 或单相 | 否 |
+| `storage_soc` | 0..1 | 必须为空 | 否 |
+| `capacitor_states` | 投入级数 | 必须为空 | 是 |
+| `regulator_tap` | 实际变比 pu | 必须为空 | 是 |
+| `switch_state` / `line_state` | 0 分、1 合 | 空/`all` 或单相 | 是 |
+| `storage_p_cmd` | 接受的整机 W | 空/`total` 或单相 | 是 |
+| `ibr_p_cmd` / `ibr_q_cmd` | 接受的整机 W / var | 空/`total` 或单相 | 是 |
+
+单相标签为 `a`、`b`、`c`、`n`、`1`、`2`、`3`；`avg`/`max`/`total`/`all` 为聚合值。
+`command=true` 只允许用于上表标为可写的 7 种 kind；其余 kind 标记 command 会被拒绝。
+
+#### element 前缀
+
+| kind | 允许的 `Class.` 前缀 |
+|---|---|
+| `bus_vmag` / `bus_vang_deg` | `Bus.` |
+| `branch_*` | `Line.`、`Switch.`、`Transformer.` |
+| `line_state` | `Line.` |
+| `switch_state` | `Switch.` |
+| `load_p/q` | `Load.` |
+| `generator_p/q` | `Generator.` |
+| `ibr_*` | `Ibr.`、`PvSystem.` |
+| `source_p/q` | `Source.`、`Vsource.` |
+| `storage_*` | `Storage.` |
+| `capacitor_states` | `Capacitor.` |
+| `regulator_tap` | `Regulator.`、`Transformer.` |
+
+省略前缀时按名称直接匹配；同一短名出现在多个设备类时会拒绝，需写成 `Class.name`。
+本仓库只读示例的 `points.csv` 只保留 `load_v`。测量单位、端口方向与写入约束的完整说明见
 [`../../../psa/docs/aoe_custom_strategy.md`](../../../psa/docs/aoe_custom_strategy.md)。
 
 ### model.csv
@@ -240,14 +296,17 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 
 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
 
-仓库内最小 RSDss 示例（从仓库根执行）：
+两个 RSDss 示例（从仓库根执行）：
 
 ```bash
 tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
+tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
 ```
 
-运行前确认 `tensoreval` 使用
-`--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建。
+只读示例用 `--features tensoreval-cli,with_dsa,aoe-strategy` 构建；开关写控制使用
+Newton 法，需要 `--features tensoreval-cli,with_dsa_mumps,aoe-strategy` 或 MKL 后端。
 
-示例实测结果：`qsts_voltage` 形状 `(8, 9)`、`strategy_summary` 形状 `(1, 2)`、
-`strategy_step` 形状 `(16, 15)`；`scan_count=4`、`skipped_count=0`。
+实测结果：只读示例 `qsts_voltage` (8, 9)、`strategy_summary` (1, 2)、`strategy_step`
+(16, 15)，`scan_count=4`；开关示例 `qsts_voltage` (12, 9)、`strategy_summary` (1, 2)、
+`strategy_step` (10, 15)，`scan_count=5`，30 s 电压 228.941772 V，60 s 断开后
+224.650188 V。

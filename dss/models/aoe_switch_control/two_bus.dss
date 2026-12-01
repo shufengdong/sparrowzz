@@ -1,0 +1,20 @@
+Clear
+Set DefaultBaseFrequency=60
+
+! 230 V 单相两母线网络，带可开合的并联辅助支路，用于 AOE 写动作示例。
+New Circuit.aoeSwitch phases=1 bus1=sourcebus basekV=0.23 pu=1.0 angle=0
+~ R1=0.0001 X1=0.0001
+
+New LineCode.aoeMain nphases=1 units=m
+~ R1=0.4 X1=0.4
+
+New LineCode.aoeAux nphases=1 units=m
+~ R1=0.1 X1=0.1
+
+New Line.l1 bus1=sourcebus.1 bus2=loadbus.1 linecode=aoeMain length=1 units=m normamps=1000 emergamps=1000
+
+New Line.l2 bus1=sourcebus.1 bus2=swbus.1 linecode=aoeAux length=1 units=m normamps=1000 emergamps=1000
+New Line.sw1 bus1=swbus.1 bus2=loadbus.1 switch=yes phases=1 normamps=1000 emergamps=1000
+
+New Load.load1 bus1=loadbus.1 phases=1 conn=wye model=1
+~ kV=0.23 kW=2 kvar=1 Vminpu=0 Vmaxpu=100

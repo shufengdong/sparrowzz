@@ -74,7 +74,6 @@ DataFrame 研究门面、Rust `*_RESULT_NAMES` 常量与 catalog 结果列表、
 | [`../ieee34_short_circuit.rss`](../ieee34_short_circuit.rss) | 单相接地短路 | `fault` | OpenDSS 复相量 |
 | [`../4bus_daily_qsts.rss`](../4bus_daily_qsts.rss) | 三时点 Daily QSTS | `bus_phase` | 36 行 OpenDSS 复电压 |
 | [`../ieee13_daily_qsts.rss`](../ieee13_daily_qsts.rss) | IEEE13 全负荷三时点 Daily QSTS | `bus_phase`, `load_state`, `summary` | 可执行行为与完整行覆盖 |
-| [`../aoe_low_voltage_cap_qsts.rss`](../aoe_low_voltage_cap_qsts.rss) | 230 V 两母线 TIME QSTS + AOE 只读策略 | `bus_phase`, `strategy_summary`, `strategy_step` | 策略轨迹、侧车与策略包哈希校验 |
 | [`../case14_4bus_master_slave_pf.rss`](../case14_4bus_master_slave_pf.rss) | case14 正序主网 + 4Bus 三相配网主从分裂 | `bus0..3` 等各轮 DataFrame | 显式执行三轮、PCC 功率与电压交换 |
 | [`../rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle`](../rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle) | 10 ms Distance Relay 网络暂态 V12 | 15 张 V12 长表 | OpenDSS 数值、29 个事件、9 组 Relay 终态 |
 | [`../rssbundle/Examples/DistanceRelays/TD21RelayTest.rssbundle`](../rssbundle/Examples/DistanceRelays/TD21RelayTest.rssbundle) | 1 ms TD21 网络暂态 V12 | 15 张 V12 长表 | OpenDSS 数值、动作顺序/次数和 Relay 终态 |
