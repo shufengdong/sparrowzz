@@ -11110,6 +11110,32 @@
         "source": [ "mems/src/ml/expr_df/frame_ops/qsts_output.rs::strategy_step_frame" ],
         "shape": "uniform"
       }
+    },
+    "strategy_audit": {
+      "contract": {
+        "kind": "result",
+        "rowCount": "zero_or_more",
+        "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
+        "columns": [
+          { "name": "step_index", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "alias", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "command_id", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "aoe_id", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "action_index", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "candidate_version", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "due_time_s", "dtype": "f64", "required": true, "nullable": true, "unit": "s" },
+          { "name": "applied_time_s", "dtype": "f64", "required": true, "nullable": true, "unit": "s" },
+          { "name": "state", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "reason", "dtype": "str", "required": true, "nullable": true, "unit": "not_applicable" }
+        ],
+        "stableKeys": [ "step_index", "aoe_id", "action_index", "command_id" ],
+        "sortKeys": [ "step_index", "aoe_id", "action_index", "command_id" ],
+        "columnAliases": {},
+        "allowedConversions": [],
+        "rules": [],
+        "source": [ "mems/src/ml/expr_df/frame_ops/qsts_output.rs::strategy_audit_frame" ],
+        "shape": "uniform"
+      }
     }
   },
   "analysis_inputs": {

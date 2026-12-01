@@ -1217,6 +1217,13 @@
           "schemaRef": "qsts_outputs.strategy_step",
           "description": "AOE 策略 strategy_step 侧车；仅策略启用且显式请求时出现。",
           "recommended": false
+        },
+        {
+          "id": "strategy_audit",
+          "name": "strategy_audit",
+          "schemaRef": "qsts_outputs.strategy_audit",
+          "description": "AOE 策略命令生命周期审计侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
         }
       ],
       "resultConstraints": [
@@ -1797,6 +1804,13 @@
           "name": "strategy_step",
           "schemaRef": "qsts_outputs.strategy_step",
           "description": "AOE 策略 strategy_step 侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_audit",
+          "name": "strategy_audit",
+          "schemaRef": "qsts_outputs.strategy_audit",
+          "description": "AOE 策略命令生命周期审计侧车；仅策略启用且显式请求时出现。",
           "recommended": false
         }
       ],

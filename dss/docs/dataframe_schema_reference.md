@@ -793,6 +793,7 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 |---|---|
 | `strategy_summary` | `scan_count,skipped_count`；恰好一行 |
 | `strategy_step` | `step_index,planned_time_s,control_time_s,candidate_version,model_id,row_kind,scan_status,skip_reason,command_count,event_id,happened,action_index,source_event_id,target_event_id,action_status` |
+| `strategy_audit` | `step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason` |
 
 `strategy_step` 是带行类型的固定长表：`row_kind=model` 行填写 `scan_status`
 （`sampled` 或 `skipped`）、`skip_reason`（`off`、`period_not_due` 或
@@ -801,6 +802,10 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 `action_status`（`not_run` 或 `success`）。不属于该行类型的列为 null。空结果仍保留
 全部列和类型；同一时步可能有多条模型、事件或动作行，不能只按 `step_index` 去重。
 `command_count` 是公共报告的原始命令计数，不是已执行、撤销或挂起命令的审计。
+
+`strategy_audit` 是命令生命周期固定长表：`state` 为 `requested`、`pending`、`applied`、
+`unchanged`、`canceled`、`failed` 或 `skipped`；`due_time_s` 与 `applied_time_s` 可空；
+同一 `command_id` 跨时步稳定。空审计仍保留全部列和类型。
 
 `execution_trace` 不是逐时步电气结果，不追加 `time/load_multiplier/generation_multiplier`；
 它的固定 30 列登记在机器目录的 `result_frames.execution_trace`。其中 `causes,state_before,

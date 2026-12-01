@@ -1639,11 +1639,13 @@
         "load_duration",
         "execution_trace",
         "strategy_summary",
-        "strategy_step"
+        "strategy_step",
+        "strategy_audit"
       ],
       "conditional_results": [
         "strategy_summary",
-        "strategy_step"
+        "strategy_step",
+        "strategy_audit"
       ],
       "appended_columns": [
         "time",
