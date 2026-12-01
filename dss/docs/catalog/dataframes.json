@@ -9061,6 +9061,34 @@
           }
         ]
       }
+    },
+    "strategy": {
+      "required": { "strategy_dir": "str" },
+      "optional": { "enabled": "bool" },
+      "row_count": "zero_or_one",
+      "constraints": [
+        "zero rows means strategy disabled and may have no columns",
+        "non-empty table must have exactly one row",
+        "strategy_dir is a non-empty relative directory and must not contain URI, absolute, or parent components",
+        "unknown columns and explicit null are rejected",
+        "enabled defaults to true; disabled inputs do not access the filesystem"
+      ],
+      "schema_source": "tensoreval://expr_df/frame_ops.rs::parse_qsts_strategy",
+      "contract": {
+        "kind": "data",
+        "rowCount": "zero_or_one",
+        "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
+        "columns": [
+          { "name": "strategy_dir", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "enabled", "dtype": "bool", "required": false, "nullable": false, "unit": "not_applicable" }
+        ],
+        "stableKeys": [],
+        "sortKeys": [],
+        "columnAliases": {},
+        "allowedConversions": [],
+        "rules": [],
+        "source": [ "tensoreval://expr_df/frame_ops.rs::parse_qsts_strategy" ]
+      }
     }
   },
   "qsts_result_frames": {
@@ -11030,6 +11058,55 @@
           "order": "base_then_local",
           "override": "forbidden"
         },
+        "shape": "uniform"
+      }
+    },
+    "strategy_summary": {
+      "contract": {
+        "kind": "result",
+        "rowCount": "one",
+        "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
+        "columns": [
+          { "name": "scan_count", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "skipped_count", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" }
+        ],
+        "stableKeys": [],
+        "sortKeys": [],
+        "columnAliases": {},
+        "allowedConversions": [],
+        "rules": [],
+        "source": [ "mems/src/ml/expr_df/frame_ops/qsts_output.rs::strategy_summary_frame" ],
+        "shape": "uniform"
+      }
+    },
+    "strategy_step": {
+      "contract": {
+        "kind": "result",
+        "rowCount": "zero_or_more",
+        "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
+        "columns": [
+          { "name": "step_index", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "planned_time_s", "dtype": "f64", "required": true, "nullable": false, "unit": "s" },
+          { "name": "control_time_s", "dtype": "f64", "required": true, "nullable": false, "unit": "s" },
+          { "name": "candidate_version", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "model_id", "dtype": "u64", "required": true, "nullable": true, "unit": "not_applicable" },
+          { "name": "row_kind", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "scan_status", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "skip_reason", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "command_count", "dtype": "u64", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "event_id", "dtype": "u64", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "happened", "dtype": "bool", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "action_index", "dtype": "u64", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "source_event_id", "dtype": "u64", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "target_event_id", "dtype": "u64", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "action_status", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" }
+        ],
+        "stableKeys": [ "step_index", "model_id", "row_kind" ],
+        "sortKeys": [ "step_index", "model_id", "row_kind" ],
+        "columnAliases": {},
+        "allowedConversions": [],
+        "rules": [],
+        "source": [ "mems/src/ml/expr_df/frame_ops/qsts_output.rs::strategy_step_frame" ],
         "shape": "uniform"
       }
     }

@@ -28,6 +28,11 @@ DataFrame 研究门面的参数分类与 schema 映射以
 Radial/Newton、WLS/MNMR/MCE、网络动态/电机动态分别是独立门面。用户明确选择算法后，
 生成器禁止把函数名规范化为同族的另一个函数。
 
+AOE 自定义控制策略目前是 `psa` crate 的 Rust API，不在本参考的 `ds_*` 分派中；不要
+把策略 CSV 拼进 `para` 或假设 `ds_radial_qsts` 支持策略包。当前边界、Rust 入口和示例见
+[`aoe_custom_strategy.md`](aoe_custom_strategy.md)；后续新增 RSDss 门面时必须同时更新
+`catalog/functions.json`、`catalog/study_facades.json` 和对应测试。
+
 | 函数组 | arity | 默认结果 | 返回数量 |
 |---|---:|---|---|
 | `import_dss/import_dss_url/import_bmopf/import_bmopf_url` | 1 | 不适用 | 固定 21 |
@@ -36,7 +41,7 @@ Radial/Newton、WLS/MNMR/MCE、网络动态/电机动态分别是独立门面。
 | `ds_execution_plan` | 40 | `bus_voltage` | 由 `para.result` 决定；只用于受管投影 |
 | `ds_dss_dynamic_plan` | 2 或 3 | `bus_voltage` | 由结果字符串或 `para.result` 决定 |
 | `ds_radial_pf/ds_newton_raphson_pf` | 21；兼容 6–11 | `bus_voltage` | 由 `para.result` 决定 |
-| `ds_radial_qsts/ds_newton_raphson_qsts` | 33 | `bus_voltage` | 由 `para.result` 决定 |
+| `ds_radial_qsts/ds_newton_raphson_qsts` | 34；兼容 33 | `bus_voltage` | 由 `para.result` 决定；可选策略侧车 |
 | `ds_harmonic_study` | 22；兼容 8/14 | `bus_voltage` | 由 `para.result` 决定 |
 | `ds_harmonic_execution_plan` | 58 | `bus_voltage` | 由 `para.result` 决定 |
 | `ds_fault_study` | 22；兼容 8/13 | `fault` | 由 `para.result` 决定 |
@@ -213,6 +218,15 @@ execution_trace
 子系统时，相应结果是保留固定列结构的零行表。
 显式 33 参数入口在 `fault` 非空时不接受 `execution_trace`；带故障轨迹应使用下面的
 DSS execution-plan 入口。
+
+#### AOE 策略参数（可选第 34 个）
+
+`ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整形式接受可选第 34 个 `strategy`
+DataFrame；33 参数调用保持原行为。策略表包含 `strategy_dir`（相对调用根）和可选
+`enabled`，一个目录内可按 manifest 的 `models` 数组加载多个 AOE 模型文件。启用时必须
+显式 `control_mode=TIME`；非空 `fault` 和 `execution_trace` 暂不支持。策略侧车
+`strategy_summary` / `strategy_step` 只在启用且 `para.result` 请求时出现。
+详见 [`aoe_custom_strategy.md`](aoe_custom_strategy.md)。
 
 ### DSS execution plan
 

@@ -11,12 +11,14 @@
 3. [RSS 语言参考](rss_language_reference.md)：语法、求值图和多结果规则。
 4. [RSDss 函数参考](rsdss_function_reference.md)：DataFrame 变换函数。
 5. [DSA 函数参考](dsa_function_reference.md)：`import_*` 与全部 `ds_*` 入口。
-6. [DataFrame schema 参考](dataframe_schema_reference.md)：输入表的列、类型和单位。
-7. [OpenDSS 兼容矩阵](opendss_compatibility_matrix.md)：对象、命令和分析模式的对应关系。
-8. [仿真配方](simulation_recipes.md)：按任务组织的可执行脚本模板。
-9. [验证与故障排查](validation_and_troubleshooting.md)：结果核验、容差和错误处理。
-10. [从 OpenDSS 迁移到 RSS](opendss_to_rss.md)：完整迁移流程和数值对照方法。
-11. [DSS 到 RSS 严格转换](dss_to_rss.md)：`tensoreval --dss-to-rss`、bundle、成功条件和不支持诊断。
+6. [AOE 自定义控制策略](aoe_custom_strategy.md)：说明 PSA Rust API、示例以及
+   `ds_radial_qsts`/`ds_newton_raphson_qsts` 的可选第 34 个 `strategy` 输入。
+7. [DataFrame schema 参考](dataframe_schema_reference.md)：输入表的列、类型和单位。
+8. [OpenDSS 兼容矩阵](opendss_compatibility_matrix.md)：对象、命令和分析模式的对应关系。
+9. [仿真配方](simulation_recipes.md)：按任务组织的可执行脚本模板。
+10. [验证与故障排查](validation_and_troubleshooting.md)：结果核验、容差和错误处理。
+11. [从 OpenDSS 迁移到 RSS](opendss_to_rss.md)：完整迁移流程和数值对照方法。
+12. [DSS 到 RSS 严格转换](dss_to_rss.md)：`tensoreval --dss-to-rss`、bundle、成功条件和不支持诊断。
 
 机器可读合同的格式见 [`catalog/README.md`](catalog/README.md)，由四个互补目录组成：
 

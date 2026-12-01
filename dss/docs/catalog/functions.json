@@ -1586,7 +1586,6 @@
         "ds_radial_qsts",
         "ds_newton_raphson_qsts"
       ],
-      "arity": 33,
       "arguments": [
         "network[20]",
         "solution",
@@ -1601,7 +1600,8 @@
         "monitor",
         "energy_meter",
         "fault",
-        "para"
+        "para",
+        "strategy"
       ],
       "behavior": "run a quasi-static time-series study with schedules, controls, protection, monitoring, and metering",
       "default_result": "bus_voltage",
@@ -1637,12 +1637,18 @@
         "meter_phase_voltage",
         "meter_save",
         "load_duration",
-        "execution_trace"
+        "execution_trace",
+        "strategy_summary",
+        "strategy_step"
       ],
       "appended_columns": [
         "time",
         "load_multiplier",
         "generation_multiplier"
+      ],
+      "complete_arity": 34,
+      "legacy_arities": [
+        33
       ]
     },
     {

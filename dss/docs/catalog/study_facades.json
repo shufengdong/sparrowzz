@@ -968,6 +968,15 @@
           "required": true,
           "position": 33,
           "description": "零行或单行求解参数与结果选择配置。"
+        },
+        {
+          "id": "strategy",
+          "alias": "strategy",
+          "inputKind": "data",
+          "schemaRef": "frames.strategy",
+          "required": false,
+          "position": 34,
+          "description": "可选的 AOE 策略目录表；零行或 enabled=false 时走原生 QSTS。"
         }
       ],
       "results": [
@@ -1193,6 +1202,20 @@
           "name": "execution_trace",
           "schemaRef": "qsts_outputs.execution_trace",
           "description": "QSTS execution_trace 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_summary",
+          "name": "strategy_summary",
+          "schemaRef": "qsts_outputs.strategy_summary",
+          "description": "AOE 策略 strategy_summary 侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_step",
+          "name": "strategy_step",
+          "schemaRef": "qsts_outputs.strategy_step",
+          "description": "AOE 策略 strategy_step 侧车；仅策略启用且显式请求时出现。",
           "recommended": false
         }
       ],
@@ -1526,6 +1549,15 @@
           "required": true,
           "position": 33,
           "description": "零行或单行求解参数与结果选择配置。"
+        },
+        {
+          "id": "strategy",
+          "alias": "strategy",
+          "inputKind": "data",
+          "schemaRef": "frames.strategy",
+          "required": false,
+          "position": 34,
+          "description": "可选的 AOE 策略目录表；零行或 enabled=false 时走原生 QSTS。"
         }
       ],
       "results": [
@@ -1751,6 +1783,20 @@
           "name": "execution_trace",
           "schemaRef": "qsts_outputs.execution_trace",
           "description": "QSTS execution_trace 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_summary",
+          "name": "strategy_summary",
+          "schemaRef": "qsts_outputs.strategy_summary",
+          "description": "AOE 策略 strategy_summary 侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_step",
+          "name": "strategy_step",
+          "schemaRef": "qsts_outputs.strategy_step",
+          "description": "AOE 策略 strategy_step 侧车；仅策略启用且显式请求时出现。",
           "recommended": false
         }
       ],
