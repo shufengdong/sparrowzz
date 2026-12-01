@@ -262,7 +262,7 @@ tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
 
 **预期结果**：
 
-- `qsts_voltage` (8, 9)、`strategy_summary` (1, 2)、`strategy_step` (16, 15)；
+- `qsts_voltage` (8, 9)、`strategy_summary` (1, 2)、`strategy_step` (16, 16)；
 - `scan_count=4`、`skipped_count=0`；
 - 30/60/90/120 s 每步 model=sampled、事件 1（`load_v < 228`）和事件 2（`done`）均
   happened=true、`NONE` 动作 action_status=success、command_count=0；
@@ -294,7 +294,7 @@ tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
 - 60 s：命令到期执行，开关 `sw1` 断开，电压降到 224.650188 V；事件 1 变为 false；
 - 90/120 s：电压保持 224.650188 V，不再动作；
 - `qsts_voltage` (12, 9)、`strategy_summary` 为 `scan_count=5, skipped_count=0`、
-  `strategy_step` (10, 15)；30 s 的动作行 action_status=success，60 s 起无新 action 行。
+  `strategy_step` (10, 16)；30 s 的动作行 action_status=success，60 s 起无新 action 行。
 
 主从分裂案例的每轮主网计算都是独立 Prog，通过
 [`runpf_bundle.txt`](runpf_bundle.txt) 递归装入相同的 RSPower 依赖，避免在案例中重复维护

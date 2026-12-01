@@ -39,9 +39,11 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 
 ### strategy 表
 
-第 34 个 `strategy` 表为零行或一行。零行表示未启用（可以没有列）；非空表只允许
-`strategy_dir`、`enabled` 两列，`strategy_dir` 必填非空字符串，`enabled` 可选布尔列，
-默认 `true`。完整 34 参数调用必须给出第 34 个位置；旧 33 参数调用整体省略该位置。
+第 34 个 `strategy` 表为零行、一行或多行。零行表示未启用（可以没有列）；非空表允许
+`strategy_dir`、`enabled`、`strategy_id` 三列，`strategy_dir` 必填非空字符串，
+`enabled` 可选布尔列，默认 `true`。单行时可省略 `strategy_id`，结果侧车中的
+`strategy_id` 为空字符串；多行时 `strategy_id` 必填、非空且唯一。完整 34 参数调用
+必须给出第 34 个位置；旧 33 参数调用整体省略该位置。
 
 RSS 中构造单行、启用策略的表：
 
@@ -55,6 +57,26 @@ strategy = select(
 省略 `enabled` 即默认启用。需要显式写入布尔列时，RSS 没有布尔字面量，可用比较表达式
 生成：`alias(gt(1.0, 0.0), enabled)` 为 `true`，`alias(gt(0.0, 1.0), enabled)` 为
 `false`。
+
+多目录时每行一个目录，并用 `strategy_id` 区分：
+
+```text
+strategy_alpha = select(
+    alias("alpha", strategy_id),
+    alias("sparrowzz/dss/strategies/low_voltage_cap", strategy_dir),
+    para
+);
+strategy_beta = select(
+    alias("beta", strategy_id),
+    alias("sparrowzz/dss/strategies/switch_control", strategy_dir),
+    para
+);
+strategy = concat("vertical", strategy_alpha, strategy_beta);
+```
+
+多目录要求所有点别名（大小写不敏感）和 AOE 模型 ID 在整个研究内唯一；不同策略可以
+观测同一只读物理量，但不能声明同一个可写目标，否则以
+`aoe_strategy_ownership_conflict` 拒绝。旧单目录脚本不需要增加 `strategy_id`。
 
 ### 可运行案例
 
@@ -101,7 +123,8 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整 arity 为 34：
 
 - 33 参数：原有 QSTS；
-- 第 34 个 `strategy` DataFrame：可选策略输入，列为 `strategy_dir`、可选 `enabled`；
+- 第 34 个 `strategy` DataFrame：可选策略输入，列为 `strategy_dir`、可选 `enabled`、
+  可选/多行时必需的 `strategy_id`；多行按表行顺序加载；
 - 策略目录使用 `manifest.json`、`points.csv`、`case.json` 和 `models` 有序数组；
 - `models` 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；
 - 启用策略时 `control_mode` 必须显式为 `TIME`、`STATIC` 或 `EVENT`；`OFF`、缺省和
@@ -110,7 +133,8 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
   请求时出现。
 
 `strategy_audit` 是命令生命周期固定长表：
-`step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason`。
+`step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason,strategy_id`。
+`strategy_step` 同样在末尾追加 `strategy_id`；旧单目录调用的该列为空字符串。
 `state` 为 `requested`、`pending`、`applied`、`unchanged`、`canceled`、`failed` 或
 `skipped`；同一 `command_id` 跨时步稳定；失败时整次研究失败，不交付部分审计。
 
@@ -313,6 +337,6 @@ tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
 Newton 法，需要 `--features tensoreval-cli,with_dsa_mumps,aoe-strategy` 或 MKL 后端。
 
 实测结果：只读示例 `qsts_voltage` (8, 9)、`strategy_summary` (1, 2)、`strategy_step`
-(16, 15)，`scan_count=4`；开关示例 `qsts_voltage` (12, 9)、`strategy_summary` (1, 2)、
-`strategy_step` (10, 15)，`scan_count=5`，30 s 电压 228.941772 V，60 s 断开后
+(16, 16)，`scan_count=4`；开关示例 `qsts_voltage` (12, 9)、`strategy_summary` (1, 2)、
+`strategy_step` (10, 16)，`scan_count=5`，30 s 电压 228.941772 V，60 s 断开后
 224.650188 V。

@@ -9064,24 +9064,28 @@
     },
     "strategy": {
       "required": { "strategy_dir": "str" },
-      "optional": { "enabled": "bool" },
-      "row_count": "zero_or_one",
+      "optional": { "enabled": "bool", "strategy_id": "str" },
+      "row_count": "zero_or_more",
       "constraints": [
         "zero rows means strategy disabled and may have no columns",
-        "non-empty table must have exactly one row",
+        "each non-empty row selects one strategy directory",
+        "strategy_id is required, non-empty, and unique when multiple rows are present; a single row may omit it",
         "strategy_dir is a non-empty relative directory and must not contain URI, absolute, or parent components",
         "unknown columns and explicit null are rejected",
-        "enabled defaults to true; disabled inputs do not access the filesystem"
+        "enabled defaults to true; disabled inputs do not access the filesystem",
+        "point aliases and AOE model ids must be unique across all strategy directories",
+        "different strategies may observe the same read-only physical target but cannot declare the same writable target"
       ],
       "schema_source": "tensoreval://expr_df/frame_ops.rs::parse_qsts_strategy",
       "contract": {
         "kind": "data",
-        "rowCount": "zero_or_one",
+        "rowCount": "zero_or_more",
         "shape": "uniform",
         "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
         "columns": [
           { "name": "strategy_dir", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
-          { "name": "enabled", "dtype": "bool", "required": false, "nullable": false, "unit": "not_applicable" }
+          { "name": "enabled", "dtype": "bool", "required": false, "nullable": false, "unit": "not_applicable" },
+          { "name": "strategy_id", "dtype": "str", "required": false, "nullable": false, "unit": "not_applicable" }
         ],
         "stableKeys": [],
         "sortKeys": [],
@@ -11100,9 +11104,10 @@
           { "name": "action_index", "dtype": "u64", "required": false, "nullable": true, "unit": "not_applicable" },
           { "name": "source_event_id", "dtype": "u64", "required": false, "nullable": true, "unit": "not_applicable" },
           { "name": "target_event_id", "dtype": "u64", "required": false, "nullable": true, "unit": "not_applicable" },
-          { "name": "action_status", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" }
+          { "name": "action_status", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "strategy_id", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" }
         ],
-        "stableKeys": [ "step_index", "model_id", "row_kind" ],
+        "stableKeys": [ "step_index", "strategy_id", "model_id", "row_kind" ],
         "sortKeys": [ "step_index", "model_id", "row_kind" ],
         "columnAliases": {},
         "allowedConversions": [],
@@ -11126,9 +11131,10 @@
           { "name": "due_time_s", "dtype": "f64", "required": true, "nullable": true, "unit": "s" },
           { "name": "applied_time_s", "dtype": "f64", "required": true, "nullable": true, "unit": "s" },
           { "name": "state", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
-          { "name": "reason", "dtype": "str", "required": true, "nullable": true, "unit": "not_applicable" }
+          { "name": "reason", "dtype": "str", "required": true, "nullable": true, "unit": "not_applicable" },
+          { "name": "strategy_id", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" }
         ],
-        "stableKeys": [ "step_index", "aoe_id", "action_index", "command_id" ],
+        "stableKeys": [ "step_index", "strategy_id", "aoe_id", "action_index", "command_id" ],
         "sortKeys": [ "step_index", "aoe_id", "action_index", "command_id" ],
         "columnAliases": {},
         "allowedConversions": [],

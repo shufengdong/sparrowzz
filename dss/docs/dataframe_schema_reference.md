@@ -44,7 +44,7 @@ DSS/rssbundle 的投影还必须读取
 | QSTS/保护/动态 `tcc_curve` | `data` | `frames.tcc_curve` | 保存电流—时间曲线采样值；保护设备按名称引用它 |
 | QSTS/保护/动态 `fuse`、`recloser`、`relay` | `model` | `frames.fuse`、`frames.recloser`、`frames.relay` | 有保护装置身份、整定、曲线引用和动作目标 |
 | QSTS/谐波/动态 V13 `monitor`、QSTS `energy_meter` | `model` | `frames.monitor`、`frames.energy_meter` | 有持久表计身份、被测元件或区域引用及寄存器配置 |
-| QSTS 可选第 34 个 `strategy` | `data` | `frames.strategy` | 每行是一次策略运行配置；零行或单行，指向调用根下的策略目录 |
+| QSTS 可选第 34 个 `strategy` | `data` | `frames.strategy` | 每行是一个策略目录；零行、单行或多行，指向调用根下的策略目录 |
 | 短路/QSTS `fault` | `data` | `frames.fault` | 每行是可替换的故障位置、类型、阻抗或投退工况 |
 | 恢复重构 `fault` | `data` | `analysis_inputs.restore_fault` | 每行只声明必须保持断开的开关身份，不使用短路 fault schema |
 | 网络动态 `fault` | `data` | `analysis_inputs.dynamic_fault` | 在基础故障电气数据上增加稳定事件名和投退生命周期 |
@@ -360,12 +360,17 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 |---|---|---:|---|
 | `strategy_dir` | `str` | 非空表必填 | 非空相对目录，相对调用根解析；拒绝绝对路径、URI 和 `..` 分量 |
 | `enabled` | `bool` | 否 | 默认 `true`；显式 null 或非 bool 拒绝 |
+| `strategy_id` | `str` | 多行时必填 | 非空且唯一；单行可省略，结果侧车写空字符串 |
 
-行数规则为 `zero_or_one`：
+行数规则为 `zero_or_more`：
 
 - 零行表可以没有列，表示未启用策略；
-- 非空表必须恰好一行，未知列和显式 null 均拒绝；
+- 单行可省略 `strategy_id`，行为与旧版一致；
+- 多行时每行一个目录，`strategy_id` 必须存在、非空且唯一；
+- 未知列和显式 null 均拒绝；
 - `enabled=false` 仍校验本表结构和路径字面值，但不读取策略目录、manifest 或模型文件；
+- 多目录要求点别名（大小写不敏感）和 AOE 模型 ID 在整个研究内唯一；不同策略可观测
+  同一只读物理量，但不能声明同一个可写目标；
 - 启用时必须显式设置 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`，且首版
   不接受非空 `fault` 或 `execution_trace`。
 
@@ -792,8 +797,8 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 | 结果 | 固定列 |
 |---|---|
 | `strategy_summary` | `scan_count,skipped_count`；恰好一行 |
-| `strategy_step` | `step_index,planned_time_s,control_time_s,candidate_version,model_id,row_kind,scan_status,skip_reason,command_count,event_id,happened,action_index,source_event_id,target_event_id,action_status` |
-| `strategy_audit` | `step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason` |
+| `strategy_step` | `step_index,planned_time_s,control_time_s,candidate_version,model_id,row_kind,scan_status,skip_reason,command_count,event_id,happened,action_index,source_event_id,target_event_id,action_status,strategy_id` |
+| `strategy_audit` | `step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason,strategy_id` |
 
 `strategy_step` 是带行类型的固定长表：`row_kind=model` 行填写 `scan_status`
 （`sampled` 或 `skipped`）、`skip_reason`（`off`、`period_not_due` 或

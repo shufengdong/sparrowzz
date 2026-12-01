@@ -192,9 +192,11 @@ element/terminal/phase 稳定键，不能按行号比较。
 
 ### AOE 策略启用失败
 
-先确认第 34 个 `strategy` 表的行数和列：零行表示不启用；非空必须恰好一行，只允许
-`strategy_dir`、`enabled` 两列，`strategy_dir` 必须是非空、相对调用根的安全目录。
-`enabled=false` 仍校验表结构，但不会读取目录或策略包。
+先确认第 34 个 `strategy` 表的行数和列：零行表示不启用；非空时每行一个目录，只允许
+`strategy_dir`、`enabled`、`strategy_id` 三列，`strategy_dir` 必须是非空、相对调用根
+的安全目录。单行可省略 `strategy_id`；多行时 `strategy_id` 必须非空且唯一。
+`enabled=false` 仍校验表结构，但不会读取目录或策略包。多目录还要求点别名和 AOE 模型
+ID 在整个研究内唯一。
 
 常见错误与处理：
 

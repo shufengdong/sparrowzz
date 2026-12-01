@@ -112,11 +112,14 @@ monitor, energy_meter, fault, para
 通用空表占位，但有真实 Spectrum 时应选择另一张确定为空的表，避免把频谱误当成控制表。
 
 需要 AOE 自定义控制策略时，在上述 33 个参数之后追加第 34 个 `strategy` DataFrame。
-该表零行表示不启用；非空时必须恰好一行，只包含 `strategy_dir`（非空安全相对目录，
-相对进程当前工作目录解析）和可选的 `enabled`（默认 `true`）。启用时还要求
+该表零行表示不启用；非空时每行一个策略目录，列为 `strategy_dir`（非空安全相对目录，
+相对进程当前工作目录解析）、可选的 `enabled`（默认 `true`）和多行时必需的
+`strategy_id`（非空唯一；单行可省略）。启用时还要求
 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`，且首版不接受非空 `fault` 或
 `execution_trace`。
 目录内的 `manifest.json` 可以按有序 `models` 数组加载多个 AOE 模型文件。
+多目录时点别名和 AOE 模型 ID 必须在整个研究内唯一，跨策略可写目标冲突以
+`aoe_strategy_ownership_conflict` 拒绝。
 
 ```text
 strategy = select(

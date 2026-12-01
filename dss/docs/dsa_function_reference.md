@@ -228,8 +228,9 @@ execution_trace
 
 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整形式额外接受第 34 个 `strategy`
 DataFrame；完整调用必须给出这一位置（可为零行），旧 33 参数调用保持原行为。策略表包含
-`strategy_dir`（相对调用根）和可选 `enabled`，一个目录内可按 manifest 的 `models`
-数组加载多个 AOE 模型文件。启用时必须
+`strategy_dir`（相对调用根）、可选 `enabled` 和多行时必需的 `strategy_id`；一个目录内
+可按 manifest 的 `models` 数组加载多个 AOE 模型文件。多行时每行一个目录，点别名和
+AOE 模型 ID 必须在整个研究内唯一。启用时必须
 显式设置 `control_mode` 为 `TIME`、`STATIC` 或 `EVENT`；非空 `fault` 和
 `execution_trace` 暂不支持。策略侧车
 `strategy_summary` / `strategy_step` 只在启用且 `para.result` 请求时出现。
