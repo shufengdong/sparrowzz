@@ -98,7 +98,7 @@ pf_para = with_columns(
 `result` 的数量、顺序和左值数量必须一致。单个结果可使用 `value = ...` 或
 `[value] = ...`；多个结果必须用方括号。
 
-## 4. QSTS 使用完整的 33 参数入口
+## 4. QSTS 使用 33 个固定研究参数，可选第 34 个策略表
 
 完整网络的 20 个参数之后依次为：
 
@@ -110,6 +110,12 @@ monitor, energy_meter, fault, para
 
 没有配置的子系统仍需传入一张零行 DataFrame。导入所得的空 `spectrum` 可在示例中作为
 通用空表占位，但有真实 Spectrum 时应选择另一张确定为空的表，避免把频谱误当成控制表。
+
+需要 AOE 自定义控制策略时，在上述 33 个参数之后追加第 34 个 `strategy` DataFrame。
+该表零行表示不启用；非空时必须恰好一行，只包含 `strategy_dir`（非空安全相对目录）
+和可选的 `enabled`（默认 `true`）。启用时还要求 `solution.control_mode=TIME`，且首版
+不接受非空 `fault` 或 `execution_trace`。目录内的 `manifest.json` 可以按有序 `models`
+数组加载多个 AOE 模型文件；完整合同见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 
 参考 [`../4bus_daily_qsts.rss`](../4bus_daily_qsts.rss)。该案例的曲线在时步起点
 `0/3600/7200 s` 采样，Solution 结果在时步结束时刻 `3600/7200/10800 s` 输出。
@@ -127,6 +133,7 @@ monitor, energy_meter, fault, para
 | QSTS Monitor | `monitor` 或 `monitor_save` |
 | QSTS 电量计 | `energy_meter`、`meter_loss_breakdown` |
 | QSTS 跨步设备状态 | `storage_state`、`storage_controller_state`、`switch_control_state`、`fuse_state`、`recloser_state`、`relay_state`、`fault_state` |
+| QSTS AOE 策略审计 | `strategy_summary`、`strategy_step`（仅第 34 个策略表启用时） |
 | DSS 执行计划证据 | `execution_trace`、`diagnostics`、`events` |
 | 谐波母线结果 | `bus_voltage` |
 | 故障和故障支路电流 | `fault,branch_flow` |
@@ -196,6 +203,8 @@ tensoreval --df --verbose --result-dir results path/to/case.rss
 - 不从 OpenDSS 属性名直接猜测 DataFrame 列名；查 schema 参考。
 - 不交换 `import_dss` 返回位置或完整网络参数位置。
 - 不省略 QSTS 的空子系统参数。
+- 不把 AOE `strategy` 表插到 `para` 之前；它只能是第 34 个参数。
+- 不在未启用策略时请求 `strategy_summary` 或 `strategy_step`。
 - 不把 `import_dss` 当成 OpenDSS 命令解释器。
 - 不假设所有网络都能使用 Radial。
 - 不假设角度单位统一；静态 `bus_phase.v_ang` 为 rad，谐波角度为 degree。

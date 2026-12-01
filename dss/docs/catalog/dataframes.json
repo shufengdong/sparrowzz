@@ -9077,6 +9077,7 @@
       "contract": {
         "kind": "data",
         "rowCount": "zero_or_one",
+        "shape": "uniform",
         "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
         "columns": [
           { "name": "strategy_dir", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },

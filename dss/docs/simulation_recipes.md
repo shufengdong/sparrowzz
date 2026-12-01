@@ -190,7 +190,7 @@ reserve 和 dispatch factor，并与储能状态共同决定实际功率。
 
 ## 7. 开关控制、保护与计量 QSTS
 
-33 参数中的研究表必须保持以下相对顺序：
+33 个研究参数中的表必须保持以下相对顺序：
 
 ```text
 ..., solution, load_shape, shape_assignment,
@@ -198,6 +198,15 @@ storage_controller, switch_control,
 tcc_curve, fuse, recloser, relay,
 monitor, energy_meter, fault, para
 ```
+
+需要 AOE 自定义策略时，在 `para` 之后追加第 34 个 `strategy` 表；不能把策略表插到
+`para` 之前，也不能用策略表替换任何研究表。启用策略时还必须满足
+`solution.control_mode=TIME`，且首版不接受非空 `fault` 或 `execution_trace`。策略目录、
+多模型 manifest 和侧车结果见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
+
+`strategy_summary` 返回一行 `scan_count,skipped_count`；`strategy_step` 返回带
+`row_kind=model|event|action` 的固定长表。两者都必须在 `para.result` 中显式请求，
+且只在第 34 个策略表启用时可用。
 
 带保护的研究建议同时请求：
 

@@ -161,7 +161,7 @@ bus, line, linecode, load, transformer, voltage_source,
 );
 ```
 
-`ds_newton_raphson_qsts` 使用相同的 33 个参数。位置 21–33 固定为：
+`ds_newton_raphson_qsts` 使用相同的前 33 个参数，并同样可选第 34 个 `strategy` 表。位置 21–33 固定为：
 
 | 位置 | 表 |
 |---:|---|
@@ -198,6 +198,9 @@ reliability, meter_zone, meter_phase_voltage, meter_save, load_duration,
 execution_trace
 ```
 
+启用第 34 个 AOE 策略表时，还可以请求 `strategy_summary` 和 `strategy_step`；它们不属于
+原生逐时步结果，见本节末尾的 AOE 策略参数说明。
+
 逐时步结果自动追加 `time`、`load_multiplier` 和 `generation_multiplier` 三列。
 
 潮流表、`summary` 以及七张 typed state 表都是逐时步结果。typed state 表直接对应 PSA
@@ -216,14 +219,16 @@ execution_trace
 
 保护状态表中的 `phases` 与 `phase_states` 是位置对应的 `list<str>`。没有配置某个
 子系统时，相应结果是保留固定列结构的零行表。
-显式 33 参数入口在 `fault` 非空时不接受 `execution_trace`；带故障轨迹应使用下面的
-DSS execution-plan 入口。
+未启用策略的 33 参数入口在 `fault` 非空时不接受 `execution_trace`；带故障轨迹应使用
+下面的 DSS execution-plan 入口。启用 AOE 策略时，非空 `fault` 和 `execution_trace`
+都不支持，见下一节。
 
 #### AOE 策略参数（可选第 34 个）
 
-`ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整形式接受可选第 34 个 `strategy`
-DataFrame；33 参数调用保持原行为。策略表包含 `strategy_dir`（相对调用根）和可选
-`enabled`，一个目录内可按 manifest 的 `models` 数组加载多个 AOE 模型文件。启用时必须
+`ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整形式额外接受第 34 个 `strategy`
+DataFrame；完整调用必须给出这一位置（可为零行），旧 33 参数调用保持原行为。策略表包含
+`strategy_dir`（相对调用根）和可选 `enabled`，一个目录内可按 manifest 的 `models`
+数组加载多个 AOE 模型文件。启用时必须
 显式 `control_mode=TIME`；非空 `fault` 和 `execution_trace` 暂不支持。策略侧车
 `strategy_summary` / `strategy_step` 只在启用且 `para.result` 请求时出现。
 详见 [`aoe_custom_strategy.md`](aoe_custom_strategy.md)。
@@ -329,18 +334,18 @@ Harmonic/HarmonicT 的每张非空结果表都含 `step_index:UInt32,time_s:Floa
 | `branch_sequence` | `kind,element,terminal,bus,harmonic,sequence` 加与 `branch_flow` 相同的数值列；序功率为 `3·Vseq·conj(Iseq)` |
 | `monitor` | `monitor,frequency_hz,harmonic,mode,element,terminal,phase,channel,value`；未配置 Monitor 时返回固定 schema 零行表 |
 
-AutoAdd 只接受 PSA 已限定的单次、径向、固定额定值候选搜索。结果按 `score` 升序，分数
+AutoAdd 只接受 PSA 已限定的单次、辐射状、固定额定值候选搜索。结果按 `score` 升序，分数
 相同按源候选顺序排列：
 
 | 结果 | 列与语义 |
 |---|---|
 | `ranking` | `rank,candidate,kind,bus,converged,p_loss_w,voltage_penalty,unserved_power_w,score,improvement,selected` |
 | `selection` | `selected_bus:String,added_device:String`；选中时一行，否则固定 schema 零行 |
-| `final_voltage` | `bus,v_mag,v_ang`；V 和弧度；为加入所选设备后的径向潮流，未选中时为原网络 |
+| `final_voltage` | `bus,v_mag,v_ang`；V 和弧度；为加入所选设备后的辐射状潮流，未选中时为原网络 |
 | `summary` | 单行 `baseline_score,selected,final_score`；未选中时 `final_score=baseline_score` |
 
-RelCalc 只接受 PSA 已限定的互不重叠径向 EnergyMeter 区域、显式客户数据和受支持保护
-分段。`meter` 每表计一行；`section` 按表计及源顺序分段；`branch` 按区域径向顺序；
+RelCalc 只接受 PSA 已限定的互不重叠辐射状 EnergyMeter 区域、显式客户数据和受支持保护
+分段。`meter` 每表计一行；`section` 按表计及源顺序分段；`branch` 按区域辐射状顺序；
 `bus` 按表计和区域顺序。`*_h` 为小时：
 
 | 结果 | 列与顺序 |

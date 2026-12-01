@@ -66,6 +66,7 @@ INPUT_KIND_BY_SCHEMA = {
     "frames.monitor": "model",
     "frames.energy_meter": "model",
     "frames.fault": "data",
+    "frames.strategy": "data",
     "analysis_inputs.state_estimation_measurement": "data",
     "analysis_inputs.monte_carlo_spec": "struct",
     "analysis_inputs.monte_carlo_multipliers": "data",
@@ -117,6 +118,11 @@ SUPPORTED_RULE_TYPES = {
 }
 
 UNSIGNED_INTEGER_DTYPES = {"u8", "u32", "u64", "u32_semantics"}
+
+QSTS_STRATEGY_RESULT_BUILDERS = {
+    "strategy_summary": "strategy_summary_frame",
+    "strategy_step": "strategy_step_frame",
+}
 
 QSTS_RESULT_BUILDERS = {
     "storage_state": ("qsts_storage_state_frame", []),
@@ -2099,12 +2105,17 @@ def main():
     for constant, function_names in RESULT_CONSTANTS.items():
         rust_results = result_constant(frame_ops, constant)
         for function_name in function_names:
-            catalog_results = dsa_by_name[function_name].get("results")
-            if catalog_results != rust_results:
+            contract = dsa_by_name[function_name]
+            conditional_results = contract.get("conditional_results", [])
+            expected_results = rust_results + conditional_results
+            catalog_results = contract.get("results")
+            if catalog_results != expected_results:
                 fail(
                     f"{function_name} result list differs from {constant}: "
-                    f"catalog={catalog_results}, rust={rust_results}"
+                    f"catalog={catalog_results}, rust={expected_results}"
                 )
+            if len(conditional_results) != len(set(conditional_results)) or set(conditional_results) & set(rust_results):
+                fail(f"{function_name} conditional_results must be unique and disjoint from native results")
 
     for constant, function_names in NATIVE_DSS_RESULT_CONSTANTS.items():
         rust_results = result_constant(native_dss, constant)
@@ -2140,8 +2151,17 @@ def main():
         actual = dataframes["qsts_outputs"][result_name]["columns"]
         if actual != expected:
             fail(f"qsts_outputs.{result_name} does not compose the state result with QSTS metadata")
+    for result_name, function_name in QSTS_STRATEGY_RESULT_BUILDERS.items():
+        rust_columns = dataframe_builder_columns(qsts_output, function_name)
+        catalog_columns = [column["name"] for column in dataframes["qsts_outputs"][result_name]["contract"]["columns"]]
+        if catalog_columns != rust_columns:
+            fail(
+                f"{result_name} columns differ from {function_name}: "
+                f"catalog={catalog_columns}, rust={rust_columns}"
+            )
     for result_name, contract in dataframes["qsts_outputs"].items():
-        schema_at(dataframes, contract["base_schema"])
+        if "base_schema" in contract:
+            schema_at(dataframes, contract["base_schema"])
 
     for result_name, (source_path, function_name) in QSTS_METER_RESULT_BUILDERS.items():
         source = (ROOT / source_path).read_text(encoding="utf-8")

@@ -19,10 +19,10 @@
       "id": "static_power_flow_radial",
       "function": "ds_radial_pf",
       "family": "static_power_flow",
-      "title": "径向潮流",
-      "description": "以前推回代求解单电源连通径向配电网的静态潮流。",
+      "title": "辐射状潮流",
+      "description": "以前推回代求解单电源连通辐射状配电网的静态潮流。",
       "differences": [
-        "只适用于径向边界，不需要 Newton 稀疏后端。",
+        "只适用于辐射状边界，不需要 Newton 稀疏后端。",
         "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一潮流算法。"
       ],
       "inputs": [
@@ -665,10 +665,10 @@
       "id": "qsts_radial",
       "function": "ds_radial_qsts",
       "family": "qsts",
-      "title": "径向 QSTS",
+      "title": "辐射状 QSTS",
       "description": "在 QSTS 时钟上以前推回代执行曲线、控制、保护和计量。",
       "differences": [
-        "每个时点使用径向潮流，网络必须满足径向边界。",
+        "每个时点使用辐射状潮流，网络必须满足辐射状边界。",
         "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一 QSTS 算法。"
       ],
       "inputs": [
@@ -974,9 +974,9 @@
           "alias": "strategy",
           "inputKind": "data",
           "schemaRef": "frames.strategy",
-          "required": false,
+          "required": true,
           "position": 34,
-          "description": "可选的 AOE 策略目录表；零行或 enabled=false 时走原生 QSTS。"
+          "description": "第 34 个 AOE 策略目录表；完整 arity 中必须提供，零行或 enabled=false 时走原生 QSTS。"
         }
       ],
       "results": [
@@ -1555,9 +1555,9 @@
           "alias": "strategy",
           "inputKind": "data",
           "schemaRef": "frames.strategy",
-          "required": false,
+          "required": true,
           "position": 34,
-          "description": "可选的 AOE 策略目录表；零行或 enabled=false 时走原生 QSTS。"
+          "description": "第 34 个 AOE 策略目录表；完整 arity 中必须提供，零行或 enabled=false 时走原生 QSTS。"
         }
       ],
       "results": [

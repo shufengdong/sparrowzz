@@ -1641,6 +1641,10 @@
         "strategy_summary",
         "strategy_step"
       ],
+      "conditional_results": [
+        "strategy_summary",
+        "strategy_step"
+      ],
       "appended_columns": [
         "time",
         "load_multiplier",

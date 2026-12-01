@@ -44,6 +44,7 @@ DSS/rssbundle 的投影还必须读取
 | QSTS/保护/动态 `tcc_curve` | `data` | `frames.tcc_curve` | 保存电流—时间曲线采样值；保护设备按名称引用它 |
 | QSTS/保护/动态 `fuse`、`recloser`、`relay` | `model` | `frames.fuse`、`frames.recloser`、`frames.relay` | 有保护装置身份、整定、曲线引用和动作目标 |
 | QSTS/谐波/动态 V13 `monitor`、QSTS `energy_meter` | `model` | `frames.monitor`、`frames.energy_meter` | 有持久表计身份、被测元件或区域引用及寄存器配置 |
+| QSTS 可选第 34 个 `strategy` | `data` | `frames.strategy` | 每行是一次策略运行配置；零行或单行，指向调用根下的策略目录 |
 | 短路/QSTS `fault` | `data` | `frames.fault` | 每行是可替换的故障位置、类型、阻抗或投退工况 |
 | 恢复重构 `fault` | `data` | `analysis_inputs.restore_fault` | 每行只声明必须保持断开的开关身份，不使用短路 fault schema |
 | 网络动态 `fault` | `data` | `analysis_inputs.dynamic_fault` | 在基础故障电气数据上增加稳定事件名和投退生命周期 |
@@ -348,6 +349,31 @@ charge_efficiency, discharge_efficiency
 `reset_threshold`。`condition` 可为 `Always/Time` 或 Voltage/Current/ActivePower/
 ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 `construction_action_pending`, `initial_locked`，以重放 New/Edit/More 的全局稳定顺序。
+
+### `strategy`（可选第 34 个 QSTS 参数）
+
+只有 `ds_radial_qsts` / `ds_newton_raphson_qsts` 接受这张表，位置固定在 33 个研究参数
+之后。完整 34 参数形式中该位置必须给出一张表（可为零行）；旧 33 参数调用整体省略这一位。
+它不替换 `para`，也不参与 DSS 导入或 execution-plan 投影。
+
+| 列 | 类型 | 必需 | 规则 |
+|---|---|---:|---|
+| `strategy_dir` | `str` | 非空表必填 | 非空相对目录，相对调用根解析；拒绝绝对路径、URI 和 `..` 分量 |
+| `enabled` | `bool` | 否 | 默认 `true`；显式 null 或非 bool 拒绝 |
+
+行数规则为 `zero_or_one`：
+
+- 零行表可以没有列，表示未启用策略；
+- 非空表必须恰好一行，未知列和显式 null 均拒绝；
+- `enabled=false` 仍校验本表结构和路径字面值，但不读取策略目录、manifest 或模型文件；
+- 启用时必须显式设置 `solution.control_mode=TIME`，且首版不接受非空 `fault` 或
+  `execution_trace`。
+
+策略目录由 `manifest.json`、`points.csv`、`case.json` 和一个或多个模型文件组成。
+v1 manifest 使用 `files` 三文件映射；v2 使用 `points`/`case` 对象和有序 `models`
+数组。`models` 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一。
+`case.json` 只作为哈希校验和复现身份，不覆盖调用方的网络、`solution` 或 `para`。
+完整布局、SHA-256 和错误处理见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 
 ## 6. 保护表
 
@@ -752,6 +778,22 @@ QSTS `bus_voltage`，否则会遗漏时间元数据。
 
 `relay_state` 列较多，完整顺序登记在机器目录的 `result_frames.relay_state`。其中包含一般
 电流/电压状态、DOC、Distance、TD21、动作时刻，以及末尾的 `phases,phase_states`。
+
+AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请求时返回。它们不是
+逐时步电气结果，不追加 `time/load_multiplier/generation_multiplier`：
+
+| 结果 | 固定列 |
+|---|---|
+| `strategy_summary` | `scan_count,skipped_count`；恰好一行 |
+| `strategy_step` | `step_index,planned_time_s,control_time_s,candidate_version,model_id,row_kind,scan_status,skip_reason,command_count,event_id,happened,action_index,source_event_id,target_event_id,action_status` |
+
+`strategy_step` 是带行类型的固定长表：`row_kind=model` 行填写 `scan_status`
+（`sampled` 或 `skipped`）、`skip_reason`（`off`、`period_not_due` 或
+`same_candidate`）和 `command_count`；`row_kind=event` 行填写 `event_id`、`happened`；
+`row_kind=action` 行填写 `action_index`、`source_event_id`、`target_event_id` 和
+`action_status`（`not_run` 或 `success`）。不属于该行类型的列为 null。空结果仍保留
+全部列和类型；同一时步可能有多条模型、事件或动作行，不能只按 `step_index` 去重。
+`command_count` 是公共报告的原始命令计数，不是已执行、撤销或挂起命令的审计。
 
 `execution_trace` 不是逐时步电气结果，不追加 `time/load_multiplier/generation_multiplier`；
 它的固定 30 列登记在机器目录的 `result_frames.execution_trace`。其中 `causes,state_before,

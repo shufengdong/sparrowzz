@@ -3,6 +3,8 @@
 本目录是 `tensoreval --df` DataFrame 研究门面的发布合同。调用方必须从同一版本同时读取：
 
 - `functions.json`（schema version 2）：函数分派名、arity、规范参数组和结果名；
+  `conditional_results` 列出只在特定输入条件下可请求的结果（当前为 QSTS AOE 策略侧车），
+  它们与原生 `*_RESULT_NAMES` 分离，但仍出现在 `results` 和门面的结果列表中；
 - `study_facades.json`（schema version 1）：逐门面的参数位置、`inputKind`、`schemaRef`、结果映射和结果选择约束；
 - `dataframes.json`（schema version 4）：输入、Struct 和结果 DataFrame 的完整执行 schema；version 4 正式发布机器规则联合类型，并规定只有 Struct 列可以声明 `card`。
 - `case_projections.json`（schema version 2）：DSS 来源函数到 DataFrame 门面的投影 profile、projector 完整输出、门面输入/结果合同、bundle 结果映射与稳定诊断。
