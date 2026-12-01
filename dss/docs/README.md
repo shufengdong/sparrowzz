@@ -19,6 +19,7 @@
 10. [验证与故障排查](validation_and_troubleshooting.md)：结果核验、容差和错误处理。
 11. [从 OpenDSS 迁移到 RSS](opendss_to_rss.md)：完整迁移流程和数值对照方法。
 12. [DSS 到 RSS 严格转换](dss_to_rss.md)：`tensoreval --dss-to-rss`、bundle、成功条件和不支持诊断。
+13. [PSA HELICS 应用 API](helics.md)：HELICS 3.7.1 联邦案例的 CLI、输入/结果 schema、编排流程与兼容性；机器目录为 `catalog/helics-manifest.json`。
 
 机器可读合同的格式见 [`catalog/README.md`](catalog/README.md)，由四个互补目录组成：
 

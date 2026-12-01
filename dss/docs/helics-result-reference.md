@@ -4,7 +4,7 @@
 
 ## qsts results
 
-状态：可用。
+状态：计划中（当前不可用）。
 
 [//]: # (result-bus-voltage)
 ### result bus_voltage

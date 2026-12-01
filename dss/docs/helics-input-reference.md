@@ -4,7 +4,7 @@
 
 ## qsts inputs
 
-状态：可用。
+状态：计划中（当前不可用）。
 
 [//]: # (input-network-bus)
 ### input <network>_bus

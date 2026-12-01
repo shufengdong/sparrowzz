@@ -4,7 +4,7 @@
   "studies": [
     {
       "study_id": "qsts",
-      "status": "available",
+      "status": "planned",
       "results": [
         {
           "schema_id": "psa-helics.result.bus_voltage/1",

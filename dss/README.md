@@ -8,6 +8,8 @@
 [从 OpenDSS Python 脚本迁移到 RSS](docs/opendss_to_rss.md)。
 完整命令行模式和暂态入口见 [tensoreval 命令行与暂态仿真参考](docs/tensoreval_cli_reference.md)；
 语法、函数、schema、兼容范围和智能体编写指南见 [`docs/README.md`](docs/README.md)。
+HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README.md) 和
+[`docs/helics.md`](docs/helics.md)。
 
 ## 定位
 
