@@ -1,0 +1,328 @@
+{
+  "schema_id": "psa-helics.docs",
+  "schema_version": 1,
+  "engine_contract": "psa-helics-parquet-v1",
+  "contract_version": 1,
+  "generated_by": "psa-helics/0.1.0",
+  "files": [
+    {
+      "path": "README.md",
+      "byte_size": 659,
+      "sha256": "09822fc422d3e9c2b04ec7d384cfdbf658a73af3f820837310b84a934dcdbf9d"
+    },
+    {
+      "path": "api-reference.md",
+      "byte_size": 1503,
+      "sha256": "14ab672d14c47961a73c234d0d8317863f149a4e89cbcc364a230d54b0901817"
+    },
+    {
+      "path": "input-reference.md",
+      "byte_size": 7734,
+      "sha256": "72e53824a8b5f39a3670b218fc29d5180bd4302eb6e05069095038f5baec32fc"
+    },
+    {
+      "path": "result-reference.md",
+      "byte_size": 3594,
+      "sha256": "b4bdf832bab9b9992f3602612ba63353c0773bc469010e2b8a1a5eba166befb2"
+    },
+    {
+      "path": "workflows.md",
+      "byte_size": 792,
+      "sha256": "82d1a7da2a259e233c1b4f9dfb2c3166cbea97dc00d87c2d51fa999be5ebeb1c"
+    },
+    {
+      "path": "examples.md",
+      "byte_size": 462,
+      "sha256": "6da481e8e3514ec581fb76d6e908c1e89444814005c3019bf68c02ad6f8fcf07"
+    },
+    {
+      "path": "compatibility.md",
+      "byte_size": 405,
+      "sha256": "077ae506224f8377ea270653a36c9904bd0fe00be09d679bb7910ae5f2173f78"
+    },
+    {
+      "path": "catalog/engine.json",
+      "byte_size": 30333,
+      "sha256": "6849194237eecd81cea3ed8d86ca59dd72a89590206ea96c4f00d3148988edda"
+    },
+    {
+      "path": "catalog/studies.json",
+      "byte_size": 29115,
+      "sha256": "4517501d6fc859c91a54ad78937d1d22398c22feb83ef1f2c83df8bd22e4672c"
+    },
+    {
+      "path": "catalog/inputs.json",
+      "byte_size": 18464,
+      "sha256": "46affc5d790fa237c4549441a037b8457394dcaf8329fc82a5eeb2274398a8a5"
+    },
+    {
+      "path": "catalog/results.json",
+      "byte_size": 10380,
+      "sha256": "57d747a5360caefe5701b812496ced4bd1e8d8c234c870315e48301119253be3"
+    },
+    {
+      "path": "catalog/errors.json",
+      "byte_size": 4680,
+      "sha256": "136c3f12bef4d89e90ba96a118ce57e8fa3c91c33a88c8bc863e782d8fb4cd14"
+    },
+    {
+      "path": "catalog/document_index.json",
+      "byte_size": 8601,
+      "sha256": "4e620f41fb5b588316bc90fd5bfcd410a82f675f676559ff40c73f3c0a6ce4b5"
+    }
+  ],
+  "sections": [
+    {
+      "id": "docs.overview",
+      "title": "Docs Overview",
+      "file": "README.md",
+      "anchor": "docs-overview",
+      "summary": "应用合同、文档目录与版本身份入口。"
+    },
+    {
+      "id": "api.capabilities",
+      "title": "capabilities",
+      "file": "api-reference.md",
+      "anchor": "capabilities",
+      "summary": "输出引擎、案例 schema、角色与能力。"
+    },
+    {
+      "id": "api.cosim.validate",
+      "title": "cosim validate",
+      "file": "api-reference.md",
+      "anchor": "cosim-validate",
+      "summary": "校验案例文件闭包、能力、角色与 QSTS 时间合同，不启动联邦。"
+    },
+    {
+      "id": "api.cosim.project",
+      "title": "cosim project",
+      "file": "api-reference.md",
+      "anchor": "cosim-project",
+      "summary": "把案例投影为每网络可编辑的命名 DataFrame。"
+    },
+    {
+      "id": "api.cosim.run",
+      "title": "cosim run",
+      "file": "api-reference.md",
+      "anchor": "cosim-run",
+      "summary": "启动内置角色运行案例并发布结果。"
+    },
+    {
+      "id": "api.cosim.replay",
+      "title": "cosim replay",
+      "file": "api-reference.md",
+      "anchor": "cosim-replay",
+      "summary": "按冻结输入与记录时间线重放并核对结果。"
+    },
+    {
+      "id": "api.cosim.contract",
+      "title": "cosim contract",
+      "file": "api-reference.md",
+      "anchor": "cosim-contract",
+      "summary": "输出与当前程序相同注册表生成的机器输入/结果合同。"
+    },
+    {
+      "id": "api.exit-codes",
+      "title": "Exit Codes and Errors",
+      "file": "api-reference.md",
+      "anchor": "exit-codes-and-errors",
+      "summary": "退出码与稳定错误码约定。"
+    },
+    {
+      "id": "input.network.bus",
+      "title": "input <network>_bus",
+      "file": "input-reference.md",
+      "anchor": "input-network-bus",
+      "summary": "网络母线表；网络作用域名称由案例投影给出。"
+    },
+    {
+      "id": "input.network.current.source",
+      "title": "input <network>_current_source",
+      "file": "input-reference.md",
+      "anchor": "input-network-current-source",
+      "summary": "网络电流源表；微电网 ISource 使用该表。"
+    },
+    {
+      "id": "input.network.line",
+      "title": "input <network>_line",
+      "file": "input-reference.md",
+      "anchor": "input-network-line",
+      "summary": "网络线路表。"
+    },
+    {
+      "id": "input.network.linecode",
+      "title": "input <network>_linecode",
+      "file": "input-reference.md",
+      "anchor": "input-network-linecode",
+      "summary": "网络线路类型表。"
+    },
+    {
+      "id": "input.network.load",
+      "title": "input <network>_load",
+      "file": "input-reference.md",
+      "anchor": "input-network-load",
+      "summary": "网络负荷表。"
+    },
+    {
+      "id": "input.network.shunt",
+      "title": "input <network>_shunt",
+      "file": "input-reference.md",
+      "anchor": "input-network-shunt",
+      "summary": "网络并联设备表；发布案例中为电容/电抗器。"
+    },
+    {
+      "id": "input.network.transformer",
+      "title": "input <network>_transformer",
+      "file": "input-reference.md",
+      "anchor": "input-network-transformer",
+      "summary": "网络变压器表。"
+    },
+    {
+      "id": "input.network.voltage.source",
+      "title": "input <network>_voltage_source",
+      "file": "input-reference.md",
+      "anchor": "input-network-voltage-source",
+      "summary": "网络电压源表。"
+    },
+    {
+      "id": "input.scenario.distribution.load.multiplier",
+      "title": "input scenario.distribution_load_multiplier",
+      "file": "input-reference.md",
+      "anchor": "input-scenario-distribution-load-multiplier",
+      "summary": "配网负荷逐 tick 倍率；长度必须覆盖全部 tick。"
+    },
+    {
+      "id": "input.scenario.events",
+      "title": "input scenario.events",
+      "file": "input-reference.md",
+      "anchor": "input-scenario-events",
+      "summary": "离散事件表；可为空，但必须输出带 schema 的空表。"
+    },
+    {
+      "id": "input.scenario.microgrid.load.multiplier",
+      "title": "input scenario.microgrid_load_multiplier",
+      "file": "input-reference.md",
+      "anchor": "input-scenario-microgrid-load-multiplier",
+      "summary": "每个微电网的逐 tick 负荷倍率。"
+    },
+    {
+      "id": "input.study.pcc",
+      "title": "input study.pcc",
+      "file": "input-reference.md",
+      "anchor": "input-study-pcc",
+      "summary": "PCC 两侧网络绑定与接口阻抗；禁止仅靠字符串拆分推断归属。"
+    },
+    {
+      "id": "input.study.result.selection",
+      "title": "input study.result_selection",
+      "file": "input-reference.md",
+      "anchor": "input-study-result-selection",
+      "summary": "结果选择；缺省发布 results.json 中的全部必需 dataset。"
+    },
+    {
+      "id": "input.study.roles",
+      "title": "input study.roles",
+      "file": "input-reference.md",
+      "anchor": "input-study-roles",
+      "summary": "由服务端物化的角色绑定；用户不能注入任意命令。"
+    },
+    {
+      "id": "input.study.time",
+      "title": "input study.time",
+      "file": "input-reference.md",
+      "anchor": "input-study-time",
+      "summary": "QSTS 时间网格；`(tick_count-1)*step_s` 必须等于 `end_s`。"
+    },
+    {
+      "id": "result.bus-voltage",
+      "title": "result bus_voltage",
+      "file": "result-reference.md",
+      "anchor": "result-bus-voltage",
+      "summary": "已接受 tick 的分区全母线电压。"
+    },
+    {
+      "id": "result.pcc-exchange",
+      "title": "result pcc_exchange",
+      "file": "result-reference.md",
+      "anchor": "result-pcc-exchange",
+      "summary": "PCC 两侧交换功率与电压/电流相量。"
+    },
+    {
+      "id": "result.coupling-status",
+      "title": "result coupling_status",
+      "file": "result-reference.md",
+      "anchor": "result-coupling-status",
+      "summary": "逐 tick 的耦合接受状态与残差。"
+    },
+    {
+      "id": "result.event",
+      "title": "result event",
+      "file": "result-reference.md",
+      "anchor": "result-event",
+      "summary": "已接受事件；允许带 schema 的空表。"
+    },
+    {
+      "id": "result.summary",
+      "title": "result summary",
+      "file": "result-reference.md",
+      "anchor": "result-summary",
+      "summary": "单行运行摘要；成功运行至少一行。"
+    },
+    {
+      "id": "workflow.select-template",
+      "title": "Select Template",
+      "file": "workflows.md",
+      "anchor": "select-template",
+      "summary": "从已发布案例模板开始，或按研究目标建立新案例；用户研究不直接修改公共案例。"
+    },
+    {
+      "id": "workflow.edit-inputs",
+      "title": "Edit Inputs",
+      "file": "workflows.md",
+      "anchor": "edit-inputs",
+      "summary": "按网络编辑模型表、曲线/事件和 Struct 参数；每次编辑产生 revision 与血缘。"
+    },
+    {
+      "id": "workflow.confirm",
+      "title": "Confirm",
+      "file": "workflows.md",
+      "anchor": "confirm",
+      "summary": "服务端按 schema 校验、展示输入/输出摘要，用户确认后冻结私有输入。"
+    },
+    {
+      "id": "workflow.run",
+      "title": "Run",
+      "file": "workflows.md",
+      "anchor": "run",
+      "summary": "adapter 在私有输入树与结果/报告目录上启动发行二进制；result-dir 只发布 Parquet。"
+    },
+    {
+      "id": "workflow.cancel",
+      "title": "Cancel",
+      "file": "workflows.md",
+      "anchor": "cancel",
+      "summary": "取消终止整个联邦进程组；失败或取消不发布部分结果。"
+    },
+    {
+      "id": "workflow.replay",
+      "title": "Replay",
+      "file": "workflows.md",
+      "anchor": "replay",
+      "summary": "按冻结输入和实际接受时间线重放，不重新读取用户当前可变输入。"
+    },
+    {
+      "id": "examples.qsts",
+      "title": "QSTS Published Cases",
+      "file": "examples.md",
+      "anchor": "qsts-published-cases",
+      "summary": "使用发行包运行已发布 IEEE34 一/三微电网 QSTS 案例。"
+    },
+    {
+      "id": "compatibility.version",
+      "title": "Version Matching",
+      "file": "compatibility.md",
+      "anchor": "version-matching",
+      "summary": "协议、案例 schema、能力与文档版本必须同时匹配。"
+    }
+  ]
+}
