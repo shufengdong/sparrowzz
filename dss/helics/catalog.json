@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "case_id": "ieee34_one_microgrid",
+      "manifest_sha256": "d862d9f4457fdccf242328032d71caec4b9a6f93a3c9ae79685590afcd3673cf",
+      "platforms": [
+        "linux-x86_64"
+      ],
+      "required_capabilities": [
+        "qsts",
+        "native_helics",
+        "parquet"
+      ],
+      "status": "published",
+      "study": "qsts"
+    },
+    {
+      "case_id": "ieee34_three_microgrids",
+      "manifest_sha256": "d46f319a1caedd46db60543f0faec3e34dd6f67ae6c30b8c481bd4a09377d055",
+      "platforms": [
+        "linux-x86_64"
+      ],
+      "required_capabilities": [
+        "qsts",
+        "native_helics",
+        "parquet"
+      ],
+      "status": "published",
+      "study": "qsts"
+    }
+  ],
+  "engine_contract": "psa-helics-parquet-v1",
+  "engine_kind": "psa_helics",
+  "schema_id": "psa-helics.catalog",
+  "schema_version": 1,
+  "status": "published"
+}

@@ -1,0 +1,59 @@
+{
+  "files": [
+    {
+      "path": "api.md",
+      "sections": [
+        "发行程序 API",
+        "capabilities",
+        "cosim validate",
+        "cosim run",
+        "cosim replay",
+        "退出码"
+      ],
+      "sha256": "70e4e9b8ffedf117f2dfc7629e4397451ba31d50a4ced34f00f35d67ed83e858"
+    },
+    {
+      "path": "errors.md",
+      "sections": [
+        "错误与诊断",
+        "案例与发布",
+        "QSTS 协议与数值",
+        "失败报告与清理"
+      ],
+      "sha256": "27921be54c3b35b6e42d4975b4639cb0c77a255dfb6c917f7f2952e08d1ae33c"
+    },
+    {
+      "path": "index.md",
+      "sections": [
+        "PSA HELICS 发布案例文档",
+        "目录",
+        "案例",
+        "快速开始",
+        "能力必须包含案例所需 capability",
+        "版本与身份"
+      ],
+      "sha256": "2a312e928b183fe2edc4d356a6e9e39eadd8b0ecb27c69b4be8836a1d6d79b54"
+    },
+    {
+      "path": "schema.md",
+      "sections": [
+        "案例与结果 schema",
+        "1. 案例目录",
+        "case.toml（QSTS）",
+        "2. catalog.json（发布根）",
+        "3. QSTS 运行结果",
+        "run-report.json",
+        "QSTS manifest.json / roles/",
+        "comparison.json",
+        "replay.json / replay-report.json",
+        "performance.json",
+        "recorder/messages.ndjson",
+        "report/*.parquet（Snappy）",
+        "4. 单位与符号"
+      ],
+      "sha256": "62cac3a9323e047c0423dd825b62231315ee97e414bf4570a39b0b1ea4a2dbbd"
+    }
+  ],
+  "schema_id": "psa-helics.docs.catalog",
+  "schema_version": 1
+}

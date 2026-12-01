@@ -1,0 +1,2 @@
+# QSTS 案例的角色配置占位；实际资产/变体由 case.toml [qsts] 指定。
+schema_version = 1

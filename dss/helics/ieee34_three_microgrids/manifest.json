@@ -1,0 +1,1151 @@
+{
+  "case_id": "ieee34_three_microgrids",
+  "engine_contract": "psa-helics-parquet-v1",
+  "files": [
+    {
+      "byte_size": 556,
+      "path": "README.md",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "57606f74dc9723adb710ce5c3fc57ee265a95a53e23f7a38891bb023a1ce52a9"
+    },
+    {
+      "byte_size": 153875,
+      "path": "assets/manifest.json",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "b88ec36d84f2e37f05d08a5ada9984ec42aeb5abcc87790e0dc9809cc6803252"
+    },
+    {
+      "byte_size": 7403,
+      "path": "assets/scenario.json",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "8bca8aae8a49e29bc589d865f60b5f52fba51c63d3fbea9c8376729816853402"
+    },
+    {
+      "byte_size": 4909,
+      "path": "assets/source-lock.json",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "8abd8c915944cee658173a42b85ed392b72333921db5ae8da89aa65e3c7c8e28"
+    },
+    {
+      "byte_size": 3260,
+      "path": "assets/variants/one_mg/monolithic/bus.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "912cfe6d1505ed353eb67f61fd4b199d9ec19b97eb2717102d1e1f67125e3a52"
+    },
+    {
+      "byte_size": 1200,
+      "path": "assets/variants/one_mg/monolithic/capacitor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac"
+    },
+    {
+      "byte_size": 5527,
+      "path": "assets/variants/one_mg/monolithic/control_profile.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5a306334ff26a0461eb2ad6e3f70ea9c0bc74d90c77e00f428ce1668178aa98e"
+    },
+    {
+      "byte_size": 3995,
+      "path": "assets/variants/one_mg/monolithic/current_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d76ace1622c3fe781d1900f98f5b1ec69297deb0618f434f2fb95457dfdbe03c"
+    },
+    {
+      "byte_size": 2869,
+      "path": "assets/variants/one_mg/monolithic/generator.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1d2ee42c8d3378143a9cc332647a2b4b44d5be9cc73b7776b26285ae3c091d14"
+    },
+    {
+      "byte_size": 5634,
+      "path": "assets/variants/one_mg/monolithic/ibr.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "59cc9d073fb26892215d42259187928abadc946811f3d85a54aafa0f93fff121"
+    },
+    {
+      "byte_size": 7562,
+      "path": "assets/variants/one_mg/monolithic/line.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "254830eadc1e4bb0074ee5476fec931ca9d0ada1aa5dc6c9e8b411aa728c664a"
+    },
+    {
+      "byte_size": 9139,
+      "path": "assets/variants/one_mg/monolithic/linecode.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "f885d538a51731edeb83b04f86a9021f8deec88504d90d096bb854198c8b994a"
+    },
+    {
+      "byte_size": 9815,
+      "path": "assets/variants/one_mg/monolithic/load.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "4836a753d9c6a520431a10f3acbb9c5e9e9585c605d5654bf40a76951eb8a095"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/monolithic/motor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/monolithic/reactor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 4259,
+      "path": "assets/variants/one_mg/monolithic/shunt.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "2af0fe6361e8d916dc6b022c6f55e3c535d44bd53d07b3ceade60042cff3f9fb"
+    },
+    {
+      "byte_size": 720,
+      "path": "assets/variants/one_mg/monolithic/spectrum.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3"
+    },
+    {
+      "byte_size": 1258,
+      "path": "assets/variants/one_mg/monolithic/switch.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a"
+    },
+    {
+      "byte_size": 21932,
+      "path": "assets/variants/one_mg/monolithic/transformer.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5319084275e638226797f4cdbe826c48e2453f5684cba653ebf94dc0f3ffc452"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/monolithic/transformer_impedance.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 1204,
+      "path": "assets/variants/one_mg/monolithic/transformer_winding.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec"
+    },
+    {
+      "byte_size": 6520,
+      "path": "assets/variants/one_mg/monolithic/voltage_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "a0060e7a025b78505f106b900033b072a684290951bf2f1fa9c23f6cbadd6244"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/monolithic/xy_curve.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 3152,
+      "path": "assets/variants/one_mg/partition/dn/bus.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "9036056512a98515dd8939281b7e123a384a7281e7b25851274c24388457ee95"
+    },
+    {
+      "byte_size": 1200,
+      "path": "assets/variants/one_mg/partition/dn/capacitor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac"
+    },
+    {
+      "byte_size": 5527,
+      "path": "assets/variants/one_mg/partition/dn/control_profile.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5a306334ff26a0461eb2ad6e3f70ea9c0bc74d90c77e00f428ce1668178aa98e"
+    },
+    {
+      "byte_size": 1423,
+      "path": "assets/variants/one_mg/partition/dn/current_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "fff0674788363dc69692437fa0484ac777b11e219c863891ac0908f92c307953"
+    },
+    {
+      "byte_size": 2869,
+      "path": "assets/variants/one_mg/partition/dn/generator.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1d2ee42c8d3378143a9cc332647a2b4b44d5be9cc73b7776b26285ae3c091d14"
+    },
+    {
+      "byte_size": 5634,
+      "path": "assets/variants/one_mg/partition/dn/ibr.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "59cc9d073fb26892215d42259187928abadc946811f3d85a54aafa0f93fff121"
+    },
+    {
+      "byte_size": 7036,
+      "path": "assets/variants/one_mg/partition/dn/line.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "2bfcac680b709384f810fe86d26e20ddad732e3f440eda7814e02a7ff22ca2ef"
+    },
+    {
+      "byte_size": 8334,
+      "path": "assets/variants/one_mg/partition/dn/linecode.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "3106693c869141e52de2ef4d2d7388bac0ae8f947852f07998b72aa82f2a0a7b"
+    },
+    {
+      "byte_size": 9774,
+      "path": "assets/variants/one_mg/partition/dn/load.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "ef11d64785bdcc6bbfb6ea78ca0ebdb6437d3f5f9a7425e0483cd58eab22b5cd"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/partition/dn/motor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/partition/dn/reactor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 4119,
+      "path": "assets/variants/one_mg/partition/dn/shunt.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "332ba4a729ac17ba8588dc3003aeefc1a1a545b796d38a992ffaf9c6442cf3d1"
+    },
+    {
+      "byte_size": 720,
+      "path": "assets/variants/one_mg/partition/dn/spectrum.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3"
+    },
+    {
+      "byte_size": 1258,
+      "path": "assets/variants/one_mg/partition/dn/switch.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a"
+    },
+    {
+      "byte_size": 21598,
+      "path": "assets/variants/one_mg/partition/dn/transformer.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d49abc768da8b449b2c667acf0af4def3c3d499cbc379d76329caed4fea32a57"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/partition/dn/transformer_impedance.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 1204,
+      "path": "assets/variants/one_mg/partition/dn/transformer_winding.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec"
+    },
+    {
+      "byte_size": 6520,
+      "path": "assets/variants/one_mg/partition/dn/voltage_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "a0060e7a025b78505f106b900033b072a684290951bf2f1fa9c23f6cbadd6244"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/partition/dn/xy_curve.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 2914,
+      "path": "assets/variants/one_mg/partition/mg1/bus.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "bd8d49fa412d0de0c8d9bd94390228cff937a442350eeeb0d1f41d7e93ffdacc"
+    },
+    {
+      "byte_size": 1200,
+      "path": "assets/variants/one_mg/partition/mg1/capacitor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac"
+    },
+    {
+      "byte_size": 5527,
+      "path": "assets/variants/one_mg/partition/mg1/control_profile.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5a306334ff26a0461eb2ad6e3f70ea9c0bc74d90c77e00f428ce1668178aa98e"
+    },
+    {
+      "byte_size": 3995,
+      "path": "assets/variants/one_mg/partition/mg1/current_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d76ace1622c3fe781d1900f98f5b1ec69297deb0618f434f2fb95457dfdbe03c"
+    },
+    {
+      "byte_size": 2869,
+      "path": "assets/variants/one_mg/partition/mg1/generator.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1d2ee42c8d3378143a9cc332647a2b4b44d5be9cc73b7776b26285ae3c091d14"
+    },
+    {
+      "byte_size": 5634,
+      "path": "assets/variants/one_mg/partition/mg1/ibr.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "59cc9d073fb26892215d42259187928abadc946811f3d85a54aafa0f93fff121"
+    },
+    {
+      "byte_size": 6726,
+      "path": "assets/variants/one_mg/partition/mg1/line.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "4c66bfe11179cc65d58a348e40d2176bd1054e7e9e7c937b941831720ed05d99"
+    },
+    {
+      "byte_size": 8509,
+      "path": "assets/variants/one_mg/partition/mg1/linecode.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "f98af151e2c28a68220b89ea30651270ec55ca4f628fb0ec6a1c3cd210b9f254"
+    },
+    {
+      "byte_size": 9205,
+      "path": "assets/variants/one_mg/partition/mg1/load.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "75488931bcc6336b59f558606cd242de87f7aa35387fde2b4c24b05ca441d517"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/partition/mg1/motor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/partition/mg1/reactor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 4124,
+      "path": "assets/variants/one_mg/partition/mg1/shunt.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "ad68003418754aacfc1a873343d29fa240123ebd2438fa31b620a8804cae8093"
+    },
+    {
+      "byte_size": 720,
+      "path": "assets/variants/one_mg/partition/mg1/spectrum.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3"
+    },
+    {
+      "byte_size": 1258,
+      "path": "assets/variants/one_mg/partition/mg1/switch.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a"
+    },
+    {
+      "byte_size": 21079,
+      "path": "assets/variants/one_mg/partition/mg1/transformer.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "41bd73a5d289c0e4a88645f9d91ba0043fc2a000995d9e09d68d9e475fb77077"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/partition/mg1/transformer_impedance.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 1204,
+      "path": "assets/variants/one_mg/partition/mg1/transformer_winding.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec"
+    },
+    {
+      "byte_size": 2189,
+      "path": "assets/variants/one_mg/partition/mg1/voltage_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "7d50754ec8d5851060b41839135a61fac62da5a301cfd76418d41a5ea7901c67"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/one_mg/partition/mg1/xy_curve.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 3375,
+      "path": "assets/variants/three_mg/monolithic/bus.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "a9fa3e439432d786cf55393cbd208657f2ffa0d5f16484c3f5e4623e3a7e2caf"
+    },
+    {
+      "byte_size": 1200,
+      "path": "assets/variants/three_mg/monolithic/capacitor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac"
+    },
+    {
+      "byte_size": 5527,
+      "path": "assets/variants/three_mg/monolithic/control_profile.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5a306334ff26a0461eb2ad6e3f70ea9c0bc74d90c77e00f428ce1668178aa98e"
+    },
+    {
+      "byte_size": 4110,
+      "path": "assets/variants/three_mg/monolithic/current_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "6b56706f6de83f8fd22131ff3730d3a741feade1c61c06fb50578ea6b39e22f9"
+    },
+    {
+      "byte_size": 2869,
+      "path": "assets/variants/three_mg/monolithic/generator.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1d2ee42c8d3378143a9cc332647a2b4b44d5be9cc73b7776b26285ae3c091d14"
+    },
+    {
+      "byte_size": 5634,
+      "path": "assets/variants/three_mg/monolithic/ibr.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "59cc9d073fb26892215d42259187928abadc946811f3d85a54aafa0f93fff121"
+    },
+    {
+      "byte_size": 7851,
+      "path": "assets/variants/three_mg/monolithic/line.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1490336e1bc19d530f46fd9f3af302eab3e2cee7674a638aa319bba32f4de9ab"
+    },
+    {
+      "byte_size": 9349,
+      "path": "assets/variants/three_mg/monolithic/linecode.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "9f2c4cfb365029cf7928616d0f0df50e7a8efb5a16b08d34931bf629a86fa21c"
+    },
+    {
+      "byte_size": 10266,
+      "path": "assets/variants/three_mg/monolithic/load.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "0c4bb08c7c0a6a8b38fc74061e7cb20aae49a4e24468f71e44358fff54dc2f19"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/monolithic/motor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/monolithic/reactor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 4395,
+      "path": "assets/variants/three_mg/monolithic/shunt.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "e48ebe11a8fddbb6393d09e696556d2c7b6250f646b6cd5dfd3b6b6d3ace8d3a"
+    },
+    {
+      "byte_size": 720,
+      "path": "assets/variants/three_mg/monolithic/spectrum.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3"
+    },
+    {
+      "byte_size": 1258,
+      "path": "assets/variants/three_mg/monolithic/switch.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a"
+    },
+    {
+      "byte_size": 22107,
+      "path": "assets/variants/three_mg/monolithic/transformer.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "c57ba886ba9767a9057001716adb989868d08e3020fc54aa9b62a941d39e9f61"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/monolithic/transformer_impedance.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 1204,
+      "path": "assets/variants/three_mg/monolithic/transformer_winding.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec"
+    },
+    {
+      "byte_size": 6520,
+      "path": "assets/variants/three_mg/monolithic/voltage_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "a0060e7a025b78505f106b900033b072a684290951bf2f1fa9c23f6cbadd6244"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/monolithic/xy_curve.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 3152,
+      "path": "assets/variants/three_mg/partition/dn/bus.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "9036056512a98515dd8939281b7e123a384a7281e7b25851274c24388457ee95"
+    },
+    {
+      "byte_size": 1200,
+      "path": "assets/variants/three_mg/partition/dn/capacitor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac"
+    },
+    {
+      "byte_size": 5527,
+      "path": "assets/variants/three_mg/partition/dn/control_profile.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5a306334ff26a0461eb2ad6e3f70ea9c0bc74d90c77e00f428ce1668178aa98e"
+    },
+    {
+      "byte_size": 1423,
+      "path": "assets/variants/three_mg/partition/dn/current_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "fff0674788363dc69692437fa0484ac777b11e219c863891ac0908f92c307953"
+    },
+    {
+      "byte_size": 2869,
+      "path": "assets/variants/three_mg/partition/dn/generator.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1d2ee42c8d3378143a9cc332647a2b4b44d5be9cc73b7776b26285ae3c091d14"
+    },
+    {
+      "byte_size": 5634,
+      "path": "assets/variants/three_mg/partition/dn/ibr.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "59cc9d073fb26892215d42259187928abadc946811f3d85a54aafa0f93fff121"
+    },
+    {
+      "byte_size": 7036,
+      "path": "assets/variants/three_mg/partition/dn/line.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "2bfcac680b709384f810fe86d26e20ddad732e3f440eda7814e02a7ff22ca2ef"
+    },
+    {
+      "byte_size": 8334,
+      "path": "assets/variants/three_mg/partition/dn/linecode.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "3106693c869141e52de2ef4d2d7388bac0ae8f947852f07998b72aa82f2a0a7b"
+    },
+    {
+      "byte_size": 9774,
+      "path": "assets/variants/three_mg/partition/dn/load.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "ef11d64785bdcc6bbfb6ea78ca0ebdb6437d3f5f9a7425e0483cd58eab22b5cd"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/dn/motor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/dn/reactor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 4119,
+      "path": "assets/variants/three_mg/partition/dn/shunt.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "332ba4a729ac17ba8588dc3003aeefc1a1a545b796d38a992ffaf9c6442cf3d1"
+    },
+    {
+      "byte_size": 720,
+      "path": "assets/variants/three_mg/partition/dn/spectrum.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3"
+    },
+    {
+      "byte_size": 1258,
+      "path": "assets/variants/three_mg/partition/dn/switch.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a"
+    },
+    {
+      "byte_size": 21598,
+      "path": "assets/variants/three_mg/partition/dn/transformer.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d49abc768da8b449b2c667acf0af4def3c3d499cbc379d76329caed4fea32a57"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/dn/transformer_impedance.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 1204,
+      "path": "assets/variants/three_mg/partition/dn/transformer_winding.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec"
+    },
+    {
+      "byte_size": 6520,
+      "path": "assets/variants/three_mg/partition/dn/voltage_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "a0060e7a025b78505f106b900033b072a684290951bf2f1fa9c23f6cbadd6244"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/dn/xy_curve.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 2914,
+      "path": "assets/variants/three_mg/partition/mg1/bus.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "bd8d49fa412d0de0c8d9bd94390228cff937a442350eeeb0d1f41d7e93ffdacc"
+    },
+    {
+      "byte_size": 1200,
+      "path": "assets/variants/three_mg/partition/mg1/capacitor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac"
+    },
+    {
+      "byte_size": 5527,
+      "path": "assets/variants/three_mg/partition/mg1/control_profile.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5a306334ff26a0461eb2ad6e3f70ea9c0bc74d90c77e00f428ce1668178aa98e"
+    },
+    {
+      "byte_size": 3995,
+      "path": "assets/variants/three_mg/partition/mg1/current_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d76ace1622c3fe781d1900f98f5b1ec69297deb0618f434f2fb95457dfdbe03c"
+    },
+    {
+      "byte_size": 2869,
+      "path": "assets/variants/three_mg/partition/mg1/generator.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1d2ee42c8d3378143a9cc332647a2b4b44d5be9cc73b7776b26285ae3c091d14"
+    },
+    {
+      "byte_size": 5634,
+      "path": "assets/variants/three_mg/partition/mg1/ibr.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "59cc9d073fb26892215d42259187928abadc946811f3d85a54aafa0f93fff121"
+    },
+    {
+      "byte_size": 6726,
+      "path": "assets/variants/three_mg/partition/mg1/line.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "4c66bfe11179cc65d58a348e40d2176bd1054e7e9e7c937b941831720ed05d99"
+    },
+    {
+      "byte_size": 8509,
+      "path": "assets/variants/three_mg/partition/mg1/linecode.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "f98af151e2c28a68220b89ea30651270ec55ca4f628fb0ec6a1c3cd210b9f254"
+    },
+    {
+      "byte_size": 9205,
+      "path": "assets/variants/three_mg/partition/mg1/load.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "75488931bcc6336b59f558606cd242de87f7aa35387fde2b4c24b05ca441d517"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg1/motor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg1/reactor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 4124,
+      "path": "assets/variants/three_mg/partition/mg1/shunt.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "ad68003418754aacfc1a873343d29fa240123ebd2438fa31b620a8804cae8093"
+    },
+    {
+      "byte_size": 720,
+      "path": "assets/variants/three_mg/partition/mg1/spectrum.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3"
+    },
+    {
+      "byte_size": 1258,
+      "path": "assets/variants/three_mg/partition/mg1/switch.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a"
+    },
+    {
+      "byte_size": 21079,
+      "path": "assets/variants/three_mg/partition/mg1/transformer.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "41bd73a5d289c0e4a88645f9d91ba0043fc2a000995d9e09d68d9e475fb77077"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg1/transformer_impedance.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 1204,
+      "path": "assets/variants/three_mg/partition/mg1/transformer_winding.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec"
+    },
+    {
+      "byte_size": 2189,
+      "path": "assets/variants/three_mg/partition/mg1/voltage_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "7d50754ec8d5851060b41839135a61fac62da5a301cfd76418d41a5ea7901c67"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg1/xy_curve.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 2914,
+      "path": "assets/variants/three_mg/partition/mg2/bus.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1d2fa657939026c2644ece6b52384a1c4f7848fd85ce30f40753f9e30e6820f6"
+    },
+    {
+      "byte_size": 1200,
+      "path": "assets/variants/three_mg/partition/mg2/capacitor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac"
+    },
+    {
+      "byte_size": 5527,
+      "path": "assets/variants/three_mg/partition/mg2/control_profile.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5a306334ff26a0461eb2ad6e3f70ea9c0bc74d90c77e00f428ce1668178aa98e"
+    },
+    {
+      "byte_size": 3995,
+      "path": "assets/variants/three_mg/partition/mg2/current_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "95e183aabb775136fda2379af28976af40086040b1834671a0f23222a5e82b32"
+    },
+    {
+      "byte_size": 2869,
+      "path": "assets/variants/three_mg/partition/mg2/generator.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1d2ee42c8d3378143a9cc332647a2b4b44d5be9cc73b7776b26285ae3c091d14"
+    },
+    {
+      "byte_size": 5634,
+      "path": "assets/variants/three_mg/partition/mg2/ibr.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "59cc9d073fb26892215d42259187928abadc946811f3d85a54aafa0f93fff121"
+    },
+    {
+      "byte_size": 6726,
+      "path": "assets/variants/three_mg/partition/mg2/line.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "85df6ae16393913a0f7abafd831a7ae953e83f0f67b58ba7affd41b625650050"
+    },
+    {
+      "byte_size": 8509,
+      "path": "assets/variants/three_mg/partition/mg2/linecode.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "cb98f85d45a7ee9c5c5bd6cee60f260a0267b3e3c9a88af774c76ebb65d60b5b"
+    },
+    {
+      "byte_size": 9210,
+      "path": "assets/variants/three_mg/partition/mg2/load.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "a8ea315ae0ea8cb258ce8a6f67e004ccd76c7b9af3cad016160570ea2cc22ad9"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg2/motor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg2/reactor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 4124,
+      "path": "assets/variants/three_mg/partition/mg2/shunt.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "b898c5235e070371130e840e002b1dc616ae6aeeb4e3e7c7afca949754e0e5d8"
+    },
+    {
+      "byte_size": 720,
+      "path": "assets/variants/three_mg/partition/mg2/spectrum.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3"
+    },
+    {
+      "byte_size": 1258,
+      "path": "assets/variants/three_mg/partition/mg2/switch.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a"
+    },
+    {
+      "byte_size": 21079,
+      "path": "assets/variants/three_mg/partition/mg2/transformer.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "3101c3e2fc5a15dfbe0dafd07a58f99f23a789c1e58bc10cb8a5def223d3442b"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg2/transformer_impedance.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 1204,
+      "path": "assets/variants/three_mg/partition/mg2/transformer_winding.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec"
+    },
+    {
+      "byte_size": 2189,
+      "path": "assets/variants/three_mg/partition/mg2/voltage_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "7d50754ec8d5851060b41839135a61fac62da5a301cfd76418d41a5ea7901c67"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg2/xy_curve.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 2914,
+      "path": "assets/variants/three_mg/partition/mg3/bus.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "ebe5e281fd4eb0f0cdc72fae6c4b308ca3412a7febd438797db446b745dd8762"
+    },
+    {
+      "byte_size": 1200,
+      "path": "assets/variants/three_mg/partition/mg3/capacitor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac"
+    },
+    {
+      "byte_size": 5527,
+      "path": "assets/variants/three_mg/partition/mg3/control_profile.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5a306334ff26a0461eb2ad6e3f70ea9c0bc74d90c77e00f428ce1668178aa98e"
+    },
+    {
+      "byte_size": 3995,
+      "path": "assets/variants/three_mg/partition/mg3/current_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "87cebd8ce05ff202b8c7801bcc26fa88f0dd7e3549b7342f2240c92995939ae9"
+    },
+    {
+      "byte_size": 2869,
+      "path": "assets/variants/three_mg/partition/mg3/generator.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "1d2ee42c8d3378143a9cc332647a2b4b44d5be9cc73b7776b26285ae3c091d14"
+    },
+    {
+      "byte_size": 5634,
+      "path": "assets/variants/three_mg/partition/mg3/ibr.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "59cc9d073fb26892215d42259187928abadc946811f3d85a54aafa0f93fff121"
+    },
+    {
+      "byte_size": 6726,
+      "path": "assets/variants/three_mg/partition/mg3/line.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "23e465d6c6a11b67ae8ff9391b9978a0539fe40068539941e0d91f71433a17c3"
+    },
+    {
+      "byte_size": 8509,
+      "path": "assets/variants/three_mg/partition/mg3/linecode.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "3f12e6e521245d0f84f79acaa38c70bc7aa99c3ad73557f7083ecc3c340f6671"
+    },
+    {
+      "byte_size": 9205,
+      "path": "assets/variants/three_mg/partition/mg3/load.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "2cf0ae49dad7653dba4dd296f9aab661ba5c207fc91eb590cfb5e0d346220797"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg3/motor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg3/reactor.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 4124,
+      "path": "assets/variants/three_mg/partition/mg3/shunt.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "47ca8d0427de74849434f3bce9e0bc8b18565481f45c8678752df6dc3f1f2806"
+    },
+    {
+      "byte_size": 720,
+      "path": "assets/variants/three_mg/partition/mg3/spectrum.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3"
+    },
+    {
+      "byte_size": 1258,
+      "path": "assets/variants/three_mg/partition/mg3/switch.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a"
+    },
+    {
+      "byte_size": 21079,
+      "path": "assets/variants/three_mg/partition/mg3/transformer.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "900ad1260afdfdd80199d6a19b3016d5faf1899851a009388f47e91dbbc42c4b"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg3/transformer_impedance.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 1204,
+      "path": "assets/variants/three_mg/partition/mg3/transformer_winding.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec"
+    },
+    {
+      "byte_size": 2189,
+      "path": "assets/variants/three_mg/partition/mg3/voltage_source.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "7d50754ec8d5851060b41839135a61fac62da5a301cfd76418d41a5ea7901c67"
+    },
+    {
+      "byte_size": 135,
+      "path": "assets/variants/three_mg/partition/mg3/xy_curve.parquet",
+      "purpose": "data",
+      "schema": null,
+      "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
+    },
+    {
+      "byte_size": 116985,
+      "path": "baseline/expected.json",
+      "purpose": "baseline",
+      "schema": null,
+      "sha256": "f5199f4e11165a313e81f194ceba696980d3d0c743fc44c99b705053f884e431"
+    },
+    {
+      "byte_size": 446,
+      "path": "case.toml",
+      "purpose": "case_config",
+      "schema": "psa-helics.case/1",
+      "sha256": "229b711b41094cf3b8476edccf37bddff9358fcdf27f78b42dfdb2d484f619b8"
+    },
+    {
+      "byte_size": 106,
+      "path": "configs/coordinator.toml",
+      "purpose": "config",
+      "schema": null,
+      "sha256": "2a6b34df499e4a35177c31e7212168787fd5cc7234e68fef63b1026b227fa179"
+    },
+    {
+      "byte_size": 106,
+      "path": "configs/qsts.toml",
+      "purpose": "config",
+      "schema": null,
+      "sha256": "2a6b34df499e4a35177c31e7212168787fd5cc7234e68fef63b1026b227fa179"
+    },
+    {
+      "byte_size": 106,
+      "path": "configs/recorder.toml",
+      "purpose": "config",
+      "schema": null,
+      "sha256": "2a6b34df499e4a35177c31e7212168787fd5cc7234e68fef63b1026b227fa179"
+    },
+    {
+      "byte_size": 19821,
+      "path": "provenance.json",
+      "purpose": "provenance",
+      "schema": null,
+      "sha256": "5ede1c6365f2abf5a5cc502bcd37e724069cda93921781eb15b8a350d33d023b"
+    }
+  ],
+  "platforms": [
+    "linux-x86_64"
+  ],
+  "required_capabilities": [
+    "qsts",
+    "native_helics",
+    "parquet"
+  ],
+  "schema_id": "psa-helics.case",
+  "schema_version": 1,
+  "study": "qsts"
+}
