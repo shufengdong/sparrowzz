@@ -5,6 +5,27 @@ PSA Rust API、示例和 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选�
 `strategy` DataFrame 中接入；不新增 `ds_*_aoe_strategy` 函数名。旧 33 参数调用保持
 原行为。
 
+## 扩展能力与验收状态
+
+以下按主仓库已提交基线 `7985031c1` 核对公开能力；实现修复落地不等同于已补齐功能验收。
+
+| 扩展项 | 已公开能力 | 验收边界 |
+|---|---|---|
+| 3.1 命令生命周期审计 | Rust `AoeStrategyReport.audits`、RSDss `strategy_audit` | 已有验收记录；stream 默认不保留跨时步审计 |
+| 3.2 原生结果投影流 | Rust projected stream，返回投影统计 | 已有验收记录；不表示 RSDss 门面已迁移到该流式路径 |
+| 3.3 多来源与所有权 | 多行策略表、`strategy_id`、跨策略写冲突校验 | 已有验收记录；点别名和模型 ID 在研究内唯一 |
+| 3.4 检查点生命周期 | 身份摘要、克隆、释放与整数毫秒回退 | 已有验收记录；仅进程内，不支持磁盘/跨进程序列化 |
+| 3.5 故障与轨迹组合 | 策略启用时可组合 `fault` 与 `execution_trace` | 已有验收记录；原生路径仍拒绝非空 fault 与轨迹组合 |
+| 3.6 STATIC/EVENT 门面 | `TIME`、`STATIC`、`EVENT` | 已有验收记录；`OFF`、缺省和非法模式拒绝 |
+| 3.7 通用包、显式根、远程源 | 单一包 schema、本地/远程混合来源、加载收据 | 实现已落地，真实 HTTPS 等价性和部分安全合同仍待闭合 |
+
+`7985031c1` 已补入研究共享预算、全部声明预校验和 manifest 解析异常的 URL 脱敏；
+同步 DNS 解析尚无可中断的超时边界，真实 HTTPS 等价性也仍缺验收记录。前期缺口及
+历史证据见[扩展项评估](../../../psa/docs/plans/2026-12-01-psa-aoe-strategy-extensions-assessment.md)
+与[验收记录](../../../psa/docs/aoe_custom_strategy_acceptance.md)，其中基于 `a5b60c55d`
+记录的已修复问题应结合上述后续提交判断。文档更新或 catalog 完整性校验通过不能
+代替远程功能门禁。
+
 ## 当前可用入口
 
 AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的七列模型 CSV 与
@@ -16,17 +37,38 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 | `try_radial_pf_time_series_study_with_aoe_strategy_stream_from_tables` | 辐射状 stream + 组合 step 回调 |
 | `try_newton_raphson_pf_time_series_study_with_aoe_strategy_from_tables` | Newton study |
 | `try_newton_raphson_pf_time_series_study_with_aoe_strategy_stream_from_tables` | Newton stream |
-| `try_*_with_aoe_strategy_bundle_stream_from_tables` | 多模型文件 bundle stream |
-| `..._with_continuation` 同名入口 | 带 continuation 的续算 |
+| `try_*_with_aoe_strategy_bundle_from_tables` / `..._bundle_stream_from_tables` | 一份点表、多模型文件的 study / stream |
+| `try_*_with_aoe_strategy_group_from_tables` / `..._group_stream_from_tables` | 多份带身份策略包的 study / stream |
+| `try_*_with_aoe_strategy_group_options_from_tables` | 多来源策略与故障、执行轨迹组合 |
+| `try_*_with_aoe_strategy_projected_stream_from_tables` | 单模型策略与原生结果投影、统计 |
+| 单模型 study / stream / projected stream 的 `..._with_continuation` 变体 | 带检查点的进程内续算 |
 
 单文件输入为 `AoeStrategyInput { model_csv, points_csv }`；多模型文件使用
 `AoeStrategyBundleInput { model_csvs, points_csv }`，`model_csvs` 顺序即 manifest
 `models` 数组顺序。每个模型文件独立解析，AOE ID 跨文件必须唯一。
+多来源输入使用 `AoeStrategyNamedBundleInput { strategy_id, model_csvs, points_csv }`
+与 `AoeStrategyGroupInput { bundles }`；故障和轨迹选项使用
+`AoeStrategyStudyOptions { fault, execution_trace }`，组合结果为
+`AoeStrategyTracedStudyResult`。Rust API 接收已读取内容，不执行目录或 URL 加载。
 
 结果使用 feature-only 的 `AoeStrategyStudyResult` / `AoeStrategyStreamResult` /
 `AoeStrategyStepResult`，不改变既有 `TimeSeriesPowerFlowResult` 或
 `TimeSeriesStreamResult`。完整 API 合同见
 [`../../../psa/docs/plans/2026-11-29-psa-aoe-strategy-public-api-design.md`](../../../psa/docs/plans/2026-11-29-psa-aoe-strategy-public-api-design.md)。
+
+### 投影流与检查点
+
+projected stream 接收 `TimeSeriesResultProjection`，只裁剪原生结果，策略汇总仍是固定
+大小的 `AoeStrategySummary`，并返回 `TimeSeriesProjectionStats`。普通 stream 保留
+完整原生投影；RSDss 门面当前使用收集式 study 路径，不能据此推断其具备同样的内存保留边界。
+Rust stream 回调已交付的成功时步不会因后续时步失败而撤回；RSDss 门面在整次研究成功后
+才发布累积输出，失败时不交付成功前缀。
+
+`AoeStrategyContinuation::identity()` 提供兼容身份，其 `policy_version()` 和 `digest()`
+不包含当前可变状态；恢复时仍重新校验模型、绑定、求解配置与所有权。`release()` 幂等
+释放该句柄状态，`is_released()` 可查询释放状态；释放后 `clock_time_s()` 返回 `None`，
+恢复返回 `InvalidTime`。释放一个克隆不影响其他分支。
+回退参数仍遵守非负、整毫秒合同；身份摘要既不是可序列化检查点，也不能代替包来源收据。
 
 ## 调用根、strategy 表与最小示例
 
@@ -116,8 +158,7 @@ strategy = select(
 收据合同标识为 `psa.aoe.strategy.source.v1`；包字节身份、来源身份与运行时续算兼容
 身份分别比较，不能用 continuation 摘要代替 manifest 哈希。
 
-当前远程实现尚未完成真实 HTTPS 成功路径与本地包的等价性验收；研究共享预算、DNS
-总超时、全量声明预校验与异常 URL 脱敏仍有待闭合项，不能按纯单元测试视为全部验收通过。
+远程来源的未闭合项见上文扩展状态；示例 URL 只说明表结构，不表示该外部地址可用或已完成验收。
 
 ### 可运行案例
 
@@ -164,8 +205,8 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整 arity 为 34：
 
 - 33 参数：原有 QSTS；
-- 第 34 个 `strategy` DataFrame：可选策略输入，列为 `strategy_dir`、可选 `enabled`、
-  可选/多行时必需的 `strategy_id`；多行按表行顺序加载；
+- 第 34 个 `strategy` DataFrame：列为 `strategy_dir`、`strategy_url`、`strategy_root`、
+  `enabled`、`strategy_id`；每行只选择一种来源，本地行共享根，多行按表行顺序加载；
 - 策略包使用 `manifest.json`、`points`、有序 `models` 和可选 `case`；
 - `models` 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；
 - 启用策略时 `control_mode` 必须显式为 `TIME`、`STATIC` 或 `EVENT`；`OFF`、缺省和
@@ -176,6 +217,8 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
   与策略侧车同时返回，轨迹记录原生控制/保护动作，策略命令仍以 `strategy_audit` 为准；
 - `strategy_summary` / `strategy_step` / `strategy_audit` 只在策略启用且 `para.result`
   请求时出现。
+- `strategy_source` 同样按需请求，但无启用策略时返回具有固定列类型的空表，不报
+  `aoe_strategy_not_enabled`；它不与前三张运行时侧车混用启用条件。
 
 `strategy_audit` 是命令生命周期固定长表：
 `step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason,strategy_id`。
@@ -224,7 +267,8 @@ PLCC 使用异步 `Dispatcher`：常驻进程、量测驱动，支持事件超�
 - 所有声明路径必须是安全相对路径，不能是绝对路径、URI 或含 `..`；模型路径必须以
   `.csv` 结尾；
 - 不允许旧 `files` 映射、旧 schema 名称或未知字段；缺失文件报
-  `aoe_strategy_bundle_missing`，多余文件报 `aoe_strategy_manifest_invalid`。
+  `aoe_strategy_bundle_missing`，公共校验器的文件映射含未声明项时报
+  `aoe_strategy_manifest_invalid`。目录加载器只读取声明文件，不自动加载目录中的其他文件。
 
 旧 v1/v2 包均需改用上述 schema 与 `schema_version=1`，具体迁移区别为：
 

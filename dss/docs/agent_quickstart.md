@@ -115,12 +115,12 @@ monitor, energy_meter, fault, para
 该表零行表示不启用；非空时每行一个策略来源，本地行用 `strategy_dir`（非空安全相对
 目录）和可选的 `strategy_root`（缺省为进程当前工作目录），远程行用 `strategy_url`
 （HTTPS，需 `aoe-strategy-remote` + `PSA_AOE_ALLOW_REMOTE=1`）；每行只能选择一种来源。
-另有可选的 `enabled`（默认 `true`）和多行时必需的 `strategy_id`（非空唯一；单行可省略）。
+另有可选的 `enabled`（默认 `true`）和多行时必需的 `strategy_id`（非空唯一；单行可省略或为 null）。
 启用时还要求
 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`。非空 `fault` 和
 `execution_trace` 可以与策略同时使用；故障候选不可用时保护优先，策略命令以
 `strategy_audit` 为准，轨迹记录原生控制与保护动作。
-目录内的 `manifest.json` 使用单一 schema `psa.aoe.strategy.bundle`，按有序 `models`
+目录内的 `manifest.json` 使用单一 schema `psa.aoe.strategy.bundle` / `schema_version=1`，按有序 `models`
 加载多个模型文件，`case` 可选。多来源时点别名和 AOE 模型 ID 必须在整个研究内唯一，
 跨策略可写目标冲突以 `aoe_strategy_ownership_conflict` 拒绝。需要包身份时请求
 `strategy_source` 收据表；远程来源只输出脱敏 origin。
@@ -226,7 +226,8 @@ tensoreval --df --verbose --result-dir results path/to/case.rss
 - 不交换 `import_dss` 返回位置或完整网络参数位置。
 - 不省略 QSTS 的空子系统参数。
 - 不把 AOE `strategy` 表插到 `para` 之前；它只能是第 34 个参数。
-- 不在未启用策略时请求 `strategy_summary` 或 `strategy_step`。
+- 不在未启用策略时请求 `strategy_summary`、`strategy_step` 或 `strategy_audit`；
+  `strategy_source` 是例外，无启用策略时返回空表。
 - 不把 `import_dss` 当成 OpenDSS 命令解释器。
 - 不假设所有网络都能使用 Radial。
 - 不假设角度单位统一；静态 `bus_phase.v_ang` 为 rad，谐波角度为 degree。

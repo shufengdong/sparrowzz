@@ -362,16 +362,17 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 | `strategy_url` | `str` | 远程行必填 | HTTPS 包 URL；与 `strategy_dir` 互斥，拒绝 userinfo/query/fragment |
 | `strategy_root` | `str` | 否 | 本地行共享根；缺省为进程当前工作目录，远程行必须为 null |
 | `enabled` | `bool` | 否 | 默认 `true`；显式 null 或非 bool 拒绝 |
-| `strategy_id` | `str` | 多行时必填 | 非空且唯一；单行可省略，结果侧车写空字符串 |
+| `strategy_id` | `str` | 多行时必填 | 多行时非空且唯一；单行可省略或为 null，结果侧车写空字符串 |
 
 行数规则为 `zero_or_more`：
 
 - 零行表可以没有列，表示未启用策略；
-- 单行可省略 `strategy_id`，行为与旧版一致；
+- 单行可省略 `strategy_id` 或提供 null，结果侧车使用空身份；
 - 多行时每行一个来源，`strategy_id` 必须存在、非空且唯一；
 - 每行必须且只能提供 `strategy_dir` 或 `strategy_url`，未使用来源列可缺省或为 null；
-- 本地行要么全部省略 `strategy_root`，要么共享同一个非空根；远程行根必须为 null；
-- 未知列和显式 null 均拒绝；
+- 本地行要么全部不指定 `strategy_root`（列缺省或值均为 null），要么共享同一个非空根；
+  远程行根必须为 null，不能把“表中有根列”等同于该行指定了根；
+- 未知列拒绝；已选择的来源值和显式 `enabled` 不可为 null，其余 null 规则按对应列判断；
 - `enabled=false` 仍校验本表结构和路径字面值，但不读取策略目录、manifest、模型文件
   或网络；
 - 多来源要求点别名（大小写不敏感）和 AOE 模型 ID 在整个研究内唯一；不同策略可观测
@@ -401,6 +402,9 @@ schema `psa.aoe.strategy.bundle` / `schema_version=1`：
 `models` 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一；模型路径
 必须以 `.csv` 结尾且是安全相对路径。`case` 可选，只作为哈希校验和复现身份，不覆盖
 调用方的网络、`solution` 或 `para`。
+旧 v1/v2 schema 与 `files` 映射明确拒绝；v1 需转换映射，v2 可保留点表对象及模型数组
+并更新 schema/version，均需保留模型加载顺序。`schema_version` 与引擎 `policy_version`
+分别核对，不能互相替代。
 完整示例、SHA-256 重算和稳定错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)；
 `points.csv` 的列定义、kind/phase 取值和 `element` 前缀规则见该页的
 [points.csv](aoe_custom_strategy.md#points-csv) 小节。
@@ -835,6 +839,9 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 `strategy_index` 是原始零基行号，`source_kind` 为 `local`/`remote`，本地
 `source_locator` 是安全相对目录，远程只输出脱敏 origin。无启用策略时仍返回相同列类型
 的零行表；不请求时不产生额外读取或收据输出。
+其合同标识为 `psa.aoe.strategy.source.v1`；manifest 原始字节、来源位置和运行时续算
+兼容身份分别记录，不能用续算摘要代替 manifest 哈希。`strategy_step` 与
+`strategy_audit` 的 `strategy_id` 追加在尾列，旧单来源为空字符串。
 
 `execution_trace` 不是逐时步电气结果，不追加 `time/load_multiplier/generation_multiplier`；
 它可以与 AOE 策略侧车同时请求。轨迹记录原生控制、保护、量测和求解动作，策略设点与
@@ -842,6 +849,10 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 它的固定 30 列登记在机器目录的 `result_frames.execution_trace`。其中 `causes,state_before,
 state_after,profile_causes,controller_solve_causes` 是 JSON 字符串。执行计划为该表追加
 `epoch_index,solve_event_sequence`。
+
+机器目录已知差异：`study_facades.json` 的 QSTS `conditional_unavailable` 仍把非空
+`fault` 与 `execution_trace` 无条件互斥，尚未表达启用策略时的例外；实际策略路径允许
+组合，仅原生路径拒绝。该条件合同尚未核销，不能把目录结构校验通过当作此条件已同步。
 
 RSDss 当前没有运行期“查询 schema”的函数。`cols(...)` 是选择器，不会返回列名；脚本
 生成器必须在执行前依据本参考和机器目录选择列。结果对照时，`bus_phase` 的稳定键为

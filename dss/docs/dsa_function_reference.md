@@ -199,8 +199,9 @@ reliability, meter_zone, meter_phase_voltage, meter_save, load_duration,
 execution_trace
 ```
 
-启用第 34 个 AOE 策略表时，还可以请求 `strategy_summary` 和 `strategy_step`；它们不属于
-原生逐时步结果，见本节末尾的 AOE 策略参数说明。
+启用第 34 个 AOE 策略表时，还可以请求 `strategy_summary`、`strategy_step` 和
+`strategy_audit`；另有按需请求的 `strategy_source` 加载收据，无启用策略时为空表。
+这四张表不属于原生逐时步结果，见本节末尾的 AOE 策略参数说明。
 
 逐时步结果自动追加 `time`、`load_multiplier` 和 `generation_multiplier` 三列。
 

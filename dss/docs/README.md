@@ -12,7 +12,8 @@
 4. [RSDss 函数参考](rsdss_function_reference.md)：DataFrame 变换函数。
 5. [DSA 函数参考](dsa_function_reference.md)：`import_*` 与全部 `ds_*` 入口。
 6. [AOE 自定义控制策略](aoe_custom_strategy.md)：说明 PSA Rust API、示例以及
-   `ds_radial_qsts`/`ds_newton_raphson_qsts` 的可选第 34 个 `strategy` 输入。
+   `ds_radial_qsts`/`ds_newton_raphson_qsts` 的可选第 34 个 `strategy` 输入，涵盖命令审计、
+   投影流、多来源所有权、检查点、故障/轨迹组合、运行模式与远程来源的验收边界。
 7. [DataFrame schema 参考](dataframe_schema_reference.md)：输入表的列、类型和单位。
 8. [OpenDSS 兼容矩阵](opendss_compatibility_matrix.md)：对象、命令和分析模式的对应关系。
 9. [仿真配方](simulation_recipes.md)：按任务组织的可执行脚本模板。
@@ -54,10 +55,11 @@ DataFrame 别名。受管入口中禁止出现 DSS 路径、`source_root` 或 `i
 一个可运行案例。不能根据 OpenDSS 属性名推测 RSS 列名，也不能根据 PSA 内部结构推测
 RSDss 已公开相同入口。
 
-文档发布流程会运行目录一致性检查，核对三个 JSON 的版本和内部引用、完整网络顺序、全部
+文档发布流程会运行目录一致性检查，核对四个 JSON 的版本和内部引用、完整网络顺序、全部
 DataFrame 研究门面、Rust `*_RESULT_NAMES` 常量与 catalog 结果列表、QSTS 状态、计量和轨迹
-构造器的固定列，以及 Markdown 本地链接；潮流的 11 张详细结果表也直接与 PSA DataFrame
-构造器核对。它不会替代 Rust 编译和仿真案例测试。
+构造器及四张策略结果表的固定列，以及 Markdown 本地链接；潮流的 11 张详细结果表也
+直接与 PSA DataFrame 构造器核对。它不会替代 Rust 编译和仿真案例测试；QSTS 的
+fault/trace 条件合同仍有[已知差异](catalog/README.md#aoe-策略合同与已知边界)，不能据此宣称全部语义已同步。
 
 ## 已验证案例
 

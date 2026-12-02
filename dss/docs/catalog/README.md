@@ -3,7 +3,7 @@
 本目录是 `tensoreval --df` DataFrame 研究门面的发布合同。调用方必须从同一版本同时读取：
 
 - `functions.json`（schema version 2）：函数分派名、arity、规范参数组和结果名；
-  `conditional_results` 列出只在特定输入条件下可请求的结果（当前为 QSTS AOE 策略侧车），
+  `conditional_results` 列出需按各自条件请求的结果（当前为 QSTS AOE 策略侧车及加载收据），
   它们与原生 `*_RESULT_NAMES` 分离，但仍出现在 `results` 和门面的结果列表中；
 - `study_facades.json`（schema version 1）：逐门面的参数位置、`inputKind`、`schemaRef`、结果映射和结果选择约束；
 - `dataframes.json`（schema version 4）：输入、Struct 和结果 DataFrame 的完整执行 schema；version 4 正式发布机器规则联合类型，并规定只有 Struct 列可以声明 `card`。
@@ -100,6 +100,28 @@ bundle manifest schema v2 的 `projection` 包含 `source_function`、`profile`�
 10 个 dynamic、9 个 static radial、7 个 study sequence、4 个 Newton static 和 1 个 fault；
 harmonic profile 当前没有发布案例。AutoAdd/RelCalc 的新 bundle
 会发布 `disabled` profile 与 `TENSOREVAL.RSS.BUNDLE.PROJECTION_UNAVAILABLE`，不会生成近似研究。
+
+## AOE 策略合同与已知边界
+
+两种 QSTS 门面的完整 arity 为 34，兼容旧 33 参数调用；第 34 位引用 `frames.strategy`，
+输入类别为 `data`。来源列为 `strategy_dir` / `strategy_url`，本地共享根为 `strategy_root`，
+另有 `enabled` 和 `strategy_id`。未使用的来源列和远程行的根允许为 null；单行 ID 也
+允许为 null，多行 ID 仍须非空且唯一。输入列可空不等于任意来源组合均合法。
+
+四张策略结果引用 `qsts_outputs.strategy_summary`、`strategy_step`、`strategy_audit`
+与 `strategy_source`，都在显式请求时交付。前三张要求策略启用；加载收据不要求有启用
+策略，无启用策略时返回保留类型的空表。四张表都与 Rust 构造器校验列顺序，审计和
+收据各有列顺序漂移的拒绝测试；收据合同标识为 `psa.aoe.strategy.source.v1`。
+
+AOE 包使用单独的 manifest 格式 `psa.aoe.strategy.bundle` / `schema_version=1`，与
+本目录 JSON 的 schema version、rssbundle manifest v2 不是同一种版本。旧 AOE v1/v2
+需要[显式迁移](../aoe_custom_strategy.md#策略包格式)，不能作为当前格式直接读取。
+
+已知未闭合项：两种 QSTS 的 `conditional_unavailable` 仍把非空 `fault` 与
+`execution_trace` 无条件互斥，实际只有无启用策略的原生路径拒绝，启用策略时允许组合。
+现有单输入 `nonEmpty` 条件尚未表达该例外，需要补齐正式条件合同及消费方支持；展示
+字段中的说明不能代替执行合同，不能据此生成该组合的完整输入校验器。
+远程 HTTPS 成功路径等价性和完整严格静态门禁也应与 catalog 结构检查分别验收。
 
 ## 执行合同与展示字段
 

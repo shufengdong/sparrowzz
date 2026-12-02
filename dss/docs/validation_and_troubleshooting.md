@@ -192,21 +192,28 @@ element/terminal/phase 稳定键，不能按行号比较。
 
 ### AOE 策略启用失败
 
-先确认第 34 个 `strategy` 表的行数和列：零行表示不启用；非空时每行一个目录，只允许
-`strategy_dir`、`enabled`、`strategy_id` 三列，`strategy_dir` 必须是非空、相对调用根
-的安全目录。单行可省略 `strategy_id`；多行时 `strategy_id` 必须非空且唯一。
-`enabled=false` 仍校验表结构，但不会读取目录或策略包。多目录还要求点别名和 AOE 模型
-ID 在整个研究内唯一。
+先确认第 34 个 `strategy` 表的行数和列：零行表示不启用；非空时每行选择一个来源，允许
+`strategy_dir`、`strategy_url`、`strategy_root`、`enabled`、`strategy_id` 五列。本地行
+必须有非空安全相对 `strategy_dir`，本地行要么全部不指定根，要么共享同一个非空
+`strategy_root`；无显式根时相对进程当前工作目录，不相对 `.rss` 文件目录。
+远程行使用 HTTPS `strategy_url`，`strategy_dir` 与 `strategy_root` 为 null；未使用的
+来源列可以缺省或为 null，不能用空字符串代替。单行 ID 可省略或为 null；多行 ID 必须
+非空且唯一。`enabled=false` 仍校验表结构与路径字面值，但不会读取文件或发起网络请求。
+多来源还要求点别名和 AOE 模型 ID 在整个研究内唯一，可写物理目标不能跨策略重复声明。
+
+远程行还需构建启用 `aoe-strategy-remote` 并设置 `PSA_AOE_ALLOW_REMOTE=1`；本地行
+不要求远程门禁。包必须使用 `psa.aoe.strategy.bundle` / `schema_version=1`，旧 v1/v2
+不能直接加载。迁移步骤及当前远程验收边界见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 
 常见错误与处理：
 
 | 错误族 | 原因 | 处理 |
 |---|---|---|
 | `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
-| `aoe_strategy_not_enabled` | 未启用策略却请求了 `strategy_summary`/`strategy_step` | 去掉侧车结果，或追加启用的第 34 个策略表 |
+| `aoe_strategy_not_enabled` | 未启用策略却请求了 `strategy_summary`/`strategy_step`/`strategy_audit` | 去掉运行时侧车，或追加启用的第 34 个策略表；`strategy_source` 无启用策略时为空表 |
 | `aoe_strategy_unsupported_mode` | `solution.control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
 | `aoe_strategy_unsupported_combination` | 启用策略却走全量落地缓冲路径 | 使用支持的流式/收集式门面路径 |
-| `aoe_strategy_path_invalid` | `strategy_dir` 或声明路径不是调用根内的安全相对路径 | 去掉绝对路径、URI 和 `..`；确认符号链接不越界 |
+| `aoe_strategy_path_invalid` | 本地目录或声明路径越界，或显式根非法 | `strategy_root` 可为存在的绝对目录；`strategy_dir` 和声明文件仍须安全相对路径，符号链接不能越界 |
 | `aoe_strategy_bundle_missing` | 策略目录、manifest 或声明文件缺失 | 按 manifest 声明补齐文件 |
 | `aoe_strategy_hash_mismatch` | 文件 SHA-256 与 manifest 声明不符 | 重算并更新声明，不要跳过校验 |
 | `aoe_strategy_manifest_invalid` | schema、`schema_version`、`policy_version`、字段或声明不合法 | 按单一 `psa.aoe.strategy.bundle` 结构修正 |
@@ -222,9 +229,15 @@ ID 在整个研究内唯一。
 | `aoe_strategy_evaluation_failed` | 策略表达式或扫描运行失败 | 按位置、时步和候选版本信息检查模型 |
 | `native_time_series_failure` | 原生 QSTS 失败 | 按原生后端诊断处理，不归因于策略 |
 
+排查复现身份时请求 `strategy_source`，比较实际 manifest 哈希和来源位置摘要；
+`strategy_summary` 的扫描次数及 continuation 的兼容摘要不能代替包身份。排查实际命令
+是否应用、取消或保持时查看 `strategy_audit`；原生控制和保护动作查看 `execution_trace`。
+启用策略时 `fault` 与轨迹可以组合，未启用策略的原生 QSTS 路径仍拒绝该组合。
+
 当前只有单一 schema `psa.aoe.strategy.bundle`：`points`/可选 `case` 对象和有序
 `models` 数组，`schema_version` 必须为 1，旧 `files` 映射不再接受。
-`models` 顺序就是模型文件加载顺序，AOE ID 跨文件必须唯一，且目录中不能混入未声明文件。
+`models` 顺序就是模型文件加载顺序，AOE ID 跨文件必须唯一。目录加载器只读取声明文件，
+不会自动扫描或加载其他文件；调用公共包校验器时，显式传入的文件映射不能包含未声明项。
 错误必须按稳定文本和 manifest 字段定位，不要通过跳过哈希或改写文件来“修复”。
 
 ### 谐波很慢

@@ -207,8 +207,10 @@ monitor, energy_meter, fault, para
 单一 manifest 和侧车结果见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 
 `strategy_summary` 返回一行 `scan_count,skipped_count`；`strategy_step` 返回带
-`row_kind=model|event|action` 的固定长表。两者都必须在 `para.result` 中显式请求，
-且只在第 34 个策略表启用时可用。
+`row_kind=model|event|action` 的固定长表；`strategy_audit` 给出命令的请求、挂起、应用
+和取消等生命周期。三者都必须在 `para.result` 中显式请求，且只在策略启用时可用。
+需要核对包版本时另请求 `strategy_source`；无启用策略时该收据为空表。多来源的
+`strategy_step` / `strategy_audit` 通过尾列 `strategy_id` 定位来源，不能仅按时步号去重。
 
 带保护的研究建议同时请求：
 
