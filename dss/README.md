@@ -252,7 +252,7 @@ DataFrame 加载策略包；完整格式、调用根和错误族见
 |---|---|
 | [`aoe_low_voltage_cap_qsts.rss`](aoe_low_voltage_cap_qsts.rss) | TIME QSTS + 第 34 个策略表 |
 | [`models/aoe_low_voltage_cap/two_bus.dss`](models/aoe_low_voltage_cap/two_bus.dss) | 230 V 单相两母线模型 |
-| [`strategies/low_voltage_cap/`](strategies/low_voltage_cap/) | v1 策略包 |
+| [`strategies/low_voltage_cap/`](strategies/low_voltage_cap/) | 策略包 |
 
 需要带 `aoe-strategy` 的构建（`--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy`）：
 
@@ -279,7 +279,7 @@ tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
 |---|---|
 | [`aoe_switch_control_qsts.rss`](aoe_switch_control_qsts.rss) | TIME QSTS + 第 34 个策略表 |
 | [`models/aoe_switch_control/two_bus.dss`](models/aoe_switch_control/two_bus.dss) | 含并联辅助支路和开关 `sw1` 的模型 |
-| [`strategies/switch_control/`](strategies/switch_control/) | v1 策略包（写目标 `Switch.sw1`） |
+| [`strategies/switch_control/`](strategies/switch_control/) | 策略包（写目标 `Switch.sw1`） |
 
 需要 MUMPS 后端（`--no-default-features --features tensoreval-cli,with_dsa_mumps,aoe-strategy`）：
 
