@@ -580,6 +580,20 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         self.write("dataframes.json", catalog)
         self.assert_invalid("base_schema.*<catalogSection>.<schemaName>")
 
+    def test_rejects_strategy_audit_column_order_drift(self):
+        catalog = self.read("dataframes.json")
+        columns = catalog["qsts_outputs"]["strategy_audit"]["contract"]["columns"]
+        columns[0], columns[1] = columns[1], columns[0]
+        self.write("dataframes.json", catalog)
+        self.assert_invalid("strategy_audit columns differ from strategy_audit_frame")
+
+    def test_rejects_strategy_source_column_order_drift(self):
+        catalog = self.read("dataframes.json")
+        columns = catalog["qsts_outputs"]["strategy_source"]["contract"]["columns"]
+        columns[0], columns[1] = columns[1], columns[0]
+        self.write("dataframes.json", catalog)
+        self.assert_invalid("strategy_source columns differ from strategy_source_frame")
+
     def test_rejects_constraint_with_missing_required_field(self):
         catalog = self.read("study_facades.json")
         constraint = self.constraint(self.facade(catalog, "ds_radial_pf"), "ordered_unique_selection")

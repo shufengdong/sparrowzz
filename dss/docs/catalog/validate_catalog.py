@@ -122,6 +122,8 @@ UNSIGNED_INTEGER_DTYPES = {"u8", "u32", "u64", "u32_semantics"}
 QSTS_STRATEGY_RESULT_BUILDERS = {
     "strategy_summary": "strategy_summary_frame",
     "strategy_step": "strategy_step_frame",
+    "strategy_audit": "strategy_audit_frame",
+    "strategy_source": "strategy_source_frame",
 }
 
 QSTS_RESULT_BUILDERS = {

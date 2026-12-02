@@ -32,8 +32,9 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 
 ### 调用根
 
-`strategy_dir` 的调用根是该次 `ds_*` 门面求值开始时捕获的进程当前工作目录（规范化后），
-与 `.rss` 文件所在位置无关，门面不会在求值中改变工作目录。`strategy_dir` 必须是非空
+未提供显式 `strategy_root` 时，`strategy_dir` 的调用根是该次 `ds_*` 门面求值开始时捕获的
+进程当前工作目录（规范化后），与 `.rss` 文件所在位置无关；提供显式根时以该根为边界。
+门面不会在求值中改变工作目录。`strategy_dir` 必须是非空
 相对目录，拒绝绝对路径、URI/`file:` 和 `..` 分量；解析后的目录必须仍位于调用根内，
 所有声明的策略文件也不能通过符号链接越出策略目录。
 
@@ -43,7 +44,7 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 `strategy_dir`、`strategy_url`、`strategy_root`、`enabled`、`strategy_id` 列。
 每行必须且只能提供 `strategy_dir`（本地目录）或 `strategy_url`（远程包），未使用的
 来源列可以缺省或为 null。`enabled` 可选布尔列，默认 `true`。单行时可省略
-`strategy_id`，结果侧车中的 `strategy_id` 为空字符串；多行时 `strategy_id` 必填、
+`strategy_id` 或提供 null，结果侧车中的 `strategy_id` 为空字符串；多行时 `strategy_id` 必填、
 非空且唯一。完整 34 参数调用必须给出第 34 个位置；旧 33 参数调用整体省略该位置。
 
 本地行可共享一个可选 `strategy_root`：缺省使用进程当前工作目录；指定时所有本地行
@@ -112,6 +113,11 @@ strategy = select(
 `strategy_index,strategy_id,source_kind,source_locator,source_location_sha256,manifest_sha256,bundle_schema,policy_version`：
 本地来源写安全相对目录，远程来源只写脱敏 origin，不输出 URL 路径原文。未启用策略时
 该结果是保留列类型的零行表；不请求该结果时不产生额外读取或收据输出。
+收据合同标识为 `psa.aoe.strategy.source.v1`；包字节身份、来源身份与运行时续算兼容
+身份分别比较，不能用 continuation 摘要代替 manifest 哈希。
+
+当前远程实现尚未完成真实 HTTPS 成功路径与本地包的等价性验收；研究共享预算、DNS
+总超时、全量声明预校验与异常 URL 脱敏仍有待闭合项，不能按纯单元测试视为全部验收通过。
 
 ### 可运行案例
 
@@ -219,6 +225,16 @@ PLCC 使用异步 `Dispatcher`：常驻进程、量测驱动，支持事件超�
   `.csv` 结尾；
 - 不允许旧 `files` 映射、旧 schema 名称或未知字段；缺失文件报
   `aoe_strategy_bundle_missing`，多余文件报 `aoe_strategy_manifest_invalid`。
+
+旧 v1/v2 包均需改用上述 schema 与 `schema_version=1`，具体迁移区别为：
+
+- v1：把 `files` 映射中的点表转换为 `points` 对象，模型转换为 `models` 数组，
+  需要保留的复现文件转换为可选 `case` 对象。
+- v2：保留原 `points`、`case` 对象与 `models` 数组，只改 schema 并增加格式版本；
+  必须保留模型数组顺序，也可以按新合同省略 case。
+
+文件字节未变时可沿用原 SHA-256，修改文件后才更新对应摘要；manifest 自身已改变，
+需更新其审计记录。`policy_version` 是引擎政策版本，不能代替包格式版本。
 
 ### points.csv
 

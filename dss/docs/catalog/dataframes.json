@@ -9070,7 +9070,7 @@
         "zero rows means strategy disabled and may have no columns",
         "each non-empty row selects exactly one source: strategy_dir for local or strategy_url for remote",
         "unused source columns may be absent or null but not empty strings",
-        "strategy_id is required, non-empty, and unique when multiple rows are present; a single row may omit it",
+        "strategy_id is required, non-empty, and unique when multiple rows are present; a single row may omit it or use null for the empty identity",
         "strategy_dir is a non-empty relative directory and must not contain URI, absolute, or parent components",
         "strategy_url requires https and rejects userinfo, query, fragment, redirects and private or local addresses",
         "all local rows either omit strategy_root or share one non-empty root; remote rows require null strategy_root",
@@ -9091,7 +9091,7 @@
           { "name": "strategy_url", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" },
           { "name": "strategy_root", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" },
           { "name": "enabled", "dtype": "bool", "required": false, "nullable": false, "unit": "not_applicable" },
-          { "name": "strategy_id", "dtype": "str", "required": false, "nullable": false, "unit": "not_applicable" }
+          { "name": "strategy_id", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" }
         ],
         "stableKeys": [],
         "sortKeys": [],
