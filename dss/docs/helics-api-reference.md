@@ -1,4 +1,4 @@
-# CLI API
+# CLI 接口参考
 
 [//]: # (capabilities)
 ## capabilities
@@ -25,7 +25,7 @@ psa-helics-federate cosim validate --case CASE_DIR [--input NAME=FILE ...]
 [//]: # (cosim-project)
 ## cosim project
 
-状态：计划中（当前不可用）。
+状态：可用。
 
 把案例投影为每网络可编辑的命名 DataFrame。
 
@@ -37,9 +37,9 @@ psa-helics-federate cosim project --case CASE_DIR \
 [//]: # (cosim-run)
 ## cosim run
 
-状态：计划中（当前不可用）。
+状态：可用。
 
-需要 native-helics；当前构建不提供真实运行。
+启动内置角色运行案例并发布结果。
 
 ```bash
 psa-helics-federate cosim run --case CASE_DIR [--input NAME=FILE ...] \
@@ -49,9 +49,9 @@ psa-helics-federate cosim run --case CASE_DIR [--input NAME=FILE ...] \
 [//]: # (cosim-replay)
 ## cosim replay
 
-状态：计划中（当前不可用）。
+状态：可用。
 
-需要 native-helics；当前构建不提供真实重放。
+按冻结输入与记录时间线重放并核对结果。
 
 ```bash
 psa-helics-federate cosim replay --run-dir RUN_DIR
@@ -64,7 +64,11 @@ psa-helics-federate cosim replay --run-dir RUN_DIR
 
 输出与当前程序相同注册表生成的机器输入/结果合同。
 
+```bash
+psa-helics-federate cosim contract --json
+```
+
 [//]: # (exit-codes-and-errors)
-## Exit Codes and Errors
+## 退出码与错误
 
 成功退出码为 0；参数、合同、文件、运行或重放失败均非零。程序应使用稳定 `code`，不要依赖 `Display` 文本；完整列表见 `catalog/helics-errors.json`。

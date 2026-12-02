@@ -1,6 +1,6 @@
 # DSS 机器目录格式
 
-本目录是 `tensoreval --df` DataFrame 研究门面的发布合同。调用方必须从同一版本同时读取：
+本目录并列保存 `tensoreval --df` DataFrame 研究门面合同与 PSA HELICS 合同。RSS 调用方必须从同一版本同时读取：
 
 - `functions.json`（schema version 2）：函数分派名、arity、规范参数组和结果名；
   `conditional_results` 列出需按各自条件请求的结果（当前为 QSTS AOE 策略侧车及加载收据），
@@ -15,6 +15,31 @@
 `result_frames.harmonic_execution_*` schema。它们把任意频率次数、实际频率、Solve 序号和连续
 时钟发布为固定尾部列 `frequency_order`、`frequency_hz`、`step_index`、`time_s`；静态
 `result_frames.harmonic_*` schema 仅属于 `ds_harmonic_study`，禁止混用。
+
+## PSA HELICS 独立合同
+
+HELICS 的协议为 `psa-helics-parquet-v1`，案例目录为 `dss/helics/catalog.json`。应用文档从
+当前启用 `native-helics,qsts-mumps` 的类型注册表生成，文件均使用 `helics-` 前缀：
+
+- [`helics-manifest.json`](helics-manifest.json)：13 个文件的哈希、字节数与章节索引；
+- [`helics-document_index.json`](helics-document_index.json)：按稳定 section ID、文件和锚点检索；
+- [`helics-engine.json`](helics-engine.json)：协议、版本、实际能力和公开命令；应与目标程序的 `cosim contract --json` 相同；
+- [`helics-studies.json`](helics-studies.json)：研究可用性与完整输入/结果合同；
+- [`helics-inputs.json`](helics-inputs.json)：模型/Data/Struct 输入、单位、主键和 `mutation` 变更边界；
+- [`helics-results.json`](helics-results.json)：Snappy Parquet 结果及含 tick/phase 的完整复合主键；
+- [`helics-errors.json`](helics-errors.json)：CLI 稳定错误码。
+
+QSTS 在上述构建中可用；一微网案例仅投影 `mg1`，曲线须覆盖该变体的完整 tick 网格。
+`study.time`、`study.pcc`、`study.roles` 的公共覆盖保持模板值，`scenario.events` 只允许空覆盖。
+应用中编辑 PCC 经用户确认后由服务端组合为私有案例；命名输入的路径由 adapter 管理。
+所有文件、哈希与索引须一并更新，保留其他引擎目录；校验命令为：
+
+```bash
+psa-helics-api-docs --layout helics --out sparrowzz/dss/docs --verify
+```
+
+文档按需读取的入口和实际应用流程见 [HELICS 文档](../helics.md)。
+zjudss 在重启时读取并发布新的不可变资源快照；新研究应使用当前快照，既有运行保留其冻结身份。
 
 ## rssbundle 投影合同
 

@@ -4,7 +4,7 @@
   "studies": [
     {
       "study_id": "qsts",
-      "status": "planned",
+      "status": "available",
       "inputs": [
         {
           "schema_id": "psa-helics.input.network_bus/1",
@@ -474,7 +474,7 @@
               "name": "pcc_id",
               "dtype": "string",
               "nullable": false,
-              "description": "PCC 稳定身份"
+              "description": "PCC 稳定身份，必须等于 to_federate"
             },
             {
               "name": "from_federate",

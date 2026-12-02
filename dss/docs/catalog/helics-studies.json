@@ -6,7 +6,7 @@
       "study_id": "qsts",
       "title": "QSTS 准稳态时序",
       "description": "IEEE34 配电网络与微电网在固定步长上通过 PCC 边界耦合，逐 tick 接受固定点。",
-      "status": "planned",
+      "status": "available",
       "roles": [
         "psa_qsts_solver",
         "coordinator",
@@ -481,7 +481,7 @@
               "name": "pcc_id",
               "dtype": "string",
               "nullable": false,
-              "description": "PCC 稳定身份"
+              "description": "PCC 稳定身份，必须等于 to_federate"
             },
             {
               "name": "from_federate",

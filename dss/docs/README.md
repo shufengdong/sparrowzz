@@ -1,7 +1,7 @@
 # tensoreval RSS 文档索引
 
-本目录描述 `tensoreval --dataframe` 执行的 RustScriptSimulation（RSS）脚本，以及
-`with_dsa` 提供的配电系统分析函数。文档以当前仓库生产代码为准，目标是让用户和
+本目录描述 `tensoreval --dataframe` 执行的 RustScriptSimulation（RSS）脚本、
+`with_dsa` 提供的配电系统分析函数，以及独立 PSA HELICS 引擎的应用合同。文档以当前仓库生产代码为准，目标是让用户和
 代码智能体能够从仿真需求生成可运行、可检查的 `.rss` 脚本。
 
 ## 推荐阅读顺序
@@ -20,9 +20,9 @@
 10. [验证与故障排查](validation_and_troubleshooting.md)：结果核验、容差和错误处理。
 11. [从 OpenDSS 迁移到 RSS](opendss_to_rss.md)：完整迁移流程和数值对照方法。
 12. [DSS 到 RSS 严格转换](dss_to_rss.md)：`tensoreval --dss-to-rss`、bundle、成功条件和不支持诊断。
-13. [PSA HELICS 应用 API](helics.md)：HELICS 3.7.1 联邦案例的 CLI、输入/结果 schema、编排流程与兼容性；机器目录为 `catalog/helics-manifest.json`。
+13. [PSA HELICS 应用 API](helics.md)：HELICS 3.7.1 与 QSTS 的 CLI、输入/结果 schema、PCC/曲线约束、用户确认与结果读取；机器目录为 `catalog/helics-manifest.json`。
 
-机器可读合同的格式见 [`catalog/README.md`](catalog/README.md)，由四个互补目录组成：
+机器可读合同的格式见 [`catalog/README.md`](catalog/README.md)。RSS 研究使用四个互补目录：
 
 - [`catalog/functions.json`](catalog/functions.json) 固定函数分派名称、规范 arity、参数组和结果名；
 - [`catalog/dataframes.json`](catalog/dataframes.json) 固定各输入、Struct 参数卡和输出 DataFrame 的完整执行 schema、dtype grammar 与继承规则；
@@ -32,6 +32,12 @@
 - [`catalog/case_projections.json`](catalog/case_projections.json) 把 DSS/rssbundle 来源函数映射到
   路径无关的 DataFrame 门面，以 `projectorOutputs` 声明投影器全部有序返回表及其
   `facade_input|diagnostic` 去向，并发布结果映射和稳定 fail-closed 诊断。
+
+HELICS 使用独立的 [`catalog/helics-manifest.json`](catalog/helics-manifest.json)、
+[`catalog/helics-engine.json`](catalog/helics-engine.json) 与输入/结果目录，协议为 `psa-helics-parquet-v1`。
+文档由启用 `native-helics,qsts-mumps` 的生成器导出，并与目标程序的 `cosim contract --json` 对齐；
+案例位于 `../helics`，当前支持 IEEE34 一微网和三微网 QSTS。按需章节索引为
+[`catalog/helics-document_index.json`](catalog/helics-document_index.json)。
 
 生成器必须联合读取四者。禁止根据函数名、参数名或对 PSA 源码的猜测推断输入类别；同名
 参数在不同门面可以引用不同 schema，例如两类 `measurement` 和恢复重构、短路研究使用的

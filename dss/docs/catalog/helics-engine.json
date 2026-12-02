@@ -6,11 +6,16 @@
     "id": "psa-helics.case",
     "version": 1
   },
-  "helics_version": null,
+  "helics_version": "3.7.1",
   "capabilities": [
-    "rms"
+    "rms",
+    "native_helics",
+    "qsts",
+    "parquet"
   ],
-  "output_formats": [],
+  "output_formats": [
+    "parquet"
+  ],
   "commands": [
     {
       "command": "capabilities",
@@ -24,18 +29,18 @@
     },
     {
       "command": "cosim project",
-      "status": "planned",
+      "status": "available",
       "summary": "把案例投影为每网络可编辑的命名 DataFrame。"
     },
     {
       "command": "cosim run",
-      "status": "planned",
-      "summary": "需要 native-helics；当前构建不提供真实运行。"
+      "status": "available",
+      "summary": "启动内置角色运行案例并发布结果。"
     },
     {
       "command": "cosim replay",
-      "status": "planned",
-      "summary": "需要 native-helics；当前构建不提供真实重放。"
+      "status": "available",
+      "summary": "按冻结输入与记录时间线重放并核对结果。"
     },
     {
       "command": "cosim contract",
@@ -48,7 +53,7 @@
       "study_id": "qsts",
       "title": "QSTS 准稳态时序",
       "description": "IEEE34 配电网络与微电网在固定步长上通过 PCC 边界耦合，逐 tick 接受固定点。",
-      "status": "planned",
+      "status": "available",
       "roles": [
         "psa_qsts_solver",
         "coordinator",
@@ -523,7 +528,7 @@
               "name": "pcc_id",
               "dtype": "string",
               "nullable": false,
-              "description": "PCC 稳定身份"
+              "description": "PCC 稳定身份，必须等于 to_federate"
             },
             {
               "name": "from_federate",

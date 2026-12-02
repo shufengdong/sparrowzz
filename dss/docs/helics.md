@@ -1,14 +1,16 @@
 # PSA HELICS 应用 API
 
 [//]: # (docs-overview)
-## Docs Overview
+## 文档总览
 
 本目录由 psa-helics 的类型注册表生成，供 zjudss 等服务端按 section 检索。文档与案例资源分离：案例目录仍由 `catalog.json` 精确发现，文档不是案例。
+
+案例位于 `sparrowzz/dss/helics`，共享文档位于 `sparrowzz/dss/docs`。可用状态取决于生成器启用的功能；发布时应与目标程序使用相同的 `native-helics,qsts-mumps` 功能集合，并核对 `cosim contract --json` 与机器目录中的 `catalog/helics-engine.json` 完全一致。
 
 - 引擎：`psa_helics`
 - 结果协议：`psa-helics-parquet-v1`
 - 合同版本：1
-- HELICS：未链接 native
+- HELICS：3.7.1
 
 ## 目录
 
@@ -19,3 +21,10 @@
 - [helics-examples.md](helics-examples.md)
 - [helics-compatibility.md](helics-compatibility.md)
 - `catalog/helics-manifest.json`：文件哈希与章节索引
+
+更新文档时先生成暂存副本，再校验并同步以下清单登记的文件；保留同目录其他引擎的文档。
+
+```bash
+psa-helics-api-docs --layout helics --out STAGING_DOCS
+psa-helics-api-docs --layout helics --out STAGING_DOCS --verify
+```

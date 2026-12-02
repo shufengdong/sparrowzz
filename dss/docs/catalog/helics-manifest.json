@@ -7,58 +7,58 @@
   "files": [
     {
       "path": "helics.md",
-      "byte_size": 761,
-      "sha256": "1ae5a8315dfd3b1b5e6167069597f3741b1b32009bf063f970c0562347c0ac39"
+      "byte_size": 1324,
+      "sha256": "8695382b72f40b2366d75b47c804720a7685ccd3dde9808f9d8cf865710a3130"
     },
     {
       "path": "helics-api-reference.md",
-      "byte_size": 1595,
-      "sha256": "eaee2ce21bb2380fc65e372befa9bbf8eb3f72c3b02692d45f2b747415cf2c18"
+      "byte_size": 1571,
+      "sha256": "d3560e642f4cc20191b1ad1e2b5655e77ca9a3f25f4c3c90ca857fa60042dacc"
     },
     {
       "path": "helics-input-reference.md",
-      "byte_size": 7758,
-      "sha256": "e26903f698176ce6764bd69a4c831980e936f17621fc97b3d48d3f90f9cfd5e2"
+      "byte_size": 9677,
+      "sha256": "29a2711f8106e3a381f0e5275b681d984fca74cbec2728d895a1f0cc6219f74e"
     },
     {
       "path": "helics-result-reference.md",
-      "byte_size": 3618,
-      "sha256": "99a85b6cefc1c2618e73ad3b9a45342f24f701b9436f9e5ddf63bdcd1352b646"
+      "byte_size": 3786,
+      "sha256": "79d080adf6ded68c59fdc9104281d102e90b7ad61a59c9bf04e982515e39168f"
     },
     {
       "path": "helics-workflows.md",
-      "byte_size": 792,
-      "sha256": "82d1a7da2a259e233c1b4f9dfb2c3166cbea97dc00d87c2d51fa999be5ebeb1c"
+      "byte_size": 1684,
+      "sha256": "400720f3fd80f5241be203c976a444d23b9e3e7beb54a8513c65c2e4e5d5f762"
     },
     {
       "path": "helics-examples.md",
-      "byte_size": 462,
-      "sha256": "6da481e8e3514ec581fb76d6e908c1e89444814005c3019bf68c02ad6f8fcf07"
+      "byte_size": 1001,
+      "sha256": "57df38a5eee39f20a1c4c883d9caa9dd39aadfd3cc15e1ead3860c6b6cf11641"
     },
     {
       "path": "helics-compatibility.md",
-      "byte_size": 405,
-      "sha256": "077ae506224f8377ea270653a36c9904bd0fe00be09d679bb7910ae5f2173f78"
+      "byte_size": 1322,
+      "sha256": "547009f1766dce60b282f7753429e8c494cd37412db0e94e3318794b3d1e2875"
     },
     {
       "path": "catalog/helics-engine.json",
-      "byte_size": 30270,
-      "sha256": "660a00a2ad2525ab2c348a3d7e43ce68740cb790cd903eb5283d2f45871d5639"
+      "byte_size": 30360,
+      "sha256": "233e317b0b3d9387d069f4e1fb90931f50cd9f8e9df132b12c84d0f0ef074ebc"
     },
     {
       "path": "catalog/helics-studies.json",
-      "byte_size": 29113,
-      "sha256": "15ccd16358782c1285c70fe4346cce0b2d3f97a612291f0e9b56ffd8a08693af"
+      "byte_size": 29142,
+      "sha256": "07b69f905e98fc198d6387d9865b46b1a1f47f28bf9e6323c30b4cbef3deca48"
     },
     {
       "path": "catalog/helics-inputs.json",
-      "byte_size": 18462,
-      "sha256": "c7b2a1849235f2b3f10a832aabcffded32e12ec1122fe4e88170e31773284ba0"
+      "byte_size": 18491,
+      "sha256": "321591003c0b7207898b5110dc8baacdf2c3d2707ff07ff53e9edcfd5d1bf308"
     },
     {
       "path": "catalog/helics-results.json",
-      "byte_size": 10378,
-      "sha256": "86a9506919ffb1405388bca4b7f1e83ebcf8b4d273fe8dbeeb903cfe8a623dd0"
+      "byte_size": 10380,
+      "sha256": "57d747a5360caefe5701b812496ced4bd1e8d8c234c870315e48301119253be3"
     },
     {
       "path": "catalog/helics-errors.json",
@@ -67,14 +67,14 @@
     },
     {
       "path": "catalog/helics-document_index.json",
-      "byte_size": 8859,
-      "sha256": "3b7a31a47a4e370ff4ff45d386a951e335008b4ed836c99544003ebec93a7e2a"
+      "byte_size": 9667,
+      "sha256": "e32bee2edb860e3982406a767266df4c077aaf788dfc0ce2662097a604660282"
     }
   ],
   "sections": [
     {
       "id": "docs.overview",
-      "title": "Docs Overview",
+      "title": "文档总览",
       "file": "helics.md",
       "anchor": "docs-overview",
       "summary": "应用合同、文档目录与版本身份入口。"
@@ -105,14 +105,14 @@
       "title": "cosim run",
       "file": "helics-api-reference.md",
       "anchor": "cosim-run",
-      "summary": "需要 native-helics；当前构建不提供真实运行。"
+      "summary": "启动内置角色运行案例并发布结果。"
     },
     {
       "id": "api.cosim.replay",
       "title": "cosim replay",
       "file": "helics-api-reference.md",
       "anchor": "cosim-replay",
-      "summary": "需要 native-helics；当前构建不提供真实重放。"
+      "summary": "按冻结输入与记录时间线重放并核对结果。"
     },
     {
       "id": "api.cosim.contract",
@@ -123,7 +123,7 @@
     },
     {
       "id": "api.exit-codes",
-      "title": "Exit Codes and Errors",
+      "title": "退出码与错误",
       "file": "helics-api-reference.md",
       "anchor": "exit-codes-and-errors",
       "summary": "退出码与稳定错误码约定。"
@@ -270,56 +270,56 @@
     },
     {
       "id": "workflow.select-template",
-      "title": "Select Template",
+      "title": "选择模板",
       "file": "helics-workflows.md",
       "anchor": "select-template",
       "summary": "从已发布案例模板开始，或按研究目标建立新案例；用户研究不直接修改公共案例。"
     },
     {
       "id": "workflow.edit-inputs",
-      "title": "Edit Inputs",
+      "title": "编辑输入",
       "file": "helics-workflows.md",
       "anchor": "edit-inputs",
-      "summary": "按网络编辑模型表、曲线/事件和 Struct 参数；每次编辑产生 revision 与血缘。"
+      "summary": "按网络选择模型版本、绑定曲线、编辑 PCC 和结果选择；每次保存产生 revision 与血缘。公共命名输入遵守 `mutation`：时间/PCC/角色保持模板值，事件目前只支持空覆盖。"
     },
     {
       "id": "workflow.confirm",
-      "title": "Confirm",
+      "title": "确认与冻结",
       "file": "helics-workflows.md",
       "anchor": "confirm",
-      "summary": "服务端按 schema 校验、展示输入/输出摘要，用户确认后冻结私有输入。"
+      "summary": "服务端校验模型、母线、曲线与选择，展示摘要，由用户通过 REST/UI 确认。Agent 不具有最终确认工具；运行工具还要求当前消息的明确执行授权，并限制当前会话。"
     },
     {
       "id": "workflow.run",
-      "title": "Run",
+      "title": "运行与发布",
       "file": "helics-workflows.md",
       "anchor": "run",
-      "summary": "adapter 在私有输入树与结果/报告目录上启动发行二进制；result-dir 只发布 Parquet。"
+      "summary": "接受运行时冻结配置、快照、模型和数据 artifact 引用；排队后删除来源不改变已接受输入。运行共用队列和取消机制，取得许可后才记录 startedAt；adapter 在独占私有目录组合并执行联邦。选定结果、CAS 引用、配额和成功终态在同一事务发布，普通 datasetId 可用于分页、下载、分析、比较和图表。"
     },
     {
       "id": "workflow.cancel",
-      "title": "Cancel",
+      "title": "取消与历史",
       "file": "helics-workflows.md",
       "anchor": "cancel",
-      "summary": "取消终止整个联邦进程组；失败或取消不发布部分结果。"
+      "summary": "取消终止整个联邦进程组，失败或取消不发布部分结果，先提交的终态不可被覆盖。研究历史可找回旧运行；预览使用服务端 nextOffset。服务重启后遗留 queued/running 运行标为 service_restarted。删除运行或会话会释放引用，共享历史目录保留到最后持有者删除。"
     },
     {
       "id": "workflow.replay",
-      "title": "Replay",
+      "title": "重放",
       "file": "helics-workflows.md",
       "anchor": "replay",
       "summary": "按冻结输入和实际接受时间线重放，不重新读取用户当前可变输入。"
     },
     {
       "id": "examples.qsts",
-      "title": "QSTS Published Cases",
+      "title": "已发布 QSTS 案例",
       "file": "helics-examples.md",
       "anchor": "qsts-published-cases",
       "summary": "使用发行包运行已发布 IEEE34 一/三微电网 QSTS 案例。"
     },
     {
       "id": "compatibility.version",
-      "title": "Version Matching",
+      "title": "版本与运行边界",
       "file": "helics-compatibility.md",
       "anchor": "version-matching",
       "summary": "协议、案例 schema、能力与文档版本必须同时匹配。"
