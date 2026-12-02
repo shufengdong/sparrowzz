@@ -7,7 +7,7 @@ PSA Rust API、示例和 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选�
 
 ## 扩展能力与验收状态
 
-以下按主仓库已提交基线 `7985031c1` 核对公开能力；实现修复落地不等同于已补齐功能验收。
+以下包含基于主仓库 `dde30f5a4` 的 push 前审核修复；功能门禁与全库严格静态门禁分别记账。
 
 | 扩展项 | 已公开能力 | 验收边界 |
 |---|---|---|
@@ -17,14 +17,14 @@ PSA Rust API、示例和 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选�
 | 3.4 检查点生命周期 | 身份摘要、克隆、释放与整数毫秒回退 | 已有验收记录；仅进程内，不支持磁盘/跨进程序列化 |
 | 3.5 故障与轨迹组合 | 策略启用时可组合 `fault` 与 `execution_trace` | 已有验收记录；原生路径仍拒绝非空 fault 与轨迹组合 |
 | 3.6 STATIC/EVENT 门面 | `TIME`、`STATIC`、`EVENT` | 已有验收记录；`OFF`、缺省和非法模式拒绝 |
-| 3.7 通用包、显式根、远程源 | 单一包 schema、本地/远程混合来源、加载收据 | 实现已落地，真实 HTTPS 等价性和部分安全合同仍待闭合 |
+| 3.7 通用包、显式根、远程源 | 单一包 schema、本地/远程混合来源、加载收据 | 受控 HTTPS、哈希失败关闭、DNS/传输超时与本地包等价性回归通过 |
 
-`7985031c1` 已补入研究共享预算、全部声明预校验和 manifest 解析异常的 URL 脱敏；
-同步 DNS 解析尚无可中断的超时边界，真实 HTTPS 等价性也仍缺验收记录。前期缺口及
-历史证据见[扩展项评估](../../../psa/docs/plans/2026-12-01-psa-aoe-strategy-extensions-assessment.md)
-与[验收记录](../../../psa/docs/aoe_custom_strategy_acceptance.md)，其中基于 `a5b60c55d`
-记录的已修复问题应结合上述后续提交判断。文档更新或 catalog 完整性校验通过不能
-代替远程功能门禁。
+`7985031c1` 已补入研究共享预算、全部声明预校验和 manifest 异常的来源脱敏；push 前
+修复进一步加入逐文件立即核验、DNS 调用等待、分段正文总时限和远程路径错误族回归。系统 DNS 线程不能
+强制取消，超时后仍占有槽位直到完成，后台解析全进程最多 8 个，迟到结果不发起 HTTP。
+受控 HTTPS 测试显式信任测试 CA，生产信任链、地址限制和代理规则不变。
+当前证据见[push 前审核记录](../../../psa/docs/plans/2026-12-02-psa-aoe-strategy-pre-push-review.md)，
+前期快照见[验收记录](../../../psa/docs/aoe_custom_strategy_acceptance.md)。
 
 ## 当前可用入口
 
@@ -60,7 +60,11 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 
 projected stream 接收 `TimeSeriesResultProjection`，只裁剪原生结果，策略汇总仍是固定
 大小的 `AoeStrategySummary`，并返回 `TimeSeriesProjectionStats`。普通 stream 保留
-完整原生投影；RSDss 门面当前使用收集式 study 路径，不能据此推断其具备同样的内存保留边界。
+完整原生投影。RSDss 门面未请求 `strategy_audit`、`execution_trace` 且 `fault` 为空时
+使用普通 group stream，逐步累积请求的原生输出；仅请求 `strategy_step` 时才保留跨步
+策略详情。请求审计、轨迹或提供非空故障表时使用收集式 group options study。
+普通 group stream 仍会生成完整的单步原生结果，没有接入 native projected group stream；
+不能把输出累积范围等同于原生单步投影或其内存统计。
 Rust stream 回调已交付的成功时步不会因后续时步失败而撤回；RSDss 门面在整次研究成功后
 才发布累积输出，失败时不交付成功前缀。
 

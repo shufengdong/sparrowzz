@@ -850,9 +850,10 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 state_after,profile_causes,controller_solve_causes` 是 JSON 字符串。执行计划为该表追加
 `epoch_index,solve_event_sequence`。
 
-机器目录已知差异：`study_facades.json` 的 QSTS `conditional_unavailable` 仍把非空
-`fault` 与 `execution_trace` 无条件互斥，尚未表达启用策略时的例外；实际策略路径允许
-组合，仅原生路径拒绝。该条件合同尚未核销，不能把目录结构校验通过当作此条件已同步。
+`study_facades.json` 使用 v2 条件合同：非空 `fault` 时，只有没有启用策略行才禁用
+`execution_trace`；`unless.anyEnabledRow` 明确声明策略例外和 `enabled` 缺省值。
+消费者必须支持 v2，不能忽略例外字段后继续按旧版禁止组合；语义与参考执行器见
+[机器目录格式](catalog/README.md#aoe-策略合同与已知边界)。
 
 RSDss 当前没有运行期“查询 schema”的函数。`cols(...)` 是选择器，不会返回列名；脚本
 生成器必须在执行前依据本参考和机器目录选择列。结果对照时，`bus_phase` 的稳定键为

@@ -26,9 +26,9 @@
 
 - [`catalog/functions.json`](catalog/functions.json) 固定函数分派名称、规范 arity、参数组和结果名；
 - [`catalog/dataframes.json`](catalog/dataframes.json) 固定各输入、Struct 参数卡和输出 DataFrame 的完整执行 schema、dtype grammar 与继承规则；
-- [`catalog/study_facades.json`](catalog/study_facades.json) 是 DataFrame 研究门面的权威机器合同，
+- [`catalog/study_facades.json`](catalog/study_facades.json)（schema version 2）是 DataFrame 研究门面的权威机器合同，
   把每个函数的每个位置参数映射到精确 `schemaRef`，并用 `inputKind=model|data|struct`
-  声明输入类别。
+  声明输入类别；结果条件的 `unless.anyEnabledRow` 表达启用策略时允许故障与轨迹组合。
 - [`catalog/case_projections.json`](catalog/case_projections.json) 把 DSS/rssbundle 来源函数映射到
   路径无关的 DataFrame 门面，以 `projectorOutputs` 声明投影器全部有序返回表及其
   `facade_input|diagnostic` 去向，并发布结果映射和稳定 fail-closed 诊断。
@@ -36,6 +36,8 @@
 生成器必须联合读取四者。禁止根据函数名、参数名或对 PSA 源码的猜测推断输入类别；同名
 参数在不同门面可以引用不同 schema，例如两类 `measurement` 和恢复重构、短路研究使用的
 两类 `fault`。
+消费者须明确支持 `study_facades` version 2 并拒绝不支持的版本；禁止忽略新条件或回退到
+未表达策略例外的 version 1。参考执行语义和迁移规则见[结果条件合同](catalog/README.md#结果条件合同study_facades-version-2)。
 
 当前 `rssbundle` manifest schema v2 同时发布 `projection` 和 `managed.rss`。`main.rss` 用于
 复放原始 DSS 来源；受管运行必须使用 `managed.rss` 并由宿主注入 catalog 声明的全部

@@ -7,6 +7,8 @@
 `inputKind` 和 `schemaRef` 的权威机器合同；列 dtype、Struct 参数卡和结果继承由
 [`catalog/dataframes.json`](catalog/dataframes.json) 定义，格式见
 [`catalog/README.md`](catalog/README.md)。禁止从函数名、参数名、样例或 Rust 源码自行推断执行事实。
+`study_facades` 当前格式为 version 2，生成器必须检查版本并执行 `unless.anyEnabledRow`
+结果条件，不能静默读取旧 version 1 或忽略新版字段；参考语义见[机器目录说明](catalog/README.md#结果条件合同study_facades-version-2)。
 
 ## 1. 先把需求归入分析类型
 

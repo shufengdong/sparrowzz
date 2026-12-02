@@ -11,14 +11,16 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 
-ROOT = Path(__file__).resolve().parents[4]
+# 参考条件执行器可独立分发；导入时不探测 Rust 源码，浅目录也能安全构造校验路径。
+ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent
 DOCS = ROOT / "sparrowzz/dss/docs"
 FUNCTIONS = DOCS / "catalog/functions.json"
 DATAFRAMES = DOCS / "catalog/dataframes.json"
 STUDY_FACADES = DOCS / "catalog/study_facades.json"
+STUDY_FACADE_SCHEMA_VERSION = 2
 CASE_PROJECTIONS = DOCS / "catalog/case_projections.json"
 RSSBUNDLES = ROOT / "sparrowzz/dss/rssbundle"
-TENSOREVAL = next(ROOT.glob("*/src/bin/tensoreval.rs"))
+TENSOREVAL = ROOT / "mems/src/bin/tensoreval.rs"
 RUNTIME_SRC = TENSOREVAL.parents[1]
 TRANSLATE = RUNTIME_SRC / "ml/expr_df/translate.rs"
 FRAME_OPS = RUNTIME_SRC / "ml/expr_df/frame_ops.rs"
@@ -865,6 +867,9 @@ def validate_result_constraints(function, facade, dataframes, result_names, reco
             if not set(selected).issubset(recommended):
                 fail(f"{function} recommended results do not include its fixed result set")
         elif kind == "conditional_unavailable":
+            unknown = set(constraint) - {"type", "result", "when", "unless"}
+            if unknown:
+                fail(f"{function} conditional_unavailable has unknown fields {sorted(unknown)}")
             result = constraint.get("result")
             if not isinstance(result, str) or not result:
                 fail(f"{function} conditional_unavailable.result must be a non-empty string")
@@ -873,6 +878,8 @@ def validate_result_constraints(function, facade, dataframes, result_names, reco
             when = constraint.get("when")
             if not isinstance(when, dict):
                 fail(f"{function} conditional_unavailable.when must be an object")
+            if set(when) != {"input", "nonEmpty"}:
+                fail(f"{function} conditional_unavailable.when must contain exactly input and nonEmpty")
             input_id = when.get("input")
             if not isinstance(input_id, str) or not input_id:
                 fail(f"{function} conditional_unavailable.when.input must be a non-empty string")
@@ -880,6 +887,25 @@ def validate_result_constraints(function, facade, dataframes, result_names, reco
                 fail(f"{function} conditional_unavailable references unknown input {input_id}")
             if not isinstance(when.get("nonEmpty"), bool):
                 fail(f"{function} conditional_unavailable.when.nonEmpty must be boolean")
+            if "unless" in constraint:
+                unless = constraint["unless"]
+                if not isinstance(unless, dict) or set(unless) != {"input", "anyEnabledRow"}:
+                    fail(f"{function} conditional_unavailable.unless must contain exactly input and anyEnabledRow")
+                unless_input = unless["input"]
+                if not isinstance(unless_input, str) or unless_input not in inputs_by_id:
+                    fail(f"{function} conditional_unavailable.unless references unknown input {unless_input}")
+                predicate = unless["anyEnabledRow"]
+                if not isinstance(predicate, dict) or set(predicate) != {"field", "default"}:
+                    fail(f"{function} anyEnabledRow must contain exactly field and default")
+                if not isinstance(predicate["default"], bool):
+                    fail(f"{function} anyEnabledRow.default must be boolean")
+                schema = schema_at(dataframes, inputs_by_id[unless_input]["schemaRef"])
+                columns = {column["name"]: column for column in schema["contract"]["columns"]}
+                field = predicate["field"]
+                if not isinstance(field, str) or field not in columns:
+                    fail(f"{function} anyEnabledRow references unknown field {field}")
+                if columns[field]["dtype"] != "bool":
+                    fail(f"{function} anyEnabledRow.field must reference a boolean column")
         else:
             fail(f"{function} has unknown result constraint {kind}")
 
@@ -897,9 +923,52 @@ def validate_result_constraints(function, facade, dataframes, result_names, reco
         )
 
 
+def unavailable_results(study_facades, dataframes, function, input_rows):
+    """供宿主使用的结果条件参考执行器；输入为按输入 id 索引的行字典列表。
+
+    调用方须先按 DataFrame schema 校验完整输入；此处仅执行结果可用性条件，
+    并拒绝启用列中的 null、非布尔值和不齐全的行。它不替代求解器或输入校验器。
+    """
+    if study_facades.get("schema_version") != STUDY_FACADE_SCHEMA_VERSION:
+        fail("study_facades.json must use schema_version 2")
+    facade = next((item for item in study_facades["facades"] if item["function"] == function), None)
+    if facade is None:
+        fail(f"unknown study facade function {function}")
+    names = [item["name"] for item in facade["results"]]
+    recommended = {item["name"] for item in facade["results"] if item.get("recommended")}
+    validate_result_constraints(function, facade, dataframes, names, recommended)
+
+    def rows_for(input_id):
+        rows = input_rows.get(input_id, [])
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            fail(f"{function} input {input_id} must be a list of row objects")
+        return rows
+
+    unavailable = set()
+    for constraint in facade["resultConstraints"]:
+        if constraint["type"] != "conditional_unavailable":
+            continue
+        when = constraint["when"]
+        matches = bool(rows_for(when["input"])) == when["nonEmpty"]
+        excepted = False
+        if "unless" in constraint:
+            unless = constraint["unless"]
+            rows = rows_for(unless["input"])
+            predicate = unless["anyEnabledRow"]
+            field = predicate["field"]
+            has_column = any(field in row for row in rows)
+            values = [row.get(field) for row in rows] if has_column else [predicate["default"]] * len(rows)
+            if any(not isinstance(value, bool) for value in values):
+                fail(f"{function} {unless['input']}.{field} must contain non-null boolean values in every row")
+            excepted = any(values)
+        if matches and not excepted:
+            unavailable.add(constraint["result"])
+    return unavailable
+
+
 def validate_study_facades(functions, dataframes, study_facades, dsa_by_name):
-    if study_facades.get("schema_version") != 1:
-        fail("study_facades.json must use schema_version 1")
+    if study_facades.get("schema_version") != STUDY_FACADE_SCHEMA_VERSION:
+        fail("study_facades.json must use schema_version 2")
     semantics = study_facades.get("input_kind_semantics")
     if not isinstance(semantics, dict) or set(semantics) != {"model", "data", "struct"}:
         fail("study_facades input_kind_semantics must define model, data and struct")

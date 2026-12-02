@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source_of_truth": [
     "psa/src/dsa",
     "tensoreval DataFrame DSA dispatch"
@@ -1253,6 +1253,13 @@
           "when": {
             "input": "fault",
             "nonEmpty": true
+          },
+          "unless": {
+            "input": "strategy",
+            "anyEnabledRow": {
+              "field": "enabled",
+              "default": true
+            }
           }
         }
       ]
@@ -1849,6 +1856,13 @@
           "when": {
             "input": "fault",
             "nonEmpty": true
+          },
+          "unless": {
+            "input": "strategy",
+            "anyEnabledRow": {
+              "field": "enabled",
+              "default": true
+            }
           }
         }
       ]
