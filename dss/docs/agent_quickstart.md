@@ -112,15 +112,18 @@ monitor, energy_meter, fault, para
 通用空表占位，但有真实 Spectrum 时应选择另一张确定为空的表，避免把频谱误当成控制表。
 
 需要 AOE 自定义控制策略时，在上述 33 个参数之后追加第 34 个 `strategy` DataFrame。
-该表零行表示不启用；非空时每行一个策略目录，列为 `strategy_dir`（非空安全相对目录，
-相对进程当前工作目录解析）、可选的 `enabled`（默认 `true`）和多行时必需的
-`strategy_id`（非空唯一；单行可省略）。启用时还要求
+该表零行表示不启用；非空时每行一个策略来源，本地行用 `strategy_dir`（非空安全相对
+目录）和可选的 `strategy_root`（缺省为进程当前工作目录），远程行用 `strategy_url`
+（HTTPS，需 `aoe-strategy-remote` + `PSA_AOE_ALLOW_REMOTE=1`）；每行只能选择一种来源。
+另有可选的 `enabled`（默认 `true`）和多行时必需的 `strategy_id`（非空唯一；单行可省略）。
+启用时还要求
 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`。非空 `fault` 和
 `execution_trace` 可以与策略同时使用；故障候选不可用时保护优先，策略命令以
 `strategy_audit` 为准，轨迹记录原生控制与保护动作。
-目录内的 `manifest.json` 可以按有序 `models` 数组加载多个 AOE 模型文件。
-多目录时点别名和 AOE 模型 ID 必须在整个研究内唯一，跨策略可写目标冲突以
-`aoe_strategy_ownership_conflict` 拒绝。
+目录内的 `manifest.json` 使用单一 schema `psa.aoe.strategy.bundle`，按有序 `models`
+加载多个模型文件，`case` 可选。多来源时点别名和 AOE 模型 ID 必须在整个研究内唯一，
+跨策略可写目标冲突以 `aoe_strategy_ownership_conflict` 拒绝。需要包身份时请求
+`strategy_source` 收据表；远程来源只输出脱敏 origin。
 
 ```text
 strategy = select(
@@ -152,7 +155,7 @@ strategy = select(
 | QSTS Monitor | `monitor` 或 `monitor_save` |
 | QSTS 电量计 | `energy_meter`、`meter_loss_breakdown` |
 | QSTS 跨步设备状态 | `storage_state`、`storage_controller_state`、`switch_control_state`、`fuse_state`、`recloser_state`、`relay_state`、`fault_state` |
-| QSTS AOE 策略审计 | `strategy_summary`、`strategy_step`、`strategy_audit`（仅第 34 个策略表启用时） |
+| QSTS AOE 策略审计 | `strategy_summary`、`strategy_step`、`strategy_audit`、`strategy_source`（前三个仅策略启用时；收据无启用策略时为空表） |
 | DSS 执行计划证据 | `execution_trace`、`diagnostics`、`events` |
 | 谐波母线结果 | `bus_voltage` |
 | 故障和故障支路电流 | `fault,branch_flow` |

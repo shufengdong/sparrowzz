@@ -209,14 +209,21 @@ ID 在整个研究内唯一。
 | `aoe_strategy_path_invalid` | `strategy_dir` 或声明路径不是调用根内的安全相对路径 | 去掉绝对路径、URI 和 `..`；确认符号链接不越界 |
 | `aoe_strategy_bundle_missing` | 策略目录、manifest 或声明文件缺失 | 按 manifest 声明补齐文件 |
 | `aoe_strategy_hash_mismatch` | 文件 SHA-256 与 manifest 声明不符 | 重算并更新声明，不要跳过校验 |
-| `aoe_strategy_manifest_invalid` | schema、`policy_version`、字段或声明不合法 | 按 v1/v2 结构修正；二者不能混用 |
+| `aoe_strategy_manifest_invalid` | schema、`schema_version`、`policy_version`、字段或声明不合法 | 按单一 `psa.aoe.strategy.bundle` 结构修正 |
+| `aoe_strategy_remote_disabled` | 远程源未在构建/运行环境启用 | 启用 `aoe-strategy-remote` 并设置 `PSA_AOE_ALLOW_REMOTE=1` |
+| `aoe_strategy_remote_url_invalid` | HTTPS URL 或地址不安全 | 使用无凭据/查询的 HTTPS 包地址 |
+| `aoe_strategy_remote_unreachable` | DNS/TLS/连接/HTTP 状态失败 | 检查来源可达性和证书 |
+| `aoe_strategy_remote_redirect` | 来源返回重定向 | 改为最终 HTTPS 地址 |
+| `aoe_strategy_remote_limit` | 大小/超时预算超限 | 缩小包或拆分策略 |
+| `aoe_strategy_remote_path_invalid` | 声明路径越界或非安全 ASCII 相对路径 | 修正 manifest 路径 |
 | `aoe_strategy_invalid_input` | strategy 表结构、CSV、绑定、只读写入或时间输入错误 | 按错误中的行列、kind 和位置修正 |
 | `aoe_strategy_unknown_target` | 目标设备不存在 | 核对 `element` 的设备类前缀和名称 |
 | `aoe_strategy_ownership_conflict` | 与原生控制或其他策略争用同一写字段 | 移除重叠写目标 |
 | `aoe_strategy_evaluation_failed` | 策略表达式或扫描运行失败 | 按位置、时步和候选版本信息检查模型 |
 | `native_time_series_failure` | 原生 QSTS 失败 | 按原生后端诊断处理，不归因于策略 |
 
-v1 包使用 `files` 映射；v2 包使用 `points`/`case` 对象和有序 `models` 数组，二者不能混用。
+当前只有单一 schema `psa.aoe.strategy.bundle`：`points`/可选 `case` 对象和有序
+`models` 数组，`schema_version` 必须为 1，旧 `files` 映射不再接受。
 `models` 顺序就是模型文件加载顺序，AOE ID 跨文件必须唯一，且目录中不能混入未声明文件。
 错误必须按稳定文本和 manifest 字段定位，不要通过跳过哈希或改写文件来“修复”。
 

@@ -44,7 +44,7 @@ DSS/rssbundle 的投影还必须读取
 | QSTS/保护/动态 `tcc_curve` | `data` | `frames.tcc_curve` | 保存电流—时间曲线采样值；保护设备按名称引用它 |
 | QSTS/保护/动态 `fuse`、`recloser`、`relay` | `model` | `frames.fuse`、`frames.recloser`、`frames.relay` | 有保护装置身份、整定、曲线引用和动作目标 |
 | QSTS/谐波/动态 V13 `monitor`、QSTS `energy_meter` | `model` | `frames.monitor`、`frames.energy_meter` | 有持久表计身份、被测元件或区域引用及寄存器配置 |
-| QSTS 可选第 34 个 `strategy` | `data` | `frames.strategy` | 每行是一个策略目录；零行、单行或多行，指向调用根下的策略目录 |
+| QSTS 可选第 34 个 `strategy` | `data` | `frames.strategy` | 每行是一个策略来源（本地目录或远程 URL）；零行、单行或多行 |
 | 短路/QSTS `fault` | `data` | `frames.fault` | 每行是可替换的故障位置、类型、阻抗或投退工况 |
 | 恢复重构 `fault` | `data` | `analysis_inputs.restore_fault` | 每行只声明必须保持断开的开关身份，不使用短路 fault schema |
 | 网络动态 `fault` | `data` | `analysis_inputs.dynamic_fault` | 在基础故障电气数据上增加稳定事件名和投退生命周期 |
@@ -358,7 +358,9 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 
 | 列 | 类型 | 必需 | 规则 |
 |---|---|---:|---|
-| `strategy_dir` | `str` | 非空表必填 | 非空相对目录，相对调用根解析；拒绝绝对路径、URI 和 `..` 分量 |
+| `strategy_dir` | `str` | 本地行必填 | 非空相对目录，相对调用根解析；拒绝绝对路径、URI 和 `..` 分量 |
+| `strategy_url` | `str` | 远程行必填 | HTTPS 包 URL；与 `strategy_dir` 互斥，拒绝 userinfo/query/fragment |
+| `strategy_root` | `str` | 否 | 本地行共享根；缺省为进程当前工作目录，远程行必须为 null |
 | `enabled` | `bool` | 否 | 默认 `true`；显式 null 或非 bool 拒绝 |
 | `strategy_id` | `str` | 多行时必填 | 非空且唯一；单行可省略，结果侧车写空字符串 |
 
@@ -366,24 +368,39 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 
 - 零行表可以没有列，表示未启用策略；
 - 单行可省略 `strategy_id`，行为与旧版一致；
-- 多行时每行一个目录，`strategy_id` 必须存在、非空且唯一；
+- 多行时每行一个来源，`strategy_id` 必须存在、非空且唯一；
+- 每行必须且只能提供 `strategy_dir` 或 `strategy_url`，未使用来源列可缺省或为 null；
+- 本地行要么全部省略 `strategy_root`，要么共享同一个非空根；远程行根必须为 null；
 - 未知列和显式 null 均拒绝；
-- `enabled=false` 仍校验本表结构和路径字面值，但不读取策略目录、manifest 或模型文件；
-- 多目录要求点别名（大小写不敏感）和 AOE 模型 ID 在整个研究内唯一；不同策略可观测
+- `enabled=false` 仍校验本表结构和路径字面值，但不读取策略目录、manifest、模型文件
+  或网络；
+- 多来源要求点别名（大小写不敏感）和 AOE 模型 ID 在整个研究内唯一；不同策略可观测
   同一只读物理量，但不能声明同一个可写目标；
-- 启用时必须显式设置 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`，且首版
-  支持非空 `fault` 和 `execution_trace`；故障候选不可用时保护优先，策略扫描跳过并
-  取消旧解挂起命令。
+- 启用时必须显式设置 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`；
+  非空 `fault` 和 `execution_trace` 可以与策略组合；故障候选不可用时保护优先，
+  策略扫描跳过并取消旧解挂起命令。
 
-「调用根」是门面求值开始时的进程当前工作目录（规范化后），不是 `.rss` 文件目录；
-`strategy_dir` 相对它解析，且目录和所有文件都不能越出该根。
+「调用根」默认是门面求值开始时的进程当前工作目录（规范化后），不是 `.rss` 文件目录；
+提供 `strategy_root` 时，本地目录和所有文件都不能越出该规范化根。远程源必须构建启用
+`aoe-strategy-remote` 且运行环境设置 `PSA_AOE_ALLOW_REMOTE=1`，默认不触网。
 
-策略目录由 `manifest.json`、`points.csv`、`case.json` 和一个或多个模型文件组成。
-`policy_version` 当前必须为 `1`。v1 manifest 使用 `files` 三文件映射
-（必须恰好为 `model.csv`、`points.csv`、`case.json`）；v2 使用 `points`/`case`
-对象和有序 `models` 数组，每项为 `{path, sha256}`，模型路径必须位于 `models/*.csv`。
-`models` 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一。
-`case.json` 只作为哈希校验和复现身份，不覆盖调用方的网络、`solution` 或 `para`。
+策略目录由 `manifest.json`、`points`、有序 `models` 和可选 `case` 组成，当前只有单一
+schema `psa.aoe.strategy.bundle` / `schema_version=1`：
+
+```json
+{
+  "schema": "psa.aoe.strategy.bundle",
+  "schema_version": 1,
+  "policy_version": 1,
+  "points": { "path": "points.csv", "sha256": "<sha256>" },
+  "case": { "path": "case.json", "sha256": "<sha256>" },
+  "models": [{ "path": "models/a.csv", "sha256": "<sha256>" }]
+}
+```
+
+`models` 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一；模型路径
+必须以 `.csv` 结尾且是安全相对路径。`case` 可选，只作为哈希校验和复现身份，不覆盖
+调用方的网络、`solution` 或 `para`。
 完整示例、SHA-256 重算和稳定错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)；
 `points.csv` 的列定义、kind/phase 取值和 `element` 前缀规则见该页的
 [points.csv](aoe_custom_strategy.md#points-csv) 小节。
@@ -800,6 +817,7 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 | `strategy_summary` | `scan_count,skipped_count`；恰好一行 |
 | `strategy_step` | `step_index,planned_time_s,control_time_s,candidate_version,model_id,row_kind,scan_status,skip_reason,command_count,event_id,happened,action_index,source_event_id,target_event_id,action_status,strategy_id` |
 | `strategy_audit` | `step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason,strategy_id` |
+| `strategy_source` | `strategy_index,strategy_id,source_kind,source_locator,source_location_sha256,manifest_sha256,bundle_schema,policy_version` |
 
 `strategy_step` 是带行类型的固定长表：`row_kind=model` 行填写 `scan_status`
 （`sampled` 或 `skipped`）、`skip_reason`（`off`、`period_not_due` 或
@@ -812,6 +830,11 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 `strategy_audit` 是命令生命周期固定长表：`state` 为 `requested`、`pending`、`applied`、
 `unchanged`、`canceled`、`failed` 或 `skipped`；`due_time_s` 与 `applied_time_s` 可空；
 同一 `command_id` 跨时步稳定。空审计仍保留全部列和类型。
+
+`strategy_source` 是策略包加载收据长表：每个启用且成功加载的策略一行，按输入行顺序；
+`strategy_index` 是原始零基行号，`source_kind` 为 `local`/`remote`，本地
+`source_locator` 是安全相对目录，远程只输出脱敏 origin。无启用策略时仍返回相同列类型
+的零行表；不请求时不产生额外读取或收据输出。
 
 `execution_trace` 不是逐时步电气结果，不追加 `time/load_multiplier/generation_multiplier`；
 它可以与 AOE 策略侧车同时请求。轨迹记录原生控制、保护、量测和求解动作，策略设点与

@@ -1640,12 +1640,14 @@
         "execution_trace",
         "strategy_summary",
         "strategy_step",
-        "strategy_audit"
+        "strategy_audit",
+        "strategy_source"
       ],
       "conditional_results": [
         "strategy_summary",
         "strategy_step",
-        "strategy_audit"
+        "strategy_audit",
+        "strategy_source"
       ],
       "appended_columns": [
         "time",

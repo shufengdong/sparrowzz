@@ -227,14 +227,16 @@ execution_trace
 #### AOE 策略参数（可选第 34 个）
 
 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整形式额外接受第 34 个 `strategy`
-DataFrame；完整调用必须给出这一位置（可为零行），旧 33 参数调用保持原行为。策略表包含
-`strategy_dir`（相对调用根）、可选 `enabled` 和多行时必需的 `strategy_id`；一个目录内
-可按 manifest 的 `models` 数组加载多个 AOE 模型文件。多行时每行一个目录，点别名和
-AOE 模型 ID 必须在整个研究内唯一。启用时必须
+DataFrame；完整调用必须给出这一位置（可为零行），旧 33 参数调用保持原行为。策略表每行
+选择一个本地 `strategy_dir` 或远程 `strategy_url`，本地可用 `strategy_root` 指定共享根；
+可选 `enabled` 和多行时必需的 `strategy_id`。一个包可按 manifest 的 `models` 数组加载
+多个 AOE 模型文件，`case` 可选。多行时点别名和 AOE 模型 ID 必须在整个研究内唯一。
+启用时必须
 显式设置 `control_mode` 为 `TIME`、`STATIC` 或 `EVENT`。非空 `fault` 和
 `execution_trace` 可与策略同时请求；故障候选不可用时保护优先，策略扫描跳过并取消
-旧解挂起命令，审计记录 `canceled`/`reason=fault`。策略侧车
-`strategy_summary` / `strategy_step` 只在启用且 `para.result` 请求时出现。
+旧解挂起命令，审计记录 `canceled`/`reason=fault`。`strategy_summary` /
+`strategy_step` / `strategy_audit` 只在启用且 `para.result` 请求时出现；
+`strategy_source` 收据显式请求时出现，无启用策略时为零行表。
 详见 [`aoe_custom_strategy.md`](aoe_custom_strategy.md)。
 
 ### DSS execution plan

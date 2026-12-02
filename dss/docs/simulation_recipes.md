@@ -203,8 +203,8 @@ monitor, energy_meter, fault, para
 `para` 之前，也不能用策略表替换任何研究表。启用策略时还必须满足
 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`。非空 `fault` 和
 `execution_trace` 可与策略同时使用；故障期间保护优先，策略侧车记录取消/重咨询。
-策略目录、
-多模型 manifest 和侧车结果见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
+策略来源（本地目录、显式根或远程 URL）、
+单一 manifest 和侧车结果见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 
 `strategy_summary` 返回一行 `scan_count,skipped_count`；`strategy_step` 返回带
 `row_kind=model|event|action` 的固定长表。两者都必须在 `para.result` 中显式请求，

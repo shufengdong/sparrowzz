@@ -1,9 +1,19 @@
 {
-  "schema": "psa.aoe.strategy.bundle.v1",
+  "schema": "psa.aoe.strategy.bundle",
+  "schema_version": 1,
   "policy_version": 1,
-  "files": {
-    "model.csv": "7a0aba35d02b63290dd395474e96a0fb71eff6c0ddb2f2f5ab4a17384ae4a731",
-    "points.csv": "a8e1014e9787b310986fb44bc28c3e9854b5305f0f712cf2515e0df13438efb3",
-    "case.json": "95ea51c008ac636c09beac877a0e6b2316d6051f7a7580ee1dbb631a7b0ac564"
+  "points": {
+    "path": "points.csv",
+    "sha256": "a8e1014e9787b310986fb44bc28c3e9854b5305f0f712cf2515e0df13438efb3"
+  },
+  "models": [
+    {
+      "path": "model.csv",
+      "sha256": "7a0aba35d02b63290dd395474e96a0fb71eff6c0ddb2f2f5ab4a17384ae4a731"
+    }
+  ],
+  "case": {
+    "path": "case.json",
+    "sha256": "95ea51c008ac636c09beac877a0e6b2316d6051f7a7580ee1dbb631a7b0ac564"
   }
 }

@@ -40,10 +40,16 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 ### strategy 表
 
 第 34 个 `strategy` 表为零行、一行或多行。零行表示未启用（可以没有列）；非空表允许
-`strategy_dir`、`enabled`、`strategy_id` 三列，`strategy_dir` 必填非空字符串，
-`enabled` 可选布尔列，默认 `true`。单行时可省略 `strategy_id`，结果侧车中的
-`strategy_id` 为空字符串；多行时 `strategy_id` 必填、非空且唯一。完整 34 参数调用
-必须给出第 34 个位置；旧 33 参数调用整体省略该位置。
+`strategy_dir`、`strategy_url`、`strategy_root`、`enabled`、`strategy_id` 列。
+每行必须且只能提供 `strategy_dir`（本地目录）或 `strategy_url`（远程包），未使用的
+来源列可以缺省或为 null。`enabled` 可选布尔列，默认 `true`。单行时可省略
+`strategy_id`，结果侧车中的 `strategy_id` 为空字符串；多行时 `strategy_id` 必填、
+非空且唯一。完整 34 参数调用必须给出第 34 个位置；旧 33 参数调用整体省略该位置。
+
+本地行可共享一个可选 `strategy_root`：缺省使用进程当前工作目录；指定时所有本地行
+必须给出同一个非空路径，根 canonicalize 后作为目录/文件包含边界。远程行必须把
+`strategy_root` 留空。`enabled=false` 仍校验列类型、来源互斥、路径字面值和共享根
+一致性，但不访问文件系统或网络。
 
 RSS 中构造单行、启用策略的表：
 
@@ -77,6 +83,35 @@ strategy = concat("vertical", strategy_alpha, strategy_beta);
 多目录要求所有点别名（大小写不敏感）和 AOE 模型 ID 在整个研究内唯一；不同策略可以
 观测同一只读物理量，但不能声明同一个可写目标，否则以
 `aoe_strategy_ownership_conflict` 拒绝。旧单目录脚本不需要增加 `strategy_id`。
+
+显式根示例：
+
+```text
+strategy = select(
+    alias("/srv/aoe/strategies", strategy_root),
+    alias("low_voltage_cap", strategy_dir),
+    para
+);
+```
+
+远程包示例（必须构建启用 `aoe-strategy-remote`，并显式设置
+`PSA_AOE_ALLOW_REMOTE=1`）：
+
+```text
+strategy = select(
+    alias("https://example.test/aoe/low_voltage_cap/", strategy_url),
+    para
+);
+```
+
+远程 URL 只允许 HTTPS、无 userinfo/query/fragment，结尾必须是 `/` 或
+`/manifest.json`；代理、重定向和私有/回环地址均拒绝。远程与本地行可以在同一张表
+混合，但每行只能选择一种来源。
+
+需要审计包身份时在 `para.result` 显式请求 `strategy_source`。它返回固定列
+`strategy_index,strategy_id,source_kind,source_locator,source_location_sha256,manifest_sha256,bundle_schema,policy_version`：
+本地来源写安全相对目录，远程来源只写脱敏 origin，不输出 URL 路径原文。未启用策略时
+该结果是保留列类型的零行表；不请求该结果时不产生额外读取或收据输出。
 
 ### 可运行案例
 
@@ -125,7 +160,7 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 - 33 参数：原有 QSTS；
 - 第 34 个 `strategy` DataFrame：可选策略输入，列为 `strategy_dir`、可选 `enabled`、
   可选/多行时必需的 `strategy_id`；多行按表行顺序加载；
-- 策略目录使用 `manifest.json`、`points.csv`、`case.json` 和 `models` 有序数组；
+- 策略包使用 `manifest.json`、`points`、有序 `models` 和可选 `case`；
 - `models` 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；
 - 启用策略时 `control_mode` 必须显式为 `TIME`、`STATIC` 或 `EVENT`；`OFF`、缺省和
   非法值拒绝；
@@ -160,31 +195,12 @@ PLCC 使用异步 `Dispatcher`：常驻进程、量测驱动，支持事件超�
 
 ## 策略包格式
 
-策略目录由 `manifest.json` 声明；manifest 决定 v1 单模型或 v2 多模型格式，二者不能混用。
-`policy_version` 必须等于发布常量 `AOE_STRATEGY_POLICY_VERSION`（当前为 `1`）。
-
-### v1（单模型，固定三文件）
+策略目录由 `manifest.json` 声明。当前只有一种包 schema，没有旧版本兼容分支：
 
 ```json
 {
-  "schema": "psa.aoe.strategy.bundle.v1",
-  "policy_version": 1,
-  "files": {
-    "model.csv": "<sha256>",
-    "points.csv": "<sha256>",
-    "case.json": "<sha256>"
-  }
-}
-```
-
-`files` 必须恰好包含 `model.csv`、`points.csv`、`case.json`；缺失报
-`aoe_strategy_bundle_missing`，多余文件报 `aoe_strategy_manifest_invalid`。
-
-### v2（多模型）
-
-```json
-{
-  "schema": "psa.aoe.strategy.bundle.v2",
+  "schema": "psa.aoe.strategy.bundle",
+  "schema_version": 1,
   "policy_version": 1,
   "points": { "path": "points.csv", "sha256": "<sha256>" },
   "case": { "path": "case.json", "sha256": "<sha256>" },
@@ -195,8 +211,14 @@ PLCC 使用异步 `Dispatcher`：常驻进程、量测驱动，支持事件超�
 }
 ```
 
-v2 不能出现 `files`；`models` 必须非空，路径必须位于 `models/*.csv` 且按数组顺序加载；
-每个文件独立解析，AOE ID 跨文件必须唯一。
+- `schema` 必须为 `psa.aoe.strategy.bundle`，`schema_version` 必须为 `1`；
+- `policy_version` 必须等于发布常量 `AOE_STRATEGY_POLICY_VERSION`（当前为 `1`）；
+- `points` 和 `models` 必需；`models` 非空，按数组顺序加载，AOE ID 跨文件必须唯一；
+- `case` 可选，只参与包身份和复现记录，不覆盖调用方网络、`solution` 或 `para`；
+- 所有声明路径必须是安全相对路径，不能是绝对路径、URI 或含 `..`；模型路径必须以
+  `.csv` 结尾；
+- 不允许旧 `files` 映射、旧 schema 名称或未知字段；缺失文件报
+  `aoe_strategy_bundle_missing`，多余文件报 `aoe_strategy_manifest_invalid`。
 
 ### points.csv
 
@@ -279,9 +301,9 @@ cap_states,capacitor_states,Capacitor.cap1,,true,60
 
 ### case.json 与完整性
 
-`case.json` 只作为复现身份参与哈希校验，不覆盖调用方的网络、`solution` 或 `para`。
-每次读取声明文件后都会核对 SHA-256，不一致报 `aoe_strategy_hash_mismatch`。重算 v1
-清单中的哈希：
+`case.json` 可选，只作为复现身份参与哈希校验，不覆盖调用方的网络、`solution` 或
+`para`。每次读取声明文件后都会核对 SHA-256，不一致报
+`aoe_strategy_hash_mismatch`。重算清单中的哈希：
 
 ```bash
 python3 - <<'PY'
@@ -289,13 +311,15 @@ from pathlib import Path
 import hashlib, json
 d = Path('sparrowzz/dss/strategies/low_voltage_cap')
 m = json.loads((d / 'manifest.json').read_text())
-m['files'] = {n: hashlib.sha256((d / n).read_bytes()).hexdigest()
-              for n in ('model.csv', 'points.csv', 'case.json')}
+h = lambda p: hashlib.sha256((d / p).read_bytes()).hexdigest()
+m['points']['sha256'] = h(m['points']['path'])
+if 'case' in m:
+    m['case']['sha256'] = h(m['case']['path'])
+for model in m['models']:
+    model['sha256'] = h(model['path'])
 (d / 'manifest.json').write_text(json.dumps(m, indent=2) + '\n')
 PY
 ```
-
-v2 需分别更新 `points`、`case` 和每个 `models` 条目的 `sha256`。
 
 ## 错误族
 
@@ -310,7 +334,13 @@ v2 需分别更新 `points`、`case` 和每个 `models` 条目的 `sha256`。
 | `aoe_strategy_path_invalid` | 目录或声明路径不安全、越界 | 使用调用根内的相对目录，去掉绝对路径、URI、`..` |
 | `aoe_strategy_bundle_missing` | 目录、manifest 或声明文件缺失 | 检查策略目录和声明文件名 |
 | `aoe_strategy_hash_mismatch` | 文件 SHA-256 与声明不符 | 重算清单，不要跳过校验 |
-| `aoe_strategy_manifest_invalid` | schema、policy_version、字段或声明不合法 | 按 v1/v2 结构修正 manifest |
+| `aoe_strategy_manifest_invalid` | schema、schema_version、policy_version、字段或声明不合法 | 按单一 schema 结构修正 manifest |
+| `aoe_strategy_remote_disabled` | 远程源未在构建或运行环境启用 | 构建启用 `aoe-strategy-remote`，并设置 `PSA_AOE_ALLOW_REMOTE=1` |
+| `aoe_strategy_remote_url_invalid` | URL scheme、userinfo、query、fragment、主机或路径非法 | 使用无凭据、无查询的 HTTPS 包 URL |
+| `aoe_strategy_remote_unreachable` | DNS、TLS、连接或 HTTP 状态失败 | 检查来源可达性和证书 |
+| `aoe_strategy_remote_redirect` | 来源返回重定向 | 改为直接指向最终 HTTPS 包地址 |
+| `aoe_strategy_remote_limit` | 文件/总大小、超时或重试预算超限 | 缩小包或拆分策略 |
+| `aoe_strategy_remote_path_invalid` | 声明路径越出 base URL 或不是安全 ASCII 相对路径 | 修正 manifest 路径，不要做编码修复 |
 | `aoe_strategy_invalid_input` | strategy 表结构、CSV、绑定、只读写入或时间输入错误 | 按错误中的行列、kind 和位置修正 |
 | `aoe_strategy_unknown_target` | 目标设备不存在 | 核对 `element` 的设备类前缀和名称 |
 | `aoe_strategy_ownership_conflict` | 与原生控制或其他策略争用写字段 | 移除重叠写目标 |

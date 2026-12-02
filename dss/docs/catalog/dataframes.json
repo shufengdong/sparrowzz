@@ -9063,17 +9063,21 @@
       }
     },
     "strategy": {
-      "required": { "strategy_dir": "str" },
-      "optional": { "enabled": "bool", "strategy_id": "str" },
+      "required": {},
+      "optional": { "strategy_dir": "str", "strategy_url": "str", "strategy_root": "str", "enabled": "bool", "strategy_id": "str" },
       "row_count": "zero_or_more",
       "constraints": [
         "zero rows means strategy disabled and may have no columns",
-        "each non-empty row selects one strategy directory",
+        "each non-empty row selects exactly one source: strategy_dir for local or strategy_url for remote",
+        "unused source columns may be absent or null but not empty strings",
         "strategy_id is required, non-empty, and unique when multiple rows are present; a single row may omit it",
         "strategy_dir is a non-empty relative directory and must not contain URI, absolute, or parent components",
-        "unknown columns and explicit null are rejected",
-        "enabled defaults to true; disabled inputs do not access the filesystem",
-        "point aliases and AOE model ids must be unique across all strategy directories",
+        "strategy_url requires https and rejects userinfo, query, fragment, redirects and private or local addresses",
+        "all local rows either omit strategy_root or share one non-empty root; remote rows require null strategy_root",
+        "unknown columns and explicit null values in used source columns are rejected",
+        "enabled defaults to true; disabled inputs do not access the filesystem or network",
+        "remote rows require the aoe-strategy-remote feature and PSA_AOE_ALLOW_REMOTE=1; disabled remote rows only validate literals",
+        "point aliases and AOE model ids must be unique across all strategy sources",
         "different strategies may observe the same read-only physical target but cannot declare the same writable target"
       ],
       "schema_source": "tensoreval://expr_df/frame_ops.rs::parse_qsts_strategy",
@@ -9083,7 +9087,9 @@
         "shape": "uniform",
         "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
         "columns": [
-          { "name": "strategy_dir", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "strategy_dir", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "strategy_url", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" },
+          { "name": "strategy_root", "dtype": "str", "required": false, "nullable": true, "unit": "not_applicable" },
           { "name": "enabled", "dtype": "bool", "required": false, "nullable": false, "unit": "not_applicable" },
           { "name": "strategy_id", "dtype": "str", "required": false, "nullable": false, "unit": "not_applicable" }
         ],
@@ -11140,6 +11146,30 @@
         "allowedConversions": [],
         "rules": [],
         "source": [ "mems/src/ml/expr_df/frame_ops/qsts_output.rs::strategy_audit_frame" ],
+        "shape": "uniform"
+      }
+    },
+    "strategy_source": {
+      "contract": {
+        "kind": "result",
+        "rowCount": "zero_or_more",
+        "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
+        "columns": [
+          { "name": "strategy_index", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "strategy_id", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "source_kind", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "source_locator", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "source_location_sha256", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "manifest_sha256", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "bundle_schema", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "policy_version", "dtype": "u32", "required": true, "nullable": false, "unit": "not_applicable" }
+        ],
+        "stableKeys": [ "strategy_index" ],
+        "sortKeys": [ "strategy_index" ],
+        "columnAliases": {},
+        "allowedConversions": [],
+        "rules": [],
+        "source": [ "mems/src/ml/expr_df/frame_ops/qsts_output.rs::strategy_source_frame" ],
         "shape": "uniform"
       }
     }

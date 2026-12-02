@@ -1225,6 +1225,13 @@
           "schemaRef": "qsts_outputs.strategy_audit",
           "description": "AOE 策略命令生命周期审计侧车；仅策略启用且显式请求时出现。",
           "recommended": false
+        },
+        {
+          "id": "strategy_source",
+          "name": "strategy_source",
+          "schemaRef": "qsts_outputs.strategy_source",
+          "description": "AOE 策略包加载收据；显式请求时出现，无启用策略时为零行表。",
+          "recommended": false
         }
       ],
       "resultConstraints": [
@@ -1813,6 +1820,13 @@
           "name": "strategy_audit",
           "schemaRef": "qsts_outputs.strategy_audit",
           "description": "AOE 策略命令生命周期审计侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_source",
+          "name": "strategy_source",
+          "schemaRef": "qsts_outputs.strategy_source",
+          "description": "AOE 策略包加载收据；显式请求时出现，无启用策略时为零行表。",
           "recommended": false
         }
       ],
