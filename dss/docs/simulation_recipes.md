@@ -201,8 +201,9 @@ monitor, energy_meter, fault, para
 
 需要 AOE 自定义策略时，在 `para` 之后追加第 34 个 `strategy` 表；不能把策略表插到
 `para` 之前，也不能用策略表替换任何研究表。启用策略时还必须满足
-`solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`，且首版不接受非空 `fault` 或
-`execution_trace`。策略目录、
+`solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`。非空 `fault` 和
+`execution_trace` 可与策略同时使用；故障期间保护优先，策略侧车记录取消/重咨询。
+策略目录、
 多模型 manifest 和侧车结果见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 
 `strategy_summary` 返回一行 `scan_count,skipped_count`；`strategy_step` 返回带

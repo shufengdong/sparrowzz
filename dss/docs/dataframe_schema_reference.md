@@ -372,7 +372,8 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 - 多目录要求点别名（大小写不敏感）和 AOE 模型 ID 在整个研究内唯一；不同策略可观测
   同一只读物理量，但不能声明同一个可写目标；
 - 启用时必须显式设置 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`，且首版
-  不接受非空 `fault` 或 `execution_trace`。
+  支持非空 `fault` 和 `execution_trace`；故障候选不可用时保护优先，策略扫描跳过并
+  取消旧解挂起命令。
 
 「调用根」是门面求值开始时的进程当前工作目录（规范化后），不是 `.rss` 文件目录；
 `strategy_dir` 相对它解析，且目录和所有文件都不能越出该根。
@@ -813,6 +814,8 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 同一 `command_id` 跨时步稳定。空审计仍保留全部列和类型。
 
 `execution_trace` 不是逐时步电气结果，不追加 `time/load_multiplier/generation_multiplier`；
+它可以与 AOE 策略侧车同时请求。轨迹记录原生控制、保护、量测和求解动作，策略设点与
+取消动作以 `strategy_audit` 为准；故障期间策略扫描跳过时的空步不产生策略行。
 它的固定 30 列登记在机器目录的 `result_frames.execution_trace`。其中 `causes,state_before,
 state_after,profile_causes,controller_solve_causes` 是 JSON 字符串。执行计划为该表追加
 `epoch_index,solve_event_sequence`。

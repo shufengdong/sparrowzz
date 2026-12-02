@@ -221,8 +221,8 @@ execution_trace
 保护状态表中的 `phases` 与 `phase_states` 是位置对应的 `list<str>`。没有配置某个
 子系统时，相应结果是保留固定列结构的零行表。
 未启用策略的 33 参数入口在 `fault` 非空时不接受 `execution_trace`；带故障轨迹应使用
-下面的 DSS execution-plan 入口。启用 AOE 策略时，非空 `fault` 和 `execution_trace`
-都不支持，见下一节。
+下面的 DSS execution-plan 入口。启用 AOE 策略后，`fault` 和 `execution_trace` 可以
+同时使用，见下一节。
 
 #### AOE 策略参数（可选第 34 个）
 
@@ -231,8 +231,9 @@ DataFrame；完整调用必须给出这一位置（可为零行），旧 33 参�
 `strategy_dir`（相对调用根）、可选 `enabled` 和多行时必需的 `strategy_id`；一个目录内
 可按 manifest 的 `models` 数组加载多个 AOE 模型文件。多行时每行一个目录，点别名和
 AOE 模型 ID 必须在整个研究内唯一。启用时必须
-显式设置 `control_mode` 为 `TIME`、`STATIC` 或 `EVENT`；非空 `fault` 和
-`execution_trace` 暂不支持。策略侧车
+显式设置 `control_mode` 为 `TIME`、`STATIC` 或 `EVENT`。非空 `fault` 和
+`execution_trace` 可与策略同时请求；故障候选不可用时保护优先，策略扫描跳过并取消
+旧解挂起命令，审计记录 `canceled`/`reason=fault`。策略侧车
 `strategy_summary` / `strategy_step` 只在启用且 `para.result` 请求时出现。
 详见 [`aoe_custom_strategy.md`](aoe_custom_strategy.md)。
 

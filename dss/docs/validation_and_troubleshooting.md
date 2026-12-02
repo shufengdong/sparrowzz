@@ -205,7 +205,7 @@ ID 在整个研究内唯一。
 | `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
 | `aoe_strategy_not_enabled` | 未启用策略却请求了 `strategy_summary`/`strategy_step` | 去掉侧车结果，或追加启用的第 34 个策略表 |
 | `aoe_strategy_unsupported_mode` | `solution.control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
-| `aoe_strategy_unsupported_combination` | 启用策略同时使用非空 `fault` 或请求 `execution_trace` | 首版拆成两次研究，或移除该组合 |
+| `aoe_strategy_unsupported_combination` | 启用策略却走全量落地缓冲路径 | 使用支持的流式/收集式门面路径 |
 | `aoe_strategy_path_invalid` | `strategy_dir` 或声明路径不是调用根内的安全相对路径 | 去掉绝对路径、URI 和 `..`；确认符号链接不越界 |
 | `aoe_strategy_bundle_missing` | 策略目录、manifest 或声明文件缺失 | 按 manifest 声明补齐文件 |
 | `aoe_strategy_hash_mismatch` | 文件 SHA-256 与 manifest 声明不符 | 重算并更新声明，不要跳过校验 |
