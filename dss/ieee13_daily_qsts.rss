@@ -49,7 +49,7 @@ shape_assignment = select(
     load
 );
 
-// 请求逐相电压、负荷实际状态和每步求解摘要。
+// 请求末态逐相电压、负荷实际状态和求解摘要。
 qsts_para = with_columns(
     alias(exact, line_model),
     alias("bus_phase,load_state,summary", result),

@@ -3453,6 +3453,13 @@
             "required": false,
             "nullable": true,
             "unit": "not_applicable"
+          },
+          {
+            "name": "open_dss_single_phase_delta",
+            "dtype": "bool",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable"
           }
         ],
         "stableKeys": [
@@ -5627,7 +5634,8 @@
         "max_control_iter": "u32_semantics",
         "tol": "f64",
         "line_model": "str",
-        "result": "str"
+        "result": "str",
+        "algorithm": "str"
       },
       "constraints": [
         "zero rows selects analysis defaults unless an analysis requires one row",
@@ -5635,7 +5643,8 @@
         "base_frequency_hz is finite and positive when present",
         "max_iter and max_control_iter are positive integers when present",
         "tol is finite and positive when present",
-        "result requires exactly one row and is a comma-separated list without empty, unknown or duplicate names"
+        "result requires exactly one row and is a comma-separated list without empty, unknown or duplicate names",
+        "algorithm 可选择 normal、current_injection 或 newton；省略时保留对应入口的默认或源设置"
       ],
       "row_count": "0_or_1",
       "schema_source": "psa/src/dsa/parse/params.rs",
@@ -5827,6 +5836,39 @@
               },
               "enum": {
                 "state": "not_applicable"
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            }
+          },
+          {
+            "name": "algorithm",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "omitted"
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "not_applicable"
+              },
+              "enum": {
+                "state": "values",
+                "values": [
+                  "normal",
+                  "current_injection",
+                  "newton"
+                ],
+                "caseInsensitive": false
               },
               "visibleWhen": {
                 "state": "always"
@@ -28002,6 +28044,34 @@
             "required": true,
             "nullable": false,
             "unit": "not_applicable"
+          },
+          {
+            "name": "open_dss_gfm_control",
+            "dtype": "bool",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "open_dss_gfm_amp_limit",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "A"
+          },
+          {
+            "name": "open_dss_gfm_amp_gain",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "open_dss_gfm_previous_profile",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable"
           }
         ],
         "stableKeys": [
@@ -29282,7 +29352,8 @@
         "max_iter": "u32_semantics",
         "max_control_iter": "u32_semantics",
         "tol": "f64",
-        "result": "str"
+        "result": "str",
+        "algorithm": "str"
       },
       "constraints": [
         "exactly one row",
@@ -29290,7 +29361,8 @@
         "line_model is modified or exact",
         "max_iter and max_control_iter are positive integers when present",
         "tol is finite and positive when present",
-        "result is a comma-separated list without empty, unknown or duplicate names"
+        "result is a comma-separated list without empty, unknown or duplicate names",
+        "algorithm 可选择 normal、current_injection 或 newton；省略时保留对应入口的默认或源设置"
       ],
       "row_count": 1,
       "schema_source": "psa/src/dsa/parse/params.rs",
@@ -29482,6 +29554,39 @@
               },
               "enum": {
                 "state": "not_applicable"
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            }
+          },
+          {
+            "name": "algorithm",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "omitted"
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "not_applicable"
+              },
+              "enum": {
+                "state": "values",
+                "values": [
+                  "normal",
+                  "current_injection",
+                  "newton"
+                ],
+                "caseInsensitive": false
               },
               "visibleWhen": {
                 "state": "always"
@@ -35892,6 +35997,7 @@
         "open_dss_v_max_pu",
         "open_dss_limit_current",
         "open_dss_balanced",
+        "open_dss_single_phase_delta",
         "dynamic_model",
         "dynamic_control_mode",
         "kvdc_kv",
@@ -36368,6 +36474,13 @@
           },
           {
             "name": "open_dss_balanced",
+            "dtype": "bool",
+            "required": true,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "open_dss_single_phase_delta",
             "dtype": "bool",
             "required": true,
             "nullable": true,
@@ -41933,10 +42046,11 @@
       },
       "constraints": [
         "exactly one row",
-        "line_model is exactly the case-sensitive string exact"
+        "line_model is exactly the case-sensitive string exact",
+        "可选 solver、algorithm、max_iter、max_control_iter 和 tol；其余列禁止"
       ],
       "row_count": 1,
-      "schema_source": "psa/src/dsa/parse/dss_sequence_schema.rs",
+      "schema_source": "psa/src/dsa/parse/dss_sequence_projection.rs",
       "dispatch_source": "mems/src/ml/expr_df/frame_ops.rs",
       "contract": {
         "kind": "struct",
@@ -41976,6 +42090,168 @@
                 "state": "always"
               }
             }
+          },
+          {
+            "name": "solver",
+            "dtype": "str",
+            "required": false,
+            "nullable": false,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "value",
+                "value": "newton"
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "not_applicable"
+              },
+              "enum": {
+                "state": "values",
+                "values": [
+                  "radial",
+                  "newton"
+                ],
+                "caseInsensitive": true
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            }
+          },
+          {
+            "name": "max_iter",
+            "dtype": "u32",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "value",
+                "value": 100
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "bounded",
+                "minimum": 0,
+                "maximum": null,
+                "minimumInclusive": false,
+                "maximumInclusive": false
+              },
+              "enum": {
+                "state": "not_applicable"
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            }
+          },
+          {
+            "name": "max_control_iter",
+            "dtype": "u32",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "value",
+                "value": 30
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "bounded",
+                "minimum": 0,
+                "maximum": null,
+                "minimumInclusive": false,
+                "maximumInclusive": false
+              },
+              "enum": {
+                "state": "not_applicable"
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            }
+          },
+          {
+            "name": "tol",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "value",
+                "value": 1e-06
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "bounded",
+                "minimum": 0,
+                "maximum": null,
+                "minimumInclusive": false,
+                "maximumInclusive": false
+              },
+              "enum": {
+                "state": "not_applicable"
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            }
+          },
+          {
+            "name": "algorithm",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "omitted"
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "not_applicable"
+              },
+              "enum": {
+                "state": "values",
+                "values": [
+                  "normal",
+                  "current_injection",
+                  "newton"
+                ],
+                "caseInsensitive": false
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            }
           }
         ],
         "stableKeys": [],
@@ -41988,6 +42264,13 @@
           "psa/src/dsa/parse/dss_sequence_projection.rs"
         ],
         "shape": "uniform"
+      },
+      "optional": {
+        "solver": "str",
+        "max_iter": "u32",
+        "max_control_iter": "u32",
+        "tol": "f64",
+        "algorithm": "str"
       }
     },
     "sequence_diagnostic": {

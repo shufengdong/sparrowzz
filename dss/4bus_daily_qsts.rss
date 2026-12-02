@@ -25,7 +25,7 @@ shape_assignment = select(
     para
 );
 
-// 使用精确线路模型，返回每个时点按母线和相展开的复电压。
+// 使用精确线路模型，返回末态按母线和相展开的复电压。
 qsts_para = with_columns(
     alias(exact, line_model),
     alias(bus_phase, result),
