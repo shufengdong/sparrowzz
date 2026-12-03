@@ -1,11 +1,11 @@
 # DSS 机器目录格式
 
-本目录是 `tensoreval --df` DataFrame 研究门面的发布合同。调用方必须从同一版本同时读取：
+本目录并列保存 `tensoreval --df` DataFrame 研究门面合同与 PSA HELICS 合同。RSS 调用方必须从同一版本同时读取：
 
 - `functions.json`（schema version 2）：函数分派名、arity、规范参数组和结果名；
-  `conditional_results` 列出只在特定输入条件下可请求的结果（当前为 QSTS AOE 策略侧车），
+  `conditional_results` 列出需按各自条件请求的结果（当前为 QSTS AOE 策略侧车及加载收据），
   它们与原生 `*_RESULT_NAMES` 分离，但仍出现在 `results` 和门面的结果列表中；
-- `study_facades.json`（schema version 1）：逐门面的参数位置、`inputKind`、`schemaRef`、结果映射和结果选择约束；
+- `study_facades.json`（schema version 2）：逐门面的参数位置、`inputKind`、`schemaRef`、结果映射和结果选择约束；version 2 增加基于启用行的结果条件例外；
 - `dataframes.json`（schema version 4）：输入、Struct 和结果 DataFrame 的完整执行 schema；version 4 正式发布机器规则联合类型，并规定只有 Struct 列可以声明 `card`。
 - `case_projections.json`（schema version 2）：DSS 来源函数到 DataFrame 门面的投影 profile、projector 完整输出、门面输入/结果合同、bundle 结果映射与稳定诊断。
 
@@ -15,6 +15,31 @@
 `result_frames.harmonic_execution_*` schema。它们把任意频率次数、实际频率、Solve 序号和连续
 时钟发布为固定尾部列 `frequency_order`、`frequency_hz`、`step_index`、`time_s`；静态
 `result_frames.harmonic_*` schema 仅属于 `ds_harmonic_study`，禁止混用。
+
+## PSA HELICS 独立合同
+
+HELICS 的协议为 `psa-helics-parquet-v1`，案例目录为 `dss/helics/catalog.json`。应用文档从
+当前启用 `native-helics,qsts-mumps` 的类型注册表生成，文件均使用 `helics-` 前缀：
+
+- [`helics-manifest.json`](helics-manifest.json)：13 个文件的哈希、字节数与章节索引；
+- [`helics-document_index.json`](helics-document_index.json)：按稳定 section ID、文件和锚点检索；
+- [`helics-engine.json`](helics-engine.json)：协议、版本、实际能力和公开命令；应与目标程序的 `cosim contract --json` 相同；
+- [`helics-studies.json`](helics-studies.json)：研究可用性与完整输入/结果合同；
+- [`helics-inputs.json`](helics-inputs.json)：模型/Data/Struct 输入、单位、主键和 `mutation` 变更边界；
+- [`helics-results.json`](helics-results.json)：Snappy Parquet 结果及含 tick/phase 的完整复合主键；
+- [`helics-errors.json`](helics-errors.json)：CLI 稳定错误码。
+
+QSTS 在上述构建中可用；一微网案例仅投影 `mg1`，曲线须覆盖该变体的完整 tick 网格。
+`study.time`、`study.pcc`、`study.roles` 的公共覆盖保持模板值，`scenario.events` 只允许空覆盖。
+应用中编辑 PCC 经用户确认后由服务端组合为私有案例；命名输入的路径由 adapter 管理。
+所有文件、哈希与索引须一并更新，保留其他引擎目录；校验命令为：
+
+```bash
+psa-helics-api-docs --layout helics --out sparrowzz/dss/docs --verify
+```
+
+文档按需读取的入口和实际应用流程见 [HELICS 文档](../helics.md)。
+zjudss 在重启时读取并发布新的不可变资源快照；新研究应使用当前快照，既有运行保留其冻结身份。
 
 ## rssbundle 投影合同
 
@@ -101,10 +126,75 @@ bundle manifest schema v2 的 `projection` 包含 `source_function`、`profile`�
 harmonic profile 当前没有发布案例。AutoAdd/RelCalc 的新 bundle
 会发布 `disabled` profile 与 `TENSOREVAL.RSS.BUNDLE.PROJECTION_UNAVAILABLE`，不会生成近似研究。
 
+## AOE 策略合同与已知边界
+
+两种 QSTS 门面的完整 arity 为 34，兼容旧 33 参数调用；第 34 位引用 `frames.strategy`，
+输入类别为 `data`。来源列为 `strategy_dir` / `strategy_url`，本地共享根为 `strategy_root`，
+另有 `enabled` 和 `strategy_id`。未使用的来源列和远程行的根允许为 null；单行 ID 也
+允许为 null，多行 ID 仍须非空且唯一。输入列可空不等于任意来源组合均合法。
+
+四张策略结果引用 `qsts_outputs.strategy_summary`、`strategy_step`、`strategy_audit`
+与 `strategy_source`，都在显式请求时交付。前三张要求策略启用；加载收据不要求有启用
+策略，无启用策略时返回保留类型的空表。四张表都与 Rust 构造器校验列顺序，审计和
+收据各有列顺序漂移的拒绝测试；收据合同标识为 `psa.aoe.strategy.source.v1`。
+
+AOE 包使用单独的 manifest 格式 `psa.aoe.strategy.bundle` / `schema_version=1`，与
+本目录 JSON 的 schema version、rssbundle manifest v2 不是同一种版本。旧 AOE v1/v2
+需要[显式迁移](../aoe_custom_strategy.md#策略包格式)，不能作为当前格式直接读取。
+
+两种 QSTS 的 `execution_trace` 仅在 `fault` 非空且没有启用策略行时不可用。
+该条件由 version 2 的 `conditional_unavailable.when` 与 `unless` 共同表达，详见下节。
+远程 HTTPS 成功路径等价性和完整严格静态门禁也应与 catalog 结构检查分别验收。
+
+## 结果条件合同（study_facades version 2）
+
+消费者必须先检查 `study_facades.json.schema_version == 2`；新版消费者拒绝 version 1，
+仅支持 version 1 的旧消费者也必须拒绝 version 2，不能忽略 `unless` 后继续执行。
+version 1 无法完整表达启用策略时的故障与轨迹组合，不能作为此版本的兼容合同。
+其余三个 catalog 的格式版本不变；AOE 策略包自身仍为 `schema_version=1`。
+
+```json
+{
+  "type": "conditional_unavailable",
+  "result": "execution_trace",
+  "when": { "input": "fault", "nonEmpty": true },
+  "unless": {
+    "input": "strategy",
+    "anyEnabledRow": { "field": "enabled", "default": true }
+  }
+}
+```
+
+`conditional_unavailable` 只允许 `type`、`result`、`when` 和可选的 `unless`。
+`when` 必须且只能含 `input` 与布尔 `nonEmpty`，按指定输入的行数是否大于零比较。
+`unless` 必须且只能含 `input` 与 `anyEnabledRow`；后者必须且只能含 `field` 和
+布尔 `default`。`input` 引用门面的稳定输入 id；`field` 必须引用该输入 schema 的
+布尔列。所有未知字段、未知输入、未知列和错误类型均拒绝，不能静默忽略。
+
+结果不可用的条件为 `when 为真且 unless 不为真`；省略 `unless` 时只判断 `when`。
+`anyEnabledRow` 按完整输入表求值：
+
+- 输入整体省略或零行时为假；因此旧 33 参数调用和空策略表仍受原生故障/轨迹限制。
+- 非空表缺少整个 `enabled` 列时，每行使用 `default=true`，因此存在启用策略。
+- 列存在时，每行必须为非 null 的布尔值；任一 `true` 即为真，全 `false` 为假。
+- 所有行均须完成类型校验；不能因前一行为 `true` 而跳过后续非法值。
+
+生成器须先按输入 schema 验证表结构与取值，再执行结果条件。`validate_catalog.py`
+提供宿主可导入的参考执行入口 `unavailable_results(study_facades, dataframes,
+function, input_rows)`：`input_rows` 是以输入 id 为键、行字典列表为值的映射，返回
+不可用结果名的集合。缺省输入用缺省键或空列表表示；列缺省须在所有行省略该键，
+列存在时每行均须提供该键。它校验版本和条件结构，并执行上述行语义，不替代完整
+输入校验或潮流求解。该入口的行为回归覆盖两种 QSTS 的空表、全禁用、启用、缺省列
+和多行混合情况，以及 null、错误类型和未知条件字段的拒绝。
+参考执行器可以与 catalog JSON 独立分发，无需 Rust 源码；宿主导入模块后自行读取并
+传入同一发布版本的两个 JSON 对象。模块中的默认路径仅用于完整主仓库的完整性校验，
+独立分发时不能调用依赖源码、rssbundle 和其余文档的 `main()`。
+
 ## 执行合同与展示字段
 
 下列字段属于执行合同，修改后必须视为 schema 变化：
 
+- `study_facades.resultConstraints` 及其条件和例外谓词；
 - `dtype_grammar`；
 - `contract.kind`、`rowCount`、`shape` 和 `columnPolicy`；
 - `columns` 中的顺序、`name`、`dtype`、`required`、`nullable` 和 `unit`；

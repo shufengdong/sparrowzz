@@ -11,14 +11,16 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 
-ROOT = Path(__file__).resolve().parents[4]
+# 参考条件执行器可独立分发；导入时不探测 Rust 源码，浅目录也能安全构造校验路径。
+ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent
 DOCS = ROOT / "sparrowzz/dss/docs"
 FUNCTIONS = DOCS / "catalog/functions.json"
 DATAFRAMES = DOCS / "catalog/dataframes.json"
 STUDY_FACADES = DOCS / "catalog/study_facades.json"
+STUDY_FACADE_SCHEMA_VERSION = 2
 CASE_PROJECTIONS = DOCS / "catalog/case_projections.json"
 RSSBUNDLES = ROOT / "sparrowzz/dss/rssbundle"
-TENSOREVAL = next(ROOT.glob("*/src/bin/tensoreval.rs"))
+TENSOREVAL = ROOT / "mems/src/bin/tensoreval.rs"
 RUNTIME_SRC = TENSOREVAL.parents[1]
 TRANSLATE = RUNTIME_SRC / "ml/expr_df/translate.rs"
 FRAME_OPS = RUNTIME_SRC / "ml/expr_df/frame_ops.rs"
@@ -38,7 +40,7 @@ RESULT_CONSTANTS = {
     "RESTORE_RESULT_NAMES": {"ds_restore"},
     "HARMONIC_RESULT_NAMES": {"ds_harmonic_study", "ds_harmonic_execution_plan"},
     "FAULT_RESULT_NAMES": {"ds_fault_study"},
-    "POWER_FLOW_RESULT_NAMES": {"ds_radial_pf", "ds_newton_raphson_pf"},
+    "POWER_FLOW_RESULT_NAMES": {"ds_pf", "ds_radial_pf", "ds_newton_raphson_pf"},
 }
 
 NATIVE_DSS_RESULT_CONSTANTS = {
@@ -122,6 +124,8 @@ UNSIGNED_INTEGER_DTYPES = {"u8", "u32", "u64", "u32_semantics"}
 QSTS_STRATEGY_RESULT_BUILDERS = {
     "strategy_summary": "strategy_summary_frame",
     "strategy_step": "strategy_step_frame",
+    "strategy_audit": "strategy_audit_frame",
+    "strategy_source": "strategy_source_frame",
 }
 
 QSTS_RESULT_BUILDERS = {
@@ -863,6 +867,9 @@ def validate_result_constraints(function, facade, dataframes, result_names, reco
             if not set(selected).issubset(recommended):
                 fail(f"{function} recommended results do not include its fixed result set")
         elif kind == "conditional_unavailable":
+            unknown = set(constraint) - {"type", "result", "when", "unless"}
+            if unknown:
+                fail(f"{function} conditional_unavailable has unknown fields {sorted(unknown)}")
             result = constraint.get("result")
             if not isinstance(result, str) or not result:
                 fail(f"{function} conditional_unavailable.result must be a non-empty string")
@@ -871,6 +878,8 @@ def validate_result_constraints(function, facade, dataframes, result_names, reco
             when = constraint.get("when")
             if not isinstance(when, dict):
                 fail(f"{function} conditional_unavailable.when must be an object")
+            if set(when) != {"input", "nonEmpty"}:
+                fail(f"{function} conditional_unavailable.when must contain exactly input and nonEmpty")
             input_id = when.get("input")
             if not isinstance(input_id, str) or not input_id:
                 fail(f"{function} conditional_unavailable.when.input must be a non-empty string")
@@ -878,6 +887,25 @@ def validate_result_constraints(function, facade, dataframes, result_names, reco
                 fail(f"{function} conditional_unavailable references unknown input {input_id}")
             if not isinstance(when.get("nonEmpty"), bool):
                 fail(f"{function} conditional_unavailable.when.nonEmpty must be boolean")
+            if "unless" in constraint:
+                unless = constraint["unless"]
+                if not isinstance(unless, dict) or set(unless) != {"input", "anyEnabledRow"}:
+                    fail(f"{function} conditional_unavailable.unless must contain exactly input and anyEnabledRow")
+                unless_input = unless["input"]
+                if not isinstance(unless_input, str) or unless_input not in inputs_by_id:
+                    fail(f"{function} conditional_unavailable.unless references unknown input {unless_input}")
+                predicate = unless["anyEnabledRow"]
+                if not isinstance(predicate, dict) or set(predicate) != {"field", "default"}:
+                    fail(f"{function} anyEnabledRow must contain exactly field and default")
+                if not isinstance(predicate["default"], bool):
+                    fail(f"{function} anyEnabledRow.default must be boolean")
+                schema = schema_at(dataframes, inputs_by_id[unless_input]["schemaRef"])
+                columns = {column["name"]: column for column in schema["contract"]["columns"]}
+                field = predicate["field"]
+                if not isinstance(field, str) or field not in columns:
+                    fail(f"{function} anyEnabledRow references unknown field {field}")
+                if columns[field]["dtype"] != "bool":
+                    fail(f"{function} anyEnabledRow.field must reference a boolean column")
         else:
             fail(f"{function} has unknown result constraint {kind}")
 
@@ -895,9 +923,52 @@ def validate_result_constraints(function, facade, dataframes, result_names, reco
         )
 
 
+def unavailable_results(study_facades, dataframes, function, input_rows):
+    """供宿主使用的结果条件参考执行器；输入为按输入 id 索引的行字典列表。
+
+    调用方须先按 DataFrame schema 校验完整输入；此处仅执行结果可用性条件，
+    并拒绝启用列中的 null、非布尔值和不齐全的行。它不替代求解器或输入校验器。
+    """
+    if study_facades.get("schema_version") != STUDY_FACADE_SCHEMA_VERSION:
+        fail("study_facades.json must use schema_version 2")
+    facade = next((item for item in study_facades["facades"] if item["function"] == function), None)
+    if facade is None:
+        fail(f"unknown study facade function {function}")
+    names = [item["name"] for item in facade["results"]]
+    recommended = {item["name"] for item in facade["results"] if item.get("recommended")}
+    validate_result_constraints(function, facade, dataframes, names, recommended)
+
+    def rows_for(input_id):
+        rows = input_rows.get(input_id, [])
+        if not isinstance(rows, list) or any(not isinstance(row, dict) for row in rows):
+            fail(f"{function} input {input_id} must be a list of row objects")
+        return rows
+
+    unavailable = set()
+    for constraint in facade["resultConstraints"]:
+        if constraint["type"] != "conditional_unavailable":
+            continue
+        when = constraint["when"]
+        matches = bool(rows_for(when["input"])) == when["nonEmpty"]
+        excepted = False
+        if "unless" in constraint:
+            unless = constraint["unless"]
+            rows = rows_for(unless["input"])
+            predicate = unless["anyEnabledRow"]
+            field = predicate["field"]
+            has_column = any(field in row for row in rows)
+            values = [row.get(field) for row in rows] if has_column else [predicate["default"]] * len(rows)
+            if any(not isinstance(value, bool) for value in values):
+                fail(f"{function} {unless['input']}.{field} must contain non-null boolean values in every row")
+            excepted = any(values)
+        if matches and not excepted:
+            unavailable.add(constraint["result"])
+    return unavailable
+
+
 def validate_study_facades(functions, dataframes, study_facades, dsa_by_name):
-    if study_facades.get("schema_version") != 1:
-        fail("study_facades.json must use schema_version 1")
+    if study_facades.get("schema_version") != STUDY_FACADE_SCHEMA_VERSION:
+        fail("study_facades.json must use schema_version 2")
     semantics = study_facades.get("input_kind_semantics")
     if not isinstance(semantics, dict) or set(semantics) != {"model", "data", "struct"}:
         fail("study_facades input_kind_semantics must define model, data and struct")
@@ -1049,7 +1120,7 @@ def validate_study_facades(functions, dataframes, study_facades, dsa_by_name):
 
     by_function = {facade["function"]: facade for facade in facades}
     for group in [
-        ("ds_radial_pf", "ds_newton_raphson_pf"),
+        ("ds_pf", "ds_radial_pf", "ds_newton_raphson_pf"),
         ("ds_radial_qsts", "ds_newton_raphson_qsts"),
         ("ds_wls_se", "ds_mnmr_se", "ds_mce_se"),
         ("ds_network_dynamics", "ds_motor_dynamics"),
@@ -1083,6 +1154,11 @@ def validate_study_sequence_catalog(functions, dataframes, study_facades, case_p
             if item["schemaRef"] != reference:
                 fail("study sequence fixed input schema differs at " + item["id"])
             columns = resolve_contract_columns(dataframes, reference)
+            if item["id"] == "para":
+                optional = {c["name"]: c["dtype"] for c in columns if not c["required"]}
+                if optional != {"solver": "str", "algorithm": "str", "max_iter": "u32", "max_control_iter": "u32", "tol": "f64"}:
+                    fail("study sequence optional power-flow parameters differ")
+                columns = [c for c in columns if c["required"]]
             actual = [(c["name"], c["dtype"]) for c in columns]
             physical = re.findall(r'\("([^\"]+)", "([^\"]+)"\)', body)
             if actual != physical:
@@ -1183,6 +1259,7 @@ def validate_case_projections(case_projections, study_facades, dataframes, dsa_b
     if not isinstance(profile_aliases, dict):
         fail("case_projections.profileAliases must be an object")
     expected_sources = {
+        "ds_pf",
         "ds_radial_pf",
         "ds_newton_raphson_pf",
         "ds_dss_execution_plan",
@@ -1433,7 +1510,7 @@ class _CompactProtocolReader:
 
 
 def execution_para_values(path, label):
-    """Read one-row String values from Parquet schema/statistics without optional packages."""
+    """直接读取单行字符串参数，不依赖可选的 Parquet 软件包。"""
     contents = path.read_bytes()
     if len(contents) < 12 or contents[:4] != b"PAR1" or contents[-4:] != b"PAR1":
         fail(f"{label} frozen para input is not a Parquet file")
@@ -1455,11 +1532,13 @@ def execution_para_values(path, label):
         for field in schema[1:]
         if isinstance(field, dict)
     ]
+    if actual_schema == expected_schema + [(b"algorithm", 6, 1)]:
+        expected_schema = actual_schema
     if (
         not isinstance(schema, list)
         or not schema
         or schema[0].get(4) != b"root"
-        or schema[0].get(5) != 3
+        or schema[0].get(5) != len(expected_schema)
         or actual_schema != expected_schema
     ):
         fail(f"{label} frozen para input has an invalid solver/line_model/result schema")
@@ -1467,8 +1546,8 @@ def execution_para_values(path, label):
     if not isinstance(row_groups, list) or len(row_groups) != 1 or row_groups[0].get(3) != 1:
         fail(f"{label} frozen para input must contain one one-row row group")
     chunks = row_groups[0].get(1)
-    if not isinstance(chunks, list) or len(chunks) != 3:
-        fail(f"{label} frozen para input must contain three column chunks")
+    if not isinstance(chunks, list) or len(chunks) != len(expected_schema):
+        fail(f"{label} frozen para input column chunks differ from the schema")
     values = {}
     for chunk in chunks:
         column = chunk.get(3) if isinstance(chunk, dict) else None
@@ -1493,11 +1572,13 @@ def execution_para_values(path, label):
             values[path_parts[0].decode("utf-8")] = minimum.decode("utf-8")
         except UnicodeDecodeError:
             fail(f"{label} frozen para column value is not UTF-8")
+    if list(values) != [name.decode("utf-8") for name, _, _ in expected_schema]:
+        fail(f"{label} frozen para column values differ from the schema")
     return values, contents
 
 
 def validate_projector_input_overrides(label, manifest, profile, bundle_dir=None):
-    """Permit the unified execution bundle to freeze only its projected para Struct."""
+    """执行计划只允许冻结参数表，并校验可选的显式算法。"""
     if profile.get("projector") != "project_dss_execution_plan":
         return
     allowed = profile.get("frozenInputOverrides")
@@ -1532,28 +1613,34 @@ def validate_projector_input_overrides(label, manifest, profile, bundle_dir=None
         value = para.get(field)
         if not isinstance(value, str) or re.fullmatch(r"[0-9a-f]{64}", value) is None:
             fail(f"{label} frozen para input has invalid {field}")
-    schema_hasher = hashlib.sha256()
-    for column in contract.get("columns", []):
-        name = column.get("name") if isinstance(column, dict) else None
-        dtype = column.get("rustDtype") if isinstance(column, dict) else None
-        if not isinstance(name, str) or not isinstance(dtype, str):
-            fail(f"{profile.get('id')} frozen para contract has an invalid column")
-        schema_hasher.update(len(name).to_bytes(8, "big"))
-        schema_hasher.update(name.encode("utf-8"))
-        schema_hasher.update(len(dtype).to_bytes(8, "big"))
-        schema_hasher.update(dtype.encode("utf-8"))
-    if para["schema_sha256"] != schema_hasher.hexdigest():
+    required = contract.get("columns", [])
+    schemas = {}
+    for columns in (required, required + contract.get("optionalColumns", [])):
+        schema_hasher = hashlib.sha256()
+        for column in columns:
+            name = column.get("name") if isinstance(column, dict) else None
+            dtype = column.get("rustDtype") if isinstance(column, dict) else None
+            if not isinstance(name, str) or not isinstance(dtype, str):
+                fail(f"{profile.get('id')} frozen para contract has an invalid column")
+            schema_hasher.update(len(name).to_bytes(8, "big"))
+            schema_hasher.update(name.encode("utf-8"))
+            schema_hasher.update(len(dtype).to_bytes(8, "big"))
+            schema_hasher.update(dtype.encode("utf-8"))
+        schemas[schema_hasher.hexdigest()] = [column["name"] for column in columns]
+    if para["schema_sha256"] not in schemas:
         fail(f"{label} frozen para input schema hash differs from the catalog contract")
     if bundle_dir is not None:
         para_path = bundle_dir / para["path"]
         if not para_path.is_file():
             fail(f"{label} is missing frozen para input {para['path']}")
         values, contents = execution_para_values(para_path, label)
+        if list(values) != schemas[para["schema_sha256"]]:
+            fail(f"{label} frozen para input schema hash differs from its columns")
         actual_hash = hashlib.sha256(contents).hexdigest()
         if actual_hash != para["sha256"]:
             fail(f"{label} frozen para input hash is stale")
         solver = manifest.get("study", {}).get("solver")
-        expected_solver = {"radial": "radial", "newton-raphson": "newton"}.get(solver)
+        expected_solver = {"radial": "radial", "normal": "newton", "newton-raphson": "newton"}.get(solver)
         study_results = manifest.get("study", {}).get("results")
         result_map = profile.get("bundleResultMap", {})
         if expected_solver is None or not isinstance(study_results, list):
@@ -1567,6 +1654,11 @@ def validate_projector_input_overrides(label, manifest, profile, bundle_dir=None
             "line_model": "exact",
             "result": expected_result,
         }
+        if "algorithm" in values:
+            expected_algorithm = {"normal": "current_injection", "newton-raphson": "newton"}.get(solver)
+            if expected_algorithm is None:
+                fail(f"{label} frozen algorithm requires a matrix power-flow method")
+            expected_values["algorithm"] = expected_algorithm
         if values != expected_values:
             fail(f"{label} frozen para values differ: expected={expected_values}, actual={values}")
 
@@ -1699,10 +1791,12 @@ def validate_unified_execution_catalog(functions, dataframes, study_facades, cas
             {"name": "line_model", "dtype": "str", "rustDtype": "String"},
             {"name": "result", "dtype": "str", "rustDtype": "String"},
         ],
+        "optionalColumns": [{"name": "algorithm", "dtype": "str", "rustDtype": "String"}],
         "values": {
-            "solver": "manifest.study.solver: radial|newton-raphson -> radial|newton",
+            "solver": "manifest.study.solver: radial|normal|newton-raphson -> radial|newton|newton",
             "line_model": "exact",
             "result": "ordered profile.bundleResultMap(manifest.study.results)",
+            "algorithm": "可选的显式算法：current_injection 或 newton；省略时保留逐时段源设置",
         },
     }:
         fail("dss_execution frozen para contract differs from the generator contract")
@@ -1863,6 +1957,34 @@ def validate_sequence_manifest_contract(label, manifest, profile):
             fail(f"{label} cannot map sequence result {source} through {profile['id']}")
 
 
+def managed_call_matches(script, left, profile, inputs, solver):
+    """参数覆盖和调用必须一起匹配，不能只放行一个中间变量名。"""
+    aliases = [item["alias"] for item in inputs]
+    target = profile["targetFunction"]
+    direct = f"{left} = {target}({', '.join(aliases)});"
+    if direct in script:
+        return True
+    sequence = target == "ds_study_sequence"
+    matrix_route = sequence or target == "ds_execution_plan"
+    if not matrix_route and target not in {"ds_pf", "ds_newton_raphson_pf"}:
+        return False
+    overrides = []
+    for method, algorithm in (("normal", "current_injection"), ("newton-raphson", "newton")):
+        if sequence or solver == method:
+            columns = [f"alias({algorithm}, algorithm)"]
+            if matrix_route:
+                columns.append("alias(newton, solver)")
+            overrides.append(columns)
+    if matrix_route and (sequence or solver == "radial"):
+        overrides.append(["alias(radial, solver)"])
+    arguments = ", ".join("selected_para" if name == "para" else name for name in aliases)
+    call = f"{left} = {target}({arguments});"
+    return any(
+        f"selected_para = with_columns({', '.join(columns)}, para);\n{call}" in script
+        for columns in overrides
+    )
+
+
 def validate_rssbundles(case_projections, study_facades, dataframes):
     profiles = expand_case_projection_profiles(case_projections, study_facades)
     facades = {facade["function"]: facade for facade in study_facades["facades"]}
@@ -1928,7 +2050,6 @@ def validate_rssbundles(case_projections, study_facades, dataframes):
             and profile["inputs"][-1]["id"] == "monitor"
         ):
             managed_inputs = profile["inputs"][:-1]
-        expected_arguments = ", ".join(item["alias"] for item in managed_inputs)
         if schema_version == 3:
             aggregates = {
                 aggregate["name"]: aggregate["sources"]
@@ -1954,7 +2075,7 @@ def validate_rssbundles(case_projections, study_facades, dataframes):
             expected_bindings = ", ".join(result["binding"] for result in projected_results)
             expected_left = expected_bindings if len(projected_results) == 1 else f"[{expected_bindings}]"
             aggregate_statements = []
-        if f"{expected_left} = {profile['targetFunction']}({expected_arguments});" not in script:
+        if not managed_call_matches(script, expected_left, profile, managed_inputs, manifest["study"].get("solver")):
             fail(f"{label} managed entry differs from its DataFrame facade contract")
         for statement in aggregate_statements:
             if statement not in script:

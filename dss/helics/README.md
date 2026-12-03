@@ -9,10 +9,11 @@
 ```text
 dss/helics/
 ├─ catalog.json          # 案例 manifest 哈希、能力/平台与发布状态
-├─ docs/                 # API、schema、错误码与文档索引/哈希
 ├─ ieee34_one_microgrid/
 └─ ieee34_three_microgrids/
 ```
+
+API、schema、错误码与文档索引统一位于 `dss/docs/helics.md` 等文件（`helics-` 前缀）。
 
 | 案例 | 研究 | 说明 |
 |---|---|---|
@@ -35,7 +36,8 @@ bin/psa-helics-federate cosim replay --run-dir /data/runs/one
 `run-report.json`、QSTS `manifest.json`、`roles/`、`recorder/messages.ndjson`、
 `comparison.json`、`replay.json`、`performance.json` 与 `report/*.parquet`。
 
-API、输入/结果 schema 与稳定错误码见 [docs/README.md](docs/README.md)；机器目录入口为 `docs/catalog/manifest.json`。
+API、输入/结果 schema 与稳定错误码见 [../docs/helics.md](../docs/helics.md)；机器目录入口为
+`../docs/catalog/helics-manifest.json`。
 
 ## 验收状态
 

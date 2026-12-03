@@ -7,6 +7,8 @@
 `inputKind` 和 `schemaRef` 的权威机器合同；列 dtype、Struct 参数卡和结果继承由
 [`catalog/dataframes.json`](catalog/dataframes.json) 定义，格式见
 [`catalog/README.md`](catalog/README.md)。禁止从函数名、参数名、样例或 Rust 源码自行推断执行事实。
+`study_facades` 当前格式为 version 2，生成器必须检查版本并执行 `unless.anyEnabledRow`
+结果条件，不能静默读取旧 version 1 或忽略新版字段；参考语义见[机器目录说明](catalog/README.md#结果条件合同study_facades-version-2)。
 
 ## 1. 先把需求归入分析类型
 
@@ -112,10 +114,32 @@ monitor, energy_meter, fault, para
 通用空表占位，但有真实 Spectrum 时应选择另一张确定为空的表，避免把频谱误当成控制表。
 
 需要 AOE 自定义控制策略时，在上述 33 个参数之后追加第 34 个 `strategy` DataFrame。
-该表零行表示不启用；非空时必须恰好一行，只包含 `strategy_dir`（非空安全相对目录）
-和可选的 `enabled`（默认 `true`）。启用时还要求 `solution.control_mode=TIME`，且首版
-不接受非空 `fault` 或 `execution_trace`。目录内的 `manifest.json` 可以按有序 `models`
-数组加载多个 AOE 模型文件；完整合同见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
+该表零行表示不启用；非空时每行一个策略来源，本地行用 `strategy_dir`（非空安全相对
+目录）和可选的 `strategy_root`（缺省为进程当前工作目录），远程行用 `strategy_url`
+（HTTPS，需 `aoe-strategy-remote` + `PSA_AOE_ALLOW_REMOTE=1`）；每行只能选择一种来源。
+另有可选的 `enabled`（默认 `true`）和多行时必需的 `strategy_id`（非空唯一；单行可省略或为 null）。
+启用时还要求
+`solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`。非空 `fault` 和
+`execution_trace` 可以与策略同时使用；故障候选不可用时保护优先，策略命令以
+`strategy_audit` 为准，轨迹记录原生控制与保护动作。
+目录内的 `manifest.json` 使用单一 schema `psa.aoe.strategy.bundle` / `schema_version=1`，按有序 `models`
+加载多个模型文件，`case` 可选。多来源时点别名和 AOE 模型 ID 必须在整个研究内唯一，
+跨策略可写目标冲突以 `aoe_strategy_ownership_conflict` 拒绝。需要包身份时请求
+`strategy_source` 收据表；远程来源只输出脱敏 origin。
+
+```text
+strategy = select(
+    alias("sparrowzz/dss/strategies/low_voltage_cap", strategy_dir),
+    para
+);
+
+// 完整 34 参数调用与侧车请求见 aoe_low_voltage_cap_qsts.rss
+```
+
+`enabled` 省略即启用；需要显式布尔列时，RSS 没有布尔字面量，可用
+`alias(gt(1.0, 0.0), enabled)`（`true`）或 `alias(gt(0.0, 1.0), enabled)`（`false`）。
+策略包格式、调用根和错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)；可运行示例为
+[`../aoe_low_voltage_cap_qsts.rss`](../aoe_low_voltage_cap_qsts.rss)。
 
 参考 [`../4bus_daily_qsts.rss`](../4bus_daily_qsts.rss)。该案例的曲线在时步起点
 `0/3600/7200 s` 采样，Solution 结果在时步结束时刻 `3600/7200/10800 s` 输出。
@@ -133,7 +157,7 @@ monitor, energy_meter, fault, para
 | QSTS Monitor | `monitor` 或 `monitor_save` |
 | QSTS 电量计 | `energy_meter`、`meter_loss_breakdown` |
 | QSTS 跨步设备状态 | `storage_state`、`storage_controller_state`、`switch_control_state`、`fuse_state`、`recloser_state`、`relay_state`、`fault_state` |
-| QSTS AOE 策略审计 | `strategy_summary`、`strategy_step`（仅第 34 个策略表启用时） |
+| QSTS AOE 策略审计 | `strategy_summary`、`strategy_step`、`strategy_audit`、`strategy_source`（前三个仅策略启用时；收据无启用策略时为空表） |
 | DSS 执行计划证据 | `execution_trace`、`diagnostics`、`events` |
 | 谐波母线结果 | `bus_voltage` |
 | 故障和故障支路电流 | `fault,branch_flow` |
@@ -204,7 +228,8 @@ tensoreval --df --verbose --result-dir results path/to/case.rss
 - 不交换 `import_dss` 返回位置或完整网络参数位置。
 - 不省略 QSTS 的空子系统参数。
 - 不把 AOE `strategy` 表插到 `para` 之前；它只能是第 34 个参数。
-- 不在未启用策略时请求 `strategy_summary` 或 `strategy_step`。
+- 不在未启用策略时请求 `strategy_summary`、`strategy_step` 或 `strategy_audit`；
+  `strategy_source` 是例外，无启用策略时返回空表。
 - 不把 `import_dss` 当成 OpenDSS 命令解释器。
 - 不假设所有网络都能使用 Radial。
 - 不假设角度单位统一；静态 `bus_phase.v_ang` 为 rad，谐波角度为 degree。

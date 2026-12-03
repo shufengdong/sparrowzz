@@ -28,10 +28,11 @@ DataFrame 研究门面的参数分类与 schema 映射以
 Radial/Newton、WLS/MNMR/MCE、网络动态/电机动态分别是独立门面。用户明确选择算法后，
 生成器禁止把函数名规范化为同族的另一个函数。
 
-AOE 自定义控制策略目前是 `psa` crate 的 Rust API，不在本参考的 `ds_*` 分派中；不要
-把策略 CSV 拼进 `para` 或假设 `ds_radial_qsts` 支持策略包。当前边界、Rust 入口和示例见
-[`aoe_custom_strategy.md`](aoe_custom_strategy.md)；后续新增 RSDss 门面时必须同时更新
-`catalog/functions.json`、`catalog/study_facades.json` 和对应测试。
+AOE 自定义控制策略通过 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
+`strategy` DataFrame 接入，不新增 `ds_*_aoe_strategy` 函数名；旧 33 参数调用保持原行为。
+不要把策略 CSV 拼进 `para`。当前边界、Rust 入口和示例见
+[`aoe_custom_strategy.md`](aoe_custom_strategy.md)；目录合同由
+`catalog/functions.json`、`catalog/study_facades.json` 和对应测试约束。
 
 | 函数组 | arity | 默认结果 | 返回数量 |
 |---|---:|---|---|
@@ -198,8 +199,9 @@ reliability, meter_zone, meter_phase_voltage, meter_save, load_duration,
 execution_trace
 ```
 
-启用第 34 个 AOE 策略表时，还可以请求 `strategy_summary` 和 `strategy_step`；它们不属于
-原生逐时步结果，见本节末尾的 AOE 策略参数说明。
+启用第 34 个 AOE 策略表时，还可以请求 `strategy_summary`、`strategy_step` 和
+`strategy_audit`；另有按需请求的 `strategy_source` 加载收据，无启用策略时为空表。
+这四张表不属于原生逐时步结果，见本节末尾的 AOE 策略参数说明。
 
 逐时步结果自动追加 `time`、`load_multiplier` 和 `generation_multiplier` 三列。
 
@@ -220,17 +222,22 @@ execution_trace
 保护状态表中的 `phases` 与 `phase_states` 是位置对应的 `list<str>`。没有配置某个
 子系统时，相应结果是保留固定列结构的零行表。
 未启用策略的 33 参数入口在 `fault` 非空时不接受 `execution_trace`；带故障轨迹应使用
-下面的 DSS execution-plan 入口。启用 AOE 策略时，非空 `fault` 和 `execution_trace`
-都不支持，见下一节。
+下面的 DSS execution-plan 入口。启用 AOE 策略后，`fault` 和 `execution_trace` 可以
+同时使用，见下一节。
 
 #### AOE 策略参数（可选第 34 个）
 
 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整形式额外接受第 34 个 `strategy`
-DataFrame；完整调用必须给出这一位置（可为零行），旧 33 参数调用保持原行为。策略表包含
-`strategy_dir`（相对调用根）和可选 `enabled`，一个目录内可按 manifest 的 `models`
-数组加载多个 AOE 模型文件。启用时必须
-显式 `control_mode=TIME`；非空 `fault` 和 `execution_trace` 暂不支持。策略侧车
-`strategy_summary` / `strategy_step` 只在启用且 `para.result` 请求时出现。
+DataFrame；完整调用必须给出这一位置（可为零行），旧 33 参数调用保持原行为。策略表每行
+选择一个本地 `strategy_dir` 或远程 `strategy_url`，本地可用 `strategy_root` 指定共享根；
+可选 `enabled` 和多行时必需的 `strategy_id`。一个包可按 manifest 的 `models` 数组加载
+多个 AOE 模型文件，`case` 可选。多行时点别名和 AOE 模型 ID 必须在整个研究内唯一。
+启用时必须
+显式设置 `control_mode` 为 `TIME`、`STATIC` 或 `EVENT`。非空 `fault` 和
+`execution_trace` 可与策略同时请求；故障候选不可用时保护优先，策略扫描跳过并取消
+旧解挂起命令，审计记录 `canceled`/`reason=fault`。`strategy_summary` /
+`strategy_step` / `strategy_audit` 只在启用且 `para.result` 请求时出现；
+`strategy_source` 收据显式请求时出现，无启用策略时为零行表。
 详见 [`aoe_custom_strategy.md`](aoe_custom_strategy.md)。
 
 ### DSS execution plan

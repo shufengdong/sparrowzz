@@ -1,7 +1,7 @@
 # tensoreval RSS 文档索引
 
-本目录描述 `tensoreval --dataframe` 执行的 RustScriptSimulation（RSS）脚本，以及
-`with_dsa` 提供的配电系统分析函数。文档以当前仓库生产代码为准，目标是让用户和
+本目录描述 `tensoreval --dataframe` 执行的 RustScriptSimulation（RSS）脚本、
+`with_dsa` 提供的配电系统分析函数，以及独立 PSA HELICS 引擎的应用合同。文档以当前仓库生产代码为准，目标是让用户和
 代码智能体能够从仿真需求生成可运行、可检查的 `.rss` 脚本。
 
 ## 推荐阅读顺序
@@ -12,28 +12,38 @@
 4. [RSDss 函数参考](rsdss_function_reference.md)：DataFrame 变换函数。
 5. [DSA 函数参考](dsa_function_reference.md)：`import_*` 与全部 `ds_*` 入口。
 6. [AOE 自定义控制策略](aoe_custom_strategy.md)：说明 PSA Rust API、示例以及
-   `ds_radial_qsts`/`ds_newton_raphson_qsts` 的可选第 34 个 `strategy` 输入。
+   `ds_radial_qsts`/`ds_newton_raphson_qsts` 的可选第 34 个 `strategy` 输入，涵盖命令审计、
+   投影流、多来源所有权、检查点、故障/轨迹组合、运行模式与远程来源的验收边界。
 7. [DataFrame schema 参考](dataframe_schema_reference.md)：输入表的列、类型和单位。
 8. [OpenDSS 兼容矩阵](opendss_compatibility_matrix.md)：对象、命令和分析模式的对应关系。
 9. [仿真配方](simulation_recipes.md)：按任务组织的可执行脚本模板。
 10. [验证与故障排查](validation_and_troubleshooting.md)：结果核验、容差和错误处理。
 11. [从 OpenDSS 迁移到 RSS](opendss_to_rss.md)：完整迁移流程和数值对照方法。
 12. [DSS 到 RSS 严格转换](dss_to_rss.md)：`tensoreval --dss-to-rss`、bundle、成功条件和不支持诊断。
+13. [PSA HELICS 应用 API](helics.md)：HELICS 3.7.1 与 QSTS 的 CLI、输入/结果 schema、PCC/曲线约束、用户确认与结果读取；机器目录为 `catalog/helics-manifest.json`。
 
-机器可读合同的格式见 [`catalog/README.md`](catalog/README.md)，由四个互补目录组成：
+机器可读合同的格式见 [`catalog/README.md`](catalog/README.md)。RSS 研究使用四个互补目录：
 
 - [`catalog/functions.json`](catalog/functions.json) 固定函数分派名称、规范 arity、参数组和结果名；
 - [`catalog/dataframes.json`](catalog/dataframes.json) 固定各输入、Struct 参数卡和输出 DataFrame 的完整执行 schema、dtype grammar 与继承规则；
-- [`catalog/study_facades.json`](catalog/study_facades.json) 是 DataFrame 研究门面的权威机器合同，
+- [`catalog/study_facades.json`](catalog/study_facades.json)（schema version 2）是 DataFrame 研究门面的权威机器合同，
   把每个函数的每个位置参数映射到精确 `schemaRef`，并用 `inputKind=model|data|struct`
-  声明输入类别。
+  声明输入类别；结果条件的 `unless.anyEnabledRow` 表达启用策略时允许故障与轨迹组合。
 - [`catalog/case_projections.json`](catalog/case_projections.json) 把 DSS/rssbundle 来源函数映射到
   路径无关的 DataFrame 门面，以 `projectorOutputs` 声明投影器全部有序返回表及其
   `facade_input|diagnostic` 去向，并发布结果映射和稳定 fail-closed 诊断。
 
+HELICS 使用独立的 [`catalog/helics-manifest.json`](catalog/helics-manifest.json)、
+[`catalog/helics-engine.json`](catalog/helics-engine.json) 与输入/结果目录，协议为 `psa-helics-parquet-v1`。
+文档由启用 `native-helics,qsts-mumps` 的生成器导出，并与目标程序的 `cosim contract --json` 对齐；
+案例位于 `../helics`，当前支持 IEEE34 一微网和三微网 QSTS。按需章节索引为
+[`catalog/helics-document_index.json`](catalog/helics-document_index.json)。
+
 生成器必须联合读取四者。禁止根据函数名、参数名或对 PSA 源码的猜测推断输入类别；同名
 参数在不同门面可以引用不同 schema，例如两类 `measurement` 和恢复重构、短路研究使用的
 两类 `fault`。
+消费者须明确支持 `study_facades` version 2 并拒绝不支持的版本；禁止忽略新条件或回退到
+未表达策略例外的 version 1。参考执行语义和迁移规则见[结果条件合同](catalog/README.md#结果条件合同study_facades-version-2)。
 
 当前 `rssbundle` manifest schema v2 同时发布 `projection` 和 `managed.rss`。`main.rss` 用于
 复放原始 DSS 来源；受管运行必须使用 `managed.rss` 并由宿主注入 catalog 声明的全部
@@ -53,10 +63,11 @@ DataFrame 别名。受管入口中禁止出现 DSS 路径、`source_root` 或 `i
 一个可运行案例。不能根据 OpenDSS 属性名推测 RSS 列名，也不能根据 PSA 内部结构推测
 RSDss 已公开相同入口。
 
-文档发布流程会运行目录一致性检查，核对三个 JSON 的版本和内部引用、完整网络顺序、全部
+文档发布流程会运行目录一致性检查，核对四个 JSON 的版本和内部引用、完整网络顺序、全部
 DataFrame 研究门面、Rust `*_RESULT_NAMES` 常量与 catalog 结果列表、QSTS 状态、计量和轨迹
-构造器的固定列，以及 Markdown 本地链接；潮流的 11 张详细结果表也直接与 PSA DataFrame
-构造器核对。它不会替代 Rust 编译和仿真案例测试。
+构造器及四张策略结果表的固定列，以及 Markdown 本地链接；潮流的 11 张详细结果表也
+直接与 PSA DataFrame 构造器核对。它不会替代 Rust 编译和仿真案例测试；QSTS 的
+fault/trace 条件合同仍有[已知差异](catalog/README.md#aoe-策略合同与已知边界)，不能据此宣称全部语义已同步。
 
 ## 已验证案例
 

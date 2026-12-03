@@ -99,6 +99,14 @@
       "behavior": "return the frame column count as a scalar"
     },
     {
+      "name": "df",
+      "arity": ">=1",
+      "signature": [
+        "expr..."
+      ],
+      "behavior": "用表达式直接构造参数表或数据表"
+    },
+    {
       "name": "select",
       "arity": ">=2",
       "signature": [
@@ -1545,6 +1553,35 @@
     },
     {
       "names": [
+        "ds_pf"
+      ],
+      "complete_arity": 21,
+      "arguments": [
+        "network[20]",
+        "para"
+      ],
+      "behavior": "通用静态潮流，默认 Normal，通过 para.algorithm 选择 Newton",
+      "default_result": "bus_voltage",
+      "results": [
+        "bus_voltage",
+        "bus_phase",
+        "load_state",
+        "generator_state",
+        "branch_flow",
+        "source_flow",
+        "transformer_winding_flow",
+        "conductor_flow",
+        "regulator_state",
+        "capacitor_state",
+        "reactor_state",
+        "ibr_state",
+        "gfm_state",
+        "violations",
+        "summary"
+      ]
+    },
+    {
+      "names": [
         "ds_radial_pf",
         "ds_newton_raphson_pf"
       ],
@@ -1639,11 +1676,15 @@
         "load_duration",
         "execution_trace",
         "strategy_summary",
-        "strategy_step"
+        "strategy_step",
+        "strategy_audit",
+        "strategy_source"
       ],
       "conditional_results": [
         "strategy_summary",
-        "strategy_step"
+        "strategy_step",
+        "strategy_audit",
+        "strategy_source"
       ],
       "appended_columns": [
         "time",

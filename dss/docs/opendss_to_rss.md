@@ -410,7 +410,8 @@ monitor, energy_meter, fault, para
 控制、保护和计量对象。这样每一步都能定位差异来源。
 
 AOE 自定义策略是 PSA 扩展，不是 OpenDSS 对象。需要时在 `qsts_para` 之后追加第 34 个
-`strategy` 表，并显式设置 `solution.control_mode=TIME`；DSS 导入器不会根据 DLL 或
+`strategy` 表，并显式设置 `solution.control_mode` 为 `TIME`、`STATIC` 或 `EVENT`；
+DSS 导入器不会根据 DLL 或
 控制器名称自动生成策略表。策略目录、多模型 manifest 和侧车结果见
 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 

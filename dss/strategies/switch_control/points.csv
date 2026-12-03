@@ -1,0 +1,3 @@
+alias,kind,element,phase,command,delay_s
+load_v,bus_vmag,loadbus,avg,false,
+sw_states,switch_state,Switch.sw1,,true,30

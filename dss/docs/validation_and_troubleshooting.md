@@ -192,22 +192,52 @@ element/terminal/phase 稳定键，不能按行号比较。
 
 ### AOE 策略启用失败
 
-先确认第 34 个 `strategy` 表的行数和列：零行表示不启用；非空必须恰好一行，只允许
-`strategy_dir`、`enabled` 两列，`strategy_dir` 必须是非空、相对调用根的安全目录。
-`enabled=false` 仍校验表结构，但不会读取目录或策略包。
+先确认第 34 个 `strategy` 表的行数和列：零行表示不启用；非空时每行选择一个来源，允许
+`strategy_dir`、`strategy_url`、`strategy_root`、`enabled`、`strategy_id` 五列。本地行
+必须有非空安全相对 `strategy_dir`，本地行要么全部不指定根，要么共享同一个非空
+`strategy_root`；无显式根时相对进程当前工作目录，不相对 `.rss` 文件目录。
+远程行使用 HTTPS `strategy_url`，`strategy_dir` 与 `strategy_root` 为 null；未使用的
+来源列可以缺省或为 null，不能用空字符串代替。单行 ID 可省略或为 null；多行 ID 必须
+非空且唯一。`enabled=false` 仍校验表结构与路径字面值，但不会读取文件或发起网络请求。
+多来源还要求点别名和 AOE 模型 ID 在整个研究内唯一，可写物理目标不能跨策略重复声明。
+
+远程行还需构建启用 `aoe-strategy-remote` 并设置 `PSA_AOE_ALLOW_REMOTE=1`；本地行
+不要求远程门禁。包必须使用 `psa.aoe.strategy.bundle` / `schema_version=1`，旧 v1/v2
+不能直接加载。迁移步骤及当前远程验收边界见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 
 常见错误与处理：
 
-| 错误或现象 | 原因 | 处理 |
+| 错误族 | 原因 | 处理 |
 |---|---|---|
-| `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用包含 `--features with_dsa,aoe-strategy` 且带 `--no-default-features` 的构建 |
-| `aoe_strategy_not_enabled` | 未启用策略却请求了 `strategy_summary`/`strategy_step` | 去掉侧车结果，或追加启用的第 34 个策略表 |
-| `aoe_strategy_unsupported_mode` | `solution.control_mode` 不是显式 `TIME` | 设置 `control_mode=TIME`；策略不会覆盖该模式 |
-| `aoe_strategy_unsupported_combination` | 启用策略同时使用非空 `fault` 或请求 `execution_trace` | 首版拆成两次研究，或移除该组合 |
-| manifest、policy version、路径或哈希错误 | 策略目录与 manifest 声明不一致 | 检查 `manifest.json` 的 schema、`policy_version`、相对路径和每个 SHA-256 |
+| `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
+| `aoe_strategy_not_enabled` | 未启用策略却请求了 `strategy_summary`/`strategy_step`/`strategy_audit` | 去掉运行时侧车，或追加启用的第 34 个策略表；`strategy_source` 无启用策略时为空表 |
+| `aoe_strategy_unsupported_mode` | `solution.control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
+| `aoe_strategy_unsupported_combination` | 启用策略却走全量落地缓冲路径 | 使用支持的流式/收集式门面路径 |
+| `aoe_strategy_path_invalid` | 本地目录或声明路径越界，或显式根非法 | `strategy_root` 可为存在的绝对目录；`strategy_dir` 和声明文件仍须安全相对路径，符号链接不能越界 |
+| `aoe_strategy_bundle_missing` | 策略目录、manifest 或声明文件缺失 | 按 manifest 声明补齐文件 |
+| `aoe_strategy_hash_mismatch` | 文件 SHA-256 与 manifest 声明不符 | 重算并更新声明，不要跳过校验 |
+| `aoe_strategy_manifest_invalid` | schema、`schema_version`、`policy_version`、字段或声明不合法 | 按单一 `psa.aoe.strategy.bundle` 结构修正 |
+| `aoe_strategy_remote_disabled` | 远程源未在构建/运行环境启用 | 启用 `aoe-strategy-remote` 并设置 `PSA_AOE_ALLOW_REMOTE=1` |
+| `aoe_strategy_remote_url_invalid` | HTTPS URL 或地址不安全 | 使用无凭据/查询的 HTTPS 包地址 |
+| `aoe_strategy_remote_unreachable` | DNS/TLS/连接/HTTP 状态失败 | 检查来源可达性和证书 |
+| `aoe_strategy_remote_redirect` | 来源返回重定向 | 改为最终 HTTPS 地址 |
+| `aoe_strategy_remote_limit` | 大小/超时预算超限 | 缩小包或拆分策略 |
+| `aoe_strategy_remote_path_invalid` | 声明路径越界或非安全 ASCII 相对路径 | 修正 manifest 路径 |
+| `aoe_strategy_invalid_input` | strategy 表结构、CSV、绑定、只读写入或时间输入错误 | 按错误中的行列、kind 和位置修正 |
+| `aoe_strategy_unknown_target` | 目标设备不存在 | 核对 `element` 的设备类前缀和名称 |
+| `aoe_strategy_ownership_conflict` | 与原生控制或其他策略争用同一写字段 | 移除重叠写目标 |
+| `aoe_strategy_evaluation_failed` | 策略表达式或扫描运行失败 | 按位置、时步和候选版本信息检查模型 |
+| `native_time_series_failure` | 原生 QSTS 失败 | 按原生后端诊断处理，不归因于策略 |
 
-v1 包使用 `files` 映射；v2 包使用 `points`/`case` 对象和有序 `models` 数组，二者不能混用。
-`models` 顺序就是模型文件加载顺序，AOE ID 跨文件必须唯一，且目录中不能混入未声明文件。
+排查复现身份时请求 `strategy_source`，比较实际 manifest 哈希和来源位置摘要；
+`strategy_summary` 的扫描次数及 continuation 的兼容摘要不能代替包身份。排查实际命令
+是否应用、取消或保持时查看 `strategy_audit`；原生控制和保护动作查看 `execution_trace`。
+启用策略时 `fault` 与轨迹可以组合，未启用策略的原生 QSTS 路径仍拒绝该组合。
+
+当前只有单一 schema `psa.aoe.strategy.bundle`：`points`/可选 `case` 对象和有序
+`models` 数组，`schema_version` 必须为 1，旧 `files` 映射不再接受。
+`models` 顺序就是模型文件加载顺序，AOE ID 跨文件必须唯一。目录加载器只读取声明文件，
+不会自动扫描或加载其他文件；调用公共包校验器时，显式传入的文件映射不能包含未声明项。
 错误必须按稳定文本和 manifest 字段定位，不要通过跳过哈希或改写文件来“修复”。
 
 ### 谐波很慢
@@ -256,7 +286,7 @@ Distance/TD21 只接纳完整三相端口和整端动作的有界子集。逐导
 - 模型来源明确：独立脚本使用 `import_dss`，宿主 `--input` 注入时直接引用绑定名且不重复导入；
 - 使用完整网络参数，没有依赖含糊的 legacy 短形式；
 - 所有位置参数与 DSA reference 一致；
-- 使用 AOE 策略时确认第 34 个 `strategy` 表、`TIME` 模式、目录 manifest 和侧车请求一致；
+- 使用 AOE 策略时确认第 34 个 `strategy` 表、`TIME`/`STATIC`/`EVENT` 模式、目录 manifest 和侧车请求一致；
 - OpenDSS 与 RSS 使用同一电气假设和单位；
 - 基准按稳定键覆盖全部预期行；
 - 容差来自同类 PSA 测试或有明确的数值依据；

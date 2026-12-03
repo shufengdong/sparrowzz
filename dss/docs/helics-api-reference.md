@@ -1,4 +1,4 @@
-# CLI API
+# CLI 接口参考
 
 [//]: # (capabilities)
 ## capabilities
@@ -64,7 +64,11 @@ psa-helics-federate cosim replay --run-dir RUN_DIR
 
 输出与当前程序相同注册表生成的机器输入/结果合同。
 
-[//]: # (exit-codes-and-errors)
-## Exit Codes and Errors
+```bash
+psa-helics-federate cosim contract --json
+```
 
-成功退出码为 0；参数、合同、文件、运行或重放失败均非零。程序应使用稳定 `code`，不要依赖 `Display` 文本；完整列表见 `catalog/errors.json`。
+[//]: # (exit-codes-and-errors)
+## 退出码与错误
+
+成功退出码为 0；参数、合同、文件、运行或重放失败均非零。程序应使用稳定 `code`，不要依赖 `Display` 文本；完整列表见 `catalog/helics-errors.json`。

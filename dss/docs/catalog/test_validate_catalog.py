@@ -152,12 +152,15 @@ class CatalogValidatorTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "sequence.*result"):
             self.validator.validate_study_sequence_catalog(self.read("functions.json"), self.read("dataframes.json"), facades, self.read("case_projections.json"))
 
-    def test_study_sequence_selection_uses_request_without_changing_para_schema(self):
+    def test_study_sequence_selection_uses_request_and_separate_solver_parameters(self):
         facade = self.facade(self.read("study_facades.json"), "ds_study_sequence")
         self.assertEqual(facade["resultConstraints"][0]["type"], "ordered_stage_selection")
         self.assertEqual(facade["resultConstraints"][0]["selector"], "sequence_request.result")
         columns = self.validator.resolve_contract_columns(self.read("dataframes.json"), "sequence_inputs.para")
-        self.assertEqual([(c["name"], c["dtype"]) for c in columns], [("line_model", "str")])
+        self.assertEqual([(c["name"], c["dtype"]) for c in columns if c["required"]], [("line_model", "str")])
+        self.assertEqual({c["name"]: c["dtype"] for c in columns if not c["required"]}, {
+            "solver": "str", "algorithm": "str", "max_iter": "u32", "max_control_iter": "u32", "tol": "f64",
+        })
 
     def test_harmonic_monitor_save_uses_full_base_schema(self):
         catalog = self.read("dataframes.json")
@@ -522,7 +525,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         }
         self.assertEqual(
             set(execution_columns),
-            {"solver", "line_model", "max_iter", "max_control_iter", "tol", "result"},
+            {"solver", "algorithm", "line_model", "max_iter", "max_control_iter", "tol", "result"},
         )
         self.assertTrue(execution_columns["line_model"]["required"])
         self.assertFalse(execution_columns["result"]["nullable"])
@@ -580,6 +583,20 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         self.write("dataframes.json", catalog)
         self.assert_invalid("base_schema.*<catalogSection>.<schemaName>")
 
+    def test_rejects_strategy_audit_column_order_drift(self):
+        catalog = self.read("dataframes.json")
+        columns = catalog["qsts_outputs"]["strategy_audit"]["contract"]["columns"]
+        columns[0], columns[1] = columns[1], columns[0]
+        self.write("dataframes.json", catalog)
+        self.assert_invalid("strategy_audit columns differ from strategy_audit_frame")
+
+    def test_rejects_strategy_source_column_order_drift(self):
+        catalog = self.read("dataframes.json")
+        columns = catalog["qsts_outputs"]["strategy_source"]["contract"]["columns"]
+        columns[0], columns[1] = columns[1], columns[0]
+        self.write("dataframes.json", catalog)
+        self.assert_invalid("strategy_source columns differ from strategy_source_frame")
+
     def test_rejects_constraint_with_missing_required_field(self):
         catalog = self.read("study_facades.json")
         constraint = self.constraint(self.facade(catalog, "ds_radial_pf"), "ordered_unique_selection")
@@ -607,6 +624,93 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         constraint["when"]["input"] = "missing"
         self.write("study_facades.json", catalog)
         self.assert_invalid("unknown input")
+
+    def test_qsts_trace_availability_uses_enabled_rows(self):
+        facades = self.read("study_facades.json")
+        schemas = self.read("dataframes.json")
+        evaluate = getattr(self.validator, "unavailable_results", None)
+        self.assertTrue(callable(evaluate), "catalog 必须提供可供宿主调用的条件参考执行器")
+        cases = [
+            ("缺省策略表", {}, {"execution_trace"}),
+            ("空策略表", {"strategy": []}, {"execution_trace"}),
+            ("单行禁用", {"strategy": [{"enabled": False}]}, {"execution_trace"}),
+            ("全部禁用", {"strategy": [{"enabled": False}, {"enabled": False}]}, {"execution_trace"}),
+            ("单行启用", {"strategy": [{"enabled": True}]}, set()),
+            ("缺省 enabled", {"strategy": [{"strategy_dir": "local"}]}, set()),
+            ("多行缺省 enabled", {"strategy": [{"strategy_id": "a"}, {"strategy_id": "b"}]}, set()),
+            ("混合启用", {"strategy": [{"enabled": False}, {"enabled": True}]}, set()),
+        ]
+        for function in ("ds_radial_qsts", "ds_newton_raphson_qsts"):
+            for label, inputs, expected in cases:
+                for fault_rows in ([], [{"bus": "load"}]):
+                    with self.subTest(function=function, case=label, fault=bool(fault_rows)):
+                        actual = evaluate(facades, schemas, function, {"fault": fault_rows, **inputs})
+                        self.assertEqual(actual, expected if fault_rows else set())
+
+    def test_standalone_catalog_import_and_condition_execution_without_rust_sources(self):
+        with tempfile.TemporaryDirectory() as directory:
+            standalone = Path(directory)
+            for name in ("validate_catalog.py", "study_facades.json", "dataframes.json"):
+                shutil.copy2(CATALOG_DIR / name, standalone / name)
+            spec = importlib.util.spec_from_file_location("standalone_catalog", standalone / "validate_catalog.py")
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            facades = module.load_json(standalone / "study_facades.json")
+            schemas = module.load_json(standalone / "dataframes.json")
+            self.assertEqual(
+                module.unavailable_results(facades, schemas, "ds_radial_qsts", {"fault": [{}]}),
+                {"execution_trace"},
+            )
+            self.assertEqual(
+                module.unavailable_results(facades, schemas, "ds_radial_qsts", {"fault": [{}], "strategy": [{}]}),
+                set(),
+            )
+
+    def test_qsts_trace_reference_rejects_invalid_enabled_values(self):
+        evaluate = getattr(self.validator, "unavailable_results", None)
+        self.assertTrue(callable(evaluate), "catalog 必须提供可供宿主调用的条件参考执行器")
+        facades = self.read("study_facades.json")
+        schemas = self.read("dataframes.json")
+        for rows in ([{"enabled": None}], [{"enabled": "true"}], [{"enabled": 1}],
+                     [{"enabled": True}, {"enabled": None}], [{"enabled": True}, {}]):
+            with self.subTest(rows=rows), self.assertRaisesRegex(AssertionError, "non-null boolean"):
+                evaluate(facades, schemas, "ds_radial_qsts", {"fault": [{}], "strategy": rows})
+
+    def test_rejects_old_study_facade_condition_version(self):
+        catalog = self.read("study_facades.json")
+        catalog["schema_version"] = 1
+        self.write("study_facades.json", catalog)
+        self.assert_invalid("study_facades.json must use schema_version 2")
+
+    def test_rejects_invalid_qsts_strategy_exception(self):
+        cases = [
+            (None, "exactly input and anyEnabledRow"),
+            ({"input": "missing", "anyEnabledRow": {"field": "enabled", "default": True}}, "unknown input"),
+            ({"input": "strategy", "anyEnabledRow": {"field": "missing", "default": True}}, "unknown field"),
+            ({"input": "strategy", "anyEnabledRow": {"field": "strategy_id", "default": True}}, "boolean column"),
+            ({"input": "strategy", "anyEnabledRow": {"field": "enabled", "default": "true"}}, "default must be boolean"),
+            ({"input": "strategy", "anyEnabledRow": None}, "exactly field and default"),
+            ({"input": "strategy", "anyEnabledRow": {"field": "enabled"}}, "exactly field and default"),
+            ({"input": "strategy", "anyEnabledRow": {"field": "enabled", "default": True, "unknown": True}}, "exactly field and default"),
+            ({"input": "strategy", "anyEnabledRow": {"field": "enabled", "default": True}, "unknown": True}, "exactly input and anyEnabledRow"),
+            ({"input": "strategy", "nonEmpty": True}, "exactly input and anyEnabledRow"),
+        ]
+        for condition, diagnostic in cases:
+            with self.subTest(condition=condition):
+                catalog = json.loads((CATALOG_DIR / "study_facades.json").read_text(encoding="utf-8"))
+                constraint = self.constraint(self.facade(catalog, "ds_radial_qsts"), "conditional_unavailable")
+                constraint["unless"] = condition
+                self.write("study_facades.json", catalog)
+                self.assert_invalid(diagnostic)
+
+    def test_rejects_unknown_result_condition_fields(self):
+        for target in ("constraint", "when"):
+            with self.subTest(target=target):
+                catalog = json.loads((CATALOG_DIR / "study_facades.json").read_text(encoding="utf-8"))
+                constraint = self.constraint(self.facade(catalog, "ds_radial_qsts"), "conditional_unavailable")
+                (constraint if target == "constraint" else constraint["when"])["unknown"] = True
+                self.write("study_facades.json", catalog)
+                self.assert_invalid("unknown fields|exactly input and nonEmpty")
 
     def test_rejects_duplicate_default_constraint(self):
         catalog = self.read("study_facades.json")
@@ -900,10 +1004,9 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         facades = self.read("study_facades.json")
         stats = self.validator.validate_catalog_contracts(dataframes, facades)
         self.assertEqual(stats["facades"], len(facades["facades"]))
-        self.assertEqual(stats["facades"], 18)
         self.assertEqual(stats["models"], 105)
         self.assertEqual(stats["structs"], 10)
-        self.assertEqual(stats["results"], 133)
+        self.assertEqual(stats["results"], 135)
         self.assertEqual(stats["diagnostics"], 0)
 
     def test_rejects_discriminated_schema_without_variants(self):
@@ -1054,10 +1157,14 @@ class UnifiedExecutionCatalogTests(unittest.TestCase):
         self.assertEqual(profile["defaultResult"], "bus_phase")
         self.assertEqual(profile["frozenInputOverrides"], ["para"])
         self.assertEqual(profile["frozenInputContracts"]["para"]["values"], {
-            "solver": "manifest.study.solver: radial|newton-raphson -> radial|newton",
+            "solver": "manifest.study.solver: radial|normal|newton-raphson -> radial|newton|newton",
             "line_model": "exact",
             "result": "ordered profile.bundleResultMap(manifest.study.results)",
+            "algorithm": "可选的显式算法：current_injection 或 newton；省略时保留逐时段源设置",
         })
+        self.assertEqual(profile["frozenInputContracts"]["para"]["optionalColumns"], [
+            {"name": "algorithm", "dtype": "str", "rustDtype": "String"},
+        ])
         self.assertEqual(profile["resultAvailability"]["island_status"], {
             "solver": ["newton"],
             "mode": ["snapshot", "daily", "yearly", "duty", "peakday", "ld1", "ld2"],

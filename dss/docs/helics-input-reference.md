@@ -1,20 +1,22 @@
-# Input Reference
+# 输入参考
 
 输入按研究列出。模型表只冻结应用必须理解的列；案例投影给出完整列集合。
 
-## qsts inputs
+## qsts 输入
 
 状态：可用。
 
 [//]: # (input-network-bus)
-### input <network>_bus
+### 输入 <network>_bus
 
 - schema：`psa-helics.input.network_bus/1`
-- 类别：`"model"`
-- 作用域：`"network"`
+- 类别：`model`
+- 作用域：`network`
 - 必需：是
 - 主键：id
 - 允许额外列：是
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -24,14 +26,16 @@
 | voltage_base_v | `f64` | V | 否 | 相对中性点电压基值 |
 
 [//]: # (input-network-current-source)
-### input <network>_current_source
+### 输入 <network>_current_source
 
 - schema：`psa-helics.input.network_current_source/1`
-- 类别：`"model"`
-- 作用域：`"network"`
+- 类别：`model`
+- 作用域：`network`
 - 必需：否
 - 主键：name
 - 允许额外列：是
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -41,14 +45,16 @@
 | i_angle | `list<f64>` | rad | 否 | 逐相电流相角 |
 
 [//]: # (input-network-line)
-### input <network>_line
+### 输入 <network>_line
 
 - schema：`psa-helics.input.network_line/1`
-- 类别：`"model"`
-- 作用域：`"network"`
+- 类别：`model`
+- 作用域：`network`
 - 必需：是
 - 主键：name
 - 允许额外列：是
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -59,14 +65,16 @@
 | length | `f64` | - | 否 | 线路长度，沿用 DSS 输入单位 |
 
 [//]: # (input-network-linecode)
-### input <network>_linecode
+### 输入 <network>_linecode
 
 - schema：`psa-helics.input.network_linecode/1`
-- 类别：`"model"`
-- 作用域：`"network"`
+- 类别：`model`
+- 作用域：`network`
 - 必需：是
 - 主键：name
 - 允许额外列：是
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -76,14 +84,16 @@
 | x_series | `list<f64>` | - | 否 | 串联电抗矩阵 |
 
 [//]: # (input-network-load)
-### input <network>_load
+### 输入 <network>_load
 
 - schema：`psa-helics.input.network_load/1`
-- 类别：`"model"`
-- 作用域：`"network"`
+- 类别：`model`
+- 作用域：`network`
 - 必需：是
 - 主键：name
 - 允许额外列：是
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -93,14 +103,16 @@
 | q_nom | `list<f64>` | var | 否 | 逐相额定无功 |
 
 [//]: # (input-network-shunt)
-### input <network>_shunt
+### 输入 <network>_shunt
 
 - schema：`psa-helics.input.network_shunt/1`
-- 类别：`"model"`
-- 作用域：`"network"`
+- 类别：`model`
+- 作用域：`network`
 - 必需：否
 - 主键：name
 - 允许额外列：是
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -111,14 +123,16 @@
 | kvar | `f64` | var | 是 | 无功；矩阵导纳表可为空 |
 
 [//]: # (input-network-transformer)
-### input <network>_transformer
+### 输入 <network>_transformer
 
 - schema：`psa-helics.input.network_transformer/1`
-- 类别：`"model"`
-- 作用域：`"network"`
+- 类别：`model`
+- 作用域：`network`
 - 必需：是
 - 主键：name
 - 允许额外列：是
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -128,14 +142,16 @@
 | s_rating | `f64` | VA | 否 | 额定容量 |
 
 [//]: # (input-network-voltage-source)
-### input <network>_voltage_source
+### 输入 <network>_voltage_source
 
 - schema：`psa-helics.input.network_voltage_source/1`
-- 类别：`"model"`
-- 作用域：`"network"`
+- 类别：`model`
+- 作用域：`network`
 - 必需：是
 - 主键：name
 - 允许额外列：是
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -145,14 +161,16 @@
 | v_angle | `list<f64>` | rad | 否 | 逐相电压相角 |
 
 [//]: # (input-scenario-distribution-load-multiplier)
-### input scenario.distribution_load_multiplier
+### 输入 scenario.distribution_load_multiplier
 
 - schema：`psa-helics.input.distribution_load_multiplier/1`
-- 类别：`"data"`
-- 作用域：`"study"`
+- 类别：`data`
+- 作用域：`study`
 - 必需：是
 - 主键：tick
 - 允许额外列：否
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -160,14 +178,16 @@
 | multiplier | `f64` | pu | 否 | 配网负荷倍率 |
 
 [//]: # (input-scenario-events)
-### input scenario.events
+### 输入 scenario.events
 
 - schema：`psa-helics.input.events/1`
-- 类别：`"data"`
-- 作用域：`"study"`
+- 类别：`data`
+- 作用域：`study`
 - 必需：否
 - 主键：federate_id, event_id
 - 允许额外列：否
+
+- 变更范围：`empty_only`：当前仅接受带完整 schema 的空表。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -180,14 +200,16 @@
 | value | `f64` | - | 是 | 动作数值 |
 
 [//]: # (input-scenario-microgrid-load-multiplier)
-### input scenario.microgrid_load_multiplier
+### 输入 scenario.microgrid_load_multiplier
 
 - schema：`psa-helics.input.microgrid_load_multiplier/1`
-- 类别：`"data"`
-- 作用域：`"study"`
+- 类别：`data`
+- 作用域：`study`
 - 必需：是
 - 主键：microgrid, tick
 - 允许额外列：否
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -195,19 +217,24 @@
 | tick | `u64` | - | 否 | 物理 tick |
 | multiplier | `f64` | pu | 否 | 微电网负荷倍率 |
 
+只包含所选变体的微网；`one_mg` 只需要 `mg1`。每个已选微网必须恰好覆盖 `0..tick_count-1`，
+不接受未知微网、重复/缺失/越界 tick、空值或错误类型；倍率须为非负有限值。默认 61 点案例对应 tick 0 至 60。
+
 [//]: # (input-study-pcc)
-### input study.pcc
+### 输入 study.pcc
 
 - schema：`psa-helics.input.study_pcc/1`
-- 类别：`"struct"`
-- 作用域：`"study"`
+- 类别：`struct`
+- 作用域：`study`
 - 必需：是
 - 主键：pcc_id
 - 允许额外列：否
 
+- 变更范围：`template_only`：公共命名输入仅接受与冻结模板相同的值。
+
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
-| pcc_id | `string` | - | 否 | PCC 稳定身份 |
+| pcc_id | `string` | - | 否 | PCC 稳定身份，必须等于 to_federate |
 | from_federate | `string` | - | 否 | 配网侧联邦成员 |
 | to_federate | `string` | - | 否 | 微电网侧联邦成员 |
 | distribution_bus | `string` | - | 否 | 配网侧母线 |
@@ -215,30 +242,40 @@
 | zb_r | `f64` | ohm | 否 | 接口阻抗电阻 |
 | zb_x | `f64` | ohm | 否 | 接口阻抗电抗 |
 
+`pcc_id` 必须等于 `to_federate`；两端母线须属于各自模型，并包含未接地的三相端子 1/2/3。
+微网还须有属于母线端子集合的独立接地参考；`zb_r`/`zb_x` 为非负有限欧姆值，不能同时为零。
+在 zjudss 中通过研究配置编辑并由用户确认 PCC，服务端据此组合私有案例；不通过 `--input study.pcc=...` 改写模板接线。
+
 [//]: # (input-study-result-selection)
-### input study.result_selection
+### 输入 study.result_selection
 
 - schema：`psa-helics.input.result_selection/1`
-- 类别：`"struct"`
-- 作用域：`"study"`
+- 类别：`struct`
+- 作用域：`study`
 - 必需：否
 - 主键：dataset
 - 允许额外列：否
+
+- 变更范围：`editable`：允许按 schema 和跨表约束编辑。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
 | dataset | `string` | - | 否 | 结果 dataset 名 |
 | selected | `bool` | - | 否 | 是否发布到 result-dir |
 
+结果名来自当前结果目录，至少选择一类。运行只发布确认选择的结果，未选择的表不会自动补发。
+
 [//]: # (input-study-roles)
-### input study.roles
+### 输入 study.roles
 
 - schema：`psa-helics.input.study_roles/1`
-- 类别：`"struct"`
-- 作用域：`"study"`
+- 类别：`struct`
+- 作用域：`study`
 - 必需：是
 - 主键：federate_id
 - 允许额外列：否
+
+- 变更范围：`template_only`：公共命名输入仅接受与冻结模板相同的值。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|
@@ -247,14 +284,16 @@
 | config | `string` | - | 否 | 相对私有案例根的配置路径 |
 
 [//]: # (input-study-time)
-### input study.time
+### 输入 study.time
 
 - schema：`psa-helics.input.study_time/1`
-- 类别：`"struct"`
-- 作用域：`"study"`
+- 类别：`struct`
+- 作用域：`study`
 - 必需：是
 - 主键：study
 - 允许额外列：否
+
+- 变更范围：`template_only`：公共命名输入仅接受与冻结模板相同的值。
 
 | 列 | 类型 | 单位 | 可空 | 说明 |
 |---|---|---|---|---|

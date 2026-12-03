@@ -8,6 +8,8 @@
 [从 OpenDSS Python 脚本迁移到 RSS](docs/opendss_to_rss.md)。
 完整命令行模式和暂态入口见 [tensoreval 命令行与暂态仿真参考](docs/tensoreval_cli_reference.md)；
 语法、函数、schema、兼容范围和智能体编写指南见 [`docs/README.md`](docs/README.md)。
+HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README.md) 和
+[`docs/helics.md`](docs/helics.md)。
 
 ## 定位
 
@@ -107,7 +109,192 @@ DSS 命令流必须保持固定正步长和连续时钟。显式表入口必须�
 | `4bus_daily_qsts.rss` | 4Bus-DY-Bal 三时点 Daily QSTS |
 | `4bus_dy_run.rss` | 从完整 4Bus-DY-Bal Daily DSS 入口生成的链接脚本 |
 | `ieee13_daily_qsts.rss` | IEEE13 全负荷三时点 Daily QSTS |
+| `aoe_low_voltage_cap_qsts.rss` | 230 V 两母线 TIME QSTS + AOE 只读策略示例 |
+| `aoe_switch_control_qsts.rss` | 230 V 两母线 TIME QSTS + AOE 开关写控制示例（Newton） |
 | `case14_4bus_master_slave_pf.rss` | IEEE case14 主网与 4Bus-DY-Bal 配网显式展开三轮的单 PCC 主从分裂案例 |
+
+## 案例说明
+
+以下案例均可从 eig-rs 工作区根目录用 `tensoreval --df` 运行；除特别说明外，
+`--result-dir DIR --output-format csv|parquet` 可把每张具名结果表完整落盘。数值对照以
+OpenDSS 复电压/复相量为基准，相对误差门限 `1e-3`。
+
+### 静态潮流
+
+**目的**：用 `import_dss` / `import_bmopf` 载入标准测试馈线，验证辐射状前推回代潮流和
+`bus_phase` 投影。
+
+**如何使用**：
+
+| 脚本 | 数据来源 |
+|---|---|
+| `ieee13_power_flow.rss` | `models/ieee13_static/IEEE13Nodeckt.dss` |
+| `ieee34_power_flow.rss` | `models/ieee34_static/ieee34Mod1.dss` |
+| `ieee123_power_flow.rss` | `models/ieee123_static/IEEE123Master.dss` |
+| `bmopf_4bus_power_flow.rss` | `psa/tests/bmopf/4bus_dy.json` |
+| `bmopf_ieee13_power_flow.rss` | `psa/tests/bmopf/ieee13.json` |
+| `bmopf_ieee34_power_flow.rss` | `psa/tests/bmopf/ieee34.json` |
+
+```bash
+tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
+```
+
+脚本统一设置 `line_model=exact`，结果请求 `bus_phase`；无需 MUMPS/MKL 后端。
+
+**预期结果**：`bus_phase` 为按母线×相展开的复电压，可与 OpenDSS 复电压逐点对照；
+`voltage` 是可直接交给后续 RSDss 处理的 DataFrame。
+
+### 谐波
+
+**目的**：在电源频谱和负荷基波频谱上计算 1/3/5/7 次谐波母线电压。
+
+**如何使用**：
+
+- `ieee13_harmonic.rss` / `ieee34_harmonic.rss`：显式构造 `source_shape`
+  （3/5/7 次幅值 5%/3%/2%，相角 30°/-20°/15°）和 `load_flat`（100% 基波），绑定到电源
+  和负荷，设置 `h_max=7`，调用 `ds_harmonic_study`；
+- `IEEE13Nodeckt_harmonic_run.rss` / `ieee34Mod1_harmonic_run.rss`：由 `dss2rss` 生成，
+  调用 `ds_dss_harmonic_plan`，返回 `bus_voltage`、`branch_flow`、`conductor_flow`、
+  `bus_sequence`、`branch_sequence`、`monitor` 六张表。
+
+```bash
+tensoreval --df sparrowzz/dss/ieee13_harmonic.rss
+```
+
+谐波计算应使用发布版 `tensoreval`。
+
+**预期结果**：`harmonic_voltage` / `bus_voltage` 覆盖母线、相和谐波次数；与 OpenDSS
+谐波复电压逐点对照。
+
+### 短路
+
+**目的**：在 IEEE13 母线 652 / IEEE34 母线 810 施加单相接地故障（`zf=0.1`），验证短路
+电流和故障点电压。
+
+**如何使用**：`ieee13_short_circuit.rss` / `ieee34_short_circuit.rss` 从线路表取故障
+母线的终端相映射，显式构造 `fault` 表，设置 `line_model=exact`，调用 `ds_fault_study`。
+
+```bash
+tensoreval --df sparrowzz/dss/ieee13_short_circuit.rss
+```
+
+**预期结果**：`fault_result` 包含故障电流、故障点电压及相关结果；与 OpenDSS 复相量
+逐点对照。
+
+### QSTS
+
+**目的**：在显式时间轴和负荷曲线上验证多时步潮流和结果投影。
+
+**如何使用**：
+
+- `4bus_daily_qsts.rss`：Daily 3 时点，步长 3600 s，曲线倍率 0.5/1.0/1.5，`OFF` 控制；
+  曲线在 0/3600/7200 s 采样，结果时间为 3600/7200/10800 s，请求 `bus_phase`。
+- `ieee13_daily_qsts.rss`：IEEE13 全部负荷共享 Daily 曲线，倍率 0.8/1.0/1.1，请求
+  `bus_phase,load_state,summary`。
+- `4bus_dy_run.rss`：`dss2rss` 生成的执行计划脚本，调用 `ds_dss_execution_plan`，
+  以 `models/4bus_daily_qsts/4bus_dy_run.dss` 为权威输入。
+
+```bash
+tensoreval --df sparrowzz/dss/4bus_daily_qsts.rss
+```
+
+**预期结果**：`4bus_daily_qsts` 的 `bus_phase` 为 36 行 OpenDSS 复电压（3 时点 ×
+12 母线相）；`ieee13_daily_qsts` 返回逐相电压、负荷实际状态和每步求解摘要；逐时步结果
+自动追加 `time`、`load_multiplier`、`generation_multiplier`。
+
+### 主从分裂
+
+**目的**：IEEE14 输电网与 4Bus-DY-Bal 配电网通过 PCC 交换功率和电压，验证三轮显式
+主从计算流程。
+
+**如何使用**：`case14_4bus_master_slave_pf.rss` 显式展开三轮：配网潮流 → 将 PCC 等值
+功率叠加到母线 14 负荷后调用 `runpf_case` → 把 PCC 电压回写配网电源再求解。需要主网
+数值求解器和配网后端。
+
+```bash
+tensoreval --df sparrowzz/dss/case14_4bus_master_slave_pf.rss
+```
+
+**预期结果**：每轮输出 `bus0..3`、`gen`、`branch`、`d2` 等 DataFrame，PCC 功率与电压
+在轮次间交换；第三轮是显式展开，不表示已经收敛。
+
+### 暂态 bundle
+
+**目的**：验证 10 ms Distance Relay / 1 ms TD21 Relay 网络暂态 V12（RMS/phasor）。
+
+**如何使用**：
+
+```bash
+tensoreval --result-dir /tmp/distance-dynamic \
+  sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
+```
+
+TD21 案例把路径换成 `TD21RelayTest.rssbundle`。
+
+**预期结果**：输出目录包含 `bus_voltage.csv`、`branch_current.csv`、`event.csv`、
+`protection_state.csv`、`device_protection_connection.csv` 等 15 张 V12 结果表；数值与
+OpenDSS 对照，Distance 案例含 29 个事件、9 组 Relay 终态。
+
+## AOE 自定义策略案例
+
+两个案例都通过 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个 `strategy`
+DataFrame 加载策略包；完整格式、调用根和错误族见
+[docs/aoe_custom_strategy.md](docs/aoe_custom_strategy.md)。所有命令从 eig-rs 工作区根目录执行。
+
+### 只读咨询：`aoe_low_voltage_cap_qsts.rss`
+
+**目的**：验证从策略包加载、`strategy` 表启用、AOE 模型解析、每步系统状态采样、
+表达式/事件求值到侧车输出的完整只读链路；动作类型为 `NONE`，不修改设备。
+
+**如何使用**：
+
+| 文件 | 内容 |
+|---|---|
+| [`aoe_low_voltage_cap_qsts.rss`](aoe_low_voltage_cap_qsts.rss) | TIME QSTS + 第 34 个策略表 |
+| [`models/aoe_low_voltage_cap/two_bus.dss`](models/aoe_low_voltage_cap/two_bus.dss) | 230 V 单相两母线模型 |
+| [`strategies/low_voltage_cap/`](strategies/low_voltage_cap/) | 策略包 |
+
+需要带 `aoe-strategy` 的构建（`--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy`）：
+
+```bash
+tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
+```
+
+**预期结果**：
+
+- `qsts_voltage` (8, 9)、`strategy_summary` (1, 2)、`strategy_step` (16, 16)；
+- `scan_count=4`、`skipped_count=0`；
+- 30/60/90/120 s 每步 model=sampled、事件 1（`load_v < 228`）和事件 2（`done`）均
+  happened=true、`NONE` 动作 action_status=success、command_count=0；
+- `loadbus` 电压四个时步均为 226.209936 V（无设备变化）。
+
+### 开关写控制：`aoe_switch_control_qsts.rss`
+
+**目的**：验证 AOE 写设备链路：`switch_state` 命令、30 s 延时挂起、到期执行、断开并联
+辅助支路后的重求解与电压变化。网络存在并联路径，必须使用 Newton 法。
+
+**如何使用**：
+
+| 文件 | 内容 |
+|---|---|
+| [`aoe_switch_control_qsts.rss`](aoe_switch_control_qsts.rss) | TIME QSTS + 第 34 个策略表 |
+| [`models/aoe_switch_control/two_bus.dss`](models/aoe_switch_control/two_bus.dss) | 含并联辅助支路和开关 `sw1` 的模型 |
+| [`strategies/switch_control/`](strategies/switch_control/) | 策略包（写目标 `Switch.sw1`） |
+
+需要 MUMPS 后端（`--no-default-features --features tensoreval-cli,with_dsa_mumps,aoe-strategy`）：
+
+```bash
+tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
+```
+
+**预期结果**：
+
+- 30 s：`loadbus` 电压 228.941772 V > 228.5，事件 1 触发，`sw_states:0` 延时 30 s
+  挂起（command_count=1）；
+- 60 s：命令到期执行，开关 `sw1` 断开，电压降到 224.650188 V；事件 1 变为 false；
+- 90/120 s：电压保持 224.650188 V，不再动作；
+- `qsts_voltage` (12, 9)、`strategy_summary` 为 `scan_count=5, skipped_count=0`、
+  `strategy_step` (10, 16)；30 s 的动作行 action_status=success，60 s 起无新 action 行。
 
 主从分裂案例的每轮主网计算都是独立 Prog，通过
 [`runpf_bundle.txt`](runpf_bundle.txt) 递归装入相同的 RSPower 依赖，避免在案例中重复维护

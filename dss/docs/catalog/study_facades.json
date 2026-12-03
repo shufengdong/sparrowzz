@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "source_of_truth": [
     "psa/src/dsa",
     "tensoreval DataFrame DSA dispatch"
@@ -24,6 +24,329 @@
       "differences": [
         "只适用于辐射状边界，不需要 Newton 稀疏后端。",
         "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一潮流算法。"
+      ],
+      "inputs": [
+        {
+          "id": "bus",
+          "alias": "bus",
+          "inputKind": "model",
+          "schemaRef": "frames.bus",
+          "required": true,
+          "position": 1,
+          "description": "母线、相别和电压约束模型。"
+        },
+        {
+          "id": "line",
+          "alias": "line",
+          "inputKind": "model",
+          "schemaRef": "frames.line",
+          "required": true,
+          "position": 2,
+          "description": "线路端点、导体映射和线路引用模型。"
+        },
+        {
+          "id": "linecode",
+          "alias": "linecode",
+          "inputKind": "model",
+          "schemaRef": "frames.linecode",
+          "required": true,
+          "position": 3,
+          "description": "线路阻抗与并联导纳参数模型。"
+        },
+        {
+          "id": "load",
+          "alias": "load",
+          "inputKind": "model",
+          "schemaRef": "frames.load",
+          "required": true,
+          "position": 4,
+          "description": "负荷设备及其稳态电气模型。"
+        },
+        {
+          "id": "transformer",
+          "alias": "transformer",
+          "inputKind": "model",
+          "schemaRef": "frames.transformer",
+          "required": true,
+          "position": 5,
+          "description": "变压器设备与基本额定参数模型。"
+        },
+        {
+          "id": "voltage_source",
+          "alias": "voltage_source",
+          "inputKind": "model",
+          "schemaRef": "frames.voltage_source",
+          "required": true,
+          "position": 6,
+          "description": "电压源设备及源阻抗模型。"
+        },
+        {
+          "id": "motor",
+          "alias": "motor",
+          "inputKind": "model",
+          "schemaRef": "frames.motor",
+          "required": true,
+          "position": 7,
+          "description": "电动机设备及静态、动态基础参数模型。"
+        },
+        {
+          "id": "transformer_winding",
+          "alias": "transformer_winding",
+          "inputKind": "model",
+          "schemaRef": "frames.transformer_winding",
+          "required": true,
+          "position": 8,
+          "description": "多绕组变压器绕组身份、连接和分接模型。"
+        },
+        {
+          "id": "transformer_impedance",
+          "alias": "transformer_impedance",
+          "inputKind": "model",
+          "schemaRef": "frames.transformer_impedance",
+          "required": true,
+          "position": 9,
+          "description": "多绕组变压器绕组对短路阻抗关系模型。"
+        },
+        {
+          "id": "current_source",
+          "alias": "current_source",
+          "inputKind": "model",
+          "schemaRef": "frames.current_source",
+          "required": true,
+          "position": 10,
+          "description": "电流源设备模型。"
+        },
+        {
+          "id": "generator",
+          "alias": "generator",
+          "inputKind": "model",
+          "schemaRef": "frames.generator",
+          "required": true,
+          "position": 11,
+          "description": "同步发电机设备、限值和控制模型。"
+        },
+        {
+          "id": "ibr",
+          "alias": "ibr",
+          "inputKind": "model",
+          "schemaRef": "frames.ibr",
+          "required": true,
+          "position": 12,
+          "description": "逆变器资源设备及控制引用模型。"
+        },
+        {
+          "id": "switch",
+          "alias": "switch",
+          "inputKind": "model",
+          "schemaRef": "frames.switch",
+          "required": true,
+          "position": 13,
+          "description": "开关设备、端点和初始状态模型。"
+        },
+        {
+          "id": "shunt",
+          "alias": "shunt",
+          "inputKind": "model",
+          "schemaRef": "frames.shunt",
+          "required": true,
+          "position": 14,
+          "description": "并联导纳设备模型。"
+        },
+        {
+          "id": "capacitor",
+          "alias": "capacitor",
+          "inputKind": "model",
+          "schemaRef": "frames.capacitor",
+          "required": true,
+          "position": 15,
+          "description": "电容器设备、级数和状态模型。"
+        },
+        {
+          "id": "reactor",
+          "alias": "reactor",
+          "inputKind": "model",
+          "schemaRef": "frames.reactor",
+          "required": true,
+          "position": 16,
+          "description": "电抗器设备及连接模型。"
+        },
+        {
+          "id": "spectrum",
+          "alias": "spectrum",
+          "inputKind": "model",
+          "schemaRef": "frames.spectrum",
+          "required": true,
+          "position": 17,
+          "description": "网络设备按名称引用的持久谐波频谱模型。"
+        },
+        {
+          "id": "control_profile",
+          "alias": "control_profile",
+          "inputKind": "model",
+          "schemaRef": "frames.control_profile",
+          "required": true,
+          "position": 18,
+          "description": "IBR 按名称引用的持久控制配置模型。"
+        },
+        {
+          "id": "xy_curve",
+          "alias": "xy_curve",
+          "inputKind": "model",
+          "schemaRef": "frames.xy_curve",
+          "required": true,
+          "position": 19,
+          "description": "网络设备按名称引用的持久 XY 曲线模型。"
+        },
+        {
+          "id": "storage",
+          "alias": "storage",
+          "inputKind": "model",
+          "schemaRef": "frames.storage",
+          "required": true,
+          "position": 20,
+          "description": "储能设备、电气限值和初始能量状态模型。"
+        },
+        {
+          "id": "para",
+          "alias": "para",
+          "inputKind": "struct",
+          "schemaRef": "frames.para",
+          "required": true,
+          "position": 21,
+          "description": "零行或单行潮流求解参数与结果选择配置。"
+        }
+      ],
+      "results": [
+        {
+          "id": "bus_voltage",
+          "name": "bus_voltage",
+          "schemaRef": "result_frames.bus_voltage",
+          "description": "母线复电压列表。",
+          "recommended": true
+        },
+        {
+          "id": "bus_phase",
+          "name": "bus_phase",
+          "schemaRef": "result_frames.bus_phase",
+          "description": "逐母线逐相复电压长表。",
+          "recommended": false
+        },
+        {
+          "id": "load_state",
+          "name": "load_state",
+          "schemaRef": "result_frames.load_state",
+          "description": "负荷请求功率与实际供电状态。",
+          "recommended": false
+        },
+        {
+          "id": "generator_state",
+          "name": "generator_state",
+          "schemaRef": "result_frames.generator_state",
+          "description": "发电机逐相功率、电压、电流和限幅状态。",
+          "recommended": false
+        },
+        {
+          "id": "branch_flow",
+          "name": "branch_flow",
+          "schemaRef": "result_frames.branch_flow",
+          "description": "支路两端复电压、电流、功率和损耗。",
+          "recommended": false
+        },
+        {
+          "id": "source_flow",
+          "name": "source_flow",
+          "schemaRef": "result_frames.source_flow",
+          "description": "电源端口逐相功率流。",
+          "recommended": false
+        },
+        {
+          "id": "transformer_winding_flow",
+          "name": "transformer_winding_flow",
+          "schemaRef": "result_frames.transformer_winding_flow",
+          "description": "变压器各绕组逐相电气量和分接位置。",
+          "recommended": false
+        },
+        {
+          "id": "conductor_flow",
+          "name": "conductor_flow",
+          "schemaRef": "result_frames.conductor_flow",
+          "description": "按物理导体展开的端口电压与电流。",
+          "recommended": false
+        },
+        {
+          "id": "regulator_state",
+          "name": "regulator_state",
+          "schemaRef": "result_frames.regulator_state",
+          "description": "调压器量测、方向和分接终态。",
+          "recommended": false
+        },
+        {
+          "id": "capacitor_state",
+          "name": "capacitor_state",
+          "schemaRef": "result_frames.capacitor_state",
+          "description": "电容器投切、容量和负载状态。",
+          "recommended": false
+        },
+        {
+          "id": "reactor_state",
+          "name": "reactor_state",
+          "schemaRef": "result_frames.reactor_state",
+          "description": "电抗器投运和负载状态。",
+          "recommended": false
+        },
+        {
+          "id": "ibr_state",
+          "name": "ibr_state",
+          "schemaRef": "result_frames.ibr_state",
+          "description": "跟网型 IBR 命令、输出和限幅状态。",
+          "recommended": false
+        },
+        {
+          "id": "gfm_state",
+          "name": "gfm_state",
+          "schemaRef": "result_frames.gfm_state",
+          "description": "构网型 IBR 内电势、功率和限幅状态。",
+          "recommended": false
+        },
+        {
+          "id": "violations",
+          "name": "violations",
+          "schemaRef": "result_frames.violations",
+          "description": "电压、电流或容量越限明细。",
+          "recommended": false
+        },
+        {
+          "id": "summary",
+          "name": "summary",
+          "schemaRef": "result_frames.summary",
+          "description": "收敛、迭代、损耗和越限摘要。",
+          "recommended": false
+        }
+      ],
+      "resultConstraints": [
+        {
+          "type": "ordered_unique_selection",
+          "selector": "para.result",
+          "minimum": 1,
+          "bindingCount": "selected_result_count"
+        },
+        {
+          "type": "default_results",
+          "results": [
+            "bus_voltage"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "static_power_flow",
+      "function": "ds_pf",
+      "family": "static_power_flow",
+      "title": "通用静态潮流",
+      "description": "默认采用电流注入，可通过参数选择完整雅可比 Newton。",
+      "differences": [
+        "完整网络使用统一输入和结果契约。",
+        "algorithm 省略时使用 Normal；显式值选择对应算法。"
       ],
       "inputs": [
         {
@@ -669,7 +992,8 @@
       "description": "在 QSTS 时钟上以前推回代执行曲线、控制、保护和计量。",
       "differences": [
         "每个时点使用辐射状潮流，网络必须满足辐射状边界。",
-        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一 QSTS 算法。"
+        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一 QSTS 算法。",
+        "启用第 34 个 AOE 策略表时，非空 fault 与 execution_trace 可同时请求；故障候选不可用时保护优先并取消旧解挂起命令。"
       ],
       "inputs": [
         {
@@ -1217,6 +1541,20 @@
           "schemaRef": "qsts_outputs.strategy_step",
           "description": "AOE 策略 strategy_step 侧车；仅策略启用且显式请求时出现。",
           "recommended": false
+        },
+        {
+          "id": "strategy_audit",
+          "name": "strategy_audit",
+          "schemaRef": "qsts_outputs.strategy_audit",
+          "description": "AOE 策略命令生命周期审计侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_source",
+          "name": "strategy_source",
+          "schemaRef": "qsts_outputs.strategy_source",
+          "description": "AOE 策略包加载收据；显式请求时出现，无启用策略时为零行表。",
+          "recommended": false
         }
       ],
       "resultConstraints": [
@@ -1238,6 +1576,13 @@
           "when": {
             "input": "fault",
             "nonEmpty": true
+          },
+          "unless": {
+            "input": "strategy",
+            "anyEnabledRow": {
+              "field": "enabled",
+              "default": true
+            }
           }
         }
       ]
@@ -1250,7 +1595,8 @@
       "description": "在 QSTS 时钟上以 Newton-Raphson 执行曲线、控制、保护和计量。",
       "differences": [
         "每个时点使用通用 Newton 潮流并需要稀疏求解后端。",
-        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一 QSTS 算法。"
+        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一 QSTS 算法。",
+        "启用第 34 个 AOE 策略表时，非空 fault 与 execution_trace 可同时请求；故障候选不可用时保护优先并取消旧解挂起命令。"
       ],
       "inputs": [
         {
@@ -1798,6 +2144,20 @@
           "schemaRef": "qsts_outputs.strategy_step",
           "description": "AOE 策略 strategy_step 侧车；仅策略启用且显式请求时出现。",
           "recommended": false
+        },
+        {
+          "id": "strategy_audit",
+          "name": "strategy_audit",
+          "schemaRef": "qsts_outputs.strategy_audit",
+          "description": "AOE 策略命令生命周期审计侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_source",
+          "name": "strategy_source",
+          "schemaRef": "qsts_outputs.strategy_source",
+          "description": "AOE 策略包加载收据；显式请求时出现，无启用策略时为零行表。",
+          "recommended": false
         }
       ],
       "resultConstraints": [
@@ -1819,6 +2179,13 @@
           "when": {
             "input": "fault",
             "nonEmpty": true
+          },
+          "unless": {
+            "input": "strategy",
+            "anyEnabledRow": {
+              "field": "enabled",
+              "default": true
+            }
           }
         }
       ]

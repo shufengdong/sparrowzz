@@ -1,13 +1,15 @@
-# Result Reference
+# 结果参考
 
 结果文件为 Snappy Parquet，文件名为 `<dataset>.parquet`；列顺序即合同顺序。
 
-## qsts results
+只发布确认选择的结果；`event` 允许有 schema 而没有数据行。分析或比较须使用每类结果的完整复合主键，不能省略 `tick` 或 `phase` 造成多对多匹配。
+
+## qsts 结果
 
 状态：可用。
 
 [//]: # (result-bus-voltage)
-### result bus_voltage
+### 结果 bus_voltage
 
 - schema：`psa-helics.result.bus_voltage/1`
 - 主键：federate_id, tick, bus, phase
@@ -26,7 +28,7 @@
 | v_angle_deg | `f64` | deg | 否 | 电压相角 |
 
 [//]: # (result-pcc-exchange)
-### result pcc_exchange
+### 结果 pcc_exchange
 
 - schema：`psa-helics.result.pcc_exchange/1`
 - 主键：tick, pcc_id, phase
@@ -48,7 +50,7 @@
 | q_import_var | `f64` | var | 否 | 流入 PCC 的无功 |
 
 [//]: # (result-coupling-status)
-### result coupling_status
+### 结果 coupling_status
 
 - schema：`psa-helics.result.coupling_status/1`
 - 主键：tick
@@ -64,7 +66,7 @@
 | power_residual | `f64` | - | 否 | 功率残差 |
 
 [//]: # (result-event)
-### result event
+### 结果 event
 
 - schema：`psa-helics.result.event/1`
 - 主键：federate_id, event_id, sequence
@@ -80,7 +82,7 @@
 | action | `string` | - | 否 | 受控动作名 |
 
 [//]: # (result-summary)
-### result summary
+### 结果 summary
 
 - schema：`psa-helics.result.summary/1`
 - 主键：run_id
