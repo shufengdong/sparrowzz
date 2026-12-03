@@ -99,6 +99,14 @@
       "behavior": "return the frame column count as a scalar"
     },
     {
+      "name": "df",
+      "arity": ">=1",
+      "signature": [
+        "expr..."
+      ],
+      "behavior": "用表达式直接构造参数表或数据表"
+    },
+    {
       "name": "select",
       "arity": ">=2",
       "signature": [
@@ -1542,6 +1550,35 @@
         "island_status"
       ],
       "restriction": "Snapshot initialization may precede Dynamic. Dynamic solves must keep one positive step and a continuous clock. Runtime model mutations, unsupported Set options, DynamicEq/DynOut, VCCS, user DLLs and EMT content are rejected."
+    },
+    {
+      "names": [
+        "ds_pf"
+      ],
+      "complete_arity": 21,
+      "arguments": [
+        "network[20]",
+        "para"
+      ],
+      "behavior": "通用静态潮流，默认 Normal，通过 para.algorithm 选择 Newton",
+      "default_result": "bus_voltage",
+      "results": [
+        "bus_voltage",
+        "bus_phase",
+        "load_state",
+        "generator_state",
+        "branch_flow",
+        "source_flow",
+        "transformer_winding_flow",
+        "conductor_flow",
+        "regulator_state",
+        "capacitor_state",
+        "reactor_state",
+        "ibr_state",
+        "gfm_state",
+        "violations",
+        "summary"
+      ]
     },
     {
       "names": [

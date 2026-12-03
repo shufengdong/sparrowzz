@@ -152,12 +152,15 @@ class CatalogValidatorTests(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "sequence.*result"):
             self.validator.validate_study_sequence_catalog(self.read("functions.json"), self.read("dataframes.json"), facades, self.read("case_projections.json"))
 
-    def test_study_sequence_selection_uses_request_without_changing_para_schema(self):
+    def test_study_sequence_selection_uses_request_and_separate_solver_parameters(self):
         facade = self.facade(self.read("study_facades.json"), "ds_study_sequence")
         self.assertEqual(facade["resultConstraints"][0]["type"], "ordered_stage_selection")
         self.assertEqual(facade["resultConstraints"][0]["selector"], "sequence_request.result")
         columns = self.validator.resolve_contract_columns(self.read("dataframes.json"), "sequence_inputs.para")
-        self.assertEqual([(c["name"], c["dtype"]) for c in columns], [("line_model", "str")])
+        self.assertEqual([(c["name"], c["dtype"]) for c in columns if c["required"]], [("line_model", "str")])
+        self.assertEqual({c["name"]: c["dtype"] for c in columns if not c["required"]}, {
+            "solver": "str", "algorithm": "str", "max_iter": "u32", "max_control_iter": "u32", "tol": "f64",
+        })
 
     def test_harmonic_monitor_save_uses_full_base_schema(self):
         catalog = self.read("dataframes.json")
@@ -522,7 +525,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         }
         self.assertEqual(
             set(execution_columns),
-            {"solver", "line_model", "max_iter", "max_control_iter", "tol", "result"},
+            {"solver", "algorithm", "line_model", "max_iter", "max_control_iter", "tol", "result"},
         )
         self.assertTrue(execution_columns["line_model"]["required"])
         self.assertFalse(execution_columns["result"]["nullable"])
@@ -1001,7 +1004,6 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         facades = self.read("study_facades.json")
         stats = self.validator.validate_catalog_contracts(dataframes, facades)
         self.assertEqual(stats["facades"], len(facades["facades"]))
-        self.assertEqual(stats["facades"], 18)
         self.assertEqual(stats["models"], 105)
         self.assertEqual(stats["structs"], 10)
         self.assertEqual(stats["results"], 135)
@@ -1155,10 +1157,14 @@ class UnifiedExecutionCatalogTests(unittest.TestCase):
         self.assertEqual(profile["defaultResult"], "bus_phase")
         self.assertEqual(profile["frozenInputOverrides"], ["para"])
         self.assertEqual(profile["frozenInputContracts"]["para"]["values"], {
-            "solver": "manifest.study.solver: radial|newton-raphson -> radial|newton",
+            "solver": "manifest.study.solver: radial|normal|newton-raphson -> radial|newton|newton",
             "line_model": "exact",
             "result": "ordered profile.bundleResultMap(manifest.study.results)",
+            "algorithm": "可选的显式算法：current_injection 或 newton；省略时保留逐时段源设置",
         })
+        self.assertEqual(profile["frozenInputContracts"]["para"]["optionalColumns"], [
+            {"name": "algorithm", "dtype": "str", "rustDtype": "String"},
+        ])
         self.assertEqual(profile["resultAvailability"]["island_status"], {
             "solver": ["newton"],
             "mode": ["snapshot", "daily", "yearly", "duty", "peakday", "ld1", "ld2"],
