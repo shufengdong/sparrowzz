@@ -13,7 +13,8 @@ tensoreval [参数] 输入
 ## 1. 构建能力
 
 配电网分析、DSS 直接执行、DSS→RSS 转换和 `.rssbundle` 运行要求发布版包含 `with_dsa`。
-Newton 潮流、Newton QSTS 和状态估计还要求 MUMPS 或 Intel MKL 稀疏后端。没有所需 feature
+Normal（`current_injection`）与 Newton 潮流、Newton QSTS 和状态估计还要求 Native 稀疏后端
+（MUMPS 或 Intel MKL）。没有所需 feature
 时工具明确失败，不会改用另一种算法。
 
 `--dir` 和 `--url` 当前不参与 RSDss 执行；本地脚本使用位置参数和 `#include`，远程脚本片段
@@ -25,7 +26,7 @@ RSDss DataFrame 的执行路径。
 | 能力 | RSDss 入口 | 输入核心 |
 |---|---|---|
 | DSS/BMOPF 导入 | `import_dss*`、`import_bmopf*` | 本地文件或单 URL source |
-| 辐射状/通用静态潮流 | `ds_radial_pf`、`ds_newton_raphson_pf` | 20 张网络表和 para |
+| 通用/固定辐射状/固定 Newton 静态潮流 | `ds_pf`、`ds_radial_pf`、`ds_newton_raphson_pf` | 20 张网络表和 para；通用入口缺省 Normal |
 | Radial/Newton QSTS | `ds_radial_qsts`、`ds_newton_raphson_qsts` | 网络、solution、曲线、控制、保护、计量和 para；可选第 34 个 AOE `strategy` 表 |
 | DSS 单/多 Solve 执行计划 | `ds_dss_execution_plan`、`ds_execution_plan` | 自动识别本地路径/文件 URI/HTTPS；`para.solver` 选择求解器 |
 | 谐波与 DSS Harmonic/HarmonicT | `ds_harmonic_study`、`ds_dss_harmonic_plan` | Spectrum、Monitor 和研究参数 |
@@ -118,10 +119,16 @@ tensoreval --dss-to-rss [选项] INPUT.dss
 | `--mode linked|bundle` | 缺省 `linked`；bundle 冻结 DSS 文件树、外部输入和 manifest |
 | `--output PATH` | 缺省为同名 `.rss` 或 `.rssbundle` |
 | `--source-root DIR` | DSS 允许访问的依赖根；缺省为入口父目录 |
-| `--solver auto|radial|newton-raphson` | 生成脚本引用的静态/QSTS 求解器 |
+| `--solver auto\|normal\|radial\|newton-raphson` | 生成脚本的算法选择；Normal 与 Newton 需要 Native 稀疏后端 |
 | `--study snapshot|execution|fault-study|harmonic|auto-add|relcalc|dynamic` | 为只有模型定义、没有研究命令的入口指定研究 |
 | `--check` | 完成导入和求解校验，但不写输出 |
 | `--force` | 覆盖已有转换输出 |
+
+`--solver auto` 保留源算法，未指定时默认 Normal（`current_injection`）；固定算法的边界见
+[DSS 转换参考](dss_to_rss.md)。CLI 的 `--solver normal` 与 execution plan 的 `para.solver`
+不是同一枚举：execution 只接受路径 `radial|newton`，常规 `newton` 路径仍由 `para.algorithm`
+或源设置决定实际算法，`solver=normal` 无效。通用 `ds_pf` 与固定门面的区别见
+[静态潮流参考](dsa_function_reference.md#3-静态潮流)。
 
 转换器先解析完整 DSS 命令流再分类。混合 QSTS、Harmonic、AutoAdd、RelCalc 或 Dynamic 生命周期
 会失败；模型入口也不会被猜成某种研究，必须显式给出 `--study`。详细诊断码、bundle 清单和

@@ -70,6 +70,79 @@ class CatalogValidatorTests(unittest.TestCase):
                 with self.assertRaisesRegex(AssertionError, pattern):
                     self.validator.main()
 
+    def validate_facades(self, catalog):
+        functions = self.read("functions.json")
+        dsa_by_name = {name: item for item in functions["dsa_functions"] for name in item["names"]}
+        self.validator.validate_study_facades(functions, self.read("dataframes.json"), catalog, dsa_by_name)
+
+    def test_ignored_parameters_accepts_existing_struct_fields_and_defaults_empty(self):
+        catalog = self.read("study_facades.json")
+        for facade in catalog["facades"]:
+            facade.pop("ignoredParameters", None)
+        self.validate_facades(catalog)
+        self.facade(catalog, "ds_radial_pf")["ignoredParameters"] = {"para": ["algorithm"]}
+        self.validate_facades(catalog)
+
+    def test_ignored_parameters_rejects_malformed_shapes(self):
+        for ignored in (None, [], "para.algorithm", {"para": "algorithm"}, {"para": [None]}, {"para": [""]}):
+            with self.subTest(ignored=ignored):
+                catalog = self.read("study_facades.json")
+                self.facade(catalog, "ds_radial_pf")["ignoredParameters"] = ignored
+                with self.assertRaisesRegex(AssertionError, "ignoredParameters"):
+                    self.validate_facades(catalog)
+
+    def test_ignored_parameters_rejects_unknown_input_non_struct_unknown_field_and_duplicate(self):
+        cases = [
+            ({"missing": ["algorithm"]}, "unknown input"),
+            ({"bus": ["name"]}, "Struct input"),
+            ({"para": ["missing"]}, "unknown field"),
+            ({"para": ["algorithm", "algorithm"]}, "duplicate field"),
+        ]
+        for ignored, diagnostic in cases:
+            with self.subTest(ignored=ignored):
+                catalog = self.read("study_facades.json")
+                self.facade(catalog, "ds_radial_pf")["ignoredParameters"] = ignored
+                with self.assertRaisesRegex(AssertionError, "ignoredParameters.*" + diagnostic):
+                    self.validate_facades(catalog)
+
+    def test_ignored_parameters_uses_input_id_and_rejects_result_selector_conflict(self):
+        catalog = self.read("study_facades.json")
+        facade = self.facade(catalog, "ds_radial_pf")
+        next(item for item in facade["inputs"] if item["id"] == "para")["alias"] = "settings"
+        self.constraint(facade, "ordered_unique_selection")["selector"] = "settings.result"
+        facade["ignoredParameters"] = {"para": ["algorithm"]}
+        self.validate_facades(catalog)
+        facade["ignoredParameters"] = {"para": ["result"]}
+        with self.assertRaisesRegex(AssertionError, "ignoredParameters.*result selector"):
+            self.validate_facades(catalog)
+        facade["ignoredParameters"] = {"settings": ["algorithm"]}
+        with self.assertRaisesRegex(AssertionError, "ignoredParameters.*unknown input"):
+            self.validate_facades(catalog)
+
+    def test_ignored_parameters_rejects_both_id_and_alias_selector_references(self):
+        for selector in ("para.result", "settings.result"):
+            with self.subTest(selector=selector):
+                catalog = self.read("study_facades.json")
+                facade = self.facade(catalog, "ds_radial_pf")
+                next(item for item in facade["inputs"] if item["id"] == "para")["alias"] = "settings"
+                self.constraint(facade, "ordered_unique_selection")["selector"] = selector
+                facade["ignoredParameters"] = {"para": ["result"]}
+                with self.assertRaisesRegex(AssertionError, "ignoredParameters.*result selector"):
+                    self.validator.validate_ignored_parameters("ds_radial_pf", facade, self.read("dataframes.json"))
+
+    def test_fixed_static_facades_ignore_algorithm_and_generic_normal_remains_searchable(self):
+        catalog = self.read("study_facades.json")
+        for function, identity in (("ds_radial_pf", "static_power_flow_radial"), ("ds_newton_raphson_pf", "static_power_flow_newton")):
+            facade = self.facade(catalog, function)
+            self.assertEqual(facade["id"], identity)
+            self.assertEqual(facade.get("ignoredParameters"), {"para": ["algorithm"]})
+            self.assertTrue(any("algorithm" in text and "固定" in text for text in facade["differences"]))
+        generic = self.facade(catalog, "ds_pf")
+        self.assertNotIn("algorithm", generic.get("ignoredParameters", {}).get("para", []))
+        for text in (generic["description"], " ".join(generic["differences"])):
+            self.assertIn("Normal", text)
+            self.assertIn("current_injection", text)
+
     def test_study_sequence_fixed_v1_profile_and_result_schemas(self):
         catalog = self.read("case_projections.json")
         profiles = [p for p in catalog["profiles"] if p["id"] == "dss_study_sequence_v1"]

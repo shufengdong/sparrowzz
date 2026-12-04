@@ -28,7 +28,8 @@
 - [`catalog/dataframes.json`](catalog/dataframes.json) 固定各输入、Struct 参数卡和输出 DataFrame 的完整执行 schema、dtype grammar 与继承规则；
 - [`catalog/study_facades.json`](catalog/study_facades.json)（schema version 2）是 DataFrame 研究门面的权威机器合同，
   把每个函数的每个位置参数映射到精确 `schemaRef`，并用 `inputKind=model|data|struct`
-  声明输入类别；结果条件的 `unless.anyEnabledRow` 表达启用策略时允许故障与轨迹组合。
+  声明输入类别；结果条件的 `unless.anyEnabledRow` 表达启用策略时允许故障与轨迹组合；
+  可选 `ignoredParameters` 声明当前门面忽略的 Struct 字段，详见[目录说明](catalog/README.md#门面忽略参数study_facades-version-2)。
 - [`catalog/case_projections.json`](catalog/case_projections.json) 把 DSS/rssbundle 来源函数映射到
   路径无关的 DataFrame 门面，以 `projectorOutputs` 声明投影器全部有序返回表及其
   `facade_input|diagnostic` 去向，并发布结果映射和稳定 fail-closed 诊断。
@@ -102,5 +103,7 @@ tensoreval --result-dir /tmp/dynamic-results \
   sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
 ```
 
-`--dataframe` 和 `--df` 等价。Newton 潮流、Newton QSTS 和状态估计还需要选择
-包含 MUMPS 或 MKL 后端的发布版本。谐波整网案例应使用发布版二进制。
+`--dataframe` 和 `--df` 等价。Normal（`current_injection`）与 Newton 潮流、Newton QSTS 和
+状态估计还需要选择包含 Native 稀疏后端（MUMPS 或 MKL）的发布版本。
+通用 `ds_pf` 的 21 参数、Normal 默认值、固定门面的参数忽略及 execution/sequence 的算法选择
+见[DSA 函数参考](dsa_function_reference.md#3-静态潮流)。谐波整网案例应使用发布版二进制。

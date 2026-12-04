@@ -966,6 +966,32 @@ def unavailable_results(study_facades, dataframes, function, input_rows):
     return unavailable
 
 
+def validate_ignored_parameters(function, facade, dataframes):
+    """检查门面声明的忽略字段，保留既有 Struct 和结果选择合同。"""
+    ignored = facade.get("ignoredParameters", {})
+    if not isinstance(ignored, dict):
+        fail(f"{function} ignoredParameters must be an object")
+    inputs_by_id = {item["id"]: item for item in facade["inputs"]}
+    selectors = {constraint.get("selector") for constraint in facade.get("resultConstraints", [])
+        if isinstance(constraint.get("selector"), str)}
+    for input_id, fields in ignored.items():
+        item = inputs_by_id.get(input_id)
+        if item is None:
+            fail(f"{function} ignoredParameters has unknown input {input_id}")
+        if item["inputKind"] != "struct":
+            fail(f"{function} ignoredParameters requires a Struct input: {input_id}")
+        if not isinstance(fields, list) or any(not isinstance(field, str) or not field.strip() for field in fields):
+            fail(f"{function} ignoredParameters.{input_id} must be an array of non-empty field names")
+        if len(fields) != len(set(fields)):
+            fail(f"{function} ignoredParameters.{input_id} has duplicate field names")
+        known = {column["name"] for column in resolve_contract_columns(dataframes, item["schemaRef"])}
+        for field in fields:
+            if field not in known:
+                fail(f"{function} ignoredParameters.{input_id} has unknown field {field}")
+            if {f"{input_id}.{field}", f"{item['alias']}.{field}"} & selectors:
+                fail(f"{function} ignoredParameters.{input_id}.{field} conflicts with a result selector")
+
+
 def validate_study_facades(functions, dataframes, study_facades, dsa_by_name):
     if study_facades.get("schema_version") != STUDY_FACADE_SCHEMA_VERSION:
         fail("study_facades.json must use schema_version 2")
@@ -1117,6 +1143,7 @@ def validate_study_facades(functions, dataframes, study_facades, dsa_by_name):
             fail(f"{function} input alias {alias} collides with a result name")
 
         validate_result_constraints(function, facade, dataframes, names, recommended)
+        validate_ignored_parameters(function, facade, dataframes)
 
     by_function = {facade["function"]: facade for facade in facades}
     for group in [

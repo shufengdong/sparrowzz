@@ -19,7 +19,7 @@ OpenDSS 同时用一条命令流描述模型和执行过程。RSDss 把两者拆
 flowchart LR
     A[声明式 DSS 文件] -->|import_dss| B[20 张网络表和 para]
     B --> C[RSDss 数据准备]
-    C --> D[ds_radial_pf / ds_newton_raphson_pf]
+    C --> D[ds_pf / ds_radial_pf / ds_newton_raphson_pf]
     C --> E[ds_harmonic_study / ds_fault_study]
     C --> F[QSTS 和其他分析入口]
     A -->|ds_dss_execution_plan| F
@@ -34,7 +34,7 @@ flowchart LR
 | OpenDSS/OpenDSSDirect 操作 | RSDss 操作 |
 | --- | --- |
 | `Compile` 或 `Redirect` 主文件 | `import_dss("path/to/Master.dss")` |
-| `Solution.Solve()` | `ds_radial_pf(...)` 或 `ds_newton_raphson_pf(...)` |
+| `Solution.Solve()` | 通用 `ds_pf(...)`，或固定 `ds_radial_pf(...)` / `ds_newton_raphson_pf(...)` |
 | 一个或多个时序 `Solve` | `ds_dss_execution_plan(source, para_or_results)`；`para.solver` 选择求解器 |
 | 原生 `Solve mode=harmonic/harmonict` 命令流 | `ds_dss_harmonic_plan(path, para_or_results)` |
 | 已显式准备网络与频谱表的谐波研究 | `ds_harmonic_study(...)` |
@@ -60,8 +60,14 @@ Harmonic/HarmonicT、AutoAdd、RelCalc 和有界 Dynamic/Dynamics 使用各自�
 ## 2. 安装要求
 
 安装的 `tensoreval` 必须包含 DSA 能力。标准 DSA 版本支持辐射状潮流、谐波和短路。
-Newton 潮流、Newton QSTS 和状态估计需要包含 MUMPS 或 MKL 稀疏线性代数后端的版本；
+Normal（`current_injection`）、Newton 潮流、Newton QSTS 和状态估计需要包含 Native 稀疏线性代数后端（MUMPS 或 MKL）的版本；
 一个安装版本只使用其中一种后端。
+
+通用 `ds_pf` 接受完整 21 参数，默认 Normal；`normal`/`current_injection` 同义，`newton`
+选择完整 Newton，参数值区分大小写。固定静态 Radial/Newton 忽略 `para.algorithm`。
+execution plan 的 `solver=newton` 表示常规执行路径，实际算法由 `para.algorithm` 或 DSS 源
+设置选择，缺省 Normal；`solver=normal` 无效。sequence Auto 的继承与固定算法语义见
+[函数参考](dsa_function_reference.md#3-静态潮流)。
 
 ## 3. 整理 DSS 输入
 
@@ -440,7 +446,8 @@ LoadShape 绑定，并请求逐母线逐相电压；测试将 36 行复电压与
 | 工作目标 | RSDss 入口 |
 | --- | --- |
 | 辐射状/弱网静态潮流 | `ds_radial_pf` |
-| 通用 Newton 静态潮流 | `ds_newton_raphson_pf` |
+| Normal/按参数选择算法的通用静态潮流 | `ds_pf` |
+| 固定完整 Newton 静态潮流 | `ds_newton_raphson_pf` |
 | Daily/Yearly/Duty 时序 | `ds_radial_qsts` / `ds_newton_raphson_qsts` |
 | 保留原 DSS Daily/Yearly/Duty/PeakDay/LD1/LD2 命令流 | `ds_dss_execution_plan`；`para.solver=radial|newton` |
 | 谐波扫描 | `ds_harmonic_study` |

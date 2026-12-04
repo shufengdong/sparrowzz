@@ -5,7 +5,7 @@
 - `functions.json`（schema version 2）：函数分派名、arity、规范参数组和结果名；
   `conditional_results` 列出需按各自条件请求的结果（当前为 QSTS AOE 策略侧车及加载收据），
   它们与原生 `*_RESULT_NAMES` 分离，但仍出现在 `results` 和门面的结果列表中；
-- `study_facades.json`（schema version 2）：逐门面的参数位置、`inputKind`、`schemaRef`、结果映射和结果选择约束；version 2 增加基于启用行的结果条件例外；
+- `study_facades.json`（schema version 2）：逐门面的参数位置、`inputKind`、`schemaRef`、结果映射和结果选择约束；version 2 增加基于启用行的结果条件例外及可选 `ignoredParameters`；
 - `dataframes.json`（schema version 4）：输入、Struct 和结果 DataFrame 的完整执行 schema；version 4 正式发布机器规则联合类型，并规定只有 Struct 列可以声明 `card`。
 - `case_projections.json`（schema version 2）：DSS 来源函数到 DataFrame 门面的投影 profile、projector 完整输出、门面输入/结果合同、bundle 结果映射与稳定诊断。
 
@@ -260,6 +260,23 @@ dtype := primitive | semantic | constructor "<" dtype ">"
 
 `stableKeys` 表示行身份键，`sortKeys` 表示规范排序键；空列表表示该 schema 没有发布稳定键或排序承诺。`columnAliases` 从允许的上传别名映射到规范列名。别名不会成为额外结果列。
 
+## 门面忽略参数（study_facades version 2）
+
+每个门面可在顶层声明 `ignoredParameters`，格式为输入 **ID** 到字段名数组的对象，例如
+`"ignoredParameters": {"para": ["algorithm"]}`。缺省等价于空对象；旧 snapshot 未声明时仍可读取。
+它表示该字段对本门面不生效，参数卡应隐藏并禁用对应字段；保留原始参数值和模板，
+不能通过删列或重写值改变输入资源。该声明只作用于当前门面，不修改共享 Struct schema。
+
+键必须引用本门面已有的 `inputKind=struct` 输入 ID，值必须为其中已存在字段的唯一非空名称数组。
+未知输入、非 Struct 输入、未知或重复字段、错误类型和与任何结果 selector 字段冲突的声明均须失败关闭；
+结果条件的 selector 使用输入 alias；忽略字段的冲突检查同时识别 ID 与 alias，不能用两者差异绕过。
+非空 `ignoredParameters` 属于门面合同，必须进入门面 hash；消费者不得凭函数名推断忽略字段。
+
+当前只有固定静态门面 `static_power_flow_radial` 和 `static_power_flow_newton` 声明
+`{"para":["algorithm"]}`：它们分别固定前推回代法和完整 Newton，参数不能切换算法。
+通用 `ds_pf` 保留 `para.algorithm`，Normal 与 `current_injection` 同义；默认与合法值详见
+[静态潮流参考](../dsa_function_reference.md#3-静态潮流)。
+
 ## Struct 参数卡
 
 `kind=struct` 的 `rowCount` 只能是 `zero`、`one` 或 `zero_or_one`。每个 Struct 列都必须带有完整
@@ -357,7 +374,12 @@ manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两�
 `project_dss_study_sequence(path)`, and the path-independent `ds_study_sequence` facade.
 The projector and managed facade share exactly 48 positional frames, including typed
 empty families and the diagnostic frame. `sequence_inputs` publishes every physical
-column and dtype. The `para` frame remains exactly `line_model: str`, with value `exact`.
+column and dtype. `para` 的必需列仍为 `line_model:str`，值为 `exact`；可选列为 `solver:str`、`algorithm:str`、
+`max_iter:u32`、`max_control_iter:u32`、`tol:f64`。sequence 的 `solver` 接受 `radial`、
+`newton`，缺省 `newton`；常规 `newton` 路径对应底层 Auto：显式 `algorithm` 优先，否则继承
+各阶段 DSS 源设置，源未指定时默认 Normal（`current_injection`）。`solver=auto` 和 `solver=normal`
+都不是公开参数合法值。底层 API 显式选择固定 Newton/Radial 时不受 `algorithm` 切换，见
+[有序研究参考](../dsa_function_reference.md#有序-study-sequenceds_dss_study_sequence--ds_study_sequence)。
 
 Linked selectors use `<index>.<result>`, for example
 `study_status,0.bus_phase,1.fault_result,2.bus_voltage`. A linked parameter frame may
