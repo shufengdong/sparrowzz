@@ -41,13 +41,16 @@ tensoreval --dss-to-rss path/to/run.dss
 
 直接计算和转换共用同一个分类、导入和求解实现。一个 `.dss` 必须是唯一位置参数。
 直接计算不接受 `--input`；转换时 `--input NAME=FILE` 只与 `--mode bundle` 联用。
-直接执行会遵守 DSS 的显式 `Algorithm`；未指定时根据 PSA
-已验证的拓扑选择 Radial 或 Newton，不会在 Radial 失败后自动切换 Newton。
+自动选择时保留受支持的 DSS `Algorithm` 数值算法；未指定时默认 Normal（`current_injection`），
+不会仅按辐射状拓扑改选前推回代。Snapshot 转换对要求完整 Newton 的常功率 PV 模型有专门边界：
+Auto 选择 Newton，显式 Normal/Radial 会返回边界诊断。
 
 只检查而不写文件时使用 `tensoreval --dss-to-rss --check INPUT.dss`。输出文件存在时转换器拒绝覆盖；显式使用 `--force`
-才能替换。`--solver auto` 是默认值；`--solver radial` 和 `--solver newton-raphson` 可
-显式覆盖选择。Newton 还要求构建包含可用的
-MUMPS 或 MKL 后端。
+才能替换。`--solver auto` 是默认值；`--solver normal`、`--solver radial` 和 `--solver newton-raphson`
+可显式覆盖选择。Normal 与 Newton 都要求可用的 Native 稀疏后端（MUMPS 或 MKL）。
+CLI 的 `--solver normal` 会降低为通用潮流算法参数，不等同于 execution 表中的 `solver=normal`；
+后者不是有效值。固定静态门面忽略 `para.algorithm`，通用 `ds_pf` 保留该选择，详见
+[潮流函数参考](dsa_function_reference.md#3-静态潮流)。
 
 只有模型定义、没有 `Solve` 或专用研究命令的文件必须显式指定研究类型。例如：
 
@@ -162,7 +165,10 @@ IndMach012 的 Daily/Yearly/Duty LoadShape 会完整解析、校验引用并保�
 
 ExecutionPlan 会按源码顺序保留 `Set` 和最终 `Solve` 上的执行设置。
 `MaxIter/MaxIterations`、`MaxControlIter/MaxControlI` 和 `Tolerance` 会覆盖对应 epoch 的 PSA
-潮流参数；`Algorithm` 决定 Radial 或 Newton adapter，`EarthModel` 由 PSA 统一校验。
+潮流参数；常规执行路径的 `Algorithm` 选择 Normal 或完整 Newton，显式 `para.algorithm` 优先，
+否则继承逐 epoch 源设置、缺省 Normal。execution 的 `para.solver=radial|newton` 只选择路径，
+`newton` 路径仍按上述算法选择；`EarthModel` 由 PSA 统一校验。
+sequence 常规路径对应底层 Auto，继承源算法/缺省 Normal；底层固定 Newton/Radial 不受参数切换。
 `MinIterations` 当前没有 PSA 等价参数，因此仍返回明确的不支持诊断，不会被静默忽略。
 
 整个执行计划都由单步 Snapshot 构成时，PSA 还会在可证明的窄边界省略

@@ -15,7 +15,8 @@
 | 用户目标 | 首选函数 | 选择条件 |
 |---|---|---|
 | 单电源、连通、无环配电网静态潮流 | `ds_radial_pf` | 前推回代，无稀疏后端要求 |
-| 环网、并联支路、多电源、PV/GFM 或通用静态潮流 | `ds_newton_raphson_pf` | 需要 MUMPS 或 MKL feature |
+| Normal/电流注入法或按参数选择算法的通用静态潮流 | `ds_pf` | 固定 21 参数；缺省 Normal，`para.algorithm=normal/current_injection/newton`；需要 Native 稀疏后端 |
+| 明确要求完整 Newton 的静态潮流 | `ds_newton_raphson_pf` | 固定算法，需要 MUMPS 或 MKL feature |
 | Daily/Yearly/Duty/PeakDay/LoadDuration 时序 | `ds_radial_qsts` | 网络满足 Radial 边界 |
 | 通用网络时序 | `ds_newton_raphson_qsts` | 需要 MUMPS 或 MKL feature |
 | 保留 DSS 单/多 `Solve` 命令流 | `ds_dss_execution_plan` | 输入满足 PSA ExecutionStudy 有界合同；由 `para.solver=radial|newton` 选择求解器 |
@@ -30,8 +31,15 @@
 | 保留受支持的 DSS Dynamic 命令流 | `ds_dss_dynamic_plan` | 本地 `.dss`，固定步长且满足 PSA V12 有界合同 |
 | 兼容电机网络动态 | `ds_motor_dynamics` | 28 参数；只返回三种旧结果且拒绝非空 Storage |
 
-不确定网络是否满足 Radial 边界时，先检查电源数量、连通性和环路。已明确存在环网、并联
-支路或多个固定电压源时直接选择 Newton。
+先保留用户明确选择的门面与算法，再核对网络和设备边界；不要按拓扑自动改写显式算法。
+`ds_pf` 的 Normal 与 `current_injection` 同义，合法参数值区分大小写；固定静态 Radial/Newton
+忽略 `para.algorithm`，参数卡必须读取门面 `ignoredParameters`。边界及后端要求见
+[静态潮流参考](dsa_function_reference.md#3-静态潮流)。
+
+execution plan 的 `solver=radial|newton` 是执行路径；`newton` 路径的实际算法由
+`para.algorithm` 或 DSS 源设置决定，未指定时默认 Normal。`solver=normal` 无效。
+sequence 常规路径对应底层 Auto，继承源算法/缺省 Normal；底层固定 Newton/Radial 不受参数切换。详见
+[有序研究参考](dsa_function_reference.md#有序-study-sequenceds_dss_study_sequence--ds_study_sequence)。
 
 ## 2. 优先复用 DSS 静态模型
 

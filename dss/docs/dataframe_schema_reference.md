@@ -272,10 +272,24 @@ charge_efficiency, discharge_efficiency
 | `max_control_iter` | 正整数 | 离散控制外层迭代上限 |
 | `tol` | `f64` | 有限且大于 0 |
 | `line_model` | `str` | 常用 `exact`；各分析可有自己的默认值 |
+| `algorithm` | `str` | 通用潮流 `normal`/`current_injection`/`newton`，大小写敏感；缺失/null 默认 Normal |
 | `result` | `str` | 逗号分隔、忽略大小写；不得为空、未知或重复 |
 
 每个 `ds_*` 支持的 `result` 名称见 [DSA 函数参考](dsa_function_reference.md)。返回表顺序
 严格跟随 `result` 中的顺序。
+
+`algorithm` 中 `normal` 与 `current_injection` 同义；首尾空白可省略，空字符串和错误类型会
+被通用潮流入口拒绝。固定静态 `ds_radial_pf` / `ds_newton_raphson_pf` 忽略此字段，分别固定
+前推回代法/完整 Newton；以当前门面的 `ignoredParameters` 为准，不能从共享 schema 推断生效。
+Normal 与 Newton 都需要 Native 稀疏后端。
+
+execution plan 的专用 `para.solver` 只接受 `radial` 或 `newton`（大小写不敏感），缺省 `newton`。
+它选择执行路径，常规 `newton` 路径的算法由 `para.algorithm` 或逐 epoch DSS 源设置决定，
+两者都未指定时默认 Normal；显式参数优先。`solver=normal` 无效。
+sequence 的公开 `para.solver` 同样仅接受 `radial|newton`，缺省 `newton`；常规 `newton` 路径
+映射底层 Auto，按显式 `algorithm`、源设置、Normal 默认值依次选择。底层 API 的固定
+Newton/Radial 不受参数切换；公开 `solver=auto`、`solver=newton_raphson` 无效。
+完整规则见[DSA 函数参考](dsa_function_reference.md#3-静态潮流)。
 
 ## 5. QSTS 表
 

@@ -49,6 +49,12 @@ OpenDSS 语言兼容。状态含义如下：
 40 张注入表，并由 `ds_execution_plan` 执行；该路径通过 `para.solver` 保留显式求解器，
 保留 epoch、continuation state、mutation、Monitor/保护/计量和诊断，不再读取 DSS 路径。
 
+通用潮流的 `para.algorithm=normal|current_injection|newton` 区分大小写；固定静态
+Radial/Newton 忽略该字段。execution plan 的 `solver=radial|newton` 是执行路径，常规
+`newton` 路径继承源算法或显式 `para.algorithm`，缺省 Normal；`solver=normal` 无效。
+sequence 常规路径对应底层 Auto，继承源算法/缺省 Normal；底层固定 Newton/Radial 不受参数切换。完整语义见
+[函数参考](dsa_function_reference.md#3-静态潮流)。
+
 ## 2. DSS 命令流
 
 | DSS 语义 | 静态 `import_dss` | PSA 执行型导入 | RSS 等价方式 |
@@ -82,6 +88,7 @@ Snapshot `Solve` 和 `BusCoords` 可分别降低为网络基准、潮流调用�
 | OpenDSS 工作 | RSS 函数 | 状态 | 说明 |
 |---|---|---|---|
 | Snapshot 潮流 | `ds_radial_pf` | 直接 | 适合辐射状/弱网状配电网，支持完整 20 表 |
+| Snapshot Normal/通用潮流 | `ds_pf` | 直接 | 完整 21 参数；默认 Normal（`current_injection`），需要 Native 稀疏后端（MUMPS 或 MKL） |
 | Snapshot Newton 潮流 | `ds_newton_raphson_pf` | 直接 | 需要 MUMPS 或 MKL feature |
 | Daily/Yearly/Duty/PeakDay/LD1/LD2 | `ds_radial_qsts`, `ds_newton_raphson_qsts` | 显式表 | 固定 33 个研究参数，可选第 34 个 AOE `strategy` 表；时间、曲线、控制和计量独立成表 |
 | Harmonic / HarmonicT | `ds_harmonic_study`, `ds_dss_harmonic_plan`, `ds_harmonic_execution_plan` | 直接/有界 | 支持显式频谱、整数谐波和 Spectrum 驱动的非整数频率集合；DataFrame 执行计划保留基波初始化、逐 Solve 网络快照、跨 Solve mutation、Monitor 和 MonitorSave |

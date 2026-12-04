@@ -4,7 +4,7 @@
 模型路径、研究表和结果选择。完整位置参数见 [DSA 函数参考](dsa_function_reference.md)，
 列契约见 [DataFrame schema 参考](dataframe_schema_reference.md)。
 
-## 1. 通用静态潮流
+## 1. 固定辐射状静态潮流
 
 ```text
 [
@@ -36,7 +36,7 @@ pf_para = with_columns(
 
 ## 2. Newton 潮流
 
-保持上面的 21 个参数，只替换函数名：
+保持上面的 21 个参数，使用固定完整 Newton 门面：
 
 ```text
 [voltage, branch, summary] = ds_newton_raphson_pf(
@@ -50,6 +50,19 @@ pf_para = with_columns(
 构建时启用 `with_dsa_mumps` 或 `with_dsa_mkl`。输入表和结果契约与 radial 版本相同，
 因此同一份 RSS 数据准备可以复用。两种算法的迭代路径和收敛域不同，不应要求迭代次数完全
 一致。
+
+### Normal 与通用算法选择
+
+复用上面的完整 21 参数调用，把函数名改为 `ds_pf` 即采用通用门面。省略 `algorithm` 时默认
+Normal（电流注入法）；显式设置可使用 `with_columns(alias(normal, algorithm), pf_para)`，
+`current_injection` 与 `normal` 同义，`newton` 选择完整 Newton。这三个参数值区分大小写。
+Normal 同样需要 Native 稀疏后端（MUMPS 或 MKL）。前两节固定静态门面忽略 `algorithm`，
+保留输入值不会改变其算法；参数卡按目录 `ignoredParameters` 隐藏该字段。
+
+保留 DSS 命令流时，execution plan 的 `solver=radial|newton` 选择执行路径，常规 `newton`
+路径由 `para.algorithm` 或源设置选择 Normal/Newton，缺省 Normal；`solver=normal` 无效。
+sequence 常规路径对应底层 Auto，继承源算法/缺省 Normal；底层固定 Newton/Radial 不受参数切换。详见
+[函数参考](dsa_function_reference.md#dss-execution-plan)。
 
 ## 3. Daily QSTS
 
@@ -318,5 +331,5 @@ tensoreval --df --result-dir path/to/results path/to/case.rss
 tensoreval --result-dir path/to/results path/to/case.rssbundle
 ```
 
-Newton 和状态估计需要安装包含 MUMPS 或 MKL 后端的版本。谐波和大模型使用发布版
+Normal（`current_injection`）、Newton 和状态估计需要安装包含 Native 稀疏后端（MUMPS 或 MKL）的版本。谐波和大模型使用发布版
 `tensoreval`。

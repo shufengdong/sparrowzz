@@ -23,7 +23,8 @@
       "description": "以前推回代求解单电源连通辐射状配电网的静态潮流。",
       "differences": [
         "只适用于辐射状边界，不需要 Newton 稀疏后端。",
-        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一潮流算法。"
+        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一潮流算法。",
+        "固定使用前推回代法；忽略 para.algorithm，该字段不能切换算法。"
       ],
       "inputs": [
         {
@@ -336,17 +337,23 @@
             "bus_voltage"
           ]
         }
-      ]
+      ],
+      "ignoredParameters": {
+        "para": [
+          "algorithm"
+        ]
+      }
     },
     {
       "id": "static_power_flow",
       "function": "ds_pf",
       "family": "static_power_flow",
       "title": "通用静态潮流",
-      "description": "默认采用电流注入，可通过参数选择完整雅可比 Newton。",
+      "description": "按 para.algorithm 选择 Normal（current_injection，电流注入法）或完整 Newton 的通用静态潮流。",
       "differences": [
         "完整网络使用统一输入和结果契约。",
-        "algorithm 省略时使用 Normal；显式值选择对应算法。"
+        "Normal 与 current_injection 同义；省略 para.algorithm 时默认 Normal，normal/current_injection/newton 是大小写敏感的合法值。",
+        "para.algorithm 在此门面生效；Normal 和 Newton 都需要 Native 稀疏后端，不会按网络拓扑改选固定算法门面。"
       ],
       "inputs": [
         {
@@ -669,7 +676,8 @@
       "description": "以 Newton-Raphson 求解通用静态配电网络。",
       "differences": [
         "支持环网、并联支路、多电源和通用控制，但需要可用的稀疏求解后端。",
-        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一潮流算法。"
+        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一潮流算法。",
+        "固定使用完整 Newton 算法；忽略 para.algorithm，该字段不能切换算法。"
       ],
       "inputs": [
         {
@@ -982,7 +990,12 @@
             "bus_voltage"
           ]
         }
-      ]
+      ],
+      "ignoredParameters": {
+        "para": [
+          "algorithm"
+        ]
+      }
     },
     {
       "id": "qsts_radial",
