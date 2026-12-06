@@ -99,5 +99,5 @@ edit Relay.LV enabled=no
 
 new Fault.Flt bus1=Bt phases=3 r=0.0001 temporary=yes
 open transformer.tg 2
-solve
+solve mode=faultstudy
 
