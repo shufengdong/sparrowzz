@@ -9,7 +9,7 @@
 //   polar-voltage Newton method. It performs external/internal bus-number
 //   conversion and returns solved matrices using the original bus numbers.
 
-fn runpf_case(case_baseMVA, case_bus, case_gen, case_branch) {
+fn runpf_case_with_options(case_baseMVA, case_bus, case_gen, case_branch, tolerance, max_iterations) {
     baseMVA = case_baseMVA;
     bus = case_bus;
     gen = case_gen;
@@ -45,7 +45,7 @@ fn runpf_case(case_baseMVA, case_bus, case_gen, case_branch) {
     // build admittance matrices
     [Ybus, Yf, Yt] = makeYbus(baseMVA, pf_bus, pf_branch);
     Sbus = makeSbus(baseMVA, pf_bus, pf_gen);
-    [V, success, iterations] = newtonpf(Ybus, Sbus, V_init, ref, pv, pq, [1e-6, 100]);
+    [V, success, iterations] = newtonpf(Ybus, Sbus, V_init, ref, pv, pq, [tolerance, max_iterations]);
 
     [pf_bus, pf_gen, pf_branch] = pfsoln(
         baseMVA, pf_bus, pf_gen, pf_branch,
@@ -54,6 +54,13 @@ fn runpf_case(case_baseMVA, case_bus, case_gen, case_branch) {
     [result_bus, result_gen, result_branch] = int2ext(i2e, pf_bus, pf_gen, pf_branch);
 
     return (V, result_bus, result_gen, result_branch, success, iterations);
+}
+
+// 旧入口保持原有默认值；新入口由宿主或包适配层校验配置。
+fn runpf_case(case_baseMVA, case_bus, case_gen, case_branch) {
+    [V,result_bus,result_gen,result_branch,success,iterations]=runpf_case_with_options(
+        case_baseMVA,case_bus,case_gen,case_branch,1e-6,100);
+    return (V,result_bus,result_gen,result_branch,success,iterations);
 }
 
 // Entry point for scripts that load a case into globals.
