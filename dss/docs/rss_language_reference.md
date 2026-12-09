@@ -429,11 +429,14 @@ combined = concat("vertical", first, second, third);
 
 启用 `with_dsa` 或相应求解器 feature 后，RSDss 还提供：
 
+这些名称描述直接引擎调用能力；目录驱动 Agent 和 ZJUDSS 仍须遵循
+[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
+
 ```text
 import_dss import_dss_url import_bmopf import_bmopf_url
 import_dss_execution import_dss_execution_url
-ds_radial_pf ds_newton_raphson_pf
-ds_radial_qsts ds_newton_raphson_qsts
+ds_pf ds_radial_pf ds_newton_raphson_pf
+ds_qsts ds_radial_qsts ds_newton_raphson_qsts
 ds_dss_execution_plan ds_execution_plan
 ds_dss_harmonic_plan ds_dss_auto_add ds_dss_relcalc ds_dss_dynamic_plan
 ds_harmonic_study ds_fault_study ds_network_dynamics

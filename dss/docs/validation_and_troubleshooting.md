@@ -23,10 +23,11 @@ tensoreval --df sparrowzz/dss/ieee13_daily_qsts.rss
 tensoreval --df sparrowzz/dss/ieee13_harmonic.rss
 ```
 
-Normal（`current_injection`）、Newton QSTS、Newton PF 和状态估计需要包含 Native 稀疏后端
-（MUMPS 或 MKL）的安装版本。算法选择异常时先区分通用 `ds_pf` 的 `para.algorithm`、
-固定静态门面忽略字段，以及 execution 的路径 `para.solver`；`solver=normal` 无效，详见
-[潮流参考](dsa_function_reference.md#3-静态潮流)。
+Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计需要包含 Native 稀疏后端
+（MUMPS 或 MKL）的安装版本。算法选择异常时先区分通用 `ds_pf` / `ds_qsts` 的
+`para.algorithm`、固定门面的忽略字段，以及 execution/mixed sequence 的 `para.solver`；
+`solver=normal` 已有效并固定 Normal，显式路由的冲突算法会被拒绝。详见
+[潮流参考](dsa_function_reference.md#3-静态潮流)及[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
 ### Bundle 验证
 

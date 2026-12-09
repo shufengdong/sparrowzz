@@ -53,18 +53,23 @@ pf_para = with_columns(
 
 ### Normal 与通用算法选择
 
-复用上面的完整 21 参数调用，把函数名改为 `ds_pf` 即采用通用门面。省略 `algorithm` 时默认
-Normal（电流注入法）；显式设置可使用 `with_columns(alias(normal, algorithm), pf_para)`，
-`current_injection` 与 `normal` 同义，`newton` 选择完整 Newton。这三个参数值区分大小写。
-Normal 同样需要 Native 稀疏后端（MUMPS 或 MKL）。前两节固定静态门面忽略 `algorithm`，
-保留输入值不会改变其算法；参数卡按目录 `ignoredParameters` 隐藏该字段。
+复用上面的完整 21 参数调用，把函数名改为 `ds_pf` 即采用通用入口。省略 `algorithm` 时默认
+Normal（电流注入法）；显式设置可使用 `with_columns(alias(normal, algorithm), pf_para)`。
+`current_injection` 与 `normal` 同义，`radial` 选择辐射状前推回代，`newton` 选择完整 Newton；
+四个值都会去除首尾空白并忽略 ASCII 大小写。Normal 与 Newton 需要 Native 稀疏后端
+（MUMPS 或 MKL）。固定静态和固定 QSTS 门面忽略 `algorithm`。
 
-保留 DSS 命令流时，execution plan 的 `solver=radial|newton` 选择执行路径，常规 `newton`
-路径由 `para.algorithm` 或源设置选择 Normal/Newton，缺省 Normal；`solver=normal` 无效。
-sequence 常规路径对应底层 Auto，继承源算法/缺省 Normal；底层固定 Newton/Radial 不受参数切换。详见
-[函数参考](dsa_function_reference.md#dss-execution-plan)。
+保留 DSS 命令流时，execution/mixed sequence 的 `solver=normal` 固定 Normal，`solver=radial`
+固定辐射状，并拒绝冲突算法；旧 `solver=newton` 为矩阵路由，可搭配 Normal/Newton。
+无 `solver` 且 `algorithm=radial` 时走辐射状，其余按显式算法、源设置、Normal 默认值依次选择。
+详见[函数参考](dsa_function_reference.md#dss-execution-plan)。本页示例可用于直接引擎调用，
+目录驱动生成仍须遵循[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
 ## 3. Daily QSTS
+
+直接调用时可将下面相同的 33 参数传给 `ds_qsts`，缺省 Normal，或通过
+`para.algorithm=normal/current_injection/radial/newton` 选择算法；第 34 个策略表和结果投影规则
+与固定入口相同。`ds_radial_qsts` / `ds_newton_raphson_qsts` 仍固定各自算法。
 
 最小 QSTS 需要 `solution`、`load_shape` 和 `shape_assignment`；没有配置的其余研究表可用
 任意已有零行表占位。以下模式取自可执行的

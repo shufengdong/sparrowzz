@@ -107,13 +107,21 @@ bundle manifest schema v2 的 `projection` 包含 `source_function`、`profile`�
 统一执行 profile 不再通过函数名区分 radial 与 Newton。bundle 必须提供一个经过哈希校验的
 `inputs/para.parquet`，其中 `solver` 显式为 `radial` 或 `newton`、`line_model` 为 `exact`，并按
 原顺序冻结 `result`。目录只允许这个 `para` Struct 覆盖 projector 的同名输出；任何模型表或
-数据表 alias 冲突都以 fail-closed 方式拒绝。直接调用省略 `solver` 时默认使用 `newton`，省略
+数据表 alias 冲突都以 fail-closed 方式拒绝。上述是现有发布 bundle 的冻结参数；通用参数卡的
+`solver` 缺省保持省略，不能自动补 `newton`。直接调用无 `solver` 且 `algorithm=radial` 时走辐射状，
+其余走兼容矩阵路由；实际算法依次取显式 `algorithm`、DSS 源设置、Normal 默认值。省略
 结果选择时默认返回 `bus_phase`。
 
-`island_status` 只在 `solver=newton` 的 authoritative buffered 路径可用；请求它或计划本身要求
+`island_status` 仅在非辐射状的 authoritative buffered 路径可用；请求它或计划本身要求
 权威孤岛状态时，`execution_trace` 不可用。DirectFault 继续只提供 `bus_voltage`、`bus_phase`、
 `branch_flow`、`fault_state`、`execution_trace`、`diagnostics` 和 `events`。source facade 会从值本身
 识别本地路径、`file:` URI 和 HTTP(S)，传输方式不会改变求解器选择。
+
+当前源函数与受管门面的结果可用性合同通过 `solverWhenOmitted` 描述省略 solver 的路由：
+先对 `para.algorithm` 去除首尾空白并忽略 ASCII 大小写，`radial` 进入辐射状，其余进入兼容矩阵路由。
+该合同不再使用简单的 `solverDefault`；矩阵路由的实际算法仍按显式算法、源设置、Normal 默认值选择。
+普通与 DirectFault 结果列出三种 solver，权威孤岛结果列出 `normal` 和 `newton`。既有 bundle 的
+`case_projections` 保留已冻结的路由和参数身份，不由本次目录更新重新解释。
 
 宿主必须先以 `projector` 对 `source.entry` 做一次导入，严格按 `projectorOutputs[].position`
 解释返回值；将 `inputKind=model` 的表写入模型版本，将 `data|struct` 写入可替换本地资源，保存
@@ -128,7 +136,7 @@ harmonic profile 当前没有发布案例。AutoAdd/RelCalc 的新 bundle
 
 ## AOE 策略合同与已知边界
 
-两种 QSTS 门面的完整 arity 为 34，兼容旧 33 参数调用；第 34 位引用 `frames.strategy`，
+通用 `ds_qsts` 与固定 `ds_radial_qsts`、`ds_newton_raphson_qsts` 三种 QSTS 门面的完整 arity 为 34，兼容旧 33 参数调用；第 34 位引用 `frames.strategy`，
 输入类别为 `data`。来源列为 `strategy_dir` / `strategy_url`，本地共享根为 `strategy_root`，
 另有 `enabled` 和 `strategy_id`。未使用的来源列和远程行的根允许为 null；单行 ID 也
 允许为 null，多行 ID 仍须非空且唯一。输入列可空不等于任意来源组合均合法。
@@ -142,7 +150,7 @@ AOE 包使用单独的 manifest 格式 `psa.aoe.strategy.bundle` / `schema_versi
 本目录 JSON 的 schema version、rssbundle manifest v2 不是同一种版本。旧 AOE v1/v2
 需要[显式迁移](../aoe_custom_strategy.md#策略包格式)，不能作为当前格式直接读取。
 
-两种 QSTS 的 `execution_trace` 仅在 `fault` 非空且没有启用策略行时不可用。
+三种 QSTS 的 `execution_trace` 仅在 `fault` 非空且没有启用策略行时不可用。
 该条件由 version 2 的 `conditional_unavailable.when` 与 `unless` 共同表达，详见下节。
 远程 HTTPS 成功路径等价性和完整严格静态门禁也应与 catalog 结构检查分别验收。
 
@@ -272,9 +280,11 @@ dtype := primitive | semantic | constructor "<" dtype ">"
 结果条件的 selector 使用输入 alias；忽略字段的冲突检查同时识别 ID 与 alias，不能用两者差异绕过。
 非空 `ignoredParameters` 属于门面合同，必须进入门面 hash；消费者不得凭函数名推断忽略字段。
 
-当前只有固定静态门面 `static_power_flow_radial` 和 `static_power_flow_newton` 声明
-`{"para":["algorithm"]}`：它们分别固定前推回代法和完整 Newton，参数不能切换算法。
-通用 `ds_pf` 保留 `para.algorithm`，Normal 与 `current_injection` 同义；默认与合法值详见
+固定静态门面 `static_power_flow_radial`、`static_power_flow_newton` 与固定 QSTS 门面
+`qsts_radial`、`qsts_newton` 均声明 `{"para":["algorithm"]}`，分别固定前推回代法或完整 Newton，
+参数不能切换算法。通用 `ds_pf` 与 `ds_qsts`（门面 `id=qsts`、`family=qsts`）保留
+`para.algorithm`，缺省 Normal；`normal` 与 `current_injection` 同义，另接受 `radial`、`newton`，
+算法值去除首尾空白并忽略 ASCII 大小写。Normal/Newton 需要 Native 稀疏后端。完整规则详见
 [静态潮流参考](../dsa_function_reference.md#3-静态潮流)。
 
 ## Struct 参数卡
@@ -366,7 +376,9 @@ python3 dss/docs/catalog/test_validate_catalog.py
 ```
 
 校验器遍历 `study_facades.json` 的全部门面及传递 `base_schema` 引用，还扫描全部 rssbundle
-manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两个命令均通过且完整性诊断为零。
+manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两个命令均通过且完整性诊断为零。2026-12-09 本轮验证为 33 个 DSA 函数、
+20 个门面、202 个 bundle、0 个完整性诊断，95 项 Python 测试通过。该结果不表示运行服务已
+加载新目录；消费端须以匹配 binary 和资源树重启并发布新 snapshot，旧 snapshot 不热更新。
 
 ## Ordered study sequence v1
 
@@ -375,10 +387,12 @@ manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两�
 The projector and managed facade share exactly 48 positional frames, including typed
 empty families and the diagnostic frame. `sequence_inputs` publishes every physical
 column and dtype. `para` 的必需列仍为 `line_model:str`，值为 `exact`；可选列为 `solver:str`、`algorithm:str`、
-`max_iter:u32`、`max_control_iter:u32`、`tol:f64`。sequence 的 `solver` 接受 `radial`、
-`newton`，缺省 `newton`；常规 `newton` 路径对应底层 Auto：显式 `algorithm` 优先，否则继承
-各阶段 DSS 源设置，源未指定时默认 Normal（`current_injection`）。`solver=auto` 和 `solver=normal`
-都不是公开参数合法值。底层 API 显式选择固定 Newton/Radial 时不受 `algorithm` 切换，见
+`max_iter:u32`、`max_control_iter:u32`、`tol:f64`。sequence 与 execution 的 `solver` 均接受
+`normal`、`radial`、`newton`，忽略 ASCII 大小写但不去除首尾空白；参数卡默认 `state=omitted`。
+`normal` 固定 Normal，`radial` 固定辐射状，两者均拒绝冲突的 `algorithm`；旧 `newton` 是兼容矩阵路由，
+可搭配 Normal/Newton。省略 `solver` 且显式 `algorithm=radial` 时走辐射状，其余按显式算法、
+各阶段 DSS 源设置、Normal（`current_injection`）默认值依次选择。`solver=auto` 与
+`solver=newton_raphson` 无效。`algorithm` 的四值枚举去除首尾空白并忽略 ASCII 大小写。详见
 [有序研究参考](../dsa_function_reference.md#有序-study-sequenceds_dss_study_sequence--ds_study_sequence)。
 
 Linked selectors use `<index>.<result>`, for example

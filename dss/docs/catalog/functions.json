@@ -1323,7 +1323,7 @@
         "epoch_index",
         "solve_event_sequence"
       ],
-      "restriction": "The optional second argument is either a parameter DataFrame or a comma-separated result string. para.solver selects radial or newton and defaults to newton. Transport never selects the solver; unsupported URI schemes fail closed.",
+      "restriction": "第二参数为参数表或逗号分隔结果字符串。para.solver 接受 normal/radial/newton；前两者固定算法并拒绝冲突的 algorithm，旧 newton 保留 Normal/Newton 矩阵路由。省略 solver 且 algorithm=radial 时进入辐射状，其余按显式算法、源设置、Normal 默认值选择。传输方式不选择算法，未知 URI 失败关闭。",
       "source_transport": {
         "local_path": "supported",
         "file_uri": "supported",
@@ -1334,9 +1334,9 @@
       "result_availability": {
         "default": "bus_phase",
         "solverInput": "para.solver",
-        "solverDefault": "newton",
         "island_status": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -1355,6 +1355,7 @@
         },
         "solve_attempt": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -1384,6 +1385,7 @@
         },
         "ordinary": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -1403,6 +1405,7 @@
             "plan_requires_island_status_v2"
           ],
           "solver": [
+            "normal",
             "newton"
           ],
           "solveKind": [
@@ -1415,6 +1418,7 @@
         },
         "directFault": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -1431,6 +1435,12 @@
             "events"
           ],
           "diagnostic": "TENSOREVAL.DSS.EXECUTION.RESULT_UNAVAILABLE"
+        },
+        "solverWhenOmitted": {
+          "algorithmInput": "para.algorithm",
+          "algorithmNormalization": "trim_ascii_case_insensitive",
+          "radial": "radial",
+          "otherwise": "newton"
         }
       }
     },
@@ -1560,7 +1570,7 @@
         "network[20]",
         "para"
       ],
-      "behavior": "通用静态潮流，默认 Normal，通过 para.algorithm 选择 Newton",
+      "behavior": "通用静态潮流，默认 Normal，通过 para.algorithm 选择 Normal、辐射状或完整 Newton。",
       "default_result": "bus_voltage",
       "results": [
         "bus_voltage",
@@ -1620,6 +1630,7 @@
     },
     {
       "names": [
+        "ds_qsts",
         "ds_radial_qsts",
         "ds_newton_raphson_qsts"
       ],
@@ -1640,7 +1651,7 @@
         "para",
         "strategy"
       ],
-      "behavior": "run a quasi-static time-series study with schedules, controls, protection, monitoring, and metering",
+      "behavior": "执行曲线、控制、保护、监测和计量的 QSTS；ds_qsts 默认 Normal 并读取 para.algorithm，另两个入口固定各自算法。",
       "default_result": "bus_voltage",
       "results": [
         "bus_voltage",
@@ -2021,9 +2032,9 @@
       "result_availability": {
         "default": "bus_phase",
         "solverInput": "para.solver",
-        "solverDefault": "newton",
         "island_status": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -2042,6 +2053,7 @@
         },
         "solve_attempt": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -2071,6 +2083,7 @@
         },
         "ordinary": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -2090,6 +2103,7 @@
             "plan_requires_island_status_v2"
           ],
           "solver": [
+            "normal",
             "newton"
           ],
           "solveKind": [
@@ -2102,6 +2116,7 @@
         },
         "directFault": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -2118,6 +2133,12 @@
             "events"
           ],
           "diagnostic": "TENSOREVAL.DSS.EXECUTION.RESULT_UNAVAILABLE"
+        },
+        "solverWhenOmitted": {
+          "algorithmInput": "para.algorithm",
+          "algorithmNormalization": "trim_ascii_case_insensitive",
+          "radial": "radial",
+          "otherwise": "newton"
         }
       }
     },

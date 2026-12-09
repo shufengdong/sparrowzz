@@ -1,18 +1,20 @@
 # AOE 自定义控制策略（PSA Rust API）
 
 本页说明 `tensoreval` / RSDss 文档与 PSA AOE 自定义策略的当前边界。AOE 策略已在
-PSA Rust API、示例和 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
+PSA Rust API、示例和 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
 `strategy` DataFrame 中接入；不新增 `ds_*_aoe_strategy` 函数名。旧 33 参数调用保持
-原行为。
+原行为。通用 `ds_qsts` 缺省 Normal，可按 `para.algorithm` 选择三种算法，
+固定两入口忽略该字段。机器目录已登记通用 QSTS 和两种固定门面的忽略声明，受管 snapshot 加载边界见[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
 ## 扩展能力与验收状态
 
-以下包含基于主仓库 `dde30f5a4` 的 push 前审核修复；功能门禁与全库严格静态门禁分别记账。
+以下列出当前能力；既有验收记录包含基于主仓库 `dde30f5a4` 的 push 前审核修复，
+通用算法与 group stream 行为按当前引擎描述。功能门禁与全库严格静态门禁分别记账。
 
 | 扩展项 | 已公开能力 | 验收边界 |
 |---|---|---|
-| 3.1 命令生命周期审计 | Rust `AoeStrategyReport.audits`、RSDss `strategy_audit` | 已有验收记录；stream 默认不保留跨时步审计 |
-| 3.2 原生结果投影流 | Rust projected stream，返回投影统计 | 已有验收记录；不表示 RSDss 门面已迁移到该流式路径 |
+| 3.1 命令生命周期审计 | Rust `AoeStrategyReport.audits`、RSDss `strategy_audit` | 已有验收记录；RSDss 仅在请求时返回审计表 |
+| 3.2 原生结果投影流 | Rust projected stream，返回投影统计 | RSDss 三种 QSTS 入口均使用携带结果投影的 group stream |
 | 3.3 多来源与所有权 | 多行策略表、`strategy_id`、跨策略写冲突校验 | 已有验收记录；点别名和模型 ID 在研究内唯一 |
 | 3.4 检查点生命周期 | 身份摘要、克隆、释放与整数毫秒回退 | 已有验收记录；仅进程内，不支持磁盘/跨进程序列化 |
 | 3.5 故障与轨迹组合 | 策略启用时可组合 `fault` 与 `execution_trace` | 已有验收记录；原生路径仍拒绝非空 fault 与轨迹组合 |
@@ -33,6 +35,8 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 
 | 入口 | 用途 |
 |---|---|
+| `try_pf_time_series_study_with_aoe_strategy_from_tables` / `..._stream_from_tables` | 通用算法 study / stream；缺省 Normal |
+| `try_pf_time_series_study_with_aoe_strategy_group_stream_from_tables` | 通用算法、多来源、故障/轨迹选项与结果投影 |
 | `try_radial_pf_time_series_study_with_aoe_strategy_from_tables` | 辐射状 study + 策略报告 |
 | `try_radial_pf_time_series_study_with_aoe_strategy_stream_from_tables` | 辐射状 stream + 组合 step 回调 |
 | `try_newton_raphson_pf_time_series_study_with_aoe_strategy_from_tables` | Newton study |
@@ -59,12 +63,11 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 ### 投影流与检查点
 
 projected stream 接收 `TimeSeriesResultProjection`，只裁剪原生结果，策略汇总仍是固定
-大小的 `AoeStrategySummary`，并返回 `TimeSeriesProjectionStats`。普通 stream 保留
-完整原生投影。RSDss 门面未请求 `strategy_audit`、`execution_trace` 且 `fault` 为空时
-使用普通 group stream，逐步累积请求的原生输出；仅请求 `strategy_step` 时才保留跨步
-策略详情。请求审计、轨迹或提供非空故障表时使用收集式 group options study。
-普通 group stream 仍会生成完整的单步原生结果，没有接入 native projected group stream；
-不能把输出累积范围等同于原生单步投影或其内存统计。
+大小的 `AoeStrategySummary`，并返回 `TimeSeriesProjectionStats`。
+RSDss 的 `ds_qsts`、`ds_radial_qsts` 和 `ds_newton_raphson_qsts` 均使用带原生结果投影的
+AOE group stream：按请求构造投影，逐步累积原生输出，支持故障和执行轨迹选项；仅请求
+`strategy_step` 时才累积跨步策略详情，`strategy_audit` 与 `execution_trace` 按请求返回。
+这种流式接入不表示全部结果占用恒定内存：所请求的长表、审计和轨迹仍需在研究结束前保留。
 Rust stream 回调已交付的成功时步不会因后续时步失败而撤回；RSDss 门面在整次研究成功后
 才发布累积输出，失败时不交付成功前缀。
 
@@ -206,7 +209,7 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 
 ## 与 tensoreval/RSDss 的关系
 
-`ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整 arity 为 34：
+`ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整 arity 为 34：
 
 - 33 参数：原有 QSTS；
 - 第 34 个 `strategy` DataFrame：列为 `strategy_dir`、`strategy_url`、`strategy_root`、
@@ -422,7 +425,7 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
   --example aoe_strategy_qsts
 ```
 
-Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
+Normal 与 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
 
 两个 RSDss 示例（从仓库根执行）：
 
@@ -431,8 +434,9 @@ tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
 tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
 ```
 
-只读示例用 `--features tensoreval-cli,with_dsa,aoe-strategy` 构建；开关写控制使用
-Newton 法，需要 `--features tensoreval-cli,with_dsa_mumps,aoe-strategy` 或 MKL 后端。
+只读示例的构建需显式使用 `--no-default-features` 与
+`--features tensoreval-cli,with_tsa,with_dsa,aoe-strategy`；开关写控制使用 Newton 法，
+还需启用 `with_dsa_mumps` 或 `with_dsa_mkl`。
 
 实测结果：只读示例 `qsts_voltage` (8, 9)、`strategy_summary` (1, 2)、`strategy_step`
 (16, 16)，`scan_count=4`；开关示例 `qsts_voltage` (12, 9)、`strategy_summary` (1, 2)、

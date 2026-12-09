@@ -1,7 +1,7 @@
 # DSA 函数参考
 
 本参考对应 `tensoreval --dataframe` 当前公开的 RSDss DSA 分派。所有函数都
-需要 `with_dsa`；Normal（`current_injection`）与 Newton 潮流、Newton QSTS 和状态估计
+需要 `with_dsa`；Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计
 还需要 Native 稀疏后端（MUMPS 或 Intel MKL）。
 
 ## 阅读规则
@@ -25,10 +25,29 @@ DataFrame 研究门面的参数分类与 schema 映射以
 `schemaRef`，禁止根据参数名推断；`required=true` 表示该位置必须
 传一张 DataFrame，允许零行时也不能省略位置。
 
-通用 `ds_pf`、固定 Radial/Newton、WLS/MNMR/MCE、网络动态/电机动态分别是独立门面。用户明确选择算法后，
+通用 `ds_pf` / `ds_qsts`、固定 Radial/Newton、WLS/MNMR/MCE、网络动态/电机动态分别是独立门面。用户明确选择算法后，
 生成器禁止把函数名规范化为同族的另一个函数。
 
-AOE 自定义控制策略通过 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
+## 直接调用与受管目录边界
+
+2026-12-09 审计发现的机器合同缺口已在本轮修复：`catalog/functions.json` 登记通用
+`ds_qsts` 的 33/34 参数，`catalog/study_facades.json` 登记 `id=qsts`、`family=qsts`，
+与固定 QSTS 共用完整输入、结果投影和结果条件。两种固定 QSTS 与固定静态门面均声明
+`ignoredParameters={"para":["algorithm"]}`。
+
+`catalog/dataframes.json` 的通用、execution 与 sequence 参数卡已同步
+`algorithm=normal/current_injection/radial/newton`、`caseInsensitive=true`；算法解析去除首尾
+空白并忽略 ASCII 大小写。DSS `solver` 已登记 `normal/radial/newton`，忽略 ASCII 大小写但
+不去除首尾空白；参数卡缺省为省略字段，不能自动填 `newton`，以保留无 `solver` 时的辐射状路由。
+固定 normal/radial 路由的冲突校验及矩阵路由语义见[执行计划](#dss-execution-plan)。
+
+目录驱动 Agent、ZJUDSS、参数卡和受管投影仍须服从实际加载的 catalog。消费端本轮同步了
+目录 fixture、参数归一化、通用 QSTS 策略绑定与冻结/轨迹处理、固定门面参数隐藏及 Agent v5 知识资源。
+运行中的旧 snapshot 不热更新；使用匹配 binary 和资源树重启服务后才会加载新合同，既有运行保留冻结身份。
+机器目录验证结果为 33 个 DSA 函数、20 个门面、202 个 bundle、0 个完整性诊断，96 项 Python 测试通过；
+这不替代新 binary/snapshot 的服务启动、真实方法和发布验收。
+
+AOE 自定义控制策略通过 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
 `strategy` DataFrame 接入，不新增 `ds_*_aoe_strategy` 函数名；旧 33 参数调用保持原行为。
 不要把策略 CSV 拼进 `para`。当前边界、Rust 入口和示例见
 [`aoe_custom_strategy.md`](aoe_custom_strategy.md)；目录合同由
@@ -38,12 +57,12 @@ AOE 自定义控制策略通过 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的�
 |---|---:|---|---|
 | `import_dss/import_dss_url/import_bmopf/import_bmopf_url` | 1 | 不适用 | 固定 21 |
 | `import_dss_execution/import_dss_execution_url` | 1 | 不适用 | 固定 35 |
-| `ds_dss_execution_plan` | 1 或 2 | `bus_voltage` | 由结果字符串或 `para.result` 决定；`para.solver` 选择辐射状/常规执行路径 |
+| `ds_dss_execution_plan` | 1 或 2 | `bus_voltage` | 由结果字符串或 `para.result` 决定；`para.solver` 选择固定 Normal/辐射状或矩阵执行路径 |
 | `ds_execution_plan` | 40 | `bus_voltage` | 由 `para.result` 决定；只用于受管投影 |
 | `ds_dss_dynamic_plan` | 2 或 3 | `bus_voltage` | 由结果字符串或 `para.result` 决定 |
-| `ds_pf` | 21 | `bus_voltage` | 由 `para.result` 决定；`para.algorithm` 选择 Normal/Newton |
+| `ds_pf` | 21 | `bus_voltage` | 由 `para.result` 决定；`para.algorithm` 选择 Normal/辐射状/Newton |
 | `ds_radial_pf/ds_newton_raphson_pf` | 21；兼容 6–11 | `bus_voltage` | 由 `para.result` 决定 |
-| `ds_radial_qsts/ds_newton_raphson_qsts` | 34；兼容 33 | `bus_voltage` | 由 `para.result` 决定；可选策略侧车 |
+| `ds_qsts/ds_radial_qsts/ds_newton_raphson_qsts` | 34；兼容 33 | `bus_voltage` | 由 `para.result` 决定；可选策略侧车 |
 | `ds_harmonic_study` | 22；兼容 8/14 | `bus_voltage` | 由 `para.result` 决定 |
 | `ds_harmonic_execution_plan` | 58 | `bus_voltage` | 由 `para.result` 决定 |
 | `ds_fault_study` | 22；兼容 8/13 | `fault` | 由 `para.result` 决定 |
@@ -136,14 +155,16 @@ URL 形式仍只下载一个 source，不能解析远程目录中的相对 inclu
 ```
 
 三个入口的完整形式都固定 21 个参数。通用 `ds_pf` 根据 `para.algorithm` 选择数值算法：
-`normal` 与 `current_injection` 同义，均为 Normal 电流注入法；`newton` 为完整 Newton。
-字段缺失、零行或首行 null 时默认 Normal。合法值仅为这三个小写字符串，去除首尾空白后仍
-区分大小写；`Normal`、`Newton`、空字符串和非字符串会被通用入口拒绝。Normal 与 Newton
-都需要 Native 稀疏后端（`with_dsa_mumps` 或 `with_dsa_mkl`）。
+`normal` 与 `current_injection` 同义，均为 Normal 电流注入法；`radial` 为辐射状前推回代法；
+`newton` 为完整 Newton。字段缺失、零行或首行 null 时默认 Normal。字符串会去除首尾空白并
+按 ASCII 大小写不敏感规则匹配，例如 ` Normal `、`RADIAL` 和 `Newton` 均有效；空字符串、
+未知值和非字符串会被通用入口拒绝。Normal 与 Newton 都需要 Native 稀疏后端
+（`with_dsa_mumps` 或 `with_dsa_mkl`），辐射状算法不需要该后端。
 
 `ds_radial_pf` 固定前推回代法，`ds_newton_raphson_pf` 固定完整 Newton，均忽略
-`para.algorithm`，不能通过该字段切换算法。门面合同通过 `ignoredParameters` 声明这一点，
-参数卡须据此隐藏字段，保留输入值；见[目录说明](catalog/README.md#门面忽略参数study_facades-version-2)。
+`para.algorithm`，即使它与函数名冲突也不能切换算法。已登记门面的参数卡须读取
+`ignoredParameters` 隐藏字段并保留输入值；见[目录说明](catalog/README.md#门面忽略参数study_facades-version-2)
+及[受管目录边界](#直接调用与受管目录边界)。
 默认结果为 `bus_voltage`。`para.result` 支持：
 
 ```text
@@ -165,7 +186,7 @@ bus, line, linecode, load, transformer, voltage_source,
 ## 4. QSTS
 
 ```text
-[results...] = ds_radial_qsts(
+[results...] = ds_qsts(
     network_1, ..., network_20,
     solution, load_shape, shape_assignment, storage_controller,
     switch_control, tcc_curve, fuse, recloser, relay,
@@ -173,7 +194,12 @@ bus, line, linecode, load, transformer, voltage_source,
 );
 ```
 
-`ds_newton_raphson_qsts` 使用相同的前 33 个参数，并同样可选第 34 个 `strategy` 表。位置 21–33 固定为：
+`ds_qsts`、`ds_radial_qsts` 和 `ds_newton_raphson_qsts` 使用相同的前 33 个参数，
+并同样可选第 34 个 `strategy` 表。通用 `ds_qsts` 缺省 Normal，`para.algorithm` 的合法值、
+归一化和后端要求与 `ds_pf` 相同；固定两种 QSTS 分别使用辐射状/完整 Newton，忽略冲突的
+`para.algorithm`。三者共用结果投影、`execution_trace`、故障输入和 AOE group 策略能力，
+保留下面的 fault/trace 组合限制。受管生成限制见[受管目录边界](#直接调用与受管目录边界)。
+位置 21–33 固定为：
 
 | 位置 | 表 |
 |---:|---|
@@ -238,7 +264,7 @@ execution_trace
 
 #### AOE 策略参数（可选第 34 个）
 
-`ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整形式额外接受第 34 个 `strategy`
+`ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整形式额外接受第 34 个 `strategy`
 DataFrame；完整调用必须给出这一位置（可为零行），旧 33 参数调用保持原行为。策略表每行
 选择一个本地 `strategy_dir` 或远程 `strategy_url`，本地可用 `strategy_root` 指定共享根；
 可选 `enabled` 和多行时必需的 `strategy_id`。一个包可按 manifest 的 `models` 数组加载
@@ -270,11 +296,17 @@ voltage = ds_dss_execution_plan("run.dss", "bus_phase");
 计划入口的诊断表也带 epoch 标识；全局事件表把每条事件映射到对应 epoch，最后一个
 `Solve` 之后尚未执行的 trailing events 的 epoch 列为空。
 
-`para.solver` 只接受 `radial` 或 `newton`（大小写不敏感），省略时默认 `newton`。
-这里选择的是执行路径：`radial` 固定前推回代，`newton` 进入常规潮流路径，实际使用 Normal
-还是完整 Newton 由 `para.algorithm` 决定；未指定时继承各 epoch 的 DSS `Algorithm`，源未指定
-时默认 Normal。显式 `para.algorithm` 优先于源设置，合法值遵循上面的通用静态潮流规则。
-`solver=normal` 不是有效值；要选择 Normal，可用 `solver=newton, algorithm=normal`。
+`para.solver` 接受 `normal`、`radial` 或 `newton`（ASCII 大小写不敏感、不去除首尾空白，字段存在时要求
+恰好一行、字符串且非 null）。`normal` 固定 Normal，`radial` 固定辐射状前推回代；若同时
+传入不兼容的 `para.algorithm`，会以 `TENSOREVAL.DSS.EXECUTION.SOLVER_INVALID` 拒绝。
+旧 `newton` 仍表示矩阵执行路由，允许 `algorithm=normal/current_injection/newton`，拒绝
+`algorithm=radial`，不能把它等同于固定完整 Newton。
+
+无 `solver` 时，显式 `algorithm=radial` 选择辐射状路由，其余走矩阵路由。调用方的
+`algorithm` 优先于各 epoch 的 DSS `Algorithm`；调用方未指定时继承源设置，源也未指定时
+默认 Normal。`solver=normal` 会固定 Normal，不继承源 Newton。`algorithm` 的值遵循
+上面的通用潮流规则；`solver=auto`、`solver=newton_raphson` 无效。受管入口仍须遵循
+[已加载目录的能力边界](#直接调用与受管目录边界)。
 结果若不适用于所选执行路径，
 以稳定诊断 `TENSOREVAL.DSS.EXECUTION.RESULT_UNAVAILABLE` 失败关闭。V4 受管案例不得调用
 上述路径入口。`project_dss_execution_plan` 在导入阶段把完整计划投影为
@@ -393,11 +425,13 @@ RelCalc 只接受 PSA 已限定的互不重叠辐射状 EnergyMeter 区域、显
 - `study_status` 只在显式请求时返回，可使用任意合法阶段索引；
 - 未提供 selector 时，每个产生结果的阶段按源顺序返回一个默认结果；
 - `para` 必需 `line_model=exact`，还可选 `solver`、`algorithm`、`max_iter`、`max_control_iter`、`tol`；
-- 公开 `para.solver` 仅接受 `radial` 或 `newton`（大小写不敏感），缺省 `newton`；其中 `newton`
-  映射底层 Auto：显式 `algorithm` 优先，否则继承各阶段源算法，未指定时默认 Normal
-  （`current_injection`）。`solver=auto`、`solver=normal`、`solver=newton_raphson` 均无效；
-- `radial` 固定前推回代；底层 API 的显式 Newton 选择固定完整 Newton，两种固定选择不受
-  `algorithm` 切换。公开 `solver=newton` 仍是常规路径，不能等同于底层固定 Newton；
+- 公开 `para.solver` 接受 `normal|radial|newton`（ASCII 大小写不敏感），路由与冲突校验
+  同上面的 execution plan；`normal` 映射底层固定 Normal，`radial` 映射固定辐射状，
+  旧 `newton` 仍映射底层 Auto，允许显式 Normal/Newton；
+- 无 `solver` 且 `algorithm=radial` 时走辐射状；其它情况由显式 `algorithm`、各阶段 DSS
+  源设置、Normal 默认值依次选择。底层 API 的显式 Newton 仍固定完整 Newton；
+- `solver=auto`、`solver=newton_raphson` 无效；受管消费端须遵循
+  [已加载目录的能力边界](#直接调用与受管目录边界)；
 - 受管调用用 `sequence_request` 的
   `study_index:u64`、`result:str` 行表达同一选择，同一阶段的多行请求多个结果；
   空请求为每个结果阶段选择一个默认结果。

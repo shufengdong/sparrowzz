@@ -272,24 +272,24 @@ charge_efficiency, discharge_efficiency
 | `max_control_iter` | 正整数 | 离散控制外层迭代上限 |
 | `tol` | `f64` | 有限且大于 0 |
 | `line_model` | `str` | 常用 `exact`；各分析可有自己的默认值 |
-| `algorithm` | `str` | 通用潮流 `normal`/`current_injection`/`newton`，大小写敏感；缺失/null 默认 Normal |
+| `algorithm` | `str` | 通用 `ds_pf` / `ds_qsts` 接受 `normal`/`current_injection`/`radial`/`newton`；去除首尾空白、忽略 ASCII 大小写；缺失/null 默认 Normal |
 | `result` | `str` | 逗号分隔、忽略大小写；不得为空、未知或重复 |
 
 每个 `ds_*` 支持的 `result` 名称见 [DSA 函数参考](dsa_function_reference.md)。返回表顺序
 严格跟随 `result` 中的顺序。
 
-`algorithm` 中 `normal` 与 `current_injection` 同义；首尾空白可省略，空字符串和错误类型会
-被通用潮流入口拒绝。固定静态 `ds_radial_pf` / `ds_newton_raphson_pf` 忽略此字段，分别固定
-前推回代法/完整 Newton；以当前门面的 `ignoredParameters` 为准，不能从共享 schema 推断生效。
-Normal 与 Newton 都需要 Native 稀疏后端。
+`algorithm` 中 `normal` 与 `current_injection` 同义，`radial` 选择辐射状前推回代法，
+`newton` 选择完整 Newton；空字符串、未知值和错误类型会被通用入口拒绝。固定静态
+`ds_radial_pf` / `ds_newton_raphson_pf` 及固定 QSTS `ds_radial_qsts` /
+`ds_newton_raphson_qsts` 均忽略此字段。Normal 与 Newton 都需要 Native 稀疏后端。
 
-execution plan 的专用 `para.solver` 只接受 `radial` 或 `newton`（大小写不敏感），缺省 `newton`。
-它选择执行路径，常规 `newton` 路径的算法由 `para.algorithm` 或逐 epoch DSS 源设置决定，
-两者都未指定时默认 Normal；显式参数优先。`solver=normal` 无效。
-sequence 的公开 `para.solver` 同样仅接受 `radial|newton`，缺省 `newton`；常规 `newton` 路径
-映射底层 Auto，按显式 `algorithm`、源设置、Normal 默认值依次选择。底层 API 的固定
-Newton/Radial 不受参数切换；公开 `solver=auto`、`solver=newton_raphson` 无效。
-完整规则见[DSA 函数参考](dsa_function_reference.md#3-静态潮流)。
+execution plan 和 mixed study sequence 的 `para.solver` 接受 `normal|radial|newton`
+（ASCII 大小写不敏感，不去除首尾空白；缺省为省略字段）。`normal` 固定 Normal，`radial` 固定辐射状，冲突的 `algorithm`
+会被拒绝；旧 `newton` 为矩阵路由，可搭配 Normal/Newton。无 `solver` 且
+`algorithm=radial` 时走辐射状；其它情况下按调用方算法、DSS 源算法、Normal 默认值依次选择。
+完整规则见[DSA 函数参考](dsa_function_reference.md#dss-execution-plan)。
+本轮机器目录已同步上述枚举与固定门面的忽略声明；参数卡与受管 Agent 仍受已加载 snapshot 约束，见
+[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
 ## 5. QSTS 表
 
@@ -366,7 +366,7 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 
 ### `strategy`（可选第 34 个 QSTS 参数）
 
-只有 `ds_radial_qsts` / `ds_newton_raphson_qsts` 接受这张表，位置固定在 33 个研究参数
+`ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 接受这张表，位置固定在 33 个研究参数
 之后。完整 34 参数形式中该位置必须给出一张表（可为零行）；旧 33 参数调用整体省略这一位。
 它不替换 `para`，也不参与 DSS 导入或 execution-plan 投影。
 

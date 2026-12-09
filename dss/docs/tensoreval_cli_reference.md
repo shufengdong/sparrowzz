@@ -13,7 +13,7 @@ tensoreval [参数] 输入
 ## 1. 构建能力
 
 配电网分析、DSS 直接执行、DSS→RSS 转换和 `.rssbundle` 运行要求发布版包含 `with_dsa`。
-Normal（`current_injection`）与 Newton 潮流、Newton QSTS 和状态估计还要求 Native 稀疏后端
+Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计还要求 Native 稀疏后端
 （MUMPS 或 Intel MKL）。没有所需 feature
 时工具明确失败，不会改用另一种算法。
 
@@ -27,7 +27,7 @@ RSDss DataFrame 的执行路径。
 |---|---|---|
 | DSS/BMOPF 导入 | `import_dss*`、`import_bmopf*` | 本地文件或单 URL source |
 | 通用/固定辐射状/固定 Newton 静态潮流 | `ds_pf`、`ds_radial_pf`、`ds_newton_raphson_pf` | 20 张网络表和 para；通用入口缺省 Normal |
-| Radial/Newton QSTS | `ds_radial_qsts`、`ds_newton_raphson_qsts` | 网络、solution、曲线、控制、保护、计量和 para；可选第 34 个 AOE `strategy` 表 |
+| 通用/固定辐射状/固定 Newton QSTS | `ds_qsts`、`ds_radial_qsts`、`ds_newton_raphson_qsts` | 网络、solution、曲线、控制、保护、计量和 para；可选第 34 个 AOE `strategy` 表 |
 | DSS 单/多 Solve 执行计划 | `ds_dss_execution_plan`、`ds_execution_plan` | 自动识别本地路径/文件 URI/HTTPS；`para.solver` 选择求解器 |
 | 谐波与 DSS Harmonic/HarmonicT | `ds_harmonic_study`、`ds_dss_harmonic_plan` | Spectrum、Monitor 和研究参数 |
 | 短路与 DSS FaultStudy | `ds_fault_study`、`ds_dss_fault_study` | 网络、故障表或 DSS 生命周期 |
@@ -125,10 +125,11 @@ tensoreval --dss-to-rss [选项] INPUT.dss
 | `--force` | 覆盖已有转换输出 |
 
 `--solver auto` 保留源算法，未指定时默认 Normal（`current_injection`）；固定算法的边界见
-[DSS 转换参考](dss_to_rss.md)。CLI 的 `--solver normal` 与 execution plan 的 `para.solver`
-不是同一枚举：execution 只接受路径 `radial|newton`，常规 `newton` 路径仍由 `para.algorithm`
-或源设置决定实际算法，`solver=normal` 无效。通用 `ds_pf` 与固定门面的区别见
-[静态潮流参考](dsa_function_reference.md#3-静态潮流)。
+[DSS 转换参考](dss_to_rss.md)。execution/mixed sequence 的 `para.solver` 接受
+`normal|radial|newton`；前两者固定算法并拒绝冲突，旧 `newton` 为矩阵路由，可搭配
+Normal/Newton。无 `solver` 且 `algorithm=radial` 时走辐射状，其它按显式算法、源设置、Normal
+默认值依次选择。完整规则见[函数参考](dsa_function_reference.md#dss-execution-plan)。
+本页入口表描述直接引擎能力，受管 Agent/参数卡限制见[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
 转换器先解析完整 DSS 命令流再分类。混合 QSTS、Harmonic、AutoAdd、RelCalc 或 Dynamic 生命周期
 会失败；模型入口也不会被猜成某种研究，必须显式给出 `--study`。详细诊断码、bundle 清单和

@@ -48,9 +48,10 @@ Auto 选择 Newton，显式 Normal/Radial 会返回边界诊断。
 只检查而不写文件时使用 `tensoreval --dss-to-rss --check INPUT.dss`。输出文件存在时转换器拒绝覆盖；显式使用 `--force`
 才能替换。`--solver auto` 是默认值；`--solver normal`、`--solver radial` 和 `--solver newton-raphson`
 可显式覆盖选择。Normal 与 Newton 都要求可用的 Native 稀疏后端（MUMPS 或 MKL）。
-CLI 的 `--solver normal` 会降低为通用潮流算法参数，不等同于 execution 表中的 `solver=normal`；
-后者不是有效值。固定静态门面忽略 `para.algorithm`，通用 `ds_pf` 保留该选择，详见
-[潮流函数参考](dsa_function_reference.md#3-静态潮流)。
+execution/mixed sequence 的 `para.solver=normal` 同样有效，固定 Normal；`radial` 固定辐射状，
+两者拒绝冲突的 `algorithm`。旧 `solver=newton` 为矩阵路由，可搭配 Normal/Newton。
+固定静态和固定 QSTS 门面忽略 `para.algorithm`，通用 `ds_pf` / `ds_qsts` 保留该选择。
+详见[潮流函数参考](dsa_function_reference.md#3-静态潮流)及[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
 只有模型定义、没有 `Solve` 或专用研究命令的文件必须显式指定研究类型。例如：
 
@@ -108,7 +109,7 @@ schema v2 中，`main.rss` 是原始 DSS 生命周期的便携复放入口；`ma
 |---|---|---|
 | Daily/Yearly/Duty/PeakDay/LD1/LD2 单个或多个 `Solve` | `ds_dss_execution_plan` | 整个命令流满足 PSA ExecutionStudy 合同；`para.solver` 冻结求解器；LD1/LD2 必须显式设置 `LDCurve` |
 | 一个普通 Snapshot `Solve` | `ds_dss_execution_plan` | 使用 PSA 的单 epoch Snapshot 执行计划，保留控制和有序命令语义 |
-| 没有研究命令的纯模型 + `--study snapshot` | `import_dss` 后调用 `ds_radial_pf` 或 Newton 版本 | 原始模型入口必须满足 StaticPowerFlow 导入合同 |
+| 没有研究命令的纯模型 + `--study snapshot` | `import_dss` 后调用通用 `ds_pf` 或固定算法版本 | 原始模型入口必须满足 StaticPowerFlow 导入合同 |
 | `Mode=Harmonic/HarmonicT` | `ds_dss_harmonic_plan` | 满足 PSA 原生谐波执行合同 |
 | `Mode=AutoAdd` | `ds_dss_auto_add` | 满足 PSA 有界单次 AutoAdd 合同 |
 | Snapshot 后执行 `RelCalc` | `ds_dss_relcalc` | 满足 PSA 辐射状分区可靠性合同 |
@@ -165,10 +166,11 @@ IndMach012 的 Daily/Yearly/Duty LoadShape 会完整解析、校验引用并保�
 
 ExecutionPlan 会按源码顺序保留 `Set` 和最终 `Solve` 上的执行设置。
 `MaxIter/MaxIterations`、`MaxControlIter/MaxControlI` 和 `Tolerance` 会覆盖对应 epoch 的 PSA
-潮流参数；常规执行路径的 `Algorithm` 选择 Normal 或完整 Newton，显式 `para.algorithm` 优先，
-否则继承逐 epoch 源设置、缺省 Normal。execution 的 `para.solver=radial|newton` 只选择路径，
-`newton` 路径仍按上述算法选择；`EarthModel` 由 PSA 统一校验。
-sequence 常规路径对应底层 Auto，继承源算法/缺省 Normal；底层固定 Newton/Radial 不受参数切换。
+潮流参数；矩阵路由的 `Algorithm` 选择 Normal 或完整 Newton，显式 `para.algorithm` 优先，
+否则继承逐 epoch 源设置、缺省 Normal。execution/mixed sequence 的
+`para.solver=normal|radial|newton` 中，前两者固定算法并拒绝冲突，旧 `newton` 保留矩阵路由；
+无 `solver` 且 `algorithm=radial` 时走辐射状。`EarthModel` 由 PSA 统一校验，完整规则见
+[执行计划参考](dsa_function_reference.md#dss-execution-plan)。
 `MinIterations` 当前没有 PSA 等价参数，因此仍返回明确的不支持诊断，不会被静默忽略。
 
 整个执行计划都由单步 Snapshot 构成时，PSA 还会在可证明的窄边界省略

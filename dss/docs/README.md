@@ -12,7 +12,7 @@
 4. [RSDss 函数参考](rsdss_function_reference.md)：DataFrame 变换函数。
 5. [DSA 函数参考](dsa_function_reference.md)：`import_*` 与全部 `ds_*` 入口。
 6. [AOE 自定义控制策略](aoe_custom_strategy.md)：说明 PSA Rust API、示例以及
-   `ds_radial_qsts`/`ds_newton_raphson_qsts` 的可选第 34 个 `strategy` 输入，涵盖命令审计、
+   `ds_qsts`/`ds_radial_qsts`/`ds_newton_raphson_qsts` 的可选第 34 个 `strategy` 输入，涵盖命令审计、
    投影流、多来源所有权、检查点、故障/轨迹组合、运行模式与远程来源的验收边界。
 7. [DataFrame schema 参考](dataframe_schema_reference.md)：输入表的列、类型和单位。
 8. [OpenDSS 兼容矩阵](opendss_compatibility_matrix.md)：对象、命令和分析模式的对应关系。
@@ -21,6 +21,9 @@
 11. [从 OpenDSS 迁移到 RSS](opendss_to_rss.md)：完整迁移流程和数值对照方法。
 12. [DSS 到 RSS 严格转换](dss_to_rss.md)：`tensoreval --dss-to-rss`、bundle、成功条件和不支持诊断。
 13. [PSA HELICS 应用 API](helics.md)：HELICS 3.7.1 与 QSTS 的 CLI、输入/结果 schema、PCC/曲线约束、用户确认与结果读取；机器目录为 `catalog/helics-manifest.json`。
+
+通用 `ds_pf` / `ds_qsts` 默认 Normal，支持 Normal、辐射状和 Newton 选择。本文档描述直接引擎能力；
+机器目录已同步通用 QSTS、算法枚举与固定门面忽略声明；目录驱动 Agent/ZJUDSS 的 snapshot 加载边界见[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
 机器可读合同的格式见 [`catalog/README.md`](catalog/README.md)。RSS 研究使用四个互补目录：
 
@@ -103,7 +106,7 @@ tensoreval --result-dir /tmp/dynamic-results \
   sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
 ```
 
-`--dataframe` 和 `--df` 等价。Normal（`current_injection`）与 Newton 潮流、Newton QSTS 和
+`--dataframe` 和 `--df` 等价。Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和
 状态估计还需要选择包含 Native 稀疏后端（MUMPS 或 MKL）的发布版本。
-通用 `ds_pf` 的 21 参数、Normal 默认值、固定门面的参数忽略及 execution/sequence 的算法选择
+通用 `ds_pf` 的 21 参数、`ds_qsts` 的 33/34 参数、Normal 默认值、固定门面的参数忽略及 execution/sequence 的算法选择
 见[DSA 函数参考](dsa_function_reference.md#3-静态潮流)。谐波整网案例应使用发布版二进制。

@@ -60,14 +60,16 @@ Harmonic/HarmonicT、AutoAdd、RelCalc 和有界 Dynamic/Dynamics 使用各自�
 ## 2. 安装要求
 
 安装的 `tensoreval` 必须包含 DSA 能力。标准 DSA 版本支持辐射状潮流、谐波和短路。
-Normal（`current_injection`）、Newton 潮流、Newton QSTS 和状态估计需要包含 Native 稀疏线性代数后端（MUMPS 或 MKL）的版本；
+Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计需要包含 Native 稀疏线性代数后端（MUMPS 或 MKL）的版本；
 一个安装版本只使用其中一种后端。
 
-通用 `ds_pf` 接受完整 21 参数，默认 Normal；`normal`/`current_injection` 同义，`newton`
-选择完整 Newton，参数值区分大小写。固定静态 Radial/Newton 忽略 `para.algorithm`。
-execution plan 的 `solver=newton` 表示常规执行路径，实际算法由 `para.algorithm` 或 DSS 源
-设置选择，缺省 Normal；`solver=normal` 无效。sequence Auto 的继承与固定算法语义见
-[函数参考](dsa_function_reference.md#3-静态潮流)。
+通用 `ds_pf` 接受完整 21 参数，`ds_qsts` 接受 33 参数或带策略表的 34 参数，均默认 Normal。
+`para.algorithm` 接受 `normal/current_injection/radial/newton`，去除首尾空白并忽略 ASCII 大小写；
+固定静态和固定 QSTS 门面忽略该字段。execution/mixed sequence 的 `solver=normal` 固定 Normal，
+`solver=radial` 固定辐射状，冲突算法被拒绝；旧 `solver=newton` 为矩阵路由，可搭配 Normal/Newton。
+无 `solver` 且 `algorithm=radial` 时走辐射状，其余按调用方算法、DSS 源算法、Normal 默认值依次选择。
+完整规则见[函数参考](dsa_function_reference.md#dss-execution-plan)；受管产品限制见
+[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
 ## 3. 整理 DSS 输入
 
@@ -448,8 +450,8 @@ LoadShape 绑定，并请求逐母线逐相电压；测试将 36 行复电压与
 | 辐射状/弱网静态潮流 | `ds_radial_pf` |
 | Normal/按参数选择算法的通用静态潮流 | `ds_pf` |
 | 固定完整 Newton 静态潮流 | `ds_newton_raphson_pf` |
-| Daily/Yearly/Duty 时序 | `ds_radial_qsts` / `ds_newton_raphson_qsts` |
-| 保留原 DSS Daily/Yearly/Duty/PeakDay/LD1/LD2 命令流 | `ds_dss_execution_plan`；`para.solver=radial|newton` |
+| Daily/Yearly/Duty 时序 | `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` |
+| 保留原 DSS Daily/Yearly/Duty/PeakDay/LD1/LD2 命令流 | `ds_dss_execution_plan`；`para.solver=normal|radial|newton` |
 | 谐波扫描 | `ds_harmonic_study` |
 | 保留原 DSS Harmonic/HarmonicT 命令流 | `ds_dss_harmonic_plan` |
 | 原生 AutoAdd / RelCalc | `ds_dss_auto_add` / `ds_dss_relcalc` |

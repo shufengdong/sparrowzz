@@ -10,16 +10,20 @@
 `study_facades` 当前格式为 version 2，生成器必须检查版本并执行 `unless.anyEnabledRow`
 结果条件，不能静默读取旧 version 1 或忽略新版字段；参考语义见[机器目录说明](catalog/README.md#结果条件合同study_facades-version-2)。
 
+本轮机器目录已登记通用 `ds_qsts` 并同步算法与 solver 参数卡；目录驱动 Agent/ZJUDSS
+仍必须核对实际加载的 snapshot。重启加载要求见[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
+
 ## 1. 先把需求归入分析类型
 
 | 用户目标 | 首选函数 | 选择条件 |
 |---|---|---|
 | 单电源、连通、无环配电网静态潮流 | `ds_radial_pf` | 前推回代，无稀疏后端要求 |
-| Normal/电流注入法或按参数选择算法的通用静态潮流 | `ds_pf` | 固定 21 参数；缺省 Normal，`para.algorithm=normal/current_injection/newton`；需要 Native 稀疏后端 |
+| Normal/电流注入法或按参数选择算法的通用静态潮流 | `ds_pf` | 固定 21 参数；缺省 Normal，`para.algorithm=normal/current_injection/radial/newton`；Normal/Newton 需要 Native 稀疏后端 |
 | 明确要求完整 Newton 的静态潮流 | `ds_newton_raphson_pf` | 固定算法，需要 MUMPS 或 MKL feature |
+| 按参数选择算法的通用时序 | `ds_qsts` | 33 参数、可选第 34 个策略表；缺省 Normal；门面 `id=qsts` |
 | Daily/Yearly/Duty/PeakDay/LoadDuration 时序 | `ds_radial_qsts` | 网络满足 Radial 边界 |
 | 通用网络时序 | `ds_newton_raphson_qsts` | 需要 MUMPS 或 MKL feature |
-| 保留 DSS 单/多 `Solve` 命令流 | `ds_dss_execution_plan` | 输入满足 PSA ExecutionStudy 有界合同；由 `para.solver=radial|newton` 选择求解器 |
+| 保留 DSS 单/多 `Solve` 命令流 | `ds_dss_execution_plan` | 输入满足 PSA ExecutionStudy 有界合同；由 `para.solver=normal|radial|newton` 选择求解器 |
 | 谐波扫频 | `ds_harmonic_study` | 需要 Spectrum 和 `h_max` |
 | 故障/短路 | `ds_fault_study` | 显式构造 `fault` 表 |
 | WLS、MNMR、MCE 状态估计 | `ds_wls_se`、`ds_mnmr_se`、`ds_mce_se` | 需要 measurement 表和稀疏后端 |
@@ -32,14 +36,16 @@
 | 兼容电机网络动态 | `ds_motor_dynamics` | 28 参数；只返回三种旧结果且拒绝非空 Storage |
 
 先保留用户明确选择的门面与算法，再核对网络和设备边界；不要按拓扑自动改写显式算法。
-`ds_pf` 的 Normal 与 `current_injection` 同义，合法参数值区分大小写；固定静态 Radial/Newton
-忽略 `para.algorithm`，参数卡必须读取门面 `ignoredParameters`。边界及后端要求见
-[静态潮流参考](dsa_function_reference.md#3-静态潮流)。
+`ds_pf` / `ds_qsts` 的 Normal 与 `current_injection` 同义，另接受 `radial` 和 `newton`，
+去除首尾空白并忽略 ASCII 大小写。固定静态与固定 QSTS 门面忽略 `para.algorithm`；
+参数卡仍必须读取已加载门面的 `ignoredParameters`，不得用文档补写运行时合同。
+边界及后端要求见[静态潮流参考](dsa_function_reference.md#3-静态潮流)。
 
-execution plan 的 `solver=radial|newton` 是执行路径；`newton` 路径的实际算法由
-`para.algorithm` 或 DSS 源设置决定，未指定时默认 Normal。`solver=normal` 无效。
-sequence 常规路径对应底层 Auto，继承源算法/缺省 Normal；底层固定 Newton/Radial 不受参数切换。详见
-[有序研究参考](dsa_function_reference.md#有序-study-sequenceds_dss_study_sequence--ds_study_sequence)。
+execution plan 和 mixed sequence 的 `solver` 忽略 ASCII 大小写但不去除首尾空白，缺省保持省略。
+`solver=normal` 固定 Normal，`solver=radial` 固定辐射状，
+冲突算法被拒绝；旧 `solver=newton` 为矩阵路由，可搭配 Normal/Newton。无 `solver` 且显式
+`algorithm=radial` 时走辐射状，其它情况按调用方算法、DSS 源算法、Normal 默认值依次选择。
+详见[执行计划参考](dsa_function_reference.md#dss-execution-plan)及上面的受管目录边界。
 
 ## 2. 优先复用 DSS 静态模型
 

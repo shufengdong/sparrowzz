@@ -235,6 +235,10 @@ TD21 案例把路径换成 `TD21RelayTest.rssbundle`。
 `protection_state.csv`、`device_protection_connection.csv` 等 15 张 V12 结果表；数值与
 OpenDSS 对照，Distance 案例含 29 个事件、9 组 Relay 终态。
 
+通用 `ds_pf` / `ds_qsts` 缺省 Normal，通过 `para.algorithm` 选择 Normal、辐射状或 Newton；
+固定算法入口仍固定算法。机器目录已同步；直接引擎能力、execution/sequence 路由及受管 snapshot 加载边界见
+[DSA 函数参考](docs/dsa_function_reference.md#直接调用与受管目录边界)。
+
 ## AOE 自定义策略案例
 
 两个案例都通过 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个 `strategy`

@@ -5644,7 +5644,7 @@
         "max_iter and max_control_iter are positive integers when present",
         "tol is finite and positive when present",
         "result requires exactly one row and is a comma-separated list without empty, unknown or duplicate names",
-        "algorithm 可选择 normal、current_injection 或 newton；省略时保留对应入口的默认或源设置"
+        "algorithm 接受 normal/current_injection/radial/newton，忽略首尾空白和 ASCII 大小写；固定 PF/QSTS 门面忽略该字段，通用 PF/QSTS 省略时默认 Normal。"
       ],
       "row_count": "0_or_1",
       "schema_source": "psa/src/dsa/parse/params.rs",
@@ -5866,9 +5866,10 @@
                 "values": [
                   "normal",
                   "current_injection",
+                  "radial",
                   "newton"
                 ],
-                "caseInsensitive": false
+                "caseInsensitive": true
               },
               "visibleWhen": {
                 "state": "always"
@@ -29357,12 +29358,12 @@
       },
       "constraints": [
         "exactly one row",
-        "solver is radial or newton (case-insensitive) when present; omitted means newton",
         "line_model is modified or exact",
         "max_iter and max_control_iter are positive integers when present",
         "tol is finite and positive when present",
         "result is a comma-separated list without empty, unknown or duplicate names",
-        "algorithm 可选择 normal、current_injection 或 newton；省略时保留对应入口的默认或源设置"
+        "algorithm 接受 normal/current_injection/radial/newton，忽略首尾空白和 ASCII 大小写；固定 PF/QSTS 门面忽略该字段，通用 PF/QSTS 省略时默认 Normal。",
+        "solver 接受 normal/radial/newton，忽略 ASCII 大小写但不裁剪空白；normal/radial 固定算法并拒绝冲突，newton 保持兼容矩阵路由。省略 solver 且 algorithm=radial 时进入辐射状，其余按显式算法、DSS 源设置、Normal 默认值选择。"
       ],
       "row_count": 1,
       "schema_source": "psa/src/dsa/parse/params.rs",
@@ -29383,8 +29384,7 @@
             "unit": "not_applicable",
             "card": {
               "default": {
-                "state": "value",
-                "value": "newton"
+                "state": "omitted"
               },
               "unit": {
                 "state": "not_applicable"
@@ -29395,6 +29395,7 @@
               "enum": {
                 "state": "values",
                 "values": [
+                  "normal",
                   "radial",
                   "newton"
                 ],
@@ -29584,9 +29585,10 @@
                 "values": [
                   "normal",
                   "current_injection",
+                  "radial",
                   "newton"
                 ],
-                "caseInsensitive": false
+                "caseInsensitive": true
               },
               "visibleWhen": {
                 "state": "always"
@@ -29608,6 +29610,7 @@
             "type": "enum",
             "field": "solver",
             "values": [
+              "normal",
               "radial",
               "newton"
             ],
@@ -42047,7 +42050,9 @@
       "constraints": [
         "exactly one row",
         "line_model is exactly the case-sensitive string exact",
-        "可选 solver、algorithm、max_iter、max_control_iter 和 tol；其余列禁止"
+        "可选 solver、algorithm、max_iter、max_control_iter 和 tol；其余列禁止",
+        "algorithm 接受 normal/current_injection/radial/newton，忽略首尾空白和 ASCII 大小写；固定 PF/QSTS 门面忽略该字段，通用 PF/QSTS 省略时默认 Normal。",
+        "solver 接受 normal/radial/newton，忽略 ASCII 大小写但不裁剪空白；normal/radial 固定算法并拒绝冲突，newton 保持兼容矩阵路由。省略 solver 且 algorithm=radial 时进入辐射状，其余按显式算法、DSS 源设置、Normal 默认值选择。"
       ],
       "row_count": 1,
       "schema_source": "psa/src/dsa/parse/dss_sequence_projection.rs",
@@ -42099,8 +42104,7 @@
             "unit": "not_applicable",
             "card": {
               "default": {
-                "state": "value",
-                "value": "newton"
+                "state": "omitted"
               },
               "unit": {
                 "state": "not_applicable"
@@ -42111,6 +42115,7 @@
               "enum": {
                 "state": "values",
                 "values": [
+                  "normal",
                   "radial",
                   "newton"
                 ],
@@ -42241,9 +42246,10 @@
                 "values": [
                   "normal",
                   "current_injection",
+                  "radial",
                   "newton"
                 ],
-                "caseInsensitive": false
+                "caseInsensitive": true
               },
               "visibleWhen": {
                 "state": "always"

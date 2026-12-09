@@ -349,10 +349,10 @@
       "function": "ds_pf",
       "family": "static_power_flow",
       "title": "通用静态潮流",
-      "description": "按 para.algorithm 选择 Normal（current_injection，电流注入法）或完整 Newton 的通用静态潮流。",
+      "description": "按 para.algorithm 选择 Normal（current_injection，电流注入法）、辐射状或完整 Newton 的通用静态潮流。",
       "differences": [
         "完整网络使用统一输入和结果契约。",
-        "Normal 与 current_injection 同义；省略 para.algorithm 时默认 Normal，normal/current_injection/newton 是大小写敏感的合法值。",
+        "Normal 与 current_injection 同义；省略 para.algorithm 时默认 Normal，normal/current_injection/radial/newton 忽略首尾空白和 ASCII 大小写。",
         "para.algorithm 在此门面生效；Normal 和 Newton 都需要 Native 稀疏后端，不会按网络拓扑改选固定算法门面。"
       ],
       "inputs": [
@@ -998,14 +998,15 @@
       }
     },
     {
-      "id": "qsts_radial",
-      "function": "ds_radial_qsts",
+      "id": "qsts",
+      "function": "ds_qsts",
       "family": "qsts",
-      "title": "辐射状 QSTS",
-      "description": "在 QSTS 时钟上以前推回代执行曲线、控制、保护和计量。",
+      "title": "通用 QSTS",
+      "description": "按 para.algorithm 选择 Normal（current_injection，电流注入法）、辐射状或完整 Newton 的准静态时序仿真。",
       "differences": [
-        "每个时点使用辐射状潮流，网络必须满足辐射状边界。",
-        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一 QSTS 算法。",
+        "默认 Normal；normal/current_injection/radial/newton 忽略首尾空白和 ASCII 大小写。",
+        "完整 33 参数，可选第 34 张 AOE 策略表；三种算法共用输入、结果投影及故障／轨迹条件。",
+        "para.algorithm 生效，Normal 和 Newton 需要 Native 稀疏后端；显式算法不自动切换。",
         "启用第 34 个 AOE 策略表时，非空 fault 与 execution_trace 可同时请求；故障候选不可用时保护优先并取消旧解挂起命令。"
       ],
       "inputs": [
@@ -1601,15 +1602,16 @@
       ]
     },
     {
-      "id": "qsts_newton",
-      "function": "ds_newton_raphson_qsts",
+      "id": "qsts_radial",
+      "function": "ds_radial_qsts",
       "family": "qsts",
-      "title": "牛顿-拉夫逊 QSTS",
-      "description": "在 QSTS 时钟上以 Newton-Raphson 执行曲线、控制、保护和计量。",
+      "title": "辐射状 QSTS",
+      "description": "在 QSTS 时钟上以前推回代执行曲线、控制、保护和计量。",
       "differences": [
-        "每个时点使用通用 Newton 潮流并需要稀疏求解后端。",
+        "每个时点使用辐射状潮流，网络必须满足辐射状边界。",
         "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一 QSTS 算法。",
-        "启用第 34 个 AOE 策略表时，非空 fault 与 execution_trace 可同时请求；故障候选不可用时保护优先并取消旧解挂起命令。"
+        "启用第 34 个 AOE 策略表时，非空 fault 与 execution_trace 可同时请求；故障候选不可用时保护优先并取消旧解挂起命令。",
+        "固定使用函数名对应算法；忽略 para.algorithm，该字段不能切换算法。"
       ],
       "inputs": [
         {
@@ -2201,7 +2203,621 @@
             }
           }
         }
-      ]
+      ],
+      "ignoredParameters": {
+        "para": [
+          "algorithm"
+        ]
+      }
+    },
+    {
+      "id": "qsts_newton",
+      "function": "ds_newton_raphson_qsts",
+      "family": "qsts",
+      "title": "牛顿-拉夫逊 QSTS",
+      "description": "在 QSTS 时钟上以 Newton-Raphson 执行曲线、控制、保护和计量。",
+      "differences": [
+        "每个时点使用通用 Newton 潮流并需要稀疏求解后端。",
+        "用户选择该算法时必须保留对应函数名，禁止在目录层改写为另一 QSTS 算法。",
+        "启用第 34 个 AOE 策略表时，非空 fault 与 execution_trace 可同时请求；故障候选不可用时保护优先并取消旧解挂起命令。",
+        "固定使用函数名对应算法；忽略 para.algorithm，该字段不能切换算法。"
+      ],
+      "inputs": [
+        {
+          "id": "bus",
+          "alias": "bus",
+          "inputKind": "model",
+          "schemaRef": "frames.bus",
+          "required": true,
+          "position": 1,
+          "description": "母线、相别和电压约束模型。"
+        },
+        {
+          "id": "line",
+          "alias": "line",
+          "inputKind": "model",
+          "schemaRef": "frames.line",
+          "required": true,
+          "position": 2,
+          "description": "线路端点、导体映射和线路引用模型。"
+        },
+        {
+          "id": "linecode",
+          "alias": "linecode",
+          "inputKind": "model",
+          "schemaRef": "frames.linecode",
+          "required": true,
+          "position": 3,
+          "description": "线路阻抗与并联导纳参数模型。"
+        },
+        {
+          "id": "load",
+          "alias": "load",
+          "inputKind": "model",
+          "schemaRef": "frames.load",
+          "required": true,
+          "position": 4,
+          "description": "负荷设备及其稳态电气模型。"
+        },
+        {
+          "id": "transformer",
+          "alias": "transformer",
+          "inputKind": "model",
+          "schemaRef": "frames.transformer",
+          "required": true,
+          "position": 5,
+          "description": "变压器设备与基本额定参数模型。"
+        },
+        {
+          "id": "voltage_source",
+          "alias": "voltage_source",
+          "inputKind": "model",
+          "schemaRef": "frames.voltage_source",
+          "required": true,
+          "position": 6,
+          "description": "电压源设备及源阻抗模型。"
+        },
+        {
+          "id": "motor",
+          "alias": "motor",
+          "inputKind": "model",
+          "schemaRef": "frames.motor",
+          "required": true,
+          "position": 7,
+          "description": "电动机设备及静态、动态基础参数模型。"
+        },
+        {
+          "id": "transformer_winding",
+          "alias": "transformer_winding",
+          "inputKind": "model",
+          "schemaRef": "frames.transformer_winding",
+          "required": true,
+          "position": 8,
+          "description": "多绕组变压器绕组身份、连接和分接模型。"
+        },
+        {
+          "id": "transformer_impedance",
+          "alias": "transformer_impedance",
+          "inputKind": "model",
+          "schemaRef": "frames.transformer_impedance",
+          "required": true,
+          "position": 9,
+          "description": "多绕组变压器绕组对短路阻抗关系模型。"
+        },
+        {
+          "id": "current_source",
+          "alias": "current_source",
+          "inputKind": "model",
+          "schemaRef": "frames.current_source",
+          "required": true,
+          "position": 10,
+          "description": "电流源设备模型。"
+        },
+        {
+          "id": "generator",
+          "alias": "generator",
+          "inputKind": "model",
+          "schemaRef": "frames.generator",
+          "required": true,
+          "position": 11,
+          "description": "同步发电机设备、限值和控制模型。"
+        },
+        {
+          "id": "ibr",
+          "alias": "ibr",
+          "inputKind": "model",
+          "schemaRef": "frames.ibr",
+          "required": true,
+          "position": 12,
+          "description": "逆变器资源设备及控制引用模型。"
+        },
+        {
+          "id": "switch",
+          "alias": "switch",
+          "inputKind": "model",
+          "schemaRef": "frames.switch",
+          "required": true,
+          "position": 13,
+          "description": "开关设备、端点和初始状态模型。"
+        },
+        {
+          "id": "shunt",
+          "alias": "shunt",
+          "inputKind": "model",
+          "schemaRef": "frames.shunt",
+          "required": true,
+          "position": 14,
+          "description": "并联导纳设备模型。"
+        },
+        {
+          "id": "capacitor",
+          "alias": "capacitor",
+          "inputKind": "model",
+          "schemaRef": "frames.capacitor",
+          "required": true,
+          "position": 15,
+          "description": "电容器设备、级数和状态模型。"
+        },
+        {
+          "id": "reactor",
+          "alias": "reactor",
+          "inputKind": "model",
+          "schemaRef": "frames.reactor",
+          "required": true,
+          "position": 16,
+          "description": "电抗器设备及连接模型。"
+        },
+        {
+          "id": "spectrum",
+          "alias": "spectrum",
+          "inputKind": "model",
+          "schemaRef": "frames.spectrum",
+          "required": true,
+          "position": 17,
+          "description": "网络设备按名称引用的持久谐波频谱模型。"
+        },
+        {
+          "id": "control_profile",
+          "alias": "control_profile",
+          "inputKind": "model",
+          "schemaRef": "frames.control_profile",
+          "required": true,
+          "position": 18,
+          "description": "IBR 按名称引用的持久控制配置模型。"
+        },
+        {
+          "id": "xy_curve",
+          "alias": "xy_curve",
+          "inputKind": "model",
+          "schemaRef": "frames.xy_curve",
+          "required": true,
+          "position": 19,
+          "description": "网络设备按名称引用的持久 XY 曲线模型。"
+        },
+        {
+          "id": "storage",
+          "alias": "storage",
+          "inputKind": "model",
+          "schemaRef": "frames.storage",
+          "required": true,
+          "position": 20,
+          "description": "储能设备、电气限值和初始能量状态模型。"
+        },
+        {
+          "id": "solution",
+          "alias": "solution",
+          "inputKind": "struct",
+          "schemaRef": "frames.solution",
+          "required": true,
+          "position": 21,
+          "description": "单行 QSTS 时钟、模式和采样配置。"
+        },
+        {
+          "id": "load_shape",
+          "alias": "load_shape",
+          "inputKind": "data",
+          "schemaRef": "frames.load_shape",
+          "required": true,
+          "position": 22,
+          "description": "命名 P/Q 曲线的逐采样点行式数据。"
+        },
+        {
+          "id": "shape_assignment",
+          "alias": "shape_assignment",
+          "inputKind": "model",
+          "schemaRef": "frames.shape_assignment",
+          "required": true,
+          "position": 23,
+          "description": "设备身份到命名曲线的持久引用关系。"
+        },
+        {
+          "id": "storage_controller",
+          "alias": "storage_controller",
+          "inputKind": "model",
+          "schemaRef": "frames.storage_controller",
+          "required": true,
+          "position": 24,
+          "description": "具有名称、受控设备引用和运行状态延续的储能控制模型。"
+        },
+        {
+          "id": "switch_control",
+          "alias": "switch_control",
+          "inputKind": "model",
+          "schemaRef": "frames.switch_control",
+          "required": true,
+          "position": 25,
+          "description": "具有名称、动作目标和持久状态的开关控制模型。"
+        },
+        {
+          "id": "tcc_curve",
+          "alias": "tcc_curve",
+          "inputKind": "data",
+          "schemaRef": "frames.tcc_curve",
+          "required": true,
+          "position": 26,
+          "description": "保护曲线的电流与时间采样值；设备通过曲线名引用这些数据。"
+        },
+        {
+          "id": "fuse",
+          "alias": "fuse",
+          "inputKind": "model",
+          "schemaRef": "frames.fuse",
+          "required": true,
+          "position": 27,
+          "description": "熔断器保护装置及其监测、动作目标和曲线引用模型。"
+        },
+        {
+          "id": "recloser",
+          "alias": "recloser",
+          "inputKind": "model",
+          "schemaRef": "frames.recloser",
+          "required": true,
+          "position": 28,
+          "description": "重合器保护装置、动作序列和曲线引用模型。"
+        },
+        {
+          "id": "relay",
+          "alias": "relay",
+          "inputKind": "model",
+          "schemaRef": "frames.relay",
+          "required": true,
+          "position": 29,
+          "description": "继电器保护装置、整定和动作目标模型。"
+        },
+        {
+          "id": "monitor",
+          "alias": "monitor_input",
+          "inputKind": "model",
+          "schemaRef": "frames.monitor",
+          "required": true,
+          "position": 30,
+          "description": "持久 Monitor 定义、被测元件引用和采样模式。"
+        },
+        {
+          "id": "energy_meter",
+          "alias": "energy_meter_input",
+          "inputKind": "model",
+          "schemaRef": "frames.energy_meter",
+          "required": true,
+          "position": 31,
+          "description": "持久 EnergyMeter 定义、区域和寄存器配置。"
+        },
+        {
+          "id": "fault",
+          "alias": "fault",
+          "inputKind": "data",
+          "schemaRef": "frames.fault",
+          "required": true,
+          "position": 32,
+          "description": "可替换的故障工况与投退时刻行式数据。"
+        },
+        {
+          "id": "para",
+          "alias": "para",
+          "inputKind": "struct",
+          "schemaRef": "frames.para",
+          "required": true,
+          "position": 33,
+          "description": "零行或单行求解参数与结果选择配置。"
+        },
+        {
+          "id": "strategy",
+          "alias": "strategy",
+          "inputKind": "data",
+          "schemaRef": "frames.strategy",
+          "required": true,
+          "position": 34,
+          "description": "第 34 个 AOE 策略目录表；完整 arity 中必须提供，零行或 enabled=false 时走原生 QSTS。"
+        }
+      ],
+      "results": [
+        {
+          "id": "bus_voltage",
+          "name": "bus_voltage",
+          "schemaRef": "qsts_outputs.bus_voltage",
+          "description": "QSTS bus_voltage 结果合同。",
+          "recommended": true
+        },
+        {
+          "id": "bus_phase",
+          "name": "bus_phase",
+          "schemaRef": "qsts_outputs.bus_phase",
+          "description": "QSTS bus_phase 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "load_state",
+          "name": "load_state",
+          "schemaRef": "qsts_outputs.load_state",
+          "description": "QSTS load_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "generator_state",
+          "name": "generator_state",
+          "schemaRef": "qsts_outputs.generator_state",
+          "description": "QSTS generator_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "branch_flow",
+          "name": "branch_flow",
+          "schemaRef": "qsts_outputs.branch_flow",
+          "description": "QSTS branch_flow 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "source_flow",
+          "name": "source_flow",
+          "schemaRef": "qsts_outputs.source_flow",
+          "description": "QSTS source_flow 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "transformer_winding_flow",
+          "name": "transformer_winding_flow",
+          "schemaRef": "qsts_outputs.transformer_winding_flow",
+          "description": "QSTS transformer_winding_flow 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "conductor_flow",
+          "name": "conductor_flow",
+          "schemaRef": "qsts_outputs.conductor_flow",
+          "description": "QSTS conductor_flow 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "regulator_state",
+          "name": "regulator_state",
+          "schemaRef": "qsts_outputs.regulator_state",
+          "description": "QSTS regulator_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "capacitor_state",
+          "name": "capacitor_state",
+          "schemaRef": "qsts_outputs.capacitor_state",
+          "description": "QSTS capacitor_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "reactor_state",
+          "name": "reactor_state",
+          "schemaRef": "qsts_outputs.reactor_state",
+          "description": "QSTS reactor_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "ibr_state",
+          "name": "ibr_state",
+          "schemaRef": "qsts_outputs.ibr_state",
+          "description": "QSTS ibr_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "gfm_state",
+          "name": "gfm_state",
+          "schemaRef": "qsts_outputs.gfm_state",
+          "description": "QSTS gfm_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "violations",
+          "name": "violations",
+          "schemaRef": "qsts_outputs.violations",
+          "description": "QSTS violations 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "summary",
+          "name": "summary",
+          "schemaRef": "qsts_outputs.summary",
+          "description": "QSTS summary 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "storage_state",
+          "name": "storage_state",
+          "schemaRef": "qsts_outputs.storage_state",
+          "description": "QSTS storage_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "storage_controller_state",
+          "name": "storage_controller_state",
+          "schemaRef": "qsts_outputs.storage_controller_state",
+          "description": "QSTS storage_controller_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "switch_control_state",
+          "name": "switch_control_state",
+          "schemaRef": "qsts_outputs.switch_control_state",
+          "description": "QSTS switch_control_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "fuse_state",
+          "name": "fuse_state",
+          "schemaRef": "qsts_outputs.fuse_state",
+          "description": "QSTS fuse_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "recloser_state",
+          "name": "recloser_state",
+          "schemaRef": "qsts_outputs.recloser_state",
+          "description": "QSTS recloser_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "relay_state",
+          "name": "relay_state",
+          "schemaRef": "qsts_outputs.relay_state",
+          "description": "QSTS relay_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "fault_state",
+          "name": "fault_state",
+          "schemaRef": "qsts_outputs.fault_state",
+          "description": "QSTS fault_state 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "monitor",
+          "name": "monitor",
+          "schemaRef": "qsts_outputs.monitor",
+          "description": "QSTS monitor 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "monitor_save",
+          "name": "monitor_save",
+          "schemaRef": "qsts_outputs.monitor_save",
+          "description": "QSTS monitor_save 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "energy_meter",
+          "name": "energy_meter",
+          "schemaRef": "qsts_outputs.energy_meter",
+          "description": "QSTS energy_meter 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "meter_loss_breakdown",
+          "name": "meter_loss_breakdown",
+          "schemaRef": "qsts_outputs.meter_loss_breakdown",
+          "description": "QSTS meter_loss_breakdown 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "reliability",
+          "name": "reliability",
+          "schemaRef": "qsts_outputs.reliability",
+          "description": "QSTS reliability 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "meter_zone",
+          "name": "meter_zone",
+          "schemaRef": "qsts_outputs.meter_zone",
+          "description": "QSTS meter_zone 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "meter_phase_voltage",
+          "name": "meter_phase_voltage",
+          "schemaRef": "qsts_outputs.meter_phase_voltage",
+          "description": "QSTS meter_phase_voltage 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "meter_save",
+          "name": "meter_save",
+          "schemaRef": "qsts_outputs.meter_save",
+          "description": "QSTS meter_save 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "load_duration",
+          "name": "load_duration",
+          "schemaRef": "qsts_outputs.load_duration",
+          "description": "QSTS load_duration 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "execution_trace",
+          "name": "execution_trace",
+          "schemaRef": "qsts_outputs.execution_trace",
+          "description": "QSTS execution_trace 结果合同。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_summary",
+          "name": "strategy_summary",
+          "schemaRef": "qsts_outputs.strategy_summary",
+          "description": "AOE 策略 strategy_summary 侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_step",
+          "name": "strategy_step",
+          "schemaRef": "qsts_outputs.strategy_step",
+          "description": "AOE 策略 strategy_step 侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_audit",
+          "name": "strategy_audit",
+          "schemaRef": "qsts_outputs.strategy_audit",
+          "description": "AOE 策略命令生命周期审计侧车；仅策略启用且显式请求时出现。",
+          "recommended": false
+        },
+        {
+          "id": "strategy_source",
+          "name": "strategy_source",
+          "schemaRef": "qsts_outputs.strategy_source",
+          "description": "AOE 策略包加载收据；显式请求时出现，无启用策略时为零行表。",
+          "recommended": false
+        }
+      ],
+      "resultConstraints": [
+        {
+          "type": "ordered_unique_selection",
+          "selector": "para.result",
+          "minimum": 1,
+          "bindingCount": "selected_result_count"
+        },
+        {
+          "type": "default_results",
+          "results": [
+            "bus_voltage"
+          ]
+        },
+        {
+          "type": "conditional_unavailable",
+          "result": "execution_trace",
+          "when": {
+            "input": "fault",
+            "nonEmpty": true
+          },
+          "unless": {
+            "input": "strategy",
+            "anyEnabledRow": {
+              "field": "enabled",
+              "default": true
+            }
+          }
+        }
+      ],
+      "ignoredParameters": {
+        "para": [
+          "algorithm"
+        ]
+      }
     },
     {
       "id": "harmonic_study",
@@ -5096,11 +5712,11 @@
       "function": "ds_execution_plan",
       "family": "execution_plan",
       "title": "统一 DSS 执行计划",
-      "description": "从已注入的路径无关 DataFrame 重放一个或多个 Solve，并由 para.solver 显式选择 radial 或 Newton 求解器。",
+      "description": "从路径无关 DataFrame 重放一个或多个 Solve；para.solver 选择固定 Normal、辐射状或兼容矩阵路由。",
       "differences": [
         "保留 epoch 顺序、typed continuation、运行期 mutation、控制/保护/计量状态和 post-solve 动作。",
-        "门面不接收 DSS 路径；para.solver 默认为 newton，且不会根据拓扑、传输方式或结果选择自动切换。",
-        "island_status 和 solve_attempt 仅由 Newton authoritative buffered 路径提供；该路径不提供 execution_trace。"
+        "solver 可省略；normal/radial 固定算法并拒绝冲突，旧 newton 为 Normal/Newton 兼容矩阵路由。省略 solver 时显式 algorithm=radial 进入辐射状，其余按显式算法、DSS 源设置、Normal 默认值选择。",
+        "island_status 和 solve_attempt 仅由矩阵 authoritative buffered 路径提供；该路径不提供 execution_trace。"
       ],
       "inputs": [
         {
@@ -5735,9 +6351,9 @@
       "resultAvailability": {
         "default": "bus_phase",
         "solverInput": "para.solver",
-        "solverDefault": "newton",
         "island_status": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -5756,6 +6372,7 @@
         },
         "solve_attempt": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -5785,6 +6402,7 @@
         },
         "ordinary": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -5804,6 +6422,7 @@
             "plan_requires_island_status_v2"
           ],
           "solver": [
+            "normal",
             "newton"
           ],
           "solveKind": [
@@ -5816,6 +6435,7 @@
         },
         "directFault": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -5832,6 +6452,12 @@
             "events"
           ],
           "diagnostic": "TENSOREVAL.DSS.EXECUTION.RESULT_UNAVAILABLE"
+        },
+        "solverWhenOmitted": {
+          "algorithmInput": "para.algorithm",
+          "algorithmNormalization": "trim_ascii_case_insensitive",
+          "radial": "radial",
+          "otherwise": "newton"
         }
       }
     },
@@ -6443,7 +7069,8 @@
       "description": "Execute the fixed 48-frame path-independent continuation ABI.",
       "differences": [
         "Selectors are <index>.<result>; family-qualified catalog names only disambiguate schemas.",
-        "study_status is returned only when explicitly requested; any stage error returns no frames."
+        "study_status is returned only when explicitly requested; any stage error returns no frames.",
+        "solver 接受 normal/radial/newton；normal/radial 固定算法并拒绝冲突，旧 newton 保持矩阵路由。省略 solver 时允许 algorithm=radial；其余按显式算法、源设置、Normal 默认值选择。"
       ],
       "inputs": [
         {

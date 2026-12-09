@@ -143,6 +143,37 @@ class CatalogValidatorTests(unittest.TestCase):
             self.assertIn("Normal", text)
             self.assertIn("current_injection", text)
 
+    def test_generic_qsts_preserves_inputs_results_and_strategy_conditions(self):
+        catalog = self.read("study_facades.json")
+        generic = self.facade(catalog, "ds_qsts")
+        fixed = self.facade(catalog, "ds_radial_qsts")
+        self.assertEqual(generic["id"], "qsts")
+        for field in ("family", "inputs", "results", "resultConstraints"):
+            self.assertEqual(generic[field], fixed[field])
+        contract = self.dsa_contract(self.read("functions.json"), "ds_qsts")
+        self.assertEqual(contract["complete_arity"], 34)
+        self.assertEqual(contract["legacy_arities"], [33])
+        self.assertNotIn("algorithm", generic.get("ignoredParameters", {}).get("para", []))
+        for function in ("ds_radial_qsts", "ds_newton_raphson_qsts"):
+            self.assertEqual(self.facade(catalog, function).get("ignoredParameters"), {"para": ["algorithm"]})
+
+    def test_algorithm_cards_match_generic_engine_selection(self):
+        catalog = self.read("dataframes.json")
+        for family in ("frames", "execution_inputs", "sequence_inputs"):
+            columns = {column["name"]: column for column in catalog[family]["para"]["contract"]["columns"]}
+            self.assertEqual(columns["algorithm"]["card"]["enum"], {
+                "state": "values", "values": ["normal", "current_injection", "radial", "newton"], "caseInsensitive": True,
+            })
+            self.assertEqual(columns["algorithm"]["card"]["default"], {"state": "omitted"})
+            if family != "frames":
+                self.assertEqual(columns["solver"]["card"]["enum"]["values"], ["normal", "radial", "newton"])
+                self.assertEqual(columns["solver"]["card"]["default"], {"state": "omitted"})
+            for rule in catalog[family]["para"]["contract"]["rules"]:
+                if rule["type"] == "enum" and rule["field"] in ("algorithm", "solver"):
+                    card = columns[rule["field"]]["card"]["enum"]
+                    self.assertEqual(rule["values"], card["values"])
+                    self.assertEqual(rule["caseInsensitive"], card["caseInsensitive"])
+
     def test_study_sequence_fixed_v1_profile_and_result_schemas(self):
         catalog = self.read("case_projections.json")
         profiles = [p for p in catalog["profiles"] if p["id"] == "dss_study_sequence_v1"]
@@ -713,7 +744,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
             ("多行缺省 enabled", {"strategy": [{"strategy_id": "a"}, {"strategy_id": "b"}]}, set()),
             ("混合启用", {"strategy": [{"enabled": False}, {"enabled": True}]}, set()),
         ]
-        for function in ("ds_radial_qsts", "ds_newton_raphson_qsts"):
+        for function in ("ds_qsts", "ds_radial_qsts", "ds_newton_raphson_qsts"):
             for label, inputs, expected in cases:
                 for fault_rows in ([], [{"bus": "load"}]):
                     with self.subTest(function=function, case=label, fault=bool(fault_rows)):
@@ -1136,6 +1167,25 @@ class UnifiedExecutionCatalogTests(unittest.TestCase):
         self.assertEqual(execution[0]["results"][-2:], ["island_status", "solve_attempt"])
         self.assertEqual(execution[1]["results"], execution[0]["results"])
 
+    def test_execution_availability_includes_normal_and_algorithm_dependent_route(self):
+        functions = self.read("functions.json")
+        by_function = {name: item for item in functions["dsa_functions"] for name in item["names"]}
+        source = by_function["ds_dss_execution_plan"]["result_availability"]
+        target = by_function["ds_execution_plan"]["result_availability"]
+        facade = next(item for item in self.read("study_facades.json")["facades"] if item["function"] == "ds_execution_plan")["resultAvailability"]
+        self.assertEqual(source, target)
+        self.assertEqual(target, facade)
+        self.assertNotIn("solverDefault", source)
+        self.assertEqual(source["solverWhenOmitted"], {
+            "algorithmInput": "para.algorithm", "algorithmNormalization": "trim_ascii_case_insensitive",
+            "radial": "radial", "otherwise": "newton",
+        })
+        for name in ("ordinary", "directFault"):
+            self.assertEqual(source[name]["solver"], ["normal", "radial", "newton"])
+        for name in ("island_status", "solve_attempt", "authoritativeBuffered"):
+            self.assertEqual(source[name]["solver"], ["normal", "newton"])
+        self.assertEqual(source["authoritativeBuffered"]["unavailableResults"], ["execution_trace"])
+
     def test_unified_execution_para_publishes_solver_card(self):
         para = self.read("dataframes.json")["execution_inputs"]["para"]
         columns = {item["name"]: item for item in para["contract"]["columns"]}
@@ -1147,12 +1197,12 @@ class UnifiedExecutionCatalogTests(unittest.TestCase):
             "nullable": False,
             "unit": "not_applicable",
             "card": {
-                "default": {"state": "value", "value": "newton"},
+                "default": {"state": "omitted"},
                 "unit": {"state": "not_applicable"},
                 "range": {"state": "not_applicable"},
                 "enum": {
                     "state": "values",
-                    "values": ["radial", "newton"],
+                    "values": ["normal", "radial", "newton"],
                     "caseInsensitive": True,
                 },
                 "visibleWhen": {"state": "always"},
