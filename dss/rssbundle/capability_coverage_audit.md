@@ -12,7 +12,7 @@ PSA 数值能力和参考证据，只是尚未由 `tensoreval --dss-to-rss` 正�
   公共依赖和其他非独立文件不纳入本报告的数量或结论。
 - 命令：`tensoreval --dss-to-rss --check --source-root <Version8/Distrib> <entry>`。
 - 基线结果：10 个入口转换并自执行成功，249 个独立入口转换失败。
-- 当前结果：205个入口已经发布bundle，65个独立入口尚未发布；`conversion_report.csv`
+- 当前结果：208个入口已经发布bundle，64个独立入口尚未发布；`conversion_report.csv`
   的 `status` 已同步当前发布状态。2,900 步 P174、8-epoch AutoHLT、8,760 点 Ckt7 与两快照
   GFMSnap-B 均已完成
   严格检查、官方路径 bundle 生成、搬移后独立自执行和锁定 OpenDSS 数值比较。
@@ -23,7 +23,7 @@ PSA 数值能力和参考证据，只是尚未由 `tensoreval --dss-to-rss` 正�
 
 ## 2026-12-09 按序对标更新
 
-未修改官方源的CIM IEEE13、北美低压网Master／SecPar均已发布，目录为205/65/578。
+未修改官方源的CIM IEEE13、北美低压网Master／SecPar均已发布，当时目录为205/65/578；后续当前数量以审计基线与发布清单为准。
 CIM两阶段各覆盖57个原生节点；低压网各覆盖1170节点及420个变压器物理相端口，
 均完成独立数值和原位／改名搬移门禁。证据见[CIM记录](cim_ieee13_publication_evidence.md)与
 [低压网记录](lv_north_american_publication_evidence.md)。
@@ -1118,3 +1118,13 @@ release `tensoreval` 使用 `--no-default-features --features tensoreval-cli,wit
 - `cargo test -p mems --features with_dsa,tensoreval-cli --bin tensoreval -- --nocapture`：
   当时 48 项通过，包含 DSS→RSS 分类、生成、bundle 单次自执行、Redirect 后的数据资产读取和
   Newton 后端缺失时的明确拒绝。
+
+## 2026-12-09 ExpControl原始完整五段接入
+
+新增 `Examples/ExpControl/Master.dss`，当前208个已发布、64个未支持独立入口、576个片段。
+原始7份输入不变，五段各86400步；完整432000时点V/I/PQ、25个最终节点及五段源／损耗通过固定1e-3原生门禁。
+新增单相动态只限单PV相对中性点、Daily／Static及固定续算步长；PreferQ、电流限幅、零Qmax和其他调度仍明确拒绝。
+Clear声明作用域、原生目标与未投影Q指令记忆、设备先限幅再计算余量、首步Vreg与后续钳位均有回归。
+既有零动态、多成员和线间控制不因公共INACTIVE字段切换语义。复用 `dss_execution`／40表门面，冻结Newton／exact。
+严格检查、自执行、原位与改名搬移及实际Parquet最终节点对标通过。见[发布证据](expcontrol_publication_evidence.md)。
+DOC仍需单独闭合计量／保护，Transmission暂缓，年度片段不计为独立发布入口。

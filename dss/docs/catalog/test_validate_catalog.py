@@ -358,7 +358,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
             "ds_dss_harmonic_plan", "ds_dss_dynamic_plan",
         }
         path_profiles = [item for item in catalog["profiles"] if item["sourceFunction"] in lifecycle_sources]
-        self.assertEqual(len(path_profiles), 4)
+        self.assertEqual(len(path_profiles), 5)
         self.assertEqual(
             {item["sourceFunction"] for item in path_profiles},
             {
@@ -370,13 +370,29 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         )
         self.assertTrue(all(item["compatibility"]["failClosed"] for item in path_profiles))
 
+    def test_caller_snapshot_profile_reuses_execution_facade_and_fixed_abi(self):
+        catalog = self.read("case_projections.json")
+        original = next(item for item in catalog["profiles"] if item["id"] == "dss_execution")
+        snapshot = next(item for item in catalog["profiles"] if item["id"] == "dss_snapshot_execution")
+        expected = copy.deepcopy(original)
+        expected.update(id="dss_snapshot_execution", projector="project_dss_snapshot_execution_plan")
+        self.assertEqual(snapshot, expected)
+        self.assertEqual(snapshot["targetFunction"], "ds_execution_plan")
+
+    def test_caller_snapshot_profile_rejects_contract_drift(self):
+        catalog = self.read("case_projections.json")
+        snapshot = next(item for item in catalog["profiles"] if item["id"] == "dss_snapshot_execution")
+        snapshot["frozenInputOverrides"] = ["para", "switch_control"]
+        self.write("case_projections.json", catalog)
+        self.assert_invalid("bounded caller Snapshot")
+
     def test_all_published_bundles_have_pathless_dataframe_projections(self):
         count = self.validator.validate_rssbundles(
             self.read("case_projections.json"),
             self.read("study_facades.json"),
             self.read("dataframes.json"),
         )
-        self.assertEqual(count, 205)
+        self.assertEqual(count, 208)
 
     def sequence_manifest_and_profile(self):
         manifest_path = (

@@ -75,12 +75,15 @@ fault/trace 条件合同仍有[已知差异](catalog/README.md#aoe-策略合同�
 
 ## 已验证案例
 
-截至2026-12-09，官方源树发布清单为205个 bundle、65个未支持独立入口及578个模型片段，
-全目录运行时投影审计为205启用、0禁用。最新三例固定完整Newton和精确线路模型，均通过
+截至2026-12-09，官方源树发布清单为208个 bundle、64个未支持独立入口及576个模型片段，
+全目录运行时投影审计为208启用、0禁用。最新六例固定完整Newton和精确线路模型，均通过
 独立原生数值及改名搬移验证；详细数量、边界和哈希见[发布清单](../rssbundle/README.md)。
 
 | 案例 | 分析 | 主要输出 | 验证 |
 |---|---|---|---|
+| [ExpControl](../rssbundle/expcontrol_publication_evidence.md) | 原始五段Daily／Static | 最后阶段5个节点 | 独立消费者逐时点V/I/PQ、25最终节点和五段源／损耗；原位／改名搬移一致 |
+| [Civanlar](../rssbundle/civanlar_snapshot_publication_evidence.md) | 显式调用方Snapshot | 51行 `bus_phase` | 114线路相端口、源／损耗、16控制；裸Solve与显式模式反例分别验证 |
+| [单 PV Watt-Var](../rssbundle/Examples/InverterModels/PVSystem/InvControl/watt-pf_watt-var/dss/SnapShot_wattvar.rssbundle) | 显式Snapshot | 3行 `bus_phase` | 原始点及十二个VARMAX变体，静态／执行计划双入口；全节点、PV／源功率与损耗；搬移一致 |
 | [CIM IEEE13](../rssbundle/Examples/CIM/IEEE13_CDPSM.rssbundle) | 两阶段Snapshot | 最终`bus_phase` | 各阶段57个原生节点、24个绕组相端口及控制／储能；非零中性点由消费者恢复 |
 | [北美低压网 Master](../rssbundle/IEEETestCases/LVTestCaseNorthAmerican/Master.rssbundle) | Snapshot | `bus_phase` | 1170节点、420变压器物理相端口V/I/PQ、源功率及损耗 |
 | [北美低压网 SecPar](../rssbundle/IEEETestCases/LVTestCaseNorthAmerican/SecPar.rssbundle) | Snapshot | `bus_phase` | 1170节点、420变压器物理相端口V/I/PQ、源功率及损耗 |

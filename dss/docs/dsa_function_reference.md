@@ -44,7 +44,7 @@ DataFrame 研究门面的参数分类与 schema 映射以
 目录驱动 Agent、ZJUDSS、参数卡和受管投影仍须服从实际加载的 catalog。消费端本轮同步了
 目录 fixture、参数归一化、通用 QSTS 策略绑定与冻结/轨迹处理、固定门面参数隐藏及 Agent v5 知识资源。
 运行中的旧 snapshot 不热更新；使用匹配 binary 和资源树重启服务后才会加载新合同，既有运行保留冻结身份。
-机器目录验证结果为33个 DSA 函数、20个门面、205个 bundle、0个完整性诊断，96项 Python 测试通过；
+机器目录验证结果为33个 DSA 函数、20个门面、208个 bundle、0个完整性诊断，98项 Python 测试通过；
 这不替代新 binary/snapshot 的服务启动、真实方法和发布验收。
 
 AOE 自定义控制策略通过 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个

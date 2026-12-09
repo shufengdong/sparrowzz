@@ -89,10 +89,21 @@ OpenDSS 语言兼容。状态含义如下：
 `tensoreval CASE.dss` 执行转换和计算；`--dss-to-rss` 生成产物但仍先做严格导入和求解检查。
 各生命周期的实际准入范围见[DSS到RSS转换](dss_to_rss.md)。
 
-2026-12-09 发布清单为205个 bundle、65个未支持独立入口及578个模型片段。本轮 CIM IEEE13 和
+2026-12-09 发布清单为208个 bundle、64个未支持独立入口及576个模型片段。本轮 CIM IEEE13 和
 北美低压网两例已通过独立原生数值及搬移门禁，见[发布清单](../rssbundle/README.md)。
 IEEE9500 原始脚本在固定原生版本中也未收敛，PSA另有111条导线载流量／几何诊断；四个
 DOCTechNote故障入口停在 `BatchEdit Relay..* debugtrace=yes` 准入检查，不宣称其保护或网状计量已通过。
+
+同日新增唯一三相 PV 的 WATTVAR／VARMAX Snapshot：允许唯一成员省略 DERList，
+原始点及十二个变体通过静态／执行计划双入口数值门禁，见
+[单 PV Watt-Var 证据](../rssbundle/wattvar_singleton_publication_evidence.md)。
+单成员 VARAVAL 和新 QSTS 继续拒绝。DOC 临时诊断副本越过首层后仍有计量归属／输出身份问题，
+不作为原始源发布成功。
+
+Civanlar显式调用方Snapshot已发布：普通线路SwtControl的Snapshot队列及 `c/o` 缩写有原生参考；
+真实Normal取状态API，不采用文本缓存。51节点、114线路相端口、源／损耗及16控制终态均验收，
+显式模式切换另作反例；不扩大普通线路初始Open/Close和QSTS范围。
+见[Civanlar证据](../rssbundle/civanlar_snapshot_publication_evidence.md)。
 
 ## 3. 分析模式
 

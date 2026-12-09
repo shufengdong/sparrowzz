@@ -259,8 +259,8 @@ DSS import produced findings that can change OpenDSS results
 基线重扫结果是：10 个官方原始入口通过严格检查、生成 bundle 并完成构建期自执行；589 个文件
 是没有独立研究命令的模型或公共依赖片段；另有 249 个独立入口因当时未映射的生命周期、对象
 属性、路径、执行顺序或求解问题失败，没有文件超时。后续只在这 249 个独立入口中做定向改造，
-截至2026-12-09，实时 catalog 已有205个入口通过并发布，另有65个独立入口尚未发布，
-578个文件为模型或公共依赖片段；当前独立入口分母为270。新增入口包括 Snapshot/QSTS、
+截至2026-12-09，实时 catalog 已有208个入口通过并发布，另有64个独立入口尚未发布，
+576个文件为模型或公共依赖片段；当前独立入口分母为272。新增入口包括 Snapshot/QSTS、
 FaultStudy、HarmonicT、固定步长 Dynamic，以及 `Examples/FreqScan/Run_Scan.dss` 的 188 点
 非整数频率扫描；不包含对官方文件的删改或静态化包装。Dynamic 入口
 `Examples/InductionMachine/Run.dss` 已完成 Snapshot 初始化、5,000 步连续执行、共享目标保护动作、
@@ -271,6 +271,16 @@ FaultStudy、HarmonicT、固定步长 Dynamic，以及 `Examples/FreqScan/Run_Sc
 只写旧路由 `solver=newton` 不保证实际算法为完整Newton。边界和证据见
 [CIM记录](../rssbundle/cim_ieee13_publication_evidence.md)与
 [低压网记录](../rssbundle/lv_north_american_publication_evidence.md)。
+
+同日新增无 Solve 的官方 `SnapShot_wattvar.dss`，由显式 `--study snapshot` 选择研究，
+使用 `ds_newton_raphson_pf` 和 `exact`，不把模型改写为预置研究。
+唯一三相 PV 的 VARMAX 控制通过十三个原生工作点及原位／搬移门禁；单成员 VARAVAL 与
+新 QSTS 仍拒绝，见[单 PV Watt-Var 证据](../rssbundle/wattvar_singleton_publication_evidence.md)。
+
+原始无Solve且含SwtControl的Civanlar模型在显式 `--study snapshot` 下使用调用方执行计划投影，
+保留原始控制队列，追加裸Solve而不切换Mode；复用 `ds_execution_plan`。
+新profile为 `dss_snapshot_execution`，冻结Newton与exact，见
+[Civanlar证据](../rssbundle/civanlar_snapshot_publication_evidence.md)。
 
 纯模型 `IEEE123Master.dss` 另用 `--study snapshot` 完成定向检查和 bundle 自执行，但因原文件
 没有研究命令，不计入无 `--study` 扫描的 10 个可运行入口。实时清单、全部剩余诊断和 IEEE8500
@@ -334,3 +344,11 @@ tensoreval path/to/reference-case.dss
 该保证只覆盖被测试的分析、对象组合和结果表。业务模型仍应按
 [验证与故障排查](validation_and_troubleshooting.md)保留独立 OpenDSS oracle。转换器发现
 不支持项时应扩展 PSA 语义和对照测试，不能通过删除诊断或放宽白名单绕过。
+
+## 2026-12-09 ExpControl完整五段
+
+原始 `Examples/ExpControl/Master.dss` 已发布，复用 `dss_execution`／40表 `ds_execution_plan`，冻结Newton／exact。
+五段各86400步，完整432000时点V/I/PQ、25最终节点及五段源／损耗通过固定1e-3原生门禁。
+新增单相动态限单PV相对中性点、Daily／Static、固定续算步长、PreferQ=false和LimitCurrent=false；零Qmax及其他调度组合继续拒绝。
+Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬移的Parquet逐字节一致。
+当前208个bundle全部可投影，0禁用；详见[发布证据](../rssbundle/expcontrol_publication_evidence.md)。

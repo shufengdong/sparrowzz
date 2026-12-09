@@ -129,10 +129,20 @@ bundle manifest schema v2 的 `projection` 包含 `source_function`、`profile`�
 结果卡使用 manifest 的 `results[].target` 写入 profile 声明的 selector；最终输出资源名使用
 `results[].binding`。宿主禁止把 `source.entry` 或 `source.root` 传给受管脚本。
 
-当前205个发布案例均为 `enabled`：173个 execution plan（137个辐射状路由、36个矩阵路由）、
-10个 dynamic、9个 static radial、7个 study sequence、4个 Newton static 和2个 fault；
+当前208个发布案例均为 `enabled`：175个 execution plan（137个辐射状路由、38个矩阵路由）、
+10个 dynamic、9个 static radial、7个 study sequence、5个 Newton static 和2个 fault；
 harmonic profile 当前没有发布案例。AutoAdd/RelCalc 的新 bundle
 会发布 `disabled` profile 与 `TENSOREVAL.RSS.BUNDLE.PROJECTION_UNAVAILABLE`，不会生成近似研究。
+
+单 PV Watt-Var 原始无 Solve 模型通过显式 Snapshot 发布，沿用 `dss_static_newton_v1`；
+受管目标为 `ds_newton_raphson_pf`，无需新增投影 profile。十三个 VARMAX 工作点的双入口数值门禁
+及原位／改名搬移证据见[发布记录](../../rssbundle/wattvar_singleton_publication_evidence.md)。
+
+原始无Solve且含SwtControl的Civanlar模型通过显式Snapshot发布，使用
+`project_dss_snapshot_execution_plan`／`dss_snapshot_execution`，复用同一40表 `ds_execution_plan`。
+新profile只改变导入语义与身份，其他ABI及冻结参数合同与 `dss_execution` 相等；不能通过普通计划
+投影默默补研究。模式复位与真实Normal的边界见
+[Civanlar记录](../../rssbundle/civanlar_snapshot_publication_evidence.md)。
 
 2026-12-09 新增的 CIM IEEE13、北美低压网 Master／SecPar 使用 `dss_execution`，同时冻结
 `solver=newton`、`algorithm=newton`、`line_model=exact`。路由数量按 manifest 统计，不能只凭
@@ -382,8 +392,8 @@ python3 dss/docs/catalog/test_validate_catalog.py
 
 校验器遍历 `study_facades.json` 的全部门面及传递 `base_schema` 引用，还扫描全部 rssbundle
 manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两个命令均通过且完整性诊断为零。2026-12-09 本轮验证为 33 个 DSA 函数、
-20个门面、205个 bundle、0个完整性诊断，96项 Python 测试通过；MEMS全目录运行时投影审计为
-`enabled=205, disabled=0`。该结果不表示运行服务已
+20个门面、208个 bundle、0个完整性诊断，98项 Python 测试通过；MEMS全目录运行时投影审计为
+`enabled=208, disabled=0`。该结果不表示运行服务已
 加载新目录；消费端须以匹配 binary 和资源树重启并发布新 snapshot，旧 snapshot 不热更新。
 
 ## Ordered study sequence v1
@@ -427,3 +437,11 @@ The existing execution projection schemas also publish `execution_epoch.solve_ki
 and `storage.port_model` as optional, non-null String columns. Current projectors
 emit them; older injected frames may omit them and retain their parser defaults
 (`snapshot_or_qsts` and `PQ` respectively).
+
+## 2026-12-09 ExpControl完整五段
+
+原始 `Examples/ExpControl/Master.dss` 已发布，复用 `dss_execution`／40表 `ds_execution_plan`，冻结Newton／exact。
+五段各86400步，完整432000时点V/I/PQ、25最终节点及五段源／损耗通过固定1e-3原生门禁。
+新增单相动态限单PV相对中性点、Daily／Static、固定续算步长、PreferQ=false和LimitCurrent=false；零Qmax及其他调度组合继续拒绝。
+Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬移的Parquet逐字节一致。
+当前208个bundle全部可投影，0禁用；详见[发布证据](../../rssbundle/expcontrol_publication_evidence.md)。

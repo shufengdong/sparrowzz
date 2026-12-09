@@ -1,0 +1,357 @@
+{
+  "upstream_commit": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "diagnostic_binary_sha256": "15482c7e1107ddff1093e81599fca64d966d81b217fb1ceba20c9207def98e7d",
+  "model_scan": {
+    "explicit_study": "snapshot",
+    "publishes_cases": false,
+    "count": 32,
+    "success_count": 0,
+    "results": [
+      {
+        "source_path": "EPRITestCircuits/ckt24/master_ckt24.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+          "READ.DSS.CONTROL_NOT_EXECUTED",
+          "READ.DSS.INCLUDE_LOAD_FAILED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "EPRITestCircuits/ckt5/Master_ckt5.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LINECODE.RELIABILITY_RETAINED",
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "EPRITestCircuits/ckt7/Substation_ckt7.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "EPRITestCircuits/epri_dpv/J1/Substation.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "READ.DSS.CONTROL_NOT_EXECUTED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/Master.DSS",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/Master_Interconnected.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/master.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/Master.DSS",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/Master_Interconnected.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/master.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LINECODE.RELIABILITY_RETAINED",
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/Master.DSS",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/Master_Interconnected.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_2/master.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_3/master.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+          "READ.DSS.RETAINED_SOURCE_ONLY"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Master.DSS",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Master_Interconnected.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/master.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "PSA.DSS.REGCONTROL.PROPERTY_UNSUPPORTED",
+          "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+          "PSA.DSS.TRANSFORMER.PROPERTY_UNSUPPORTED",
+          "READ.DSS.CONTROL_NOT_EXECUTED",
+          "READ.DSS.RETAINED_SOURCE_ONLY"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "READ.DSS.RETAINED_SOURCE_ONLY"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/Master.DSS",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/Master_Interconnected.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master.DSS",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master_Interconnected.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/zone_2/master.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LINECODE.RELIABILITY_RETAINED",
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "Examples/civinlar model/civanlar.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "Examples/InductionMachine/Master.DSS",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "READ.DSS.CONTROL_NOT_EXECUTED",
+          "READ.DSS.INCLUDE_LOAD_FAILED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.DSS.FAULT_UNRESOLVED",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "Examples/InverterModels/PVSystem/InvControl/watt-pf_watt-var/dss/SnapShot_wattvar.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.PROPERTY.SEMANTIC_UNREPRESENTABLE"
+        ]
+      },
+      {
+        "source_path": "Examples/Matlab/pst.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "READ.DSS.INCLUDE_LOAD_FAILED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "Examples/Paulo_Example/DSSFiles/subestacao.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "IEEETestCases/LineCodes/IEEELineGeometry.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.COMMAND.UNSUPPORTED",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      },
+      {
+        "source_path": "IEEETestCases/LVTestCaseNorthAmerican/Source/LineConstants.dss",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.COMMAND.UNSUPPORTED"
+        ]
+      },
+      {
+        "source_path": "IEEETestCases/NEVTestCase/NEVMASTER.DSS",
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.LOAD.PROPERTY_UNSUPPORTED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ]
+      }
+    ]
+  },
+  "doc_diagnostic_only": {
+    "temporary_only": true,
+    "official_sources_unchanged": true,
+    "mutation": "诊断探针：BatchEdit Relay..* debugtrace=yes临时替为已声明Relay的逐对象debugtrace=no，未作为发布入口",
+    "relay_count": 68
+  },
+  "doc_results": [
+    {
+      "name": "1_1",
+      "exit_code": 1,
+      "elapsed_s": 0.22368066100170836,
+      "codes": [
+        "PSA.DSS.ENERGY_METER.AUTO_ZONE_OWNERSHIP_UNREPRESENTABLE",
+        "PSA.DSS.ENERGY_METER.OUTPUT_IDENTITY_AMBIGUOUS",
+        "READ.DSS.RETAINED_SOURCE_ONLY",
+        "READINESS.SOURCE.DEFAULTED"
+      ]
+    },
+    {
+      "name": "1_2",
+      "exit_code": 1,
+      "elapsed_s": 0.21516764000989497,
+      "codes": [
+        "PSA.DSS.ENERGY_METER.AUTO_ZONE_OWNERSHIP_UNREPRESENTABLE",
+        "PSA.DSS.ENERGY_METER.OUTPUT_IDENTITY_AMBIGUOUS",
+        "READ.DSS.RETAINED_SOURCE_ONLY",
+        "READINESS.SOURCE.DEFAULTED"
+      ]
+    },
+    {
+      "name": "2_1",
+      "exit_code": 1,
+      "elapsed_s": 0.21173850900959224,
+      "codes": [
+        "READ.DSS.LINE_UNRESOLVED",
+        "READ.DSS.RETAINED_SOURCE_ONLY",
+        "READINESS.SOURCE.DEFAULTED"
+      ]
+    },
+    {
+      "name": "2_2",
+      "exit_code": 1,
+      "elapsed_s": 0.2165713959839195,
+      "codes": [
+        "PSA.DSS.ENERGY_METER.AUTO_ZONE_OWNERSHIP_UNREPRESENTABLE",
+        "PSA.DSS.ENERGY_METER.OUTPUT_IDENTITY_AMBIGUOUS",
+        "READ.DSS.RETAINED_SOURCE_ONLY",
+        "READINESS.SOURCE.DEFAULTED"
+      ]
+    },
+    {
+      "name": "ExamplesMaster",
+      "exit_code": 0,
+      "elapsed_s": 0.6193558609811589,
+      "codes": [
+        "PSA.DSS.EXECUTION.SIDE_EFFECT_IGNORED",
+        "READ.DSS.RETAINED_SOURCE_ONLY",
+        "READINESS.SOURCE.DEFAULTED"
+      ]
+    }
+  ],
+  "selection": "官方单PV Watt-Var模型：只发布原始模型的显式Snapshot；临时改写的DOC探针和会话片段不发布。"
+}

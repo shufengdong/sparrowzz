@@ -1,0 +1,174 @@
+{
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "source_path": "Examples/civinlar model/civanlar.dss",
+  "source_sha256": "f0b4ea550a200f4a902b4929aad6680fb05fa9b52d78ac67d2617400c2ce88b3",
+  "binary_sha256": "f3bbd7b47ebb4128d191d36661dd8887ee67237b59279b602cd40e3007fb34fc",
+  "engine_sources": {
+    "psa/src/dsa/parse/dss_import/controls/switch.rs": "f235432a409488fd5c1b8b0d9e2643fbc45da1713c5ffc8b7ca2509ca733735c",
+    "psa/src/dsa/parse/dss_import/execution/plan.rs": "1140604728d61f9d3ad67c996999b37ee98b008ff663e5f9b7664d53801d2928",
+    "psa/src/dsa/parse/dss_import/execution/continuous.rs": "6b047345b388e8e8a82d05b1b042b62b1ab8fcd1ff4732f28fdd32f72b3ea69d",
+    "mems/src/bin/dss2rss.rs": "96d71a7efcb52ef25da2fb2a8e08fa6c379878e4d14c478fe450ada67af5a1c9",
+    "mems/src/bin/dss2rss/compiler.rs": "8e7c528fb0f3edc3877fb1846e358020fefd353831a94ff62bb4c472e5a5358c",
+    "mems/src/bin/dss2rss/emit.rs": "9a21a133ddec59de34165f30de5d1fb5a03941c1162c2e1fcdcc10e458e89992",
+    "mems/src/bin/dss2rss/bundle.rs": "96dd2519816f9ead226925c4294b43ebea6bc80ef9b01aac4a0fabe1f862c9a5",
+    "mems/src/ml/expr_df/frame_ops.rs": "a3106650d78dbc32bec8031798ae472ddb92315b44bb5a4ed7a14c9a43f473e5",
+    "mems/src/ml/expr_df/translate.rs": "5a800337d3df478c9c150341f16cc7e8e09b41d18b1a6eda56075bb36310f8a3"
+  },
+  "manifest_sha256": "31b7ea65f623f66c1e289fb9357a6ca66e3c6ff565d8c61472ec8f02be93c1af",
+  "files": [
+    {
+      "path": "dss/Examples/civinlar model/civanlar.dss",
+      "role": "dss-entry",
+      "sha256": "f0b4ea550a200f4a902b4929aad6680fb05fa9b52d78ac67d2617400c2ce88b3"
+    },
+    {
+      "path": "dss/Examples/civinlar model/civanlar_busx.csv",
+      "role": "data-asset",
+      "sha256": "316b0d9dadf18e07a2d4cc36e6fba2255cd558550764ec0d58a50dd368f4482e"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "2b61d571ba0fc3483a6c27f5b794c70442446d4d7393edca3385acd17eb6e921"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    },
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ],
+  "frozen_para": {
+    "solver": "newton",
+    "line_model": "exact",
+    "result": "bus_phase",
+    "algorithm": "newton"
+  },
+  "caller_study": "snapshot; bare Solve in original Source session; no Mode assignment",
+  "profile": "dss_snapshot_execution",
+  "native_reference_metadata_sha256": "c7d42def4eb75cb3558ec03053fc53ab319a92d38ba98e25a6bc7ea7552d772b",
+  "native_reproduction": {
+    "identical": true,
+    "sha256": {
+      "bus_phase.csv": "9bb38007c232acaecc9f3be9469200701684b3d345e33eda7b237f1103c75309",
+      "line_terminal.csv": "fc698538b80de1f73e6ae4aad082833e7e8b664210934a8607c827b54e3f0428",
+      "summary.csv": "8b6c934f5eadeef64b72e0b91ef8a67ba531635691b3ada90bb461d3eaf9b486",
+      "control_state.csv": "9897047d585957cb6c33eaa6ff615c8efe32daf770fde54a5f918cd2a7287dd1",
+      "metadata.json": "c7d42def4eb75cb3558ec03053fc53ab319a92d38ba98e25a6bc7ea7552d772b"
+    }
+  },
+  "consumer": "psa/tests/civanlar_reference.rs",
+  "native_nodes_per_case": 51,
+  "native_line_phase_terminals_per_case": 114,
+  "native_controls_per_case": 16,
+  "native_case_count": 2,
+  "normalized_error_limit": 0.001,
+  "strict_check": {
+    "exit_code": 0,
+    "log": "civanlar-check.log"
+  },
+  "publish": {
+    "exit_code": 0,
+    "log": "civanlar-publish.log"
+  },
+  "runs": [
+    {
+      "exit_code": 0,
+      "log": "civanlar-original.log",
+      "label": "original",
+      "parquet_sha256": {
+        "voltage.parquet": "10f170fbbf4fc91fcbc097d606564709217bfb5ea1f60b22151aa1a8ee0f54cf"
+      }
+    },
+    {
+      "exit_code": 0,
+      "log": "civanlar-relocated.log",
+      "label": "relocated",
+      "parquet_sha256": {
+        "voltage.parquet": "10f170fbbf4fc91fcbc097d606564709217bfb5ea1f60b22151aa1a8ee0f54cf"
+      }
+    }
+  ],
+  "parquet_byte_identical": true,
+  "cli_native_voltage_error": 6.744196716107205e-07,
+  "cli_voltage_rows": 51,
+  "native_comparisons": [
+    {
+      "case": 0,
+      "caller_snapshot": false,
+      "voltage": 6.744196716107205e-07,
+      "source_power": 6.937319225342636e-06,
+      "loss": 2.0341984561289163e-05,
+      "line_current": 1.5701918418197448e-05,
+      "line_power": 0.0001716206079292706
+    },
+    {
+      "case": 1,
+      "caller_snapshot": false,
+      "voltage": 6.094086568812066e-07,
+      "source_power": 1.3435119796170077e-05,
+      "loss": 2.9222296941413114e-05,
+      "line_current": 3.0102085460222596e-05,
+      "line_power": 2.9869770396763803e-05
+    },
+    {
+      "case": 0,
+      "caller_snapshot": true,
+      "voltage": 6.744196716107205e-07,
+      "source_power": 6.937319225342636e-06,
+      "loss": 2.0341984561289163e-05,
+      "line_current": 1.5701918418197448e-05,
+      "line_power": 0.0001716206079292706
+    }
+  ],
+  "verification": {
+    "psa_tests": {
+      "total_passed": 668,
+      "dss_import": 615,
+      "civanlar_reference": 1,
+      "snapshot_execution_model": 3,
+      "wattvar_singleton_reference": 2,
+      "swtcontrol_power_flow": 4,
+      "reference_manifest": 43
+    },
+    "cli_tests_passed": 112,
+    "mems_projector_integration_passed": 1,
+    "catalog_tests_passed": 98,
+    "bundle_projection_audit": {
+      "enabled": 207,
+      "disabled": 0
+    },
+    "catalog": {
+      "dsa_functions": 33,
+      "study_facades": 20,
+      "projected_bundles": 207,
+      "completeness_diagnostics": 0
+    },
+    "independent_review": {
+      "critical": 0,
+      "important": 0
+    },
+    "zjudss_live_service_validated": false
+  },
+  "verification_log_sha256": {
+    "civanlar-regression.log": "960a3655498d80e1fe21a1a7c3e07b97505580c4cbaf4b821a025c8fa53cb5a6",
+    "swtcontrol-regression.log": "544844608fd53d860d4ada8906b6fd832ec9067005d0225668ad6a5a4f03dc38",
+    "reference-final.log": "ff605e3ef3a1b3e46bfb25cac872fe0e643a67d5cc600b65228dfbd211ca7dc7",
+    "cli-regression-final.log": "b2d4ba6fd6668ca6e9c8052381450fb7ec36bb17c13f7abf595690ae66c82cd0",
+    "projector-integration.log": "82b197cc68f6cb330c3d54b1ff0e4d305ef4d373e941bd390f8d7d161f982928",
+    "civanlar-bundle-audit.log": "4c902fc92838e3480f1cfbad3474ad8e4b5882caaec8efc4b87afd0ee9da8d37",
+    "catalog-final.log": "72dd9549bb67f05abc5f893a074b5050be99e0ab710a64e0bff20c40468d5590",
+    "catalog-tests-final.log": "2f9e7eaeb699f7cfe19c05447ca203eb9740d5867fdd65c804083a2819efa2fe",
+    "civanlar-cli-build.log": "0aa5b7a438485a2a42d5b3cf241dfa7e740c495e9d997aafd6900a5dbc6698ed",
+    "civanlar-check.log": "fa1f4596e9c32dda1de79e3de929148899b7cee09d55a883078071dfccde347f",
+    "civanlar-publish.log": "afbacffaba3eb2a427cddbab2b1d0e719faea3e208c7e23dc7be77d6c8b7be36",
+    "civanlar-original.log": "262d170aa68c8567fa30c4d9aabfbd4eae4e6f84de795d6f66d69e9ada0622d7",
+    "civanlar-relocated.log": "262d170aa68c8567fa30c4d9aabfbd4eae4e6f84de795d6f66d69e9ada0622d7"
+  }
+}

@@ -1,0 +1,3 @@
+// 受管任务使用调用方提供的输入表。
+selected_para = with_columns(alias(newton, algorithm), para);
+result_voltage = ds_newton_raphson_pf(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, selected_para);
