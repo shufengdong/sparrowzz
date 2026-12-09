@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/CIM/IEEE13_CDPSM.dss",
+    "root": "dss",
+    "tree_sha256": "550141e0ae234d1b1be20f07b65db0920140ebcb30adf39f19de3b8c76f08949"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_execution",
+    "projector": "project_dss_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/CIM/IEEE13NodeExtra_BusXY.csv",
+      "role": "data-asset",
+      "sha256": "d4c2b7d597a8b32c6868cd1cf9f1facc4e51ec86fa22220617f7c7a4e4081af2"
+    },
+    {
+      "path": "dss/Examples/CIM/IEEE13_CDPSM.dss",
+      "role": "dss-entry",
+      "sha256": "1e1028b1f61df352ae44a721498a7e873e6c2872c50af7f25b3c0cff94910287"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "e70b5c1698d7583f63dce2297d0e5b51e299b30bb36651b79e8d60c41b5b1852"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ]
+}

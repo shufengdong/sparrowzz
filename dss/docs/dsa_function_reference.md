@@ -44,7 +44,7 @@ DataFrame 研究门面的参数分类与 schema 映射以
 目录驱动 Agent、ZJUDSS、参数卡和受管投影仍须服从实际加载的 catalog。消费端本轮同步了
 目录 fixture、参数归一化、通用 QSTS 策略绑定与冻结/轨迹处理、固定门面参数隐藏及 Agent v5 知识资源。
 运行中的旧 snapshot 不热更新；使用匹配 binary 和资源树重启服务后才会加载新合同，既有运行保留冻结身份。
-机器目录验证结果为 33 个 DSA 函数、20 个门面、202 个 bundle、0 个完整性诊断，96 项 Python 测试通过；
+机器目录验证结果为33个 DSA 函数、20个门面、205个 bundle、0个完整性诊断，96项 Python 测试通过；
 这不替代新 binary/snapshot 的服务启动、真实方法和发布验收。
 
 AOE 自定义控制策略通过 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
@@ -289,12 +289,18 @@ voltage = ds_dss_execution_plan("run.dss", "bus_phase");
 入口根据字符串自动识别本地路径、`file:` URI 或 HTTPS URL，并按顺序执行一个或多个
 `Solve`，在 epoch 之间延续 PSA 已声明的 Storage、控制、保护、计量和
 设备状态。第二个参数可省略、传一张 `para` 表，或直接传一个逗号分隔的结果字符串。
-省略时默认返回 `bus_voltage`；字符串形式直接选择结果且不改变求解参数。`para.result`
+省略时默认返回 `bus_phase`；字符串形式直接选择结果且不改变求解参数。`para.result`
 接受上面的全部 QSTS 结果，并额外接受
 `diagnostics` 和 `events`。逐 epoch 结果带 `epoch_index`、`solve_event_sequence`；
 `execution_trace` 是覆盖全部 `Solve` 的全局轨迹，也支持 fault-aware 执行计划。
 计划入口的诊断表也带 epoch 标识；全局事件表把每条事件映射到对应 epoch，最后一个
 `Solve` 之后尚未执行的 trailing events 的 epoch 列为空。
+
+初始 `Open/Close` 后可继续声明无关对象和求解设置，只有实际 `Solve` 形成运行屏障。
+目标必须先声明；动作后再改写同一目标的布局、Like等非 enabled 定义仍返回
+`PSA.DSS.EXECUTION.STATE_REPLAY_ORDER_UNREPRESENTABLE`。执行计划按源位置处理启停与后写
+enabled覆盖；单 `import_dss_execution` profile 仍拒绝独立 Enable/Disable 生命周期。
+这些规则不扩展 Dynamic/Dynamics 的命令准入范围，详见[兼容矩阵](opendss_compatibility_matrix.md)。
 
 `para.solver` 接受 `normal`、`radial` 或 `newton`（ASCII 大小写不敏感、不去除首尾空白，字段存在时要求
 恰好一行、字符串且非 null）。`normal` 固定 Normal，`radial` 固定辐射状前推回代；若同时

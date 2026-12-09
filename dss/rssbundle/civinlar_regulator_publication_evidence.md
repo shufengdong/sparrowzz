@@ -57,6 +57,9 @@ OpenDSSDirect.py 0.9.4 / DSS C-API 0.14.5 直接执行未修改的官方入口�
 
 ## 同批 CIM 候选的边界
 
+2026-12-09 后续复核：下文保留当时的失败记录。当前 CIM 已通过完整两阶段原生数值门禁并发布，
+最新结论见 [`cim_ieee13_publication_evidence.md`](cim_ieee13_publication_evidence.md)。
+
 同批检查的 `Examples/CIM/IEEE13_CDPSM.dss` 已不再被两相 Storage 相数诊断拦截。导入器现在只对
 GFL/PQ 两相 Wye Storage 开放，并以单元测试锁定两相 Delta 仍失败关闭；普通馈线上的两相 Wye
 Storage 默认调度在 Radial 和 Newton 都通过。

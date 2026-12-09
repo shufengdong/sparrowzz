@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/IEEETestCases/LVTestCaseNorthAmerican/SecPar.dss
+// dss2rss.source-tree-sha256=70f0bec6b51ef9827dbc03e1eaf48fa77e39ca6130957e9dad01f4711c0259d0
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/IEEETestCases/LVTestCaseNorthAmerican/SecPar.dss", para);

@@ -12,7 +12,7 @@ PSA 数值能力和参考证据，只是尚未由 `tensoreval --dss-to-rss` 正�
   公共依赖和其他非独立文件不纳入本报告的数量或结论。
 - 命令：`tensoreval --dss-to-rss --check --source-root <Version8/Distrib> <entry>`。
 - 基线结果：10 个入口转换并自执行成功，249 个独立入口转换失败。
-- 当前结果：202 个入口已经发布 bundle，68 个独立入口尚未发布；`conversion_report.csv`
+- 当前结果：205个入口已经发布bundle，65个独立入口尚未发布；`conversion_report.csv`
   的 `status` 已同步当前发布状态。2,900 步 P174、8-epoch AutoHLT、8,760 点 Ckt7 与两快照
   GFMSnap-B 均已完成
   严格检查、官方路径 bundle 生成、搬移后独立自执行和锁定 OpenDSS 数值比较。
@@ -20,6 +20,21 @@ PSA 数值能力和参考证据，只是尚未由 `tensoreval --dss-to-rss` 正�
   副本中只修正引用位置或行尾注释，再次执行以取得第二层诊断。
 - 能力覆盖必须至少有 PSA 运行时 consumer 和测试；“参考覆盖”还要求锁定 OpenDSS 输出
   或官方入口的等价投影证据。只有存在同类 API，不算案例已覆盖。
+
+## 2026-12-09 按序对标更新
+
+未修改官方源的CIM IEEE13、北美低压网Master／SecPar均已发布，目录为205/65/578。
+CIM两阶段各覆盖57个原生节点；低压网各覆盖1170节点及420个变压器物理相端口，
+均完成独立数值和原位／改名搬移门禁。证据见[CIM记录](cim_ieee13_publication_evidence.md)与
+[低压网记录](lv_north_american_publication_evidence.md)。
+
+本轮修复初始开关后的无关声明排序及无单位纯序分量LineCode的有效快照关联；同目标布局／Like
+后写、矩阵／复制／几何等未准入组合继续走既有适配器或明确拒绝。IEEE9500原生仍不收敛且
+PSA有111条导线载流量／几何诊断；四个DOC入口停在Relay BatchEdit准入，不计入新增bundle。
+逐项机器记录见[首轮与修复后证据](remaining_ordered_parity_2026-12-09.json)。
+
+下文按日期保留各轮历史结果；2026-11-12的CIM未发布结论已由本节更新，不能用历史首诊断
+替代当前状态。最新完整清单以[README](README.md)和`conversion_report.csv`为准。
 
 ## 优先接入的 12 个入口及定向复测
 

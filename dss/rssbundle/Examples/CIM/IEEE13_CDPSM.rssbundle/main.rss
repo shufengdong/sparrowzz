@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/CIM/IEEE13_CDPSM.dss
+// dss2rss.source-tree-sha256=550141e0ae234d1b1be20f07b65db0920140ebcb30adf39f19de3b8c76f08949
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Examples/CIM/IEEE13_CDPSM.dss", para);

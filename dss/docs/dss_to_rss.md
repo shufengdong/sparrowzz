@@ -203,6 +203,12 @@ bundle 则复制这些文件，并在解析或执行 RSS 前强制验证清单�
 
 ## 3. 失败诊断
 
+普通 Snapshot/QSTS 执行计划允许 `New→Open/Close→New` 的初始化交错，前提是动作目标已经声明，
+后续声明不改写该目标。`Solve` 才形成运行屏障；同目标的布局、Like等非 enabled 后写仍以
+`PSA.DSS.EXECUTION.STATE_REPLAY_ORDER_UNREPRESENTABLE` 拒绝。执行计划按源位置处理
+Enable/Disable及enabled覆盖，单 execution profile 和 Dynamic adapter 的既有拒绝边界不变。
+这些规则不是忽略命令的开关，也不能用删除故障／控制语句替代严格转换。
+
 失败输出包含全部可获得的稳定诊断码、源文件/行号或对象名以及原因。例如原始 IEEE13
 案例的 `RegControl` 调压语义若不能由当前 PSA Snapshot 路径执行，转换器会报告：
 
@@ -253,11 +259,18 @@ DSS import produced findings that can change OpenDSS results
 基线重扫结果是：10 个官方原始入口通过严格检查、生成 bundle 并完成构建期自执行；589 个文件
 是没有独立研究命令的模型或公共依赖片段；另有 249 个独立入口因当时未映射的生命周期、对象
 属性、路径、执行顺序或求解问题失败，没有文件超时。后续只在这 249 个独立入口中做定向改造，
-当前实时 catalog 已有 176 个入口通过并发布，另有 93 个独立入口尚未发布。新增入口包括 Snapshot/QSTS、
+截至2026-12-09，实时 catalog 已有205个入口通过并发布，另有65个独立入口尚未发布，
+578个文件为模型或公共依赖片段；当前独立入口分母为270。新增入口包括 Snapshot/QSTS、
 FaultStudy、HarmonicT、固定步长 Dynamic，以及 `Examples/FreqScan/Run_Scan.dss` 的 188 点
 非整数频率扫描；不包含对官方文件的删改或静态化包装。Dynamic 入口
 `Examples/InductionMachine/Run.dss` 已完成 Snapshot 初始化、5,000 步连续执行、共享目标保护动作、
 调压器终态和便携 bundle 自执行门禁；完整证据见实时清单。
+
+本轮新增 CIM IEEE13 两阶段及北美低压网 Master／SecPar，bundle均显式冻结
+`solver=newton, algorithm=newton, line_model=exact`，完成独立原生数值与原位／改名搬移验证。
+只写旧路由 `solver=newton` 不保证实际算法为完整Newton。边界和证据见
+[CIM记录](../rssbundle/cim_ieee13_publication_evidence.md)与
+[低压网记录](../rssbundle/lv_north_american_publication_evidence.md)。
 
 纯模型 `IEEE123Master.dss` 另用 `--study snapshot` 完成定向检查和 bundle 自执行，但因原文件
 没有研究命令，不计入无 `--study` 扫描的 10 个可运行入口。实时清单、全部剩余诊断和 IEEE8500

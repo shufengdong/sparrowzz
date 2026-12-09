@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 202 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新补齐三个 IEEE123 GFM Dynamic bundle |
-| 当前尚未发布的独立入口 | 68 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
+| 已转换并发布 bundle | 205 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入 CIM IEEE13 及北美低压网 Master／SecPar |
+| 当前尚未发布的独立入口 | 65 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-202 个成功入口按官方发行树的相对路径保存在本目录；所有 execution-plan bundle 统一由
+205 个成功入口按官方发行树的相对路径保存在本目录；所有 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解器固定在 `inputs/para.parquet` 的 `solver=radial|newton`，调用方只有显式提供新的 `para`
 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,13 +31,28 @@
 单 study `.rssbundle` 使用 schema v2，NEV
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 202 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0；本轮新增的 Stevenson
-和 P174 路径型 manifest 已单独检查并由现成 release 完成搬移执行，但按用户要求没有重新编译测试版
-`tensoreval`，因此没有重跑全 bundle 投影单测。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 202 个发布入口；
-其余 68 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
+原子发布前完成一次自执行。当前完整 catalog 审计确认 205 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。2026-12-09 使用最新代码重建 Release 测试程序，
+完整运行时投影审计确认 `enabled=205, disabled=0`。本轮三个新增 bundle 均完成原位置
+和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 205 个发布入口；
+其余 65 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-09 新增未修改的 `Examples/CIM/IEEE13_CDPSM.dss`，固定 Newton 与精确线路模型。
+两个原生 Snapshot 各比较全部 57 个节点（包含通过绕组电流恢复的非零中性点）、
+24 个绕组相端口、源功率、损耗和控制／储能终态，最大归一化复电压误差为 `5.12e-4`。
+原位与改名搬移结果逐字节一致。边界和可复核证据见
+[`cim_ieee13_publication_evidence.md`](cim_ieee13_publication_evidence.md)。
+
+同日继续发布北美低压网 `Master.dss` 与 `SecPar.dss`，各比较全部 1170 个原生节点及
+70 台变压器的 420 个物理相端口 V/I/PQ，源功率和损耗均通过固定 `1e-3` 门禁。
+两个 bundle 均冻结显式 Newton 与精确线路模型，原位和改名搬移结果逐字节一致。
+详见 [`lv_north_american_publication_evidence.md`](lv_north_american_publication_evidence.md)。
+
+同日按序检查北美低压网、IEEE9500 和四个 DOCTechNote 入口的首轮证据见
+[`remaining_ordered_parity_2026-12-09.json`](remaining_ordered_parity_2026-12-09.json)。
+未通过的入口继续保留 unsupported；IEEE9500 原始脚本在固定原生版本中也未收敛。
 
 本批新增 `Run_IEEE123Bus_GFMDaily` 和 `Run_IEEE123Bus_GFMWholeDaily` 两个 schema-v2
 bundle。两者均保留官方 25 次求解，分别输出 31/49 条 typed `island_status`；当前状态分布为
@@ -1628,7 +1643,7 @@ catalog 当前为 190 `converted`、80 `unsupported`、578 `not_standalone_entry
    决定 Warning 放行、Error 阻断，不再解析诊断码或英文 message。
 5. **部分完成：保留 Source 图和声明目录。** 未删改的纯模型直接沿用原始 `Source`；execution epoch
    会重新附加坐标文件和已识别的数据资产。跨目录 `../` 和 LoadShape 的文本/Sng/Dbl 资产已进入
-   同一来源与 bundle 合同；其余 90 个尚未发布入口仍须逐项验证其他对象和执行语义。
+   同一来源与 bundle 合同；其余 65 个尚未发布入口仍须逐项验证其他对象和执行语义。
 6. **已完成分类层改造：让 PSA 判断连续执行是否可表达。** Snapshot+Daily/Duty 不再被分类器统一
    拒绝；具体状态转换仍由 execution plan fail closed。
 7. **部分完成：为非电气副作用定义显式策略。** `BusCoords/LatLongCoords` 已保留资产并产生稳定
@@ -1651,43 +1666,42 @@ catalog 当前为 190 `converted`、80 `unsupported`、578 `not_standalone_entry
 
 后续回归门禁应直接使用上述已识别官方入口，并把验证分成三层：转换和 bundle 自执行、PSA 与
 OpenDSS 的 V/I/P/Q/loss/control 数值比较、被省略副作用的 manifest 精确比较。每修复一个首要阻断都要
-重扫当前 74 个尚未发布入口，因为当前报告只保证首个稳定诊断，不能据此推断该文件后面没有第二个缺口。
+复测当前 65 个尚未发布入口，因为当前报告只保证首个稳定诊断，不能据此推断该文件后面没有第二个缺口。
 
 ## 主要原因
 
-`primary_diagnostic` 是当前 import profile 下阻断转换的第一条诊断；同一诊断码在其他 profile
-中可能只是 Warning。`all_diagnostic_codes` 保留该文件本次失败返回的完整诊断集合。
+`primary_diagnostic` 是报告所保存的首个阻断。本轮七个后续入口已按排序修复后的严格检查更新；
+其余入口沿用此前的首诊断，均不能据此推断后面没有其他缺口。`all_diagnostic_codes` 保存该次检查的诊断集合。
 
 | 数量 | 分类 | 诊断码 | 原因 |
 |---:|---|---|---|
-| 12 | `unsupported` | `TENSOREVAL.DSS.CLASSIFY.NATIVE_LIFECYCLE_UNSUPPORTED` | 保存的完整检查请求 Dynamic、Direct 等尚未完成入口合同的生命周期；IEEE123 GFL Daily 已发布，Direct 仍未支持。 |
-| 5 | `unsupported` | `READ.DSS.RETAINED_SOURCE_ONLY` | 属性只保留在源信息中，当前计算合同不会消费。 |
 | 9 | `unsupported` | `PSA.DSS.EXECUTION.INCLUDE_LOAD_FAILED` | 展开后的 include 在 execution epoch 中无法便携重建。 |
-| 4 | `unsupported` | `PSA.DSS.NODE.PHASE_LABEL_UNSUPPORTED` | 节点/相导体编号超出当前网络表约束。 |
-| 3 | `unsupported` | `PSA.DSS.LINE.GEOMETRY_INVALID` | LineGeometry 引用或导体位置不能形成有效线路参数。 |
-| 6 | `unsupported` | `PSA.DSS.EXECUTION.ORDER_UNREPRESENTABLE` | 首次 Solve 后新增网络对象，不能降为一个不可变 NetworkTables epoch；含 5 个 DOCTechNote 入口。 |
+| 9 | `unsupported` | `TENSOREVAL.DSS.CLASSIFY.NATIVE_LIFECYCLE_UNSUPPORTED` | 记录的完整入口请求尚未完成适配的生命周期；不从其他同名或初始化案例外推。 |
 | 6 | `unsupported` | `READ.IO.OPEN` | 官方快照引用的数据文件确实缺失。 |
 | 5 | `unsupported` | `PSA.DSS.SET.UNSUPPORTED` | PSA execution plan 不支持该 Set 选项。 |
-| 2 | `unsupported` | `READ.DSS.VALUE_UNSUPPORTED` | 对象值或控制行为被识别，但当前计算合同不能保持。 |
-| 4 | `unsupported` | `TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED` | 模型可导入，但所选求解器不支持该拓扑、后端不可用或未收敛。 |
-| 3 | `unsupported` | `PSA.DSS.LINECODE.RELIABILITY_RETAINED` | LineCode 可靠性字段尚未进入所选计算合同。 |
-| 2 | `unsupported` | `TENSOREVAL.DSS.TRANSLATE.SET_UNSUPPORTED` | `Set` 选项尚无可验证的 RSS 执行语义。 |
-| 3 | `unsupported` | `TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED` | 运行命令尚无可验证的 RSS 映射。 |
+| 4 | `unsupported` | `PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED` | 本轮四个 DOC 入口的 Relay BatchEdit 无已准入的执行映射。 |
+| 4 | `unsupported` | `PSA.DSS.LINE.GEOMETRY_INVALID` | 引用导线参数或几何无法形成当前合同下的有效线路；IEEE9500 含非正载流量。 |
+| 4 | `unsupported` | `PSA.DSS.NODE.PHASE_LABEL_UNSUPPORTED` | 节点/相导体编号超出当前网络表约束。 |
+| 3 | `unsupported` | `READ.DSS.RETAINED_SOURCE_ONLY` | 属性只保留在源信息中，当前计算合同不会消费。 |
+| 3 | `unsupported` | `TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED` | 模型可导入，但所选求解器不支持该拓扑、后端不可用或未收敛。 |
 | 2 | `unsupported` | `PSA.DSS.GENERATOR.MODEL3.EXECUTION_UNSUPPORTED` | Generator Model 3 尚无 execution plan 等价运行语义。 |
-| 2 | `unsupported` | `READ.DSS.PROPERTY_UNKNOWN` | 包含导入器未知的对象属性。 |
 | 2 | `unsupported` | `PSA.DSS.OBJECT.UNSUPPORTED` | 使用了当前 importer 未覆盖的 DSS 对象。 |
-| 1 | `unsupported` | `PSA.DSS.REGCONTROL.PROPERTY_UNSUPPORTED` | RegControl 属性尚无 transformer/control 表语义。 |
+| 2 | `unsupported` | `READ.DSS.PROPERTY_UNKNOWN` | 包含导入器未知的对象属性。 |
+| 2 | `unsupported` | `READ.DSS.VALUE_UNSUPPORTED` | 对象值或控制行为被识别，但当前计算合同不能保持。 |
+| 2 | `unsupported` | `TENSOREVAL.DSS.TRANSLATE.SET_UNSUPPORTED` | `Set` 选项尚无可验证的 RSS 执行语义。 |
+| 1 | `unsupported` | `PSA.DSS.EXECUTION.ORDER_UNREPRESENTABLE` | 对象／设置的执行时序尚不能由当前入口合同表达。 |
+| 1 | `unsupported` | `PSA.DSS.GENERATOR.USER_MODEL_UNSUPPORTED` | Generator 用户模型依赖外部实现，PSA 无法无损执行。 |
 | 1 | `unsupported` | `PSA.DSS.LOADSHAPE.ACTION_ORDER_UNSUPPORTED` | `Action=Normalize` 后继续修改曲线，最终向量不能重建原命令顺序。 |
 | 1 | `unsupported` | `PSA.DSS.PROPERTY.SEMANTIC_UNREPRESENTABLE` | Storage-target InvControl 不能由当前 PVSystem-only typed runtime 无损表达。 |
-| 1 | `unsupported` | `PSA.DSS.STORAGE.PROPERTY_UNSUPPORTED` | Storage `AmpLimit` 尚无当前运行时映射。 |
-| 1 | `unsupported` | `TENSOREVAL.DSS.TRANSLATE.POST_SOLVE_MUTATION` | 独立入口在首次 Solve 后修改模型，尚无 execution-plan 映射。 |
+| 1 | `unsupported` | `PSA.DSS.REGCONTROL.PROPERTY_UNSUPPORTED` | RegControl 属性尚无 transformer/control 表语义。 |
 | 1 | `unsupported` | `READINESS.SOURCE.DEFAULTED` | 关键源参数需要默认值，严格 profile 不能证明等价。 |
-| 1 | `unsupported` | `PSA.DSS.GENERATOR.USER_MODEL_UNSUPPORTED` | Generator 用户模型依赖外部实现，PSA 无法无损执行。 |
+| 1 | `unsupported` | `TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED` | 运行命令尚无可验证的 RSS 映射。 |
+| 1 | `unsupported` | `TENSOREVAL.DSS.TRANSLATE.POST_SOLVE_MUTATION` | 独立入口在首次 Solve 后修改模型，尚无 execution-plan 映射。 |
 
 ## 逐文件结果
 
 [`conversion_report.csv`](conversion_report.csv) 包含官方树中 848 个 `.dss` 文件的分类结果；
-IEEE123 GFM Dynamic 提升后的当前状态为 202 个 `converted`、68 个 `unsupported` 和
+CIM 与北美低压网提升后的当前状态为 205 个 `converted`、65 个 `unsupported` 和
 578 个 `not_standalone_entry`：
 
 - `source_path`：相对于官方 `Version8/Distrib` 的路径；

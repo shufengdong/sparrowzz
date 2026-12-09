@@ -327,7 +327,7 @@ DataFrame，便于查看和修改每张输入表。
 逐时点或逐谐波与 OpenDSS 复电压基准比较，最大允许相对误差为 `1e-3`。
 
 官方 OpenDSS 发行文件的便携转换结果集中在 [`rssbundle`](rssbundle/README.md)，
-其中列出 202 个已发布入口、基线未支持文件的原因和与 OpenDSS 的数值对照。官方
+其中列出 205 个已发布入口、尚未支持文件的原因和与 OpenDSS 的数值对照。官方
 `Examples/FreqScan/Run_Scan.dss` 已转换为可搬移 bundle，完整重放 188 个非整数频点并以
 564 行 Monitor 数据与 OpenDSS 逐点比较。
 针对 249 个独立入口中后续 8 个候选的定向分析见
@@ -338,9 +338,14 @@ YYD 完整入口仍需要跨研究 Direct 专用合同。InductionMachine 可进
 Dynamic/Dynamics V12 adapter，但仍须通过该入口的保护、Monitor 和数值门禁，不能只按语法成功计入。
 `Examples/DistanceRelays` 的 4 个固定步长 Distance/TD21 入口已经完成上述门禁并发布 bundle。
 
-截至 2026-11-26，实时 catalog 为 202 个已发布入口、68 个尚未发布的独立入口和 578 个模型片段；
-独立入口分母为 270。最新发布与审计证据见
-[`rssbundle/gfm_fifteen_final_audit_completion.md`](rssbundle/gfm_fifteen_final_audit_completion.md)。
+截至 2026-12-09，实时 catalog 为 205 个已发布入口、65 个尚未发布的独立入口和 578 个模型片段；
+独立入口分母为 270。本轮新增 CIM IEEE13 两阶段及北美低压网 Master／SecPar，均固定完整 Newton
+和精确线路模型，通过独立原生数值门禁及原位／改名搬移验证。CIM 各阶段覆盖57个原生节点；
+低压网每例覆盖1170个节点及420个变压器物理相端口。证据见
+[CIM 发布记录](rssbundle/cim_ieee13_publication_evidence.md)和
+[北美低压网发布记录](rssbundle/lv_north_american_publication_evidence.md)。
+全目录运行时投影审计为205启用、0禁用；此前十五个GFM案例的独立历史证据继续见
+[`gfm_fifteen_final_audit_completion.md`](rssbundle/gfm_fifteen_final_audit_completion.md)。
 
 ## 运行
 

@@ -47,8 +47,12 @@ Ckt5 官方脚本在完成最终 Solve 后请求不存在的 `ckt5mon` 导出，
 
 `conversion_report.csv` 只把上述五个既有独立入口从 `unsupported` 改为 `converted`。
 目录从 161/108/579 更新为 166 `converted`、103 `unsupported`、579
-`not_standalone_entry`；独立入口分母保持 269。两个原拟选的 LVTestCaseNorthAmerican 脚本因包含
-数百个跨场景清空、重建和求解顺序转换而未发布，未用路径白名单或静默删命令绕过。
+`not_standalone_entry`；独立入口分母保持269。两个原拟选的LVTestCaseNorthAmerican脚本当时因
+有序导入限制未发布，未用路径白名单或静默删命令绕过。
+
+2026-12-09复核更正：两个原始入口各有一个Solve，旧记录对“数百个跨场景清空、重建”的
+解释不成立。初始开关排序及LineCode有效快照关联修复后，两例已完成独立原生数值及搬移验证并
+发布，见[低压网发布记录](lv_north_american_publication_evidence.md)。本页其余内容保留原五例的历史证据。
 
 ## 最终回归
 

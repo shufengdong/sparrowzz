@@ -171,6 +171,18 @@ RSS 图按变量依赖求值。裸标识符在表达式参数中常被翻译为�
 
 `import_dss_url` 只获取一个远程 source，不能假定它拥有本地目录中的 Redirect 文件树。
 
+2026-12-09 开关排序与快照修复后的排查边界：
+
+- `PSA.DSS.EXECUTION.STATE_REPLAY_ORDER_UNREPRESENTABLE`：动作后改写同目标的布局或Like等定义，
+  当前不能无损重放。初始动作后声明无关对象已支持，不能再把所有后继New/Set都归为不支持。
+- `PSA.DSS.LINE.SWITCH_IMPEDANCE_INVALID`：先检查引用及参数；仅由开关引用、无单位的纯序分量
+  LineCode 已保留赋值时快照。矩阵、显式Code单位、复制或几何历史不能套用该保留规则，
+  也不能用最终raw值替换历史快照来消除诊断。
+- IEEE9500 的当前 `PSA.DSS.LINE.GEOMETRY_INVALID` 包含非正导线载流量；完整官方入口在固定
+  原生版本中也达到1000次迭代且产生NaN，不能将其结果当作有效参考。
+- 四个DOCTechNote入口首先被Relay BatchEdit准入检查拒绝；不能删除debugtrace或保护／计量命令
+  后声称完整入口通过。详见[逐入口证据](../rssbundle/remaining_ordered_parity_2026-12-09.json)。
+
 ## 7. 求解和数值差异
 
 ### 不收敛

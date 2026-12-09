@@ -7,3 +7,5 @@
 *.txt -text whitespace=-trailing-space
 *.Txt -text whitespace=-trailing-space
 *.TXT -text whitespace=-trailing-space
+# 官方CIM坐标资产保留原始末尾空行，避免改变manifest锁定的字节。
+Examples/CIM/IEEE13_CDPSM.rssbundle/dss/Examples/CIM/IEEE13NodeExtra_BusXY.csv -text whitespace=cr-at-eol,-blank-at-eof

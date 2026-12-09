@@ -1,0 +1,82 @@
+{
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "source_path": "Examples/CIM/IEEE13_CDPSM.dss",
+  "binary_sha256": "f405174555dea4dc7eb02c9ddb8e268f80f38b48b9ad04ede0355db3741e35ce",
+  "manifest_sha256": "a90987d61b1d964934563e80e11166e67df21f3fe972cdc3e021298916ee5984",
+  "files": [
+    {
+      "path": "dss/Examples/CIM/IEEE13NodeExtra_BusXY.csv",
+      "role": "data-asset",
+      "sha256": "d4c2b7d597a8b32c6868cd1cf9f1facc4e51ec86fa22220617f7c7a4e4081af2"
+    },
+    {
+      "path": "dss/Examples/CIM/IEEE13_CDPSM.dss",
+      "role": "dss-entry",
+      "sha256": "1e1028b1f61df352ae44a721498a7e873e6c2872c50af7f25b3c0cff94910287"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "e70b5c1698d7583f63dce2297d0e5b51e299b30bb36651b79e8d60c41b5b1852"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    },
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ],
+  "solver": "newton",
+  "line_model": "exact",
+  "native_reference_metadata_sha256": "bc3ab01e6a55c107594c4ebac5b1d4b54d5fe95a0a12b20c53e2221d1819e0d7",
+  "native_epochs": 2,
+  "native_nodes_per_epoch": 57,
+  "public_phase_nodes_per_epoch": 56,
+  "normalized_voltage_error_by_epoch": [
+    0.000511593844693354,
+    0.00048180886116797186
+  ],
+  "normalized_source_error_by_epoch": [
+    1.1412030891106444e-05,
+    1.334535930498842e-05
+  ],
+  "normalized_loss_error_by_epoch": [
+    1.623173500707649e-06,
+    6.875844052298039e-05
+  ],
+  "normalized_error_limit": 0.001,
+  "original_and_relocated_exit_codes": [
+    0,
+    0
+  ],
+  "parquet_byte_identical": true,
+  "parquet_sha256": {
+    "voltage.parquet": "958991d6f33916d2253e29c463396979d2893e86f41e7cfd7968f68e4475a711"
+  },
+  "initial_switch_fix_verification": {
+    "binary_sha256": "75e7229e5daa891a27d91bab1377f28bfa2e6641dec512776615db355b755267",
+    "original_and_relocated_exit_codes": [
+      0,
+      0
+    ],
+    "parquet_sha256": {
+      "voltage.parquet": "958991d6f33916d2253e29c463396979d2893e86f41e7cfd7968f68e4475a711"
+    }
+  },
+  "final_verification": {
+    "binary_sha256": "15482c7e1107ddff1093e81599fca64d966d81b217fb1ceba20c9207def98e7d",
+    "original_and_relocated_exit_codes": [
+      0,
+      0
+    ],
+    "parquet_sha256": {
+      "voltage.parquet": "958991d6f33916d2253e29c463396979d2893e86f41e7cfd7968f68e4475a711"
+    }
+  }
+}

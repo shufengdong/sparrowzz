@@ -75,8 +75,15 @@ fault/trace 条件合同仍有[已知差异](catalog/README.md#aoe-策略合同�
 
 ## 已验证案例
 
+截至2026-12-09，官方源树发布清单为205个 bundle、65个未支持独立入口及578个模型片段，
+全目录运行时投影审计为205启用、0禁用。最新三例固定完整Newton和精确线路模型，均通过
+独立原生数值及改名搬移验证；详细数量、边界和哈希见[发布清单](../rssbundle/README.md)。
+
 | 案例 | 分析 | 主要输出 | 验证 |
 |---|---|---|---|
+| [CIM IEEE13](../rssbundle/Examples/CIM/IEEE13_CDPSM.rssbundle) | 两阶段Snapshot | 最终`bus_phase` | 各阶段57个原生节点、24个绕组相端口及控制／储能；非零中性点由消费者恢复 |
+| [北美低压网 Master](../rssbundle/IEEETestCases/LVTestCaseNorthAmerican/Master.rssbundle) | Snapshot | `bus_phase` | 1170节点、420变压器物理相端口V/I/PQ、源功率及损耗 |
+| [北美低压网 SecPar](../rssbundle/IEEETestCases/LVTestCaseNorthAmerican/SecPar.rssbundle) | Snapshot | `bus_phase` | 1170节点、420变压器物理相端口V/I/PQ、源功率及损耗 |
 | [`../bmopf_4bus_power_flow.rss`](../bmopf_4bus_power_flow.rss) | BMOPF 4Bus Radial 静态潮流 | `bus_phase` | OpenDSS 复电压 |
 | [`../bmopf_ieee13_power_flow.rss`](../bmopf_ieee13_power_flow.rss) | BMOPF IEEE13 Radial 静态潮流 | `bus_phase` | OpenDSS 复电压 |
 | [`../bmopf_ieee34_power_flow.rss`](../bmopf_ieee34_power_flow.rss) | BMOPF IEEE34 Radial 静态潮流 | `bus_phase` | OpenDSS 复电压 |

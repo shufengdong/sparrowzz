@@ -129,10 +129,15 @@ bundle manifest schema v2 的 `projection` 包含 `source_function`、`profile`�
 结果卡使用 manifest 的 `results[].target` 写入 profile 声明的 selector；最终输出资源名使用
 `results[].binding`。宿主禁止把 `source.entry` 或 `source.root` 传给受管脚本。
 
-当前 202 个发布案例均为 `enabled`：171 个 execution plan（136 个 radial、35 个 Newton）、
-10 个 dynamic、9 个 static radial、7 个 study sequence、4 个 Newton static 和 1 个 fault；
+当前205个发布案例均为 `enabled`：173个 execution plan（137个辐射状路由、36个矩阵路由）、
+10个 dynamic、9个 static radial、7个 study sequence、4个 Newton static 和2个 fault；
 harmonic profile 当前没有发布案例。AutoAdd/RelCalc 的新 bundle
 会发布 `disabled` profile 与 `TENSOREVAL.RSS.BUNDLE.PROJECTION_UNAVAILABLE`，不会生成近似研究。
+
+2026-12-09 新增的 CIM IEEE13、北美低压网 Master／SecPar 使用 `dss_execution`，同时冻结
+`solver=newton`、`algorithm=newton`、`line_model=exact`。路由数量按 manifest 统计，不能只凭
+旧 `solver=newton` 名称推断所有既有案例的实际数值算法。完整数值和搬移证据见
+[发布清单](../../rssbundle/README.md)。
 
 ## AOE 策略合同与已知边界
 
@@ -377,7 +382,8 @@ python3 dss/docs/catalog/test_validate_catalog.py
 
 校验器遍历 `study_facades.json` 的全部门面及传递 `base_schema` 引用，还扫描全部 rssbundle
 manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两个命令均通过且完整性诊断为零。2026-12-09 本轮验证为 33 个 DSA 函数、
-20 个门面、202 个 bundle、0 个完整性诊断，95 项 Python 测试通过。该结果不表示运行服务已
+20个门面、205个 bundle、0个完整性诊断，96项 Python 测试通过；MEMS全目录运行时投影审计为
+`enabled=205, disabled=0`。该结果不表示运行服务已
 加载新目录；消费端须以匹配 binary 和资源树重启并发布新 snapshot，旧 snapshot 不热更新。
 
 ## Ordered study sequence v1

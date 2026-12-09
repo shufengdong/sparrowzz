@@ -16,7 +16,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Vsource` | `voltage_source` | 有界 | 电压、相角、连接和已建模的源阻抗语义；不能假定与 OpenDSS 所有短路容量模型等价 |
 | `Isource` | `current_source` | 有界 | 支持幅值、相角、频率、scan type 和 spectrum 的已声明子集 |
 | `Bus` | `bus` | 直接 | 从设备连接生成端子和接地信息 |
-| `LineCode` | `linecode` | 直接/有界 | 相矩阵、单位和额定值；无法解析的几何/引用 fail-closed |
+| `LineCode` | `linecode` | 直接/有界 | 相矩阵、单位和额定值；仅由开关引用的无单位纯序分量模型保留已解析线路快照；无法解析的几何/引用 fail-closed |
 | `Line` | `line` | 直接 | 显式线路、电缆参数和端子映射 |
 | `Line switch=yes` | `switch` | 有界 | 导入器识别开关线路并恢复为显式开关身份 |
 | `Transformer` | `transformer`, `transformer_winding`, `transformer_impedance` | 有界 | DSS 两绕组和受支持的多绕组约束；PSA owned DataFrame 另支持完整三相主绕组加 grounded-Wye 非空相子集，DSS 没有逐绕组相数语义 |
@@ -69,8 +69,8 @@ OpenDSS 语言兼容。状态含义如下：
 | `Set DefaultBaseFrequency` | 支持 | 支持 | 导入为 `para.base_frequency_hz` |
 | 其他运行时 `Set` | fail-closed | 在执行契约内有界支持；`CaseName` 作为输出命名省略，`Maxi`/`MaxControli` 归一化为求解迭代参数 | 在 `solution`/`para` 中显式设置 |
 | `Solve` | fail-closed | 单 Solve profile 和多 Solve execution plan 均有 PSA API | 单 Solve 可用 `import_dss_execution`；多 Solve 可投影到 `ds_execution_plan`，路径入口只负责首次导入 |
-| `Open`, `Close` | 静态最终状态必须可表示 | 显式开关的整设备动作及 epoch mutation 有界支持 | 修改显式开关表或使用 QSTS 控制表 |
-| `Enable`, `Disable` | 已支持对象的最终静态状态必须可表示 | 当前 execution profile 明确为 unsupported，遇到即 fail-closed | 在 RSS 中显式构造所需设备表 |
+| `Open`, `Close` | 静态最终状态必须可表示 | 已支持目标的整设备动作及 epoch mutation 有界支持；初始动作后可声明无关对象和设置 | 修改显式开关表或使用 QSTS 控制表 |
+| `Enable`, `Disable` | 已支持对象的最终静态状态必须可表示 | 单 execution profile 拒绝；execution plan 按源位置有界处理，并保留后写 enabled 覆盖 | 用执行计划保留生命周期，或显式构造设备表 |
 | `CalcVoltageBases` | fail-closed | 在已声明执行契约中有界支持 | 降低为网络基准计算，不产生独立结果表 |
 | `Show`, `Export`, `Plot`, bus-marker 命令 | fail-closed | 仅经审计的非电气副作用命令可作为 Warning 忽略 | 求解结果由 `tensoreval --result-dir` 导出 |
 | 未知命令/属性/对象 | fail-closed | fail-closed | 查看稳定 diagnostic code 后改写或补充 adapter |
@@ -79,11 +79,20 @@ OpenDSS 语言兼容。状态含义如下：
 仓库已验证模型的入口重置语句使用；它不产生一张网络表，也不能用来表达 RSS 运行期间的
 状态重置。
 
-`tensoreval --dss-to-rss` 另提供严格 Snapshot 投影：`VoltageBases`、`CalcV/CalcVoltageBases`、一个
-Snapshot `Solve` 和 `BusCoords` 可分别降低为网络基准、潮流调用或非电气布局提示；
-其余运行时语句仍 fail-closed。`tensoreval` 收到 `.dss` 文件时直接执行该转换和计算，
-增加 `--dss-to-rss` 时只生成同目录同名的 RSS，不执行生成脚本；两种模式都不向 RSDss
-增加专用导入函数。
+初始端子动作必须引用先前已声明的对象。动作后同目标的布局、Like等非 enabled 定义重写
+返回 `PSA.DSS.EXECUTION.STATE_REPLAY_ORDER_UNREPRESENTABLE`；不允许把历史动作重新套在最终布局上。
+无单位纯序分量 LineCode 的快照保留不包含复制、Kron或几何历史；矩阵式和显式 LineCode 单位仍
+走既有适配器，不能据此推断所有开关组合已支持。
+
+`tensoreval --dss-to-rss` 将单个 Snapshot 及多个普通 `Solve` 交给有序 execution plan，
+纯模型加 `--study snapshot` 才走静态投影；`VoltageBases`、`CalcV` 和已审计布局命令按相应合同处理。
+`tensoreval CASE.dss` 执行转换和计算；`--dss-to-rss` 生成产物但仍先做严格导入和求解检查。
+各生命周期的实际准入范围见[DSS到RSS转换](dss_to_rss.md)。
+
+2026-12-09 发布清单为205个 bundle、65个未支持独立入口及578个模型片段。本轮 CIM IEEE13 和
+北美低压网两例已通过独立原生数值及搬移门禁，见[发布清单](../rssbundle/README.md)。
+IEEE9500 原始脚本在固定原生版本中也未收敛，PSA另有111条导线载流量／几何诊断；四个
+DOCTechNote故障入口停在 `BatchEdit Relay..* debugtrace=yes` 准入检查，不宣称其保护或网状计量已通过。
 
 ## 3. 分析模式
 
