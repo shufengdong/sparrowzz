@@ -154,3 +154,6 @@ tensoreval --result-dir /tmp/dynamic-results \
 
 2026-12-10继续接入SeasonTarget基础Snapshot，当前214个bundle；保留全局季节设置，仅无StorageController／EnergyMeter单步Snapshot。
 年度控制队列轨迹尚不等价，未发布；完整边界见[基础发布与年度停止](../rssbundle/season_base_publication_evidence.md)。
+
+2026-12-10继续复核Celso，原始模型的调用方Snapshot候选可执行，但近零线路端口PQ未过固定门禁，未新增bundle；
+当前仍214个发布入口。原生参考自身也有mVA级端口残差，停止依据见[Celso复核](../rssbundle/celso_recheck_evidence.md)。
