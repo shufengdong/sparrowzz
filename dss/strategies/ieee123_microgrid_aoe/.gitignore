@@ -2,9 +2,16 @@
 
 # 原始运行输出、冻结副本、图表、清单和自动报告。
 /results/
-/figures/
+# 文档引用的 SVG 随仓库保存，其余图表和 PNG 预览在本地保留。
+/figures/*
+!/figures/v3/
+/figures/v3/*
+!/figures/v3/economic-comparison.svg
+!/figures/v3/grid_forecast_error.svg
+!/figures/v3/input-curves.svg
+!/figures/v3/load-shedding.svg
+!/figures/v3/tou__normal.svg
 /manifest.json
-/topology.svg
 /topology-check.json
 /docs/results-report*.md
 /docs/history/results-report*.md
