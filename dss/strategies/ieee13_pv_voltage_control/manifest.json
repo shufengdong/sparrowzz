@@ -1,0 +1,15 @@
+{
+  "schema": "psa.aoe.strategy.bundle",
+  "schema_version": 1,
+  "policy_version": 1,
+  "points": {
+    "path": "points.csv",
+    "sha256": "673665b4f7862a4975de33e3cc10a449cc1a20564d07126977bc955b816d917a"
+  },
+  "control_models": [
+    {
+      "path": "model.csv",
+      "sha256": "e98339e0dfc31c99e9a7f9f5918adc03871ebbbb899e14863edf78a07b192a41"
+    }
+  ]
+}

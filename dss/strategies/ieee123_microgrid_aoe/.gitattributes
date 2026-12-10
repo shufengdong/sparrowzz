@@ -1,0 +1,4 @@
+# 保留来源文件和策略的原始字节，避免换行转换破坏身份哈希。
+source/** -text
+IEEELineCodes.DSS -text
+aoes/*.csv -text

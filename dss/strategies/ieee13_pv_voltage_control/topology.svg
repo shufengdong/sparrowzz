@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="860" viewBox="0 0 1200 860" role="img" aria-labelledby="title description">
+  <title id="title">IEEE13 光伏电压控制案例：馈线拓扑</title>
+  <desc id="description">标准十三节点辐射状馈线。650经调压器接632；上排646、645、632、633、634，633与634之间为变压器。632下接671；下排611、684、671、692、675，671与692之间为闭合开关。684下接652，671下接680。仅675外接三兆瓦光伏，逆变器容量三点六兆伏安，控制无功。省略辅助母线SourceBus、RG60和分布负荷等效点670，以及负荷和电容器符号。</desc>
+  <metadata id="provenance">拓扑依据：IEEE《Radial Distribution Test Feeders》第3页，https://ewh.ieee.org/soc/pes/dsacom/testfeeders/testfeeders.pdf 。实际连接核对：psa/tests/bmopf/ieee13.json；光伏配置：psa/examples/codex_aoe_voltage_case.rs。此文件使用原生SVG线条、路径、形状和文字，无嵌入位图。</metadata>
+  <defs>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #103b66; }
+      .wire { fill: none; stroke: #103b66; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .bus { fill: #103b66; }
+      .bus-label { font-size: 30px; font-weight: 700; }
+      .device-label { fill: #087f8c; font-size: 23px; font-weight: 600; }
+      .note { fill: #52677b; font-size: 20px; }
+      .pv-wire { fill: none; stroke: #087f8c; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+    </style>
+    <marker id="regulator-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#103b66"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="860" fill="#fff"/>
+  <text x="60" y="62" font-size="36" font-weight="700">IEEE13 馈线拓扑</text>
+  <text x="60" y="100" class="note">光伏无功控制案例 · ZJUDSS / AOE</text>
+  <path d="M60 118 H1140" stroke="#d7e6ed" stroke-width="2"/>
+
+  <!-- 馈线连接：恰好十三个标准节点、十二条边；设备符号不增加母线。 -->
+  <g id="feeder-edges" class="wire">
+    <g id="edge-650-632" data-bus-from="650" data-bus-to="632" data-device="regulator">
+      <path d="M500 160 V207 M500 253 V330"/>
+      <circle cx="500" cy="230" r="23"/>
+      <path d="M468 260 L532 200" marker-end="url(#regulator-arrow)"/>
+    </g>
+    <path id="edge-632-645" data-bus-from="632" data-bus-to="645" d="M500 330 H300"/>
+    <path id="edge-645-646" data-bus-from="645" data-bus-to="646" d="M300 330 H120"/>
+    <path id="edge-632-633" data-bus-from="632" data-bus-to="633" d="M500 330 H720"/>
+    <g id="edge-633-634" data-bus-from="633" data-bus-to="634" data-device="transformer">
+      <path d="M720 330 H810 M890 330 H980"/>
+      <path d="M810 286 C844 286 844 308 810 308 C844 308 844 330 810 330 C844 330 844 352 810 352 C844 352 844 374 810 374"/>
+      <path d="M890 286 C856 286 856 308 890 308 C856 308 856 330 890 330 C856 330 856 352 890 352 C856 352 856 374 890 374"/>
+    </g>
+    <path id="edge-632-671" data-bus-from="632" data-bus-to="671" d="M500 330 V540"/>
+    <path id="edge-671-684" data-bus-from="671" data-bus-to="684" d="M500 540 H300"/>
+    <path id="edge-684-611" data-bus-from="684" data-bus-to="611" d="M300 540 H120"/>
+    <path id="edge-684-652" data-bus-from="684" data-bus-to="652" d="M300 540 V690"/>
+    <path id="edge-671-680" data-bus-from="671" data-bus-to="680" d="M500 540 V690"/>
+    <g id="edge-671-692" data-bus-from="671" data-bus-to="692" data-device="switch" data-state="closed">
+      <path d="M500 540 H565 M565 540 H650 M650 540 H720"/>
+      <circle cx="565" cy="540" r="4" fill="#fff"/>
+      <circle cx="650" cy="540" r="4" fill="#fff"/>
+    </g>
+    <path id="edge-692-675" data-bus-from="692" data-bus-to="675" d="M720 540 H980"/>
+  </g>
+
+  <!-- 母线编号采用原始IEEE13命名；光伏以独立设备组表达。 -->
+  <g id="buses">
+    <g id="bus-650" data-bus="650"><path d="M450 160 H550" class="wire" stroke-width="7"/><text x="568" y="170" class="bus-label">650</text></g>
+    <g id="bus-632" data-bus="632"><circle cx="500" cy="330" r="8" class="bus"/><text x="483" y="306" text-anchor="end" class="bus-label">632</text></g>
+    <g id="bus-645" data-bus="645"><circle cx="300" cy="330" r="8" class="bus"/><text x="300" y="300" text-anchor="middle" class="bus-label">645</text></g>
+    <g id="bus-646" data-bus="646"><circle cx="120" cy="330" r="8" class="bus"/><text x="120" y="300" text-anchor="middle" class="bus-label">646</text></g>
+    <g id="bus-633" data-bus="633"><circle cx="720" cy="330" r="8" class="bus"/><text x="720" y="300" text-anchor="middle" class="bus-label">633</text></g>
+    <g id="bus-634" data-bus="634"><circle cx="980" cy="330" r="8" class="bus"/><text x="980" y="300" text-anchor="middle" class="bus-label">634</text></g>
+    <g id="bus-671" data-bus="671"><circle cx="500" cy="540" r="8" class="bus"/><text x="483" y="512" text-anchor="end" class="bus-label">671</text></g>
+    <g id="bus-684" data-bus="684"><circle cx="300" cy="540" r="8" class="bus"/><text x="300" y="510" text-anchor="middle" class="bus-label">684</text></g>
+    <g id="bus-611" data-bus="611"><circle cx="120" cy="540" r="8" class="bus"/><text x="120" y="510" text-anchor="middle" class="bus-label">611</text></g>
+    <g id="bus-692" data-bus="692"><circle cx="720" cy="540" r="8" class="bus"/><text x="720" y="510" text-anchor="middle" class="bus-label">692</text></g>
+    <g id="bus-675" data-bus="675"><circle cx="980" cy="540" r="9" fill="#087f8c"/><text x="980" y="510" text-anchor="middle" class="bus-label" style="fill:#087f8c">675</text></g>
+    <g id="bus-652" data-bus="652"><circle cx="300" cy="690" r="8" class="bus"/><text x="300" y="732" text-anchor="middle" class="bus-label">652</text></g>
+    <g id="bus-680" data-bus="680"><circle cx="500" cy="690" r="8" class="bus"/><text x="500" y="732" text-anchor="middle" class="bus-label">680</text></g>
+  </g>
+  <text x="296" y="220" class="device-label">调压器</text>
+  <text x="296" y="252" class="note">650—632</text>
+  <text x="850" y="220" text-anchor="middle" class="device-label">配电变压器</text>
+  <text x="850" y="252" text-anchor="middle" class="note">633—634</text>
+  <text x="610" y="444" text-anchor="middle" class="device-label">闭合开关</text>
+  <text x="610" y="476" text-anchor="middle" class="note">671—692</text>
+
+  <g id="pv675" data-device="Ibr.pv675" data-connected-bus="675">
+    <path d="M980 549 V602" class="pv-wire"/>
+    <rect x="830" y="602" width="300" height="128" rx="16" fill="#eef9f7" stroke="#087f8c" stroke-width="3"/>
+    <text x="980" y="640" text-anchor="middle" class="device-label">光伏逆变器 Ibr.pv675</text>
+    <text x="980" y="677" text-anchor="middle" font-size="25" font-weight="600">3 MW / 3.6 MVA</text>
+    <text x="980" y="711" text-anchor="middle" class="device-label">仅控制无功 Q</text>
+  </g>
+  <path d="M60 770 H1140" stroke="#d7e6ed" stroke-width="2"/>
+  <text x="60" y="802" class="note">标准13节点示意：省略辅助母线、分布负荷等效点，以及负荷和电容器符号。</text>
+  <text x="60" y="834" class="note">拓扑依据：IEEE Test Feeders；连接关系与案例模型核对。</text>
+</svg>

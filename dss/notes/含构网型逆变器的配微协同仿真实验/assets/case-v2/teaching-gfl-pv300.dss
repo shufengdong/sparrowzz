@@ -1,0 +1,11 @@
+! IEEE123 光储微网的派生声明；原始来源逐字节保存在 source。
+Redirect source/IEEE123Master.dss
+New Transformer.TSto1 phases=3 windings=2 buses=(StoBus 101) conns=(delta wye) kvs=(0.48 4.16) kvas=(1000 1000) taps='1 1' XHL=0.5
+New Transformer.TPV1 phases=3 windings=2 buses=(PVBus 108) conns=(delta wye) kvs=(0.48 4.16) kvas=(1000 1000) taps='1 1' XHL=0.5
+New Storage.mystorage phases=3 conn=delta bus1=StoBus kV=0.48 kva=800 kWrated=800 kWhrated=6000 %stored=60 %reserve=20
+~ %EffCharge=90 %EffDischarge=90 %IdlingkW=1 %R=50 %X=0 State=IDLING ControlMode=GFL
+New PVSystem.myPV phases=3 conn=delta bus1=PVBus kV=0.48 kva=800 pmpp=800 irradiance=0.375
+
+Set VoltageBases=[4.16,0.48]
+CalcVoltageBases
+Solve Mode=Snapshot Number=1 ControlMode=Off

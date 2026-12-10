@@ -1,0 +1,78 @@
+{
+  "schema_version": 2,
+  "frozen_before_full_run": true,
+  "scenarios": [
+    {
+      "name": "tou__normal",
+      "role": "development",
+      "path": "scenarios/tou__normal.json",
+      "sha256": "e39e06f44e47b72f0bae52c618af72c3365892234550560739471b00cb208a67"
+    },
+    {
+      "name": "tou__high",
+      "role": "development",
+      "path": "scenarios/tou__high.json",
+      "sha256": "e71c2ca44f50283faeee76f3e2a96aa64f363418e031c8413c3e5b2031ce7bcc"
+    },
+    {
+      "name": "tou__shifted_unbalanced",
+      "role": "development",
+      "path": "scenarios/tou__shifted_unbalanced.json",
+      "sha256": "9cb291bde00fb763760873611c792ac520ab6dd395110833b1787ec7ec228044"
+    },
+    {
+      "name": "flat__normal",
+      "role": "development",
+      "path": "scenarios/flat__normal.json",
+      "sha256": "ff7ca6d9c1439fd69f7f23ee469998f583c28d16f1101cb4602d0c138c23f470"
+    },
+    {
+      "name": "flat__high",
+      "role": "development",
+      "path": "scenarios/flat__high.json",
+      "sha256": "0f8475fd7eceebe0c5362fce8c74ffed8273336f9ce83c15c05fd4fb1d20a10d"
+    },
+    {
+      "name": "flat__shifted_unbalanced",
+      "role": "development",
+      "path": "scenarios/flat__shifted_unbalanced.json",
+      "sha256": "f966363c7c68ac2c934cde89950e67a2c19eed29c4fc9efe7c3fdd66e86cfc29"
+    },
+    {
+      "name": "shifted__normal",
+      "role": "validation",
+      "path": "scenarios/shifted__normal.json",
+      "sha256": "467caae5b29e3439b0b0e1d77c0cce9853fc8370c991c0040b37945f26acb2fe"
+    },
+    {
+      "name": "shifted__high",
+      "role": "validation",
+      "path": "scenarios/shifted__high.json",
+      "sha256": "0cafed6f97267c0fb623d87e013e98f0abf6f14638f19614c38bc1874793affc"
+    },
+    {
+      "name": "shifted__shifted_unbalanced",
+      "role": "validation",
+      "path": "scenarios/shifted__shifted_unbalanced.json",
+      "sha256": "896bda3578187e64eff328d53d2be5dc80645c7d6656e792ff045c6843c987c3"
+    },
+    {
+      "name": "island_load_surge",
+      "role": "development_stress",
+      "path": "scenarios/island_load_surge.json",
+      "sha256": "d40b69af541fde32871ace6367598d976c4affcabebc7f6b17a9fe5718b0b4b9"
+    },
+    {
+      "name": "island_cloud",
+      "role": "validation",
+      "path": "scenarios/island_cloud.json",
+      "sha256": "e099c052d015d4257672bf46bce5cd72cb87eba0a35a8805a030d5ffb7cb8969"
+    },
+    {
+      "name": "grid_forecast_error",
+      "role": "validation",
+      "path": "scenarios/grid_forecast_error.json",
+      "sha256": "2de7dd5be7fbd1df7f8e13f1545de0202f3fe37160bbdae74a3216f1388237bc"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# 迁移、加载复验和绘图产物；策略 CSV、清单和场景是维护的输入。
+/archive_migration.json
+/validation_summary.json
+/validation.svg
+/experiment_archive/results/
+/experiment_archive/calibration/
+/experiment_archive/figures/
+/experiment_archive/frozen_*.json
+/experiment_archive/events.jsonl
+/experiment_archive/evidence/*
+!/experiment_archive/evidence/study_roles.json

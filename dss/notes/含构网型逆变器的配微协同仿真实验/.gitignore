@@ -1,0 +1,34 @@
+# 自动排版、导出、校验、旧版备份与预览。
+/*.pptx
+/*.pdf
+/preview/
+/drafts/
+/assembly_manifest.json
+/verification.json
+/teaching_density_report.json
+/teaching_layout_checks.json
+/content.json
+/speech.md
+/outline.md
+/课堂练习与自检.md
+/逐页思路与讲稿.production.draft.md
+
+# 科学图表、参考文档及生成记录；保留教学 RSS 使用的完整 DSS 依赖。
+/assets/figures/
+/assets/reference/
+/assets/case-v2/*
+!/assets/case-v2/teaching-*.dss
+!/assets/case-v2/teaching-*.rss
+!/assets/case-v2/source/
+!/assets/case-v2/templates/
+!/assets/case-v2/IEEELineCodes.DSS
+/source_snapshot.json
+/source-audit.draft.json
+
+# 保留 RSS、Python、Shell 源文件，排除快照运行结果。
+/experiments/*
+!/experiments/*.py
+!/experiments/*.sh
+!/experiments/tensoreval-snapshot/
+/experiments/tensoreval-snapshot/*
+!/experiments/tensoreval-snapshot/*.rss

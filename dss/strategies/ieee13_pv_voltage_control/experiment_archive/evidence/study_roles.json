@@ -1,0 +1,21 @@
+{
+  "_note": "run.json.role保留场景最初登记角色；本表按策略版本说明实际评价用途。validation在V2冻结后首跑，之后用于V3修改，故V3不能再称其独立验证。validation_final是作者预登记、冻结后首跑的保留工况，不是第三方盲测。",
+  "development": {
+    "baseline": "development",
+    "v1": "development",
+    "v2": "development",
+    "v3": "development"
+  },
+  "validation": {
+    "baseline": "predeclared_comparison",
+    "v1": "predeclared_comparison",
+    "v2": "holdout_for_v2",
+    "v3": "regression_for_v3"
+  },
+  "validation_final": {
+    "baseline": "frozen_comparison",
+    "v1": "frozen_comparison",
+    "v2": "frozen_comparison",
+    "v3": "holdout_for_v3"
+  }
+}
