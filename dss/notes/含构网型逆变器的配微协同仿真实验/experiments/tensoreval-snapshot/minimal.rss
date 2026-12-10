@@ -1,3 +1,0 @@
-// 从本报告目录执行，展示多结果解构。
-para = df(alias(newton, solver), alias(newton, algorithm), alias(exact, line_model), alias("bus_phase,gfm_state,summary", result));
-[voltage, gfm, summary] = ds_dss_execution_plan("assets/case-v3/teaching-gfl.dss", para);

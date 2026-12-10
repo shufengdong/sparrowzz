@@ -1,3 +1,0 @@
-// 从本报告目录执行；本脚本只研究一个稳态快照。
-para = df(alias(newton, solver), alias(newton, algorithm), alias(exact, line_model), alias("bus_phase,branch_flow,ibr_state,storage_state,gfm_state,summary", result));
-[voltage, branch, pv, storage, gfm, summary] = ds_dss_execution_plan("assets/case-v3/teaching-gfm.dss", para);

@@ -1,4 +1,0 @@
-// 仅读取标量结果列，导出CSV用于独立核对。
-pv_output = select(col(ibr), col(phase), col(p_output), pv);
-pcc = select(col(element), col(bus_from), col(bus_to), col(phase_from), col(p_from), branch);
-status = select(col(converged), summary);
