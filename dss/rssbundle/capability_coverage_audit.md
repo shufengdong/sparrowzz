@@ -1191,3 +1191,10 @@ VCCS、WindGen、DynamicEq越过Monitor后仍有模型缺口；IEEE118／9500及
 41节点、源V/I/PQ、损耗及3tap通过Normal／Newton exact门禁，原位／改名搬移Parquet一致。
 年度完整候选轨迹失败，储能与调压器的即时／延时动作、重采样取消需要共同调度；这比Set或索引桥接更深。
 年度默认步数和季节下放候选均撤回；按原停止条件止于该专项，后续三个候选未实施。见[证据](season_base_publication_evidence.md)。
+
+## 2026-12-10 Celso数值边界
+
+Celso路径／调用方研究及PV debugtrace小修候选已经执行验证，但完整526线路相端口近零PQ超过固定门限，未发布。
+原生端口自身也有超过1mVA的KCL残差，不能把281节点电压通过当成全部量测通过。候选生产代码已撤回，
+当前仍214／58／576，正式参考仍502个case／882张CSV；后续需要单独处理低阻抗支路稳定性与参考精度。
+见[复核与重现](celso_recheck_evidence.md)。

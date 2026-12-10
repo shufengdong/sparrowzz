@@ -1820,3 +1820,10 @@ Normal／Newton exact固定1e-3，41节点、源V/I/PQ、损耗及3tap通过，�
 见[正式基础证据与停止依据](season_base_publication_evidence.md)。
 
 本轮最终验证：664项相关Rust回归、43项更新后正式参考清单、98项目录Python测试与214启用／0禁用运行时投影通过；完整性零诊断。
+
+## 2026-12-10 Celso后续候选复核
+
+Celso未提升，当前仍214／58／576。补官方同字节线路定义别名并明确调用方Snapshot后，临时候选能够执行、节点与搬移通过，
+但完整线路端口PQ在近零功率处失败：Normal约2.93mVA、Newton约1.57mVA，固定绝对门限为1mVA。
+原生自身61s端口KCL约1.42mVA残差，需独立数值稳定性／参考精度专项；临时导入补齐已撤回，不删坏行或放宽门限。
+完整证据与独立复现见[Celso复核](celso_recheck_evidence.md)。

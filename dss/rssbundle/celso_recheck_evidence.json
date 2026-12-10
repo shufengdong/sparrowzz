@@ -1,0 +1,3290 @@
+{
+  "schema": "psa.celso.followup-results.v1",
+  "status": "stopped_without_admission",
+  "description": "近零线路端口PQ与原生参考自身KCL残差触及固定门限，需数值稳定性／参考精度专项；不将节点通过当完整案例通过。",
+  "baseline": {
+    "heads": {
+      "root": "29cb1dac93532c5216f9446304a92f6cd80cbc1b",
+      "sparrowzz": "60d46283b57a511356b90e9b58d658ad7855f7b6",
+      "zjudss": "f67ed052b64e80c5cc70df7d269c4509d0461d37"
+    },
+    "binary_sha256": "c1cfe9053799a03f883a866c3d0789e5abb12ae0725f4ae8d8f5f05f9b9d508b",
+    "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+    "sources": {
+      "Examples/Celso_Example/PythonCodes_FinalApplication/analise_inicial.py": "3ec5be6b65e12faef66b23abcd533f12493b29913852a24dfb7c895f33aba578",
+      "Examples/Celso_Example/PythonCodes_FinalApplication/analise_comStorage_controleSOC.py": "c4d724dd124b169cf783c430b98aeb4b698a6fa05aa4e558ca81479c3ff9af3f",
+      "Examples/Celso_Example/PythonCodes_FinalApplication/analise_comStorage.py": "cabaca4491c23dfa644c07f19599070f0648c4eb52479b44acc42091c47ea555",
+      "Examples/Celso_Example/DSSFiles/Switches.dss": "fdd110feb395d23f7f7ae9fef42a59e3bd7f6f622e6f56f12068ce6b57ee6f94",
+      "Examples/Celso_Example/DSSFiles/Storage.dss": "a29e43736287d9dd69d6688309f2244df3e765d58faa94a38cf14794e915538a",
+      "Examples/Celso_Example/DSSFiles/Regulators.dss": "d0f07ad8fa32165f079e51d696752b685af71f7c5e06b959fad1314a95f8f7d8",
+      "Examples/Celso_Example/DSSFiles/PVSystem.dss": "2bb56c6084ab635e00ec2a586eacc7bb219e0a0d3e3f14c582345758894bbeca",
+      "Examples/Celso_Example/DSSFiles/Meters.dss": "9a10b3b6c16a93c9459f3af4af05cf5d99c729d3bc59aff2f816f79ba57be3df",
+      "Examples/Celso_Example/DSSFiles/Loadshapes.dss": "a1ef3e1d82f3dee532321fd0c3148ef4247fd58765b0bf8cafad9d275c097fb7",
+      "Examples/Celso_Example/DSSFiles/Loadshape_carga.csv": "6e95399cf0cdcd575e16d662ebf3158a1e98ddde0d1f3607b9fd273df35e6208",
+      "Examples/Celso_Example/DSSFiles/LoadshapePV2.csv": "7c8213588289b423a929a3a90f4c7ed6356f16c0a1199b179f42e3da54daf811",
+      "Examples/Celso_Example/DSSFiles/Loads.dss": "bda184ab4fb689654710b205d0233536edbd4cc66ecd3d4793ad2adccb5139e6",
+      "Examples/Celso_Example/DSSFiles/Lines.dss": "58bb240f8ff1a55f2dde5a8e06132ddee1ced9a4fe58c4c69931d49b7c0925d5",
+      "Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS": "953bc5890998b2ee6321a6fedc997f406fcd51743a324929e127e277c14fa983",
+      "Examples/Celso_Example/DSSFiles/IEEE123Master.dss": "5e3a262ac3ee3d286157cbfd2eaaa281c5ee1cba654940e97169ef1d78ddb61c",
+      "Examples/Celso_Example/DSSFiles/Capacitors.dss": "627fc1a6fc16c33087bd97f7426c9dea940c2e15f109301adf61ee7fa95b2607",
+      "Examples/Celso_Example/DSSFiles/BusCoords.dat": "0b409c0e5d99f365c0140bf38280c1d64932032f1ecb8ef83ae54d4ed0d2716f",
+      "IEEETestCases/IEEELineCodes.DSS": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+    },
+    "catalog_sha256": "a4c6bcd9aa358be545fa384a3fecf8b5271e5cd3d9cce91eeb88a0f9b412f9a5"
+  },
+  "final_counts": {
+    "not_standalone_entry": 576,
+    "unsupported": 58,
+    "converted": 214
+  },
+  "formal_reference": {
+    "cases": 502,
+    "managed_csv": 882,
+    "new_cases": 0,
+    "new_outputs": 0
+  },
+  "new_bundles": 0,
+  "production_changes_remaining": [],
+  "candidate_changes_withdrawn": true,
+  "candidate_cli_sha256": "e88e1365b5a022e868c90c4b98fbd5c5057e35bfded6e4ad559caf6bf2a72f4b",
+  "candidate_diff": "diff --git a/mems/src/bin/dss2rss.rs b/mems/src/bin/dss2rss.rs\nindex 12f5fc4d0..8917623aa 100644\n--- a/mems/src/bin/dss2rss.rs\n+++ b/mems/src/bin/dss2rss.rs\n@@ -1755,6 +1755,28 @@ mod tests {\n         assert!(!compiled.script.contains(\"mode=snapshot\"));\n     }\n \n+    #[test]\n+    fn explicit_snapshot_load_batch_edit_uses_caller_execution() {\n+        let compiled = compiler::compile_dss_source(\n+            memory(\"Set DataPath=\\\"C:\\\\unused\\\\output\\\"\\nClear\\n\\\n+                New Circuit.c phases=1 bus1=s.1 basekv=7.2\\n\\\n+                New Line.l phases=1 bus1=s.1 bus2=b.1 r1=.1 x1=.1 length=1\\n\\\n+                New Load.d phases=1 bus1=b.1 kv=7.2 kw=10 kvar=2\\n\\\n+                New LoadShape.day npts=2 interval=1 mult=[.5,.8]\\n\\\n+                BatchEdit Load..* daily=day\\n\"),\n+            PathBuf::from(\"/case.dss\"), TEST_TREE_SHA256,\n+            &DssRssCompileOptions {\n+                solver: SolverChoice::NewtonRaphson, explicit_study: Some(DssRssStudyKind::StaticPowerFlow),\n+                require_script: true, execute: true, collect_results: true,\n+            },\n+        ).expect(\"显式Snapshot须让既有执行下放消费模型中的负荷批量赋值\");\n+        assert_eq!(compiled.mode, DssRssMode::ExecutionPlan);\n+        assert_eq!(compiled.epoch_count, 1);\n+        assert!(compiled.script.contains(\"project_dss_snapshot_execution_plan(\"));\n+        assert_eq!(compiled.results.len(), 1);\n+        assert_eq!(compiled.results[0].frame.height(), 2);\n+    }\n+\n     #[test]\n     fn shared_compiler_returns_named_bus_phase_for_direct_and_linked_runs() {\n         let path = temp_snapshot_entry(None);\ndiff --git a/mems/src/bin/dss2rss/compiler.rs b/mems/src/bin/dss2rss/compiler.rs\nindex 448a5b6d2..e2ea6a13c 100644\n--- a/mems/src/bin/dss2rss/compiler.rs\n+++ b/mems/src/bin/dss2rss/compiler.rs\n@@ -175,7 +175,8 @@ pub(super) fn compile_dss_source(\n     }\n     let caller_snapshot = options.explicit_study == Some(DssRssStudyKind::StaticPowerFlow)\n         && !events.iter().any(|event| event.verb == \"solve\")\n-        && events.iter().any(|event| event.target.as_ref().is_some_and(|target| target.class == \"swtcontrol\"));\n+        && events.iter().any(|event| event.verb == \"batchedit\"\n+            || event.target.as_ref().is_some_and(|target| target.class == \"swtcontrol\"));\n     if caller_snapshot {\n         study.kind = DssRssStudyKind::ExecutionPlan;\n     }\ndiff --git a/psa/src/dsa/parse/dss_import/audit/execution.rs b/psa/src/dsa/parse/dss_import/audit/execution.rs\nindex b95402be0..440d105a7 100644\n--- a/psa/src/dsa/parse/dss_import/audit/execution.rs\n+++ b/psa/src/dsa/parse/dss_import/audit/execution.rs\n@@ -361,6 +361,20 @@ pub(in super::super) fn audit_pvsystem_event_properties(events: &[DssExecutionEv\n                 continue;\n             };\n             next_position = position + 1;\n+            if property == \"debugtrace\" && profile == DssImportProfile::ExecutionStudy {\n+                // 只消费合法的诊断开关，不生成原生PV逐迭代CSV，也不改变电气参数。\n+                match parse_bool(&parameter.value, \"PVSystem.DebugTrace\") {\n+                    Ok(true) => diagnostics.push(DssImportDiagnostic::warning(\n+                        DssImportDiagnosticCategory::UnsupportedProperty,\n+                        \"PSA.DSS.PVSYSTEM.DEBUGTRACE_OUTPUT_NOT_GENERATED\",\n+                        Some(format!(\"PVSystem.{}.debugtrace\", target.name)),\n+                        \"PVSystem DebugTrace is retained as diagnostic metadata; native per-iteration CSV is not generated\",\n+                    )),\n+                    Ok(false) => {},\n+                    Err(diagnostic) => diagnostics.push(diagnostic),\n+                }\n+                continue;\n+            }\n             let admitted_dynamic_property = profile == DssImportProfile::DynamicStudy\n                 && matches!(\n                     property,\ndiff --git a/psa/src/dsa/parse/dss_import/audit/network.rs b/psa/src/dsa/parse/dss_import/audit/network.rs\nindex 51d227e05..4445bda27 100644\n--- a/psa/src/dsa/parse/dss_import/audit/network.rs\n+++ b/psa/src/dsa/parse/dss_import/audit/network.rs\n@@ -1271,7 +1271,7 @@ pub(in super::super) fn audit_generator_der_extras(\n                 && class.eq_ignore_ascii_case(\"pvsystem\")\n                 && matches!(\n                     property.as_str(),\n-                    \"%r\" | \"%x\" | \"controlmode\" | \"amplimit\" | \"amplimitgain\" | \"kvdc\" | \"kp\" | \"pitol\"\n+                    \"%r\" | \"%x\" | \"controlmode\" | \"amplimit\" | \"amplimitgain\" | \"kvdc\" | \"kp\" | \"pitol\" | \"debugtrace\"\n                 )\n             {\n                 // The event-level audit and typed PV lowering validate these\n",
+  "candidate_build": [
+    {
+      "label": "cli-tests",
+      "command": [
+        "cargo",
+        "+1.99.0",
+        "test",
+        "-p",
+        "mems",
+        "--release",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--features",
+        "tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy",
+        "--bin",
+        "tensoreval"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 210.70763677399373
+    },
+    {
+      "label": "cli-build",
+      "command": [
+        "cargo",
+        "+1.99.0",
+        "build",
+        "-p",
+        "mems",
+        "--release",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--features",
+        "tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy",
+        "--bin",
+        "tensoreval"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 97.80971345101716
+    }
+  ],
+  "candidate_cli_tests": {
+    "passed": 152,
+    "failed": 0,
+    "ignored": 0,
+    "log_sha256": "37da8d6efcbe1ffed4ac7751d73a80368f7610c20dbc14ddfe45b0418b5ecc2b",
+    "scope": "仅临时候选；不能代替完整数值门禁"
+  },
+  "candidate_artifact_checks": {
+    "scope": "仅临时候选的执行／节点／产物／搬移验证，完整线路PQ失败，未发布",
+    "evidence": {
+      "schema": "psa.celso.publication.v1",
+      "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+      "source_path": "Examples/Celso_Example/DSSFiles/IEEE123Master.dss",
+      "sources": {
+        "Examples/Celso_Example/DSSFiles/Switches.dss": "fdd110feb395d23f7f7ae9fef42a59e3bd7f6f622e6f56f12068ce6b57ee6f94",
+        "Examples/Celso_Example/DSSFiles/Regulators.dss": "d0f07ad8fa32165f079e51d696752b685af71f7c5e06b959fad1314a95f8f7d8",
+        "Examples/Celso_Example/DSSFiles/PVSystem.dss": "2bb56c6084ab635e00ec2a586eacc7bb219e0a0d3e3f14c582345758894bbeca",
+        "Examples/Celso_Example/DSSFiles/Meters.dss": "9a10b3b6c16a93c9459f3af4af05cf5d99c729d3bc59aff2f816f79ba57be3df",
+        "Examples/Celso_Example/DSSFiles/Loadshapes.dss": "a1ef3e1d82f3dee532321fd0c3148ef4247fd58765b0bf8cafad9d275c097fb7",
+        "Examples/Celso_Example/DSSFiles/Loadshape_carga.csv": "6e95399cf0cdcd575e16d662ebf3158a1e98ddde0d1f3607b9fd273df35e6208",
+        "Examples/Celso_Example/DSSFiles/LoadshapePV2.csv": "7c8213588289b423a929a3a90f4c7ed6356f16c0a1199b179f42e3da54daf811",
+        "Examples/Celso_Example/DSSFiles/Loads.dss": "bda184ab4fb689654710b205d0233536edbd4cc66ecd3d4793ad2adccb5139e6",
+        "Examples/Celso_Example/DSSFiles/Lines.dss": "58bb240f8ff1a55f2dde5a8e06132ddee1ced9a4fe58c4c69931d49b7c0925d5",
+        "Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS": "953bc5890998b2ee6321a6fedc997f406fcd51743a324929e127e277c14fa983",
+        "Examples/Celso_Example/DSSFiles/IEEE123Master.dss": "5e3a262ac3ee3d286157cbfd2eaaa281c5ee1cba654940e97169ef1d78ddb61c",
+        "Examples/Celso_Example/DSSFiles/Capacitors.dss": "627fc1a6fc16c33087bd97f7426c9dea940c2e15f109301adf61ee7fa95b2607",
+        "IEEETestCases/IEEELineCodes.DSS": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+      },
+      "source_supplement": {
+        "alias": "Examples/IEEETestCases/IEEELineCodes.DSS",
+        "copied_from": "IEEETestCases/IEEELineCodes.DSS",
+        "sha256": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+      },
+      "caller_contract": {
+        "allow_change_dir": false,
+        "working_directory": "entry.parent，NewContext之后设置",
+        "command": "Solve",
+        "explicit_study": "snapshot",
+        "source_bytes_unchanged": true
+      },
+      "binary_sha256": "e88e1365b5a022e868c90c4b98fbd5c5057e35bfded6e4ad559caf6bf2a72f4b",
+      "manifest_sha256": "94b1a3156057a6596719554d3233e99fb65da350c0d91d51830a73979190187c",
+      "files": [
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/Capacitors.dss",
+          "role": "dss-source",
+          "sha256": "627fc1a6fc16c33087bd97f7426c9dea940c2e15f109301adf61ee7fa95b2607"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/IEEE123Master.dss",
+          "role": "dss-entry",
+          "sha256": "5e3a262ac3ee3d286157cbfd2eaaa281c5ee1cba654940e97169ef1d78ddb61c"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS",
+          "role": "dss-source",
+          "sha256": "953bc5890998b2ee6321a6fedc997f406fcd51743a324929e127e277c14fa983"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/Lines.dss",
+          "role": "dss-source",
+          "sha256": "58bb240f8ff1a55f2dde5a8e06132ddee1ced9a4fe58c4c69931d49b7c0925d5"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/Loads.dss",
+          "role": "dss-source",
+          "sha256": "bda184ab4fb689654710b205d0233536edbd4cc66ecd3d4793ad2adccb5139e6"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/LoadshapePV2.csv",
+          "role": "data-asset",
+          "sha256": "7c8213588289b423a929a3a90f4c7ed6356f16c0a1199b179f42e3da54daf811"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/Loadshape_carga.csv",
+          "role": "data-asset",
+          "sha256": "6e95399cf0cdcd575e16d662ebf3158a1e98ddde0d1f3607b9fd273df35e6208"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/Loadshapes.dss",
+          "role": "dss-source",
+          "sha256": "a1ef3e1d82f3dee532321fd0c3148ef4247fd58765b0bf8cafad9d275c097fb7"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/Meters.dss",
+          "role": "dss-source",
+          "sha256": "9a10b3b6c16a93c9459f3af4af05cf5d99c729d3bc59aff2f816f79ba57be3df"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/PVSystem.dss",
+          "role": "dss-source",
+          "sha256": "2bb56c6084ab635e00ec2a586eacc7bb219e0a0d3e3f14c582345758894bbeca"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/Regulators.dss",
+          "role": "dss-source",
+          "sha256": "d0f07ad8fa32165f079e51d696752b685af71f7c5e06b959fad1314a95f8f7d8"
+        },
+        {
+          "path": "dss/Examples/Celso_Example/DSSFiles/Switches.dss",
+          "role": "dss-source",
+          "sha256": "fdd110feb395d23f7f7ae9fef42a59e3bd7f6f622e6f56f12068ce6b57ee6f94"
+        },
+        {
+          "path": "dss/Examples/IEEETestCases/IEEELineCodes.DSS",
+          "role": "dss-source",
+          "sha256": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+        },
+        {
+          "path": "main.rss",
+          "role": "main-rss",
+          "sha256": "a327329035bc9c2f8248ee80b87eabdbaa1404a468a9bceb34c1cfc1d0e5c6da"
+        },
+        {
+          "path": "managed.rss",
+          "role": "managed-rss",
+          "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+        },
+        {
+          "name": "para",
+          "path": "inputs/para.parquet",
+          "format": "parquet",
+          "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+          "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+        }
+      ],
+      "engine_sources": {
+        "mems/src/bin/dss2rss/compiler.rs": "f1411abdd82fe01fe7bc86120f06b3067a487e5f53d12238decabf105d7aaf91",
+        "psa/src/dsa/parse/dss_import/audit/execution.rs": "a207388c2a58e05c7ed2a093edee44f0c69fbce46de058baab8c2832d2206042",
+        "psa/src/dsa/parse/dss_import/audit/network.rs": "4302d951867e099a70055de5691050be7fb4904279b7f2419fac28232d1f1177",
+        "psa/src/dsa/parse/dss_import/execution/profile.rs": "27d6043b3a77545d55af18f224171d3659222dcca8a0b1179dcdad5681cfb90e",
+        "psa/src/dsa/parse/dss_import/execution/plan.rs": "e9868ec77163765084d6e63e93e967aa9413c0d5059f6c79e650919b0b2413bd"
+      },
+      "gate_sha256": "58a6dbae4b1ac8144e00e88694fe56e062319c8d12c4ec9a2fe0870f4bdb6cd0",
+      "frozen_para": {
+        "solver": "newton",
+        "line_model": "exact",
+        "result": "bus_phase",
+        "algorithm": "newton"
+      },
+      "logs": [
+        {
+          "label": "native-reproduction",
+          "command": [
+            "/tmp/psa-bundle-parity-20261209/venv/bin/python",
+            "/home/dongshufeng/IdeaProjects/eig-rs/psa/tests/bmopf/opendss_inputs/celso/generate_reference.py",
+            "--output",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/native-reproduced"
+          ],
+          "exit_code": 0,
+          "elapsed_s": 0.73375707102241,
+          "log": "native-reproduction.log",
+          "log_sha256": "283b8bc6e95cf1665b3008c7af4744e16f137cb936739390aedf30c470a7b8d6",
+          "full_log": "{\"bus_phase.csv\": 281, \"source_flow.csv\": 3, \"line_terminal.csv\": 526, \"pv_state.csv\": 1, \"control.csv\": 7, \"summary.csv\": 1}\n"
+        },
+        {
+          "label": "strict-check",
+          "command": [
+            "/tmp/psa-celso-followup-20261210/candidate-tensoreval",
+            "--dss-to-rss",
+            "--check",
+            "--study",
+            "snapshot",
+            "--solver",
+            "newton-raphson",
+            "--source-root",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/input/Distrib",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/input/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss"
+          ],
+          "exit_code": 0,
+          "elapsed_s": 0.08137561299372464,
+          "log": "strict-check.log",
+          "log_sha256": "47cc8e5279b992ac14c5dacc624cc78be2601b8ed586d308d846b1d841fafbba",
+          "full_log": "validated 398 DSS statements as ExecutionPlan with 1 solve epoch(s), circuit_bootstrap=true\nwarning [PSA.DSS.PVSYSTEM.DEBUGTRACE_OUTPUT_NOT_GENERATED] PVSystem.PV_1.debugtrace: PVSystem DebugTrace is retained as diagnostic metadata; native per-iteration CSV is not generated\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.1 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.2 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.3 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.4 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.5 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.6 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.7 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.8 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.9 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.10 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.11 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.12 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.300 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.301 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.302 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.303 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.304 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.400 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.601 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.602 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.603 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.604 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.605 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.606 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.607 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.721 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.722 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.723 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.724 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.Sw1 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.Sw2 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.Sw3 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.Sw4 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.Sw5 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.Sw6 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.Sw7 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.Sw8 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol creg1a is retained without running it; transformer `reg1a` keeps its written taps\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol creg2a is retained without running it; transformer `reg2a` keeps its written taps\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol creg3a is retained without running it; transformer `reg3a` keeps its written taps\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol creg3c is retained without running it; transformer `reg3c` keeps its written taps\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol creg4a is retained without running it; transformer `reg4a` keeps its written taps\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol creg4b is retained without running it; transformer `reg4b` keeps its written taps\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol creg4c is retained without running it; transformer `reg4c` keeps its written taps\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: 2 `loadshape` object(s): static Load UseActual assignments are resolved when referenced; time-varying simulation remains source-only\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: 17 `monitor` object(s) are outside the static circuit profile (schedules, calculation instructions, and output requests are not interpreted); retained for exact same format writing\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: 1 `tshape` object(s) are outside the static circuit profile (schedules, calculation instructions, and output requests are not interpreted); retained for exact same format writing\nwarning [READINESS.SOURCE.DEFAULTED] vsource.source: source defaults supplied phases, angle\n"
+        },
+        {
+          "label": "bundle-build",
+          "command": [
+            "/tmp/psa-celso-followup-20261210/candidate-tensoreval",
+            "--dss-to-rss",
+            "--mode",
+            "bundle",
+            "--study",
+            "snapshot",
+            "--solver",
+            "newton-raphson",
+            "--source-root",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/input/Distrib",
+            "--output",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/IEEE123Master.rssbundle",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/input/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss"
+          ],
+          "exit_code": 0,
+          "elapsed_s": 0.1102393910405226,
+          "log": "bundle-build.log",
+          "log_sha256": "30fd5ec579c4975d266cac599a4292057fcf71e42b79d5a22cce641d8feda961",
+          "full_log": "generated portable RSS bundle /tmp/psa-celso-followup-20261210/candidate-artifact-check/IEEE123Master.rssbundle\n"
+        },
+        {
+          "label": "original",
+          "command": [
+            "/tmp/psa-celso-followup-20261210/candidate-tensoreval",
+            "--df",
+            "--result-dir",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/original",
+            "--output-format",
+            "parquet",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/IEEE123Master.rssbundle"
+          ],
+          "exit_code": 0,
+          "elapsed_s": 0.08805024699540809,
+          "log": "original.log",
+          "log_sha256": "6cffb6259698de07ea0d6c17fcb40db8d7573169b9d027ef9934e3191dc34cbf",
+          "full_log": "Run RSS bundle successfully\nresult voltage:\nshape: (281, 11)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+        },
+        {
+          "label": "relocated",
+          "command": [
+            "/tmp/psa-celso-followup-20261210/candidate-tensoreval",
+            "--df",
+            "--result-dir",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/relocated",
+            "--output-format",
+            "parquet",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/isolated/renamed_celso.rssbundle"
+          ],
+          "exit_code": 0,
+          "elapsed_s": 0.08701002900488675,
+          "log": "relocated.log",
+          "log_sha256": "6cffb6259698de07ea0d6c17fcb40db8d7573169b9d027ef9934e3191dc34cbf",
+          "full_log": "Run RSS bundle successfully\nresult voltage:\nshape: (281, 11)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+        },
+        {
+          "label": "parquet-readback",
+          "command": [
+            "/tmp/psa-celso-followup-20261210/candidate-tensoreval",
+            "--df",
+            "--input",
+            "recorded=/tmp/psa-celso-followup-20261210/candidate-artifact-check/original/voltage.parquet",
+            "--result-dir",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/readback",
+            "--output-format",
+            "csv",
+            "/tmp/psa-celso-followup-20261210/candidate-artifact-check/readback.rss"
+          ],
+          "exit_code": 0,
+          "elapsed_s": 0.007803983986377716,
+          "log": "parquet-readback.log",
+          "log_sha256": "a0449d1a084d75bbadaa00f4d67bdc7b1d3bcf14a8cbdcc9dca39ba989753c6a",
+          "full_log": "Run expr_df successfully\nresult voltage:\nshape: (281, 5)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+        }
+      ],
+      "native_metadata_sha256": "eacd539bfe23e3771d6ee0a866b5f4b0e435e24f3a676749bef101cf9ba17da9",
+      "native_reproduction_byte_identical": true,
+      "parquet_byte_identical": true,
+      "original_paths_unavailable_during_relocation": true,
+      "script_absolute_input_prefixes_absent": true,
+      "parquet_sha256": {
+        "voltage.parquet": "88f1f33e1597ceb0c499880872036dce9b6fdaffd3f80290433cee1f6f35e407"
+      },
+      "comparison": {
+        "nodes": 281,
+        "max_relative_error": 6.015164877937915e-06,
+        "rms_relative_error": 1.7848069597048953e-06,
+        "max_absolute_error_v": 0.00730547729584481,
+        "worst_node": "pv_med_1.3",
+        "tolerance": 0.001
+      },
+      "consumer": "celso_reference::official_celso_caller_snapshot_matches_native_with_original_source_bytes",
+      "scope": "原始模型的调用方单步Snapshot：全281节点、源与全部线路物理相端口V/I/PQ、PV总出力、总损耗及7调压tap；不覆盖官方Python多场景Daily／储能应用，不生成原生PV debugtrace CSV；Snapshot无自动Monitor采样或计量积分承诺。",
+      "publishes_catalog": false
+    }
+  },
+  "candidate_archive": {
+    "path": "/tmp/psa-celso-followup-20261210/withdrawn-candidate",
+    "files": {
+      "celso-native-stability-review-summary.json": "291eab33f498d9005e9c58fbf2dbb7a7e7f4a5bec741bbf48e5d6fa99f0e2c14",
+      "celso-native-stability-review.json": "679751a9cefe88ad87b6f2bbd485ba7aa2c804cb0467010242cc804df8245b5e",
+      "celso-native-stability-review.py": "8f0fe4dd1aa73a83e8c96df236173f3bd0f51d89b7be581b17b97943ba29fc3b",
+      "production.patch": "b4651d38bbeedff33b88c71b443a1e671d3f5da1f07ce3ca04a97c84acd1760a",
+      "mems/src/bin/dss2rss.rs": "d8ad74bd02036a62723fd4484611120add66525d3ea9028824bb75e63492e41f",
+      "mems/src/bin/dss2rss/compiler.rs": "f1411abdd82fe01fe7bc86120f06b3067a487e5f53d12238decabf105d7aaf91",
+      "psa/ci/check_celso_publication.py": "58a6dbae4b1ac8144e00e88694fe56e062319c8d12c4ec9a2fe0870f4bdb6cd0",
+      "psa/tests/celso_reference.rs": "59fb6e38b0cd4eafc658f720c1558039649bc2471423213ef07ae66566615cd8",
+      "psa/src/dsa/parse/dss_import/audit/network.rs": "4302d951867e099a70055de5691050be7fb4904279b7f2419fac28232d1f1177",
+      "psa/src/dsa/parse/dss_import/audit/execution.rs": "a207388c2a58e05c7ed2a093edee44f0c69fbce46de058baab8c2832d2206042",
+      "psa/tests/bmopf/opendss_inputs/celso/sources.json": "2570440b9b7d2bc76f0c5bbb6a06bf63c6513d21ed383a60f7f68f4a377faf8f",
+      "psa/tests/bmopf/opendss_inputs/celso/generate_reference.py": "1fa5575286ccbb1b6ec85d1931eede05a6d3ea56d7c63abfb993f0528069ab5b",
+      "psa/tests/bmopf/opendss_inputs/celso/native_reference/metadata.json": "eacd539bfe23e3771d6ee0a866b5f4b0e435e24f3a676749bef101cf9ba17da9",
+      "psa/tests/bmopf/opendss_inputs/celso/native_reference/source_flow.csv": "13012324f2c784c2345a6b735d3a0f546caed81a1fd3b65ce82309d4e4b3e999",
+      "psa/tests/bmopf/opendss_inputs/celso/native_reference/pv_state.csv": "20a767e35a18fa512bf08a7f459d6857fc41f1130e908ddc8db912ce2fa6788c",
+      "psa/tests/bmopf/opendss_inputs/celso/native_reference/summary.csv": "7f792c5bc74d5b14b48828990cd6716034aec2ba584443fdcedc6711931213f0",
+      "psa/tests/bmopf/opendss_inputs/celso/native_reference/line_terminal.csv": "597965ae02a51a607f34a4f979f5f4bf8eb1fde9cbbab3b0598b046efe960da6",
+      "psa/tests/bmopf/opendss_inputs/celso/native_reference/control.csv": "ab00907a9150c5f8f7d1e272b12cb068b3bc8c3104fe444c470ae6b0ce576e15",
+      "psa/tests/bmopf/opendss_inputs/celso/native_reference/bus_phase.csv": "d98aaa3a2dd94d0f0600c1f9964c7140edd33377f3f3e7116e061c81f4dc71a8",
+      "psa/tests/bmopf/opendss_inputs/celso/IEEETestCases/IEEELineCodes.DSS": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/IEEETestCases/IEEELineCodes.DSS": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/LoadshapePV2.csv": "7c8213588289b423a929a3a90f4c7ed6356f16c0a1199b179f42e3da54daf811",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/Switches.dss": "fdd110feb395d23f7f7ae9fef42a59e3bd7f6f622e6f56f12068ce6b57ee6f94",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/Loads.dss": "bda184ab4fb689654710b205d0233536edbd4cc66ecd3d4793ad2adccb5139e6",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/Capacitors.dss": "627fc1a6fc16c33087bd97f7426c9dea940c2e15f109301adf61ee7fa95b2607",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/Regulators.dss": "d0f07ad8fa32165f079e51d696752b685af71f7c5e06b959fad1314a95f8f7d8",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/Loadshapes.dss": "a1ef3e1d82f3dee532321fd0c3148ef4247fd58765b0bf8cafad9d275c097fb7",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/Loadshape_carga.csv": "6e95399cf0cdcd575e16d662ebf3158a1e98ddde0d1f3607b9fd273df35e6208",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/Lines.dss": "58bb240f8ff1a55f2dde5a8e06132ddee1ced9a4fe58c4c69931d49b7c0925d5",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/IEEE123Master.dss": "5e3a262ac3ee3d286157cbfd2eaaa281c5ee1cba654940e97169ef1d78ddb61c",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/PVSystem.dss": "2bb56c6084ab635e00ec2a586eacc7bb219e0a0d3e3f14c582345758894bbeca",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/Meters.dss": "9a10b3b6c16a93c9459f3af4af05cf5d99c729d3bc59aff2f816f79ba57be3df",
+      "psa/tests/bmopf/opendss_inputs/celso/Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS": "953bc5890998b2ee6321a6fedc997f406fcd51743a324929e127e277c14fa983"
+    }
+  },
+  "diagnostic_probe": {
+    "schema": "psa.celso.diagnostic.v1",
+    "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+    "sources": {
+      "sources": {
+        "Examples/Celso_Example/DSSFiles/Switches.dss": "fdd110feb395d23f7f7ae9fef42a59e3bd7f6f622e6f56f12068ce6b57ee6f94",
+        "Examples/Celso_Example/DSSFiles/Regulators.dss": "d0f07ad8fa32165f079e51d696752b685af71f7c5e06b959fad1314a95f8f7d8",
+        "Examples/Celso_Example/DSSFiles/PVSystem.dss": "2bb56c6084ab635e00ec2a586eacc7bb219e0a0d3e3f14c582345758894bbeca",
+        "Examples/Celso_Example/DSSFiles/Meters.dss": "9a10b3b6c16a93c9459f3af4af05cf5d99c729d3bc59aff2f816f79ba57be3df",
+        "Examples/Celso_Example/DSSFiles/Loadshapes.dss": "a1ef3e1d82f3dee532321fd0c3148ef4247fd58765b0bf8cafad9d275c097fb7",
+        "Examples/Celso_Example/DSSFiles/Loadshape_carga.csv": "6e95399cf0cdcd575e16d662ebf3158a1e98ddde0d1f3607b9fd273df35e6208",
+        "Examples/Celso_Example/DSSFiles/LoadshapePV2.csv": "7c8213588289b423a929a3a90f4c7ed6356f16c0a1199b179f42e3da54daf811",
+        "Examples/Celso_Example/DSSFiles/Loads.dss": "bda184ab4fb689654710b205d0233536edbd4cc66ecd3d4793ad2adccb5139e6",
+        "Examples/Celso_Example/DSSFiles/Lines.dss": "58bb240f8ff1a55f2dde5a8e06132ddee1ced9a4fe58c4c69931d49b7c0925d5",
+        "Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS": "953bc5890998b2ee6321a6fedc997f406fcd51743a324929e127e277c14fa983",
+        "Examples/Celso_Example/DSSFiles/IEEE123Master.dss": "5e3a262ac3ee3d286157cbfd2eaaa281c5ee1cba654940e97169ef1d78ddb61c",
+        "Examples/Celso_Example/DSSFiles/Capacitors.dss": "627fc1a6fc16c33087bd97f7426c9dea940c2e15f109301adf61ee7fa95b2607",
+        "IEEETestCases/IEEELineCodes.DSS": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+      },
+      "source_supplement": {
+        "alias": "Examples/IEEETestCases/IEEELineCodes.DSS",
+        "copied_from": "IEEETestCases/IEEELineCodes.DSS",
+        "sha256": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+      }
+    },
+    "cli_sha256": "c1cfe9053799a03f883a866c3d0789e5abb12ae0725f4ae8d8f5f05f9b9d508b",
+    "probe_sha256": "8419dc1a60fe1e3cea0323a8cd49c1181f10901ffe8ccc25b92997f6a81f9750",
+    "versions": {
+      "OpenDSSDirect.py": "0.9.4",
+      "dss-python": "0.15.7",
+      "dss-python-backend": "0.14.5"
+    },
+    "diagnostic_only": true,
+    "publishes_bundle": false,
+    "registers_formal_reference": false,
+    "native_algorithm_or_tolerance_override": false,
+    "pv_debugtrace_toggle_electrical_equal": true,
+    "native_kcl": {
+      "61s": [
+        {
+          "phase": 1,
+          "current": [
+            1.7632893900554336e-07,
+            -9.79827063929406e-09
+          ],
+          "power_va": [
+            0.00042009053736315514,
+            1.1432971138901067e-05
+          ],
+          "power_norm_va": 0.0004202460855393271
+        },
+        {
+          "phase": 2,
+          "current": [
+            2.2953514644541428e-07,
+            2.213947141171957e-07
+          ],
+          "power_va": [
+            -0.0007549605741231952,
+            -0.00021163620674933658
+          ],
+          "power_norm_va": 0.0007840633599956527
+        },
+        {
+          "phase": 3,
+          "current": [
+            4.3546776851144386e-08,
+            -5.88516797961347e-07
+          ],
+          "power_va": [
+            -0.0012854221334523451,
+            -0.0006064218148546107
+          ],
+          "power_norm_va": 0.0014212872611477029
+        }
+      ],
+      "61": [
+        {
+          "phase": 1,
+          "current": [
+            -5.006559149478562e-07,
+            1.8978425941895694e-08
+          ],
+          "power_va": [
+            -0.001192179924836337,
+            -1.142943543721145e-05
+          ],
+          "power_norm_va": 0.0011922347106074322
+        },
+        {
+          "phase": 2,
+          "current": [
+            1.2233613233547658e-08,
+            1.9110393623122945e-07
+          ],
+          "power_va": [
+            -0.00042056322154673147,
+            0.0002116294104169
+          ],
+          "power_norm_va": 0.0004708082737921774
+        },
+        {
+          "phase": 3,
+          "current": [
+            1.805765350582078e-07,
+            1.921944203786552e-07
+          ],
+          "power_va": [
+            0.00018884345195789833,
+            0.0006064253204928188
+          ],
+          "power_norm_va": 0.0006351484225613672
+        }
+      ]
+    },
+    "native_outputs": {
+      "bus_phase.csv": "d98aaa3a2dd94d0f0600c1f9964c7140edd33377f3f3e7116e061c81f4dc71a8",
+      "source_flow.csv": "13012324f2c784c2345a6b735d3a0f546caed81a1fd3b65ce82309d4e4b3e999",
+      "line_terminal.csv": "597965ae02a51a607f34a4f979f5f4bf8eb1fde9cbbab3b0598b046efe960da6",
+      "pv_state.csv": "20a767e35a18fa512bf08a7f459d6857fc41f1130e908ddc8db912ce2fa6788c",
+      "control.csv": "ab00907a9150c5f8f7d1e272b12cb068b3bc8c3104fe444c470ae6b0ce576e15",
+      "summary.csv": "7f792c5bc74d5b14b48828990cd6716034aec2ba584443fdcedc6711931213f0"
+    },
+    "diagnostic_source_changes": {
+      "IEEE123Master.dss": {
+        "official_sha256": "5e3a262ac3ee3d286157cbfd2eaaa281c5ee1cba654940e97169ef1d78ddb61c",
+        "diagnostic_sha256": "f0c05b2ddcab8c6fea3259afa63b24fff7049b4cd1db848dc4496dfeb3f708a1"
+      },
+      "PVSystem.dss": {
+        "official_sha256": "2bb56c6084ab635e00ec2a586eacc7bb219e0a0d3e3f14c582345758894bbeca",
+        "diagnostic_sha256": "fc695eab93afe2c9ae3ea2b8d754b56cf1182abe0cbf035bf4f3bc372090b141"
+      },
+      "IEEELineCodes.DSS": {
+        "official_sha256": "953bc5890998b2ee6321a6fedc997f406fcd51743a324929e127e277c14fa983",
+        "diagnostic_sha256": "755e40ca182b6805ee4b90ca19c474b2fa7972c96e34c98b48930177f0baee29"
+      }
+    },
+    "comparison": {
+      "normal": {
+        "nodes": 281,
+        "node_max_relative_error": 5.9959964815981045e-06,
+        "line_terminal_rows": 526,
+        "line_maxima": {
+          "voltage": 2.9171113371893884e-06,
+          "current": 0.0003285663618746349,
+          "power": 0.002927969386681527
+        },
+        "failures": [
+          {
+            "element": "l51",
+            "terminal": 2,
+            "phase": "2",
+            "quantity": "power",
+            "actual": [
+              0.0016346895766139154,
+              -3.8622274195010756e-09
+            ],
+            "native": [
+              3.5737555419930555e-05,
+              -5.387169645921071e-08
+            ],
+            "relative_error": 0.001598952021976043,
+            "absolute_error": 0.001598952021976043
+          },
+          {
+            "element": "l60",
+            "terminal": 2,
+            "phase": "3",
+            "quantity": "power",
+            "actual": [
+              0.0008932973938823394,
+              -0.03364725992584077
+            ],
+            "native": [
+              -0.0008904585867934734,
+              -0.03364738645529765
+            ],
+            "relative_error": 0.0017837559851634512,
+            "absolute_error": 0.0017837559851634512
+          },
+          {
+            "element": "sw6",
+            "terminal": 1,
+            "phase": "1",
+            "quantity": "power",
+            "actual": [
+              0.0009292190700042645,
+              0.03282224537732572
+            ],
+            "native": [
+              -0.00020605704559716422,
+              0.032818869223243896
+            ],
+            "relative_error": 0.0011352811356978732,
+            "absolute_error": 0.0011352811356978732
+          },
+          {
+            "element": "sw6",
+            "terminal": 1,
+            "phase": "3",
+            "quantity": "power",
+            "actual": [
+              -0.0017025086651499283,
+              0.03334028348558575
+            ],
+            "native": [
+              0.001079302038751371,
+              0.03425381177579047
+            ],
+            "relative_error": 0.002927969386681527,
+            "absolute_error": 0.002927969386681527
+          },
+          {
+            "element": "sw6",
+            "terminal": 2,
+            "phase": "1",
+            "quantity": "power",
+            "actual": [
+              -0.0009292190700040742,
+              -0.03282224537732572
+            ],
+            "native": [
+              0.0002060570455973545,
+              -0.032818869223243896
+            ],
+            "relative_error": 0.0011352811356978732,
+            "absolute_error": 0.0011352811356978732
+          },
+          {
+            "element": "sw6",
+            "terminal": 2,
+            "phase": "3",
+            "quantity": "power",
+            "actual": [
+              0.0017025086651501244,
+              -0.03334028348558575
+            ],
+            "native": [
+              -0.0010793020387511714,
+              -0.03425381177579047
+            ],
+            "relative_error": 0.002927969386681524,
+            "absolute_error": 0.002927969386681524
+          },
+          {
+            "element": "sw7",
+            "terminal": 1,
+            "phase": "1",
+            "quantity": "power",
+            "actual": [
+              -0.0011300256202506041,
+              -3.4790547966547745e-05
+            ],
+            "native": [
+              0.0,
+              -0.0
+            ],
+            "relative_error": 0.0011305610486172673,
+            "absolute_error": 0.0011305610486172673
+          },
+          {
+            "element": "sw7",
+            "terminal": 1,
+            "phase": "2",
+            "quantity": "power",
+            "actual": [
+              -0.0025937454227415746,
+              0.0001941161034931325
+            ],
+            "native": [
+              -0.0,
+              0.0
+            ],
+            "relative_error": 0.0026009991118084268,
+            "absolute_error": 0.0026009991118084268
+          },
+          {
+            "element": "sw7",
+            "terminal": 1,
+            "phase": "3",
+            "quantity": "power",
+            "actual": [
+              -0.0009974664168411987,
+              -0.0005593006436276692
+            ],
+            "native": [
+              0.0,
+              0.0
+            ],
+            "relative_error": 0.0011435718004079783,
+            "absolute_error": 0.0011435718004079783
+          },
+          {
+            "element": "sw7",
+            "terminal": 2,
+            "phase": "1",
+            "quantity": "power",
+            "actual": [
+              0.0011300256202506043,
+              3.4790547966547745e-05
+            ],
+            "native": [
+              0.0,
+              -0.0
+            ],
+            "relative_error": 0.0011305610486172675,
+            "absolute_error": 0.0011305610486172675
+          },
+          {
+            "element": "sw7",
+            "terminal": 2,
+            "phase": "2",
+            "quantity": "power",
+            "actual": [
+              0.002593745422741576,
+              -0.0001941161034931325
+            ],
+            "native": [
+              -0.0,
+              0.0
+            ],
+            "relative_error": 0.002600999111808428,
+            "absolute_error": 0.002600999111808428
+          },
+          {
+            "element": "sw7",
+            "terminal": 2,
+            "phase": "3",
+            "quantity": "power",
+            "actual": [
+              0.000997466416841199,
+              0.0005593006436276692
+            ],
+            "native": [
+              0.0,
+              0.0
+            ],
+            "relative_error": 0.0011435718004079785,
+            "absolute_error": 0.0011435718004079785
+          }
+        ],
+        "numerical_pass": false
+      },
+      "newton": {
+        "nodes": 281,
+        "node_max_relative_error": 6.015164877937915e-06,
+        "line_terminal_rows": 526,
+        "line_maxima": {
+          "voltage": 2.9130968933760565e-06,
+          "current": 0.00032997984142813804,
+          "power": 0.0015662188277531124
+        },
+        "failures": [
+          {
+            "element": "l60",
+            "terminal": 2,
+            "phase": "2",
+            "quantity": "power",
+            "actual": [
+              1.5884095515197177e-05,
+              -0.03443321399120278
+            ],
+            "native": [
+              -0.0011676109776109778,
+              -0.03468111330998848
+            ],
+            "relative_error": 0.0012091793334193012,
+            "absolute_error": 0.0012091793334193012
+          },
+          {
+            "element": "l60",
+            "terminal": 2,
+            "phase": "3",
+            "quantity": "power",
+            "actual": [
+              0.00041221627545092593,
+              -0.03377590802074811
+            ],
+            "native": [
+              -0.0008904585867934734,
+              -0.03364738645529765
+            ],
+            "relative_error": 0.001308999461233389,
+            "absolute_error": 0.001308999461233389
+          },
+          {
+            "element": "sw6",
+            "terminal": 1,
+            "phase": "3",
+            "quantity": "power",
+            "actual": [
+              -0.0004122258915244016,
+              0.03377591445458475
+            ],
+            "native": [
+              0.001079302038751371,
+              0.03425381177579047
+            ],
+            "relative_error": 0.001566218827753112,
+            "absolute_error": 0.001566218827753112
+          },
+          {
+            "element": "sw6",
+            "terminal": 2,
+            "phase": "3",
+            "quantity": "power",
+            "actual": [
+              0.0004122258915245994,
+              -0.03377591445458474
+            ],
+            "native": [
+              -0.0010793020387511714,
+              -0.03425381177579047
+            ],
+            "relative_error": 0.0015662188277531124,
+            "absolute_error": 0.0015662188277531124
+          }
+        ],
+        "numerical_pass": false
+      }
+    },
+    "logs": [
+      {
+        "label": "normal-bus_phase",
+        "command": [
+          "/tmp/psa-celso-followup-20261210/tensoreval",
+          "--df",
+          "--input",
+          "para=/tmp/psa-celso-followup-20261210/final-reproduction/normal-bus_phase-para.csv",
+          "--result-dir",
+          "/tmp/psa-celso-followup-20261210/final-reproduction/normal-bus_phase",
+          "/tmp/psa-celso-followup-20261210/final-reproduction/diagnostic.rss"
+        ],
+        "exit_code": 0,
+        "log_sha256": "4dbd5c56e0b0ead428e1d7ae7b30cee7c524d0147502807ed853883412cf3f39",
+        "full_log": "Run expr_df successfully\nresult voltage:\nshape: (281, 11)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+      },
+      {
+        "label": "normal-branch_flow",
+        "command": [
+          "/tmp/psa-celso-followup-20261210/tensoreval",
+          "--df",
+          "--input",
+          "para=/tmp/psa-celso-followup-20261210/final-reproduction/normal-branch_flow-para.csv",
+          "--result-dir",
+          "/tmp/psa-celso-followup-20261210/final-reproduction/normal-branch_flow",
+          "/tmp/psa-celso-followup-20261210/final-reproduction/diagnostic.rss"
+        ],
+        "exit_code": 0,
+        "log_sha256": "9b4a433d1d79ed9bdacb24c102d652944a1a4cc290ad69692b5e8fced928c6cb",
+        "full_log": "Run expr_df successfully\nresult voltage:\nshape: (278, 39)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+      },
+      {
+        "label": "newton-bus_phase",
+        "command": [
+          "/tmp/psa-celso-followup-20261210/tensoreval",
+          "--df",
+          "--input",
+          "para=/tmp/psa-celso-followup-20261210/final-reproduction/newton-bus_phase-para.csv",
+          "--result-dir",
+          "/tmp/psa-celso-followup-20261210/final-reproduction/newton-bus_phase",
+          "/tmp/psa-celso-followup-20261210/final-reproduction/diagnostic.rss"
+        ],
+        "exit_code": 0,
+        "log_sha256": "4dbd5c56e0b0ead428e1d7ae7b30cee7c524d0147502807ed853883412cf3f39",
+        "full_log": "Run expr_df successfully\nresult voltage:\nshape: (281, 11)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+      },
+      {
+        "label": "newton-branch_flow",
+        "command": [
+          "/tmp/psa-celso-followup-20261210/tensoreval",
+          "--df",
+          "--input",
+          "para=/tmp/psa-celso-followup-20261210/final-reproduction/newton-branch_flow-para.csv",
+          "--result-dir",
+          "/tmp/psa-celso-followup-20261210/final-reproduction/newton-branch_flow",
+          "/tmp/psa-celso-followup-20261210/final-reproduction/diagnostic.rss"
+        ],
+        "exit_code": 0,
+        "log_sha256": "9b4a433d1d79ed9bdacb24c102d652944a1a4cc290ad69692b5e8fced928c6cb",
+        "full_log": "Run expr_df successfully\nresult voltage:\nshape: (278, 39)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+      }
+    ],
+    "metric": "abs(actual-native)/max(abs(native),1), fixed tolerance=1e-3"
+  },
+  "independent_native_stability": {
+    "iterations": 15,
+    "control_iterations": 5,
+    "elements": {
+      "Line.Sw6": {
+        "n": 3,
+        "terminals": 2,
+        "buses": [
+          "61",
+          "61s"
+        ],
+        "order": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "V": [
+          [
+            2378.683402563011,
+            -67.34012392734536
+          ],
+          [
+            -1243.1893655535443,
+            -2121.1207454252763
+          ],
+          [
+            -1185.548828850169,
+            2096.448746119408
+          ],
+          [
+            2378.6834025630114,
+            -67.34012392733158
+          ],
+          [
+            -1243.1893655535318,
+            -2121.120745425283
+          ],
+          [
+            -1185.548828850181,
+            2096.4487461194008
+          ]
+        ],
+        "I": [
+          [
+            -4.76837158203125e-07,
+            -1.3783574104309082e-05
+          ],
+          [
+            -1.239776611328125e-05,
+            6.9141387939453125e-06
+          ],
+          [
+            1.2159347534179688e-05,
+            7.3909759521484375e-06
+          ],
+          [
+            4.76837158203125e-07,
+            1.3783574104309082e-05
+          ],
+          [
+            1.239776611328125e-05,
+            -6.9141387939453125e-06
+          ],
+          [
+            -1.2159347534179688e-05,
+            -7.3909759521484375e-06
+          ]
+        ],
+        "Powers_W_var": [
+          [
+            -0.00020605704559716422,
+            0.032818869223243896
+          ],
+          [
+            0.0007470477560642483,
+            0.03489274272040538
+          ],
+          [
+            0.001079302038751371,
+            0.03425381177579047
+          ],
+          [
+            0.0002060570455973545,
+            -0.032818869223243896
+          ],
+          [
+            -0.0007470477560640437,
+            -0.03489274272040537
+          ],
+          [
+            -0.0010793020387511714,
+            -0.03425381177579047
+          ]
+        ],
+        "Yprim": [
+          [
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ]
+          ]
+        ],
+        "plain_YV_I": [
+          [
+            -4.76837158203125e-07,
+            -1.3783574104309082e-05
+          ],
+          [
+            -1.239776611328125e-05,
+            6.9141387939453125e-06
+          ],
+          [
+            1.2159347534179688e-05,
+            7.3909759521484375e-06
+          ],
+          [
+            4.76837158203125e-07,
+            1.3783574104309082e-05
+          ],
+          [
+            1.239776611328125e-05,
+            -6.9141387939453125e-06
+          ],
+          [
+            -1.2159347534179688e-05,
+            -7.3909759521484375e-06
+          ]
+        ],
+        "high_precision_YV_I": [
+          [
+            -4.547473508864641e-07,
+            -1.3784529073745944e-05
+          ],
+          [
+            -1.2505552149377763e-05,
+            6.821210263296962e-06
+          ],
+          [
+            1.2050804798491299e-05,
+            7.275957614183426e-06
+          ],
+          [
+            4.547473508864641e-07,
+            1.3784529073745944e-05
+          ],
+          [
+            1.2505552149377763e-05,
+            -6.821210263296962e-06
+          ],
+          [
+            -1.2050804798491299e-05,
+            -7.275957614183426e-06
+          ]
+        ],
+        "plain_YV_power": [
+          [
+            -0.00020605704559716422,
+            0.032818869223243896
+          ],
+          [
+            0.0007470477560642483,
+            0.03489274272040538
+          ],
+          [
+            0.001079302038751371,
+            0.03425381177579047
+          ],
+          [
+            0.0002060570455973545,
+            -0.032818869223243896
+          ],
+          [
+            -0.0007470477560640437,
+            -0.03489274272040537
+          ],
+          [
+            -0.0010793020387511714,
+            -0.03425381177579047
+          ]
+        ],
+        "high_YV_power": [
+          [
+            -0.000153448079806983,
+            0.03281965326283108
+          ],
+          [
+            0.0010781588440947083,
+            0.0350058421565783
+          ],
+          [
+            0.0009668547015194463,
+            0.03388989763778546
+          ],
+          [
+            0.00015344807980717328,
+            -0.03281965326283108
+          ],
+          [
+            -0.0010781588440945053,
+            -0.0350058421565783
+          ],
+          [
+            -0.0009668547015192486,
+            -0.033889897637785465
+          ]
+        ],
+        "native_VconjI_power": [
+          [
+            -0.00020605704559716422,
+            0.032818869223243896
+          ],
+          [
+            0.0007470477560642483,
+            0.03489274272040538
+          ],
+          [
+            0.001079302038751371,
+            0.03425381177579047
+          ],
+          [
+            0.0002060570455973545,
+            -0.032818869223243896
+          ],
+          [
+            -0.0007470477560640437,
+            -0.03489274272040537
+          ],
+          [
+            -0.0010793020387511714,
+            -0.03425381177579047
+          ]
+        ],
+        "stable_difference_I": [
+          [
+            -4.547473508864641e-07,
+            -1.3784529073745944e-05
+          ],
+          [
+            -1.2505552149377763e-05,
+            6.821210263296962e-06
+          ],
+          [
+            1.2050804798491299e-05,
+            7.275957614183426e-06
+          ],
+          [
+            4.547473508864641e-07,
+            1.3784529073745944e-05
+          ],
+          [
+            1.2505552149377763e-05,
+            -6.821210263296962e-06
+          ],
+          [
+            -1.2050804798491299e-05,
+            -7.275957614183426e-06
+          ]
+        ],
+        "stable_difference_power": [
+          [
+            -0.000153448079806983,
+            0.03281965326283108
+          ],
+          [
+            0.0010781588440947083,
+            0.0350058421565783
+          ],
+          [
+            0.0009668547015194463,
+            0.03388989763778546
+          ],
+          [
+            0.00015344807980717328,
+            -0.03281965326283108
+          ],
+          [
+            -0.0010781588440945053,
+            -0.0350058421565783
+          ],
+          [
+            -0.0009668547015192486,
+            -0.033889897637785465
+          ]
+        ],
+        "native_minus_stable_power": [
+          [
+            -5.260896579018122e-05,
+            -7.840395871844263e-07
+          ],
+          [
+            -0.0003311110880304599,
+            -0.00011309943617292262
+          ],
+          [
+            0.00011244733723192457,
+            0.0003639141380050101
+          ],
+          [
+            5.260896579018122e-05,
+            7.840395871844263e-07
+          ],
+          [
+            0.00033111108803046164,
+            0.00011309943617292956
+          ],
+          [
+            -0.00011244733723192284,
+            -0.00036391413800500316
+          ]
+        ]
+      },
+      "Line.Sw7": {
+        "n": 3,
+        "terminals": 2,
+        "buses": [
+          "151",
+          "300_open"
+        ],
+        "order": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "V": [
+          [
+            2365.1526678471637,
+            -74.86091586018337
+          ],
+          [
+            -1250.734922254954,
+            -2094.3724492823685
+          ],
+          [
+            -1172.9439135978037,
+            2091.8417207569796
+          ],
+          [
+            2365.1526678471637,
+            -74.86091586018337
+          ],
+          [
+            -1250.734922254954,
+            -2094.3724492823685
+          ],
+          [
+            -1172.9439135978037,
+            2091.8417207569796
+          ]
+        ],
+        "I": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "Powers_W_var": [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "Yprim": [
+          [
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -1000000.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              1000000.0,
+              0.0
+            ]
+          ]
+        ],
+        "plain_YV_I": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "high_precision_YV_I": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "plain_YV_power": [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "high_YV_power": [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "native_VconjI_power": [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "stable_difference_I": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            -0.0
+          ]
+        ],
+        "stable_difference_power": [
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ]
+        ],
+        "native_minus_stable_power": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            -0.0
+          ],
+          [
+            -0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      },
+      "Line.L60": {
+        "n": 3,
+        "terminals": 2,
+        "buses": [
+          "60.1.2.3",
+          "61.1.2.3"
+        ],
+        "order": [
+          1,
+          2,
+          3,
+          1,
+          2,
+          3
+        ],
+        "V": [
+          [
+            2378.6833472362528,
+            -67.34009437858546
+          ],
+          [
+            -1243.1893140898317,
+            -2121.1207156460714
+          ],
+          [
+            -1185.5488219452025,
+            2096.4486840661016
+          ],
+          [
+            2378.683402563011,
+            -67.34012392734536
+          ],
+          [
+            -1243.1893655535443,
+            -2121.1207454252763
+          ],
+          [
+            -1185.548828850169,
+            2096.448746119408
+          ]
+        ],
+        "I": [
+          [
+            -0.00010847488374565728,
+            0.0018491366354282945
+          ],
+          [
+            0.0013814032026857603,
+            -0.001096034754482389
+          ],
+          [
+            -0.0013290445695020026,
+            -0.0008574170497013256
+          ],
+          [
+            -2.3818756744731218e-08,
+            1.3802552530250978e-05
+          ],
+          [
+            1.2409999726514798e-05,
+            -6.723034857714083e-06
+          ],
+          [
+            -1.197877099912148e-05,
+            -7.198781531769782e-06
+          ]
+        ],
+        "Powers_W_var": [
+          [
+            -0.38254843510782477,
+            -4.391205812548619
+          ],
+          [
+            0.6074763227722437,
+            -4.292701644520173
+          ],
+          [
+            -0.2218836218564153,
+            -3.8027835119868096
+          ],
+          [
+            -0.000986122879239173,
+            -0.03283029865868111
+          ],
+          [
+            -0.0011676109776109778,
+            -0.03468111330998848
+          ],
+          [
+            -0.0008904585867934734,
+            -0.03364738645529765
+          ]
+        ],
+        "Yprim": [
+          [
+            [
+              5.223522606566325,
+              -10.037208103751569
+            ],
+            [
+              -2.2690160709166296,
+              3.3249542260994485
+            ],
+            [
+              -1.3898672567768031,
+              2.6359828839792963
+            ],
+            [
+              -5.223522606566325,
+              10.037208415249438
+            ],
+            [
+              2.2690160709166296,
+              -3.324954321508659
+            ],
+            [
+              1.3898672567768031,
+              -2.635982944628909
+            ]
+          ],
+          [
+            [
+              -2.2690160709166296,
+              3.3249542260994485
+            ],
+            [
+              4.671251353582794,
+              -9.685995838505479
+            ],
+            [
+              -0.8187768684459634,
+              2.159756110898918
+            ],
+            [
+              2.2690160709166296,
+              -3.324954321508659
+            ],
+            [
+              -4.671251353582794,
+              9.685996134149555
+            ],
+            [
+              0.8187768684459634,
+              -2.1597561472626445
+            ]
+          ],
+          [
+            [
+              -1.3898672567768031,
+              2.6359828839792963
+            ],
+            [
+              -0.8187768684459634,
+              2.159756110898918
+            ],
+            [
+              4.196712214812308,
+              -9.347846021830593
+            ],
+            [
+              1.3898672567768031,
+              -2.635982944628909
+            ],
+            [
+              0.8187768684459634,
+              -2.1597561472626445
+            ],
+            [
+              -4.196712214812308,
+              9.347846302922928
+            ]
+          ],
+          [
+            [
+              -5.223522606566325,
+              10.037208415249438
+            ],
+            [
+              2.2690160709166296,
+              -3.324954321508659
+            ],
+            [
+              1.3898672567768031,
+              -2.635982944628909
+            ],
+            [
+              5.223522606566325,
+              -10.037208103751569
+            ],
+            [
+              -2.2690160709166296,
+              3.3249542260994485
+            ],
+            [
+              -1.3898672567768031,
+              2.6359828839792963
+            ]
+          ],
+          [
+            [
+              2.2690160709166296,
+              -3.324954321508659
+            ],
+            [
+              -4.671251353582794,
+              9.685996134149555
+            ],
+            [
+              0.8187768684459634,
+              -2.1597561472626445
+            ],
+            [
+              -2.2690160709166296,
+              3.3249542260994485
+            ],
+            [
+              4.671251353582794,
+              -9.685995838505479
+            ],
+            [
+              -0.8187768684459634,
+              2.159756110898918
+            ]
+          ],
+          [
+            [
+              1.3898672567768031,
+              -2.635982944628909
+            ],
+            [
+              0.8187768684459634,
+              -2.1597561472626445
+            ],
+            [
+              -4.196712214812308,
+              9.347846302922928
+            ],
+            [
+              -1.3898672567768031,
+              2.6359828839792963
+            ],
+            [
+              -0.8187768684459634,
+              2.159756110898918
+            ],
+            [
+              4.196712214812308,
+              -9.347846021830593
+            ]
+          ]
+        ],
+        "plain_YV_I": [
+          [
+            -0.00010847488374565728,
+            0.0018491366354282945
+          ],
+          [
+            0.0013814032026857603,
+            -0.001096034754482389
+          ],
+          [
+            -0.0013290445695020026,
+            -0.0008574170497013256
+          ],
+          [
+            -2.3818756744731218e-08,
+            1.3802552530250978e-05
+          ],
+          [
+            1.2409999726514798e-05,
+            -6.723034857714083e-06
+          ],
+          [
+            -1.197877099912148e-05,
+            -7.198781531769782e-06
+          ]
+        ],
+        "high_precision_YV_I": [
+          [
+            -0.00010847488360966187,
+            0.0018491366336903208
+          ],
+          [
+            0.0013814032069444737,
+            -0.0010960347540885217
+          ],
+          [
+            -0.0013290445705355085,
+            -0.0008574170489367516
+          ],
+          [
+            -2.381896615333868e-08,
+            1.3802554338349423e-05
+          ],
+          [
+            1.2409994273180253e-05,
+            -6.723033986639e-06
+          ],
+          [
+            -1.1978771485026367e-05,
+            -7.1987836475562805e-06
+          ]
+        ],
+        "plain_YV_power": [
+          [
+            -0.38254843510782477,
+            -4.391205812548619
+          ],
+          [
+            0.6074763227722437,
+            -4.292701644520173
+          ],
+          [
+            -0.2218836218564153,
+            -3.8027835119868096
+          ],
+          [
+            -0.000986122879239173,
+            -0.03283029865868111
+          ],
+          [
+            -0.0011676109776109778,
+            -0.03468111330998848
+          ],
+          [
+            -0.0008904585867934734,
+            -0.03364738645529765
+          ]
+        ],
+        "high_YV_power": [
+          [
+            -0.3825484346672995,
+            -4.391205808423688
+          ],
+          [
+            0.6074763166424171,
+            -4.292701653063767
+          ],
+          [
+            -0.2218836190282536,
+            -3.802783513247062
+          ],
+          [
+            -0.0009861234991135252,
+            -0.03283030294547327
+          ],
+          [
+            -0.0011676060457388952,
+            -0.03468110065989616
+          ],
+          [
+            -0.0008904624463674533,
+            -0.03364738998234054
+          ]
+        ],
+        "native_VconjI_power": [
+          [
+            -0.38254843510782477,
+            -4.391205812548619
+          ],
+          [
+            0.6074763227722437,
+            -4.292701644520173
+          ],
+          [
+            -0.2218836218564153,
+            -3.8027835119868096
+          ],
+          [
+            -0.000986122879239173,
+            -0.03283029865868111
+          ],
+          [
+            -0.0011676109776109778,
+            -0.03468111330998848
+          ],
+          [
+            -0.0008904585867934734,
+            -0.03364738645529765
+          ]
+        ]
+      },
+      "Transformer.XFM1": {
+        "n": 4,
+        "terminals": 2,
+        "buses": [
+          "61s",
+          "610"
+        ],
+        "order": [
+          1,
+          2,
+          3,
+          0,
+          1,
+          2,
+          3,
+          0
+        ],
+        "V": [
+          [
+            2378.6834025630114,
+            -67.34012392733158
+          ],
+          [
+            -1243.1893655535318,
+            -2121.120745425283
+          ],
+          [
+            -1185.548828850181,
+            2096.4487461194008
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            276.38865075998376,
+            -4.231084478712777
+          ],
+          [
+            -141.51974076892697,
+            -241.2057711952053
+          ],
+          [
+            -134.86891173126932,
+            245.43685806049467
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "I": [
+          [
+            -3.0050821919758164e-07,
+            -1.3793372374948376e-05
+          ],
+          [
+            -1.2168230966835836e-05,
+            7.135533508062508e-06
+          ],
+          [
+            1.2202894311030832e-05,
+            6.8024591541870905e-06
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -2.2737367544323206e-13,
+            -6.821210263296962e-13
+          ],
+          [
+            2.2737367544323206e-13,
+            4.547473508864641e-13
+          ],
+          [
+            1.3642420526593924e-12,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "Powers_W_var": [
+          [
+            0.0002140334917658007,
+            0.03283030219438279
+          ],
+          [
+            -7.912818059150478e-06,
+            0.03468110651365604
+          ],
+          [
+            -0.0002061200947011746,
+            0.03364738996093585
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -5.995739168698616e-11,
+            1.8949254735131582e-10
+          ],
+          [
+            -1.4186554907595054e-10,
+            9.51188447803557e-12
+          ],
+          [
+            -1.8399384098020525e-10,
+            3.348352830387212e-10
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "Yprim": [
+          [
+            [
+              0.08143847104000979,
+              -0.17441940543162132
+            ],
+            [
+              -0.04071923552000489,
+              0.08720970127119158
+            ],
+            [
+              -0.04071923552000489,
+              0.08720970127119158
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -0.7058000823467514,
+              1.5116348220339872
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              -0.04071923552000489,
+              0.08720970127119158
+            ],
+            [
+              0.08143847104000979,
+              -0.17441940543162132
+            ],
+            [
+              -0.04071923552000489,
+              0.08720970127119158
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              -0.7058000823467514,
+              1.5116348220339872
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              -0.04071923552000489,
+              0.08720970127119158
+            ],
+            [
+              -0.04071923552000489,
+              0.08720970127119158
+            ],
+            [
+              0.08143847104000979,
+              -0.17441940543162132
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              -0.7058000823467514,
+              1.5116348220339872
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              -0.7058000823467514,
+              1.5116348220339872
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              6.116934047005178,
+              -13.100835341308445
+            ],
+            [
+              -3.058467023502589,
+              6.5504175621472776
+            ],
+            [
+              -3.058467023502589,
+              6.5504175621472776
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              -0.7058000823467514,
+              1.5116348220339872
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -3.058467023502589,
+              6.5504175621472776
+            ],
+            [
+              6.116934047005178,
+              -13.100835341308445
+            ],
+            [
+              -3.058467023502589,
+              6.5504175621472776
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              0.3529000411733757,
+              -0.7558174110169936
+            ],
+            [
+              -0.7058000823467514,
+              1.5116348220339872
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              -3.058467023502589,
+              6.5504175621472776
+            ],
+            [
+              -3.058467023502589,
+              6.5504175621472776
+            ],
+            [
+              6.116934047005178,
+              -13.100835341308445
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        ],
+        "plain_YV_I": [
+          [
+            -3.0050821919758164e-07,
+            -1.3793372374948376e-05
+          ],
+          [
+            -1.2168230966835836e-05,
+            7.135533508062508e-06
+          ],
+          [
+            1.2202894311030832e-05,
+            6.8024591541870905e-06
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -2.2737367544323206e-13,
+            -6.821210263296962e-13
+          ],
+          [
+            2.2737367544323206e-13,
+            4.547473508864641e-13
+          ],
+          [
+            1.3642420526593924e-12,
+            0.0
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "high_precision_YV_I": [
+          [
+            -3.005082448485621e-07,
+            -1.3793372406391464e-05
+          ],
+          [
+            -1.216823097141318e-05,
+            7.1355335199921965e-06
+          ],
+          [
+            1.2202894279160028e-05,
+            6.802459100789965e-06
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -3.6964211330256183e-13,
+            -2.126306686278456e-13
+          ],
+          [
+            -2.982860347920597e-13,
+            3.5472618624647424e-13
+          ],
+          [
+            1.1858484172431531e-12,
+            2.3555477107378336e-13
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "plain_YV_power": [
+          [
+            0.0002140334917658007,
+            0.03283030219438279
+          ],
+          [
+            -7.912818059150478e-06,
+            0.03468110651365604
+          ],
+          [
+            -0.0002061200947011746,
+            0.03364738996093585
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -5.995739168698616e-11,
+            1.8949254735131582e-10
+          ],
+          [
+            -1.4186554907595054e-10,
+            9.51188447803557e-12
+          ],
+          [
+            -1.8399384098020525e-10,
+            3.348352830387212e-10
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "high_YV_power": [
+          [
+            0.00021403343286762063,
+            0.032830302270903285
+          ],
+          [
+            -7.912837672954115e-06,
+            0.034681106538196
+          ],
+          [
+            -0.00020612016886111667,
+            0.03364738983081545
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -1.0126522663803451e-10,
+            6.03326906205165e-11
+          ],
+          [
+            -4.3348640997951424e-11,
+            1.2214907098032972e-10
+          ],
+          [
+            -1.0212026259832378e-10,
+            3.2281992529199947e-10
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ],
+        "native_VconjI_power": [
+          [
+            0.0002140334917658007,
+            0.03283030219438279
+          ],
+          [
+            -7.912818059150478e-06,
+            0.03468110651365604
+          ],
+          [
+            -0.0002061200947011746,
+            0.03364738996093585
+          ],
+          [
+            0.0,
+            0.0
+          ],
+          [
+            -5.995739168698616e-11,
+            1.8949254735131582e-10
+          ],
+          [
+            -1.4186554907595054e-10,
+            9.51188447803557e-12
+          ],
+          [
+            -1.8399384098020525e-10,
+            3.348352830387212e-10
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "connections": {
+      "Line.l51": [
+        "51.1.2.3",
+        "151.1.2.3"
+      ],
+      "Line.l60": [
+        "60.1.2.3",
+        "61.1.2.3"
+      ],
+      "Line.sw6": [
+        "61",
+        "61s"
+      ],
+      "Line.sw7": [
+        "151",
+        "300_open"
+      ],
+      "Transformer.xfm1": [
+        "61s",
+        "610"
+      ]
+    },
+    "kcl": {
+      "61s": {
+        "I": {
+          "I": [
+            [
+              1.7632893900554336e-07,
+              -9.79827063929406e-09
+            ],
+            [
+              2.2953514644541428e-07,
+              2.213947141171957e-07
+            ],
+            [
+              4.3546776851144386e-08,
+              -5.88516797961347e-07
+            ]
+          ],
+          "Powers_W_var": [
+            [
+              0.00042009053736315514,
+              1.1432971138901067e-05
+            ],
+            [
+              -0.0007549605741231952,
+              -0.00021163620674933658
+            ],
+            [
+              -0.0012854221334523451,
+              -0.0006064218148546107
+            ]
+          ]
+        },
+        "plain_YV_I": {
+          "I": [
+            [
+              1.7632893900554336e-07,
+              -9.79827063929406e-09
+            ],
+            [
+              2.2953514644541428e-07,
+              2.213947141171957e-07
+            ],
+            [
+              4.3546776851144386e-08,
+              -5.88516797961347e-07
+            ]
+          ],
+          "Powers_W_var": [
+            [
+              0.00042009053736315514,
+              1.1432971138901067e-05
+            ],
+            [
+              -0.0007549605741231952,
+              -0.00021163620674933658
+            ],
+            [
+              -0.0012854221334523451,
+              -0.0006064218148546107
+            ]
+          ]
+        },
+        "high_precision_YV_I": {
+          "I": [
+            [
+              1.54239106037902e-07,
+              -8.843332645520297e-09
+            ],
+            [
+              3.3732117796458353e-07,
+              3.1432325669523467e-07
+            ],
+            [
+              1.5208948066872886e-07,
+              -4.73498513393461e-07
+            ]
+          ],
+          "Powers_W_var": [
+            [
+              0.00036748151267479375,
+              1.0649008072209623e-05
+            ],
+            [
+              -0.0010860716817674594,
+              -0.00032473561838230325
+            ],
+            [
+              -0.0011729748703803655,
+              -0.00024250780697001196
+            ]
+          ]
+        }
+      },
+      "61": {
+        "I": {
+          "I": [
+            [
+              -5.006559149478562e-07,
+              1.8978425941895694e-08
+            ],
+            [
+              1.2233613233547658e-08,
+              1.9110393623122945e-07
+            ],
+            [
+              1.805765350582078e-07,
+              1.921944203786552e-07
+            ]
+          ],
+          "Powers_W_var": [
+            [
+              -0.001192179924836337,
+              -1.142943543721145e-05
+            ],
+            [
+              -0.00042056322154673147,
+              0.0002116294104169
+            ],
+            [
+              0.00018884345195789833,
+              0.0006064253204928188
+            ]
+          ]
+        },
+        "plain_YV_I": {
+          "I": [
+            [
+              -5.006559149478562e-07,
+              1.8978425941895694e-08
+            ],
+            [
+              1.2233613233547658e-08,
+              1.9110393623122945e-07
+            ],
+            [
+              1.805765350582078e-07,
+              1.921944203786552e-07
+            ]
+          ],
+          "Powers_W_var": [
+            [
+              -0.001192179924836337,
+              -1.142943543721145e-05
+            ],
+            [
+              -0.00042056322154673147,
+              0.0002116294104169
+            ],
+            [
+              0.00018884345195789833,
+              0.0006064253204928188
+            ]
+          ]
+        },
+        "high_precision_YV_I": {
+          "I": [
+            [
+              -4.785663170398028e-07,
+              1.802526460347946e-08
+            ],
+            [
+              -9.555787619750994e-08,
+              9.817627665796173e-08
+            ],
+            [
+              7.203331346493251e-08,
+              7.71739666271454e-08
+            ]
+          ],
+          "Powers_W_var": [
+            [
+              -0.0011395715789205084,
+              -1.0649682642189553e-05
+            ],
+            [
+              -8.944720164418742e-05,
+              0.00032474149668213924
+            ],
+            [
+              7.639225515199218e-05,
+              0.0002425076554449183
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "independent_native_summary": {
+    "Line.Sw6": {
+      "Powers_W_var_terminal1_sum": [
+        0.001620292749218455,
+        0.10196542371943974
+      ],
+      "plain_YV_power_terminal1_sum": [
+        0.001620292749218455,
+        0.10196542371943974
+      ],
+      "high_YV_power_terminal1_sum": [
+        0.0018915654658071715,
+        0.10171539305719485
+      ],
+      "stable_difference_power_terminal1_sum": [
+        0.0018915654658071715,
+        0.10171539305719485
+      ],
+      "native_vs_stable_max_abs_VA": 0.00038089093385177824,
+      "phase_voltage_ulp_W_scale": [
+        0.0010826616079181056,
+        0.0012500045409264652,
+        0.0012245105135522236
+      ]
+    },
+    "Line.Sw7": {
+      "Powers_W_var_terminal1_sum": [
+        0.0,
+        0.0
+      ],
+      "plain_YV_power_terminal1_sum": [
+        0.0,
+        0.0
+      ],
+      "high_YV_power_terminal1_sum": [
+        0.0,
+        0.0
+      ],
+      "stable_difference_power_terminal1_sum": [
+        0.0,
+        0.0
+      ],
+      "native_vs_stable_max_abs_VA": 0.0,
+      "phase_voltage_ulp_W_scale": [
+        0.0010766108344015222,
+        0.0012402534558922996,
+        0.0012193250383127712
+      ]
+    },
+    "Transformer.XFM1": {
+      "Powers_W_var_terminal1_sum": [
+        5.790054756179067e-10,
+        0.10115879866897468
+      ],
+      "plain_YV_power_terminal1_sum": [
+        5.790054756179067e-10,
+        0.10115879866897468
+      ],
+      "high_YV_power_terminal1_sum": [
+        4.2633354984354666e-10,
+        0.10115879863991473
+      ]
+    },
+    "kcl_max_abs_VA": {
+      "61s": {
+        "I": 0.0014212872611477029,
+        "plain_YV_I": 0.0014212872611477029,
+        "high_precision_YV_I": 0.001197781316845959
+      },
+      "61": {
+        "I": 0.0011922347106074322,
+        "plain_YV_I": 0.0011922347106074322,
+        "high_precision_YV_I": 0.0011396213402809548
+      }
+    }
+  },
+  "failed_numeric_diagnosis_log": "warning: profiles for the non root package will be ignored, specify profiles at the workspace root:\npackage:   /home/dongshufeng/IdeaProjects/eig-rs/mems/examples/dn-se/Cargo.toml\nworkspace: /home/dongshufeng/IdeaProjects/eig-rs/Cargo.toml\n   Compiling version-rs v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/version-rs)\n   Compiling eig-domain v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/eig-domain)\n   Compiling eig-aoe v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/eig-aoe)\n   Compiling psa v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/psa)\nwarning: unused import: `fault_current_workspace::PreparedFaultCurrentWorkspace`\n  --> psa/src/dsa/dynamics/engine.rs:11:5\n   |\n11 | use fault_current_workspace::PreparedFaultCurrentWorkspace;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused import: `DynamicEventKindRef`\n  --> psa/src/dsa/dynamics/engine.rs:23:21\n   |\n23 | use super::events::{DynamicEventKindRef, DynamicEventRecords, DynamicEventRef, DynamicEventsRef, DynamicFaultsRef, NetworkEventState...\n   |                     ^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `NetworkDynamicEventKind`\n  --> psa/src/dsa/dynamics/session/contract.rs:11:48\n   |\n11 |     ControlExecutionMode, NetworkDynamicEvent, NetworkDynamicEventKind, NetworkDynamicSample, NetworkDynamicStudyError, NetworkDynam...\n   |                                                ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `add_static_injections_except_with_load_phase_masks`\n  --> psa/src/dsa/dynamics/study.rs:17:36\n   |\n17 | use super::network::{RuntimeMotor, add_static_injections_except_with_load_phase_masks, build_motors};\n   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `crate::dsa::devices::load::cal_current`\n  --> psa/src/dsa/dynamics/study.rs:46:5\n   |\n46 | use crate::dsa::devices::load::cal_current;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused imports: `PreparedTransformerPort` and `PreparedTwoWindingTransformer`\n  --> psa/src/dsa/harmonics/transformer.rs:38:29\n   |\n38 | use transformer_workspace::{PreparedTwoWindingTransformer, PreparedTransformerPort};\n   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `queued_updates_from as regulator_updates_from`\n  --> psa/src/dsa/pf/control.rs:39:86\n   |\n39 |     RegulatorMode, ReverseUpdate, TapUpdate, apply_reverse_update, apply_tap_update, queued_updates_from as regulator_updates_from,\n   |                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `DisabledActionTrace`\n  --> psa/src/dsa/pf/time_series/protection_control.rs:23:25\n   |\n23 |     ActionTraceContext, DisabledActionTrace, ProtectionTraceAction, TraceActionKind, TraceEventData, TraceLifecycle, TraceReason, Tr...\n   |                         ^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `matrix_time_series`\n   --> psa/src/dsa/pf/time_series.rs:127:5\n    |\n127 |     matrix_time_series, matrix_time_series_parsed, matrix_time_series_parsed_with_execution_trace, matrix_time_series_sink_parsed_p...\n    |     ^^^^^^^^^^^^^^^^^^\n\nwarning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency\n   --> psa/src/dsa/dynamics/availability.rs:227:49\n    |\n227 |         catalog.scope = NEXT_AVAILABILITY_SCOPE.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| value.checked_add(1))\n    |                                                 ^^^^^^^^^^^^\n    |\n    = note: `#[warn(deprecated)]` on by default\nhelp: replace the use of the deprecated method\n    |\n227 -         catalog.scope = NEXT_AVAILABILITY_SCOPE.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| value.checked_add(1))\n227 +         catalog.scope = NEXT_AVAILABILITY_SCOPE.try_update(Ordering::Relaxed, Ordering::Relaxed, |value| value.checked_add(1))\n    |\n\nwarning: method `slot` is never used\n  --> psa/src/dsa/conductor.rs:51:19\n   |\n31 | impl ConductorMap {\n   | ----------------- method in this implementation\n...\n51 |     pub(crate) fn slot(&self, terminal: &str) -> Option<usize> {\n   |                   ^^^^\n   |\n   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: method `phase_view` is never used\n   --> psa/src/dsa/conductor.rs:168:19\n    |\n106 | impl ConductorLayout {\n    | -------------------- method in this implementation\n...\n168 |     pub(crate) fn phase_view(&self, bus: &str) -> Option<PhaseMap> {\n    |                   ^^^^^^^^^^\n\nwarning: function `gfm_branch_voltages` is never used\n   --> psa/src/dsa/devices/ibr.rs:368:15\n    |\n368 | pub(crate) fn gfm_branch_voltages(source: &GridFormingSource, bus_voltage: &[C64], phases: &PhaseMap) -> Option<Vec<C64>> {\n    |               ^^^^^^^^^^^^^^^^^^^\n\nwarning: function `gfm_branch_currents_at` is never used\n   --> psa/src/dsa/devices/ibr.rs:395:15\n    |\n395 | pub(crate) fn gfm_branch_currents_at(\n    |               ^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `harmonic_load_admittance` is never used\n   --> psa/src/dsa/devices/load.rs:660:15\n    |\n660 | pub(crate) fn harmonic_load_admittance(load: &DistLoad, pm: &PhaseMap, harmonic: u32) -> Option<CMat> {\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: struct `DynamicDeviceAvailabilitySnapshot` is never constructed\n  --> psa/src/dsa/dynamics/availability.rs:37:19\n   |\n37 | pub(super) struct DynamicDeviceAvailabilitySnapshot {\n   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `apply_events`, `pv_enabled`, `generator_enabled`, `enabled_named`, and `active_load_names_with_protection` are never used\n   --> psa/src/dsa/dynamics/availability.rs:302:19\n    |\n132 | impl DynamicAvailabilityCoordinator {\n    | ----------------------------------- methods in this implementation\n...\n302 |     pub(super) fn apply_events(&mut self, events: &[NetworkDynamicEvent]) -> Result<Vec<DynamicAvailabilityTransition>, DynamicAvai...\n    |                   ^^^^^^^^^^^^\n...\n309 |     pub(super) fn pv_enabled(&self, name: &str) -> Option<bool> { self.enabled_named(DynamicDeviceKind::PvSystem, name) }\n    |                   ^^^^^^^^^^\n310 |     pub(super) fn generator_enabled(&self, name: &str) -> Option<bool> { self.enabled_named(DynamicDeviceKind::Generator, name) }\n    |                   ^^^^^^^^^^^^^^^^^\n311 |     fn enabled_named(&self, kind: DynamicDeviceKind, name: &str) -> Option<bool> {\n    |        ^^^^^^^^^^^^^\n...\n321 |     pub(super) fn active_load_names_with_protection(&self, mut protection_connected: impl FnMut(&str) -> bool) -> BTreeSet<String> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `classify_into` is never used\n   --> psa/src/dsa/dynamics/energization_workspace.rs:191:37\n    |\n 47 | impl PreparedEnergizationWorkspace {\n    | ---------------------------------- method in this implementation\n...\n191 |     pub(in crate::dsa::dynamics) fn classify_into<'a>(&mut self, network: &MulticonductorNetwork, line_origins: &[usize], sources: ...\n    |                                     ^^^^^^^^^^^^^\n\nwarning: methods `active_len` and `active_catalog` are never used\n   --> psa/src/dsa/dynamics/engine.rs:228:19\n    |\n201 | impl DynamicCapacityCatalogWorkspaces {\n    | ------------------------------------- methods in this implementation\n...\n228 |     pub(super) fn active_len(&self) -> usize { self.len }\n    |                   ^^^^^^^^^^\n229 |     pub(super) fn active_catalog(&self, index: usize) -> Option<&EffectiveComponentCatalog> {\n    |                   ^^^^^^^^^^^^^^\n\nwarning: associated function `interpolated` is never used\n   --> psa/src/dsa/dynamics/engine.rs:863:19\n    |\n862 | impl DynamicAdvanceTarget {\n    | ------------------------- associated function in this implementation\n863 |     pub(super) fn interpolated(\n    |                   ^^^^^^^^^^^^\n\nwarning: method `len` is never used\n    --> psa/src/dsa/dynamics/engine.rs:1007:8\n     |\n 999 | impl DynamicDeclarativeFaultStorage {\n     | ----------------------------------- method in this implementation\n...\n1007 |     fn len(&self) -> usize { self.current().len() }\n     |        ^^^\n\nwarning: methods `try_internal_step`, `try_advance_protected_with_ordinary_and_load_budgeted`, `try_advance_protected_with_ordinary_and_load_in_place`, and `try_advance_protected_with_ordinary_and_load_observed` are never used\n    --> psa/src/dsa/dynamics/engine.rs:1583:19\n     |\n1053 | impl DynamicNetworkEngine {\n     | ------------------------- methods in this implementation\n...\n1583 |     pub(super) fn try_internal_step<D: DynamicDeviceSet>(\n     |                   ^^^^^^^^^^^^^^^^^\n...\n1837 |     pub(super) fn try_advance_protected_with_ordinary_and_load_budgeted<D: DynamicDeviceSet>(\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n1846 |     pub(super) fn try_advance_protected_with_ordinary_and_load_in_place<D: DynamicDeviceSet>(\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n1859 |     pub(super) fn try_advance_protected_with_ordinary_and_load_observed<D: DynamicDeviceSet>(\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `capacities` is never used\n  --> psa/src/dsa/dynamics/audit_workspace.rs:62:19\n   |\n35 | impl DynamicAuditWorkspace {\n   | -------------------------- method in this implementation\n...\n62 |     pub(super) fn capacities(&self) -> (usize, usize, usize) { (self.faults.len(), self.protection.len(), self.actions.capacity()) }\n   |                   ^^^^^^^^^^\n\nwarning: field `name` is never read\n  --> psa/src/dsa/dynamics/fault_current_workspace.rs:60:5\n   |\n59 | struct CurrentEntry {\n   |        ------------ field in this struct\n60 |     name: String,\n   |     ^^^^\n\nwarning: method `name` is never used\n   --> psa/src/dsa/dynamics/fault_current_workspace.rs:119:19\n    |\n 85 | impl PreparedFaultCurrentWorkspace {\n    | ---------------------------------- method in this implementation\n...\n119 |     pub(super) fn name(&self, index: usize) -> Option<&str> { self.entries.get(index).map(|entry| entry.name.as_str()) }\n    |                   ^^^^\n\nwarning: methods `len` and `is_empty` are never used\n   --> psa/src/dsa/dynamics/events/faults.rs:144:19\n    |\n124 | impl<'a> DynamicFaultsRef<'a> {\n    | ----------------------------- methods in this implementation\n...\n144 |     pub(crate) fn len(self) -> usize { self.iter().count() }\n    |                   ^^^\n145 |     pub(crate) fn is_empty(self) -> bool { self.iter().next().is_none() }\n    |                   ^^^^^^^^\n\nwarning: methods `is_empty` and `clear` are never used\n   --> psa/src/dsa/dynamics/events/records.rs:100:19\n    |\n 88 | impl DynamicEventRecords {\n    | ------------------------ methods in this implementation\n...\n100 |     pub(crate) fn is_empty(&self) -> bool { self.len() == 0 }\n    |                   ^^^^^^^^\n101 |     pub(crate) fn iter(&self) -> DynamicEventIter<'_> { self.as_ref().iter() }\n102 |     pub(crate) fn clear(&mut self) {\n    |                   ^^^^^\n\nwarning: method `is_empty` is never used\n   --> psa/src/dsa/dynamics/events/records.rs:132:19\n    |\n122 | impl<'a> DynamicEventsRef<'a> {\n    | ----------------------------- method in this implementation\n...\n132 |     pub(crate) fn is_empty(self) -> bool { self.len() == 0 }\n    |                   ^^^^^^^^\n\nwarning: method `definitions` is never used\n   --> psa/src/dsa/dynamics/fault_lifecycle.rs:267:19\n    |\n242 | impl PreparedDeclarativeFaults {\n    | ------------------------------ method in this implementation\n...\n267 |     pub(crate) fn definitions(&self) -> impl Iterator<Item = (&String, &FaultSpec)> { self.layout.prefixed.iter().zip(&self.layout....\n    |                   ^^^^^^^^^^^\n\nwarning: field `0` is never read\n   --> psa/src/dsa/dynamics/fault_lifecycle.rs:271:84\n    |\n271 | pub(crate) enum DynamicFaultTransitionError { InvalidLayout, Capacity, Measurement(DynamicFaultLifecycleError) }\n    |                                                                        ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |                                                                        |\n    |                                                                        field in this variant\n    |\n    = note: `DynamicFaultTransitionError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis\nhelp: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field\n    |\n271 - pub(crate) enum DynamicFaultTransitionError { InvalidLayout, Capacity, Measurement(DynamicFaultLifecycleError) }\n271 + pub(crate) enum DynamicFaultTransitionError { InvalidLayout, Capacity, Measurement(()) }\n    |\n\nwarning: method `candidate_deferred_transition` is never used\n   --> psa/src/dsa/dynamics/frt.rs:370:19\n    |\n236 | impl PsaFrtState {\n    | ---------------- method in this implementation\n...\n370 |     pub(crate) fn candidate_deferred_transition(&self, voltage_pu: f64, frequency_hz: f64, dt_s: f64) -> Result<PsaFrtCandidate, Ps...\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `candidate_deferred_transition` and `commit` are never used\n   --> psa/src/dsa/dynamics/frt_network.rs:211:8\n    |\n124 | impl RuntimePsaFrtState {\n    | ----------------------- methods in this implementation\n...\n211 |     fn candidate_deferred_transition(\n    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n227 |     fn commit(&mut self, candidate: RuntimePsaFrtCandidate) {\n    |        ^^^^^^\n\nwarning: method `output` is never used\n   --> psa/src/dsa/dynamics/frt_network.rs:686:8\n    |\n403 | impl RuntimePsaFrtDevice {\n    | ------------------------ method in this implementation\n...\n686 |     fn output(&self) -> FrtOutputPoint {\n    |        ^^^^^^\n\nwarning: methods `frt_output` and `frt_audit_output` are never used\n   --> psa/src/dsa/dynamics/frt_network.rs:923:19\n    |\n725 | impl PsaFrtDynamicDeviceSet {\n    | --------------------------- methods in this implementation\n...\n923 |     pub(super) fn frt_output(&self) -> Vec<FrtOutputPoint> {\n    |                   ^^^^^^^^^^\n...\n927 |     pub(super) fn frt_audit_output(&self) -> Vec<PsaFrtRuntimeAuditPoint> {\n    |                   ^^^^^^^^^^^^^^^^\n\nwarning: method `candidate_deferred_transition` is never used\n   --> psa/src/dsa/dynamics/frt_profile.rs:507:19\n    |\n436 | impl PsaFrtBehaviorState {\n    | ------------------------ method in this implementation\n...\n507 |     pub(crate) fn candidate_deferred_transition(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `branch_output` and `limited_power_signature` are never used\n   --> psa/src/dsa/dynamics/gfm_port.rs:281:19\n    |\n 70 | impl ResolvedGfmDynamicPort {\n    | --------------------------- methods in this implementation\n...\n281 |     pub(crate) fn branch_output(&self, voltage: &[C64]) -> Result<Vec<(C64, C64)>, MotorDynamicsError> {\n    |                   ^^^^^^^^^^^^^\n...\n415 |     pub(super) fn limited_power_signature(&self) -> Vec<Option<C64>> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `add_static_injections_except_with_load_scale` is never used\n   --> psa/src/dsa/dynamics/network.rs:739:15\n    |\n739 | pub(super) fn add_static_injections_except_with_load_scale(\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: struct `DynamicOrdinaryControlMutation` is never constructed\n   --> psa/src/dsa/dynamics/ordinary_control.rs:118:19\n    |\n118 | pub(super) struct DynamicOrdinaryControlMutation {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: field `time_s` is never read\n   --> psa/src/dsa/dynamics/ordinary_control.rs:130:16\n    |\n128 | pub(super) struct DynamicOrdinaryControlMutationRef<'a> {\n    |                   --------------------------------- field in this struct\n129 |     owner: &'a DynamicOrdinaryControlIdentity,\n130 |     pub(super) time_s: f64, pub(super) name: &'a str, pub(super) control_type: DynamicOrdinaryControlKind,\n    |                ^^^^^^\n    |\n    = note: `DynamicOrdinaryControlMutationRef` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n\nwarning: method `into_owned` is never used\n   --> psa/src/dsa/dynamics/ordinary_control.rs:135:19\n    |\n133 | impl<'a> DynamicOrdinaryControlMutationRef<'a> {\n    | ---------------------------------------------- method in this implementation\n134 |     pub(super) fn as_event(self, time_s: f64, due_time_s: f64) -> D...\n135 |     pub(super) fn into_owned(self) -> DynamicOrdinaryControlMutation {\n    |                   ^^^^^^^^^^\n\nwarning: multiple methods are never used\n   --> psa/src/dsa/dynamics/ordinary_control.rs:589:19\n    |\n407 | impl DynamicOrdinaryControlCoordinator {\n    | -------------------------------------- methods in this implementation\n...\n589 |     pub(super) fn observe(\n    |                   ^^^^^^^\n...\n603 |     pub(super) fn observe_after_action(\n    |                   ^^^^^^^^^^^^^^^^^^^^\n...\n671 |     pub(super) fn observe_prepared(\n    |                   ^^^^^^^^^^^^^^^^\n...\n680 |     fn observe_with_cancellation_reason(\n    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n722 |     pub(super) fn due_candidates(&self, time_s: f64) -> Vec<DynamicOrdinaryControlCandidate> {\n    |                   ^^^^^^^^^^^^^^\n...\n728 |     pub(super) fn execute_prepared(&mut self, candidate: DynamicOrdinaryControlCandidate, network: &mut MulticonductorNetwork, time...\n    |                   ^^^^^^^^^^^^^^^^\n...\n745 |     pub(super) fn execute(&mut self, candidate: DynamicOrdinaryControlCandidate, network: &mut MulticonductorNetwork, time_s: f64)\n    |                   ^^^^^^^\n\nwarning: function `branch_measurement` is never used\n    --> psa/src/dsa/dynamics/ordinary_control.rs:1053:4\n     |\n1053 | fn branch_measurement(solution: &FrequencySolution, from: &str, to: &str) -> Option<BranchMeasurement> {\n     |    ^^^^^^^^^^^^^^^^^^\n\nwarning: methods `capacity` and `retain` are never used\n   --> psa/src/dsa/dynamics/protection.rs:255:19\n    |\n231 | impl DynamicProtectionActionWorkspace {\n    | ------------------------------------- methods in this implementation\n...\n255 |     pub(super) fn capacity(&self) -> usize { self.slots.len() }\n    |                   ^^^^^^^^\n...\n258 |     pub(super) fn retain(&mut self, mut keep: impl FnMut(&DynamicProtectionActionRecord) -> bool) {\n    |                   ^^^^^^\n\nwarning: methods `measure_with_measurement_kind`, `due_candidate`, `commit_due_candidate`, `candidate_series_network`, `candidate_records`, and `doc_directional_blocking` are never used\n   --> psa/src/dsa/dynamics/protection.rs:623:19\n    |\n462 | impl DynamicProtectionCoordinator {\n    | --------------------------------- methods in this implementation\n...\n623 |     pub(crate) fn measure_with_measurement_kind(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n688 |     pub(crate) fn due_candidate(\n    |                   ^^^^^^^^^^^^^\n...\n696 |     pub(crate) fn commit_due_candidate(&mut self, candidate: DynamicProtectionDueCandidate) {\n    |                   ^^^^^^^^^^^^^^^^^^^^\n...\n700 |     pub(crate) fn candidate_series_network<'a>(&self, candidate: &'a DynamicProtectionDueCandidate) -> &'a MulticonductorNetwork {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^\n...\n704 |     pub(crate) fn candidate_records(&self, candidate: &DynamicProtectionDueCandidate, time_s: f64) -> Vec<DynamicProtectionActionRe...\n    |                   ^^^^^^^^^^^^^^^^^\n...\n714 |     pub(crate) fn doc_directional_blocking(&self) -> std::collections::HashMap<String, bool> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: variant `Series` is never constructed\n  --> psa/src/dsa/dynamics/protection_target.rs:37:5\n   |\n36 | pub(crate) enum DynamicProtectionTarget {\n   |                 ----------------------- variant in this enum\n37 |     Series {\n   |     ^^^^^^\n   |\n   = note: `DynamicProtectionTarget` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n\nwarning: method `set` is never used\n   --> psa/src/dsa/dynamics/protection_target.rs:127:8\n    |\n112 | impl DynamicConnectedPhases {\n    | --------------------------- method in this implementation\n...\n127 |     fn set(&mut self, phase: &str, connected: bool) -> Option<bool> {\n    |        ^^^\n\nwarning: method `owner` is never used\n   --> psa/src/dsa/dynamics/protection_target.rs:609:19\n    |\n343 | impl DynamicProtectedDeviceCatalog {\n    | ---------------------------------- method in this implementation\n...\n609 |     pub(crate) fn owner(&self, kind: DynamicProtectedDeviceKind, name: &str) -> Option<&str> {\n    |                   ^^^^^\n\nwarning: methods `phase_separable_port_state` and `connection_summary` are never used\n   --> psa/src/dsa/dynamics/protection_target.rs:782:19\n    |\n651 | impl DynamicProtectionConnectionCoordinator {\n    | ------------------------------------------- methods in this implementation\n...\n782 |     pub(crate) fn phase_separable_port_state(&self, kind: DynamicProtectedDeviceKind, name: &str) -> Option<(bool, &DynamicProtecti...\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n809 |     pub(crate) fn connection_summary(&self, kind: DynamicProtectedDeviceKind, name: &str) -> Option<DynamicProtectionConnectionSumm...\n    |                   ^^^^^^^^^^^^^^^^^^\n\nwarning: associated functions `try_from_v7` and `try_from_v8` are never used\n   --> psa/src/dsa/dynamics/session/contract.rs:790:19\n    |\n749 | impl DynamicSegmentResult {\n    | ------------------------- associated functions in this implementation\n...\n790 |     pub(crate) fn try_from_v7(\n    |                   ^^^^^^^^^^^\n...\n822 |     pub(crate) fn try_from_v8(\n    |                   ^^^^^^^^^^^\n\nwarning: field `diagnostics` is never read\n   --> psa/src/dsa/dynamics/session/prepared.rs:146:34\n    |\n141 | pub(in crate::dsa::dynamics) struct PreparedDynamicCore {\n    |                                     ------------------- field in this struct\n...\n146 |     pub(in crate::dsa::dynamics) diagnostics: Vec<DssImportDiagnostic>,\n    |                                  ^^^^^^^^^^^\n\nwarning: method `output` is never used\n    --> psa/src/dsa/dynamics/study.rs:2224:8\n     |\n1958 | impl RuntimePvModel {\n     | ------------------- method in this implementation\n...\n2224 |     fn output<'a>(&'a self, device: &'a DistIbr, context: &DynamicNetworkContext<'_>, time_s: f64, voltage: &[C64]) -> Result<PvOu...\n     |        ^^^^^^\n\nwarning: methods `protection_target_catalog`, `availability_output`, and `protection_connection_output` are never used\n    --> psa/src/dsa/dynamics/study.rs:4229:19\n     |\n3446 | impl OpenDssDynamicDeviceSet {\n     | ---------------------------- methods in this implementation\n...\n4229 |     pub(super) fn protection_target_catalog(\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n4280 |     pub(super) fn availability_output(\n     |                   ^^^^^^^^^^^^^^^^^^^\n...\n4332 |     pub(super) fn protection_connection_output(&self) -> Vec<super::protection_target::DynamicProtectionConnectionAuditPoint> {\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `gfm_output_rows` is never used\n    --> psa/src/dsa/dynamics/study.rs:5228:4\n     |\n5228 | fn gfm_output_rows(devices: &OpenDssDynamicDeviceSet) -> Vec<GfmDynamicOutputRow> {\n     |    ^^^^^^^^^^^^^^^\n\nwarning: function `dynamic_island_evidence` is never used\n    --> psa/src/dsa/dynamics/study.rs:5308:4\n     |\n5308 | fn dynamic_island_evidence(point: &super::engine::DynamicAcceptedPointRef<'_, PsaFrtDynamicDeviceSet>) -> Result<Vec<TimeSeriesIsl...\n     |    ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `try_protected_network_dynamic_study_v12_with_static_initialization` is never used\n    --> psa/src/dsa/dynamics/study.rs:5868:15\n     |\n5868 | pub(super) fn try_protected_network_dynamic_study_v12_with_static_initialization(\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `finish_v10` and `finish_v10_since` are never used\n   --> psa/src/dsa/dynamics/study_output.rs:946:19\n    |\n529 | impl NetworkDynamicOutputBuilder {\n    | -------------------------------- methods in this implementation\n...\n946 |     pub(super) fn finish_v10(self, protected: &DynamicProtectedBoundaryState) -> Result<NetworkDynamicStudyResultV10, NetworkDynami...\n    |                   ^^^^^^^^^^\n...\n950 |     pub(super) fn finish_v10_since(\n    |                   ^^^^^^^^^^^^^^^^\n\nwarning: function `empty_generator_state_frame` is never used\n    --> psa/src/dsa/dynamics/study_output.rs:1268:15\n     |\n1268 | pub(super) fn empty_generator_state_frame() -> Result<DataFrame, NetworkDynamicStudyError> {\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `empty_device_state_frame` is never used\n    --> psa/src/dsa/dynamics/study_output.rs:1399:15\n     |\n1399 | pub(super) fn empty_device_state_frame() -> Result<DataFrame, NetworkDynamicStudyError> {\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `empty_device_state_frame_v11` is never used\n    --> psa/src/dsa/dynamics/study_output.rs:1403:15\n     |\n1403 | pub(super) fn empty_device_state_frame_v11() -> Result<DataFrame, NetworkDynamicStudyError> {\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `empty_control_state_frame` is never used\n    --> psa/src/dsa/dynamics/study_output.rs:1593:15\n     |\n1593 | pub(super) fn empty_control_state_frame() -> Result<DataFrame, NetworkDynamicStudyError> {\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `stamp_terminal` is never used\n  --> psa/src/dsa/harmonics/matrix.rs:67:15\n   |\n67 | pub(super) fn stamp_terminal(y: &mut CMat, from: &[usize], to: &[usize], terminal: &CMat) -> Result<(), HarmonicsError> {\n   |               ^^^^^^^^^^^^^^\n\nwarning: method `zero_solution` is never used\n  --> psa/src/dsa/harmonics/mixed_workspace.rs:69:19\n   |\n46 | impl MixedSolveWorkspace {\n   | ------------------------ method in this implementation\n...\n69 |     pub(super) fn zero_solution<'a>(&'a mut self, layout: &NodeLayout, y: &CMat, rhs: &[C64], fixed: &HashMap<usize, C64>,\n   |                   ^^^^^^^^^^^^^\n\nwarning: method `reference_limits` is never used\n   --> psa/src/dsa/model/reference_plan.rs:205:19\n    |\n111 | impl GfmComponentCatalogWorkspace {\n    | --------------------------------- method in this implementation\n...\n205 |     pub(crate) fn reference_limits(&self, component: usize) -> (usize, usize) {\n    |                   ^^^^^^^^^^^^^^^^\n\nwarning: function `build_reference_islands` is never used\n   --> psa/src/dsa/model/reference_plan.rs:637:15\n    |\n637 | pub(crate) fn build_reference_islands(\n    |               ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `ibr_states` is never used\n   --> psa/src/dsa/output/solved_electrical.rs:357:19\n    |\n 91 | impl SolvedElectricalState {\n    | -------------------------- method in this implementation\n...\n357 |     pub(crate) fn ibr_states(&self) -> Option<&[IbrStateRow]> {\n    |                   ^^^^^^^^^^\n\nwarning: method `to_vec` is never used\n   --> psa/src/dsa/output/electrical_values.rs:120:19\n    |\n117 | impl dyn BranchValues+'_ {\n    | ------------------------ method in this implementation\n...\n120 |     pub(crate) fn to_vec(&self)->Vec<BranchPhaseFlow> {self.iter().map(BranchValue::to_owned).collect()}\n    |                   ^^^^^^\n\nwarning: method `snapshot` is never used\n    --> psa/src/dsa/parse/dss_import/execution/runner.rs:2873:29\n     |\n2864 | impl DssExecutionContinuation {\n     | ----------------------------- method in this implementation\n...\n2873 |     pub(in super::super) fn snapshot(\n     |                             ^^^^^^^^\n\nwarning: function `has_enabled_control` is never used\n   --> psa/src/dsa/pf/capacitor_control.rs:414:15\n    |\n414 | pub(crate) fn has_enabled_control(capacitor: &DistCapacitor) -> Option<bool> {\n    |               ^^^^^^^^^^^^^^^^^^^\n\nwarning: function `apply_update` is never used\n   --> psa/src/dsa/pf/capacitor_control.rs:455:15\n    |\n455 | pub(super) fn apply_update(network: &mut MulticonductorNetwork, update: CapacitorUpdate) -> Option<()> {\n    |               ^^^^^^^^^^^^\n\nwarning: methods `reconcile_ordinary_from_measurements_into`, `reconcile_ordinary_from_measurements`, `ordinary_due_candidates`, `ordinary_pending`, and `execute_ordinary` are never used\n   --> psa/src/dsa/pf/control.rs:532:19\n    |\n417 | impl ControlState {\n    | ----------------- methods in this implementation\n...\n532 |     pub(crate) fn reconcile_ordinary_from_measurements_into<'a, FV, FI>(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n603 |     pub(crate) fn reconcile_ordinary_from_measurements<FV, FI>(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n625 |     pub(crate) fn ordinary_due_candidates(&self, time_s: f64) -> Vec<OrdinaryControlCandidate> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^\n...\n642 |     pub(crate) fn ordinary_pending(&self) -> Vec<OrdinaryControlPending> { self.ordinary_pending_iter().collect() }\n    |                   ^^^^^^^^^^^^^^^^\n...\n677 |     pub(crate) fn execute_ordinary(\n    |                   ^^^^^^^^^^^^^^^^\n\nwarning: variant `GenericNonConvergence` is never constructed\n  --> psa/src/dsa/pf/island_outcome.rs:70:5\n   |\n68 | pub(crate) enum DynamicCapacityFailure {\n   |                 ---------------------- variant in this enum\n69 |     ReferenceLost,\n70 |     GenericNonConvergence,\n   |     ^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `DynamicCapacityFailure` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n\nwarning: struct `DynamicTerminalRow` is never constructed\n  --> psa/src/dsa/pf/island_outcome.rs:79:19\n   |\n79 | pub(crate) struct DynamicTerminalRow {\n   |                   ^^^^^^^^^^^^^^^^^^\n\nwarning: field `terminal_row_emitted` is never read\n   --> psa/src/dsa/pf/island_outcome.rs:132:5\n    |\n128 | struct DynamicComponentState {\n    |        --------------------- field in this struct\n...\n132 |     terminal_row_emitted: bool,\n    |     ^^^^^^^^^^^^^^^^^^^^\n    |\n    = note: `DynamicComponentState` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n\nwarning: methods `is_terminated`, `require_active`, `last_accepted_time`, `take_terminal_rows_at`, and `buses` are never used\n   --> psa/src/dsa/pf/island_outcome.rs:185:19\n    |\n143 | impl DynamicComponentCatalog {\n    | ---------------------------- methods in this implementation\n...\n185 |     pub(crate) fn is_terminated(&self, component: usize) -> bool {\n    |                   ^^^^^^^^^^^^^\n...\n189 |     pub(crate) fn require_active(&self, component: usize) -> Result<(), &'static str> {\n    |                   ^^^^^^^^^^^^^^\n...\n201 |     pub(crate) fn last_accepted_time(&self, component: usize) -> Option<f64> {\n    |                   ^^^^^^^^^^^^^^^^^^\n...\n205 |     pub(crate) fn take_terminal_rows_at(&mut self, time_s: f64) -> Vec<DynamicTerminalRow> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^\n...\n235 |     pub(crate) fn buses(&self, component: usize) -> Option<&[String]> {\n    |                   ^^^^^\n\nwarning: enum `NewtonPowerFlowAtTimeOutcome` is never used\n   --> psa/src/dsa/pf/island_outcome.rs:273:17\n    |\n273 | pub(crate) enum NewtonPowerFlowAtTimeOutcome {\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: associated function `prepare` is never used\n   --> psa/src/dsa/pf/island_outcome.rs:465:19\n    |\n464 | impl DynamicGfmCapacityProofWorkspace {\n    | ------------------------------------- associated function in this implementation\n465 |     pub(crate) fn prepare(template: &EffectiveComponentCatalog, reference_limits: impl Fn(usize) -> (usize, usize)) -> Self {\n    |                   ^^^^^^^\n\nwarning: method `rebase_time` is never used\n   --> psa/src/dsa/pf/metering.rs:408:19\n    |\n373 | impl MeteringRuntime {\n    | -------------------- method in this implementation\n...\n408 |     pub(super) fn rebase_time(&mut self, delta: f64) {\n    |                   ^^^^^^^^^^^\n\nwarning: function `meter_phase_voltage_rows` is never used\n   --> psa/src/dsa/pf/metering/frames.rs:147:15\n    |\n147 | pub(super) fn meter_phase_voltage_rows(state: &MeterState, time: f64, result: &PowerFlowResult) -> Option<Vec<MeterPhaseVoltageRow>> {\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `upstream_overloads` is never used\n   --> psa/src/dsa/pf/metering/types.rs:360:19\n    |\n358 | impl MeterZone {\n    | -------------- method in this implementation\n359 |     /// 一次传播 Normal/Emergency 两档过载；电气输入由调用者提供。\n360 |     pub(super) fn upstream_overloads(&self, mut loading: impl FnMut(&BranchRatings, RatingClass) -> Option<f64>) -> Vec<[f64;2]> {\n    |                   ^^^^^^^^^^^^^^^^^^\n\nwarning: function `matching_rows` is never used\n   --> psa/src/dsa/pf/metering/types.rs:602:15\n    |\n602 | pub(super) fn matching_rows(result: &PowerFlowResult, element: &str) -> Option<Vec<usize>> {\n    |               ^^^^^^^^^^^^^\n\nwarning: function `queued_updates_from` is never used\n   --> psa/src/dsa/pf/regulator.rs:230:15\n    |\n230 | pub(super) fn queued_updates_from<FV, FI>(\n    |               ^^^^^^^^^^^^^^^^^^^\n\nwarning: function `voltage_updates_inner` is never used\n   --> psa/src/dsa/pf/regulator.rs:289:4\n    |\n289 | fn voltage_updates_inner<FV, FI>(\n    |    ^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `current_time`, `storage_soc`, and `rebase_strategy_time` are never used\n   --> psa/src/dsa/pf/time_series/continuation.rs:585:19\n    |\n584 | impl TimeSeriesContinuationState {\n    | -------------------------------- methods in this implementation\n585 |     pub(crate) fn current_time(&self) -> f64 {\n    |                   ^^^^^^^^^^^^\n...\n589 |     pub(crate) fn storage_soc(&self) -> Vec<f64> {\n    |                   ^^^^^^^^^^^\n...\n722 |     pub(super) fn rebase_strategy_time(&mut self, delta: f64) {\n    |                   ^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `matrix_time_series` is never used\n  --> psa/src/dsa/pf/time_series/newton.rs:36:15\n   |\n36 | pub(super) fn matrix_time_series(\n   |               ^^^^^^^^^^^^^^^^^^\n\nwarning: struct `DynamicProtectionControlStates` is never constructed\n  --> psa/src/dsa/pf/time_series/protection_control.rs:96:19\n   |\n96 | pub(crate) struct DynamicProtectionControlStates {\n   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `series_network` is never used\n   --> psa/src/dsa/pf/time_series/protection_control.rs:133:19\n    |\n132 | impl DynamicProtectionDueCandidate {\n    | ---------------------------------- method in this implementation\n133 |     pub(crate) fn series_network(&self) -> &MulticonductorNetwork {\n    |                   ^^^^^^^^^^^^^^\n\nwarning: methods `doc_directional_blocking` and `states` are never used\n   --> psa/src/dsa/pf/time_series/protection_control.rs:418:19\n    |\n138 | impl DynamicProtectionControls {\n    | ------------------------------ methods in this implementation\n...\n418 |     pub(crate) fn doc_directional_blocking(&self) -> HashMap<String, bool> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^\n...\n496 |     pub(crate) fn states(&self, network: &MulticonductorNetwork) -> DynamicProtectionControlStates {\n    |                   ^^^^^^\n\nwarning: function `newton_parameters` is never used\n   --> psa/src/dsa/pf/time_series/public_api.rs:450:4\n    |\n450 | fn newton_parameters(mut parsed:super::ParsedTimeSeries) -> super::ParsedTimeSeries {\n    |    ^^^^^^^^^^^^^^^^^\n\nwarning: method `due_actions` is never used\n   --> psa/src/dsa/pf/time_series/recloser_control.rs:872:19\n    |\n193 | impl RecloserControls {\n    | --------------------- method in this implementation\n...\n872 |     pub(super) fn due_actions(&self, network: &MulticonductorNetwork, due_time: f64) -> Option<Vec<DynamicProtectionAction>> {\n    |                   ^^^^^^^^^^^\n\nwarning: associated items `doc_directional_blocking`, `parse_dynamic`, and `due_actions` are never used\n    --> psa/src/dsa/pf/time_series/relay_control.rs:311:19\n     |\n 257 | impl RelayControls {\n     | ------------------ associated items in this implementation\n...\n 311 |     pub(super) fn doc_directional_blocking(&self) -> HashMap<String, bool> {\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^\n...\n 574 |     pub(super) fn parse_dynamic(\n     |                   ^^^^^^^^^^^^^\n...\n1386 |     pub(super) fn due_actions(&self, network: &MulticonductorNetwork, due_time: f64) -> Option<Vec<DynamicProtectionAction>> {\n     |                   ^^^^^^^^^^^\n\nwarning: method `fleet_names` is never used\n   --> psa/src/dsa/pf/time_series/storage_control.rs:171:19\n    |\n170 | impl StorageControllers {\n    | ----------------------- method in this implementation\n171 |     pub(crate) fn fleet_names(&self, storage: &[crate::dsa::devices::storage::Storage]) -> Vec<String> {\n    |                   ^^^^^^^^^^^\n\nwarning: method `owned_targets` is never used\n   --> psa/src/dsa/pf/time_series/switch_control.rs:175:19\n    |\n173 | impl SwitchControls {\n    | ------------------- method in this implementation\n174 |     /// 保留解析后的设备类，避免同名线路和开关再次按短名绑定。\n175 |     pub(crate) fn owned_targets(&self) -> Vec<(SeriesElementRef, u8, Option<usize>)> {\n    |                   ^^^^^^^^^^^^^\n\nwarning: function `stored_terminal_open` is never used\n   --> psa/src/dsa/terminal_state.rs:139:4\n    |\n139 | fn stored_terminal_open(extras: &Extras, terminal: u8, count: usize) -> Vec<bool> {\n    |    ^^^^^^^^^^^^^^^^^^^^\n\nwarning: `psa` (lib) generated 93 warnings (run `cargo fix --lib -p psa` to apply 10 suggestions)\n    Finished `release` profile [optimized] target(s) in 1m 19s\n     Running tests/celso_reference.rs (target/psa-full-regression-cache-20261204/release/deps/celso_reference-b39f8c4f3b12f577)\n\nrunning 1 test\n诊断 normal tol=1e-6\nCelso normal 线路=l51 端子=2 相=2 actual=Complex { re: 0.0016346895766139154, im: -3.8622274195010756e-9 } native=Complex { re: 3.5737555419930555e-5, im: -5.387169645921071e-8 } error=1.598952021976043e-3\nCelso normal 线路=l60 端子=2 相=3 actual=Complex { re: 0.0008932973938823394, im: -0.03364725992584077 } native=Complex { re: -0.0008904585867934734, im: -0.03364738645529765 } error=1.7837559851634512e-3\nCelso normal 线路=sw6 端子=1 相=1 actual=Complex { re: 0.0009292190700042645, im: 0.03282224537732572 } native=Complex { re: -0.00020605704559716422, im: 0.032818869223243896 } error=1.1352811356978732e-3\nCelso normal 线路=sw6 端子=1 相=3 actual=Complex { re: -0.0017025086651499283, im: 0.03334028348558575 } native=Complex { re: 0.001079302038751371, im: 0.03425381177579047 } error=2.927969386681527e-3\nCelso normal 线路=sw6 端子=2 相=1 actual=Complex { re: -0.0009292190700040742, im: -0.03282224537732572 } native=Complex { re: 0.0002060570455973545, im: -0.032818869223243896 } error=1.1352811356978732e-3\nCelso normal 线路=sw6 端子=2 相=3 actual=Complex { re: 0.0017025086651501244, im: -0.03334028348558575 } native=Complex { re: -0.0010793020387511714, im: -0.03425381177579047 } error=2.927969386681524e-3\nCelso normal 线路=sw7 端子=1 相=1 actual=Complex { re: -0.0011300256202506041, im: -3.4790547966547745e-5 } native=Complex { re: 0.0, im: -0.0 } error=1.1305610486172673e-3\nCelso normal 线路=sw7 端子=1 相=2 actual=Complex { re: -0.0025937454227415746, im: 0.0001941161034931325 } native=Complex { re: -0.0, im: 0.0 } error=2.6009991118084268e-3\nCelso normal 线路=sw7 端子=1 相=3 actual=Complex { re: -0.0009974664168411987, im: -0.0005593006436276692 } native=Complex { re: 0.0, im: 0.0 } error=1.1435718004079783e-3\nCelso normal 线路=sw7 端子=2 相=1 actual=Complex { re: 0.0011300256202506043, im: 3.4790547966547745e-5 } native=Complex { re: 0.0, im: -0.0 } error=1.1305610486172675e-3\nCelso normal 线路=sw7 端子=2 相=2 actual=Complex { re: 0.002593745422741576, im: -0.0001941161034931325 } native=Complex { re: -0.0, im: 0.0 } error=2.600999111808428e-3\nCelso normal 线路=sw7 端子=2 相=3 actual=Complex { re: 0.000997466416841199, im: 0.0005593006436276692 } native=Complex { re: 0.0, im: 0.0 } error=1.1435718004079785e-3\nCelso normal: V=5.9959964815981045e-6, 全线路V/I/PQ=2.927969386681527e-3\n诊断 newton tol=1e-6\nCelso newton 线路=l60 端子=2 相=2 actual=Complex { re: 1.5884095515197177e-5, im: -0.03443321399120278 } native=Complex { re: -0.0011676109776109778, im: -0.03468111330998848 } error=1.2091793334193012e-3\nCelso newton 线路=l60 端子=2 相=3 actual=Complex { re: 0.00041221627545092593, im: -0.03377590802074811 } native=Complex { re: -0.0008904585867934734, im: -0.03364738645529765 } error=1.308999461233389e-3\nCelso newton 线路=sw6 端子=1 相=3 actual=Complex { re: -0.0004122258915244016, im: 0.03377591445458475 } native=Complex { re: 0.001079302038751371, im: 0.03425381177579047 } error=1.566218827753112e-3\nCelso newton 线路=sw6 端子=2 相=3 actual=Complex { re: 0.0004122258915245994, im: -0.03377591445458474 } native=Complex { re: -0.0010793020387511714, im: -0.03425381177579047 } error=1.5662188277531124e-3\nCelso newton: V=6.015164877937915e-6, 全线路V/I/PQ=1.5662188277531124e-3\n诊断 normal tol=1e-10\nCelso normal 线路=l51 端子=2 相=2 actual=Complex { re: 0.0016346911032382797, im: -9.95005311910796e-9 } native=Complex { re: 3.5737555419930555e-5, im: -5.387169645921071e-8 } error=1.5989535484215907e-3\nCelso normal 线路=l60 端子=2 相=3 actual=Complex { re: 0.0008932767189257212, im: -0.0336472412375423 } native=Complex { re: -0.0008904585867934734, im: -0.03364738645529765 } error=1.7837353116304407e-3\nCelso normal 线路=sw6 端子=1 相=1 actual=Complex { re: 0.0009292186444818841, im: 0.032822245583115785 } native=Complex { re: -0.00020605704559716422, im: 0.032818869223243896 } error=1.1352807107893818e-3\nCelso normal 线路=sw6 端子=1 相=2 actual=Complex { re: 0.002264151094972716, im: 0.03400355426918784 } native=Complex { re: 0.0007470477560642483, im: 0.03489274272040538 } error=1.7584819142390609e-3\nCelso normal 线路=sw6 端子=1 相=3 actual=Complex { re: -0.0014853334946961349, im: 0.034122770742730436 } native=Complex { re: 0.001079302038751371, im: 0.03425381177579047 } error=2.567981147081694e-3\nCelso normal 线路=sw6 端子=2 相=1 actual=Complex { re: -0.0009292186444816937, im: -0.032822245583115785 } native=Complex { re: 0.0002060570455973545, im: -0.032818869223243896 } error=1.1352807107893816e-3\nCelso normal 线路=sw6 端子=2 相=2 actual=Complex { re: -0.0022641510949725253, im: -0.034003554269187844 } native=Complex { re: -0.0007470477560640437, im: -0.03489274272040537 } error=1.7584819142390659e-3\nCelso normal 线路=sw6 端子=2 相=3 actual=Complex { re: 0.0014853334946963326, im: -0.034122770742730436 } native=Complex { re: -0.0010793020387511714, im: -0.03425381177579047 } error=2.5679811470816923e-3\nCelso normal 线路=sw7 端子=1 相=2 actual=Complex { re: -0.0015950704673529355, im: -0.00040227941745679294 } native=Complex { re: -0.0, im: 0.0 } error=1.6450162690778741e-3\nCelso normal 线路=sw7 端子=1 相=3 actual=Complex { re: -0.0009974664146016358, im: -0.0005593006327184317 } native=Complex { re: 0.0, im: 0.0 } error=1.143571793119033e-3\nCelso normal 线路=sw7 端子=2 相=2 actual=Complex { re: 0.001595070467352936, im: 0.00040227941745679284 } native=Complex { re: -0.0, im: 0.0 } error=1.6450162690778746e-3\nCelso normal 线路=sw7 端子=2 相=3 actual=Complex { re: 0.000997466414601636, im: 0.0005593006327184317 } native=Complex { re: 0.0, im: 0.0 } error=1.1435717931190332e-3\nCelso normal: V=6.0151662396257e-6, 全线路V/I/PQ=2.567981147081694e-3\n诊断 newton tol=1e-10\nCelso newton 线路=l60 端子=2 相=2 actual=Complex { re: 1.58795571225806e-5, im: -0.03443321262366321 } native=Complex { re: -0.0011676109776109778, im: -0.03468111330998848 } error=1.209175171794585e-3\nCelso newton 线路=l60 端子=2 相=3 actual=Complex { re: 0.00041222589153517425, im: -0.0337759144542627 } native=Complex { re: -0.0008904585867934734, im: -0.03364738645529765 } error=1.309009662529785e-3\nCelso newton 线路=sw6 端子=1 相=3 actual=Complex { re: -0.00041222589153517425, im: 0.0337759144542627 } native=Complex { re: 0.001079302038751371, im: 0.03425381177579047 } error=1.5662188278616367e-3\nCelso newton 线路=sw6 端子=2 相=3 actual=Complex { re: 0.0004122258915353703, im: -0.0337759144542627 } native=Complex { re: -0.0010793020387511714, im: -0.03425381177579047 } error=1.5662188278616335e-3\nCelso newton: V=6.015169864060236e-6, 全线路V/I/PQ=1.5662188278616367e-3\n\nthread 'official_celso_caller_snapshot_matches_native_with_original_source_bytes' (306) panicked at psa/tests/celso_reference.rs:140:5:\n固定门限1e-3的全线路端口失败：[(\"normal\", 1e-6, 0.002927969386681527), (\"newton\", 1e-6, 0.0015662188277531124), (\"normal\", 1e-10, 0.002567981147081694), (\"newton\", 1e-10, 0.0015662188278616367)]\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\ntest official_celso_caller_snapshot_matches_native_with_original_source_bytes ... FAILED\n\nfailures:\n\nfailures:\n    official_celso_caller_snapshot_matches_native_with_original_source_bytes\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.22s\n\nerror: test failed, to rerun pass `-p psa --test celso_reference`\n",
+  "red_cli_log": "warning: profiles for the non root package will be ignored, specify profiles at the workspace root:\npackage:   /home/dongshufeng/IdeaProjects/eig-rs/mems/examples/dn-se/Cargo.toml\nworkspace: /home/dongshufeng/IdeaProjects/eig-rs/Cargo.toml\n   Compiling version-rs v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/version-rs)\n   Compiling autograd v2.0.0-rc3 (/home/dongshufeng/IdeaProjects/eig-rs/rust-autograd)\n   Compiling eig-expr v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/eig-expr)\n   Compiling eig-domain v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/eig-domain)\n   Compiling eig-aoe v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/eig-aoe)\n   Compiling psa v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/psa)\n   Compiling eig-db v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/eig-db)\nwarning: unused import: `fault_current_workspace::PreparedFaultCurrentWorkspace`\n  --> psa/src/dsa/dynamics/engine.rs:11:5\n   |\n11 | use fault_current_workspace::PreparedFaultCurrentWorkspace;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: unused import: `DynamicEventKindRef`\n  --> psa/src/dsa/dynamics/engine.rs:23:21\n   |\n23 | use super::events::{DynamicEventKindRef, DynamicEventRecords, DynamicEventRef, DynamicEventsRef, DynamicFaultsRef, NetworkEventState...\n   |                     ^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `NetworkDynamicEventKind`\n  --> psa/src/dsa/dynamics/session/contract.rs:11:48\n   |\n11 |     ControlExecutionMode, NetworkDynamicEvent, NetworkDynamicEventKind, NetworkDynamicSample, NetworkDynamicStudyError, NetworkDynam...\n   |                                                ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `add_static_injections_except_with_load_phase_masks`\n  --> psa/src/dsa/dynamics/study.rs:17:36\n   |\n17 | use super::network::{RuntimeMotor, add_static_injections_except_with_load_phase_masks, build_motors};\n   |                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `crate::dsa::devices::load::cal_current`\n  --> psa/src/dsa/dynamics/study.rs:46:5\n   |\n46 | use crate::dsa::devices::load::cal_current;\n   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused imports: `PreparedTransformerPort` and `PreparedTwoWindingTransformer`\n  --> psa/src/dsa/harmonics/transformer.rs:38:29\n   |\n38 | use transformer_workspace::{PreparedTwoWindingTransformer, PreparedTransformerPort};\n   |                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^  ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `queued_updates_from as regulator_updates_from`\n  --> psa/src/dsa/pf/control.rs:39:86\n   |\n39 |     RegulatorMode, ReverseUpdate, TapUpdate, apply_reverse_update, apply_tap_update, queued_updates_from as regulator_updates_from,\n   |                                                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `DisabledActionTrace`\n  --> psa/src/dsa/pf/time_series/protection_control.rs:23:25\n   |\n23 |     ActionTraceContext, DisabledActionTrace, ProtectionTraceAction, TraceActionKind, TraceEventData, TraceLifecycle, TraceReason, Tr...\n   |                         ^^^^^^^^^^^^^^^^^^^\n\nwarning: unused import: `matrix_time_series`\n   --> psa/src/dsa/pf/time_series.rs:127:5\n    |\n127 |     matrix_time_series, matrix_time_series_parsed, matrix_time_series_parsed_with_execution_trace, matrix_time_series_sink_parsed_p...\n    |     ^^^^^^^^^^^^^^^^^^\n\nwarning: use of deprecated method `std::sync::atomic::Atomic::<u64>::fetch_update`: renamed to `try_update` for consistency\n   --> psa/src/dsa/dynamics/availability.rs:227:49\n    |\n227 |         catalog.scope = NEXT_AVAILABILITY_SCOPE.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| value.checked_add(1))\n    |                                                 ^^^^^^^^^^^^\n    |\n    = note: `#[warn(deprecated)]` on by default\nhelp: replace the use of the deprecated method\n    |\n227 -         catalog.scope = NEXT_AVAILABILITY_SCOPE.fetch_update(Ordering::Relaxed, Ordering::Relaxed, |value| value.checked_add(1))\n227 +         catalog.scope = NEXT_AVAILABILITY_SCOPE.try_update(Ordering::Relaxed, Ordering::Relaxed, |value| value.checked_add(1))\n    |\n\nwarning: method `slot` is never used\n  --> psa/src/dsa/conductor.rs:51:19\n   |\n31 | impl ConductorMap {\n   | ----------------- method in this implementation\n...\n51 |     pub(crate) fn slot(&self, terminal: &str) -> Option<usize> {\n   |                   ^^^^\n   |\n   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: method `phase_view` is never used\n   --> psa/src/dsa/conductor.rs:168:19\n    |\n106 | impl ConductorLayout {\n    | -------------------- method in this implementation\n...\n168 |     pub(crate) fn phase_view(&self, bus: &str) -> Option<PhaseMap> {\n    |                   ^^^^^^^^^^\n\nwarning: function `gfm_branch_voltages` is never used\n   --> psa/src/dsa/devices/ibr.rs:368:15\n    |\n368 | pub(crate) fn gfm_branch_voltages(source: &GridFormingSource, bus_voltage: &[C64], phases: &PhaseMap) -> Option<Vec<C64>> {\n    |               ^^^^^^^^^^^^^^^^^^^\n\nwarning: function `gfm_branch_currents_at` is never used\n   --> psa/src/dsa/devices/ibr.rs:395:15\n    |\n395 | pub(crate) fn gfm_branch_currents_at(\n    |               ^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `harmonic_load_admittance` is never used\n   --> psa/src/dsa/devices/load.rs:660:15\n    |\n660 | pub(crate) fn harmonic_load_admittance(load: &DistLoad, pm: &PhaseMap, harmonic: u32) -> Option<CMat> {\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: struct `DynamicDeviceAvailabilitySnapshot` is never constructed\n  --> psa/src/dsa/dynamics/availability.rs:37:19\n   |\n37 | pub(super) struct DynamicDeviceAvailabilitySnapshot {\n   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `apply_events`, `pv_enabled`, `generator_enabled`, `enabled_named`, and `active_load_names_with_protection` are never used\n   --> psa/src/dsa/dynamics/availability.rs:302:19\n    |\n132 | impl DynamicAvailabilityCoordinator {\n    | ----------------------------------- methods in this implementation\n...\n302 |     pub(super) fn apply_events(&mut self, events: &[NetworkDynamicEvent]) -> Result<Vec<DynamicAvailabilityTransition>, DynamicAvai...\n    |                   ^^^^^^^^^^^^\n...\n309 |     pub(super) fn pv_enabled(&self, name: &str) -> Option<bool> { self.enabled_named(DynamicDeviceKind::PvSystem, name) }\n    |                   ^^^^^^^^^^\n310 |     pub(super) fn generator_enabled(&self, name: &str) -> Option<bool> { self.enabled_named(DynamicDeviceKind::Generator, name) }\n    |                   ^^^^^^^^^^^^^^^^^\n311 |     fn enabled_named(&self, kind: DynamicDeviceKind, name: &str) -> Option<bool> {\n    |        ^^^^^^^^^^^^^\n...\n321 |     pub(super) fn active_load_names_with_protection(&self, mut protection_connected: impl FnMut(&str) -> bool) -> BTreeSet<String> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `classify_into` is never used\n   --> psa/src/dsa/dynamics/energization_workspace.rs:191:37\n    |\n 47 | impl PreparedEnergizationWorkspace {\n    | ---------------------------------- method in this implementation\n...\n191 |     pub(in crate::dsa::dynamics) fn classify_into<'a>(&mut self, network: &MulticonductorNetwork, line_origins: &[usize], sources: ...\n    |                                     ^^^^^^^^^^^^^\n\nwarning: methods `active_len` and `active_catalog` are never used\n   --> psa/src/dsa/dynamics/engine.rs:228:19\n    |\n201 | impl DynamicCapacityCatalogWorkspaces {\n    | ------------------------------------- methods in this implementation\n...\n228 |     pub(super) fn active_len(&self) -> usize { self.len }\n    |                   ^^^^^^^^^^\n229 |     pub(super) fn active_catalog(&self, index: usize) -> Option<&EffectiveComponentCatalog> {\n    |                   ^^^^^^^^^^^^^^\n\nwarning: associated function `interpolated` is never used\n   --> psa/src/dsa/dynamics/engine.rs:863:19\n    |\n862 | impl DynamicAdvanceTarget {\n    | ------------------------- associated function in this implementation\n863 |     pub(super) fn interpolated(\n    |                   ^^^^^^^^^^^^\n\nwarning: method `len` is never used\n    --> psa/src/dsa/dynamics/engine.rs:1007:8\n     |\n 999 | impl DynamicDeclarativeFaultStorage {\n     | ----------------------------------- method in this implementation\n...\n1007 |     fn len(&self) -> usize { self.current().len() }\n     |        ^^^\n\nwarning: methods `try_internal_step`, `try_advance_protected_with_ordinary_and_load_budgeted`, `try_advance_protected_with_ordinary_and_load_in_place`, and `try_advance_protected_with_ordinary_and_load_observed` are never used\n    --> psa/src/dsa/dynamics/engine.rs:1583:19\n     |\n1053 | impl DynamicNetworkEngine {\n     | ------------------------- methods in this implementation\n...\n1583 |     pub(super) fn try_internal_step<D: DynamicDeviceSet>(\n     |                   ^^^^^^^^^^^^^^^^^\n...\n1837 |     pub(super) fn try_advance_protected_with_ordinary_and_load_budgeted<D: DynamicDeviceSet>(\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n1846 |     pub(super) fn try_advance_protected_with_ordinary_and_load_in_place<D: DynamicDeviceSet>(\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n1859 |     pub(super) fn try_advance_protected_with_ordinary_and_load_observed<D: DynamicDeviceSet>(\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `capacities` is never used\n  --> psa/src/dsa/dynamics/audit_workspace.rs:62:19\n   |\n35 | impl DynamicAuditWorkspace {\n   | -------------------------- method in this implementation\n...\n62 |     pub(super) fn capacities(&self) -> (usize, usize, usize) { (self.faults.len(), self.protection.len(), self.actions.capacity()) }\n   |                   ^^^^^^^^^^\n\nwarning: field `name` is never read\n  --> psa/src/dsa/dynamics/fault_current_workspace.rs:60:5\n   |\n59 | struct CurrentEntry {\n   |        ------------ field in this struct\n60 |     name: String,\n   |     ^^^^\n\nwarning: method `name` is never used\n   --> psa/src/dsa/dynamics/fault_current_workspace.rs:119:19\n    |\n 85 | impl PreparedFaultCurrentWorkspace {\n    | ---------------------------------- method in this implementation\n...\n119 |     pub(super) fn name(&self, index: usize) -> Option<&str> { self.entries.get(index).map(|entry| entry.name.as_str()) }\n    |                   ^^^^\n\nwarning: methods `len` and `is_empty` are never used\n   --> psa/src/dsa/dynamics/events/faults.rs:144:19\n    |\n124 | impl<'a> DynamicFaultsRef<'a> {\n    | ----------------------------- methods in this implementation\n...\n144 |     pub(crate) fn len(self) -> usize { self.iter().count() }\n    |                   ^^^\n145 |     pub(crate) fn is_empty(self) -> bool { self.iter().next().is_none() }\n    |                   ^^^^^^^^\n\nwarning: methods `is_empty` and `clear` are never used\n   --> psa/src/dsa/dynamics/events/records.rs:100:19\n    |\n 88 | impl DynamicEventRecords {\n    | ------------------------ methods in this implementation\n...\n100 |     pub(crate) fn is_empty(&self) -> bool { self.len() == 0 }\n    |                   ^^^^^^^^\n101 |     pub(crate) fn iter(&self) -> DynamicEventIter<'_> { self.as_ref().iter() }\n102 |     pub(crate) fn clear(&mut self) {\n    |                   ^^^^^\n\nwarning: method `is_empty` is never used\n   --> psa/src/dsa/dynamics/events/records.rs:132:19\n    |\n122 | impl<'a> DynamicEventsRef<'a> {\n    | ----------------------------- method in this implementation\n...\n132 |     pub(crate) fn is_empty(self) -> bool { self.len() == 0 }\n    |                   ^^^^^^^^\n\nwarning: method `definitions` is never used\n   --> psa/src/dsa/dynamics/fault_lifecycle.rs:267:19\n    |\n242 | impl PreparedDeclarativeFaults {\n    | ------------------------------ method in this implementation\n...\n267 |     pub(crate) fn definitions(&self) -> impl Iterator<Item = (&String, &FaultSpec)> { self.layout.prefixed.iter().zip(&self.layout....\n    |                   ^^^^^^^^^^^\n\nwarning: field `0` is never read\n   --> psa/src/dsa/dynamics/fault_lifecycle.rs:271:84\n    |\n271 | pub(crate) enum DynamicFaultTransitionError { InvalidLayout, Capacity, Measurement(DynamicFaultLifecycleError) }\n    |                                                                        ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^^\n    |                                                                        |\n    |                                                                        field in this variant\n    |\n    = note: `DynamicFaultTransitionError` has a derived impl for the trait `Debug`, but this is intentionally ignored during dead code analysis\nhelp: consider changing the field to be of unit type to suppress this warning while preserving the field numbering, or remove the field\n    |\n271 - pub(crate) enum DynamicFaultTransitionError { InvalidLayout, Capacity, Measurement(DynamicFaultLifecycleError) }\n271 + pub(crate) enum DynamicFaultTransitionError { InvalidLayout, Capacity, Measurement(()) }\n    |\n\nwarning: method `candidate_deferred_transition` is never used\n   --> psa/src/dsa/dynamics/frt.rs:370:19\n    |\n236 | impl PsaFrtState {\n    | ---------------- method in this implementation\n...\n370 |     pub(crate) fn candidate_deferred_transition(&self, voltage_pu: f64, frequency_hz: f64, dt_s: f64) -> Result<PsaFrtCandidate, Ps...\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `candidate_deferred_transition` and `commit` are never used\n   --> psa/src/dsa/dynamics/frt_network.rs:211:8\n    |\n124 | impl RuntimePsaFrtState {\n    | ----------------------- methods in this implementation\n...\n211 |     fn candidate_deferred_transition(\n    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n227 |     fn commit(&mut self, candidate: RuntimePsaFrtCandidate) {\n    |        ^^^^^^\n\nwarning: method `output` is never used\n   --> psa/src/dsa/dynamics/frt_network.rs:686:8\n    |\n403 | impl RuntimePsaFrtDevice {\n    | ------------------------ method in this implementation\n...\n686 |     fn output(&self) -> FrtOutputPoint {\n    |        ^^^^^^\n\nwarning: methods `frt_output` and `frt_audit_output` are never used\n   --> psa/src/dsa/dynamics/frt_network.rs:923:19\n    |\n725 | impl PsaFrtDynamicDeviceSet {\n    | --------------------------- methods in this implementation\n...\n923 |     pub(super) fn frt_output(&self) -> Vec<FrtOutputPoint> {\n    |                   ^^^^^^^^^^\n...\n927 |     pub(super) fn frt_audit_output(&self) -> Vec<PsaFrtRuntimeAuditPoint> {\n    |                   ^^^^^^^^^^^^^^^^\n\nwarning: method `candidate_deferred_transition` is never used\n   --> psa/src/dsa/dynamics/frt_profile.rs:507:19\n    |\n436 | impl PsaFrtBehaviorState {\n    | ------------------------ method in this implementation\n...\n507 |     pub(crate) fn candidate_deferred_transition(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `branch_output` and `limited_power_signature` are never used\n   --> psa/src/dsa/dynamics/gfm_port.rs:281:19\n    |\n 70 | impl ResolvedGfmDynamicPort {\n    | --------------------------- methods in this implementation\n...\n281 |     pub(crate) fn branch_output(&self, voltage: &[C64]) -> Result<Vec<(C64, C64)>, MotorDynamicsError> {\n    |                   ^^^^^^^^^^^^^\n...\n415 |     pub(super) fn limited_power_signature(&self) -> Vec<Option<C64>> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `add_static_injections_except_with_load_scale` is never used\n   --> psa/src/dsa/dynamics/network.rs:739:15\n    |\n739 | pub(super) fn add_static_injections_except_with_load_scale(\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: struct `DynamicOrdinaryControlMutation` is never constructed\n   --> psa/src/dsa/dynamics/ordinary_control.rs:118:19\n    |\n118 | pub(super) struct DynamicOrdinaryControlMutation {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: field `time_s` is never read\n   --> psa/src/dsa/dynamics/ordinary_control.rs:130:16\n    |\n128 | pub(super) struct DynamicOrdinaryControlMutationRef<'a> {\n    |                   --------------------------------- field in this struct\n129 |     owner: &'a DynamicOrdinaryControlIdentity,\n130 |     pub(super) time_s: f64, pub(super) name: &'a str, pub(super) control_type: DynamicOrdinaryControlKind,\n    |                ^^^^^^\n    |\n    = note: `DynamicOrdinaryControlMutationRef` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n\nwarning: method `into_owned` is never used\n   --> psa/src/dsa/dynamics/ordinary_control.rs:135:19\n    |\n133 | impl<'a> DynamicOrdinaryControlMutationRef<'a> {\n    | ---------------------------------------------- method in this implementation\n134 |     pub(super) fn as_event(self, time_s: f64, due_time_s: f64) -> D...\n135 |     pub(super) fn into_owned(self) -> DynamicOrdinaryControlMutation {\n    |                   ^^^^^^^^^^\n\nwarning: multiple methods are never used\n   --> psa/src/dsa/dynamics/ordinary_control.rs:589:19\n    |\n407 | impl DynamicOrdinaryControlCoordinator {\n    | -------------------------------------- methods in this implementation\n...\n589 |     pub(super) fn observe(\n    |                   ^^^^^^^\n...\n603 |     pub(super) fn observe_after_action(\n    |                   ^^^^^^^^^^^^^^^^^^^^\n...\n671 |     pub(super) fn observe_prepared(\n    |                   ^^^^^^^^^^^^^^^^\n...\n680 |     fn observe_with_cancellation_reason(\n    |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n722 |     pub(super) fn due_candidates(&self, time_s: f64) -> Vec<DynamicOrdinaryControlCandidate> {\n    |                   ^^^^^^^^^^^^^^\n...\n728 |     pub(super) fn execute_prepared(&mut self, candidate: DynamicOrdinaryControlCandidate, network: &mut MulticonductorNetwork, time...\n    |                   ^^^^^^^^^^^^^^^^\n...\n745 |     pub(super) fn execute(&mut self, candidate: DynamicOrdinaryControlCandidate, network: &mut MulticonductorNetwork, time_s: f64)\n    |                   ^^^^^^^\n\nwarning: function `branch_measurement` is never used\n    --> psa/src/dsa/dynamics/ordinary_control.rs:1053:4\n     |\n1053 | fn branch_measurement(solution: &FrequencySolution, from: &str, to: &str) -> Option<BranchMeasurement> {\n     |    ^^^^^^^^^^^^^^^^^^\n\nwarning: methods `capacity` and `retain` are never used\n   --> psa/src/dsa/dynamics/protection.rs:255:19\n    |\n231 | impl DynamicProtectionActionWorkspace {\n    | ------------------------------------- methods in this implementation\n...\n255 |     pub(super) fn capacity(&self) -> usize { self.slots.len() }\n    |                   ^^^^^^^^\n...\n258 |     pub(super) fn retain(&mut self, mut keep: impl FnMut(&DynamicProtectionActionRecord) -> bool) {\n    |                   ^^^^^^\n\nwarning: methods `measure_with_measurement_kind`, `due_candidate`, `commit_due_candidate`, `candidate_series_network`, `candidate_records`, and `doc_directional_blocking` are never used\n   --> psa/src/dsa/dynamics/protection.rs:623:19\n    |\n462 | impl DynamicProtectionCoordinator {\n    | --------------------------------- methods in this implementation\n...\n623 |     pub(crate) fn measure_with_measurement_kind(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n688 |     pub(crate) fn due_candidate(\n    |                   ^^^^^^^^^^^^^\n...\n696 |     pub(crate) fn commit_due_candidate(&mut self, candidate: DynamicProtectionDueCandidate) {\n    |                   ^^^^^^^^^^^^^^^^^^^^\n...\n700 |     pub(crate) fn candidate_series_network<'a>(&self, candidate: &'a DynamicProtectionDueCandidate) -> &'a MulticonductorNetwork {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^\n...\n704 |     pub(crate) fn candidate_records(&self, candidate: &DynamicProtectionDueCandidate, time_s: f64) -> Vec<DynamicProtectionActionRe...\n    |                   ^^^^^^^^^^^^^^^^^\n...\n714 |     pub(crate) fn doc_directional_blocking(&self) -> std::collections::HashMap<String, bool> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: variant `Series` is never constructed\n  --> psa/src/dsa/dynamics/protection_target.rs:37:5\n   |\n36 | pub(crate) enum DynamicProtectionTarget {\n   |                 ----------------------- variant in this enum\n37 |     Series {\n   |     ^^^^^^\n   |\n   = note: `DynamicProtectionTarget` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n\nwarning: method `set` is never used\n   --> psa/src/dsa/dynamics/protection_target.rs:127:8\n    |\n112 | impl DynamicConnectedPhases {\n    | --------------------------- method in this implementation\n...\n127 |     fn set(&mut self, phase: &str, connected: bool) -> Option<bool> {\n    |        ^^^\n\nwarning: method `owner` is never used\n   --> psa/src/dsa/dynamics/protection_target.rs:609:19\n    |\n343 | impl DynamicProtectedDeviceCatalog {\n    | ---------------------------------- method in this implementation\n...\n609 |     pub(crate) fn owner(&self, kind: DynamicProtectedDeviceKind, name: &str) -> Option<&str> {\n    |                   ^^^^^\n\nwarning: methods `phase_separable_port_state` and `connection_summary` are never used\n   --> psa/src/dsa/dynamics/protection_target.rs:782:19\n    |\n651 | impl DynamicProtectionConnectionCoordinator {\n    | ------------------------------------------- methods in this implementation\n...\n782 |     pub(crate) fn phase_separable_port_state(&self, kind: DynamicProtectedDeviceKind, name: &str) -> Option<(bool, &DynamicProtecti...\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n809 |     pub(crate) fn connection_summary(&self, kind: DynamicProtectedDeviceKind, name: &str) -> Option<DynamicProtectionConnectionSumm...\n    |                   ^^^^^^^^^^^^^^^^^^\n\nwarning: associated functions `try_from_v7` and `try_from_v8` are never used\n   --> psa/src/dsa/dynamics/session/contract.rs:790:19\n    |\n749 | impl DynamicSegmentResult {\n    | ------------------------- associated functions in this implementation\n...\n790 |     pub(crate) fn try_from_v7(\n    |                   ^^^^^^^^^^^\n...\n822 |     pub(crate) fn try_from_v8(\n    |                   ^^^^^^^^^^^\n\nwarning: field `diagnostics` is never read\n   --> psa/src/dsa/dynamics/session/prepared.rs:146:34\n    |\n141 | pub(in crate::dsa::dynamics) struct PreparedDynamicCore {\n    |                                     ------------------- field in this struct\n...\n146 |     pub(in crate::dsa::dynamics) diagnostics: Vec<DssImportDiagnostic>,\n    |                                  ^^^^^^^^^^^\n\nwarning: method `output` is never used\n    --> psa/src/dsa/dynamics/study.rs:2224:8\n     |\n1958 | impl RuntimePvModel {\n     | ------------------- method in this implementation\n...\n2224 |     fn output<'a>(&'a self, device: &'a DistIbr, context: &DynamicNetworkContext<'_>, time_s: f64, voltage: &[C64]) -> Result<PvOu...\n     |        ^^^^^^\n\nwarning: methods `protection_target_catalog`, `availability_output`, and `protection_connection_output` are never used\n    --> psa/src/dsa/dynamics/study.rs:4229:19\n     |\n3446 | impl OpenDssDynamicDeviceSet {\n     | ---------------------------- methods in this implementation\n...\n4229 |     pub(super) fn protection_target_catalog(\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n4280 |     pub(super) fn availability_output(\n     |                   ^^^^^^^^^^^^^^^^^^^\n...\n4332 |     pub(super) fn protection_connection_output(&self) -> Vec<super::protection_target::DynamicProtectionConnectionAuditPoint> {\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `gfm_output_rows` is never used\n    --> psa/src/dsa/dynamics/study.rs:5228:4\n     |\n5228 | fn gfm_output_rows(devices: &OpenDssDynamicDeviceSet) -> Vec<GfmDynamicOutputRow> {\n     |    ^^^^^^^^^^^^^^^\n\nwarning: function `dynamic_island_evidence` is never used\n    --> psa/src/dsa/dynamics/study.rs:5308:4\n     |\n5308 | fn dynamic_island_evidence(point: &super::engine::DynamicAcceptedPointRef<'_, PsaFrtDynamicDeviceSet>) -> Result<Vec<TimeSeriesIsl...\n     |    ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `try_protected_network_dynamic_study_v12_with_static_initialization` is never used\n    --> psa/src/dsa/dynamics/study.rs:5868:15\n     |\n5868 | pub(super) fn try_protected_network_dynamic_study_v12_with_static_initialization(\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `finish_v10` and `finish_v10_since` are never used\n   --> psa/src/dsa/dynamics/study_output.rs:946:19\n    |\n529 | impl NetworkDynamicOutputBuilder {\n    | -------------------------------- methods in this implementation\n...\n946 |     pub(super) fn finish_v10(self, protected: &DynamicProtectedBoundaryState) -> Result<NetworkDynamicStudyResultV10, NetworkDynami...\n    |                   ^^^^^^^^^^\n...\n950 |     pub(super) fn finish_v10_since(\n    |                   ^^^^^^^^^^^^^^^^\n\nwarning: function `empty_generator_state_frame` is never used\n    --> psa/src/dsa/dynamics/study_output.rs:1268:15\n     |\n1268 | pub(super) fn empty_generator_state_frame() -> Result<DataFrame, NetworkDynamicStudyError> {\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `empty_device_state_frame` is never used\n    --> psa/src/dsa/dynamics/study_output.rs:1399:15\n     |\n1399 | pub(super) fn empty_device_state_frame() -> Result<DataFrame, NetworkDynamicStudyError> {\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `empty_device_state_frame_v11` is never used\n    --> psa/src/dsa/dynamics/study_output.rs:1403:15\n     |\n1403 | pub(super) fn empty_device_state_frame_v11() -> Result<DataFrame, NetworkDynamicStudyError> {\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `empty_control_state_frame` is never used\n    --> psa/src/dsa/dynamics/study_output.rs:1593:15\n     |\n1593 | pub(super) fn empty_control_state_frame() -> Result<DataFrame, NetworkDynamicStudyError> {\n     |               ^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `stamp_terminal` is never used\n  --> psa/src/dsa/harmonics/matrix.rs:67:15\n   |\n67 | pub(super) fn stamp_terminal(y: &mut CMat, from: &[usize], to: &[usize], terminal: &CMat) -> Result<(), HarmonicsError> {\n   |               ^^^^^^^^^^^^^^\n\nwarning: method `zero_solution` is never used\n  --> psa/src/dsa/harmonics/mixed_workspace.rs:69:19\n   |\n46 | impl MixedSolveWorkspace {\n   | ------------------------ method in this implementation\n...\n69 |     pub(super) fn zero_solution<'a>(&'a mut self, layout: &NodeLayout, y: &CMat, rhs: &[C64], fixed: &HashMap<usize, C64>,\n   |                   ^^^^^^^^^^^^^\n\nwarning: method `reference_limits` is never used\n   --> psa/src/dsa/model/reference_plan.rs:205:19\n    |\n111 | impl GfmComponentCatalogWorkspace {\n    | --------------------------------- method in this implementation\n...\n205 |     pub(crate) fn reference_limits(&self, component: usize) -> (usize, usize) {\n    |                   ^^^^^^^^^^^^^^^^\n\nwarning: function `build_reference_islands` is never used\n   --> psa/src/dsa/model/reference_plan.rs:637:15\n    |\n637 | pub(crate) fn build_reference_islands(\n    |               ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `to_vec` is never used\n   --> psa/src/dsa/output/electrical_values.rs:120:19\n    |\n117 | impl dyn BranchValues+'_ {\n    | ------------------------ method in this implementation\n...\n120 |     pub(crate) fn to_vec(&self)->Vec<BranchPhaseFlow> {self.iter().map(BranchValue::to_owned).collect()}\n    |                   ^^^^^^\n\nwarning: method `snapshot` is never used\n    --> psa/src/dsa/parse/dss_import/execution/runner.rs:2873:29\n     |\n2864 | impl DssExecutionContinuation {\n     | ----------------------------- method in this implementation\n...\n2873 |     pub(in super::super) fn snapshot(\n     |                             ^^^^^^^^\n\nwarning: methods `reconcile_ordinary_from_measurements_into`, `reconcile_ordinary_from_measurements`, `ordinary_due_candidates`, `ordinary_pending`, and `execute_ordinary` are never used\n   --> psa/src/dsa/pf/control.rs:532:19\n    |\n417 | impl ControlState {\n    | ----------------- methods in this implementation\n...\n532 |     pub(crate) fn reconcile_ordinary_from_measurements_into<'a, FV, FI>(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n603 |     pub(crate) fn reconcile_ordinary_from_measurements<FV, FI>(\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n...\n625 |     pub(crate) fn ordinary_due_candidates(&self, time_s: f64) -> Vec<OrdinaryControlCandidate> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^\n...\n642 |     pub(crate) fn ordinary_pending(&self) -> Vec<OrdinaryControlPending> { self.ordinary_pending_iter().collect() }\n    |                   ^^^^^^^^^^^^^^^^\n...\n677 |     pub(crate) fn execute_ordinary(\n    |                   ^^^^^^^^^^^^^^^^\n\nwarning: variant `GenericNonConvergence` is never constructed\n  --> psa/src/dsa/pf/island_outcome.rs:70:5\n   |\n68 | pub(crate) enum DynamicCapacityFailure {\n   |                 ---------------------- variant in this enum\n69 |     ReferenceLost,\n70 |     GenericNonConvergence,\n   |     ^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `DynamicCapacityFailure` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n\nwarning: struct `DynamicTerminalRow` is never constructed\n  --> psa/src/dsa/pf/island_outcome.rs:79:19\n   |\n79 | pub(crate) struct DynamicTerminalRow {\n   |                   ^^^^^^^^^^^^^^^^^^\n\nwarning: field `terminal_row_emitted` is never read\n   --> psa/src/dsa/pf/island_outcome.rs:132:5\n    |\n128 | struct DynamicComponentState {\n    |        --------------------- field in this struct\n...\n132 |     terminal_row_emitted: bool,\n    |     ^^^^^^^^^^^^^^^^^^^^\n    |\n    = note: `DynamicComponentState` has derived impls for the traits `Debug` and `Clone`, but these are intentionally ignored during dead code analysis\n\nwarning: methods `is_terminated`, `require_active`, `last_accepted_time`, `take_terminal_rows_at`, and `buses` are never used\n   --> psa/src/dsa/pf/island_outcome.rs:185:19\n    |\n143 | impl DynamicComponentCatalog {\n    | ---------------------------- methods in this implementation\n...\n185 |     pub(crate) fn is_terminated(&self, component: usize) -> bool {\n    |                   ^^^^^^^^^^^^^\n...\n189 |     pub(crate) fn require_active(&self, component: usize) -> Result<(), &'static str> {\n    |                   ^^^^^^^^^^^^^^\n...\n201 |     pub(crate) fn last_accepted_time(&self, component: usize) -> Option<f64> {\n    |                   ^^^^^^^^^^^^^^^^^^\n...\n205 |     pub(crate) fn take_terminal_rows_at(&mut self, time_s: f64) -> Vec<DynamicTerminalRow> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^\n...\n235 |     pub(crate) fn buses(&self, component: usize) -> Option<&[String]> {\n    |                   ^^^^^\n\nwarning: enum `NewtonPowerFlowAtTimeOutcome` is never used\n   --> psa/src/dsa/pf/island_outcome.rs:273:17\n    |\n273 | pub(crate) enum NewtonPowerFlowAtTimeOutcome {\n    |                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: associated function `prepare` is never used\n   --> psa/src/dsa/pf/island_outcome.rs:465:19\n    |\n464 | impl DynamicGfmCapacityProofWorkspace {\n    | ------------------------------------- associated function in this implementation\n465 |     pub(crate) fn prepare(template: &EffectiveComponentCatalog, reference_limits: impl Fn(usize) -> (usize, usize)) -> Self {\n    |                   ^^^^^^^\n\nwarning: function `meter_phase_voltage_rows` is never used\n   --> psa/src/dsa/pf/metering/frames.rs:147:15\n    |\n147 | pub(super) fn meter_phase_voltage_rows(state: &MeterState, time: f64, result: &PowerFlowResult) -> Option<Vec<MeterPhaseVoltageRow>> {\n    |               ^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `upstream_overloads` is never used\n   --> psa/src/dsa/pf/metering/types.rs:360:19\n    |\n358 | impl MeterZone {\n    | -------------- method in this implementation\n359 |     /// 一次传播 Normal/Emergency 两档过载；电气输入由调用者提供。\n360 |     pub(super) fn upstream_overloads(&self, mut loading: impl FnMut(&BranchRatings, RatingClass) -> Option<f64>) -> Vec<[f64;2]> {\n    |                   ^^^^^^^^^^^^^^^^^^\n\nwarning: function `matching_rows` is never used\n   --> psa/src/dsa/pf/metering/types.rs:602:15\n    |\n602 | pub(super) fn matching_rows(result: &PowerFlowResult, element: &str) -> Option<Vec<usize>> {\n    |               ^^^^^^^^^^^^^\n\nwarning: function `queued_updates_from` is never used\n   --> psa/src/dsa/pf/regulator.rs:230:15\n    |\n230 | pub(super) fn queued_updates_from<FV, FI>(\n    |               ^^^^^^^^^^^^^^^^^^^\n\nwarning: function `voltage_updates_inner` is never used\n   --> psa/src/dsa/pf/regulator.rs:289:4\n    |\n289 | fn voltage_updates_inner<FV, FI>(\n    |    ^^^^^^^^^^^^^^^^^^^^^\n\nwarning: methods `current_time` and `storage_soc` are never used\n   --> psa/src/dsa/pf/time_series/continuation.rs:585:19\n    |\n584 | impl TimeSeriesContinuationState {\n    | -------------------------------- methods in this implementation\n585 |     pub(crate) fn current_time(&self) -> f64 {\n    |                   ^^^^^^^^^^^^\n...\n589 |     pub(crate) fn storage_soc(&self) -> Vec<f64> {\n    |                   ^^^^^^^^^^^\n\nwarning: function `matrix_time_series` is never used\n  --> psa/src/dsa/pf/time_series/newton.rs:36:15\n   |\n36 | pub(super) fn matrix_time_series(\n   |               ^^^^^^^^^^^^^^^^^^\n\nwarning: struct `DynamicProtectionControlStates` is never constructed\n  --> psa/src/dsa/pf/time_series/protection_control.rs:96:19\n   |\n96 | pub(crate) struct DynamicProtectionControlStates {\n   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: method `series_network` is never used\n   --> psa/src/dsa/pf/time_series/protection_control.rs:133:19\n    |\n132 | impl DynamicProtectionDueCandidate {\n    | ---------------------------------- method in this implementation\n133 |     pub(crate) fn series_network(&self) -> &MulticonductorNetwork {\n    |                   ^^^^^^^^^^^^^^\n\nwarning: methods `doc_directional_blocking` and `states` are never used\n   --> psa/src/dsa/pf/time_series/protection_control.rs:418:19\n    |\n138 | impl DynamicProtectionControls {\n    | ------------------------------ methods in this implementation\n...\n418 |     pub(crate) fn doc_directional_blocking(&self) -> HashMap<String, bool> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^\n...\n496 |     pub(crate) fn states(&self, network: &MulticonductorNetwork) -> DynamicProtectionControlStates {\n    |                   ^^^^^^\n\nwarning: method `due_actions` is never used\n   --> psa/src/dsa/pf/time_series/recloser_control.rs:872:19\n    |\n193 | impl RecloserControls {\n    | --------------------- method in this implementation\n...\n872 |     pub(super) fn due_actions(&self, network: &MulticonductorNetwork, due_time: f64) -> Option<Vec<DynamicProtectionAction>> {\n    |                   ^^^^^^^^^^^\n\nwarning: associated items `doc_directional_blocking`, `parse_dynamic`, and `due_actions` are never used\n    --> psa/src/dsa/pf/time_series/relay_control.rs:311:19\n     |\n 257 | impl RelayControls {\n     | ------------------ associated items in this implementation\n...\n 311 |     pub(super) fn doc_directional_blocking(&self) -> HashMap<String, bool> {\n     |                   ^^^^^^^^^^^^^^^^^^^^^^^^\n...\n 574 |     pub(super) fn parse_dynamic(\n     |                   ^^^^^^^^^^^^^\n...\n1386 |     pub(super) fn due_actions(&self, network: &MulticonductorNetwork, due_time: f64) -> Option<Vec<DynamicProtectionAction>> {\n     |                   ^^^^^^^^^^^\n\nwarning: function `stored_terminal_open` is never used\n   --> psa/src/dsa/terminal_state.rs:139:4\n    |\n139 | fn stored_terminal_open(extras: &Extras, terminal: u8, count: usize) -> Vec<bool> {\n    |    ^^^^^^^^^^^^^^^^^^^^\n\n   Compiling mems v0.1.0 (/home/dongshufeng/IdeaProjects/eig-rs/mems)\nwarning: unused import: `codec::from_serde_value_to_dff_model`\n  --> mems/src/ml/jsonmodel.rs:59:16\n   |\n59 | pub(crate) use codec::from_serde_value_to_dff_model;\n   |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default\n\nwarning: constant `APP_NAME` is never used\n  --> mems/src/lib.rs:34:18\n   |\n34 | pub(crate) const APP_NAME: &str = \"mems\";\n   |                  ^^^^^^^^\n   |\n   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: constant `DF_FLOW_DB_SUBPATH` is never used\n  --> mems/src/ml/mod.rs:82:18\n   |\n82 | pub(crate) const DF_FLOW_DB_SUBPATH: &str = \"flow\";\n   |                  ^^^^^^^^^^^^^^^^^^\n\nwarning: constant `OPERATION_RECEIVE_BUFF_NUM` is never used\n  --> mems/src/ml/mod.rs:83:18\n   |\n83 | pub(crate) const OPERATION_RECEIVE_BUFF_NUM: usize = 10;\n   |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: field `need_measures` is never read\n   --> mems/src/ml/flow_plan.rs:263:16\n    |\n255 | pub struct DfFlow {\n    |            ------ field in this struct\n...\n263 |     pub(crate) need_measures: bool,\n    |                ^^^^^^^^^^^^^\n    |\n    = note: `DfFlow` has derived impls for the traits `Clone` and `Debug`, but these are intentionally ignored during dead code analysis\n\nwarning: method `find_need_update_nodes_by_layer` is never used\n   --> mems/src/ml/flow_plan.rs:541:19\n    |\n280 | impl DfFlow {\n    | ----------- method in this implementation\n...\n541 |     pub(crate) fn find_need_update_nodes_by_layer(&self, target_id: u64) -> Vec<HashSet<u64>> {\n    |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `create_mvs_from_df` is never used\n   --> mems/src/ml/utils.rs:659:15\n    |\n659 | pub(crate) fn create_mvs_from_df(df: DataFrame) -> Vec<MeasureValue> {\n    |               ^^^^^^^^^^^^^^^^^^\n\nwarning: function `from_serde_value_to_dff_model` is never used\n  --> mems/src/ml/jsonmodel/codec.rs:61:15\n   |\n61 | pub(crate) fn from_serde_value_to_dff_model(value: &Value) -> JsonResult<DffModel> {\n   |               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: `mems` (lib) generated 8 warnings (run `cargo fix --lib -p mems` to apply 1 suggestion)\nwarning: `psa` (lib) generated 86 warnings (run `cargo fix --lib -p psa` to apply 10 suggestions)\nwarning: function `translate_dss_file` is never used\n   --> mems/src/bin/dss2rss.rs:405:8\n    |\n405 | pub fn translate_dss_file(path: impl AsRef<Path>, solver: DssRssSolver) -> Result<DssRssTranslation, DssRssTranslationError> {\n    |        ^^^^^^^^^^^^^^^^^^\n    |\n    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default\n\nwarning: function `calculate_dss_file` is never used\n   --> mems/src/bin/dss2rss.rs:422:8\n    |\n422 | pub fn calculate_dss_file(path: impl AsRef<Path>, solver: DssRssSolver) -> Result<DssRssTranslation, DssRssTranslationError> {\n    |        ^^^^^^^^^^^^^^^^^^\n\nwarning: function `translate_dss_file_auto` is never used\n   --> mems/src/bin/dss2rss.rs:438:8\n    |\n438 | pub fn translate_dss_file_auto(path: impl AsRef<Path>) -> Result<DssRssTranslation, DssRssTranslationError> {\n    |        ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: `mems` (bin \"tensoreval\" test) generated 3 warnings\n    Finished `release` profile [optimized] target(s) in 1m 42s\n     Running unittests src/bin/tensoreval.rs (target/psa-full-regression-cache-20261204/release/deps/tensoreval-e4089f1c2d0e0509)\n\nrunning 1 test\ntest dss2rss::tests::explicit_snapshot_load_batch_edit_uses_caller_execution ... FAILED\n\nfailures:\n\n---- dss2rss::tests::explicit_snapshot_load_batch_edit_uses_caller_execution stdout ----\n\nthread 'dss2rss::tests::explicit_snapshot_load_batch_edit_uses_caller_execution' (441) panicked at mems/src/bin/dss2rss.rs:1772:11:\n显式Snapshot须让既有执行下放消费模型中的负荷批量赋值: DssRssTranslationError { summary: \"DSS Snapshot translation found unsupported content\", diagnostics: [DssRssDiagnostic { severity: \"Error\", category: \"UnsupportedTranslation\", code: \"TENSOREVAL.DSS.TRANSLATE.SET_UNSUPPORTED\", target: Some(\"case.dss:1\"), message: \"Set datapath=C:\\\\unused\\\\output has no proven Snapshot RSS mapping\" }, DssRssDiagnostic { severity: \"Error\", category: \"UnsupportedTranslation\", code: \"TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED\", target: Some(\"case.dss:7\"), message: \"DSS command 'batchedit Load..* daily=day' has no Snapshot RSS mapping\" }] }\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    dss2rss::tests::explicit_snapshot_load_batch_edit_uses_caller_execution\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 151 filtered out; finished in 0.00s\n\nerror: test failed, to rerun pass `-p mems --bin tensoreval`\n",
+  "cli_and_native_initial_probes": [
+    {
+      "label": "raw-implicit",
+      "command": [
+        "/tmp/psa-celso-followup-20261210/tensoreval",
+        "--dss-to-rss",
+        "--check",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-celso-followup-20261210/raw/Distrib",
+        "/tmp/psa-celso-followup-20261210/raw/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 0.00428066699532792,
+      "log": "/tmp/psa-celso-followup-20261210/raw-implicit.log",
+      "stdout": "",
+      "stderr": "DSS dependency tree could not be resolved\n- [PSA.DSS.EXECUTION.INCLUDE_LOAD_FAILED] Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS:1: redirect ../../IEEETestCases/IEEELineCodes.DSS: READ.IO.OPEN: cannot open referenced file `Examples/IEEETestCases/IEEELineCodes.DSS`\n\n"
+    },
+    {
+      "label": "raw-snapshot",
+      "command": [
+        "/tmp/psa-celso-followup-20261210/tensoreval",
+        "--dss-to-rss",
+        "--check",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-celso-followup-20261210/raw/Distrib",
+        "--study",
+        "snapshot",
+        "/tmp/psa-celso-followup-20261210/raw/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 0.004335219971835613,
+      "log": "/tmp/psa-celso-followup-20261210/raw-snapshot.log",
+      "stdout": "",
+      "stderr": "DSS dependency tree could not be resolved\n- [PSA.DSS.EXECUTION.INCLUDE_LOAD_FAILED] Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS:1: redirect ../../IEEETestCases/IEEELineCodes.DSS: READ.IO.OPEN: cannot open referenced file `Examples/IEEETestCases/IEEELineCodes.DSS`\n\n"
+    },
+    {
+      "label": "alias-implicit",
+      "command": [
+        "/tmp/psa-celso-followup-20261210/tensoreval",
+        "--dss-to-rss",
+        "--check",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-celso-followup-20261210/alias/Distrib",
+        "/tmp/psa-celso-followup-20261210/alias/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 0.006664746033493429,
+      "log": "/tmp/psa-celso-followup-20261210/alias-implicit.log",
+      "stdout": "",
+      "stderr": "DSS model does not declare a study\n- [TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED] source: a model-only deck requires an explicit --study\n\n"
+    },
+    {
+      "label": "alias-snapshot",
+      "command": [
+        "/tmp/psa-celso-followup-20261210/tensoreval",
+        "--dss-to-rss",
+        "--check",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-celso-followup-20261210/alias/Distrib",
+        "--study",
+        "snapshot",
+        "/tmp/psa-celso-followup-20261210/alias/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 0.007190501026343554,
+      "log": "/tmp/psa-celso-followup-20261210/alias-snapshot.log",
+      "stdout": "",
+      "stderr": "DSS Snapshot translation found unsupported content\n- [TENSOREVAL.DSS.TRANSLATE.SET_UNSUPPORTED] /tmp/psa-celso-followup-20261210/alias/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss:1: Set datapath=C:\\Users\\User\\Desktop\\TCC\\IEEE123Barras has no proven Snapshot RSS mapping\n- [TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED] Examples/Celso_Example/DSSFiles/Loads.dss:94: DSS command 'batchedit Load..* daily=loadshape_cargas !altera a propriedade \"daily\" de todas as' has no Snapshot RSS mapping\n\n"
+    },
+    {
+      "label": "portable-diagnostic-implicit",
+      "command": [
+        "/tmp/psa-celso-followup-20261210/tensoreval",
+        "--dss-to-rss",
+        "--check",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-celso-followup-20261210/portable-diagnostic/Distrib",
+        "/tmp/psa-celso-followup-20261210/portable-diagnostic/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 0.006740437995176762,
+      "log": "/tmp/psa-celso-followup-20261210/portable-diagnostic-implicit.log",
+      "stdout": "",
+      "stderr": "DSS model does not declare a study\n- [TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED] source: a model-only deck requires an explicit --study\n\n"
+    },
+    {
+      "label": "portable-diagnostic-snapshot",
+      "command": [
+        "/tmp/psa-celso-followup-20261210/tensoreval",
+        "--dss-to-rss",
+        "--check",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-celso-followup-20261210/portable-diagnostic/Distrib",
+        "--study",
+        "snapshot",
+        "/tmp/psa-celso-followup-20261210/portable-diagnostic/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 0.006979740981478244,
+      "log": "/tmp/psa-celso-followup-20261210/portable-diagnostic-snapshot.log",
+      "stdout": "",
+      "stderr": "DSS Snapshot translation found unsupported content\n- [TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED] Examples/Celso_Example/DSSFiles/Loads.dss:94: DSS command 'batchedit Load..* daily=loadshape_cargas !altera a propriedade \"daily\" de todas as' has no Snapshot RSS mapping\n\n"
+    }
+  ],
+  "native_initial_probes": [
+    {
+      "label": "raw",
+      "versions": {
+        "OpenDSSDirect.py": "0.9.4",
+        "dss-python": "0.15.7",
+        "dss-python-backend": "0.14.5"
+      },
+      "commands": [
+        {
+          "command": "Compile \"/tmp/psa-celso-followup-20261210/raw/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss\"",
+          "success": false,
+          "error": "(#243) Redirect file not found: \"IEEELineCodes.DSS\"\n[file: \"/tmp/psa-celso-followup-20261210/raw/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss\", line: 10]"
+        }
+      ]
+    },
+    {
+      "label": "alias",
+      "versions": {
+        "OpenDSSDirect.py": "0.9.4",
+        "dss-python": "0.15.7",
+        "dss-python-backend": "0.14.5"
+      },
+      "commands": [
+        {
+          "command": "Compile \"/tmp/psa-celso-followup-20261210/alias/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss\"",
+          "success": false,
+          "error": "(#243) Redirect file not found: \"IEEELineCodes.DSS\"\n[file: \"/tmp/psa-celso-followup-20261210/alias/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss\", line: 10]"
+        }
+      ]
+    },
+    {
+      "label": "portable-diagnostic",
+      "versions": {
+        "OpenDSSDirect.py": "0.9.4",
+        "dss-python": "0.15.7",
+        "dss-python-backend": "0.14.5"
+      },
+      "commands": [
+        {
+          "command": "Compile \"/tmp/psa-celso-followup-20261210/portable-diagnostic/Distrib/Examples/Celso_Example/DSSFiles/IEEE123Master.dss\"",
+          "success": true,
+          "result": "",
+          "converged": true,
+          "nodes": 281,
+          "iterations": 0,
+          "control_iterations": 0,
+          "mode": "Snap",
+          "time_s": 0.0
+        },
+        {
+          "command": "Solve",
+          "success": true,
+          "result": "",
+          "converged": true,
+          "nodes": 281,
+          "iterations": 15,
+          "control_iterations": 5,
+          "mode": "Snap",
+          "time_s": 0.0,
+          "total_power": [
+            -2130.3342210211563,
+            -1376.3513868112623
+          ],
+          "losses": [
+            65110.84180088824,
+            254671.28622590663
+          ],
+          "pv_names": [
+            "pv_1"
+          ],
+          "reg_names": [
+            "creg1a",
+            "creg2a",
+            "creg3a",
+            "creg3c",
+            "creg4a",
+            "creg4b",
+            "creg4c"
+          ],
+          "meter_names": []
+        }
+      ]
+    }
+  ],
+  "final_verification": {
+    "official_source_files_unchanged": 1468,
+    "changed_catalog_rows_only": [
+      "Examples/Celso_Example/DSSFiles/IEEE123Master.dss"
+    ],
+    "catalog_tests": {
+      "passed": 98,
+      "failed": 0,
+      "log_sha256": "1a4cd68f3da2f965a84772cbcced3256bed1fe1c8807931c08bbad9e65cb4e0e"
+    },
+    "catalog_validation": {
+      "projected_bundles": 214,
+      "completeness_diagnostics": 0,
+      "log_sha256": "c37fe92f6eaefdfd1a17a68dc924db88409cb355576aad2a0cfb00137df39d57"
+    },
+    "projection": {
+      "enabled": 214,
+      "disabled": 0,
+      "log_sha256": "307ac7d448292cca5a637e1f2d5e8684716e24301db68a47bebdb9065625cbbf"
+    },
+    "reference_manifest": {
+      "passed": 43,
+      "failed": 0,
+      "log_sha256": "1e225bc096a96b8b7c9d7d4132b3dad072a071f86d8adf18d0aab79f187cec92"
+    },
+    "baseline_cached_cli_restored": true,
+    "baseline_cached_cli_sha256": "c1cfe9053799a03f883a866c3d0789e5abb12ae0725f4ae8d8f5f05f9b9d508b",
+    "diff_check": {
+      "root": 0,
+      "sparrowzz": 0,
+      "zjudss": 0
+    }
+  },
+  "committed": false,
+  "pushed": false,
+  "deployed": false,
+  "later_invcontrol_candidates_started": false,
+  "final_heads": {
+    "root": "6ac4b9287fdc1fcf9e7209ad98930e699689b0eb",
+    "sparrowzz": "9bec59168027c1c026866aa02013c538d6866c1a",
+    "zjudss": "f67ed052b64e80c5cc70df7d269c4509d0461d37"
+  }
+}
