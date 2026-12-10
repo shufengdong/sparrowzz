@@ -1,3 +1,7 @@
 # 教学模型沿用来源文件字节，不进行换行转换。
 assets/case-v2/source/** -text
 assets/case-v2/IEEELineCodes.DSS -text
+assets/case-v3/source/** -text
+assets/case-v3/templates/** -text
+assets/case-v3/teaching-*.dss -text
+assets/case-v3/IEEELineCodes.DSS -text

@@ -1,0 +1,9 @@
+{
+  "approved": true,
+  "user_instruction": "同意可编辑文字、公式、命令和svg",
+  "style": "D｜浙大蓝教学风",
+  "scope": "全部75页；原生PPT文字、公式、命令及形状，原始SVG直接嵌入并附PNG兼容预览。",
+  "supersedes": "codex-ppt整页生成图像要求及相应逐页图像派发登记流程；风格样页仍保留内置图像生成来源。",
+  "case_handoff": "第三版双AOE已完成24条完整日与独立验收；当前完整日示例调用公开AOE事务驱动，快照使用tensoreval。课件另外正常日复跑及180秒保持对照通过。",
+  "revision_authorization": "用户确认整合方案并要求开始，新增1页并网反馈，其余相关页改写并同步讲稿手册。"
+}

@@ -1,3 +1,3 @@
 // 教学失败样例：明确请求不存在的结果名。
 para = df(alias(newton, solver), alias(newton, algorithm), alias(exact, line_model), alias("not_a_result", result));
-bad = ds_dss_execution_plan("assets/case-v2/teaching-gfl.dss", para);
+bad = ds_dss_execution_plan("assets/case-v3/teaching-gfl.dss", para);

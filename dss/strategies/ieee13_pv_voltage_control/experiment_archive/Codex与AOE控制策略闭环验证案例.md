@@ -2,7 +2,7 @@
 
 本案例为《适应新能源接入的配电网演化仿真技术》报告准备。重点是 Codex 如何根据 PSA 的运行反馈修订策略，电压效果作为验证证据。案例已经实际运行，保存了初始错误、三个策略版本、全部时序输出、动作审计与重放结果。
 
-最终 V3 已转存至 [dss/strategies/ieee13_pv_voltage_control](../strategies/ieee13_pv_voltage_control/README.md)，包含可加载策略包、结果摘要与对比图。该目录已实际加载复验，与本案例冻结结果数值及动作等价；本页保留完整生成过程。
+最终 V3 已转存至 [dss/strategies/ieee13_pv_voltage_control](../README.md)，包含可加载策略包、结果摘要与对比图。该目录已实际加载复验，与本案例冻结结果数值及动作等价；本页保留完整生成过程。
 
 最终独立场景中，V1 的过压加权采样时间为 800 s、实际动作 10 次；V3 分别为 20 s、2 次。三个控制版本均未限发；V3 网损高于 V1，最低电压也更接近研究下限。这里没有把“运行结束”或“指标改善”等同于全部安全目标达成。
 
@@ -43,7 +43,7 @@ flowchart LR
 
 ## 3. 真实发生的生成过程
 
-机器记录见 [events.jsonl](../strategies/ieee13_pv_voltage_control/experiment_archive/events.jsonl)，设计与实施步骤见 [实施记录](../strategies/ieee13_pv_voltage_control/experiment_archive/实施记录.md)。以下为对实际工具操作、结果与修改依据的整理，不是未公开内部推理的逐字记录。
+机器记录见 [events.jsonl](events.jsonl)，设计与实施步骤见 [实施记录](实施记录.md)。以下为对实际工具操作、结果与修改依据的整理，不是未公开内部推理的逐字记录。
 
 ### 步骤一：读取接口并准备运行器
 
@@ -86,7 +86,7 @@ Codex 增加三相电压测点，并读取逆变器实际总无功，以实际�
 - 实际无功用于保持档位；任一相仍高于 1.025 pu 时保持已生效的吸收状态，以避免负荷恢复时切换。
 - 命令延时仍为 20 s，有功策略不变。
 
-V3 在开发与回归场景复验后冻结，身份见 [frozen_strategy.json](../strategies/ieee13_pv_voltage_control/experiment_archive/frozen_strategy.json)。然后首次运行新的独立场景，保留它的结果，没有再据此调参。
+V3 在开发与回归场景复验后冻结，身份见 [frozen_strategy.json](frozen_strategy.json)。然后首次运行新的独立场景，保留它的结果，没有再据此调参。
 
 ### 步骤六：重放、核对并生成图件
 
@@ -105,7 +105,7 @@ V3 在开发与回归场景复验后冻结，身份见 [frozen_strategy.json](..
 | V2 | 0.970299 / 1.050019 | 20 | 1 | 0.000 | 14.998663 |
 | V3 | 0.970299 / 1.050019 | 20 | 1 | 0.000 | 14.998663 |
 
-![开发场景策略对比](../strategies/ieee13_pv_voltage_control/experiment_archive/figures/development.svg)
+![开发场景策略对比](figures/development.svg)
 
 ### 第一组验证：对 V2 独立，随后用于 V3 回归
 
@@ -116,11 +116,11 @@ V3 在开发与回归场景复验后冻结，身份见 [frozen_strategy.json](..
 | V2 | 0.979502 / 1.054274 | 200 | 1 | 0.000 | 15.469124 |
 | V3 | 0.971920 / 1.054274 | 40 | 2 | 0.000 | 16.239049 |
 
-![第一组验证与后续回归](../strategies/ieee13_pv_voltage_control/experiment_archive/figures/validation.svg)
+![第一组验证与后续回归](figures/validation.svg)
 
 ### 最终独立验证：V3 冻结后首次运行
 
-这里的独立指预登记工况在 V3 冻结后首次运行，没有用于本轮调参，不是第三方盲测。`run.json.role` 保留最初登记值，逐版本的实际评价角色以 [study_roles.json](../strategies/ieee13_pv_voltage_control/experiment_archive/evidence/study_roles.json) 为准：旧 validation 对 V2 为验证，对 V3 为回归。
+这里的独立指预登记工况在 V3 冻结后首次运行，没有用于本轮调参，不是第三方盲测。`run.json.role` 保留最初登记值，逐版本的实际评价角色以 [study_roles.json](evidence/study_roles.json) 为准：旧 validation 对 V2 为验证，对 V3 为回归。
 
 | 版本 | 最低 / 最高电压（pu） | 过压加权采样时间（s） | 实际动作 | 限发（kWh） | 网损（kWh） |
 |---|---:|---:|---:|---:|---:|
@@ -129,7 +129,7 @@ V3 在开发与回归场景复验后冻结，身份见 [frozen_strategy.json](..
 | V2 | 0.963659 / 1.050768 | 220 | 1 | 0.000 | 15.604529 |
 | V3 | 0.955931 / 1.050768 | 20 | 2 | 0.000 | 16.590518 |
 
-![最终独立验证结果](../strategies/ieee13_pv_voltage_control/experiment_archive/figures/validation_final.svg)
+![最终独立验证结果](figures/validation_final.svg)
 
 最终独立场景里，V3 相比 V1 的过压加权采样时间由 800 s 降至 20 s，动作由 10 次降至 2 次；网损增加约 1.882 kWh。V3 最低电压为 0.955931 pu，距离研究下限已较近。它改善了过压和切换，但消耗更多无功支撑并增加损耗，不能称为经济性全面更优。
 
@@ -147,11 +147,11 @@ V3 在开发与回归场景复验后冻结，身份见 [frozen_strategy.json](..
 
 主要入口：
 
-- [运行器](../../../psa/examples/codex_aoe_voltage_case.rs)。
-- [开发场景](../strategies/ieee13_pv_voltage_control/experiment_archive/scenarios/development.json)、[第一组验证](../strategies/ieee13_pv_voltage_control/experiment_archive/scenarios/validation.json)、[最终独立验证](../strategies/ieee13_pv_voltage_control/experiment_archive/scenarios/validation_final.json)。
-- [V1](../strategies/ieee13_pv_voltage_control/experiment_archive/strategies/v1/manifest.json)、[V2](../strategies/ieee13_pv_voltage_control/experiment_archive/strategies/v2/manifest.json)、[V3](../strategies/ieee13_pv_voltage_control/experiment_archive/strategies/v3/manifest.json)：每个包均有模型、点表与 SHA-256。
-- [完整指标](../strategies/ieee13_pv_voltage_control/experiment_archive/evidence/comparison.json)、[重放验收](../strategies/ieee13_pv_voltage_control/experiment_archive/evidence/verification.json)、[构建环境](../strategies/ieee13_pv_voltage_control/experiment_archive/evidence/environment.json)、[构建日志](../strategies/ieee13_pv_voltage_control/experiment_archive/evidence/build.log)。
-- [统计与重放脚本](../strategies/ieee13_pv_voltage_control/experiment_archive/reproduce.py)、[统计口径检查](../strategies/ieee13_pv_voltage_control/experiment_archive/test_analysis.py)、[Plotters 绘图程序](../strategies/ieee13_pv_voltage_control/experiment_archive/plots/src/main.rs)。
+- [运行器](../../../../../psa/examples/codex_aoe_voltage_case.rs)。
+- [开发场景](scenarios/development.json)、[第一组验证](scenarios/validation.json)、[最终独立验证](scenarios/validation_final.json)。
+- [V1](strategies/v1/manifest.json)、[V2](strategies/v2/manifest.json)、[V3](strategies/v3/manifest.json)：每个包均有模型、点表与 SHA-256。
+- [完整指标](evidence/comparison.json)、[重放验收](evidence/verification.json)、[构建环境](evidence/environment.json)、[构建日志](evidence/build.log)。
+- [统计与重放脚本](reproduce.py)、[统计口径检查](test_analysis.py)、[Plotters 绘图程序](plots/src/main.rs)。
 
 从 eig-rs 根目录，按本次实际 feature 集合构建：
 

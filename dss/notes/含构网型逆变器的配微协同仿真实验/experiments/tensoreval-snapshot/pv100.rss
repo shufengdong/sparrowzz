@@ -1,3 +1,3 @@
 // 从报告目录执行，单个光伏出力快照。
 para = df(alias(newton, solver), alias(newton, algorithm), alias(exact, line_model), alias("ibr_state,branch_flow,summary", result));
-[pv, branch, summary] = ds_dss_execution_plan("assets/case-v2/teaching-gfl-pv100.dss", para);
+[pv, branch, summary] = ds_dss_execution_plan("assets/case-v3/teaching-gfl-pv100.dss", para);

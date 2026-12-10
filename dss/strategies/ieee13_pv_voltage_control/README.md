@@ -6,7 +6,7 @@
 
 Git 保留维护的策略、场景、程序及说明；运行结果、迁移记录、验证图表和冻结证据只在本地保留，见[生成物约定](../../docs/generated_artifacts.md)。本文的验证数据来自历史实验；指向生成物的链接需要本地资料。干净检出可以运行新的仿真，完整历史对照另需历史结果与身份记录。
 
-生成、部署、评估及两次修订的完整记录见 [案例过程](../../notes/Codex与AOE控制策略闭环验证案例.md)。V1～V3、校准与失败记录、全部场景和原始验证结果已集中迁入 [完整实验档案](experiment_archive/README.md)。迁移文件身份与检查结果见 [档案迁移记录](archive_migration.json)。
+生成、部署、评估及两次修订的完整记录见 [案例过程](experiment_archive/Codex与AOE控制策略闭环验证案例.md)。V1～V3、校准与失败记录、全部场景和原始验证结果已集中迁入 [完整实验档案](experiment_archive/README.md)。迁移文件身份与检查结果见 [档案迁移记录](archive_migration.json)。
 
 ## 控制对象与策略
 

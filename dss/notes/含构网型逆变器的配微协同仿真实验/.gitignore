@@ -12,6 +12,12 @@
 /outline.md
 /课堂练习与自检.md
 /逐页思路与讲稿.production.draft.md
+/逐页思路与讲稿.md
+/concept_tool_review.json
+/finalization_report.json
+/strategy_effect_review.json
+/results/
+/style-options/generation-record.json
 
 # 科学图表、参考文档及生成记录；保留教学 RSS 使用的完整 DSS 依赖。
 /assets/figures/
@@ -22,6 +28,13 @@
 !/assets/case-v2/source/
 !/assets/case-v2/templates/
 !/assets/case-v2/IEEELineCodes.DSS
+# 第三版同样仅保存教学快照必需的电气输入，其他冻结资料与结果本地保留。
+/assets/case-v3/*
+!/assets/case-v3/teaching-*.dss
+!/assets/case-v3/teaching-*.rss
+!/assets/case-v3/source/
+!/assets/case-v3/templates/
+!/assets/case-v3/IEEELineCodes.DSS
 /source_snapshot.json
 /source-audit.draft.json
 
