@@ -2,6 +2,8 @@
 
 本案例面向电气工程同行和研究生，介绍两项内容：**怎样把三相不平衡网络、日前优化和真实 AOE 策略组成可审计仿真闭环；配电网与光储微网在并网和离网阶段怎样分配控制职责。**
 
+完整理解两个模型可先读 [双AOE控制策略与流程图](docs/aoe-control-explained.md)，再读 [从场景理解运行效果](docs/scenario-control-effects.md)：前者说明MILP、三相纠偏、切复负荷和事务时序，后者结合正常日与扰动轨迹区分供电效果、经济收益及适用边界。
+
 当前代码入口说明见 [第三版 AOE 与 PSA 通用事务驱动迁移](docs/aoe-driver-migration.md)：业务策略已迁入双CSV，执行分为初始化、提案、反馈、提交四阶段。**第三版12场景×2策略的24条完整日轨迹、电气验收及与第二版逐分钟等价性均已通过。** 证据见 [第三版报告](docs/results-report-v3.md) 与 [迁移验收](results/v3/strategy-migration.json)。
 
 [一分钟真实控制解读](docs/control-trace-walkthrough.md) 逐轮展示08:30的14次试算，说明单相反送怎样触发纠偏，以及为什么SOC只提交一次。
