@@ -1,0 +1,225 @@
+{
+  "schema": "psa.season-base.publication.v1",
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "source_path": "Examples/StoCtrl_SeasonTarget/IEEE13NodecktMOD.dss",
+  "sources": {
+    "Examples/StoCtrl_SeasonTarget/Seasons.dss": "8c7d8086b3f76ca2a776032650c0c89a61a5193add2ae6730ad240ee79103442",
+    "Examples/StoCtrl_SeasonTarget/LoadShape1.DSS": "b99f7f3aa5843673376127e4bf08db2422c7f62fa8a8e61b542364a5d27158c4",
+    "Examples/StoCtrl_SeasonTarget/LoadShape1.CSV": "2150f57d6c185483a1210e9010e121a50e509e94ac21adb028c55d8be60469c8",
+    "Examples/StoCtrl_SeasonTarget/IEEE13NodecktMOD.dss": "1aae0057dddcc60fb7abb18f3375f471cc4c18bd4ff608c57f03d5ec797bc856",
+    "IEEETestCases/13Bus/IEEELineCodes.DSS": "40ef533dfcb22738edb1125b1e15e4a1a5d41b2cca4a2f969f5d955c9784daeb",
+    "IEEETestCases/IEEELineCodes.DSS": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3",
+    "IEEETestCases/13Bus/IEEE13Node_BusXY.csv": "f8dd1528c72f339ebf41bf1355ed64ef12fbe30864fcc839ed5e5e9dc527846e"
+  },
+  "binary_sha256": "c1cfe9053799a03f883a866c3d0789e5abb12ae0725f4ae8d8f5f05f9b9d508b",
+  "manifest_sha256": "0152c9662cf833655d40c46bf688e80c9eb9d7a4356ff8a68294ea636f9d1c04",
+  "files": [
+    {
+      "path": "dss/Examples/StoCtrl_SeasonTarget/IEEE13NodecktMOD.dss",
+      "role": "dss-entry",
+      "sha256": "1aae0057dddcc60fb7abb18f3375f471cc4c18bd4ff608c57f03d5ec797bc856"
+    },
+    {
+      "path": "dss/Examples/StoCtrl_SeasonTarget/LoadShape1.CSV",
+      "role": "data-asset",
+      "sha256": "2150f57d6c185483a1210e9010e121a50e509e94ac21adb028c55d8be60469c8"
+    },
+    {
+      "path": "dss/Examples/StoCtrl_SeasonTarget/LoadShape1.DSS",
+      "role": "dss-source",
+      "sha256": "b99f7f3aa5843673376127e4bf08db2422c7f62fa8a8e61b542364a5d27158c4"
+    },
+    {
+      "path": "dss/Examples/StoCtrl_SeasonTarget/Seasons.dss",
+      "role": "dss-source",
+      "sha256": "8c7d8086b3f76ca2a776032650c0c89a61a5193add2ae6730ad240ee79103442"
+    },
+    {
+      "path": "dss/IEEETestCases/13Bus/IEEE13Node_BusXY.csv",
+      "role": "data-asset",
+      "sha256": "f8dd1528c72f339ebf41bf1355ed64ef12fbe30864fcc839ed5e5e9dc527846e"
+    },
+    {
+      "path": "dss/IEEETestCases/13Bus/IEEELineCodes.DSS",
+      "role": "dss-source",
+      "sha256": "40ef533dfcb22738edb1125b1e15e4a1a5d41b2cca4a2f969f5d955c9784daeb"
+    },
+    {
+      "path": "dss/IEEETestCases/IEEELineCodes.DSS",
+      "role": "dss-source",
+      "sha256": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "ab255bc81c999c73eabe7410586cfadd12280c261740bf3f73acd5dad153da56"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    },
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ],
+  "frozen_para": {
+    "solver": "newton",
+    "line_model": "exact",
+    "result": "bus_phase",
+    "algorithm": "newton"
+  },
+  "logs": [
+    {
+      "label": "native-reproduction",
+      "command": [
+        "/tmp/psa-bundle-parity-20261209/venv/bin/python",
+        "/home/dongshufeng/IdeaProjects/eig-rs/psa/tests/bmopf/opendss_inputs/season_target/generate_reference.py",
+        "--output",
+        "/tmp/psa-priority-bundle-followup-20261210/season-base-publication/native-reproduced"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.23481294797966257,
+      "log": "native-reproduction.log",
+      "log_sha256": "fae1eb453d6e7e4bf276e544feadd03a15339f094b5e99ef97837710309376cd",
+      "full_log": "{\"nodes\": 41, \"outputs\": 4}\n"
+    },
+    {
+      "label": "strict-check",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--dss-to-rss",
+        "--check",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-remaining60-scan-20261210/Distrib",
+        "/tmp/psa-remaining60-scan-20261210/Distrib/Examples/StoCtrl_SeasonTarget/IEEE13NodecktMOD.dss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.020363871997687966,
+      "log": "strict-check.log",
+      "log_sha256": "630cb6adf92b89e3cd4ff3ca5e8579ece30b366280d1ea423e8cf414a9372a0d",
+      "full_log": "validated 209 DSS statements as ExecutionPlan with 1 solve epoch(s), circuit_bootstrap=true\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.1 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.2 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.3 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.4 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.5 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.6 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.7 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.8 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.9 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.10 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.11 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.12 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.300 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.301 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.302 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.303 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.304 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.400 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.601 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.602 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.603 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.604 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.605 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.606 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.607 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.721 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.722 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.723 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.724 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.mtx601 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.mtx602 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.mtx603 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.mtx604 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.mtx605 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.mtx606 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.mtx607 is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.671692 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol Reg1 is retained without running it; transformer `Reg1` keeps its written taps\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol Reg2 is retained without running it; transformer `Reg2` keeps its written taps\nwarning [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol Reg3 is retained without running it; transformer `Reg3` keeps its written taps\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: 1 `loadshape` object(s): static Load UseActual assignments are resolved when referenced; time-varying simulation remains source-only\nwarning [READINESS.SOURCE.DEFAULTED] line.671692: source defaults supplied length\nwarning [PSA.DSS.SEASON.REPORT_OUTPUT_NOT_GENERATED] SeasonRating/SeasonSignal: 无储能控制器和计量器的单步Snapshot保留季节源设置；不生成原生季节过载CSV报告\nwarning [PSA.DSS.EXECUTION.SIDE_EFFECT_IGNORED] buscoords: /tmp/psa-remaining60-scan-20261210/Distrib/Examples/StoCtrl_SeasonTarget/IEEE13NodecktMOD.dss:159 is preserved as source metadata but does not change the electrical execution result\n"
+    },
+    {
+      "label": "bundle-build",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--dss-to-rss",
+        "--mode",
+        "bundle",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-remaining60-scan-20261210/Distrib",
+        "--output",
+        "/tmp/psa-priority-bundle-followup-20261210/season-base-publication/IEEE13NodecktMOD.rssbundle",
+        "/tmp/psa-remaining60-scan-20261210/Distrib/Examples/StoCtrl_SeasonTarget/IEEE13NodecktMOD.dss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.0224490609834902,
+      "log": "bundle-build.log",
+      "log_sha256": "5da3efab63c287fc068599ea4d08652475ba2c257da9f0b9c07f149eac70b252",
+      "full_log": "generated portable RSS bundle /tmp/psa-priority-bundle-followup-20261210/season-base-publication/IEEE13NodecktMOD.rssbundle\n"
+    },
+    {
+      "label": "original",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--df",
+        "--result-dir",
+        "/tmp/psa-priority-bundle-followup-20261210/season-base-publication/original",
+        "--output-format",
+        "parquet",
+        "/tmp/psa-priority-bundle-followup-20261210/season-base-publication/IEEE13NodecktMOD.rssbundle"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.016179041005671024,
+      "log": "original.log",
+      "log_sha256": "b93e8766abac89878307fc66644deca79888836c1cb886c48a0b7e96d5735514",
+      "full_log": "Run RSS bundle successfully\nresult voltage:\nshape: (41, 11)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+    },
+    {
+      "label": "relocated",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--df",
+        "--result-dir",
+        "/tmp/psa-priority-bundle-followup-20261210/season-base-publication/relocated",
+        "--output-format",
+        "parquet",
+        "/tmp/psa-priority-bundle-followup-20261210/season-base-publication/isolated/renamed_case.rssbundle"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.01572135800961405,
+      "log": "relocated.log",
+      "log_sha256": "b93e8766abac89878307fc66644deca79888836c1cb886c48a0b7e96d5735514",
+      "full_log": "Run RSS bundle successfully\nresult voltage:\nshape: (41, 11)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+    },
+    {
+      "label": "parquet-readback",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--df",
+        "--input",
+        "recorded=/tmp/psa-priority-bundle-followup-20261210/season-base-publication/original/voltage.parquet",
+        "--result-dir",
+        "/tmp/psa-priority-bundle-followup-20261210/season-base-publication/readback",
+        "--output-format",
+        "csv",
+        "/tmp/psa-priority-bundle-followup-20261210/season-base-publication/readback.rss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.007650802959688008,
+      "log": "parquet-readback.log",
+      "log_sha256": "5afc67375fafe83899659611f060e75b4d62f1a0181583c0fe1ecdc125840f94",
+      "full_log": "Run expr_df successfully\nresult voltage:\nshape: (41, 5)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+    }
+  ],
+  "native_metadata_sha256": "bc22cb17c4002bfc3cc5c66e3340f790b3facb54e23c5f35da1c2608eed97a93",
+  "native_reproduction_byte_identical": true,
+  "parquet_byte_identical": true,
+  "parquet_sha256": {
+    "voltage.parquet": "144da202ccb32507881530c80fd1f4851b2b500a9470a706a6b0c08a34ddf9f5"
+  },
+  "comparison": {
+    "nodes": 41,
+    "max_relative_error": 7.899636841883397e-05,
+    "rms_relative_error": 2.0067698847613875e-05,
+    "max_absolute_error_v": 0.19314964518240121,
+    "worst_node": "646.2",
+    "tolerance": 0.001
+  },
+  "consumer": "season_target_reference::official_season_base_snapshot_matches_native_with_original_settings",
+  "scope": "仅原始基础单步Snapshot；保留全局季节设置和XYCurve，但不生成季节过载CSV报告，无StorageController／EnergyMeter。",
+  "publishes_catalog": true,
+  "engine_sources": {
+    "psa/src/dsa/parse/dss_import/execution/season.rs": "552b4b02d8086787e2245184955b44fbb973649ae6d46d07b46fb91aa635f201",
+    "psa/src/dsa/parse/dss_import/execution/profile.rs": "27d6043b3a77545d55af18f224171d3659222dcca8a0b1179dcdad5681cfb90e",
+    "psa/src/dsa/parse/dss_import/execution/schedule.rs": "730843022f1fe702b61dba14b0bc98baabee7f180ee9ccf07b0f743f81888c0d",
+    "psa/src/dsa/parse/dss_import/execution/mod.rs": "0d397b139aa0339ee4e40542b9c694dc57508554698bd033f3be0c3ec90812f9"
+  },
+  "features": "tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy",
+  "no_default_features": true,
+  "catalog_counts": {
+    "converted": 214,
+    "unsupported": 58,
+    "not_standalone_entry": 576
+  },
+  "consumer_verification": {
+    "exit_code": 0,
+    "log": "final-rust-regressions.log",
+    "log_sha256": "d156289e906633654728874ce00caa722389e88304666a9f699c37d2259c29bb",
+    "algorithms": [
+      "normal",
+      "newton"
+    ],
+    "test_count": 5
+  },
+  "publication_gate_sha256": "a1fab7eeda2b31b145cdd1adbaa757cc89c290f85d7442c6f439b8d8cb1ebc6b"
+}

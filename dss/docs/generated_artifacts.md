@@ -1,6 +1,6 @@
 # 案例生成物与 Git 提交约定
 
-以是否为运行依赖决定是否提交：tensoreval 与案例运行器必需的电气模型、RSS、策略、点表、场景及运行清单，即使由脚本生成，也必须随 Git 保存。生成脚本和说明文档同时保留。运行结果、冻结副本、图表和自动报告只保存在本地，通过目录内的 `.gitignore` 排除；不要用 `git add -f` 加入这些输出。忽略规则不会删除本地文件。
+以是否为运行或文档依赖决定是否提交：tensoreval 与案例运行器必需的电气模型、RSS、策略、点表、场景及运行清单，以及 README 和已入库说明文档引用的 SVG，即使由脚本生成，也必须随 Git 保存。生成脚本和说明文档同时保留。原始运行结果、冻结副本、未被文档引用的图表、PNG 预览和自动报告只保存在本地，通过目录内的 `.gitignore` 排除；不要用 `git add -f` 加入这些输出。忽略规则不会删除本地文件。
 
 本次盘点覆盖 IEEE123 微网、IEEE13 光伏控制、相关课件和本地运行环境。按路径及生成入口判断文件用途，不能用全局 `*.csv`、`*.json`、`*.svg` 规则代替盘点：同一扩展名也用于维护的策略、场景、机器接口合同和测试输入。
 
@@ -19,6 +19,8 @@
 上述输入在检出后应完整可用，无须先执行生成器。`source-lock.json` 保留用于输入身份检查；生成器更新输入时，应同时提交相应输入和身份记录。
 按原始字节计算哈希的来源文件与策略 CSV 通过目录内的 `.gitattributes` 禁止换行转换，避免提交或检出后身份校验失败。
 
+README 和技术说明引用的 `topology.svg`，以及 `figures/v3/` 中的输入曲线、经济比较、正常日轨迹、预测误差和切复负荷 SVG 均随 Git 保存，检出后即可阅读文档。新增文档引用时，应一并添加对应 SVG 并更新忽略规则。
+
 | 仅在本地保留的生成输出 | 生成入口或用途 |
 |---|---|
 | `results/`、实验轮次目录 | 运行器及 `run_suite.py` 的逐分钟数据、日志、审计、计划和摘要 |
@@ -26,8 +28,8 @@
 | `voltages.csv.gz`、`control-passes.ndjson.gz` | `run_suite.py` 压缩逐相电压和控制轨迹；未压缩的 CSV/NDJSON 同样属于结果 |
 | `validation.json`、`comparison.csv` | `analyze_results.py` 独立读取轨迹后生成 |
 | `milp-migration.json`、`strategy-migration.json` | 两个 `verify_*_migration.py` 的检查结果 |
-| `figures/` | `plot_results.py` 的 SVG、PNG 图表 |
-| `topology.svg`、`topology-check.json` | `draw_topology.py` 从电气模型绘图并核对连接 |
+| `figures/` 中未被文档引用的图表及 PNG 预览 | `plot_results.py` 生成；文档引用的 SVG 单独提交 |
+| `topology-check.json` | `draw_topology.py` 的连接核验与输入身份记录；同程序生成的 `topology.svg` 是文档依赖，提交到 Git |
 | `docs/results-report*.md`、`docs/history/results-report*.md` | `write_report.py` 的自动结果报告 |
 | `docs/control-trace-walkthrough.md`、运行目录中的 `control-trace-example.json` | `write_control_walkthrough.py` 从真实控制轨迹生成 |
 | `manifest.json` | `package_manifest.py` 的完整结果交付清单，包含本地结果与冻结副本哈希，运行器不读取；与运行必需的 AOE/bundle 清单不同 |
@@ -53,8 +55,8 @@ PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/scripts/test_case.py"
 
 - 保留最终策略 `model.csv`、`points.csv`、`manifest.json`，以及 `experiment_archive/strategies/`、`scenarios/` 中的运行输入；清单中的模型和点表路径及 SHA-256 必须与实际文件一致。
 - 保留 `analyze.py`、`reproduce.py`、`test_analysis.py`、`plots/` 绘图源码、研究角色 `evidence/study_roles.json` 和人工撰写的过程说明。
-- 排除 `validation_summary.json`、`validation.svg`、`archive_migration.json`，以及档案中的 `results/`、`calibration/`、`figures/`、`frozen_*.json`、`events.jsonl` 和自动生成的证据记录。
-- `topology.svg` 是维护的矢量示意图，当前没有对应生成入口，保留为源素材。
+- 排除 `validation_summary.json`、`archive_migration.json`，以及档案中的 `results/`、`calibration/`、未引用的图表与 PNG 预览、`frozen_*.json`、`events.jsonl` 和自动生成的证据记录。
+- 保留 README 引用的 `topology.svg`、`validation.svg`，以及案例过程说明引用的 `experiment_archive/figures/development.svg`、`validation.svg`、`validation_final.svg`。
 
 普通运行可以直接使用维护的策略与场景，输出写入新目录，命令见[案例说明](../strategies/ieee13_pv_voltage_control/README.md)。`analyze.py` 读取运行产生的 `samples.csv` 生成 `metrics.json`；图表由 `plots/` 中的程序绘制。
 
@@ -71,8 +73,6 @@ PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/scripts/test_case.py"
 - 保留构建与检查程序、草拟大纲、人工手册和风格源素材。重建课件前必须单独准备所需版本的案例结果与资料快照，单独检出课件源码不足以恢复历史图表。
 
 主仓库还排除本地 `.venv-opendss/`、复制到 `eig-expr/tests/tensoreval` 的可执行文件、OpenDSS 的 `c_SavedVoltages.dbl` 和 `IEEE13Nodeckt_CIM100x.xml`。两个仓库均排除 Python 缓存；Rust 构建目录继续按原规则忽略。
-
-`dss/aoe_case_format_migration.json` 是格式迁移时生成的文件身份记录，仅在本地保留。本次调整停止跟踪该文件，不改写已有提交历史。
 
 ## 提交前检查
 

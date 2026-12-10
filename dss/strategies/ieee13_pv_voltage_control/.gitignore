@@ -1,10 +1,13 @@
 # 迁移、加载复验和绘图产物；策略 CSV、清单和场景是维护的输入。
 /archive_migration.json
 /validation_summary.json
-/validation.svg
 /experiment_archive/results/
 /experiment_archive/calibration/
-/experiment_archive/figures/
+# 案例说明引用的 SVG 保留，其他图表及 PNG 预览不提交。
+/experiment_archive/figures/*
+!/experiment_archive/figures/development.svg
+!/experiment_archive/figures/validation.svg
+!/experiment_archive/figures/validation_final.svg
 /experiment_archive/frozen_*.json
 /experiment_archive/events.jsonl
 /experiment_archive/evidence/*

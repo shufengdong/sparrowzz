@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/StoCtrl_SeasonTarget/IEEE13NodecktMOD.dss
+// dss2rss.source-tree-sha256=242e119377b6594dfc79e180553f45b646fbdd1ffe7e7cac6826c76c87f35f5a
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Examples/StoCtrl_SeasonTarget/IEEE13NodecktMOD.dss", para);

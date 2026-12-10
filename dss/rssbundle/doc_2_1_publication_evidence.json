@@ -1,0 +1,404 @@
+{
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "source_path": "Examples/DOCTechNote/2_1.dss",
+  "sources": {
+    "Examples/DOCTechNote/2_1.dss": "63913a53cdcd604b62fa77b9008c77a3ae0a3c2d466e7e2c162c3fa08c4f6708",
+    "Examples/DOCTechNote/ExamplesMaster.dss": "110f54d50c3c006a6983fac5d590b1130ba9f6f48a889e603f1300d654300b0d",
+    "IEEETestCases/LVTestCaseNorthAmerican/Master.dss": "70dd39e1581d4c0cabd644cb2b16abaca34c1d01f93d71f2569e56038f5d12be",
+    "IEEETestCases/LVTestCaseNorthAmerican/buscoords.dat": "95f2f0912613ec4c431966adf4fbcd10072752a13af2799316808d6d76837b1a",
+    "IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss": "f9acbf2a6c368d67b8019bd9c9bc2281c52504064aeab288d8e75e063abbdf62",
+    "IEEETestCases/LVTestCaseNorthAmerican/energy_meters.dss": "355c6a217813a146374e19a4d2ee039e496bf66d54505689339dc3a062b8f5ce"
+  },
+  "binary_sha256": "ee20802990bcf2da6ccafb8f3e39f0022f76df3b6f511157d0080f2c08119a6f",
+  "engine_sources": {
+    "psa/src/dsa/parse/dss_import/harmonic.rs": "d509426f8e160f65923188a76510b451ec49bede20f856f22ff40aa87db40851",
+    "psa/src/dsa/output/solved_electrical.rs": "06a5f7d7f776bd893fff4311c1c17b7ca7f4981b93cfa42c3720310d7432bca8",
+    "psa/src/dsa/pf/time_series/aoe_strategy/public.rs": "d1c92deb2e4ee40f07e9deb5558b7db98fa8b2ef72e537d5d423b6b3a1bc6525",
+    "psa/src/dsa/parse/dss_import/execution/mod.rs": "768e34e8878b99d65337fc1a834b34026b7095aa98bc598b7430781281d908b6",
+    "psa/src/dsa/output/electrical_values.rs": "895ea8230b1a712474260ae1082030d098e130527a3d5dbc2e86bff22d8d07f8",
+    "psa/src/dsa/parse/dss_import/execution/terminal.rs": "28cd6814acae751628408a6bf939f69ded59e6ae35be7041bf01f7a6d1defd3f",
+    "psa/src/dsa/parse/dss_import/execution/continuous.rs": "bc1c0e1c160847695761e86f3d24c50d76cc20f66cef1b2a54784a6753ab2e24",
+    "psa/src/dsa/pf/time_series/relay_control.rs": "9b737ebc9965328c9d1f05615882d58cd644148489076a6e732ed5efa2d3215b",
+    "psa/src/dsa/meter_zone.rs": "2621305c74a7033307693070069286c0f4fc16b4b6a263c0e170813fc84757fa",
+    "psa/src/dsa/parse/dss_import/controls.rs": "689156b5faa8a25bdc192fccd88f2b274fd7d6dd354bcc7365e520588d1f14b2",
+    "psa/src/dsa/parse/dss_import/controls/protection.rs": "f53913f81c077db8021e3c6d85085b2e06a1a86a78ed7ceae55d9105c864575c",
+    "psa/src/dsa/parse/dss_import/execution/epoch.rs": "5af31642b1f6d3676c190af432c03cf4fbdb13f018c3968e04fb57e89754a614",
+    "psa/src/dsa/parse/dss_import/execution/profile.rs": "58805d4025a06b40a286b21fb07c9c2f3e9dd4420a5404100e3464cb07648c2b",
+    "psa/src/dsa/parse/dss_import/line_geometry.rs": "ee616625c31ee6cbb8e4e3ac5dda06c07e9db0ddec3ae678575f50c4838adf4b",
+    "psa/src/dsa/parse/dss_import/metering.rs": "b4c60b95178b8e289d4b0c6848ed7b7fea60f7bad00caf22907409c810f8f905",
+    "psa/src/dsa/parse/dss_sequence_schema.rs": "86b2b1936e3d638dbaec58e23fde01b60e240f46a84eb40b658bb12a70f38e6d",
+    "psa/src/dsa/pf/metering.rs": "09ec3776bc5449c6cc00a3a63e0709dff350a7c4dc7ab6cea32c008bf4d42921",
+    "psa/src/dsa/pf/metering/parsing.rs": "eace0dc95261cfc2d67924be374944d447753bd02701b6657c509840c1e66e60",
+    "psa/src/dsa/pf/metering/types.rs": "2b6970d6f7f42d763d8f2cf59770f89e1cf0d14496329609714c98caade1b98d",
+    "psa/src/dsa/pf/time_series/input.rs": "aba5c3073529f4a47bc78ee857980ef13a91841d1a1dbe21fa8214f70d4bd95d",
+    "psa/src/dsa/pf/time_series/runner.rs": "979a45b4d0b0af0c7e675973bb0ed1c9c3efe9ae2bf0947737795c1bc1ea1725",
+    "psa/src/dsa/sc/network.rs": "7aeab2619818c8dd69514495f1c2057c62148215a8bb4b64242e866ccbc18cf9"
+  },
+  "manifest_sha256": "850ee5840436fc4ad76176564e51f47114131412ca05509caf2648a4fbbcabb4",
+  "files": [
+    {
+      "path": "dss/Examples/DOCTechNote/2_1.dss",
+      "role": "dss-entry",
+      "sha256": "63913a53cdcd604b62fa77b9008c77a3ae0a3c2d466e7e2c162c3fa08c4f6708"
+    },
+    {
+      "path": "dss/Examples/DOCTechNote/ExamplesMaster.dss",
+      "role": "dss-source",
+      "sha256": "110f54d50c3c006a6983fac5d590b1130ba9f6f48a889e603f1300d654300b0d"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/Master.dss",
+      "role": "dss-source",
+      "sha256": "70dd39e1581d4c0cabd644cb2b16abaca34c1d01f93d71f2569e56038f5d12be"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/buscoords.dat",
+      "role": "data-asset",
+      "sha256": "95f2f0912613ec4c431966adf4fbcd10072752a13af2799316808d6d76837b1a"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/energy_meters.dss",
+      "role": "dss-source",
+      "sha256": "355c6a217813a146374e19a4d2ee039e496bf66d54505689339dc3a062b8f5ce"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss",
+      "role": "dss-source",
+      "sha256": "f9acbf2a6c368d67b8019bd9c9bc2281c52504064aeab288d8e75e063abbdf62"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "4bc9cb3d5eb21a1fa3a3f3781878502fd31a16e2bede16a1ed1a840d2ee86f43"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    },
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ],
+  "frozen_para": {
+    "solver": "newton",
+    "line_model": "exact",
+    "result": "bus_phase",
+    "algorithm": "newton"
+  },
+  "profile": "dss_execution",
+  "native_reference_metadata_sha256": "2952b668c1e8c4e2e57de3d244518f219e137b18fc5ae17b0d01a9c02afb4883",
+  "native_reproduction": {
+    "byte_identical": true,
+    "files": {
+      "open_head_1_last_zones.metadata.json": "d6efa8040ba3edc24ee0cf41f384583bb20831f70d308e79d3a55c4da76dd1a6",
+      "meter_register.csv": "d105e1b94657e1614f56b783bf34fc004978bcfd902ce56f40330a6e6f388a44",
+      "meter_zone.csv": "923064f20c2d5ef9bb11e8759b40dd05f73986487a0809c5ad6cc0c8012f74a5",
+      "open_head_1_first_zones.metadata.json": "8125483a1f4e0fe96601aea5b09a6dd8f0819f0fdc6dcb3a2200453902166f75",
+      "bus_phase.csv": "cba24face4cddbcd453329688fec3825d674219605c927a20cc269ca588a106a",
+      "open_head_2_last_zones.csv": "8a8d7f2db8070bdda3bade575d4c1555d80dcb0c02aab969991006ebc10cdf9d",
+      "open_head_1_last_zones.csv": "8a8d7f2db8070bdda3bade575d4c1555d80dcb0c02aab969991006ebc10cdf9d",
+      "open_head_2_first_zones.csv": "adb13b722395703414a8151d8840422fa67e47859b0f89bd123b97a0b5e0f073",
+      "open_head_2_first_zones.metadata.json": "65703e068de7f5cc1e06624882c484116014174a471c3848c5c09661038faeda",
+      "relay_state.csv": "aaf3e91562b1a1cbbffead12ef44e435772431ca017d9e55905f1a9eee6a6d73",
+      "summary.csv": "d589f3c8beeaa87d234ebffb18a5241d62ad2d54f4aa185bb7d0569142cfd7a3",
+      "open_head_2_last_zones.metadata.json": "cb8eb9c577e1c1c1f6805963dd6c772c01db1f39beb28eeebd4ad4eee547c478",
+      "meter.csv": "6a75533c1257107b6e32900fac2ad8f736ce83d061f522ae09f3737597a4da61",
+      "line_state.csv": "aa8d4a9a5d9b52e8653d2077fbdee2cb8318fca2e31a2ca1b61aacc5ebe8aad4",
+      "meter_pce.csv": "1327a13c777206d90ae024fbcf4d7b7ae65722bd44723ed850e7abe46723d969",
+      "relay_action.csv": "6794909f017550c0b7bae5afacf6b12c8afff584a1cbbf01f08c926e5206b157",
+      "meter_boundary.csv": "4df928d6f303f517df7355a4943c38f6e90cd9467d02a2262be7efe3f55680f7",
+      "metadata.json": "2952b668c1e8c4e2e57de3d244518f219e137b18fc5ae17b0d01a9c02afb4883",
+      "open_head_1_first_zones.csv": "adb13b722395703414a8151d8840422fa67e47859b0f89bd123b97a0b5e0f073"
+    }
+  },
+  "consumer": "psa/tests/doc_reference.rs",
+  "stage_count": 2,
+  "native_nodes_per_stage": 1170,
+  "relays": 68,
+  "energy_meters": 77,
+  "native_zone_branch_members": 1314,
+  "native_zone_load_members": 624,
+  "meter_boundary_phases": 231,
+  "native_register_policy": "原始Snapshot未采样；0/-1e50仅记录原生初始化，不声明67寄存器映射；PSA采样输出为空，Take/Save/自动采样拒绝",
+  "native_clock_policy": "原生Snapshot保持0，不把PSA单步内部时标解释为原生推进时间",
+  "normalized_error_limit": 0.001,
+  "strict_check": {
+    "exit_code": 0,
+    "log": "doc-strict-check.log",
+    "elapsed_s": 2.768671676982194
+  },
+  "publish": {
+    "exit_code": 0,
+    "log": "doc-bundle.log",
+    "elapsed_s": 2.7089991699904203
+  },
+  "runs": [
+    {
+      "exit_code": 0,
+      "log": "doc-original.log",
+      "elapsed_s": 2.7390193790197372,
+      "label": "original",
+      "parquet_sha256": {
+        "voltage.parquet": "7922f786728027ebc128c819ccbb18d2f2020eada4a1a2e309a3eae6a8f02074"
+      }
+    },
+    {
+      "exit_code": 0,
+      "log": "doc-relocated.log",
+      "elapsed_s": 2.4786405239719898,
+      "label": "relocated",
+      "parquet_sha256": {
+        "voltage.parquet": "7922f786728027ebc128c819ccbb18d2f2020eada4a1a2e309a3eae6a8f02074"
+      }
+    }
+  ],
+  "parquet_byte_identical": true,
+  "cli_native_final_voltage_error": 1.3512545074498878e-05,
+  "cli_final_rms_error": 1.3569035318325678e-06,
+  "cli_final_max_absolute_error_v": 0.00911222878051072,
+  "cli_final_worst_node": "('s193', '2')",
+  "cli_result_rows": 1170,
+  "cli_native_check_source": "读取原位执行保存的Parquet，不以另一次求解替代",
+  "scope": "本轮原样提升2_1，保留9个DOC动作与开断计量边界；2_2未提升",
+  "consumer_test": "doc_reference::official_doc_2_1_matches_original_native_protection_and_open_meter_boundaries",
+  "consumer_sha256": "8980c1f2867b6fa36bb1f05a6e6011a2a91c6a66be999ec6d3bfeab2e6945144",
+  "registered_reference_cases": 499,
+  "managed_csv_outputs": 862,
+  "native_csv_outputs": 10,
+  "synthetic_zone_variants": 4,
+  "executed_doc_actions": {
+    "normal": {
+      "trace_sha256": "c8885318079631754e0d7d7f6b9e4028fbca9a1b8458c649c1f7dafac4448d95",
+      "executed": [
+        {
+          "device": "29_sw",
+          "element": "29_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "40_sw",
+          "element": "40_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "50_sw",
+          "element": "50_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "56_sw",
+          "element": "56_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "75_sw",
+          "element": "75_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "15_sw",
+          "element": "15_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "22_sw",
+          "element": "22_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "73_sw",
+          "element": "73_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "62_sw",
+          "element": "62_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        }
+      ],
+      "electrical_solves": 6
+    },
+    "newton": {
+      "trace_sha256": "c8885318079631754e0d7d7f6b9e4028fbca9a1b8458c649c1f7dafac4448d95",
+      "executed": [
+        {
+          "device": "29_sw",
+          "element": "29_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "40_sw",
+          "element": "40_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "50_sw",
+          "element": "50_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "56_sw",
+          "element": "56_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "75_sw",
+          "element": "75_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "15_sw",
+          "element": "15_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "22_sw",
+          "element": "22_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "73_sw",
+          "element": "73_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "62_sw",
+          "element": "62_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        }
+      ],
+      "electrical_solves": 6
+    }
+  },
+  "production_scope": {
+    "terminal": "仅对可确认的Line活动端子下放显式值；新建1，母线节点重建后2，重复Solve不重置；原始源和事件不改。未知控制/模式/继承上下文仍拒绝。",
+    "protection": "无故障、无外部策略/调压/逆变/储能/SwtControl/Fuse/Recloser的被动矩阵Snapshot，本地DOC保护在开断后继续按实际拓扑求解；其他组合保持原路径。",
+    "metering": "开断计量边界仍保留自身，另一侧区域按声明顺序和全局归属遍历；不清空计量器或放开采样。",
+    "voltage": "公开支路端口回到原母线相电压；内部悬空端子电压只用于电路方程。",
+    "dependency": "复用现有DssSession命令拦截，powerio git固定版本未更换，没有vendor或修改../powerio。",
+    "harmonic": "独立谐波代理与续算共用历史缺省端子1；不将Snapshot活动端子规则外推到谐波。",
+    "compatibility": "补齐并行AOE新增四种求解器错误的PSA映射：缺后端为Unsupported、超时为Limit、求解或校核失败为Evaluation。"
+  },
+  "action_comparison": "实际开断目标/端子集合及最终状态一致；原生同轮内LIFO顺序与PSA同轮顺序不声明一致",
+  "cli_readback_csv_sha256": {
+    "voltage.csv": "0356571a0a8c47c2deb3a13d2098257d2f8504c34cc4b3d2fcfd2405fc18e018"
+  },
+  "verification": {
+    "catalog_counts": {
+      "converted": 211,
+      "unsupported": 61,
+      "not_standalone_entry": 576
+    },
+    "reference_cases": 499,
+    "csv_outputs": 862,
+    "cli_error": 1.3512545074498878e-05,
+    "checksums_and_existing_rows_preserved": true,
+    "verification_logs": {
+      "doc-final.log": "122f2076f5d032ab6faa5a3a347a46aa1edc9e7ed2439024943802a0024889d1",
+      "import-final.log": "ccd86053341fc9f1b499f5ca6a876897490c7b3cc8bc0d0df2d2d4c9eaf62f34",
+      "sc-final.log": "0fbf2ee44f442f543bc2e35291f7f13713262eec27167853dd9d34e2087132eb",
+      "manifest-final.log": "ebdd588d3eaed51a41b033cf0b6661ae3d57d8351e1deb1c1505c88db2b253a2",
+      "output-unit-tests.log": "07f3487195ec2adfbbd6e3558cf6c4d43bb45ceee9ac7937754b55b94c0bd3ab",
+      "report-unit-tests.log": "764d253f8faea89873182704a70c9bdec424cb913168dce88a6ec5542f9da104",
+      "review-harmonic-green.log": "e807464ede65ee11a39b0dfffb19901ecc3dc0370dcb260d451bc72fd3109e8d",
+      "review-binding-green.log": "0d7f2923327e81345f55424b990a48c70be0479201c0196b72303ec73ef90af8",
+      "review-context-green.log": "90af2f892e87a01186dd7c92c70406ceb9bc1e25b04ceae21c74176a48fff465",
+      "projection-final-fixed.log": "8ab243ea2097450c3963959c2a5ea91a9efe243e605394bbb22733a6a8b428c8",
+      "catalog-tests-final.log": "3c89bee42b12181651b6b0e56d130869e20746b0ed33db99169e4c02817d80e0",
+      "catalog-validation-final.log": "63863eb9f7d380861b7862e53cbe70cf09ac3c01f526bc497a4ed1e1af361631"
+    },
+    "legacy_cli": {
+      "1_1": {
+        "byte_identical_to_previous_publication": true,
+        "parquet_sha256": {
+          "voltage.parquet": "919ab62d5ca2a06f7f18a8a310425877a530e68138e7b1503b5c060b4cc28819"
+        }
+      },
+      "1_2": {
+        "byte_identical_to_previous_publication": true,
+        "parquet_sha256": {
+          "voltage.parquet": "6a185bc0bf953c9349e4c11b9bf49d314de43683e3060919b5aa07222ada03c7"
+        }
+      }
+    }
+  },
+  "review": {
+    "critical": 0,
+    "important_fixed": 5,
+    "deferred": 0,
+    "fixes": [
+      "母线重建、非线路enabled、BatchEdit及位置参数控制绑定引起的活动端子不确定性保持拒绝",
+      "活动端子推断只覆盖实际执行的Solve前缀，不处理未执行尾部",
+      "缺失物理端口绑定返回错误，已知接地端口输出零电压，不再panic",
+      "旧电路报告单元测试改以原母线电压为期望，并保留电流断言",
+      "独立谐波代理与续算共用历史缺省端子1，保留真实执行计划的拒绝边界"
+    ],
+    "red_logs": [
+      "review-context-red.log",
+      "review-binding-red.log",
+      "review-port-semantics-red.log",
+      "review-harmonic-red.log"
+    ],
+    "scope": "一次独立整体只读审查；四项Important与一项未验证谐波问题升格后同批修复；具名失败复现及最终通过证据保留"
+  },
+  "cli_build_command": "OPENBLAS_NUM_THREADS=1 CARGO_TARGET_DIR=target/psa-full-regression-cache-20261204 cargo +1.99.0 build -p mems --release --locked --offline --no-default-features --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval",
+  "projection_audit_command": "OPENBLAS_NUM_THREADS=1 CARGO_TARGET_DIR=target/psa-full-regression-cache-20261204 cargo +1.99.0 test -p mems --lib --release --locked --offline --no-default-features --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy audit_all_rssbundle_dataframe_projections -- --nocapture",
+  "build_logs": {
+    "cli-build-final.log": "f3b0be24ebc9cccfddd2d1cdeb5bf3dc6b2dde6094a5eb93f3b16b869046b74e",
+    "projection-final-fixed.log": "8ab243ea2097450c3963959c2a5ea91a9efe243e605394bbb22733a6a8b428c8",
+    "review-green-build.log": "611890672f7afa5533762e6dd4c667cfa36ce6fafb82e6450502a159fbbbdf20"
+  },
+  "compiler_compatibility": "并行AOE新增四种SyncErrorKind后PSA穷举映射编译失败；仅补齐缺后端→Unsupported、超时→Limit、求解失败/校核失败→Evaluation，最终编译与211案例投影通过。",
+  "workspace_context_at_verification": {
+    "eig-rs": "b0dd293043ee5ab764ec40a86037ff3a3acd2ffa",
+    "sparrowzz": "1432044a732fa54cff21b14aaf409aa020d5e48d",
+    "zjudss": "f9ac1ca23fad460df5d86eb1e93d164558833375"
+  },
+  "limitations": [
+    "未部署或重启服务",
+    "未执行zjudss新增案例ProcessEngine／LLM验收",
+    "未扩大计量采样／积分或复杂混合保护合同",
+    "未提交或推送本轮改动"
+  ]
+}

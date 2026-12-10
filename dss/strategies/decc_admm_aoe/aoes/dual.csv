@@ -1,0 +1,14 @@
+AOE ID,Enabled,AOE name,Trigger Type,Trigger Parameter,Variable Definition,
+82030,TRUE,论文案例自定义控制,Event_Drive,,,
+,,,,,,
+AOE ID,Variable Definition,,,,,
+82030,,,,,,
+,,,,,,
+AOE ID,event ID,Name,Type,Timeout(ms),Expression,
+82030,1,接收调度输入,Condition,0,1,
+82030,2,计算控制候选,Condition,0,1,
+82030,3,发布控制命令,Condition,0,1,
+,,,,,,
+AOE ID,Source and Target Node,Name,Fail Mode,Type,Action Parameters1,Action Parameters2
+82030,1;2,同步求解或表达式路径,STOP_ALL,NONE,,
+82030,2;3,发布真实控制结果,STOP_ALL,SET_POINTS,,cmd_u3_0:u3_0+x3_0-z3_0;cmd_u3_1:u3_1+x3_1-z3_1;cmd_u3_2:u3_2+x3_2-z3_2;cmd_u3_3:u3_3+x3_3-z3_3;cmd_u3_4:u3_4+x3_4-z3_4;cmd_u3_5:u3_5+x3_5-z3_5;cmd_u3_6:u3_6+x3_6-z3_6;cmd_u3_7:u3_7+x3_7-z3_7;cmd_u3_8:u3_8+x3_8-z3_8;cmd_u3_9:u3_9+x3_9-z3_9;cmd_u3_10:u3_10+x3_10-z3_10;cmd_u3_11:u3_11+x3_11-z3_11;cmd_u3_12:u3_12+x3_12-z3_12;cmd_u3_13:u3_13+x3_13-z3_13;cmd_u3_14:u3_14+x3_14-z3_14;cmd_u3_15:u3_15+x3_15-z3_15;cmd_u3_16:u3_16+x3_16-z3_16;cmd_u3_17:u3_17+x3_17-z3_17;cmd_u3_18:u3_18+x3_18-z3_18;cmd_u3_19:u3_19+x3_19-z3_19;cmd_u3_20:u3_20+x3_20-z3_20;cmd_u3_21:u3_21+x3_21-z3_21;cmd_u3_22:u3_22+x3_22-z3_22;cmd_u3_23:u3_23+x3_23-z3_23;cmd_u4_0:u4_0+x4_0-z4_0;cmd_u4_1:u4_1+x4_1-z4_1;cmd_u4_2:u4_2+x4_2-z4_2;cmd_u4_3:u4_3+x4_3-z4_3;cmd_u4_4:u4_4+x4_4-z4_4;cmd_u4_5:u4_5+x4_5-z4_5;cmd_u4_6:u4_6+x4_6-z4_6;cmd_u4_7:u4_7+x4_7-z4_7;cmd_u4_8:u4_8+x4_8-z4_8;cmd_u4_9:u4_9+x4_9-z4_9;cmd_u4_10:u4_10+x4_10-z4_10;cmd_u4_11:u4_11+x4_11-z4_11;cmd_u4_12:u4_12+x4_12-z4_12;cmd_u4_13:u4_13+x4_13-z4_13;cmd_u4_14:u4_14+x4_14-z4_14;cmd_u4_15:u4_15+x4_15-z4_15;cmd_u4_16:u4_16+x4_16-z4_16;cmd_u4_17:u4_17+x4_17-z4_17;cmd_u4_18:u4_18+x4_18-z4_18;cmd_u4_19:u4_19+x4_19-z4_19;cmd_u4_20:u4_20+x4_20-z4_20;cmd_u4_21:u4_21+x4_21-z4_21;cmd_u4_22:u4_22+x4_22-z4_22;cmd_u4_23:u4_23+x4_23-z4_23;cmd_u5_0:u5_0+x5_0-z5_0;cmd_u5_1:u5_1+x5_1-z5_1;cmd_u5_2:u5_2+x5_2-z5_2;cmd_u5_3:u5_3+x5_3-z5_3;cmd_u5_4:u5_4+x5_4-z5_4;cmd_u5_5:u5_5+x5_5-z5_5;cmd_u5_6:u5_6+x5_6-z5_6;cmd_u5_7:u5_7+x5_7-z5_7;cmd_u5_8:u5_8+x5_8-z5_8;cmd_u5_9:u5_9+x5_9-z5_9;cmd_u5_10:u5_10+x5_10-z5_10;cmd_u5_11:u5_11+x5_11-z5_11;cmd_u5_12:u5_12+x5_12-z5_12;cmd_u5_13:u5_13+x5_13-z5_13;cmd_u5_14:u5_14+x5_14-z5_14;cmd_u5_15:u5_15+x5_15-z5_15;cmd_u5_16:u5_16+x5_16-z5_16;cmd_u5_17:u5_17+x5_17-z5_17;cmd_u5_18:u5_18+x5_18-z5_18;cmd_u5_19:u5_19+x5_19-z5_19;cmd_u5_20:u5_20+x5_20-z5_20;cmd_u5_21:u5_21+x5_21-z5_21;cmd_u5_22:u5_22+x5_22-z5_22;cmd_u5_23:u5_23+x5_23-z5_23

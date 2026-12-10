@@ -1,0 +1,23 @@
+{
+  "scenario": "ieee123-restoration-frozen-v1",
+  "input_hashes": {
+    "inputs/scenario.json": "5d06ea83162a0a77b2aff9c4d0891e8cf1f1f955124a5f5671ea29530e60ebd9",
+    "source/BusCoords.dat": "0b409c0e5d99f365c0140bf38280c1d64932032f1ecb8ef83ae54d4ed0d2716f",
+    "source/IEEE123Loads.DSS": "fd28f52836205506a1980b52c5a7e12ca585aa626c52a6249502c1c3b2fc2255",
+    "source/IEEE123Master.dss": "c92a69d9b218b1b2646ec7911783826229309038e72f16b848304c0457c0a54d",
+    "source/IEEE123Regulators.DSS": "cd6ad77980dc018631ce39faab528afce40b0b9a50a6bc1c9ac8049ffb8207d7",
+    "source/IEEELineCodes.DSS": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+  },
+  "acceptance": [
+    "真实AOE求解成功",
+    "协同加权恢复价值及一级负荷数量严格大于独立供电",
+    "柴油与PV及储能的实际交流P/Q/S和能量不越界",
+    "全部恢复负荷真实受电且交流潮流收敛",
+    "交流节点电压0.95至1.05pu和线路电流400A以内",
+    "同一冻结故障、资源及负荷，不允许上级电网供电"
+  ],
+  "development_record": [
+    "验证前将不能逐点核对的图6等级改为显式补充列表，增加母线72的70kW/35kvar负荷；不追求论文880.3/441.4数值。",
+    "尚未运行AOE或观察对照数值；先执行verify.py，按预期因缺少run.json失败。"
+  ]
+}

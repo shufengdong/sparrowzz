@@ -1,0 +1,787 @@
+{
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "source_path": "Examples/DOCTechNote/2_2.dss",
+  "sources": {
+    "Examples/DOCTechNote/2_2.dss": "12f07051b5711ae7c409f5ff54bc6fe3dc4198e872ea59f26c720713d55d5833",
+    "Examples/DOCTechNote/ExamplesMaster.dss": "110f54d50c3c006a6983fac5d590b1130ba9f6f48a889e603f1300d654300b0d",
+    "IEEETestCases/LVTestCaseNorthAmerican/Master.dss": "70dd39e1581d4c0cabd644cb2b16abaca34c1d01f93d71f2569e56038f5d12be",
+    "IEEETestCases/LVTestCaseNorthAmerican/buscoords.dat": "95f2f0912613ec4c431966adf4fbcd10072752a13af2799316808d6d76837b1a",
+    "IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss": "f9acbf2a6c368d67b8019bd9c9bc2281c52504064aeab288d8e75e063abbdf62",
+    "IEEETestCases/LVTestCaseNorthAmerican/energy_meters.dss": "355c6a217813a146374e19a4d2ee039e496bf66d54505689339dc3a062b8f5ce"
+  },
+  "binary_sha256": "10fb609201a408ab2f541972a70d24a9665c1141c3856f077c67e04bd3ba07d3",
+  "engine_sources": {
+    "psa/src/dsa/parse/dss_import/controls/protection.rs": "95202d9776729530bd3499871e2df645136045ba65eee76242a2af185fbbed52",
+    "psa/src/dsa/parse/dss_import/harmonic.rs": "d509426f8e160f65923188a76510b451ec49bede20f856f22ff40aa87db40851",
+    "psa/src/dsa/output/solved_electrical.rs": "06a5f7d7f776bd893fff4311c1c17b7ca7f4981b93cfa42c3720310d7432bca8",
+    "psa/src/dsa/pf/time_series/aoe_strategy/public.rs": "d1c92deb2e4ee40f07e9deb5558b7db98fa8b2ef72e537d5d423b6b3a1bc6525",
+    "psa/src/dsa/parse/dss_import/execution/mod.rs": "768e34e8878b99d65337fc1a834b34026b7095aa98bc598b7430781281d908b6",
+    "psa/src/dsa/output/electrical_values.rs": "895ea8230b1a712474260ae1082030d098e130527a3d5dbc2e86bff22d8d07f8",
+    "psa/src/dsa/parse/dss_import/execution/terminal.rs": "28cd6814acae751628408a6bf939f69ded59e6ae35be7041bf01f7a6d1defd3f",
+    "psa/src/dsa/parse/dss_import/execution/continuous.rs": "bc1c0e1c160847695761e86f3d24c50d76cc20f66cef1b2a54784a6753ab2e24",
+    "psa/src/dsa/pf/time_series/relay_control.rs": "d18bffa6347ff92da38cfc5e85a623a8c5dfb928be42ffb8bc06ec954ca689e8",
+    "psa/src/dsa/meter_zone.rs": "2621305c74a7033307693070069286c0f4fc16b4b6a263c0e170813fc84757fa",
+    "psa/src/dsa/parse/dss_import/controls.rs": "689156b5faa8a25bdc192fccd88f2b274fd7d6dd354bcc7365e520588d1f14b2",
+    "psa/src/dsa/parse/dss_import/execution/epoch.rs": "5af31642b1f6d3676c190af432c03cf4fbdb13f018c3968e04fb57e89754a614",
+    "psa/src/dsa/parse/dss_import/execution/profile.rs": "58805d4025a06b40a286b21fb07c9c2f3e9dd4420a5404100e3464cb07648c2b",
+    "psa/src/dsa/parse/dss_import/line_geometry.rs": "ee616625c31ee6cbb8e4e3ac5dda06c07e9db0ddec3ae678575f50c4838adf4b",
+    "psa/src/dsa/parse/dss_import/metering.rs": "b4c60b95178b8e289d4b0c6848ed7b7fea60f7bad00caf22907409c810f8f905",
+    "psa/src/dsa/parse/dss_sequence_schema.rs": "86b2b1936e3d638dbaec58e23fde01b60e240f46a84eb40b658bb12a70f38e6d",
+    "psa/src/dsa/pf/metering.rs": "09ec3776bc5449c6cc00a3a63e0709dff350a7c4dc7ab6cea32c008bf4d42921",
+    "psa/src/dsa/pf/metering/parsing.rs": "eace0dc95261cfc2d67924be374944d447753bd02701b6657c509840c1e66e60",
+    "psa/src/dsa/pf/metering/types.rs": "2b6970d6f7f42d763d8f2cf59770f89e1cf0d14496329609714c98caade1b98d",
+    "psa/src/dsa/pf/time_series/input.rs": "aba5c3073529f4a47bc78ee857980ef13a91841d1a1dbe21fa8214f70d4bd95d",
+    "psa/src/dsa/pf/time_series/runner.rs": "98766c48d46a0c742da1fe821f60808639ffec3080753ab32a88619227bc8deb",
+    "psa/src/dsa/sc/network.rs": "7aeab2619818c8dd69514495f1c2057c62148215a8bb4b64242e866ccbc18cf9"
+  },
+  "manifest_sha256": "db7f9abc9b06a0b9f16fc7789d3729982f13c45305420781318cafd358ce7ecf",
+  "files": [
+    {
+      "path": "dss/Examples/DOCTechNote/2_2.dss",
+      "role": "dss-entry",
+      "sha256": "12f07051b5711ae7c409f5ff54bc6fe3dc4198e872ea59f26c720713d55d5833"
+    },
+    {
+      "path": "dss/Examples/DOCTechNote/ExamplesMaster.dss",
+      "role": "dss-source",
+      "sha256": "110f54d50c3c006a6983fac5d590b1130ba9f6f48a889e603f1300d654300b0d"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/Master.dss",
+      "role": "dss-source",
+      "sha256": "70dd39e1581d4c0cabd644cb2b16abaca34c1d01f93d71f2569e56038f5d12be"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/buscoords.dat",
+      "role": "data-asset",
+      "sha256": "95f2f0912613ec4c431966adf4fbcd10072752a13af2799316808d6d76837b1a"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/energy_meters.dss",
+      "role": "dss-source",
+      "sha256": "355c6a217813a146374e19a4d2ee039e496bf66d54505689339dc3a062b8f5ce"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss",
+      "role": "dss-source",
+      "sha256": "f9acbf2a6c368d67b8019bd9c9bc2281c52504064aeab288d8e75e063abbdf62"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "f384e613cd8686c86b375a0f063e9d0684e9c04f91a3f4c0b3d64a4169225055"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    },
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ],
+  "frozen_para": {
+    "solver": "newton",
+    "line_model": "exact",
+    "result": "bus_phase",
+    "algorithm": "newton"
+  },
+  "profile": "dss_execution",
+  "native_reference_metadata_sha256": "f057a094655f50ab7ed104aa93303c9071404a9b19ed2cba7386a8ecaa169faa",
+  "native_reproduction": {
+    "byte_identical": true,
+    "files": {
+      "meter_register.csv": "d105e1b94657e1614f56b783bf34fc004978bcfd902ce56f40330a6e6f388a44",
+      "meter_zone.csv": "d45b2cdaa5471bcb2dcd9c5a8859708437544197b6249a3f8565c24e7d56ea97",
+      "fault_state.csv": "5e95aa560847af40c9cef5f10f1263d91ed50f7274c32a76c3f3a86429a99662",
+      "bus_phase.csv": "ad556de613161e84789de2dfd19723d3265daa231467c0b38b59e6517c06b509",
+      "relay_state.csv": "030a867de7ae3c360a785e03d9a5b4803e56f3055c38009af886516f0cd6057a",
+      "summary.csv": "e34cd15a04cf1a5dc9eea27861f9407617cd68e03b2e85fd449bfe02a703ac39",
+      "meter.csv": "6a75533c1257107b6e32900fac2ad8f736ce83d061f522ae09f3737597a4da61",
+      "line_state.csv": "f35f1d7372defae2bd47786c75e71224e676dcecc9b8ce54cde9ef3d55a171d2",
+      "meter_pce.csv": "1327a13c777206d90ae024fbcf4d7b7ae65722bd44723ed850e7abe46723d969",
+      "relay_action.csv": "bce9e7c75128ad1809f3a51e92c6c40be4cb5218c4b164eacfb60a2ad2313bd4",
+      "meter_boundary.csv": "a6b37e8dc4d41e508bfd23467e4ba9b7636e0df13830c5a08c7f22e416849584",
+      "metadata.json": "f057a094655f50ab7ed104aa93303c9071404a9b19ed2cba7386a8ecaa169faa"
+    }
+  },
+  "consumer": "psa/tests/doc_reference.rs",
+  "stage_count": 2,
+  "native_nodes_per_stage": 1170,
+  "relays": 76,
+  "energy_meters": 77,
+  "native_zone_branch_members": 1315,
+  "native_zone_load_members": 624,
+  "meter_boundary_phases": 231,
+  "native_register_policy": "原始Snapshot未采样；0/-1e50仅记录原生初始化，不声明67寄存器映射；PSA采样输出为空，Take/Save/自动采样拒绝",
+  "native_clock_policy": "原生Snapshot保持0，不把PSA单步内部时标解释为原生推进时间",
+  "normalized_error_limit": 0.001,
+  "strict_check": {
+    "exit_code": 0,
+    "log": "doc-strict-check.log",
+    "elapsed_s": 4.83306137699401
+  },
+  "publish": {
+    "exit_code": 0,
+    "log": "doc-bundle.log",
+    "elapsed_s": 4.092516671051271
+  },
+  "runs": [
+    {
+      "exit_code": 0,
+      "log": "doc-original.log",
+      "elapsed_s": 3.7497972499695607,
+      "label": "original",
+      "parquet_sha256": {
+        "voltage.parquet": "88d27dc2dcea80687e15edd22a993bad5658625e162a7bf6a67c1d706c8627f4"
+      }
+    },
+    {
+      "exit_code": 0,
+      "log": "doc-relocated.log",
+      "elapsed_s": 3.7164032839937136,
+      "label": "relocated",
+      "parquet_sha256": {
+        "voltage.parquet": "88d27dc2dcea80687e15edd22a993bad5658625e162a7bf6a67c1d706c8627f4"
+      }
+    }
+  ],
+  "parquet_byte_identical": true,
+  "regenerated_bundle_byte_identical_to_published": true,
+  "cli_native_final_voltage_error": 1.4699492348760383e-06,
+  "cli_final_rms_error": 2.2466280609895276e-07,
+  "cli_final_max_absolute_error_v": 0.0035783579004134026,
+  "cli_final_worst_node": "('s193', '3')",
+  "cli_result_rows": 1170,
+  "cli_native_check_source": "读取原位执行保存的Parquet，不以另一次求解替代",
+  "scope": "本轮原样提升2_2，保留相间故障、76保护器、35个实际开断及77计量器",
+  "consumer_test": "doc_reference::official_doc_2_2_matches_original_native_fault_and_mixed_protection",
+  "consumer_sha256": "bb281adf868d1db385765690bb0f164c7e65e19a3dfc3cb7504b303f98d22bd2",
+  "registered_reference_cases": 500,
+  "managed_csv_outputs": 873,
+  "native_csv_outputs": 11,
+  "executed_actions": {
+    "normal": {
+      "trace_sha256": "bf997bb808f4589fe3a67c8071dc40c60ac91c01b1d140bee82f61ae0bd81be6",
+      "executed": [
+        {
+          "device": "13_sw",
+          "element": "13_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "14_sw",
+          "element": "14_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "16_sw",
+          "element": "16_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "21_sw",
+          "element": "21_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "23_sw",
+          "element": "23_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "24_sw",
+          "element": "24_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "30_sw",
+          "element": "30_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "33_sw",
+          "element": "33_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "34_sw",
+          "element": "34_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "35_sw",
+          "element": "35_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "38_sw",
+          "element": "38_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "39_sw",
+          "element": "39_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "46_sw",
+          "element": "46_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "47_sw",
+          "element": "47_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "49_sw",
+          "element": "49_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "50_sw",
+          "element": "50_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "52_sw",
+          "element": "52_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "54_sw",
+          "element": "54_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "56_sw",
+          "element": "56_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "60_sw",
+          "element": "60_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "64_sw",
+          "element": "64_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "67_sw",
+          "element": "67_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "69_sw",
+          "element": "69_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "70_sw",
+          "element": "70_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "73_sw",
+          "element": "73_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "76_sw",
+          "element": "76_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "78_sw",
+          "element": "78_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "80_sw",
+          "element": "80_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "15_sw",
+          "element": "15_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "22_sw",
+          "element": "22_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "29_sw",
+          "element": "29_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "40_sw",
+          "element": "40_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "F6",
+          "element": "10_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "62_sw",
+          "element": "62_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "75_sw",
+          "element": "75_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        }
+      ],
+      "relative_time_counts": {
+        "0.0": 32,
+        "0.1": 3
+      },
+      "recorded_base_solve_barriers": 6
+    },
+    "newton": {
+      "trace_sha256": "bf997bb808f4589fe3a67c8071dc40c60ac91c01b1d140bee82f61ae0bd81be6",
+      "executed": [
+        {
+          "device": "13_sw",
+          "element": "13_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "14_sw",
+          "element": "14_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "16_sw",
+          "element": "16_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "21_sw",
+          "element": "21_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "23_sw",
+          "element": "23_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "24_sw",
+          "element": "24_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "30_sw",
+          "element": "30_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "33_sw",
+          "element": "33_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "34_sw",
+          "element": "34_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "35_sw",
+          "element": "35_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "38_sw",
+          "element": "38_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "39_sw",
+          "element": "39_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "46_sw",
+          "element": "46_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "47_sw",
+          "element": "47_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "49_sw",
+          "element": "49_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "50_sw",
+          "element": "50_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "52_sw",
+          "element": "52_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "54_sw",
+          "element": "54_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "56_sw",
+          "element": "56_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "60_sw",
+          "element": "60_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "64_sw",
+          "element": "64_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "67_sw",
+          "element": "67_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "69_sw",
+          "element": "69_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "70_sw",
+          "element": "70_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "73_sw",
+          "element": "73_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "76_sw",
+          "element": "76_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "78_sw",
+          "element": "78_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "80_sw",
+          "element": "80_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "15_sw",
+          "element": "15_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "22_sw",
+          "element": "22_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "29_sw",
+          "element": "29_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "40_sw",
+          "element": "40_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "F6",
+          "element": "10_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "62_sw",
+          "element": "62_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        },
+        {
+          "device": "75_sw",
+          "element": "75_sw",
+          "terminal": 1,
+          "conductor": null,
+          "phase": null
+        }
+      ],
+      "relative_time_counts": {
+        "0.0": 32,
+        "0.1": 3
+      },
+      "recorded_base_solve_barriers": 6
+    }
+  },
+  "verification": {
+    "doc-final": {
+      "passed": 25,
+      "log_sha256": "c5de29f25beb507bcd2e7870f973ae5a80c9cb10c228179e609902418f8b6798"
+    },
+    "import-final": {
+      "passed": 615,
+      "log_sha256": "2c1a6dfca88f1fd5559c6fb1acf9fdd8a0297dc617a9ffa2633394eba5ce253f"
+    },
+    "sc-final": {
+      "passed": 53,
+      "log_sha256": "18a7f6fe1e67ad8b2542cf8f7a4cabd980e72c55231482de92e2521464b13968"
+    },
+    "manifest-final": {
+      "passed": 43,
+      "log_sha256": "3e8f8f5dac15c696169de7ce2dbc5d38e5345a7ea10b0f932c6dbcf094b9f734"
+    },
+    "time-series-final": {
+      "passed": 397,
+      "log_sha256": "c9beb7c7ee2efc148ad7d0c37b36d8020e6067cc97c86a9d2b4427ebe2035711"
+    }
+  },
+  "production_scope": {
+    "fault_binding": "DSS故障首母线及跨母线第二端按大小写不敏感校验后，绑定网络实际ID；原始源和事件不改。",
+    "protection": "复用现有开断后重算循环，新增准入仅为被动矩阵Event Snapshot、单个从0投入且无退出的永久同母线LL故障、本地全端子单次DOC或确定时限过流保护；其他故障、Fuse/Recloser、辐射状、外部策略和复杂设备组合保持既有路径。 Current必须没有相／地曲线及非零瞬时定值；这些组合保留既有开断前接受点合同，不扩大为完整Snapshot末态原生等价，本轮不改通用计时器。",
+    "model": "没有新增电气模型、更换依赖或增加公开门面/schema字段；仅三处生产文件局部修改。"
+  },
+  "native_action_policy": "34个DOC动作来自原始EventLog；F6原始入口未打开详细动作日志，仅在独立诊断重放打开F6 DebugTrace，逐节点复电压与原始入口完全相同；正式电气CSV来自未修改原始入口。",
+  "action_comparison": "逐个核对实际已执行的35个目标/端子及0/0.1秒相对时刻；不宣称同轮内部先后、详细EventLog文本或原生控制迭代计数相同。",
+  "solve_trace_scope": "记录的6个基础潮流屏障不包括内部独立故障副本求解，不将其当作所有内部电气求解总数。",
+  "cli_readback_csv_sha256": {
+    "voltage.csv": "cb564b20c454926a10c2e54791823528890b6a8d91cda64f4a3e1630c08db5bb"
+  },
+  "cli_build_command": "OPENBLAS_NUM_THREADS=1 CARGO_TARGET_DIR=target/psa-full-regression-cache-20261204 cargo +1.99.0 build -p mems --release --locked --offline --no-default-features --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval",
+  "review": {
+    "critical": 0,
+    "important": 1,
+    "minor": 0,
+    "deferred": 0,
+    "finding": "Current.delay>0仍包含显式相／地曲线或瞬时段，新增重算可能误跳健康馈线",
+    "test": "mixed_fault_resettling_keeps_explicit_current_curves_on_legacy_path",
+    "red_log": "review-curve-red.log",
+    "fix": "Current新增重算准入要求phase_curve与ground_curve皆为空，phase_inst与ground_inst皆为零；其他组合保留既有开断前工作点合同",
+    "native_reproduction": "review-curve-native.json",
+    "re_review": "不安排复审，以RED→GREEN及完整相关套件验证修复",
+    "important_fixed": 1,
+    "red_sha256": "7b3cc2f9889ce913fc8a7dce41ead090492f924b145bdebaa010fffbb8faa63d",
+    "green_sha256": "f7b57ca20a3871e4eb3ab8e3e06768f2ad5bec3dc32b7ce4eed68293afd8e930",
+    "native_reproduction_sha256": "e9b44a13d719210c491af2179fe7fd223676958056fe1c2c025379a8624063e5"
+  },
+  "frozen_verification": {
+    "catalog_counts": {
+      "converted": 212,
+      "unsupported": 60,
+      "not_standalone_entry": 576
+    },
+    "reference_cases": 500,
+    "csv_outputs": 873,
+    "cli_error": 1.4699492348760383e-06,
+    "checksums_and_existing_rows_preserved": true,
+    "verification_logs": {
+      "doc-final.log": "c5de29f25beb507bcd2e7870f973ae5a80c9cb10c228179e609902418f8b6798",
+      "import-final.log": "2c1a6dfca88f1fd5559c6fb1acf9fdd8a0297dc617a9ffa2633394eba5ce253f",
+      "sc-final.log": "18a7f6fe1e67ad8b2542cf8f7a4cabd980e72c55231482de92e2521464b13968",
+      "manifest-final.log": "3e8f8f5dac15c696169de7ce2dbc5d38e5345a7ea10b0f932c6dbcf094b9f734",
+      "time-series-final.log": "c9beb7c7ee2efc148ad7d0c37b36d8020e6067cc97c86a9d2b4427ebe2035711",
+      "projection-audit.log": "55303ec3f0009bccd50b111a02727840e8bcfd5b2a5d5239ab5b6f4f77252045",
+      "catalog-tests.log": "f5413573a650a4fb065d03b94add138271474c3e3f823c70cb983f56b87d3f92",
+      "catalog-validation.log": "1ac84a4b1b6cd655b0b930eae1f31087678d6860ddbd3df7d66a71f72995f674"
+    },
+    "legacy_cli": {
+      "1_1": {
+        "byte_identical_to_previous_publication": true,
+        "parquet_sha256": {
+          "voltage.parquet": "919ab62d5ca2a06f7f18a8a310425877a530e68138e7b1503b5c060b4cc28819"
+        }
+      },
+      "1_2": {
+        "byte_identical_to_previous_publication": true,
+        "parquet_sha256": {
+          "voltage.parquet": "6a185bc0bf953c9349e4c11b9bf49d314de43683e3060919b5aa07222ada03c7"
+        }
+      },
+      "2_1": {
+        "byte_identical_to_previous_publication": true,
+        "parquet_sha256": {
+          "voltage.parquet": "7922f786728027ebc128c819ccbb18d2f2020eada4a1a2e309a3eae6a8f02074"
+        }
+      }
+    }
+  },
+  "build_logs": {
+    "review-fix-build.log": "d7bddf8d6b02f45f9aebdac49bb5ac7a15f8b942c141441d9aea0a7e3c5f99ba",
+    "cli-build-final.log": "1633e6d1fcb8394d73fdc9f0fbcabb175b803c7fc49138391380815b221b5220",
+    "projection-build-final.log": "55303ec3f0009bccd50b111a02727840e8bcfd5b2a5d5239ab5b6f4f77252045"
+  },
+  "production_scope_patch_sha256": "232164a658816fe49d60279d94a10178995a9eea0225d377a3c10000b45aebd9",
+  "workspace_context_at_verification": {
+    "eig-rs": "8a40362d40a34ea0bd9ef747fed652353170c40d",
+    "sparrowzz": "0ea7015fad53921645a1b494e7637a97e6ceedc4",
+    "zjudss": "f9ac1ca23fad460df5d86eb1e93d164558833375"
+  },
+  "limitations": [
+    "本轮未部署或重启服务",
+    "未执行zjudss新增案例服务／LLM验收",
+    "未提交或推送本轮修改",
+    "未扩大未采样计量积分、复杂保护或故障组合合同"
+  ]
+}

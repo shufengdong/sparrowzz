@@ -392,7 +392,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
             self.read("study_facades.json"),
             self.read("dataframes.json"),
         )
-        self.assertEqual(count, 209)
+        self.assertEqual(count, 214)
 
     def sequence_manifest_and_profile(self):
         manifest_path = (

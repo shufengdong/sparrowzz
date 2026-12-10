@@ -723,3 +723,10 @@ para2 = with_columns(
 - URL 导入遵守下载大小和超时边界，且 DSS URL 入口不递归获取远程相对 include；
 - `import_dss*` 和 `import_dss_execution*` 的返回数量固定，左值必须完整绑定；分析函数的
   多结果左值数量必须与 `para.result` 解析后的名称数量完全一致。
+
+## 2026-12-10 季节报告设置的Snapshot范围
+
+DSS SeasonRating／SeasonSignal仅接纳无StorageController、无EnergyMeter的单步Snapshot，设置跨Clear保留。
+活动信号必须绑定已存在XYCurve，原生季节过载CSV不生成；不改变现有DataFrame门面的season_shape／rating_seasons语义。
+SeasonTarget年度涉及储能即时动作与调压延时动作的共同队列及取消语义，完整轨迹未通过门禁，继续拒绝。
+基础案例发布和年度停止依据见[本轮证据](../rssbundle/season_base_publication_evidence.md)。

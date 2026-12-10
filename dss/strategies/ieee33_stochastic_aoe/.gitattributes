@@ -1,0 +1,4 @@
+# 冻结输入按原始字节计算身份，不进行检出换行转换。
+inputs/** -text
+aoes/** -text
+model/** -text

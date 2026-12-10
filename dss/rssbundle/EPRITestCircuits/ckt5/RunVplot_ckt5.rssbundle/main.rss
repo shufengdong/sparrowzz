@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/EPRITestCircuits/ckt5/RunVplot_ckt5.dss
+// dss2rss.source-tree-sha256=0879de0ff2598c59c3234fbcaac7258f278ee38c3d06e3e8373470c08e984ae3
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/EPRITestCircuits/ckt5/RunVplot_ckt5.dss", para);

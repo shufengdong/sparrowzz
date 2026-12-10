@@ -1,0 +1,474 @@
+{
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "source_path": "Examples/DOCTechNote/1_2.dss",
+  "sources": {
+    "Examples/DOCTechNote/1_2.dss": "0c1bc565f59be9a4204bf915e32c5340dcb658b1523c68e553b0e1cbcddd2c54",
+    "Examples/DOCTechNote/ExamplesMaster.dss": "110f54d50c3c006a6983fac5d590b1130ba9f6f48a889e603f1300d654300b0d",
+    "IEEETestCases/LVTestCaseNorthAmerican/Master.dss": "70dd39e1581d4c0cabd644cb2b16abaca34c1d01f93d71f2569e56038f5d12be",
+    "IEEETestCases/LVTestCaseNorthAmerican/buscoords.dat": "95f2f0912613ec4c431966adf4fbcd10072752a13af2799316808d6d76837b1a",
+    "IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss": "f9acbf2a6c368d67b8019bd9c9bc2281c52504064aeab288d8e75e063abbdf62",
+    "IEEETestCases/LVTestCaseNorthAmerican/energy_meters.dss": "355c6a217813a146374e19a4d2ee039e496bf66d54505689339dc3a062b8f5ce"
+  },
+  "binary_sha256": "479e92dec3fcf690bd7d8e5500e33533dbb31b14f39c09844b35dd74af3d2cbb",
+  "engine_sources": {
+    "psa/src/dsa/meter_zone.rs": "fa07c76016ffeddbec862a1d6d502e3e6c6990fa93de1468058747c9cb7c8ffa",
+    "psa/src/dsa/parse/dss_import/controls.rs": "689156b5faa8a25bdc192fccd88f2b274fd7d6dd354bcc7365e520588d1f14b2",
+    "psa/src/dsa/parse/dss_import/controls/protection.rs": "f53913f81c077db8021e3c6d85085b2e06a1a86a78ed7ceae55d9105c864575c",
+    "psa/src/dsa/parse/dss_import/execution/epoch.rs": "cfeb73cea298baf78b0e11e72e64875d32422db18a59a368acc5a2976a871459",
+    "psa/src/dsa/parse/dss_import/execution/profile.rs": "58805d4025a06b40a286b21fb07c9c2f3e9dd4420a5404100e3464cb07648c2b",
+    "psa/src/dsa/parse/dss_import/line_geometry.rs": "ee616625c31ee6cbb8e4e3ac5dda06c07e9db0ddec3ae678575f50c4838adf4b",
+    "psa/src/dsa/parse/dss_import/metering.rs": "b4c60b95178b8e289d4b0c6848ed7b7fea60f7bad00caf22907409c810f8f905",
+    "psa/src/dsa/parse/dss_sequence_schema.rs": "86b2b1936e3d638dbaec58e23fde01b60e240f46a84eb40b658bb12a70f38e6d",
+    "psa/src/dsa/pf/metering.rs": "09ec3776bc5449c6cc00a3a63e0709dff350a7c4dc7ab6cea32c008bf4d42921",
+    "psa/src/dsa/pf/metering/parsing.rs": "eace0dc95261cfc2d67924be374944d447753bd02701b6657c509840c1e66e60",
+    "psa/src/dsa/pf/metering/types.rs": "2b6970d6f7f42d763d8f2cf59770f89e1cf0d14496329609714c98caade1b98d",
+    "psa/src/dsa/pf/time_series/input.rs": "aba5c3073529f4a47bc78ee857980ef13a91841d1a1dbe21fa8214f70d4bd95d",
+    "psa/src/dsa/pf/time_series/runner.rs": "fec8bffc1d5a080ff767e80d5e76c73f9293fed7dba6470b441472b9adbfc505",
+    "psa/src/dsa/sc/network.rs": "7aeab2619818c8dd69514495f1c2057c62148215a8bb4b64242e866ccbc18cf9"
+  },
+  "manifest_sha256": "13569300f5657d4df41731beed1b69bcfba47f757168b7c0bdd19964f88c58eb",
+  "files": [
+    {
+      "path": "dss/Examples/DOCTechNote/1_2.dss",
+      "role": "dss-entry",
+      "sha256": "0c1bc565f59be9a4204bf915e32c5340dcb658b1523c68e553b0e1cbcddd2c54"
+    },
+    {
+      "path": "dss/Examples/DOCTechNote/ExamplesMaster.dss",
+      "role": "dss-source",
+      "sha256": "110f54d50c3c006a6983fac5d590b1130ba9f6f48a889e603f1300d654300b0d"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/Master.dss",
+      "role": "dss-source",
+      "sha256": "70dd39e1581d4c0cabd644cb2b16abaca34c1d01f93d71f2569e56038f5d12be"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/buscoords.dat",
+      "role": "data-asset",
+      "sha256": "95f2f0912613ec4c431966adf4fbcd10072752a13af2799316808d6d76837b1a"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/energy_meters.dss",
+      "role": "dss-source",
+      "sha256": "355c6a217813a146374e19a4d2ee039e496bf66d54505689339dc3a062b8f5ce"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss",
+      "role": "dss-source",
+      "sha256": "f9acbf2a6c368d67b8019bd9c9bc2281c52504064aeab288d8e75e063abbdf62"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "8ac7057ef347d89ea76b00215fea9f9ff12036c9ac305cba7c8395b43c03f331"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    },
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ],
+  "frozen_para": {
+    "solver": "newton",
+    "line_model": "exact",
+    "result": "bus_phase",
+    "algorithm": "newton"
+  },
+  "profile": "dss_execution",
+  "native_reference_metadata_sha256": "97980a8f5c4df32688dbb395dd9db4f448ad6af67d334ad85ffe5b9326bd7f88",
+  "native_reproduction": {
+    "byte_identical": true,
+    "files": {
+      "meter_register.csv": "d105e1b94657e1614f56b783bf34fc004978bcfd902ce56f40330a6e6f388a44",
+      "meter_zone.csv": "d45b2cdaa5471bcb2dcd9c5a8859708437544197b6249a3f8565c24e7d56ea97",
+      "bus_phase.csv": "e4707e20a2930ac010f5e0af25342a548bfbb8613224e691b150f67d6bece0d4",
+      "relay_state.csv": "42633b6f9ffa35baf53909e1d70a76ed667e00ca21d7d1f369dd58667b8bfe1b",
+      "summary.csv": "ec2b710e518544fdca2526297218fb181a79a785c2b304fb7e939d61d74a6a0b",
+      "meter.csv": "6a75533c1257107b6e32900fac2ad8f736ce83d061f522ae09f3737597a4da61",
+      "line_state.csv": "c66f5a4c25b1d7d61fbb5b631e21cd6584255ccbc300f6d4e5bfa7c8472d7a23",
+      "meter_pce.csv": "1327a13c777206d90ae024fbcf4d7b7ae65722bd44723ed850e7abe46723d969",
+      "meter_boundary.csv": "0c9f0be913020c12258548a16de9f88c7899e3b3b2b09bcd85defc84d0600622",
+      "metadata.json": "97980a8f5c4df32688dbb395dd9db4f448ad6af67d334ad85ffe5b9326bd7f88"
+    }
+  },
+  "consumer": "psa/tests/doc_reference.rs",
+  "stage_count": 2,
+  "native_nodes_per_stage": 1170,
+  "relays": 68,
+  "energy_meters": 77,
+  "native_zone_branch_members": 1315,
+  "native_zone_load_members": 624,
+  "meter_boundary_phases": 231,
+  "native_register_policy": "原始Snapshot未采样；0/-1e50仅记录原生初始化，不声明67寄存器映射；PSA采样输出为空，Take/Save/自动采样拒绝",
+  "native_clock_policy": "原生Snapshot保持0，不把PSA单步内部时标解释为原生推进时间",
+  "normalized_error_limit": 0.001,
+  "strict_check": {
+    "exit_code": 0,
+    "log": "doc-strict-check.log",
+    "elapsed_s": 1.159218412998598
+  },
+  "publish": {
+    "exit_code": 0,
+    "log": "doc-bundle.log",
+    "elapsed_s": 1.3807612460223027
+  },
+  "runs": [
+    {
+      "exit_code": 0,
+      "log": "doc-original.log",
+      "elapsed_s": 1.1423625469906256,
+      "label": "original",
+      "parquet_sha256": {
+        "voltage.parquet": "6a185bc0bf953c9349e4c11b9bf49d314de43683e3060919b5aa07222ada03c7"
+      }
+    },
+    {
+      "exit_code": 0,
+      "log": "doc-relocated.log",
+      "elapsed_s": 1.074944282998331,
+      "label": "relocated",
+      "parquet_sha256": {
+        "voltage.parquet": "6a185bc0bf953c9349e4c11b9bf49d314de43683e3060919b5aa07222ada03c7"
+      }
+    }
+  ],
+  "parquet_byte_identical": true,
+  "cli_native_final_voltage_error": 4.420318406296815e-06,
+  "cli_final_rms_error": 2.346743575338467e-06,
+  "cli_final_max_absolute_error_v": 0.014913264390397498,
+  "cli_final_worst_node": "('s236', '2')",
+  "cli_result_rows": 1170,
+  "cli_native_check_source": "读取原位执行保存的Parquet，不以另一次求解替代",
+  "scope": "仅提升1_2；后续2_1触及活动端子与开断计量边界合同，停止自动接入；2_2尚未提升",
+  "cli_readback_csv_sha256": {
+    "voltage.csv": "df5302317baeccde71d6f0ba2fac77f0197a37a4faf966400df1b0fa64597a4f"
+  },
+  "verification": {
+    "doc_tests": {
+      "command": "OPENBLAS_NUM_THREADS=1 CARGO_TARGET_DIR=target/psa-full-regression-cache-20261204 cargo +1.99.0 test -p psa --release --locked --offline --no-default-features --features dsa,mumps,tsa,aoe-strategy --test doc_reference",
+      "result": "15 passed; 0 failed; 0 ignored",
+      "final_binary": "target/psa-full-regression-cache-20261204/release/deps/doc_reference-c1cdd8bbf56dfbac",
+      "final_binary_sha256": "36f91d9fa048f96d6e71d6f0ea14d56d6dae52712ee3f113ac59e3f5155fc33a"
+    },
+    "reference_manifest": "43 passed; 0 failed，复用现有测试程序读取当前清单与资产",
+    "catalog_tests": "98 passed",
+    "catalog_validation": "210 projected bundles, zero completeness diagnostics",
+    "runtime_projection": "enabled=210 disabled=0，复用现有MEMS测试程序读取当前目录",
+    "engine_reuse": "与1_1发布证据逐项核对生产文件SHA及CLI SHA一致，未改生产代码、未重建CLI",
+    "logs": {
+      "doc-tests.log": "5b4efbdadd5466fc9a904fa009f7be1261d0fdfc9ae575fdcc22335a03424472",
+      "doc-final.log": "f768c69080de8e0d0b767d7f469629fbc392c584c814ef11209eb868b27d9184",
+      "manifest-tests.log": "cdef2d4172d7c5d51d65a8d4d164eb51fbe37af8e472e16516f67dd39cb6e9e0",
+      "catalog-tests.log": "f124a094108d0a9a25166ef1de63e72c8553e8d7c675ddb53ce7d00326d224e3",
+      "catalog-validation.log": "50f6a382ceca2132c277dd030d72981c13b249715aea1317e1ac843c68ade624",
+      "projection-audit.log": "0cf9cbc7c1d4918ab66bccf09d6f7e43fad69ff1850a724042920a3f8c1329b4",
+      "doc-strict-check.log": "d8dd4ca169aee3b4770f8625982924a64f205ec001563e43dd07811d2c128409",
+      "doc-bundle.log": "3363acb1f97f5c61bdbf0eb9fd0701afb57dd32cba61d11b33f0419d283ba9e3",
+      "doc-original.log": "005a68dc1288addcf1eba23f5922711923919cd3d391e8fe081a238fd7601668",
+      "doc-relocated.log": "005a68dc1288addcf1eba23f5922711923919cd3d391e8fe081a238fd7601668",
+      "doc-parquet-native.log": "35348bc22f2a1df90216bed7328e1f569284cb9a94ba80ffd62b18780d3e530e"
+    },
+    "scope": "仅本轮相关测试与发布证据，不声明全仓回归或消费端ProcessEngine／LLM新增案例验收",
+    "review_metadata": {
+      "red_log_sha256": "ec0432689eed60dc8b8207e8b0a20b9ec9cecc95be146bc6fa77865184756dff",
+      "green_log_sha256": "5110f72ce36f760bd35488552afd811c9eab3d2074c1880419a5cee603fbef56",
+      "checks": [
+        "原始85条诊断数量",
+        "完整3种诊断集合",
+        "锁定依赖函数定位"
+      ],
+      "result": "RED三项false；修复后GREEN三项true"
+    },
+    "final_review": {
+      "critical": 0,
+      "important_found": 1,
+      "important_fixed": 1,
+      "minor_found": 1,
+      "minor_corrected": 1,
+      "deferred": 0,
+      "scope": "独立只读整体验证；元数据同批修复后重新通过15 DOC／43清单／98目录／210投影及完整性校验",
+      "limitation": "未观测PSA在2_1的逐目标开断顺序；9个开断计量边界仅为原生观测，2_1未提升。"
+    }
+  },
+  "stop": {
+    "case": "Examples/DOCTechNote/2_1.dss",
+    "original_diagnostic": "READ.DSS.LINE_UNRESOLVED: open Line.10_sw: terminal index is outside the supported range",
+    "diagnostic_only_mutation": "仅临时诊断副本将Open Line.10_sw补为Open Line.10_sw term=2，未用于发布",
+    "diagnostic_only_failure": "DSS execution plan imported but the selected PSA solver failed\n- [TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED] source: epoch 1 QSTS failed: QSTS step 0 at 2 s failed during metering",
+    "native": {
+      "sources": {
+        "Examples/DOCTechNote/ExamplesMaster.dss": "110f54d50c3c006a6983fac5d590b1130ba9f6f48a889e603f1300d654300b0d",
+        "IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss": "f9acbf2a6c368d67b8019bd9c9bc2281c52504064aeab288d8e75e063abbdf62",
+        "IEEETestCases/LVTestCaseNorthAmerican/energy_meters.dss": "355c6a217813a146374e19a4d2ee039e496bf66d54505689339dc3a062b8f5ce",
+        "IEEETestCases/LVTestCaseNorthAmerican/buscoords.dat": "95f2f0912613ec4c431966adf4fbcd10072752a13af2799316808d6d76837b1a",
+        "IEEETestCases/LVTestCaseNorthAmerican/Master.dss": "70dd39e1581d4c0cabd644cb2b16abaca34c1d01f93d71f2569e56038f5d12be",
+        "Examples/DOCTechNote/2_1.dss": "63913a53cdcd604b62fa77b9008c77a3ae0a3c2d466e7e2c162c3fa08c4f6708"
+      },
+      "converged": true,
+      "nodes": 1170,
+      "control_iterations": 5,
+      "open_lines": [
+        {
+          "name": "10_sw",
+          "terminal_open": [
+            false,
+            true
+          ]
+        },
+        {
+          "name": "15_sw",
+          "terminal_open": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "22_sw",
+          "terminal_open": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "29_sw",
+          "terminal_open": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "40_sw",
+          "terminal_open": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "50_sw",
+          "terminal_open": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "56_sw",
+          "terminal_open": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "62_sw",
+          "terminal_open": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "73_sw",
+          "terminal_open": [
+            true,
+            false
+          ]
+        },
+        {
+          "name": "75_sw",
+          "terminal_open": [
+            true,
+            false
+          ]
+        }
+      ],
+      "open_relays": [
+        {
+          "name": "15_sw",
+          "state": 1,
+          "switched_obj": "line.15_sw",
+          "switched_terminal": 1
+        },
+        {
+          "name": "22_sw",
+          "state": 1,
+          "switched_obj": "line.22_sw",
+          "switched_terminal": 1
+        },
+        {
+          "name": "29_sw",
+          "state": 1,
+          "switched_obj": "line.29_sw",
+          "switched_terminal": 1
+        },
+        {
+          "name": "40_sw",
+          "state": 1,
+          "switched_obj": "line.40_sw",
+          "switched_terminal": 1
+        },
+        {
+          "name": "50_sw",
+          "state": 1,
+          "switched_obj": "line.50_sw",
+          "switched_terminal": 1
+        },
+        {
+          "name": "56_sw",
+          "state": 1,
+          "switched_obj": "line.56_sw",
+          "switched_terminal": 1
+        },
+        {
+          "name": "62_sw",
+          "state": 1,
+          "switched_obj": "line.62_sw",
+          "switched_terminal": 1
+        },
+        {
+          "name": "73_sw",
+          "state": 1,
+          "switched_obj": "line.73_sw",
+          "switched_terminal": 1
+        },
+        {
+          "name": "75_sw",
+          "state": 1,
+          "switched_obj": "line.75_sw",
+          "switched_terminal": 1
+        }
+      ],
+      "open_meter_boundaries": [
+        {
+          "meter": "15_sw",
+          "element": "line.15_sw",
+          "meter_terminal": 1,
+          "terminal_open": [
+            true,
+            false
+          ],
+          "zone_branches": 1,
+          "zone_pce": 0
+        },
+        {
+          "meter": "22_sw",
+          "element": "line.22_sw",
+          "meter_terminal": 1,
+          "terminal_open": [
+            true,
+            false
+          ],
+          "zone_branches": 1,
+          "zone_pce": 0
+        },
+        {
+          "meter": "29_sw",
+          "element": "line.29_sw",
+          "meter_terminal": 1,
+          "terminal_open": [
+            true,
+            false
+          ],
+          "zone_branches": 1,
+          "zone_pce": 0
+        },
+        {
+          "meter": "40_sw",
+          "element": "line.40_sw",
+          "meter_terminal": 1,
+          "terminal_open": [
+            true,
+            false
+          ],
+          "zone_branches": 1,
+          "zone_pce": 0
+        },
+        {
+          "meter": "50_sw",
+          "element": "line.50_sw",
+          "meter_terminal": 1,
+          "terminal_open": [
+            true,
+            false
+          ],
+          "zone_branches": 1,
+          "zone_pce": 0
+        },
+        {
+          "meter": "56_sw",
+          "element": "line.56_sw",
+          "meter_terminal": 1,
+          "terminal_open": [
+            true,
+            false
+          ],
+          "zone_branches": 1,
+          "zone_pce": 0
+        },
+        {
+          "meter": "62_sw",
+          "element": "line.62_sw",
+          "meter_terminal": 1,
+          "terminal_open": [
+            true,
+            false
+          ],
+          "zone_branches": 1,
+          "zone_pce": 0
+        },
+        {
+          "meter": "73_sw",
+          "element": "line.73_sw",
+          "meter_terminal": 1,
+          "terminal_open": [
+            true,
+            false
+          ],
+          "zone_branches": 1,
+          "zone_pce": 0
+        },
+        {
+          "meter": "75_sw",
+          "element": "line.75_sw",
+          "meter_terminal": 1,
+          "terminal_open": [
+            true,
+            false
+          ],
+          "zone_branches": 1,
+          "zone_pce": 0
+        }
+      ]
+    },
+    "native_versions": {
+      "OpenDSSDirect.py": "0.9.4",
+      "dss-python": "0.15.7",
+      "dss-python-backend": "0.14.5"
+    },
+    "native_probe_sha256": "43617018938440c72264e8ee1b7386fca12975ee29568791267ec43a4e5699d1",
+    "logs": {
+      "2_1-original-check.log": "9b2c72c5a25cb18eef0c92364d48d5c38896e7e4ea1bf3f32ca19461642a2456",
+      "2_1-terminal2-check.log": "3a57ba22cf03eb6dc81b374b79625c64df051d5b94a68829afe77c671142ce9f",
+      "2_1-native-boundary.log": "ca044ebdad896f934dd92137d0f51dc068dfb566165c21846f25cb426a1415dd"
+    },
+    "reason": "依赖解析器需补省略端子上下文；保护后9个计量边界断开，现有native_snapshot策略拒绝，需专项扩展并验证动态区域归属。",
+    "not_promoted": [
+      "Examples/DOCTechNote/2_1.dss",
+      "Examples/DOCTechNote/2_2.dss"
+    ],
+    "original_diagnostic_count": 85,
+    "original_diagnostic_codes": [
+      "READ.DSS.LINE_UNRESOLVED",
+      "READ.DSS.RETAINED_SOURCE_ONLY",
+      "READINESS.SOURCE.DEFAULTED"
+    ],
+    "evidence_limit": "PSA通用错误仅定位计量阶段，未观测PSA逐目标开断与顺序；9个开断计量边界是独立原生观测，不声明PSA保护动作已对齐。",
+    "native_probe_repository_path": "psa/docs/plans/2026-12-10-doc-2-1-boundary-probe.py",
+    "native_probe_repository": "eig-rs"
+  }
+}

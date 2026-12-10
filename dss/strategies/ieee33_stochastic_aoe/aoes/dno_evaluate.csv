@@ -1,0 +1,18 @@
+AOE ID,Enabled,AOE name,Trigger Type,Trigger Parameter,Variable Definition,
+83001,TRUE,论文案例自定义控制,Event_Drive,,,
+,,,,,,
+AOE ID,Variable Definition,,,,,
+83001,u0:0;d0:0;hp:0;hm:0,,,,,
+,,,,,,
+AOE ID,event ID,Name,Type,Timeout(ms),Expression,
+83001,1,接收调度输入,Condition,0,1,
+83001,2,计算控制候选,Condition,0,1,
+83001,3,发布控制命令,Condition,0,1,
+,,,,,,
+AOE ID,Source and Target Node,Name,Fail Mode,Type,Action Parameters1,Action Parameters2
+83001,1;2,同步求解或表达式路径,STOP_ALL,MILP,"min((1)*(250*u0+50*d0+880*hp+320*hm));
+base0+u0-d0>=0;
+base0+u0-d0<=1.2;
+u0-d0+hp-hm==delta;
+u0:[3/0/1.2],d0:[3/0/1.2],hp:[3/0/20],hm:[3/0/20]",
+83001,2;3,发布真实控制结果,STOP_ALL,SET_POINTS,,cmd_u0:u0;cmd_d0:d0;cmd_hp:hp;cmd_hm:hm
