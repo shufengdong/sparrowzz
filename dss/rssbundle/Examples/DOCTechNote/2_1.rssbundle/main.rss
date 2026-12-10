@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/DOCTechNote/2_1.dss
+// dss2rss.source-tree-sha256=959a3619ee4a961c6fa920876632662ceb70026755b6069617bf62c65b3815d3
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Examples/DOCTechNote/2_1.dss", para);

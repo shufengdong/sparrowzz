@@ -1,0 +1,289 @@
+{
+  "schema": "psa.runvplot.publication.v1",
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "source_path": "EPRITestCircuits/ckt5/RunVplot_ckt5.dss",
+  "sources": {
+    "EPRITestCircuits/ckt5/Buscoords_ckt5.dss": "efb1330719f7048fdd5de53a4a4908f5869759a53e2eb9b05c115ececbbde89d",
+    "EPRITestCircuits/ckt5/Capacitors_ckt5.dss": "bbc3ec04fa4c292f2198fa4e61a06625d04755307624925aab3011187aa80e55",
+    "EPRITestCircuits/ckt5/Generators_ckt5.dss": "9024f36ee01deadcde965038e4c275c0f61a8f9a9f4e2f5e20e0dc43ae0a94c6",
+    "EPRITestCircuits/ckt5/LineCodes_ckt5.dss": "27e26f60a4b22f4557424f601b94a81a1971496622519d65c66611139af082e3",
+    "EPRITestCircuits/ckt5/LineGeometry_ckt5.dss": "e69e0db6af0acc2314a45b68c025e416c4db6c0f65debf0acc28d28593f11726",
+    "EPRITestCircuits/ckt5/Lines_ckt5.dss": "c84a1af20854d1f2c7defd09baddb62fcde68a2a9476513654719f84dc7027d8",
+    "EPRITestCircuits/ckt5/Loads_ckt5.dss": "3bd21b205acf26213a97dc612c219024128e2f4c5b92f1940ba1f399d1839159",
+    "EPRITestCircuits/ckt5/Loadshapes_ckt5.dss": "ae32c21dc5659b8336e0efb1805e07179bda66f185929e699f9701102f0be387",
+    "EPRITestCircuits/ckt5/Master_ckt5.dss": "db5702950f036250cc00a9b6ad1ae7af3c05b6b1a2568747375af134be3f2bf5",
+    "EPRITestCircuits/ckt5/Regulators_ckt5.dss": "cca5076e5b6a072b518f7af5e6f4b357a3e91a9daebcc0904e356427682b1423",
+    "EPRITestCircuits/ckt5/RunVplot_ckt5.dss": "f856d4507dc2e3d94edce7574979659d13939e111868ed8279e98ea5ee0f7928",
+    "EPRITestCircuits/ckt5/Transformers_ckt5.dss": "f4a0d2c6c2630de37db767d4f0fe7bfd769e1253274b552466bdf53607fadc7d",
+    "EPRITestCircuits/ckt5/WireData_ckt5.dss": "5a49e0e80cb1253cf47d6e01d6b328a93a3e3d593b0f8642b968d04070442142",
+    "EPRITestCircuits/ckt5/XFR_Loads_ckt5.dss": "f4de7a03ac21dc1d498aad3b828d59cbf940669ab0f3bd7e0675f275aa7e0df5"
+  },
+  "source_supplement": {
+    "alias": "EPRITestCircuits/ckt5/Master.dss",
+    "copied_from": "EPRITestCircuits/ckt5/Master_ckt5.dss",
+    "sha256": "db5702950f036250cc00a9b6ad1ae7af3c05b6b1a2568747375af134be3f2bf5",
+    "policy": "官方入口字节不改，补充同目录已有官方主文件别名；原归档本身仍缺该资产。"
+  },
+  "binary_sha256": "c1cfe9053799a03f883a866c3d0789e5abb12ae0725f4ae8d8f5f05f9b9d508b",
+  "manifest_sha256": "fa716c5dfa13f55a09ad13b087b1312a5b563d53f8071c689c95da43a7a31abf",
+  "files": [
+    {
+      "path": "dss/EPRITestCircuits/ckt5/Buscoords_ckt5.dss",
+      "role": "data-asset",
+      "sha256": "efb1330719f7048fdd5de53a4a4908f5869759a53e2eb9b05c115ececbbde89d"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/Capacitors_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "bbc3ec04fa4c292f2198fa4e61a06625d04755307624925aab3011187aa80e55"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/Generators_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "9024f36ee01deadcde965038e4c275c0f61a8f9a9f4e2f5e20e0dc43ae0a94c6"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/LineCodes_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "27e26f60a4b22f4557424f601b94a81a1971496622519d65c66611139af082e3"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/LineGeometry_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "e69e0db6af0acc2314a45b68c025e416c4db6c0f65debf0acc28d28593f11726"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/Lines_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "c84a1af20854d1f2c7defd09baddb62fcde68a2a9476513654719f84dc7027d8"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/Loads_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "3bd21b205acf26213a97dc612c219024128e2f4c5b92f1940ba1f399d1839159"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/Loadshapes_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "ae32c21dc5659b8336e0efb1805e07179bda66f185929e699f9701102f0be387"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/Master.dss",
+      "role": "dss-source",
+      "sha256": "db5702950f036250cc00a9b6ad1ae7af3c05b6b1a2568747375af134be3f2bf5"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/Regulators_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "cca5076e5b6a072b518f7af5e6f4b357a3e91a9daebcc0904e356427682b1423"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/RunVplot_ckt5.dss",
+      "role": "dss-entry",
+      "sha256": "f856d4507dc2e3d94edce7574979659d13939e111868ed8279e98ea5ee0f7928"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/Transformers_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "f4a0d2c6c2630de37db767d4f0fe7bfd769e1253274b552466bdf53607fadc7d"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/WireData_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "5a49e0e80cb1253cf47d6e01d6b328a93a3e3d593b0f8642b968d04070442142"
+    },
+    {
+      "path": "dss/EPRITestCircuits/ckt5/XFR_Loads_ckt5.dss",
+      "role": "dss-source",
+      "sha256": "f4de7a03ac21dc1d498aad3b828d59cbf940669ab0f3bd7e0675f275aa7e0df5"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "ba84621e947a381438c1f55128f13437bcdec44eb65530c17b7fa6705323d3a8"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    },
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ],
+  "logs": [
+    {
+      "label": "original-missing-master",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--dss-to-rss",
+        "--check",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/Distrib",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/Distrib/EPRITestCircuits/ckt5/RunVplot_ckt5.dss"
+      ],
+      "exit_code": 1,
+      "elapsed_s": 0.004795242042746395,
+      "log": "original-missing-master.log",
+      "log_sha256": "935f1a47c5ca83b088a59010257d24287bdd797d531511021e05920f02496bfe",
+      "full_log": "DSS dependency tree could not be resolved\n- [PSA.DSS.EXECUTION.INCLUDE_LOAD_FAILED] /tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/Distrib/EPRITestCircuits/ckt5/RunVplot_ckt5.dss:4: compile Master.dss: READ.IO.OPEN: cannot open referenced file `EPRITestCircuits/ckt5/Master.dss`\n\n"
+    },
+    {
+      "label": "native-reproduction",
+      "command": [
+        "/tmp/psa-bundle-parity-20261209/venv/bin/python",
+        "/home/dongshufeng/IdeaProjects/eig-rs/psa/tests/bmopf/opendss_inputs/runvplot_ckt5/generate_reference.py",
+        "--output",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/native-reproduced"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.3037688779877499,
+      "log": "native-reproduction.log",
+      "log_sha256": "f5d4a5dcdf6d91b91a4e05591b51b8472dc9cb549e1827cdd7d2174d859c94f5",
+      "full_log": "{\"nodes\": 3437, \"outputs\": 5, \"supplement_sha256\": \"db5702950f036250cc00a9b6ad1ae7af3c05b6b1a2568747375af134be3f2bf5\"}\n"
+    },
+    {
+      "label": "strict-check",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--dss-to-rss",
+        "--check",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/Distrib",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/Distrib/EPRITestCircuits/ckt5/RunVplot_ckt5.dss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.5187925000209361,
+      "log": "strict-check.log",
+      "log_sha256": "25b04e66c05dfe314c524057730bfaa5cd701795b57a9ef7bdee61eb636f4f7c",
+      "full_log": "validated 4614 DSS statements as ExecutionPlan with 1 solve epoch(s), circuit_bootstrap=true\nwarning [PSA.DSS.LINECODE.RELIABILITY_RETAINED] LineCode.UG_1/0AL.faultrate: property is electrically inert for this import profile and remains available to the dedicated RelCalc importer\nwarning [PSA.DSS.LINECODE.RELIABILITY_RETAINED] LineCode.UG_1/0AL.pctperm: property is electrically inert for this import profile and remains available to the dedicated RelCalc importer\nwarning [PSA.DSS.LINECODE.RELIABILITY_RETAINED] LineCode.UG_1/0AL.repair: property is electrically inert for this import profile and remains available to the dedicated RelCalc importer\nwarning [PSA.DSS.LINECODE.RELIABILITY_RETAINED] LineCode.BUSBAR.faultrate: property is electrically inert for this import profile and remains available to the dedicated RelCalc importer\nwarning [PSA.DSS.LINECODE.RELIABILITY_RETAINED] LineCode.BUSBAR.pctperm: property is electrically inert for this import profile and remains available to the dedicated RelCalc importer\nwarning [PSA.DSS.LINECODE.RELIABILITY_RETAINED] LineCode.BUSBAR.repair: property is electrically inert for this import profile and remains available to the dedicated RelCalc importer\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.UG_1/0AL is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.BUSBAR is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.defaultSecondary is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: 2 `energymeter` object(s) are outside the static circuit profile (schedules, calculation instructions, and output requests are not interpreted); retained for exact same format writing\nwarning [READ.DSS.RETAINED_SOURCE_ONLY] source: 3 `loadshape` object(s): static Load UseActual assignments are resolved when referenced; time-varying simulation remains source-only\nwarning [READINESS.SOURCE.DEFAULTED] capacitor.MDV201_DA_8_153_ABC74433-1: source defaults supplied phases\nwarning [READINESS.SOURCE.DEFAULTED] capacitor.MDV201_HN_2_116_ABC28285-1: source defaults supplied phases\nwarning [READINESS.SOURCE.DEFAULTED] capacitor.MDV201_HN_2_345_ABC8081-1: source defaults supplied phases\nwarning [READINESS.SOURCE.DEFAULTED] capacitor.MDV201_HN_2_818_ABC63707-1: source defaults supplied phases\nwarning [READINESS.SOURCE.DEFAULTED] reactor.MDV_SUB_1_HSB: source defaults supplied phases\nwarning [READINESS.SOURCE.DEFAULTED] vsource.source: source defaults supplied phases, basekv, angle, bus1\nwarning [PSA.DSS.TRANSFORMER.METADATA_RETAINED] Transformer.MDV_SUB_1.sub: substation classification is retained as non-electrical transformer metadata\nwarning [PSA.DSS.TRANSFORMER.METADATA_RETAINED] Transformer.MDV_SUB_1.subname: substation name is retained as non-electrical transformer metadata\nwarning [PSA.DSS.ENERGY_METER.AUTO_ZONE_APPROXIMATION] EnergyMeter.ZoneList: automatic EnergyMeter zones on a meshed branch graph use PSA's deterministic reachable-component boundary; electrical results are unchanged, but meter-zone registers are not claimed OpenDSS-equivalent\nwarning [PSA.DSS.EXECUTION.SIDE_EFFECT_IGNORED] buscoords: EPRITestCircuits/ckt5/Master.dss:24 is preserved as source metadata but does not change the electrical execution result\n"
+    },
+    {
+      "label": "bundle-build",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--dss-to-rss",
+        "--mode",
+        "bundle",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/Distrib",
+        "--output",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/RunVplot_ckt5.rssbundle",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/Distrib/EPRITestCircuits/ckt5/RunVplot_ckt5.dss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.7896160180098377,
+      "log": "bundle-build.log",
+      "log_sha256": "5aad9460430f0f36b77f5accfd68e1a4efcc6f6f26afca9eac8d9a52d6746cf0",
+      "full_log": "generated portable RSS bundle /tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/RunVplot_ckt5.rssbundle\n"
+    },
+    {
+      "label": "original",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--df",
+        "--result-dir",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/original",
+        "--output-format",
+        "parquet",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/RunVplot_ckt5.rssbundle"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.46467800898244604,
+      "log": "original.log",
+      "log_sha256": "ee127567ef6e053c3a184cda0f46d0e27eb2b5a7e28a0064dd534bef52b3ef49",
+      "full_log": "Run RSS bundle successfully\nresult voltage:\nshape: (3473, 11)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+    },
+    {
+      "label": "relocated",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--df",
+        "--result-dir",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/relocated",
+        "--output-format",
+        "parquet",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/standalone/renamed_case.rssbundle"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.45285409200005233,
+      "log": "relocated.log",
+      "log_sha256": "ee127567ef6e053c3a184cda0f46d0e27eb2b5a7e28a0064dd534bef52b3ef49",
+      "full_log": "Run RSS bundle successfully\nresult voltage:\nshape: (3473, 11)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+    },
+    {
+      "label": "parquet-readback",
+      "command": [
+        "/tmp/psa-priority-bundle-followup-20261210/final-tensoreval",
+        "--df",
+        "--input",
+        "recorded=/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/original/voltage.parquet",
+        "--result-dir",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/readback",
+        "--output-format",
+        "csv",
+        "/tmp/psa-priority-bundle-followup-20261210/runvplot-final-engine/readback.rss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.006820320035330951,
+      "log": "parquet-readback.log",
+      "log_sha256": "8d13e1e6e5c3466364266d702b3d693f64fd2d74744ebe8853f02d83b75c7443",
+      "full_log": "Run expr_df successfully\nresult voltage:\nshape: (3473, 5)\nto see more, compile with the 'fmt' or 'fmt_no_tty' feature\n"
+    }
+  ],
+  "native_metadata_sha256": "027e1bce627ad72a8f11fbad3d348b182e6e70883174fbcad28d6aa892d31434",
+  "native_reproduction_byte_identical": true,
+  "original_archive_check_passed": false,
+  "supplemented_input_check_passed": true,
+  "parquet_byte_identical": true,
+  "parquet_sha256": {
+    "voltage.parquet": "bba7cf900052e2f0b2c779949cb6be9493e4bad4010047750fafc6df3dbfb9aa"
+  },
+  "voltage_comparison": {
+    "native_nodes": 3437,
+    "result_rows": 3473,
+    "extra_zero_nodes": 36,
+    "max_relative_error": 3.717422217739541e-06,
+    "rms_relative_error": 1.5821324694607728e-06,
+    "max_absolute_error_v": 0.018828476773088562,
+    "worst_node": "x_15008_1.2",
+    "tolerance": 0.001
+  },
+  "consumer": "runvplot_reference::official_runvplot_with_documented_master_alias_matches_native",
+  "meter_scope": "核对两个计量定义；未采样Snapshot不声明积分寄存器、区域认领或容量等价。",
+  "publishes_catalog": true,
+  "engine_sources": {
+    "psa/src/dsa/parse/dss_import/execution/season.rs": "552b4b02d8086787e2245184955b44fbb973649ae6d46d07b46fb91aa635f201",
+    "psa/src/dsa/parse/dss_import/execution/profile.rs": "27d6043b3a77545d55af18f224171d3659222dcca8a0b1179dcdad5681cfb90e",
+    "psa/src/dsa/parse/dss_import/execution/schedule.rs": "730843022f1fe702b61dba14b0bc98baabee7f180ee9ccf07b0f743f81888c0d",
+    "psa/src/dsa/parse/dss_import/execution/mod.rs": "0d397b139aa0339ee4e40542b9c694dc57508554698bd033f3be0c3ec90812f9"
+  },
+  "features": "tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy",
+  "no_default_features": true,
+  "catalog_counts": {
+    "converted": 214,
+    "unsupported": 58,
+    "not_standalone_entry": 576
+  },
+  "consumer_verification": {
+    "exit_code": 0,
+    "log_sha256": "d156289e906633654728874ce00caa722389e88304666a9f699c37d2259c29bb",
+    "log": "final-rust-regressions.log",
+    "algorithms": [
+      "normal",
+      "newton"
+    ]
+  },
+  "publication_gate_sha256": "81e2b863b2e1e1b6c55a113ae03b9b43677164d1328494f8d64b35e4add3e492",
+  "regenerated_bundle_byte_identical": true
+}

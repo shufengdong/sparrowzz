@@ -94,12 +94,17 @@ HELICS 的 Markdown 是生成文档，修改时还须同步
 
 ## 已验证案例
 
-截至2026-12-10，官方源树发布清单为209个 bundle、63个未支持独立入口及576个模型片段，
-全目录运行时投影审计为209启用、0禁用。最新七例固定完整Newton和精确线路模型，均通过
+截至2026-12-10，官方源树发布清单为214个 bundle、58个未支持独立入口及576个模型片段，
+全目录运行时投影审计为214启用、0禁用。最新十二例固定完整Newton和精确线路模型，均通过
 独立原生数值及改名搬移验证；详细数量、边界和哈希见[发布清单](../rssbundle/README.md)。
 
 | 案例 | 分析 | 主要输出 | 验证 |
 |---|---|---|---|
+| [SeasonTarget基础](../rssbundle/season_base_publication_evidence.md) | 原始单步Snapshot，保留季节源设置 | 41行 `bus_phase` | 双算法exact、源V/I/PQ/损耗/3tap；年度共同队列未闭合，未发布 |
+| [RunVplot](../rssbundle/runvplot_ckt5_publication_evidence.md) | 补官方同字节主文件别名的Snapshot | 3473行 `bus_phase` | 3437原生节点、36零节点、源/损耗/4电容；搬移一致 |
+| [DOC 2_2](../rssbundle/doc_2_2_publication_evidence.md) | 相间故障与DOC／过流保护原始两阶段 | 最终1170行 `bus_phase` | 35个实际开断及执行时刻、77计量器完整原生门禁；改名搬移一致 |
+| [DOC 2_1](../rssbundle/doc_2_1_publication_evidence.md) | 馈线退出原始两阶段Snapshot | 最终1170行 `bus_phase` | 9个实际DOC开断、77计量器和公开端口完整原生门禁；改名搬移一致 |
+| [DOC 1_2](../rssbundle/doc_1_2_publication_evidence.md) | S203故障原始两阶段Snapshot | 最终1170行 `bus_phase` | Normal／Newton完整保护与计量门禁；改名搬移一致；后续2_1的已验证开断边界见上一行 |
 | [DOC 1_1](../rssbundle/doc_1_1_publication_evidence.md) | 原始两阶段Snapshot | 最终1170行 `bus_phase` | 两阶段全节点、68保护/77计量、完整区域和231边界相V/I/PQ；改名搬移一致 |
 | [ExpControl](../rssbundle/expcontrol_publication_evidence.md) | 原始五段Daily／Static | 最后阶段5个节点 | 独立消费者逐时点V/I/PQ、25最终节点和五段源／损耗；原位／改名搬移一致 |
 | [Civanlar](../rssbundle/civanlar_snapshot_publication_evidence.md) | 显式调用方Snapshot | 51行 `bus_phase` | 114线路相端口、源／损耗、16控制；裸Solve与显式模式反例分别验证 |
@@ -140,3 +145,12 @@ tensoreval --result-dir /tmp/dynamic-results \
 状态估计还需要选择包含 Native 稀疏后端（MUMPS 或 MKL）的发布版本。
 通用 `ds_pf` 的 21 参数、`ds_qsts` 的 33/34 参数、Normal 默认值、固定门面的参数忽略及 execution/sequence 的算法选择
 见[DSA 函数参考](dsa_function_reference.md#3-静态潮流)。谐波整网案例应使用发布版二进制。
+
+2026-12-10已完成剩余60项官方入口复扫，发布保持212；6项值得优先验证已有运行时／调用环境方向，
+其余按编排／模型、会话片段、缺资产和原生参考分类。逐项依据与后续顺序见[扫描报告](../rssbundle/remaining60_scan_20261210.md)。
+
+2026-12-10按扫描顺序接入RunVplot，当前213个bundle；本例补充官方同字节主文件别名，原归档仍缺该资产。
+数值、控制与搬移范围见[发布证据](../rssbundle/runvplot_ckt5_publication_evidence.md)。60项扫描保留接入前历史口径。
+
+2026-12-10继续接入SeasonTarget基础Snapshot，当前214个bundle；保留全局季节设置，仅无StorageController／EnergyMeter单步Snapshot。
+年度控制队列轨迹尚不等价，未发布；完整边界见[基础发布与年度停止](../rssbundle/season_base_publication_evidence.md)。

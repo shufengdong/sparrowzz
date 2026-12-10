@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 209 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入 DOC 1_1 原始两阶段 |
-| 当前尚未发布的独立入口 | 63 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
+| 已转换并发布 bundle | 214 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入 SeasonTarget基础Snapshot |
+| 当前尚未发布的独立入口 | 58 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-209 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+214 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解器固定在 `inputs/para.parquet` 的 `solver=radial|newton`，调用方只有显式提供新的 `para`
 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,11 @@
 单 study `.rssbundle` 使用 schema v2，NEV
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 209 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。2026-12-10 使用最新代码重建 Release 测试程序，
-完整运行时投影审计确认 `enabled=209, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 214 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=214, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 209 个发布入口；
-其余 63 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 214 个发布入口；
+其余 58 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
 
 2026-12-09 新增未修改的 `Examples/CIM/IEEE13_CDPSM.dss`，固定 Newton 与精确线路模型。
@@ -1759,3 +1758,65 @@ Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬�
 实际产物最终1170节点最大归一化复电压误差约1.12e-6。原生Snapshot未采样，不声明计量积分、
 容量、EEN/UE、67寄存器映射或详细EventLog文本一致；新区域策略拒绝Take／Save／自动采样和负荷调整。
 只提升1_1；1_2、2_1、2_2仍需独立验证。见[发布证据](doc_1_1_publication_evidence.md)。
+
+## 2026-12-10 DOC 1_2接入与自动停止边界
+
+原样新增 `Examples/DOCTechNote/1_2.dss`，当前210个发布入口、62个未支持独立入口、576个片段。
+保留S203单相接地故障、68个Relay、77个EnergyMeter，复用现有模型与40表执行门面；
+Normal／Newton两阶段完整原生门禁通过，冻结Newton／exact。原位／改名搬移实际Parquet一致，
+最终1170节点最大归一化复电压误差4.42e-6。见[1_2发布证据](doc_1_2_publication_evidence.md)。
+下一项2_1原始省略Open端子仍拒绝；显式端子2诊断副本在保护后的计量阶段失败，原生9个计量边界断开。
+这要求扩展活动端子及开断计量区域合同，已按用户要求停止自动接入；2_2未提升。
+
+## 2026-12-10 DOC 2_1原始馈线退出接入
+
+原样新增 `Examples/DOCTechNote/2_1.dss`，当前211个发布入口、61个未支持独立入口、576个片段。
+保留缺省端子Open、68保护器和77计量器；有界跟踪Line活动端子，在本例下放端子2，原始源和公开事件不改。
+无故障、本地DOC保护的被动矩阵Snapshot在开断后继续求解，9个实际动作及终态与原生一致；
+开断计量边界仍保留自身并按声明顺序认领另一侧区域，公开端口电压从原母线读取。
+Normal／Newton完整原生门禁通过，发布冻结Newton／exact；原位／改名搬移实际Parquet一致，
+最终1170节点最大归一化复电压误差1.35e-5。见[2_1发布证据](doc_2_1_publication_evidence.md)。
+复用现有模型与40表门面，不替换powerio依赖。2_2未提升；未采样、Take／Save等限制保持。
+
+## 2026-12-10 DOC 2_2原始相间故障接入
+
+原样新增 `Examples/DOCTechNote/2_2.dss`，当前212个发布入口、60个未支持独立入口、576个片段。
+保留p105相间故障、76保护器和77计量器，35个DOC／过流开断目标、端子与0／0.1秒执行时刻逐个通过原生门禁。
+DSS故障引用按大小写不敏感绑定实际网络ID；被动矩阵Event Snapshot仅对单个从0投入、无退出的永久同母线LL故障，
+以及本地全端子单次DOC／确定时限过流保护开放分闸后重算，复杂控制或其他故障组合保持既有路径。
+Normal／Newton显式exact、固定1e-3门限通过；发布冻结Newton／exact，真实Parquet与独立改名搬移一致。
+最终故障仍启用但已隔离，电流为零；未采样计量的积分、Take／Save等限制保留。
+见[2_2发布证据](doc_2_2_publication_evidence.md)。没有新增电气模型、替换依赖或增加门面字段。
+
+## 2026-12-10 Transmission后续候选复核
+
+Master／Run_IEEE30仍未提升；原样事件顺序、规范路径后的Actor编排与原生收敛参考尚未闭合。
+旧Model 3首诊断已在清单更正，发布数量保持212，未增加正式参考或数值通过记录。
+详见[Transmission复核证据](transmission_recheck_evidence.md)。
+
+## 2026-12-10 剩余60项全量复扫
+
+原样120次探针完成：6项仅linked转换成功且全部缺Circuit bootstrap，严格Newton检查0通过，0超时。
+逐项归类为6项优先验证、29项编排／器件／动态专项、20项会话依赖／辅助／模板、2项缺外部资产、3项原生参考／求解合同阻断。
+专项不等于均需大改，优先项也尚未完成数值验收。建议先验证RunVplot的缺失主文件别名，再做SeasonTarget基础及年度映射；
+Celso模型调用合同和两项Storage InvControl扩展随后评估。发布仍212／60／576，未改清单状态或批量覆盖历史诊断。
+见[全量报告与60项表](remaining60_scan_20261210.md)、[CSV](remaining60_scan_20261210.csv)及[完整机器证据](remaining60_scan_20261210.json)。
+
+## 2026-12-10 RunVplot补充主文件别名接入
+
+新增`EPRITestCircuits/ckt5/RunVplot_ckt5.dss`，当前213／59／576。上游原归档缺Master.dss，
+本例显式补同目录官方Master_ckt5.dss的同字节别名；官方入口和其他资产字节保留，不增加通用缺文件回退。
+Normal／Newton显式exact、固定1e-3，3437原生节点、电源逐相V/I/PQ、损耗、4电容及2计量定义通过；36额外节点严格为零。
+原位与改名搬移Parquet逐字节一致，实际产物最大归一化电压误差3.72e-6。未采样Snapshot不声明计量积分／区域／容量等价。
+见[发布证据](runvplot_ckt5_publication_evidence.md)。前面的60项扫描是接入前历史快照，不改写其原始结果。
+
+## 2026-12-10 SeasonTarget基础接入与年度停止
+
+原样新增`Examples/StoCtrl_SeasonTarget/IEEE13NodecktMOD.dss`，当前214／58／576；
+保留全局季节设置和XYCurve，仅在无StorageController／EnergyMeter的单步Snapshot有界准入，原生季节过载CSV不生成。
+Normal／Newton exact固定1e-3，41节点、源V/I/PQ、损耗及3tap通过，实际Parquet搬移一致，最大归一化电压误差7.90e-5。
+年度临时候选虽然约12秒执行完成，完整轨迹未过门禁；原生储能即时动作会重采样取消Reg2，PSA当前先完成调压。
+需跨控制器共同队列专项改造，已按此前停止条件结束自动接入；年度下放撤回，后续Celso／InvControl未继续。
+见[正式基础证据与停止依据](season_base_publication_evidence.md)。
+
+本轮最终验证：664项相关Rust回归、43项更新后正式参考清单、98项目录Python测试与214启用／0禁用运行时投影通过；完整性零诊断。

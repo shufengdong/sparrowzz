@@ -1,0 +1,87 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/DOCTechNote/1_2.dss",
+    "root": "dss",
+    "tree_sha256": "a235224d48c53d23181cf19df1ead76178056415774fbced6ccc92b680884c7a"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_execution",
+    "projector": "project_dss_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/DOCTechNote/1_2.dss",
+      "role": "dss-entry",
+      "sha256": "0c1bc565f59be9a4204bf915e32c5340dcb658b1523c68e553b0e1cbcddd2c54"
+    },
+    {
+      "path": "dss/Examples/DOCTechNote/ExamplesMaster.dss",
+      "role": "dss-source",
+      "sha256": "110f54d50c3c006a6983fac5d590b1130ba9f6f48a889e603f1300d654300b0d"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/Master.dss",
+      "role": "dss-source",
+      "sha256": "70dd39e1581d4c0cabd644cb2b16abaca34c1d01f93d71f2569e56038f5d12be"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/buscoords.dat",
+      "role": "data-asset",
+      "sha256": "95f2f0912613ec4c431966adf4fbcd10072752a13af2799316808d6d76837b1a"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/energy_meters.dss",
+      "role": "dss-source",
+      "sha256": "355c6a217813a146374e19a4d2ee039e496bf66d54505689339dc3a062b8f5ce"
+    },
+    {
+      "path": "dss/IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss",
+      "role": "dss-source",
+      "sha256": "f9acbf2a6c368d67b8019bd9c9bc2281c52504064aeab288d8e75e063abbdf62"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "8ac7057ef347d89ea76b00215fea9f9ff12036c9ac305cba7c8395b43c03f331"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "scope": "Examples/ADiakoptics/TnDSystem/Transmission",
+  "binary_sha256": "10fb609201a408ab2f541972a70d24a9665c1141c3856f077c67e04bd3ba07d3",
+  "probe_sha256": "d100eb5462934f5b0053a9743f5153610f2df7b03dbc619f4fd1ab996ba59e3b",
+  "original_sources_unchanged": true,
+  "source_sha256": {
+    "Transformers.DSS": "2f526e15ac13c8543f9ad6f3c53f6d38e0d901e370ec84a3cb6ce273df05b2ec",
+    "Run_IEEE30.DSS": "bf36b1ac84ebd0ca6e3c3cd904c932e7ee6dadaff1254bd7dd14c8f271292903",
+    "OneLineDiagram.tif": "cbd629247d5876263ab6d33f447468249e577920d100878ee60cecb892ba4df5",
+    "Master.dss": "b68e30a8aa1168ca5824f4cbfc7ed0934182eafb6fa192c4f9722c719ef00fe3",
+    "Loads.DSS": "ce4edc6417ade8dfad3fa7a23a20b798ae081901b9f26e199052e8325796edaf",
+    "Lines.DSS": "01035f06fee6f1ff78493a8c383f025997b111eea7ff4bddeb6f284db5f6f7fb",
+    "IEEE_30_VLN_Node.Txt": "6a26038c74f701ffbf6120d448caa0c8e6e75fcf8c54c4f87dc0287bbc0d02ed",
+    "IEEE_30_Mon_tvolt_1.csv": "90f27b1e59b86b6b60f047a479fc4b524ed97b0fb6e741cdca11388530d3f310",
+    "IEEE_30_Mon_tpower_1.csv": "ef2d467844e25b27afb30504fba14a2ff73c4c5fdd10d4723862bccbcd8f68a4",
+    "IEEE_30_Mon_test_1.csv": "340c75f1dc00d991458494f3943e9aa436c10fa09866dc257fdc02ed49ed037d",
+    "Generators.DSS": "9a7c590c4c4d8f0790eafbd0352a3417bcb3d2460e845c726b467ae5eb03470f",
+    "Capacitors.DSS": "7c975e94620637a0a45fabb9004c67be41119707b32c3aa9f67f583fc6b182a0",
+    "Torn_Circuit/WireData.DSS": "31881acad1aa91797dea16ef7120b50d9567572f4594add19c26abad40c3d0e1",
+    "Torn_Circuit/Vsource.dss": "91baac209b2cce0182cbeb519e9a1779147dfc717df2987977bf43db3c5231d3",
+    "Torn_Circuit/Transformer.DSS": "9c0913998081880dbec38096dbfb439e64e6c1bf4a991fecd924df375fe0b61d",
+    "Torn_Circuit/TCC_Curve.DSS": "024272ff7719449655d6b87326c498f51bcc07a9565fcddc894cb3435c9c9fa3",
+    "Torn_Circuit/Spectrum.DSS": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766",
+    "Torn_Circuit/Monitor.DSS": "56d9c63415e20656ff6654b53fc93fa34733aa1d3008c4e40bcb9fe1c2d74552",
+    "Torn_Circuit/Master_Interconnected.dss": "ce961f9956cd1116a4ba4a623a41d03fa0f4095364dc65ff931c083260ed0a5c",
+    "Torn_Circuit/Master.DSS": "f3949f4388ecb655912c8885900b88e6c614c8168b5ef7232d4ddf7d6f3ad77a",
+    "Torn_Circuit/LoadShape.DSS": "aec2cf0d30980fc8ca3261de933ab87cb7231e0b036c51959129fd97a738a055",
+    "Torn_Circuit/Load.DSS": "989985d657a90ff0ede0ddc7bea4842b3236f5dda92d7f499fec1ea0a1ffdb7e",
+    "Torn_Circuit/LineGeometry.DSS": "1cb40985b77d415f51053f47923da85e79892150af913bffe62f0bf725a0c0dc",
+    "Torn_Circuit/LineCode.DSS": "7ae28a47ed3e0487c1cf12e5479361a1cb61ac03679a2e1bac1e8ff671404b99",
+    "Torn_Circuit/Line.DSS": "b756340e1d76c0a7ff69c79634f2438b689bccf398408a72acc4b7c22a5c638c",
+    "Torn_Circuit/GrowthShape.DSS": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec",
+    "Torn_Circuit/Generator.DSS": "9408c9c19d805f5f5de38c4f43b9320342da995454cb54487dfc89a609021678",
+    "Torn_Circuit/GISCoords.dss": "7307ca80b15472ac7bb8c8339261e05eaea3f50a5380d74b7ce3c2784f9fc16a",
+    "Torn_Circuit/EnergyMeter.DSS": "fec0426639a420faef780aa0536a7acdb2b462192e563528ce712d89102a85a1",
+    "Torn_Circuit/Capacitor.DSS": "65989dcae41f3955504befbe5e50ea74ae4180d2c71b250dcfe03403c997fc29",
+    "Torn_Circuit/BusVoltageBases.DSS": "fe4b0fa38f673c31d05d0b42f3d87c68ea000889c29dfc86980755b4f49adb3c",
+    "Torn_Circuit/BusCoords.dss": "51b5734a137b336132db0b1473d377c187e65aab370cfd4f9baf7d13c17af4e7",
+    "Results/ieee_30_Mon_tvolt_1_AD.csv": "0d8a8a86ece8caafaa84762a3859834fd20bacb7205570c335bc09bab8d0c10d",
+    "Results/ieee_30_Mon_tpower_1_AD.csv": "f2c7910ec0c9f56d1cd780040f64a3b16927975dedb0b6be544296ae44cd9c9a",
+    "Results/ieee_30_Mon_test_1_AD.csv": "26bd4f4573123ee7b8eca8991f8f1637d05c1935d86d17891d8a94ff1018ad95",
+    "Results/VoltageError-Xmission.xlsx": "5fb2a2fa6208317d06a31f6ddcbd1a4eec0528b3d7808a166ad7811c704cda92",
+    "Results/PowerFlowError.xlsx": "42100368a05271b6dd3550f16e3aef0def0d76fcff01f0ceb00c5a200c930e59",
+    "Results/IEEE_30_Mon_tvolt_1.csv": "90f27b1e59b86b6b60f047a479fc4b524ed97b0fb6e741cdca11388530d3f310",
+    "Results/IEEE_30_Mon_tpower_1.csv": "ef2d467844e25b27afb30504fba14a2ff73c4c5fdd10d4723862bccbcd8f68a4",
+    "Results/IEEE_30_Mon_test_1.csv": "340c75f1dc00d991458494f3943e9aa436c10fa09866dc257fdc02ed49ed037d",
+    "Distribution/ckt5_Mon_test_1_Src2.csv": "478a5e3485e07265f8023733cd722e4b53ee3cd1d93cd677af81acdb9ce3de40",
+    "Distribution/ckt5_Mon_test_1_Src1.csv": "a72adaf8007e2818c10531e5eba9bb91e2c360cb8e958a2960de7fe41018905d",
+    "Distribution/ckt5_Mon_test_1.csv": "a72adaf8007e2818c10531e5eba9bb91e2c360cb8e958a2960de7fe41018905d",
+    "Distribution/ckt5_EXP_YVoltages.CSV": "c2e4bdd931a8581de81419cc69cc822ffb32a51a1bb6c5b0d578a3c5732125db",
+    "Distribution/ckt5_EXP_YNodeList.CSV": "d9af12f192ce5255fcceeaeed53dcc19fc8db32f5ad2e6a7d56a85383e4843ca",
+    "Distribution/ckt5_EXP_YCurrents.CSV": "6ce8e9a3d9604a26e6f21e12e2f886387755833963c461240595959e0be26b76",
+    "Distribution/ckt5_.graph.part.4": "260cbea984b081799d81ff160076e9a74f7925ac82bcd04a10be5a15bdf81aed",
+    "Distribution/ckt5_.graph.part.2": "80dac9433345db1fa29caf51b6076be9bbbd2c979d09c8419f1830cbe24bde1e",
+    "Distribution/ckt5_.graph": "00311cad41f8409fe10bf5f07d35bd3ecaac1e911730e005ad135e414495d691",
+    "Distribution/WireData.DSS": "31881acad1aa91797dea16ef7120b50d9567572f4594add19c26abad40c3d0e1",
+    "Distribution/Vsource.dss": "46870936ff0e54b241ef24292d79ccbb6cc48929090b6dbd73e95871c11014b3",
+    "Distribution/Transformer.DSS": "879c70c9b3a3706df6204c39108ab6825a93ca6f2381fe8be672353aab42bd63",
+    "Distribution/TCC_Curve.DSS": "024272ff7719449655d6b87326c498f51bcc07a9565fcddc894cb3435c9c9fa3",
+    "Distribution/Spectrum.DSS": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766",
+    "Distribution/Reactor.DSS": "1a900d1cf36ccb24fa4b02e2a74183cd7e9ce523411cd0c576f5bf9ae78115ce",
+    "Distribution/Master.DSS": "1d14f2303a130449a16dd0ff72947eef038d8acd6a1baa32f04425ba6a05833f",
+    "Distribution/LoadShape.DSS": "aec2cf0d30980fc8ca3261de933ab87cb7231e0b036c51959129fd97a738a055",
+    "Distribution/LineGeometry.DSS": "1cb40985b77d415f51053f47923da85e79892150af913bffe62f0bf725a0c0dc",
+    "Distribution/LineCode.DSS": "7ae28a47ed3e0487c1cf12e5479361a1cb61ac03679a2e1bac1e8ff671404b99",
+    "Distribution/GrowthShape.DSS": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec",
+    "Distribution/EnergyMeter.DSS": "5ba4a91cfa443a03c8a11ee601aa522fc61e69861a35e20a8f00b339d9a950bd",
+    "Distribution/EPRI_Ckt_5-G.Dsp": "7d382ea78389e67c5dfd222f6de4f28a9574ee09bdec0a2822fc5646c4de4ef3",
+    "Distribution/BusVoltageBases.DSS": "fe4b0fa38f673c31d05d0b42f3d87c68ea000889c29dfc86980755b4f49adb3c",
+    "Distribution/BusCoords.dss": "0d4b19b21f75aa0384460a6b9cb9cc6c6477d15a287b205e53bfeea768fc296c",
+    "Distribution/sub/Transformers.dss": "e14612fdec0b5cb5f09f6ee6a90ed044ef1e66e06bf0c77cc91d9e01a02b08e5",
+    "Distribution/sub/Loads.dss": "b75706dd24dd37454502e229a164752c4bfcff095403b850f5b6be316c6c1b9b",
+    "Distribution/sub/Capacitors.dss": "09962e288cf3a250281b9263bb6af853d0c7603647aec5d706bc0e42c068ec28",
+    "Distribution/sub/Branches.dss": "1d0396d307c8ff100ef019581ad580f0966d108749ccdba0a806b6ea7f37e195",
+    "Torn_Circuit/zone_2/master.dss": "70279bb8efa7cc18df5d4b2f51c720dfe5e81462310311d0b762994e38eedaab",
+    "Torn_Circuit/zone_2/WireData.DSS": "31881acad1aa91797dea16ef7120b50d9567572f4594add19c26abad40c3d0e1",
+    "Torn_Circuit/zone_2/Vsource.dss": "3b0d986971ac05f6ef8e83724c450b52d62a3e0b62413bb65c642267859ead18",
+    "Torn_Circuit/zone_2/Transformers.dss": "c0bbed3eeb6f4f97187a23856c01307d47314d2fa641c5a135ad22a2ef01a194",
+    "Torn_Circuit/zone_2/TCC_Curve.DSS": "024272ff7719449655d6b87326c498f51bcc07a9565fcddc894cb3435c9c9fa3",
+    "Torn_Circuit/zone_2/Spectrum.DSS": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766",
+    "Torn_Circuit/zone_2/Loads.dss": "ca5a5aecaf60946042b9a41742a2f3a2c7c0c176ce7a12aeeb1e6d93eda80a1d",
+    "Torn_Circuit/zone_2/LoadShape.DSS": "aec2cf0d30980fc8ca3261de933ab87cb7231e0b036c51959129fd97a738a055",
+    "Torn_Circuit/zone_2/LineGeometry.DSS": "1cb40985b77d415f51053f47923da85e79892150af913bffe62f0bf725a0c0dc",
+    "Torn_Circuit/zone_2/LineCode.DSS": "7ae28a47ed3e0487c1cf12e5479361a1cb61ac03679a2e1bac1e8ff671404b99",
+    "Torn_Circuit/zone_2/GrowthShape.DSS": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec",
+    "Torn_Circuit/zone_2/Capacitors.dss": "1205327396ae7ee46a1240e601e4048dc8456a4cbdd5df152991922e2f8a581f",
+    "Torn_Circuit/zone_2/Branches.dss": "7ed79fde9306ba72cefdcbc1557d303bd216680589e6aea97626fff061990332"
+  },
+  "path_only_changes": [
+    {
+      "file": "Distribution/Master.DSS",
+      "before": "sub\\Branches.dss",
+      "after": "sub/Branches.dss"
+    },
+    {
+      "file": "Distribution/Master.DSS",
+      "before": "sub\\Transformers.dss",
+      "after": "sub/Transformers.dss"
+    },
+    {
+      "file": "Distribution/Master.DSS",
+      "before": "sub\\Loads.dss",
+      "after": "sub/Loads.dss"
+    },
+    {
+      "file": "Distribution/Master.DSS",
+      "before": "sub\\Capacitors.dss",
+      "after": "sub/Capacitors.dss"
+    },
+    {
+      "file": "Distribution/Master.DSS",
+      "before": "BusVoltageBases.dss",
+      "after": "BusVoltageBases.DSS"
+    },
+    {
+      "file": "Distribution/Master.DSS",
+      "before": "buscoords.dss",
+      "after": "BusCoords.dss"
+    },
+    {
+      "file": "Master.dss",
+      "before": "Distribution\\master.dss",
+      "after": "Distribution/Master.DSS"
+    },
+    {
+      "file": "Run_IEEE30.DSS",
+      "before": "Master.DSS",
+      "after": "Master.dss"
+    },
+    {
+      "file": "Torn_Circuit/Master.DSS",
+      "before": "BusVoltageBases.dss",
+      "after": "BusVoltageBases.DSS"
+    },
+    {
+      "file": "Torn_Circuit/Master.DSS",
+      "before": "buscoords.dss",
+      "after": "BusCoords.dss"
+    },
+    {
+      "file": "Torn_Circuit/Master_Interconnected.dss",
+      "before": "zone_2\\Branches.dss",
+      "after": "zone_2/Branches.dss"
+    },
+    {
+      "file": "Torn_Circuit/Master_Interconnected.dss",
+      "before": "zone_2\\Transformers.dss",
+      "after": "zone_2/Transformers.dss"
+    },
+    {
+      "file": "Torn_Circuit/Master_Interconnected.dss",
+      "before": "zone_2\\Loads.dss",
+      "after": "zone_2/Loads.dss"
+    },
+    {
+      "file": "Torn_Circuit/Master_Interconnected.dss",
+      "before": "zone_2\\Capacitors.dss",
+      "after": "zone_2/Capacitors.dss"
+    },
+    {
+      "file": "Torn_Circuit/Master_Interconnected.dss",
+      "before": "BusVoltageBases.dss",
+      "after": "BusVoltageBases.DSS"
+    },
+    {
+      "file": "Torn_Circuit/Master_Interconnected.dss",
+      "before": "buscoords.dss",
+      "after": "BusCoords.dss"
+    }
+  ],
+  "runs": [
+    {
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_s": 0.20553489500889555,
+      "log": "original-Master.dss.native.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "printed_diagnostic_code_counts": {},
+      "variant": "original",
+      "entry": "Master.dss",
+      "kind": "native",
+      "native": {
+        "source_sha256": "b68e30a8aa1168ca5824f4cbfc7ed0934182eafb6fa192c4f9722c719ef00fe3",
+        "version": "0.9.4",
+        "backend": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4",
+        "algorithm_or_tolerance_override": false,
+        "execution_succeeded": false,
+        "error": "(#243) Redirect file not found: \"Distribution\\master.dss\"\n[file: \"/tmp/psa-transmission-20261210/reproduced/original/Master.dss\", line: 43]",
+        "state_error": "(#8899) Solution state is not initialized for the active circuit!"
+      },
+      "result_sha256": "2b6cbc0da4c19bdfea9454c128d83a3cc66a15e5d50db7aa8bbf51f7d631a0d7"
+    },
+    {
+      "exit_code": 1,
+      "timeout": false,
+      "elapsed_s": 0.04963385401060805,
+      "log": "original-Master.dss.check.log",
+      "log_sha256": "3725552a3a41af9737eed99f1cb9f305facc6c90b7aa7aa1cd4ae31883a9a436",
+      "printed_diagnostic_code_counts": {
+        "PSA.DSS.EXECUTION.EVENT_ORDER": 1
+      },
+      "variant": "original",
+      "entry": "Master.dss",
+      "kind": "cli"
+    },
+    {
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_s": 0.20842290099244565,
+      "log": "original-Run_IEEE30.DSS.native.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "printed_diagnostic_code_counts": {},
+      "variant": "original",
+      "entry": "Run_IEEE30.DSS",
+      "kind": "native",
+      "native": {
+        "source_sha256": "bf36b1ac84ebd0ca6e3c3cd904c932e7ee6dadaff1254bd7dd14c8f271292903",
+        "version": "0.9.4",
+        "backend": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4",
+        "algorithm_or_tolerance_override": false,
+        "execution_succeeded": false,
+        "error": "(#243) Redirect file not found: \"Master.DSS\"\n[file: \"/tmp/psa-transmission-20261210/reproduced/original/Run_IEEE30.DSS\", line: 4]",
+        "state_error": "(#8888) There is no active circuit! Create a circuit and retry."
+      },
+      "result_sha256": "c688ebd252c7086a121f4c2e904a70f5bb047e20d0010b16e00fd7b08a73fcc5"
+    },
+    {
+      "exit_code": 1,
+      "timeout": false,
+      "elapsed_s": 0.050946803006809205,
+      "log": "original-Run_IEEE30.DSS.check.log",
+      "log_sha256": "2db40c74cd5a19b4cd6ca276d4b0bc20ab47779f30653ef14023d0c05df91474",
+      "printed_diagnostic_code_counts": {
+        "PSA.DSS.EXECUTION.EVENT_ORDER": 1
+      },
+      "variant": "original",
+      "entry": "Run_IEEE30.DSS",
+      "kind": "cli"
+    },
+    {
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_s": 0.31317177100572735,
+      "log": "canonical-Master.dss.native.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "printed_diagnostic_code_counts": {},
+      "variant": "canonical",
+      "entry": "Master.dss",
+      "kind": "native",
+      "native": {
+        "source_sha256": "0b4a5cf141a53769c7ca95cc15a7c97024a11b69549f1e2181a7608066a344ca",
+        "version": "0.9.4",
+        "backend": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4",
+        "algorithm_or_tolerance_override": false,
+        "execution_succeeded": false,
+        "error": "(#7002) The actor does not exist\n[file: \"/tmp/psa-transmission-20261210/reproduced/canonical/Master.dss\", line: 50]",
+        "converged": false,
+        "nodes": 3530,
+        "iterations": 100,
+        "control_iterations": 1,
+        "time_s": 0.0,
+        "all_finite": true
+      },
+      "result_sha256": "ba634216b0049d761684bd45ef27c651315dd4d1c612ac2a305e42a5518476d0"
+    },
+    {
+      "exit_code": 1,
+      "timeout": false,
+      "elapsed_s": 0.4150232939864509,
+      "log": "canonical-Master.dss.check.log",
+      "log_sha256": "a35cd97ed9720f0d5c7dd193926ce671c19f109874d4854e74dd60b960ade300",
+      "printed_diagnostic_code_counts": {
+        "PSA.DSS.LINECODE.RELIABILITY_RETAINED": 6,
+        "READ.DSS.RETAINED_SOURCE_ONLY": 43,
+        "READINESS.SOURCE.DEFAULTED": 35,
+        "PSA.DSS.TRANSFORMER.METADATA_RETAINED": 594,
+        "PSA.DSS.SET.UNSUPPORTED": 1
+      },
+      "variant": "canonical",
+      "entry": "Master.dss",
+      "kind": "cli"
+    },
+    {
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_s": 0.3790486130164936,
+      "log": "canonical-Run_IEEE30.DSS.native.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "printed_diagnostic_code_counts": {},
+      "variant": "canonical",
+      "entry": "Run_IEEE30.DSS",
+      "kind": "native",
+      "native": {
+        "source_sha256": "3c03c1ecddfa4bd1065922e8adc6f52b1889aaa8b33a533ead42b034a11532de",
+        "version": "0.9.4",
+        "backend": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4",
+        "algorithm_or_tolerance_override": false,
+        "execution_succeeded": false,
+        "error": "(#7002) The actor does not exist\n[file: \"/tmp/psa-transmission-20261210/reproduced/canonical/Master.dss\", line: 50]\n[file: \"/tmp/psa-transmission-20261210/reproduced/canonical/Run_IEEE30.DSS\", line: 4]",
+        "converged": false,
+        "nodes": 3530,
+        "iterations": 100,
+        "control_iterations": 1,
+        "time_s": 0.0,
+        "all_finite": true
+      },
+      "result_sha256": "5e3ab12bcbc946d8da3c72a14bbc087e0e90d3a7abb6250c0047149970f91440"
+    },
+    {
+      "exit_code": 1,
+      "timeout": false,
+      "elapsed_s": 0.3816044459817931,
+      "log": "canonical-Run_IEEE30.DSS.check.log",
+      "log_sha256": "a35cd97ed9720f0d5c7dd193926ce671c19f109874d4854e74dd60b960ade300",
+      "printed_diagnostic_code_counts": {
+        "PSA.DSS.LINECODE.RELIABILITY_RETAINED": 6,
+        "READ.DSS.RETAINED_SOURCE_ONLY": 43,
+        "READINESS.SOURCE.DEFAULTED": 35,
+        "PSA.DSS.TRANSFORMER.METADATA_RETAINED": 594,
+        "PSA.DSS.SET.UNSUPPORTED": 1
+      },
+      "variant": "canonical",
+      "entry": "Run_IEEE30.DSS",
+      "kind": "cli"
+    },
+    {
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_s": 0.3251568360137753,
+      "log": "first-snapshot-Master.dss.native.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "printed_diagnostic_code_counts": {},
+      "variant": "first-snapshot",
+      "entry": "Master.dss",
+      "kind": "native",
+      "native": {
+        "source_sha256": "ec216bdf2f4852828580081c8f8cd910d6f5aba4ab4fae8603ceb84a958241d4",
+        "version": "0.9.4",
+        "backend": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4",
+        "algorithm_or_tolerance_override": false,
+        "execution_succeeded": true,
+        "converged": false,
+        "nodes": 3530,
+        "iterations": 100,
+        "control_iterations": 1,
+        "time_s": 0.0,
+        "all_finite": true
+      },
+      "result_sha256": "1ca7c0e84c08ba9b285f7bd52fff4270895c7bcb109486e8585256ad4e502fac"
+    },
+    {
+      "exit_code": 0,
+      "timeout": false,
+      "elapsed_s": 0.5741483589517884,
+      "log": "first-snapshot-Master.dss.check.log",
+      "log_sha256": "cdb61d2f81be64680d53b4aa88de277ba9c12676793e48984dc662311540a86b",
+      "printed_diagnostic_code_counts": {
+        "PSA.DSS.LINECODE.RELIABILITY_RETAINED": 6,
+        "READ.DSS.RETAINED_SOURCE_ONLY": 43,
+        "READINESS.SOURCE.DEFAULTED": 35,
+        "PSA.DSS.TRANSFORMER.METADATA_RETAINED": 594,
+        "PSA.DSS.ENERGY_METER.AUTO_ZONE_APPROXIMATION": 1,
+        "PSA.DSS.EXECUTION.SIDE_EFFECT_IGNORED": 2
+      },
+      "variant": "first-snapshot",
+      "entry": "Master.dss",
+      "kind": "cli"
+    }
+  ],
+  "policy": "canonical只改路径；first-snapshot另截到首个ActiveActor之前，均为诊断副本，不作为原始入口接入证据",
+  "published_cases_added": 0,
+  "catalog_counts": {
+    "converted": 212,
+    "unsupported": 60,
+    "not_standalone_entry": 576
+  },
+  "stop_reason": "需要Actor／A-Diakoptics分区编排和可收敛的完整原生研究参考，超出复用模型的小改接入；按既有停止条件不继续实现该编排",
+  "engine_base_commit": "8a40362d40a34ea0bd9ef747fed652353170c40d",
+  "engine_sources": {
+    "psa/src/dsa/parse/dss_import/execution/plan.rs": "e9868ec77163765084d6e63e93e967aa9413c0d5059f6c79e650919b0b2413bd",
+    "psa/src/dsa/parse/dss_import/execution/schedule.rs": "1c7106797d299dfa27f555ef21d8c1e7581be03b947b551c8bd7836fa544b6e7",
+    "psa/src/dsa/parse/dss_import/execution/continuous.rs": "bc1c0e1c160847695761e86f3d24c50d76cc20f66cef1b2a54784a6753ab2e24"
+  },
+  "native_exit_code_policy": "原生worker捕获异常后可退出0；必须同时检查execution_succeeded与converged，不能以进程0代表研究通过",
+  "diagnostic_only": true,
+  "verification": {
+    "catalog_tests_passed": 98,
+    "projected_bundles": 212,
+    "completeness_diagnostics": 0,
+    "no_new_bundles": true,
+    "only_two_catalog_rows_updated": true,
+    "logs": {
+      "catalog-tests.log": "6bc4aff5996114f9e131f4db27ec0410d1107cf99bee0759dd6072ac58f736db",
+      "catalog-validation.log": "1ac84a4b1b6cd655b0b930eae1f31087678d6860ddbd3df7d66a71f72995f674"
+    }
+  }
+}
