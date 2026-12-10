@@ -10,9 +10,10 @@ __pycache__/
 # AOE 案例格式迁移时生成的本地文件身份记录。
 /dss/aoe_case_format_migration.json
 
-# notes仅提交最终课件和配套完整讲稿，其余制作资料与历史备份保留本地。
+# notes根目录保留Markdown笔记；课件子目录仅提交最终课件、讲稿及必要引用。
 /dss/notes/**
 !/dss/notes/
+!/dss/notes/*.md
 !/dss/notes/适应新能源接入的配电网演化仿真技术/
 !/dss/notes/适应新能源接入的配电网演化仿真技术/适应新能源接入的配电网演化仿真技术.pptx
 !/dss/notes/适应新能源接入的配电网演化仿真技术/speech.md
