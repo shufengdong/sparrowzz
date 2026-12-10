@@ -11,6 +11,13 @@
 HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README.md) 和
 [`docs/helics.md`](docs/helics.md)。
 
+AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字段统一为 `control_models`；
+已经生成的策略案例及资料快照也已迁移，不再接受旧 `models` 清单字段。
+迁移同步了路径和哈希引用，文件身份记录 `aoe_case_format_migration.json` 仅在本地保留；
+生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/generated_artifacts.md)。
+本次没有重跑历史数值仿真，复放新格式须使用重新构建的程序。`models/` 中的 DSS 电气网络模型
+仍按其原有含义使用，不属于 AOE 控制模型目录。
+
 ## 定位
 
 `tensoreval` 不是 OpenDSS 的替代求解器，而是把 OpenDSS 工作流编译进 Rust 原生运行时
@@ -235,6 +242,10 @@ TD21 案例把路径换成 `TD21RelayTest.rssbundle`。
 `protection_state.csv`、`device_protection_connection.csv` 等 15 张 V12 结果表；数值与
 OpenDSS 对照，Distance 案例含 29 个事件、9 组 Relay 终态。
 
+通用 `ds_pf` / `ds_qsts` 缺省 Normal，通过 `para.algorithm` 选择 Normal、辐射状或 Newton；
+固定算法入口仍固定算法。机器目录已同步；直接引擎能力、execution/sequence 路由及受管 snapshot 加载边界见
+[DSA 函数参考](docs/dsa_function_reference.md#直接调用与受管目录边界)。
+
 ## AOE 自定义策略案例
 
 两个案例都通过 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个 `strategy`
@@ -323,7 +334,7 @@ DataFrame，便于查看和修改每张输入表。
 逐时点或逐谐波与 OpenDSS 复电压基准比较，最大允许相对误差为 `1e-3`。
 
 官方 OpenDSS 发行文件的便携转换结果集中在 [`rssbundle`](rssbundle/README.md)，
-其中列出 202 个已发布入口、基线未支持文件的原因和与 OpenDSS 的数值对照。官方
+其中列出 205 个已发布入口、尚未支持文件的原因和与 OpenDSS 的数值对照。官方
 `Examples/FreqScan/Run_Scan.dss` 已转换为可搬移 bundle，完整重放 188 个非整数频点并以
 564 行 Monitor 数据与 OpenDSS 逐点比较。
 针对 249 个独立入口中后续 8 个候选的定向分析见
@@ -334,9 +345,14 @@ YYD 完整入口仍需要跨研究 Direct 专用合同。InductionMachine 可进
 Dynamic/Dynamics V12 adapter，但仍须通过该入口的保护、Monitor 和数值门禁，不能只按语法成功计入。
 `Examples/DistanceRelays` 的 4 个固定步长 Distance/TD21 入口已经完成上述门禁并发布 bundle。
 
-截至 2026-11-26，实时 catalog 为 202 个已发布入口、68 个尚未发布的独立入口和 578 个模型片段；
-独立入口分母为 270。最新发布与审计证据见
-[`rssbundle/gfm_fifteen_final_audit_completion.md`](rssbundle/gfm_fifteen_final_audit_completion.md)。
+截至 2026-12-09，实时 catalog 为 205 个已发布入口、65 个尚未发布的独立入口和 578 个模型片段；
+独立入口分母为 270。本轮新增 CIM IEEE13 两阶段及北美低压网 Master／SecPar，均固定完整 Newton
+和精确线路模型，通过独立原生数值门禁及原位／改名搬移验证。CIM 各阶段覆盖57个原生节点；
+低压网每例覆盖1170个节点及420个变压器物理相端口。证据见
+[CIM 发布记录](rssbundle/cim_ieee13_publication_evidence.md)和
+[北美低压网发布记录](rssbundle/lv_north_american_publication_evidence.md)。
+全目录运行时投影审计为205启用、0禁用；此前十五个GFM案例的独立历史证据继续见
+[`gfm_fifteen_final_audit_completion.md`](rssbundle/gfm_fifteen_final_audit_completion.md)。
 
 ## 运行
 

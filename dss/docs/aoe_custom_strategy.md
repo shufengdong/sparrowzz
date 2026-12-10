@@ -1,18 +1,20 @@
 # AOE 自定义控制策略（PSA Rust API）
 
 本页说明 `tensoreval` / RSDss 文档与 PSA AOE 自定义策略的当前边界。AOE 策略已在
-PSA Rust API、示例和 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
+PSA Rust API、示例和 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
 `strategy` DataFrame 中接入；不新增 `ds_*_aoe_strategy` 函数名。旧 33 参数调用保持
-原行为。
+原行为。通用 `ds_qsts` 缺省 Normal，可按 `para.algorithm` 选择三种算法，
+固定两入口忽略该字段。机器目录已登记通用 QSTS 和两种固定门面的忽略声明，受管 snapshot 加载边界见[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
 ## 扩展能力与验收状态
 
-以下包含基于主仓库 `dde30f5a4` 的 push 前审核修复；功能门禁与全库严格静态门禁分别记账。
+以下列出当前能力；既有验收记录包含基于主仓库 `dde30f5a4` 的 push 前审核修复，
+通用算法与 group stream 行为按当前引擎描述。功能门禁与全库严格静态门禁分别记账。
 
 | 扩展项 | 已公开能力 | 验收边界 |
 |---|---|---|
-| 3.1 命令生命周期审计 | Rust `AoeStrategyReport.audits`、RSDss `strategy_audit` | 已有验收记录；stream 默认不保留跨时步审计 |
-| 3.2 原生结果投影流 | Rust projected stream，返回投影统计 | 已有验收记录；不表示 RSDss 门面已迁移到该流式路径 |
+| 3.1 命令生命周期审计 | Rust `AoeStrategyReport.audits`、RSDss `strategy_audit` | 已有验收记录；RSDss 仅在请求时返回审计表 |
+| 3.2 原生结果投影流 | Rust projected stream，返回投影统计 | RSDss 三种 QSTS 入口均使用携带结果投影的 group stream |
 | 3.3 多来源与所有权 | 多行策略表、`strategy_id`、跨策略写冲突校验 | 已有验收记录；点别名和模型 ID 在研究内唯一 |
 | 3.4 检查点生命周期 | 身份摘要、克隆、释放与整数毫秒回退 | 已有验收记录；仅进程内，不支持磁盘/跨进程序列化 |
 | 3.5 故障与轨迹组合 | 策略启用时可组合 `fault` 与 `execution_trace` | 已有验收记录；原生路径仍拒绝非空 fault 与轨迹组合 |
@@ -33,6 +35,8 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 
 | 入口 | 用途 |
 |---|---|
+| `try_pf_time_series_study_with_aoe_strategy_from_tables` / `..._stream_from_tables` | 通用算法 study / stream；缺省 Normal |
+| `try_pf_time_series_study_with_aoe_strategy_group_stream_from_tables` | 通用算法、多来源、故障/轨迹选项与结果投影 |
 | `try_radial_pf_time_series_study_with_aoe_strategy_from_tables` | 辐射状 study + 策略报告 |
 | `try_radial_pf_time_series_study_with_aoe_strategy_stream_from_tables` | 辐射状 stream + 组合 step 回调 |
 | `try_newton_raphson_pf_time_series_study_with_aoe_strategy_from_tables` | Newton study |
@@ -45,7 +49,7 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 
 单文件输入为 `AoeStrategyInput { model_csv, points_csv }`；多模型文件使用
 `AoeStrategyBundleInput { model_csvs, points_csv }`，`model_csvs` 顺序即 manifest
-`models` 数组顺序。每个模型文件独立解析，AOE ID 跨文件必须唯一。
+`control_models` 数组顺序。每个模型文件独立解析，AOE ID 跨文件必须唯一。
 多来源输入使用 `AoeStrategyNamedBundleInput { strategy_id, model_csvs, points_csv }`
 与 `AoeStrategyGroupInput { bundles }`；故障和轨迹选项使用
 `AoeStrategyStudyOptions { fault, execution_trace }`，组合结果为
@@ -59,12 +63,11 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 ### 投影流与检查点
 
 projected stream 接收 `TimeSeriesResultProjection`，只裁剪原生结果，策略汇总仍是固定
-大小的 `AoeStrategySummary`，并返回 `TimeSeriesProjectionStats`。普通 stream 保留
-完整原生投影。RSDss 门面未请求 `strategy_audit`、`execution_trace` 且 `fault` 为空时
-使用普通 group stream，逐步累积请求的原生输出；仅请求 `strategy_step` 时才保留跨步
-策略详情。请求审计、轨迹或提供非空故障表时使用收集式 group options study。
-普通 group stream 仍会生成完整的单步原生结果，没有接入 native projected group stream；
-不能把输出累积范围等同于原生单步投影或其内存统计。
+大小的 `AoeStrategySummary`，并返回 `TimeSeriesProjectionStats`。
+RSDss 的 `ds_qsts`、`ds_radial_qsts` 和 `ds_newton_raphson_qsts` 均使用带原生结果投影的
+AOE group stream：按请求构造投影，逐步累积原生输出，支持故障和执行轨迹选项；仅请求
+`strategy_step` 时才累积跨步策略详情，`strategy_audit` 与 `execution_trace` 按请求返回。
+这种流式接入不表示全部结果占用恒定内存：所请求的长表、审计和轨迹仍需在研究结束前保留。
 Rust stream 回调已交付的成功时步不会因后续时步失败而撤回；RSDss 门面在整次研究成功后
 才发布累积输出，失败时不交付成功前缀。
 
@@ -89,7 +92,8 @@ Rust stream 回调已交付的成功时步不会因后续时步失败而撤回�
 第 34 个 `strategy` 表为零行、一行或多行。零行表示未启用（可以没有列）；非空表允许
 `strategy_dir`、`strategy_url`、`strategy_root`、`enabled`、`strategy_id` 列。
 每行必须且只能提供 `strategy_dir`（本地目录）或 `strategy_url`（远程包），未使用的
-来源列可以缺省或为 null。`enabled` 可选布尔列，默认 `true`。单行时可省略
+来源列可以缺省或为 null。`enabled` 可选布尔列，默认 `true`；列存在时每行必须是非 null
+布尔值。单行时可省略
 `strategy_id` 或提供 null，结果侧车中的 `strategy_id` 为空字符串；多行时 `strategy_id` 必填、
 非空且唯一。完整 34 参数调用必须给出第 34 个位置；旧 33 参数调用整体省略该位置。
 
@@ -206,13 +210,13 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 
 ## 与 tensoreval/RSDss 的关系
 
-`ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整 arity 为 34：
+`ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 的完整 arity 为 34：
 
 - 33 参数：原有 QSTS；
 - 第 34 个 `strategy` DataFrame：列为 `strategy_dir`、`strategy_url`、`strategy_root`、
   `enabled`、`strategy_id`；每行只选择一种来源，本地行共享根，多行按表行顺序加载；
-- 策略包使用 `manifest.json`、`points`、有序 `models` 和可选 `case`；
-- `models` 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；
+- 策略包使用 `manifest.json`、`points`、有序 `control_models` 和可选 `case`；
+- `control_models` 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；
 - 启用策略时 `control_mode` 必须显式为 `TIME`、`STATIC` 或 `EVENT`；`OFF`、缺省和
   非法值拒绝；
 - 启用策略时可以同时使用非空 `fault` 和 `execution_trace`。故障期间保护优先；
@@ -257,16 +261,17 @@ PLCC 使用异步 `Dispatcher`：常驻进程、量测驱动，支持事件超�
   "policy_version": 1,
   "points": { "path": "points.csv", "sha256": "<sha256>" },
   "case": { "path": "case.json", "sha256": "<sha256>" },
-  "models": [
-    { "path": "models/model_1.csv", "sha256": "<sha256>" },
-    { "path": "models/model_2.csv", "sha256": "<sha256>" }
+  "control_models": [
+    { "path": "aoes/model_1.csv", "sha256": "<sha256>" },
+    { "path": "aoes/model_2.csv", "sha256": "<sha256>" }
   ]
 }
 ```
 
 - `schema` 必须为 `psa.aoe.strategy.bundle`，`schema_version` 必须为 `1`；
 - `policy_version` 必须等于发布常量 `AOE_STRATEGY_POLICY_VERSION`（当前为 `1`）；
-- `points` 和 `models` 必需；`models` 非空，按数组顺序加载，AOE ID 跨文件必须唯一；
+- `points` 和 `control_models` 必需；`control_models` 非空，按数组顺序加载，AOE ID 跨文件必须唯一；
+- 旧字段 `models` 不再接受，也不能同时提供新旧字段；控制模型子目录统一使用 `aoes/`；
 - `case` 可选，只参与包身份和复现记录，不覆盖调用方网络、`solution` 或 `para`；
 - 所有声明路径必须是安全相对路径，不能是绝对路径、URI 或含 `..`；模型路径必须以
   `.csv` 结尾；
@@ -276,9 +281,9 @@ PLCC 使用异步 `Dispatcher`：常驻进程、量测驱动，支持事件超�
 
 旧 v1/v2 包均需改用上述 schema 与 `schema_version=1`，具体迁移区别为：
 
-- v1：把 `files` 映射中的点表转换为 `points` 对象，模型转换为 `models` 数组，
+- v1：把 `files` 映射中的点表转换为 `points` 对象，模型转换为 `control_models` 数组，
   需要保留的复现文件转换为可选 `case` 对象。
-- v2：保留原 `points`、`case` 对象与 `models` 数组，只改 schema 并增加格式版本；
+- v2：保留原 `points`、`case` 对象，把原 `models` 数组改名为 `control_models`，再改 schema 并增加格式版本；
   必须保留模型数组顺序，也可以按新合同省略 case。
 
 文件字节未变时可沿用原 SHA-256，修改文件后才更新对应摘要；manifest 自身已改变，
@@ -296,14 +301,14 @@ cap_states,capacitor_states,Capacitor.cap1,,true,60
 
 | 列 | 必需 | 默认 | 规则 |
 |---|---|---|---|
-| `alias` | 否 | 自动生成 | 表达式使用的唯一别名，最长 128 字节；省略时按物理目标生成稳定标识符并检测碰撞 |
+| `alias` | 否 | 自动生成 | ASCII 字母或 `_` 开头，后接 ASCII 字母、数字或 `_`，最长 128 字节；大小写不敏感唯一，拒绝数字寻址与保留后缀；省略时按物理目标生成并检测碰撞 |
 | `kind` | 是 | — | 24 种点种类之一，见下表 |
 | `element` | 是 | — | 设备或母线名称；可带 `Class.` 前缀，短名跨设备类歧义会拒绝 |
 | `phase` | 否 | 视 `kind` | `avg`、`max`、`total`、`all` 或单相标签 `a/b/c/n/1/2/3` |
 | `terminal` | 否 | 支路为 1，其余省略 | bus 点禁止；支路点只能 1 或 2；其他设备从 1 开始 |
 | `winding` | 否 | 省略 | 仅 `regulator_tap` 允许，从 1 开始 |
 | `command` | 否 | `false` | 接受 `true/false`、`1/0`、`yes/no`；`true` 仅限可写 kind |
-| `delay_s` | 否 | `0` | 秒，有限非负；**非 command 行必须留空** |
+| `delay_s` | 否 | `0` | 秒，有限非负；非 command 行只接受空值或数值 `0` |
 
 #### kind、单位与 phase
 
@@ -379,7 +384,7 @@ h = lambda p: hashlib.sha256((d / p).read_bytes()).hexdigest()
 m['points']['sha256'] = h(m['points']['path'])
 if 'case' in m:
     m['case']['sha256'] = h(m['case']['path'])
-for model in m['models']:
+for model in m['control_models']:
     model['sha256'] = h(model['path'])
 (d / 'manifest.json').write_text(json.dumps(m, indent=2) + '\n')
 PY
@@ -391,11 +396,11 @@ PY
 
 | 错误族 | 含义 | 处理 |
 |---|---|---|
-| `aoe_strategy_feature_disabled` | 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
-| `aoe_strategy_not_enabled` | 未启用策略却请求侧车 | 去掉 `strategy_summary`/`strategy_step`，或提供启用的第 34 表 |
+| `aoe_strategy_feature_disabled` | 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy` 构建 |
+| `aoe_strategy_not_enabled` | 未启用策略却请求运行时侧车 | 去掉 `strategy_summary`/`strategy_step`/`strategy_audit`，或提供启用的第 34 表；`strategy_source` 无启用策略时为空表 |
 | `aoe_strategy_unsupported_mode` | `control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
 | `aoe_strategy_unsupported_combination` | 启用策略却走全量落地缓冲路径 | 使用支持的流式/收集式门面路径 |
-| `aoe_strategy_path_invalid` | 目录或声明路径不安全、越界 | 使用调用根内的相对目录，去掉绝对路径、URI、`..` |
+| `aoe_strategy_path_invalid` | 目录或声明路径不安全、越界 | `strategy_root` 可为存在的绝对目录；`strategy_dir` 和声明文件必须是边界内的安全相对路径，不含 URI、`..` |
 | `aoe_strategy_bundle_missing` | 目录、manifest 或声明文件缺失 | 检查策略目录和声明文件名 |
 | `aoe_strategy_hash_mismatch` | 文件 SHA-256 与声明不符 | 重算清单，不要跳过校验 |
 | `aoe_strategy_manifest_invalid` | schema、schema_version、policy_version、字段或声明不合法 | 按单一 schema 结构修正 manifest |
@@ -422,7 +427,16 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
   --example aoe_strategy_qsts
 ```
 
-Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
+Normal 与 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
+构建 CLI 的完整示例：
+
+```bash
+cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
+```
+
+远程来源在上述列表中额外启用 `aoe-strategy-remote`；该 feature 不能代替运行时的
+`PSA_AOE_ALLOW_REMOTE=1`。
 
 两个 RSDss 示例（从仓库根执行）：
 
@@ -431,8 +445,9 @@ tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
 tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
 ```
 
-只读示例用 `--features tensoreval-cli,with_dsa,aoe-strategy` 构建；开关写控制使用
-Newton 法，需要 `--features tensoreval-cli,with_dsa_mumps,aoe-strategy` 或 MKL 后端。
+只读示例的构建需显式使用 `--no-default-features` 与
+`--features tensoreval-cli,with_tsa,with_dsa,aoe-strategy`；开关写控制使用 Newton 法，
+还需启用 `with_dsa_mumps` 或 `with_dsa_mkl`。
 
 实测结果：只读示例 `qsts_voltage` (8, 9)、`strategy_summary` (1, 2)、`strategy_step`
 (16, 16)，`scan_count=4`；开关示例 `qsts_voltage` (12, 9)、`strategy_summary` (1, 2)、

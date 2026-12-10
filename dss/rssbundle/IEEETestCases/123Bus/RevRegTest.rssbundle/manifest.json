@@ -7,7 +7,7 @@
   "study": {
     "kind": "execution_plan",
     "compatibility": "opendss-native",
-    "solver": "newton-raphson",
+    "solver": "radial",
     "results": [
       "voltage"
     ]
@@ -85,7 +85,7 @@
       "name": "para",
       "path": "inputs/para.parquet",
       "format": "parquet",
-      "sha256": "1fb0799f036a5187817584496fcdb10e643d60a6b106f0c04c13000cae2d7357",
+      "sha256": "cfdf2faae336afa4f8ae41eaa7b7768c5cfeac38dc9e040c2f2dfdc5006fcb07",
       "schema_sha256": "5922f11efa74938db8c9776c8844ef1e0aefcb48416195a51d936ad85c4bd7de"
     }
   ]

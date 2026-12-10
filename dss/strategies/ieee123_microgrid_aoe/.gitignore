@@ -1,0 +1,25 @@
+# 运行依赖（source、templates、aoes、点表和场景）即使由脚本生成，也随 Git 保存。
+
+# 原始运行输出、冻结副本、图表、清单和自动报告。
+/results/
+/figures/
+/manifest.json
+/topology.svg
+/topology-check.json
+/docs/results-report*.md
+/docs/history/results-report*.md
+/docs/control-trace-walkthrough.md
+
+# 实验脚本和人工维护的测试输入保留；实验输出在本地保留。
+/experiments/**/*.log
+/experiments/**/*.json
+/experiments/**/*.csv
+!/experiments/sync-solvers/sync-nlp.csv
+/experiments/round1/
+/experiments/standard-cargo-replay/
+/experiments/aoe-migration/preflight/
+# 根仓库正式测试的冻结副本，实际测试源码随主仓库提交。
+/experiments/aoe-migration/aoe_snapshot-tests.rs
+/experiments/aoe-migration/sync_aoe-tests.rs
+**/_inputs/
+__pycache__/

@@ -1,0 +1,350 @@
+{
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "source_path": "Examples/ExpControl/Master.dss",
+  "sources": {
+    "Master.dss": "4bc8fd60c4de540d2fda60a58c5b9ecd992a5d73d53501a5adc8005cb1324d96",
+    "SystemPCC.dss": "67b0d641b1da4963dd0cdd528eb5c00e339cc2169eff1ea7d313c44d42f55733",
+    "SolveAndExportMonitors.dss": "c18e3dea989c81077e065a393c72a7316848fde883654a8c0cdcfe396958a51c",
+    "Hours.csv": "0a7cd02a103571ee20bf824d8d9ba05406f45e76278e2d7727bd7c31392b7dec",
+    "VshapeHi_dss.csv": "ec53ff46ddfab5e472926dea2a53a348288e2e7d056f8b2f94c56d28b4c6396e",
+    "pclear.csv": "73080eb74fc3d875ddef1647fd3cff6793bc049d9b474da97d3cf9df5c3cd3dc",
+    "pcloud.csv": "532f95502b2a865f60d86ad109db352a560a3b1d5b0dd4746115be0ff6d260d8"
+  },
+  "binary_sha256": "de45667a775135ed90db2f83add1afd74ce272a5a9b49cd9e0d3e71a65089e4c",
+  "engine_sources": {
+    "psa/src/dsa/parse/dss_import/admission/expcontrol.rs": "80bde66b0800091dacf274cea3b8d802279f5b4afb85699410d2222e45075350",
+    "psa/src/dsa/parse/dss_import/execution/expcontrol.rs": "4b82117a9379ce3aa28390bb32dd7abec5ca2e99230e5856dfa740ca6be374b6",
+    "psa/src/dsa/parse/dss_import/execution/gfm_ownership.rs": "261b1e97fe8c9ff2cad6fa436c5607e3d64a5b71520eff7146ee3371d0047d93",
+    "psa/src/dsa/parse/dss_import/execution/profile.rs": "4889a8928661fe38041e2fc5a2c7d8059eed5316106695c914dea3d2aa9e129e",
+    "psa/src/dsa/parse/dss_import/execution/plan.rs": "e9868ec77163765084d6e63e93e967aa9413c0d5059f6c79e650919b0b2413bd",
+    "psa/src/dsa/parse/dss_import/execution/runner.rs": "eec5c0f32c56a8fb8ad5ceb8f899c0bd51e203c0e41224a2193427a3b9336dfb",
+    "psa/src/dsa/parse/dss_import/frames/control_profile.rs": "316ae29e37a331c40aea560d44e9dffaa2fbd0a2634af8c531807a5e03310fff",
+    "psa/src/dsa/pf/ibr_control.rs": "e36998e313501aa5552875f110162b89342ddfee5746cb3b406f6ab0d8eac2ea"
+  },
+  "manifest_sha256": "7f98986bc5baa33333c053688238c4f6bbe19736227c81d324af5940fe19495e",
+  "files": [
+    {
+      "path": "dss/Examples/ExpControl/Hours.csv",
+      "role": "data-asset",
+      "sha256": "0a7cd02a103571ee20bf824d8d9ba05406f45e76278e2d7727bd7c31392b7dec"
+    },
+    {
+      "path": "dss/Examples/ExpControl/Master.dss",
+      "role": "dss-entry",
+      "sha256": "4bc8fd60c4de540d2fda60a58c5b9ecd992a5d73d53501a5adc8005cb1324d96"
+    },
+    {
+      "path": "dss/Examples/ExpControl/SolveAndExportMonitors.dss",
+      "role": "dss-source",
+      "sha256": "c18e3dea989c81077e065a393c72a7316848fde883654a8c0cdcfe396958a51c"
+    },
+    {
+      "path": "dss/Examples/ExpControl/SystemPCC.dss",
+      "role": "dss-source",
+      "sha256": "67b0d641b1da4963dd0cdd528eb5c00e339cc2169eff1ea7d313c44d42f55733"
+    },
+    {
+      "path": "dss/Examples/ExpControl/VshapeHi_dss.csv",
+      "role": "data-asset",
+      "sha256": "ec53ff46ddfab5e472926dea2a53a348288e2e7d056f8b2f94c56d28b4c6396e"
+    },
+    {
+      "path": "dss/Examples/ExpControl/pclear.csv",
+      "role": "data-asset",
+      "sha256": "73080eb74fc3d875ddef1647fd3cff6793bc049d9b474da97d3cf9df5c3cd3dc"
+    },
+    {
+      "path": "dss/Examples/ExpControl/pcloud.csv",
+      "role": "data-asset",
+      "sha256": "532f95502b2a865f60d86ad109db352a560a3b1d5b0dd4746115be0ff6d260d8"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "c637d8fca2948d1d3152d6e466eab47deec6d00933b7ad76c9f25a986a96a47a"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    },
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ],
+  "frozen_para": {
+    "solver": "newton",
+    "line_model": "exact",
+    "result": "bus_phase",
+    "algorithm": "newton"
+  },
+  "profile": "dss_execution",
+  "native_reference_metadata_sha256": "95d6a59840fd88380ea6d63c12e986d66f983b7c62197b53a954b9eb8806c3df",
+  "native_reproduction": {
+    "independent_files": 14,
+    "byte_identical": true,
+    "files": {
+      "single_phase_pulses.csv": "37389d21990d0628a39a93c2efa571452169ef8534d4c2b142b095dd3fd82f02",
+      "single_phase_small_kvar.metadata.json": "a06f773a6853c868dee3e2c8b5571e334fc32b759c9c8f9a1dfd300d31d426f3",
+      "bus_phase.csv": "fdd5bb3786065ef990d548f8b54c64557f07a869d428a7e2546e8253794e7288",
+      "single_phase_headroom.metadata.json": "2bc9872e4f813d6c8ceb5744a578bc705bbef235a53336b650bf3591d7c0467a",
+      "summary.csv": "00c64ebd90954415eded77c624a6cb43557121a3fb6ce6c2e8e12317ec7aa7b7",
+      "single_phase_initial_vreg.csv": "f5f25a591f27f72ce4d18e67e255eaac17eb3475d0bf23db9d51f87b23e6004c",
+      "single_phase_headroom.csv": "82a46e44eb7c20043f0908f0360397c40f8a886c079e2e7d996b84fc5c497fed",
+      "single_phase_initial_vreg.metadata.json": "23d11e8124b1788c21b7607bc6a653db3511992eb8578facacffaaca93286504",
+      "single_phase_small_kvar.csv": "4bf5d07d37f262b48f6337ad4559cb6bfec2e9d6a76541eec7eff73067665ecc",
+      "single_phase_pulses.metadata.json": "f1c71ded7457b4569bd1a10bfc11a3cdc30e901994aa2450866bc0d1bda0c7ab",
+      "single_phase_cutin.csv": "5a6cd5a1f84d47b7aa9e41cd4563a9e0fe1f35b4c32c25c14766c6c51bf1d269",
+      "trajectory.f32le": "2a889ee5d9bbce3df1f16fccd4f47fe757c133c355029d98a51fc1e86ee2dde4",
+      "single_phase_cutin.metadata.json": "a5e517c513baf7686d0e41164b740a209035d87df5d770a401722cfce6c8cb16",
+      "metadata.json": "95d6a59840fd88380ea6d63c12e986d66f983b7c62197b53a954b9eb8806c3df"
+    }
+  },
+  "consumer": "psa/tests/expcontrol_official_reference.rs",
+  "stage_count": 5,
+  "steps_per_stage": 86400,
+  "trajectory_rows": 432000,
+  "native_final_nodes": 25,
+  "cli_contract": "普通bus_phase仅保留最后epoch的最终时点，共5节点；完整五段由独立流式消费者对标",
+  "normalized_error_limit": 0.001,
+  "strict_check": {
+    "exit_code": 0,
+    "log": "expcontrol-check.log",
+    "elapsed_s": 148.93
+  },
+  "publish": {
+    "exit_code": 0,
+    "log": "expcontrol-publish.log",
+    "elapsed_s": 139.98
+  },
+  "runs": [
+    {
+      "exit_code": 0,
+      "log": "expcontrol-original.log",
+      "elapsed_s": 123.2,
+      "label": "original",
+      "parquet_sha256": {
+        "voltage.parquet": "a8a3811e00d971f753d35be6065b6a9ce7d82c7e5ab9cd5604c7eee35ee4cb6b"
+      }
+    },
+    {
+      "exit_code": 0,
+      "log": "expcontrol-relocated.log",
+      "elapsed_s": 124.22,
+      "label": "relocated",
+      "parquet_sha256": {
+        "voltage.parquet": "a8a3811e00d971f753d35be6065b6a9ce7d82c7e5ab9cd5604c7eee35ee4cb6b"
+      }
+    }
+  ],
+  "parquet_byte_identical": true,
+  "cli_native_final_voltage_error": 3.3801466315475584e-10,
+  "cli_final_rms_error": 2.834192903149583e-10,
+  "cli_final_max_absolute_error_v": 2.244257852768048e-05,
+  "cli_final_worst_node": "(4, 'sourcebus', '1')",
+  "cli_result_rows": 5,
+  "cli_final_voltage_rows": 5,
+  "cli_native_check_source": "读取已执行原位Parquet，不重复求解或使用另一路研究结果",
+  "complete_trajectory_metrics": [
+    {
+      "stage": 0,
+      "voltage_max_error_and_step": [
+        1.1189255366222745e-05,
+        43482
+      ],
+      "current_max_error_and_step": [
+        9.789134923970384e-05,
+        56058
+      ],
+      "power_max_error_and_step": [
+        0.00012911630202605703,
+        40467
+      ]
+    },
+    {
+      "stage": 1,
+      "voltage_max_error_and_step": [
+        1.3451203747126092e-07,
+        55616
+      ],
+      "current_max_error_and_step": [
+        1.4178042340820282e-07,
+        54597
+      ],
+      "power_max_error_and_step": [
+        1.1601765227005662e-06,
+        56453
+      ]
+    },
+    {
+      "stage": 2,
+      "voltage_max_error_and_step": [
+        9.228892084174837e-07,
+        45372
+      ],
+      "current_max_error_and_step": [
+        4.621914905724096e-06,
+        46736
+      ],
+      "power_max_error_and_step": [
+        1.3615166845665961e-05,
+        46887
+      ]
+    },
+    {
+      "stage": 3,
+      "voltage_max_error_and_step": [
+        1.8559735478900137e-07,
+        55523
+      ],
+      "current_max_error_and_step": [
+        7.211891897535414e-07,
+        56564
+      ],
+      "power_max_error_and_step": [
+        1.4761898009314588e-06,
+        56455
+      ]
+    },
+    {
+      "stage": 4,
+      "voltage_max_error_and_step": [
+        1.4923988101347166e-06,
+        49141
+      ],
+      "current_max_error_and_step": [
+        2.9309485800499932e-05,
+        71903
+      ],
+      "power_max_error_and_step": [
+        2.5935414681978363e-05,
+        72169
+      ]
+    }
+  ],
+  "verification": {
+    "final-official-all.log": {
+      "sha256": "f91b1c9f9c0a1f6148fb1404d6735a541e76545f0f23e4ca5de28c6e80fc5827",
+      "summary": [
+        "13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 200.68s"
+      ]
+    },
+    "final-import.log": {
+      "sha256": "de349232bed25f5c1fdbcde5cb6822d4a7a3817a1295f9ed91203f15dbdbcd88",
+      "summary": [
+        "615 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 59.41s"
+      ]
+    },
+    "final-manifest.log": {
+      "sha256": "62d0ced454d6d540e6e93292218f7076a976bfc3a13f5f012787b10c433d1b49",
+      "summary": [
+        "43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.31s"
+      ]
+    },
+    "final-clear.log": {
+      "sha256": "612c41db18becf00ee177fba47a6ee92e0959d2919d04e8d74a3d6f8051d2aac",
+      "summary": [
+        "1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s"
+      ]
+    },
+    "final-exp-existing.log": {
+      "sha256": "bb2394a3deb9bbe3d73fa0aaa14058e80babfb776374dfe9750d95455e0bbaed",
+      "summary": [
+        "22 passed; 0 failed; 0 ignored; 0 measured; 254 filtered out; finished in 0.45s"
+      ]
+    },
+    "final-civanlar.log": {
+      "sha256": "44d968836cee8b2b57f397562d1773cf61f632af89fadf04e6de0efd68f5f685",
+      "summary": [
+        "1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s"
+      ]
+    },
+    "final-wattvar.log": {
+      "sha256": "137951a39236ef1cbf19d70acdbcfa831560e3f5b363d114b2726b00cffbfc4f",
+      "summary": [
+        "2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s"
+      ]
+    },
+    "final-cli-tests.log": {
+      "sha256": "81b19d74ba93f05add0dd9b3c2ea5cbf80cd77b5616c00a62d7256606953a46e",
+      "summary": [
+        "151 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 13.12s"
+      ]
+    },
+    "final-projection-audit.log": {
+      "sha256": "e816371389004fd0cb63d09dfc7282f6004563e7efbf1a80d6953192ac5e43f6",
+      "summary": [
+        "1 passed; 0 failed; 0 ignored; 0 measured; 220 filtered out; finished in 16.70s"
+      ]
+    },
+    "final-catalog-tests.log": {
+      "sha256": "8a21684953d84f4fdb2a1f9ba2acabe6d090fc1772ba8cb0ff1eab9694c5840c",
+      "summary": "98项Python测试通过"
+    },
+    "final-catalog-validation.log": {
+      "sha256": "7df58069fd80805064847ae7712161f7eff03f476fbe22785ae8dea4b6327646",
+      "summary": "validated 33 DSA functions, 20 DataFrame study facades, 105 model, 55 data, 10 struct and 135 direct result schemas (151 including inherited bases), 208 projected bundles, zero completeness diagnostics"
+    },
+    "final-catalog-tests-after-docs.log": {
+      "sha256": "4314e51ec3a71572d41008bf14347e26b92bb26e9c6ae8dcbfcf188fffa69bcd",
+      "summary": "98项Python测试通过"
+    }
+  },
+  "projection_audit": {
+    "enabled": 208,
+    "disabled": 0
+  },
+  "catalog": {
+    "dsa_functions": 33,
+    "study_facades": 20,
+    "bundles": 208,
+    "integrity_diagnostics": 0,
+    "python_tests": 98
+  },
+  "reference_manifest": {
+    "cases": 485,
+    "csv_outputs": 823,
+    "binary_trajectory_rows": 432000
+  },
+  "review": {
+    "independent_rounds": 1,
+    "critical": 0,
+    "important_findings": 6,
+    "important_addressed": 6,
+    "finite_error_minor_addressed": true,
+    "remaining_explicit_bounds": [
+      "单PV相对中性点",
+      "Daily／Static",
+      "固定续算步长",
+      "PreferQ=false",
+      "LimitCurrent=false",
+      "非零Qmax"
+    ]
+  },
+  "catalog_update_integrity": {
+    "rows": 848,
+    "changed_from_head": [
+      "Examples/civinlar model/civanlar.dss",
+      "Examples/ExpControl/Master.dss",
+      "Examples/InverterModels/PVSystem/InvControl/watt-pf_watt-var/dss/SnapShot_wattvar.dss"
+    ],
+    "counts": {
+      "not_standalone_entry": 576,
+      "unsupported": 64,
+      "converted": 208
+    },
+    "preserved_baseline_tail_bytes": true
+  },
+  "publication_output_contract": {
+    "default_epoch": 4,
+    "default_time_s": 86400,
+    "default_rows": 5,
+    "full_trajectory_consumer_rows": 432000,
+    "full_consumer_final_nodes": 25,
+    "note": "发布核对初版误预期各阶段终值；按既有最后epoch最终时点合同修正，复用已成功执行的实际Parquet，未缩短研究或放宽数值门限。"
+  }
+}

@@ -1,0 +1,8 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/notes/\u{542b}\u{6784}\u{7f51}\u{578b}\u{9006}\u{53d8}\u{5668}\u{7684}\u{914d}\u{5fae}\u{534f}\u{540c}\u{4eff}\u{771f}\u{5b9e}\u{9a8c}/assets/case-v2/teaching-gfl.dss
+// dss2rss.source-tree-sha256=ffba1dac6d4345d5b2708e45a701851f2a0c8dd2a2c80606c52be59294aa1c70
+// dss2rss.psa-contract-version=0.1.0
+execution_para = df(alias(newton, solver), alias(newton, algorithm), alias(exact, line_model), alias("bus_phase", result));
+voltage = ds_dss_execution_plan("/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v2/teaching-gfl.dss", execution_para);

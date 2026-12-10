@@ -2,15 +2,15 @@
 
 本文记录 `tensoreval --dataframe` 当前实际注册的 DataFrame 函数。顶层调用先由
 `frame_function.rs` 或 `frame_ops.rs` 分派；嵌套表达式由 `translate.rs` 转为 Polars
-表达式。函数名在顶层分派时转成小写。
+表达式。函数名在顶层分派时转成小写；嵌套列表达式的函数名按原样匹配，必须使用下文的小写形式。
 
 ## 阅读规则
 
 - 签名从左到右就是 RSS 实参顺序；`expr...` 表示至少一个表达式；
-- `frame`、`left`、`right` 必须解析为当前上下文中的 DataFrame 变量；
+- `frame`、`left`、`right` 必须解析为当前上下文中的 DataFrame，既可引用变量，也可嵌套返回单表的调用；
 - `name/type/direction/mode/how` 等控制参数必须是字面量或能解析成对应字符串的名称，
   不能用一列在运行期逐行决定；
-- 整表函数执行后返回一张 DataFrame；`height/width` 返回一个 RSDss 标量；
+- 通用整表函数执行后返回一张 DataFrame；`height/width` 返回一个 RSDss 标量，TSA/DSA 入口按各自多表合同返回；
 - 单表分派器当前只校验“DataFrame 之前的表达式数量不少于最低值”。下表给出唯一推荐的
   规范签名；多传的表达式可能被忽略或改变选择结果，脚本生成器不得依赖这种兼容行为；
 - 整表函数和列表达式函数按各节标明的精确 arity 校验；
@@ -51,7 +51,8 @@
 
 `height/width/drop_nulls/drop_nans/count/null_count/first/last/reverse/sum/min/max/mean/
 median` 的规范形式不含表达式；`select/with_columns/group_by` 可接收多个表达式；
-`filter` 至少需要一个选择表达式和一个 predicate；`agg` 的第一个表达式必须是
+`filter` 的规范形式包含选择表达式和 predicate；当前实现也接受仅有 predicate 的形式，但随后
+选择空列集，不应依赖它保留原列。`agg` 的第一个表达式必须是
 `group_by(...)`，其后至少一个聚合表达式。`with_column/fill_null/fill_nan/cast_all/limit/
 tail/shift` 只使用最后一个表达式，`shift_and_fill` 使用最后两个表达式。
 
@@ -74,6 +75,29 @@ result = filter(
 若只想保留全部原列，应显式使用 `all()` 作为选择表达式。
 
 ## 2. 整表函数
+
+### `df`
+
+```text
+para = df(alias("exact", line_model), alias("bus_phase,summary", result));
+timeline = df(alias(arange(0, 3) * 0.01, time_s));
+```
+
+`df(expr...)` 至少接收一个列表达式，不需要输入表；实现是在零列空表上执行 `select`。
+纯标量表达式通常形成单行，`arange` 等表达式可以产生多行，广播与长度兼容性遵循 Polars。
+应通过 `alias` 明确列名，并通过 `cast` 明确 DSA 所需的整数或布尔类型。
+`df()` 无参数形式失败；方括号 Tensor 字面量不因此成为通用 DataFrame 行字面量。
+
+### `rename` / `rename_columns`
+
+```text
+renamed = rename([0, q], [p_w, q_var], frame);
+```
+
+固定 3 个参数：旧列引用、新列引用、输入表。两组引用各可使用单个名称、名称数组、零基
+列序号或名称/序号混合数组；两边长度必须相同。数字在两组参数中都表示输入表的列序号，
+因此新列名若是数字文本必须加引号。序号应为合法的非负整数；越界失败。当前使用 Polars
+非严格重命名，缺失的旧列名不会被改名；重复目标名称等冲突按 Polars 规则失败。
 
 ### `join`
 
@@ -151,6 +175,23 @@ frame = import_df_url("https://example.test/input.csv");
 URL scheme 只能是 HTTP/HTTPS；解析格式取 URL path 的扩展名：`.xls/.xlsx` 读取一个
 工作表，`.parquet` 读取 Parquet，其他扩展名按 CSV 读取。下载使用当前公共 30 秒、
 64 MiB 上限。
+
+### 输电网入口（`with_tsa`）
+
+当前引擎还通过 `frame_ops/tsa.rs` 注册以下入口。它们使用独立 TSA 表结构，不接受 DSA
+的 20 张网络表；这组直接调用能力尚未登记到本目录的 DSA 受管 catalog，不能据此推断受管
+产品已经支持。
+
+| 函数 | 签名 | 返回表（固定顺序） |
+|---|---|---|
+| `ts_import_case` | `ts_import_case(path,import_parameters)` | `case,bus,gen,branch,gencost` |
+| `ts_runpf` | `ts_runpf(case,bus,gen,branch,gencost,parameters)` | `bus,gen,branch,step_summary,metadata` |
+| `ts_runopf` | `ts_runopf(case,bus,gen,branch,gencost,parameters)` | `bus,gen,branch,step_summary,metadata` |
+| `ts_time_series` | `ts_time_series(case,bus,gen,branch,gencost,profiles,events,study,parameters)` | `bus,gen,branch,step_summary,metadata` |
+
+分别固定 2、6、6、9 个参数，并各返回 5 张表。导入参数必须恰好一行，只接受
+`gc_object_budget_bytes`；求解参数显式指定本地算法包及 digest。输入、单位、后端和时序合同见
+[PSA 输电网独立时序](../../../psa/docs/rspower_transmission_timeseries.md#dataframe-与-tensoreval)。
 
 ## 3. 列表达式函数
 
@@ -234,7 +275,8 @@ URL scheme 只能是 HTTP/HTTPS；解析格式取 URL path 的扩展名：`.xls/
 | `cum_min(expr,reverse)`, `cum_max(expr,reverse)` | 累计最小值、最大值 |
 | `cum_prod(expr,reverse)` | 累计乘积 |
 
-累计函数的 `reverse` 是字符串/布尔字面量；仅值为 `true` 时反向累计。
+累计函数的 `reverse` 按字符串读取；`cum_count/cum_min/cum_max/cum_prod` 忽略大小写后匹配
+`true`，`cum_sum` 只匹配小写 `true`。推荐统一写 `"true"` 或 `"false"`；数值 `1` 不表示反向。
 
 ### 数学函数
 
@@ -260,11 +302,19 @@ URL scheme 只能是 HTTP/HTTPS；解析格式取 URL path 的扩展名：`.xls/
 |---|---|
 | `split(expr,by)` | 按表达式 `by` 分割字符串 |
 | `starts_with(expr,prefix)`, `ends_with(expr,suffix)` | 前缀、后缀判定 |
-| `contains(expr,pattern[,literal])` | 包含匹配；`literal` 默认为 true，false 时按正则模式 |
+| `contains(expr,pattern[,strict])` | 正则包含匹配；`strict` 默认为 true，决定无效正则是否报错 |
 | `replace(expr,pattern,value[,literal])` | 替换第一个匹配；`literal` 默认为 true，false 时按正则模式 |
 | `find(expr,pattern[,strict])` | 返回匹配位置；`strict` 默认为 true |
 | `slice(expr,offset,length)` | 字符串切片，不是 DataFrame 行切片 |
 | `to_lowercase(expr)`, `to_uppercase(expr)` | 转为小写、大写 |
+
+`replace` 的 `literal` 与 `contains/find` 的 `strict` 在当前实现中经数值转换后判断是否大于
+零。省略时为 true；显式启用/禁用应写数值 `1/0`。裸 `true/false` 以及字符串
+`"true"/"false"` 不是此处的布尔字面量，它们转为零，因此都关闭该选项。
+`contains` 的第三参数在翻译器中局部命名为 `literal`，但传给 Polars 的实际语义是
+`strict`；它不提供字面子串匹配开关，需要字面模式时应先转义正则特殊字符。
+例如 `contains("aa", ".", 1)` 返回 true；无效模式 `"["` 在 strict=1 时失败，
+strict=0 时产生 null。
 
 ### 只在 arity 校验器中出现的名称
 
@@ -281,12 +331,13 @@ supported 集合。
 | 类型 | `cast,cast_all,arange` 的 dtype | 第 4 节类型名；`arange` 默认 `i32` |
 | 行数/位移 | `head,tail,shift,shift_and_fill,limit` | 数值字面量；各函数再转换到目标整数类型 |
 | 统计参数 | `std,var,round` | `ddof -> u8`，`decimals -> u32` |
-| 字符串模式 | `contains,replace,find` 的末参数 | 分别默认 `true,true,true` |
-| 累计方向 | `cum_*` 的 `reverse` | 只有 `true` 反向，其他值正向 |
+| 字符串模式 | `contains,replace,find` 的末参数 | 默认均启用；显式用数值 `1/0`，按 `u8` 转换后是否大于零判断 |
+| 累计方向 | `cum_*` 的 `reverse` | 字符串 `"true"` 反向；`cum_sum` 区分大小写 |
 | 排序方向 | 表达式 `sort` 的 direction | `false/up/ascending` 升序，其余值降序 |
 
 省略可选参数时只应用表中明确写出的默认值。null 不是“省略”：传入 null 后由表达式或
-Polars 类型规则处理，不能代替缺省实参。
+Polars 类型规则处理，不能代替缺省实参。数值参数的兼容转换器会把字符串、null 和目标类型越界值
+回退为零；脚本应主动给出合法数值，不能把这种回退误认为类型验证或默认值。
 
 ## 4. 类型名称
 
@@ -313,6 +364,11 @@ col(bus)       // 读取 bus 列
 alias(1, bus)  // 生成名为 bus 的列
 select(..., bus) // 最后一个 bus 是 DataFrame 变量
 ```
+
+DataFrame 参数位置还保留 `frame_columns` 兼容后缀：当 `frame` 已在执行上下文中时，
+解析器生成一张只有 `columns:str` 列的列名表，例如 `select(all(), input_columns)` 可查看已注入
+`input` 的列名。该后缀不提供 dtype，也不会自动把依赖名改写成 `input`；引用脚本声明产生的
+表时不能依靠它建立依赖。避免给实际 DataFrame 变量使用 `_columns` 后缀，以免被特殊解析。
 
 相同裸名称在不同参数位置具有不同含义。生成脚本时应优先保留清楚的变量名，例如
 `bus_table`、`voltage_result`，并用 `col(...)` 显式访问列。

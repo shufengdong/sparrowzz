@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/ExpControl/Master.dss",
+    "root": "dss",
+    "tree_sha256": "48f54be032700b31eae973aea2132fbc8697f8c3f540ce9d8abe6851f193de08"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_execution",
+    "projector": "project_dss_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/ExpControl/Hours.csv",
+      "role": "data-asset",
+      "sha256": "0a7cd02a103571ee20bf824d8d9ba05406f45e76278e2d7727bd7c31392b7dec"
+    },
+    {
+      "path": "dss/Examples/ExpControl/Master.dss",
+      "role": "dss-entry",
+      "sha256": "4bc8fd60c4de540d2fda60a58c5b9ecd992a5d73d53501a5adc8005cb1324d96"
+    },
+    {
+      "path": "dss/Examples/ExpControl/SolveAndExportMonitors.dss",
+      "role": "dss-source",
+      "sha256": "c18e3dea989c81077e065a393c72a7316848fde883654a8c0cdcfe396958a51c"
+    },
+    {
+      "path": "dss/Examples/ExpControl/SystemPCC.dss",
+      "role": "dss-source",
+      "sha256": "67b0d641b1da4963dd0cdd528eb5c00e339cc2169eff1ea7d313c44d42f55733"
+    },
+    {
+      "path": "dss/Examples/ExpControl/VshapeHi_dss.csv",
+      "role": "data-asset",
+      "sha256": "ec53ff46ddfab5e472926dea2a53a348288e2e7d056f8b2f94c56d28b4c6396e"
+    },
+    {
+      "path": "dss/Examples/ExpControl/pclear.csv",
+      "role": "data-asset",
+      "sha256": "73080eb74fc3d875ddef1647fd3cff6793bc049d9b474da97d3cf9df5c3cd3dc"
+    },
+    {
+      "path": "dss/Examples/ExpControl/pcloud.csv",
+      "role": "data-asset",
+      "sha256": "532f95502b2a865f60d86ad109db352a560a3b1d5b0dd4746115be0ff6d260d8"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "c637d8fca2948d1d3152d6e466eab47deec6d00933b7ad76c9f25a986a96a47a"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ]
+}

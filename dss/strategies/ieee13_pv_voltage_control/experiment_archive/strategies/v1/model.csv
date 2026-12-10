@@ -1,0 +1,11 @@
+AOE ID,Enabled,AOE name,Trigger Type,Trigger Parameter,Variable Definition,
+81001,TRUE,voltage_v1,Event_Drive,,,
+,,,,,,
+AOE ID,Variable Definition,,,,,
+,,,,,,
+AOE ID,event ID,Name,Type,Timeout(ms),Expression,
+81001,1,sample,Condition,0,1,
+81001,2,execute,Condition,0,1,
+,,,,,,
+AOE ID,Source and Target Node,Name,Fail Mode,Type,Action Parameters1,Action Parameters2
+81001,1;2,voltage_support,DEFAULT,SET_POINTS,,q_set:-900000*(v_pv>2521.86597582)

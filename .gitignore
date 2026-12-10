@@ -2,3 +2,10 @@
 /**/.vscode/
 /**/.vs/
 /**/target/
+
+# Python 本地缓存。
+__pycache__/
+*.py[cod]
+
+# AOE 案例格式迁移时生成的本地文件身份记录。
+/dss/aoe_case_format_migration.json

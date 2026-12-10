@@ -10,7 +10,8 @@
     "For single-frame operations the final argument is the input DataFrame.",
     "The arity field on frame_functions is the canonical script arity. The single-frame dispatcher validates only the minimum expression count described by frame_function_arity_contract; script generators must emit the canonical signature and must not add ignored expressions.",
     "DSA functions require a tensoreval installation that includes DSA support.",
-    "New DSA scripts should use the complete network form instead of legacy compact arities."
+    "New DSA scripts should use the complete network form instead of legacy compact arities.",
+    "rename/rename_columns 由整表求值器直接分派，顶层调用严格要求 old_columns、new_columns、frame 三个参数，不适用单表函数的最小表达式数量兼容规则。"
   ],
   "frame_function_arity_contract": {
     "zero_expressions_before_frame": [
@@ -105,6 +106,19 @@
         "expr..."
       ],
       "behavior": "用表达式直接构造参数表或数据表"
+    },
+    {
+      "name": "rename",
+      "aliases": [
+        "rename_columns"
+      ],
+      "arity": 3,
+      "signature": [
+        "old_columns",
+        "new_columns",
+        "frame"
+      ],
+      "behavior": "按对应位置重命名列；新旧列名列表长度必须相同，顶层调用要求恰好三个参数；未匹配旧列名按非严格模式处理"
     },
     {
       "name": "select",
@@ -584,6 +598,10 @@
         "key..."
       ],
       "context": "Only the first argument of top-level agg/aggregate; it is not evaluated as an ordinary expression function."
+    },
+    {
+      "name": "<frame>_columns",
+      "context": "DataFrame 参数位置的兼容引用，不是函数：input_columns 或字符串 \"input_columns\" 将已有 input 的列名按原顺序组成单列 columns:String 表；input 必须存在，后缀区分大小写。"
     }
   ],
   "expression_function_contracts": [
@@ -1115,12 +1133,15 @@
       "signature": [
         "expr",
         "pattern",
-        "literal?"
+        "strict?"
       ],
       "defaults": {
-        "literal": true
+        "strict": true
       },
-      "behavior": "string contains; literal=false enables pattern semantics"
+      "behavior": "按正则表达式匹配字符串；strict 控制非法正则是否报错，不是字面量匹配开关",
+      "constraints": [
+        "第三参数必须是数值字面量；转换为 u8 后大于0启用严格模式，省略时为true"
+      ]
     },
     {
       "names": [
@@ -1323,7 +1344,7 @@
         "epoch_index",
         "solve_event_sequence"
       ],
-      "restriction": "The optional second argument is either a parameter DataFrame or a comma-separated result string. para.solver selects radial or newton and defaults to newton. Transport never selects the solver; unsupported URI schemes fail closed.",
+      "restriction": "第二参数为参数表或逗号分隔结果字符串。para.solver 接受 normal/radial/newton；前两者固定算法并拒绝冲突的 algorithm，旧 newton 保留 Normal/Newton 矩阵路由。省略 solver 且 algorithm=radial 时进入辐射状，其余按显式算法、源设置、Normal 默认值选择。传输方式不选择算法，未知 URI 失败关闭。",
       "source_transport": {
         "local_path": "supported",
         "file_uri": "supported",
@@ -1334,9 +1355,9 @@
       "result_availability": {
         "default": "bus_phase",
         "solverInput": "para.solver",
-        "solverDefault": "newton",
         "island_status": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -1355,6 +1376,7 @@
         },
         "solve_attempt": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -1384,6 +1406,7 @@
         },
         "ordinary": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -1403,6 +1426,7 @@
             "plan_requires_island_status_v2"
           ],
           "solver": [
+            "normal",
             "newton"
           ],
           "solveKind": [
@@ -1415,6 +1439,7 @@
         },
         "directFault": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -1431,6 +1456,12 @@
             "events"
           ],
           "diagnostic": "TENSOREVAL.DSS.EXECUTION.RESULT_UNAVAILABLE"
+        },
+        "solverWhenOmitted": {
+          "algorithmInput": "para.algorithm",
+          "algorithmNormalization": "trim_ascii_case_insensitive",
+          "radial": "radial",
+          "otherwise": "newton"
         }
       }
     },
@@ -1560,7 +1591,7 @@
         "network[20]",
         "para"
       ],
-      "behavior": "通用静态潮流，默认 Normal，通过 para.algorithm 选择 Newton",
+      "behavior": "通用静态潮流，默认 Normal，通过 para.algorithm 选择 Normal、辐射状或完整 Newton。",
       "default_result": "bus_voltage",
       "results": [
         "bus_voltage",
@@ -1620,6 +1651,7 @@
     },
     {
       "names": [
+        "ds_qsts",
         "ds_radial_qsts",
         "ds_newton_raphson_qsts"
       ],
@@ -1640,7 +1672,7 @@
         "para",
         "strategy"
       ],
-      "behavior": "run a quasi-static time-series study with schedules, controls, protection, monitoring, and metering",
+      "behavior": "执行曲线、控制、保护、监测和计量的 QSTS；ds_qsts 默认 Normal 并读取 para.algorithm，另两个入口固定各自算法。",
       "default_result": "bus_voltage",
       "results": [
         "bus_voltage",
@@ -2021,9 +2053,9 @@
       "result_availability": {
         "default": "bus_phase",
         "solverInput": "para.solver",
-        "solverDefault": "newton",
         "island_status": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -2042,6 +2074,7 @@
         },
         "solve_attempt": {
           "solver": [
+            "normal",
             "newton"
           ],
           "mode": [
@@ -2071,6 +2104,7 @@
         },
         "ordinary": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -2090,6 +2124,7 @@
             "plan_requires_island_status_v2"
           ],
           "solver": [
+            "normal",
             "newton"
           ],
           "solveKind": [
@@ -2102,6 +2137,7 @@
         },
         "directFault": {
           "solver": [
+            "normal",
             "radial",
             "newton"
           ],
@@ -2118,6 +2154,12 @@
             "events"
           ],
           "diagnostic": "TENSOREVAL.DSS.EXECUTION.RESULT_UNAVAILABLE"
+        },
+        "solverWhenOmitted": {
+          "algorithmInput": "para.algorithm",
+          "algorithmNormalization": "trim_ascii_case_insensitive",
+          "radial": "radial",
+          "otherwise": "newton"
         }
       }
     },

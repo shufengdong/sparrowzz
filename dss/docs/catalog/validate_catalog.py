@@ -35,7 +35,7 @@ RESULT_CONSTANTS = {
         "ds_dss_execution_plan",
         "ds_execution_plan",
     },
-    "QSTS_RESULT_NAMES": {"ds_radial_qsts", "ds_newton_raphson_qsts"},
+    "QSTS_RESULT_NAMES": {"ds_qsts", "ds_radial_qsts", "ds_newton_raphson_qsts"},
     "MONTE_CARLO_RESULT_NAMES": {"ds_monte_carlo"},
     "RESTORE_RESULT_NAMES": {"ds_restore"},
     "HARMONIC_RESULT_NAMES": {"ds_harmonic_study", "ds_harmonic_execution_plan"},
@@ -1148,7 +1148,7 @@ def validate_study_facades(functions, dataframes, study_facades, dsa_by_name):
     by_function = {facade["function"]: facade for facade in facades}
     for group in [
         ("ds_pf", "ds_radial_pf", "ds_newton_raphson_pf"),
-        ("ds_radial_qsts", "ds_newton_raphson_qsts"),
+        ("ds_qsts", "ds_radial_qsts", "ds_newton_raphson_qsts"),
         ("ds_wls_se", "ds_mnmr_se", "ds_mce_se"),
         ("ds_network_dynamics", "ds_motor_dynamics"),
     ]:
@@ -1302,7 +1302,15 @@ def validate_case_projections(case_projections, study_facades, dataframes, dsa_b
     if any(not isinstance(value, str) or not value for value in ids) or len(ids) != len(set(ids)):
         fail("case projection profile ids must be non-empty and unique")
     if len(sources) != len(set(sources)):
-        fail("each path study function must have exactly one case projection profile")
+        # 显式调用方Snapshot复用执行门面，只允许导入器和profile身份不同。
+        execution = [profile for profile in profiles if profile.get("sourceFunction") == "ds_dss_execution_plan"]
+        original = next((profile for profile in execution if profile.get("id") == "dss_execution"), None)
+        snapshot = next((profile for profile in execution if profile.get("id") == "dss_snapshot_execution"), None)
+        expected_snapshot = copy.deepcopy(original)
+        if expected_snapshot is not None:
+            expected_snapshot.update(id="dss_snapshot_execution", projector="project_dss_snapshot_execution_plan")
+        if len(sources) != len(set(sources)) + 1 or len(execution) != 2 or snapshot != expected_snapshot:
+            fail("each path study function must have exactly one case projection profile except the bounded caller Snapshot")
     if set(sources) != expected_sources:
         fail(
             "case projection source mismatch: "
@@ -1606,7 +1614,7 @@ def execution_para_values(path, label):
 
 def validate_projector_input_overrides(label, manifest, profile, bundle_dir=None):
     """执行计划只允许冻结参数表，并校验可选的显式算法。"""
-    if profile.get("projector") != "project_dss_execution_plan":
+    if profile.get("projector") not in {"project_dss_execution_plan", "project_dss_snapshot_execution_plan"}:
         return
     allowed = profile.get("frozenInputOverrides")
     if allowed != ["para"]:
@@ -1762,6 +1770,23 @@ def validate_unified_execution_catalog(functions, dataframes, study_facades, cas
     if source.get("default_result") != "bus_phase" or target.get("default_result") != "bus_phase":
         fail("unified execution default result must be bus_phase")
 
+    facade = next(item for item in study_facades["facades"] if item["function"] == "ds_execution_plan")
+    availability = source.get("result_availability", {})
+    if availability != target.get("result_availability") or availability != facade.get("resultAvailability"):
+        fail("unified execution result availability must match source, projected function and facade")
+    if "solverDefault" in availability or availability.get("solverWhenOmitted") != {
+        "algorithmInput": "para.algorithm", "algorithmNormalization": "trim_ascii_case_insensitive",
+        "radial": "radial", "otherwise": "newton",
+    }:
+        fail("unified execution omitted solver must resolve from para.algorithm")
+    for name, solvers in [
+        ("ordinary", ["normal", "radial", "newton"]), ("directFault", ["normal", "radial", "newton"]),
+        ("island_status", ["normal", "newton"]), ("solve_attempt", ["normal", "newton"]),
+        ("authoritativeBuffered", ["normal", "newton"]),
+    ]:
+        if availability.get(name, {}).get("solver") != solvers:
+            fail(f"unified execution {name} must publish its supported solver routes")
+
     para = dataframes["execution_inputs"]["para"]
     solver = next((column for column in para["contract"]["columns"] if column["name"] == "solver"), None)
     if (
@@ -1769,12 +1794,12 @@ def validate_unified_execution_catalog(functions, dataframes, study_facades, cas
         or solver is None
         or solver.get("required") is not False
         or solver.get("nullable") is not False
-        or solver.get("card", {}).get("default") != {"state": "value", "value": "newton"}
+        or solver.get("card", {}).get("default") != {"state": "omitted"}
         or solver.get("card", {}).get("enum") != {
-            "state": "values", "values": ["radial", "newton"], "caseInsensitive": True,
+            "state": "values", "values": ["normal", "radial", "newton"], "caseInsensitive": True,
         }
     ):
-        fail("execution_inputs.para must publish the exact radial|newton solver card")
+        fail("execution_inputs.para must publish the exact normal|radial|newton solver card with omitted default")
 
     status = dataframes["execution_outputs"].get("island_status", {}).get("contract")
     expected_columns = psa_island_status_columns()

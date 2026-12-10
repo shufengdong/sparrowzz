@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/civinlar model/civanlar.dss",
+    "root": "dss",
+    "tree_sha256": "abe1c2dd6ed08c8984167b2dc51937f6ad1dbe315182cbbb8627292769a799a1"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_snapshot_execution",
+    "projector": "project_dss_snapshot_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/civinlar model/civanlar.dss",
+      "role": "dss-entry",
+      "sha256": "f0b4ea550a200f4a902b4929aad6680fb05fa9b52d78ac67d2617400c2ce88b3"
+    },
+    {
+      "path": "dss/Examples/civinlar model/civanlar_busx.csv",
+      "role": "data-asset",
+      "sha256": "316b0d9dadf18e07a2d4cc36e6fba2255cd558550764ec0d58a50dd368f4482e"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "2b61d571ba0fc3483a6c27f5b794c70442446d4d7393edca3385acd17eb6e921"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ]
+}

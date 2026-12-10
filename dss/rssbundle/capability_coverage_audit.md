@@ -12,7 +12,7 @@ PSA 数值能力和参考证据，只是尚未由 `tensoreval --dss-to-rss` 正�
   公共依赖和其他非独立文件不纳入本报告的数量或结论。
 - 命令：`tensoreval --dss-to-rss --check --source-root <Version8/Distrib> <entry>`。
 - 基线结果：10 个入口转换并自执行成功，249 个独立入口转换失败。
-- 当前结果：202 个入口已经发布 bundle，68 个独立入口尚未发布；`conversion_report.csv`
+- 当前结果：209个入口已经发布bundle，63个独立入口尚未发布；`conversion_report.csv`
   的 `status` 已同步当前发布状态。2,900 步 P174、8-epoch AutoHLT、8,760 点 Ckt7 与两快照
   GFMSnap-B 均已完成
   严格检查、官方路径 bundle 生成、搬移后独立自执行和锁定 OpenDSS 数值比较。
@@ -20,6 +20,21 @@ PSA 数值能力和参考证据，只是尚未由 `tensoreval --dss-to-rss` 正�
   副本中只修正引用位置或行尾注释，再次执行以取得第二层诊断。
 - 能力覆盖必须至少有 PSA 运行时 consumer 和测试；“参考覆盖”还要求锁定 OpenDSS 输出
   或官方入口的等价投影证据。只有存在同类 API，不算案例已覆盖。
+
+## 2026-12-09 按序对标更新
+
+未修改官方源的CIM IEEE13、北美低压网Master／SecPar均已发布，当时目录为205/65/578；后续当前数量以审计基线与发布清单为准。
+CIM两阶段各覆盖57个原生节点；低压网各覆盖1170节点及420个变压器物理相端口，
+均完成独立数值和原位／改名搬移门禁。证据见[CIM记录](cim_ieee13_publication_evidence.md)与
+[低压网记录](lv_north_american_publication_evidence.md)。
+
+本轮修复初始开关后的无关声明排序及无单位纯序分量LineCode的有效快照关联；同目标布局／Like
+后写、矩阵／复制／几何等未准入组合继续走既有适配器或明确拒绝。IEEE9500原生仍不收敛且
+PSA有111条导线载流量／几何诊断；四个DOC入口停在Relay BatchEdit准入，不计入新增bundle。
+逐项机器记录见[首轮与修复后证据](remaining_ordered_parity_2026-12-09.json)。
+
+下文按日期保留各轮历史结果；2026-11-12的CIM未发布结论已由本节更新，不能用历史首诊断
+替代当前状态。最新完整清单以[README](README.md)和`conversion_report.csv`为准。
 
 ## 优先接入的 12 个入口及定向复测
 
@@ -1103,3 +1118,21 @@ release `tensoreval` 使用 `--no-default-features --features tensoreval-cli,wit
 - `cargo test -p mems --features with_dsa,tensoreval-cli --bin tensoreval -- --nocapture`：
   当时 48 项通过，包含 DSS→RSS 分类、生成、bundle 单次自执行、Redirect 后的数据资产读取和
   Newton 后端缺失时的明确拒绝。
+
+## 2026-12-09 ExpControl原始完整五段接入
+
+新增 `Examples/ExpControl/Master.dss`，当前208个已发布、64个未支持独立入口、576个片段。
+原始7份输入不变，五段各86400步；完整432000时点V/I/PQ、25个最终节点及五段源／损耗通过固定1e-3原生门禁。
+新增单相动态只限单PV相对中性点、Daily／Static及固定续算步长；PreferQ、电流限幅、零Qmax和其他调度仍明确拒绝。
+Clear声明作用域、原生目标与未投影Q指令记忆、设备先限幅再计算余量、首步Vreg与后续钳位均有回归。
+既有零动态、多成员和线间控制不因公共INACTIVE字段切换语义。复用 `dss_execution`／40表门面，冻结Newton／exact。
+严格检查、自执行、原位与改名搬移及实际Parquet最终节点对标通过。见[发布证据](expcontrol_publication_evidence.md)。
+DOC仍需单独闭合计量／保护，Transmission暂缓，年度片段不计为独立发布入口。
+
+
+## 2026-12-10 DOC 1_1专项闭合
+
+原始1_1已通过保护诊断批量下放、完整计量身份与有序区域、故障工作点及原生Deri几何默认的门禁。
+保留六份原始源、68保护器、77计量器及故障，不使用删除设备的探针作发布输入。当前为209/63/576。
+只对未采样单步Snapshot开放新区域策略，普通静态门面的几何默认合同保留。
+详见[DOC发布证据](doc_1_1_publication_evidence.md)；其他三个DOC入口尚未提升。

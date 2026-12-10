@@ -1,0 +1,6 @@
+alias,kind,element,phase,command,delay_s
+v_a,bus_vmag,675,1,false,
+v_b,bus_vmag,675,2,false,
+v_c,bus_vmag,675,3,false,
+q_actual,ibr_q,Ibr.pv675,total,false,
+q_set,ibr_q_cmd,Ibr.pv675,,true,20

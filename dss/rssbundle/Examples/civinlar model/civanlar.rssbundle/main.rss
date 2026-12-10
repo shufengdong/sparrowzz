@@ -1,0 +1,8 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/civinlar model/civanlar.dss
+// dss2rss.source-tree-sha256=abe1c2dd6ed08c8984167b2dc51937f6ad1dbe315182cbbb8627292769a799a1
+// dss2rss.psa-contract-version=0.1.0
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, snapshot_model_para] = project_dss_snapshot_execution_plan("dss/Examples/civinlar model/civanlar.dss");
+voltage = ds_execution_plan(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, para);

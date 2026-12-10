@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/ExpControl/Master.dss
+// dss2rss.source-tree-sha256=48f54be032700b31eae973aea2132fbc8697f8c3f540ce9d8abe6851f193de08
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Examples/ExpControl/Master.dss", para);

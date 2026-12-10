@@ -1,0 +1,3 @@
+# 策略清单按文件原始字节计算 SHA-256，保留 CSV 原有换行。
+*.csv -text
+experiment_archive/strategies/**/*.csv -text

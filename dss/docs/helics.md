@@ -5,6 +5,8 @@
 
 本目录由 psa-helics 的类型注册表生成，供 zjudss 等服务端按 section 检索。文档与案例资源分离：案例目录仍由 `catalog.json` 精确发现，文档不是案例。
 
+HELICS 布局共生成 7 份 Markdown；修改说明时同步本仓库 `psa-helics/src/app_contract/docs.rs` 的模板，再更新生成文档及清单。机器合同描述注册表，案例投影清单描述具体案例的完整输入。
+
 案例位于 `sparrowzz/dss/helics`，共享文档位于 `sparrowzz/dss/docs`。可用状态取决于生成器启用的功能；发布时应与目标程序使用相同的 `native-helics,qsts-mumps` 功能集合，并核对 `cosim contract --json` 与机器目录中的 `catalog/helics-engine.json` 完全一致。
 
 - 引擎：`psa_helics`

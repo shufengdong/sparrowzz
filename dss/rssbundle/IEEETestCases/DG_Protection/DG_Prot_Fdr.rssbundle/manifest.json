@@ -5,31 +5,30 @@
   "psa_contract_version": "0.1.0",
   "entry": "main.rss",
   "study": {
-    "kind": "execution_plan",
+    "kind": "fault_study",
     "compatibility": "opendss-native",
-    "solver": "newton-raphson",
     "results": [
-      "voltage"
+      "fault"
     ]
   },
   "source": {
     "entry": "dss/dss/IEEETestCases/DG_Protection/DG_Prot_Fdr.dss",
     "root": "dss",
-    "tree_sha256": "95a34b8be3422e4153235c5be1ae6feb7629731fa50c93d98c10dab2923799a1"
+    "tree_sha256": "45fbb3f8dca2817e30d1c62af86ae0d36f79fa55bf4d605e182b6463ae62ca75"
   },
   "projection": {
-    "source_function": "ds_dss_execution_plan",
-    "profile": "dss_execution",
-    "projector": "project_dss_execution_plan",
-    "target_function": "ds_execution_plan",
+    "source_function": "ds_dss_fault_study",
+    "profile": "dss_fault_study_v1",
+    "projector": "project_dss_fault_study",
+    "target_function": "ds_fault_study",
     "managed_entry": "managed.rss",
     "status": "enabled",
     "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
     "results": [
       {
-        "source": "voltage",
-        "target": "bus_phase",
-        "binding": "result_voltage"
+        "source": "fault",
+        "target": "fault",
+        "binding": "result_fault"
       }
     ]
   },
@@ -37,26 +36,18 @@
     {
       "path": "dss/dss/IEEETestCases/DG_Protection/DG_Prot_Fdr.dss",
       "role": "dss-entry",
-      "sha256": "d19abd4047f04549d0421aa63cbef4b7ae215f41091d41280d656bcdf9aad6dc"
+      "sha256": "23c512b425c8233195cfea27b842b514a4d569c4a44b021e93e7961fea9a0335"
     },
     {
       "path": "main.rss",
       "role": "main-rss",
-      "sha256": "e6583e6c4d30e787b1728d804bc8e87d7816917059ff69f3d9ce0af09530cb68"
+      "sha256": "810ebc79912b8395165cd9d11e855ab9ea3f26df086971b1e4ad2d29eb979276"
     },
     {
       "path": "managed.rss",
       "role": "managed-rss",
-      "sha256": "b54dc15dfc4a14400574dc8f8889619e1780d61f85a6de3b5de643e2cbe81bdf"
+      "sha256": "b068a6f876d334ed0daa952d739eac486d34e8f5ff73555b2bd2918d6b65df70"
     }
   ],
-  "inputs": [
-    {
-      "name": "para",
-      "path": "inputs/para.parquet",
-      "format": "parquet",
-      "sha256": "1fb0799f036a5187817584496fcdb10e643d60a6b106f0c04c13000cae2d7357",
-      "schema_sha256": "5922f11efa74938db8c9776c8844ef1e0aefcb48416195a51d936ad85c4bd7de"
-    }
-  ]
+  "inputs": []
 }

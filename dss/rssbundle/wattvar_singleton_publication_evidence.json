@@ -1,0 +1,338 @@
+{
+  "engine_base_commit": "9942a305da2540600fa339c9d8dc60c01cf887d4",
+  "engine_sources": {
+    "psa/src/dsa/parse/dss_import/admission/invcontrol.rs": "a14039c6941214a38b9fff42441d689dd8bc99eb83eaca9453cfa4dc90dfb7bd",
+    "psa/src/dsa/parse/dss_import/execution/profile.rs": "e60dfe0361a7a92d92daca961a2b70d951b12af8715afc64d228a948b31116fb",
+    "psa/src/dsa/pf/ibr_control.rs": "bd240fb92e6fb67586df5c14a1aec63703599c9251fdf7fcfb0ece4ae40eab84"
+  },
+  "native_reproduction": {
+    "identical": true,
+    "sha256": {
+      "bus_phase.csv": "3a4edabba4bb7aa15b06477114d2cdda226611edf62b10a6d1eb30c9c4924b0f",
+      "summary.csv": "564f7b7917dbe7ec2084d1920c953b35541b38155ad82b908dff71bbdf5692c2",
+      "boundary_probes.json": "f6bfc7e51eaf299e899215aa7dec47d05f3734199d104bd25dec2ab16ec31023",
+      "metadata.json": "d2aa04e7588434e12515a73143b54427d91eb1c7d10c42c79a1d0e2d957e074d"
+    }
+  },
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "source_path": "Examples/InverterModels/PVSystem/InvControl/watt-pf_watt-var/dss/SnapShot_wattvar.dss",
+  "source_sha256": "2489f2324dd0a7e27394721ce5d72d1b58026eaf26435e833e71aa3531afaa2c",
+  "binary_sha256": "f9bee34ece6e25b3125b5ee7562fd1214536619d7e6834bf56073ecff16c067d",
+  "manifest_sha256": "a6e3ad265e5e200f4cf69629340c2861943773d57b9ab29500bb1bd8b02796f4",
+  "files": [
+    {
+      "path": "dss/Examples/InverterModels/PVSystem/InvControl/watt-pf_watt-var/dss/SnapShot_wattvar.dss",
+      "role": "dss-entry",
+      "sha256": "2489f2324dd0a7e27394721ce5d72d1b58026eaf26435e833e71aa3531afaa2c"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "61f035af5d22d555f3995a18a6857e6991f2039fa43664ad73e8b59033444e29"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "06b219dd6f4dc1f2d078fb12427ebe0cf8cf4ab722b4ef99b111b35e639056fd"
+    }
+  ],
+  "study": "explicit snapshot; source contains no Solve",
+  "solver": "newton-raphson",
+  "line_model": "exact",
+  "native_metadata_sha256": "d2aa04e7588434e12515a73143b54427d91eb1c7d10c42c79a1d0e2d957e074d",
+  "consumer": "psa/tests/wattvar_singleton_reference.rs",
+  "supported_workpoints": 13,
+  "diagnostic_only_varaval_workpoints": 5,
+  "nodes_per_workpoint": 3,
+  "normalized_error_limit": 0.001,
+  "strict_check": {
+    "exit_code": 0,
+    "log": "wattvar-check.log"
+  },
+  "publish": {
+    "exit_code": 0,
+    "log": "wattvar-publish.log"
+  },
+  "runs": [
+    {
+      "exit_code": 0,
+      "log": "wattvar-original.log",
+      "label": "original",
+      "parquet_sha256": {
+        "voltage.parquet": "606d5606123f23aa33178cb1887ff891769dfe96cd26ec8a5a2f8ea6975df308"
+      }
+    },
+    {
+      "exit_code": 0,
+      "log": "wattvar-relocated.log",
+      "label": "relocated",
+      "parquet_sha256": {
+        "voltage.parquet": "606d5606123f23aa33178cb1887ff891769dfe96cd26ec8a5a2f8ea6975df308"
+      }
+    }
+  ],
+  "parquet_byte_identical": true,
+  "cli_native_voltage_error": 2.9168811676063043e-09,
+  "cli_voltage_rows": 3,
+  "native_metrics": [
+    {
+      "case": 0,
+      "name": "original",
+      "route": "execution",
+      "voltage": 2.9168811676063043e-09,
+      "pv": 7.640156333402628e-08,
+      "source": 7.008446067082e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 0,
+      "name": "original",
+      "route": "static",
+      "voltage": 2.9168811676063043e-09,
+      "pv": 7.640156333402628e-08,
+      "source": 7.008446067082e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 1,
+      "name": "varmax_0.1",
+      "route": "execution",
+      "voltage": 3.040339246309482e-10,
+      "pv": 6.131360361483109e-09,
+      "source": 8.40986591302632e-09,
+      "loss": 0.0
+    },
+    {
+      "case": 1,
+      "name": "varmax_0.1",
+      "route": "static",
+      "voltage": 3.040339246309482e-10,
+      "pv": 6.131360361483109e-09,
+      "source": 8.40986591302632e-09,
+      "loss": 0.0
+    },
+    {
+      "case": 2,
+      "name": "varmax_0.125",
+      "route": "execution",
+      "voltage": 2.766570565247949e-10,
+      "pv": 1.0848119841197455e-08,
+      "source": 1.50480388395745e-08,
+      "loss": 0.0
+    },
+    {
+      "case": 2,
+      "name": "varmax_0.125",
+      "route": "static",
+      "voltage": 2.766570565247949e-10,
+      "pv": 1.0848119841197455e-08,
+      "source": 1.50480388395745e-08,
+      "loss": 0.0
+    },
+    {
+      "case": 3,
+      "name": "varmax_0.3",
+      "route": "execution",
+      "voltage": 2.6561540210625978e-08,
+      "pv": 6.516351795937996e-07,
+      "source": 8.066755742232439e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 3,
+      "name": "varmax_0.3",
+      "route": "static",
+      "voltage": 2.6561540210625978e-08,
+      "pv": 6.516351795937996e-07,
+      "source": 8.066755742232439e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 4,
+      "name": "varmax_0.32",
+      "route": "execution",
+      "voltage": 1.971142914583049e-09,
+      "pv": 4.044906252095816e-08,
+      "source": 5.759347286784487e-08,
+      "loss": 0.0
+    },
+    {
+      "case": 4,
+      "name": "varmax_0.32",
+      "route": "static",
+      "voltage": 1.971142914583049e-09,
+      "pv": 4.044906252095816e-08,
+      "source": 5.759347286784487e-08,
+      "loss": 0.0
+    },
+    {
+      "case": 5,
+      "name": "varmax_0.33",
+      "route": "execution",
+      "voltage": 4.6775066913981235e-08,
+      "pv": 1.045921296678092e-06,
+      "source": 1.2844180202742683e-06,
+      "loss": 0.0
+    },
+    {
+      "case": 5,
+      "name": "varmax_0.33",
+      "route": "static",
+      "voltage": 4.6775066913981235e-08,
+      "pv": 1.045921296678092e-06,
+      "source": 1.2844180202742683e-06,
+      "loss": 0.0
+    },
+    {
+      "case": 6,
+      "name": "varmax_0.35",
+      "route": "execution",
+      "voltage": 6.454894465972903e-08,
+      "pv": 1.379431808953053e-06,
+      "source": 1.7732773108559252e-06,
+      "loss": 0.0
+    },
+    {
+      "case": 6,
+      "name": "varmax_0.35",
+      "route": "static",
+      "voltage": 6.454894465972903e-08,
+      "pv": 1.379431808953053e-06,
+      "source": 1.7732773108559252e-06,
+      "loss": 0.0
+    },
+    {
+      "case": 7,
+      "name": "varmax_0.37",
+      "route": "execution",
+      "voltage": 8.387039455522578e-08,
+      "pv": 1.7435610208306759e-06,
+      "source": 2.3041884213593107e-06,
+      "loss": 0.0
+    },
+    {
+      "case": 7,
+      "name": "varmax_0.37",
+      "route": "static",
+      "voltage": 8.387039455522578e-08,
+      "pv": 1.7435610208306759e-06,
+      "source": 2.3041884213593107e-06,
+      "loss": 0.0
+    },
+    {
+      "case": 8,
+      "name": "varmax_0.375",
+      "route": "execution",
+      "voltage": 7.606414963793734e-10,
+      "pv": 1.7498760941922686e-08,
+      "source": 1.1623968523890891e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 8,
+      "name": "varmax_0.375",
+      "route": "static",
+      "voltage": 7.606414963793734e-10,
+      "pv": 1.7498760941922686e-08,
+      "source": 1.1623968523890891e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 9,
+      "name": "varmax_0.38",
+      "route": "execution",
+      "voltage": 7.975181616255984e-10,
+      "pv": 1.8726061735370355e-08,
+      "source": 1.262841218586859e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 9,
+      "name": "varmax_0.38",
+      "route": "static",
+      "voltage": 7.975181616255984e-10,
+      "pv": 1.8726061735370355e-08,
+      "source": 1.262841218586859e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 10,
+      "name": "varmax_0.5",
+      "route": "execution",
+      "voltage": 2.9168811676063043e-09,
+      "pv": 7.640156333402628e-08,
+      "source": 7.008446067082e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 10,
+      "name": "varmax_0.5",
+      "route": "static",
+      "voltage": 2.9168811676063043e-09,
+      "pv": 7.640156333402628e-08,
+      "source": 7.008446067082e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 11,
+      "name": "varmax_0.7",
+      "route": "execution",
+      "voltage": 2.9168811676063043e-09,
+      "pv": 7.640156333402628e-08,
+      "source": 7.008446067082e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 11,
+      "name": "varmax_0.7",
+      "route": "static",
+      "voltage": 2.9168811676063043e-09,
+      "pv": 7.640156333402628e-08,
+      "source": 7.008446067082e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 12,
+      "name": "varmax_1.0",
+      "route": "execution",
+      "voltage": 2.9168811676063043e-09,
+      "pv": 7.640156333402628e-08,
+      "source": 7.008446067082e-07,
+      "loss": 0.0
+    },
+    {
+      "case": 12,
+      "name": "varmax_1.0",
+      "route": "static",
+      "voltage": 2.9168811676063043e-09,
+      "pv": 7.640156333402628e-08,
+      "source": 7.008446067082e-07,
+      "loss": 0.0
+    }
+  ],
+  "max_errors": {
+    "voltage": 8.387039455522578e-08,
+    "pv": 1.7435610208306759e-06,
+    "source": 2.3041884213593107e-06,
+    "loss": 0.0
+  },
+  "verification": {
+    "psa_import_tests": 615,
+    "reference_manifest_tests": 43,
+    "new_regression_tests": 2,
+    "existing_wattvar_numeric_tests": 4,
+    "catalog_tests": 96,
+    "bundle_projection_enabled": 206,
+    "bundle_projection_disabled": 0,
+    "independent_readonly_review": "无阻断问题",
+    "zjudss_service_validation": "未执行"
+  },
+  "verification_log_sha256": {
+    "psa-final-13.log": "6f1ae2780cbb8fdfd3673939dc7482510b9bdeb16430e75485ee97d0468a3e8e",
+    "wattvar-existing.log": "3409f75b969bafc3efc956308bb52437bcbb3c715b7816356bb639faeb14ce48",
+    "catalog.log": "b8a7f2f0bc6daecea914773a780b11f2195e38a7e341f280759bfa0e3c2efec7",
+    "catalog-tests.log": "5318d35d0844297064225cbce0d4ed05eaad8a05f685e33d45f5c0be881a5461",
+    "bundle-audit.log": "b882ff6a5708da9bddc41f73ef8265c97e99f3031b633a92ac573cfbe998de89",
+    "cli-build.log": "1f2dfc10172968eae8f122f2c5489508360e21263a7357dc180ca7f3316b265c"
+  }
+}

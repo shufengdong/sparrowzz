@@ -1,0 +1,9 @@
+[package]
+name = "codex-aoe-case-plots"
+version = "0.1.0"
+edition = "2024"
+
+[workspace]
+
+[dependencies]
+plotters = { version = "0.3.7", default-features = false, features = ["svg_backend", "line_series"] }
