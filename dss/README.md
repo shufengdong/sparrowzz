@@ -11,6 +11,12 @@
 HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README.md) 和
 [`docs/helics.md`](docs/helics.md)。
 
+AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字段统一为 `control_models`；
+已经生成的策略案例及资料快照也已迁移，不再接受旧 `models` 清单字段。
+迁移同步了路径和哈希引用，原始文件身份见[格式迁移记录](aoe_case_format_migration.json)。
+本次没有重跑历史数值仿真，复放新格式须使用重新构建的程序。`models/` 中的 DSS 电气网络模型
+仍按其原有含义使用，不属于 AOE 控制模型目录。
+
 ## 定位
 
 `tensoreval` 不是 OpenDSS 的替代求解器，而是把 OpenDSS 工作流编译进 Rust 原生运行时

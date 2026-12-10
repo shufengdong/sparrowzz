@@ -172,6 +172,7 @@ harmonic profile 当前没有发布案例。AutoAdd/RelCalc 的新 bundle
 AOE 包使用单独的 manifest 格式 `psa.aoe.strategy.bundle` / `schema_version=1`，与
 本目录 JSON 的 schema version、rssbundle manifest v2 不是同一种版本。旧 AOE v1/v2
 需要[显式迁移](../aoe_custom_strategy.md#策略包格式)，不能作为当前格式直接读取。
+当前模型清单字段为 `control_models`，控制模型子目录为 `aoes/`；旧字段 `models` 不再接受。
 
 三种 QSTS 的 `execution_trace` 仅在 `fault` 非空且没有启用策略行时不可用。
 该条件由 version 2 的 `conditional_unavailable.when` 与 `unless` 共同表达，详见下节。

@@ -402,7 +402,7 @@ ReactivePower 的 Above/Below。DSS 导入器另保留 `source_order`,
 提供 `strategy_root` 时，本地目录和所有文件都不能越出该规范化根。远程源必须构建启用
 `aoe-strategy-remote` 且运行环境设置 `PSA_AOE_ALLOW_REMOTE=1`，默认不触网。
 
-策略目录由 `manifest.json`、`points`、有序 `models` 和可选 `case` 组成，当前只有单一
+策略目录由 `manifest.json`、`points`、有序 `control_models` 和可选 `case` 组成，当前只有单一
 schema `psa.aoe.strategy.bundle` / `schema_version=1`：
 
 ```json
@@ -412,15 +412,17 @@ schema `psa.aoe.strategy.bundle` / `schema_version=1`：
   "policy_version": 1,
   "points": { "path": "points.csv", "sha256": "<sha256>" },
   "case": { "path": "case.json", "sha256": "<sha256>" },
-  "models": [{ "path": "models/a.csv", "sha256": "<sha256>" }]
+  "control_models": [{ "path": "aoes/a.csv", "sha256": "<sha256>" }]
 }
 ```
 
-`models` 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一；模型路径
+`control_models` 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一；模型路径
 必须以 `.csv` 结尾且是安全相对路径。`case` 可选，只作为哈希校验和复现身份，不覆盖
 调用方的网络、`solution` 或 `para`。
+模型列表只接受 `control_models` 字段，旧 `models` 字段及新旧字段并存均拒绝。
+控制模型使用子目录时统一命名为 `aoes/`。
 旧 v1/v2 schema 与 `files` 映射明确拒绝；v1 需转换映射，v2 可保留点表对象及模型数组
-并更新 schema/version，均需保留模型加载顺序。`schema_version` 与引擎 `policy_version`
+并把原 `models` 字段改为 `control_models`、更新 schema/version，均需保留模型加载顺序。`schema_version` 与引擎 `policy_version`
 分别核对，不能互相替代。
 完整示例、SHA-256 重算和稳定错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)；
 `points.csv` 的列定义、kind/phase 取值和 `element` 前缀规则见该页的

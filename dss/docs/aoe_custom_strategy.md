@@ -49,7 +49,7 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 
 单文件输入为 `AoeStrategyInput { model_csv, points_csv }`；多模型文件使用
 `AoeStrategyBundleInput { model_csvs, points_csv }`，`model_csvs` 顺序即 manifest
-`models` 数组顺序。每个模型文件独立解析，AOE ID 跨文件必须唯一。
+`control_models` 数组顺序。每个模型文件独立解析，AOE ID 跨文件必须唯一。
 多来源输入使用 `AoeStrategyNamedBundleInput { strategy_id, model_csvs, points_csv }`
 与 `AoeStrategyGroupInput { bundles }`；故障和轨迹选项使用
 `AoeStrategyStudyOptions { fault, execution_trace }`，组合结果为
@@ -215,8 +215,8 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 - 33 参数：原有 QSTS；
 - 第 34 个 `strategy` DataFrame：列为 `strategy_dir`、`strategy_url`、`strategy_root`、
   `enabled`、`strategy_id`；每行只选择一种来源，本地行共享根，多行按表行顺序加载；
-- 策略包使用 `manifest.json`、`points`、有序 `models` 和可选 `case`；
-- `models` 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；
+- 策略包使用 `manifest.json`、`points`、有序 `control_models` 和可选 `case`；
+- `control_models` 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；
 - 启用策略时 `control_mode` 必须显式为 `TIME`、`STATIC` 或 `EVENT`；`OFF`、缺省和
   非法值拒绝；
 - 启用策略时可以同时使用非空 `fault` 和 `execution_trace`。故障期间保护优先；
@@ -261,16 +261,17 @@ PLCC 使用异步 `Dispatcher`：常驻进程、量测驱动，支持事件超�
   "policy_version": 1,
   "points": { "path": "points.csv", "sha256": "<sha256>" },
   "case": { "path": "case.json", "sha256": "<sha256>" },
-  "models": [
-    { "path": "models/model_1.csv", "sha256": "<sha256>" },
-    { "path": "models/model_2.csv", "sha256": "<sha256>" }
+  "control_models": [
+    { "path": "aoes/model_1.csv", "sha256": "<sha256>" },
+    { "path": "aoes/model_2.csv", "sha256": "<sha256>" }
   ]
 }
 ```
 
 - `schema` 必须为 `psa.aoe.strategy.bundle`，`schema_version` 必须为 `1`；
 - `policy_version` 必须等于发布常量 `AOE_STRATEGY_POLICY_VERSION`（当前为 `1`）；
-- `points` 和 `models` 必需；`models` 非空，按数组顺序加载，AOE ID 跨文件必须唯一；
+- `points` 和 `control_models` 必需；`control_models` 非空，按数组顺序加载，AOE ID 跨文件必须唯一；
+- 旧字段 `models` 不再接受，也不能同时提供新旧字段；控制模型子目录统一使用 `aoes/`；
 - `case` 可选，只参与包身份和复现记录，不覆盖调用方网络、`solution` 或 `para`；
 - 所有声明路径必须是安全相对路径，不能是绝对路径、URI 或含 `..`；模型路径必须以
   `.csv` 结尾；
@@ -280,9 +281,9 @@ PLCC 使用异步 `Dispatcher`：常驻进程、量测驱动，支持事件超�
 
 旧 v1/v2 包均需改用上述 schema 与 `schema_version=1`，具体迁移区别为：
 
-- v1：把 `files` 映射中的点表转换为 `points` 对象，模型转换为 `models` 数组，
+- v1：把 `files` 映射中的点表转换为 `points` 对象，模型转换为 `control_models` 数组，
   需要保留的复现文件转换为可选 `case` 对象。
-- v2：保留原 `points`、`case` 对象与 `models` 数组，只改 schema 并增加格式版本；
+- v2：保留原 `points`、`case` 对象，把原 `models` 数组改名为 `control_models`，再改 schema 并增加格式版本；
   必须保留模型数组顺序，也可以按新合同省略 case。
 
 文件字节未变时可沿用原 SHA-256，修改文件后才更新对应摘要；manifest 自身已改变，
@@ -383,7 +384,7 @@ h = lambda p: hashlib.sha256((d / p).read_bytes()).hexdigest()
 m['points']['sha256'] = h(m['points']['path'])
 if 'case' in m:
     m['case']['sha256'] = h(m['case']['path'])
-for model in m['models']:
+for model in m['control_models']:
     model['sha256'] = h(model['path'])
 (d / 'manifest.json').write_text(json.dumps(m, indent=2) + '\n')
 PY

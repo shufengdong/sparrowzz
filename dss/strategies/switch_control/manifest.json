@@ -6,7 +6,7 @@
     "path": "points.csv",
     "sha256": "136a9b8aee26685c728be728ef7a032fb864b35e553cafb8fc45faf648bf1ab0"
   },
-  "models": [
+  "control_models": [
     {
       "path": "model.csv",
       "sha256": "42532a2ca4b208eec9781bc887d3bf5b833f874f3fcd9d2ac59dcdc0473fb2b9"
