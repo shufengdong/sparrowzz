@@ -129,7 +129,7 @@ bundle manifest schema v2 的 `projection` 包含 `source_function`、`profile`�
 结果卡使用 manifest 的 `results[].target` 写入 profile 声明的 selector；最终输出资源名使用
 `results[].binding`。宿主禁止把 `source.entry` 或 `source.root` 传给受管脚本。
 
-当前208个发布案例均为 `enabled`：175个 execution plan（137个辐射状路由、38个矩阵路由）、
+当前209个发布案例均为 `enabled`：176个 execution plan（137个辐射状路由、39个矩阵路由）、
 10个 dynamic、9个 static radial、7个 study sequence、5个 Newton static 和2个 fault；
 harmonic profile 当前没有发布案例。AutoAdd/RelCalc 的新 bundle
 会发布 `disabled` profile 与 `TENSOREVAL.RSS.BUNDLE.PROJECTION_UNAVAILABLE`，不会生成近似研究。
@@ -391,9 +391,9 @@ python3 dss/docs/catalog/test_validate_catalog.py
 ```
 
 校验器遍历 `study_facades.json` 的全部门面及传递 `base_schema` 引用，还扫描全部 rssbundle
-manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两个命令均通过且完整性诊断为零。2026-12-09 本轮验证为 33 个 DSA 函数、
-20个门面、208个 bundle、0个完整性诊断，98项 Python 测试通过；MEMS全目录运行时投影审计为
-`enabled=208, disabled=0`。该结果不表示运行服务已
+manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两个命令均通过且完整性诊断为零。2026-12-10 本轮验证为 33 个 DSA 函数、
+20个门面、209个 bundle、0个完整性诊断，98项 Python 测试通过；MEMS全目录运行时投影审计为
+`enabled=209, disabled=0`。该结果不表示运行服务已
 加载新目录；消费端须以匹配 binary 和资源树重启并发布新 snapshot，旧 snapshot 不热更新。
 
 ## Ordered study sequence v1
@@ -445,3 +445,9 @@ emit them; older injected frames may omit them and retain their parser defaults
 新增单相动态限单PV相对中性点、Daily／Static、固定续算步长、PreferQ=false和LimitCurrent=false；零Qmax及其他调度组合继续拒绝。
 Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬移的Parquet逐字节一致。
 当前208个bundle全部可投影，0禁用；详见[发布证据](../../rssbundle/expcontrol_publication_evidence.md)。
+
+
+2026-12-10新增DOC `Examples/DOCTechNote/1_1.dss` 原始两阶段，当前209个bundle。
+复用 `dss_execution`／40表执行门面，冻结Newton／exact；未采样Snapshot区域使用可选
+`zone_policy=native_snapshot`，默认legacy与可空字段合同保留；Take／Save／自动采样／负荷调整拒绝。
+完整数值和实际Parquet门禁见[发布证据](../../rssbundle/doc_1_1_publication_evidence.md)。

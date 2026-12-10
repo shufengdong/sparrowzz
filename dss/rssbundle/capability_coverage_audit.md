@@ -12,7 +12,7 @@ PSA 数值能力和参考证据，只是尚未由 `tensoreval --dss-to-rss` 正�
   公共依赖和其他非独立文件不纳入本报告的数量或结论。
 - 命令：`tensoreval --dss-to-rss --check --source-root <Version8/Distrib> <entry>`。
 - 基线结果：10 个入口转换并自执行成功，249 个独立入口转换失败。
-- 当前结果：208个入口已经发布bundle，64个独立入口尚未发布；`conversion_report.csv`
+- 当前结果：209个入口已经发布bundle，63个独立入口尚未发布；`conversion_report.csv`
   的 `status` 已同步当前发布状态。2,900 步 P174、8-epoch AutoHLT、8,760 点 Ckt7 与两快照
   GFMSnap-B 均已完成
   严格检查、官方路径 bundle 生成、搬移后独立自执行和锁定 OpenDSS 数值比较。
@@ -1128,3 +1128,11 @@ Clear声明作用域、原生目标与未投影Q指令记忆、设备先限幅�
 既有零动态、多成员和线间控制不因公共INACTIVE字段切换语义。复用 `dss_execution`／40表门面，冻结Newton／exact。
 严格检查、自执行、原位与改名搬移及实际Parquet最终节点对标通过。见[发布证据](expcontrol_publication_evidence.md)。
 DOC仍需单独闭合计量／保护，Transmission暂缓，年度片段不计为独立发布入口。
+
+
+## 2026-12-10 DOC 1_1专项闭合
+
+原始1_1已通过保护诊断批量下放、完整计量身份与有序区域、故障工作点及原生Deri几何默认的门禁。
+保留六份原始源、68保护器、77计量器及故障，不使用删除设备的探针作发布输入。当前为209/63/576。
+只对未采样单步Snapshot开放新区域策略，普通静态门面的几何默认合同保留。
+详见[DOC发布证据](doc_1_1_publication_evidence.md)；其他三个DOC入口尚未提升。

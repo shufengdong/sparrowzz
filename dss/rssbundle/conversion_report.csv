@@ -404,7 +404,7 @@ Examples/DistanceRelays/DistanceRelayTest.DSS,converted,,,0,.,"Dynamic Distance 
 Examples/DistanceRelays/ReverseDistanceRelayTest.DSS,converted,,,0,.,"Reverse-observer Dynamic Distance timing, monitor V/I numerical comparison, and portable bundle self-execution passed"
 Examples/DistanceRelays/ReverseTD21RelayTest.DSS,converted,,,0,.,"Reverse-observer Dynamic TD21 timing, four-shot permanent-fault lockout, monitor V/I numerical comparison, and portable bundle self-execution passed"
 Examples/DistanceRelays/TD21RelayTest.DSS,converted,,,0,.,"Dynamic TD21 timing, four-shot permanent-fault lockout, monitor V/I numerical comparison, and portable bundle self-execution passed"
-Examples/DOCTechNote/1_1.dss,unsupported,PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED,PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED,1,.,batchedit: BatchEdit Relay..* has no admitted execution lowering; use explicit Edit commands
+Examples/DOCTechNote/1_1.dss,converted,,,0,.,原样两阶段Snapshot；1170节点、68 Relay、77 EnergyMeter；完整原生门禁与原位/改名搬移通过，Newton/exact，计量未采样。
 Examples/DOCTechNote/1_2.dss,unsupported,PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED,PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED,1,.,batchedit: BatchEdit Relay..* has no admitted execution lowering; use explicit Edit commands
 Examples/DOCTechNote/2_1.dss,unsupported,PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED,PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED,1,.,batchedit: BatchEdit Relay..* has no admitted execution lowering; use explicit Edit commands
 Examples/DOCTechNote/2_2.dss,unsupported,PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED,PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED,1,.,batchedit: BatchEdit Relay..* has no admitted execution lowering; use explicit Edit commands

@@ -490,6 +490,13 @@ voltage_level, aux1..aux30, action, on_time, action_param, param, reduce_pct`。
 `source_order, option, kva_normal, kva_emerg, peak_current`。区域成员名称和电气拓扑必须能
 一致解析。
 
+可选 `zone_policy` 默认为 `legacy`，保留既有区域行为。`native_snapshot` 只接受
+单步、关闭计量采样的 Snapshot，并要求所有启用计量器使用同一策略；边界和
+`zone_elements` 使用完整 `Class.Name`，按计量器声明顺序认领支路和负荷。初始成员
+须与当前拓扑一致，控制后重新分区。此策略仅支持 Reset/Clear 和只读 ZoneList，
+拒绝自动采样、Take、Save、分配和削减；不声明能量积分、容量或 EEN/UE 的原生一致性。
+当前只覆盖二端线路、开关及双绕组变压器，开断计量边界和含点负荷名仍拒绝。
+
 ### `fault`
 
 静态故障的核心列为：

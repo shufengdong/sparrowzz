@@ -8645,6 +8645,7 @@
         "terminal": "u32",
         "enabled": "bool",
         "zone_elements": "list<str>",
+        "zone_policy": "str",
         "local_only": "bool",
         "customers": "f64",
         "voltage_level": "f64",
@@ -8712,6 +8713,13 @@
           {
             "name": "zone_elements",
             "dtype": "list<str>",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "zone_policy",
+            "dtype": "str",
             "required": false,
             "nullable": true,
             "unit": "not_applicable"
@@ -40649,6 +40657,7 @@
         "terminal",
         "enabled",
         "zone_elements",
+        "zone_policy",
         "local_only",
         "customers",
         "voltage_level",
@@ -40717,6 +40726,13 @@
           {
             "name": "zone_elements",
             "dtype": "list<str>",
+            "required": true,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "zone_policy",
+            "dtype": "str",
             "required": true,
             "nullable": true,
             "unit": "not_applicable"

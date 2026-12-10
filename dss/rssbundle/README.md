@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 208 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入 ExpControl 原始完整五段 |
-| 当前尚未发布的独立入口 | 64 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
+| 已转换并发布 bundle | 209 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入 DOC 1_1 原始两阶段 |
+| 当前尚未发布的独立入口 | 63 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-208 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+209 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解器固定在 `inputs/para.parquet` 的 `solver=radial|newton`，调用方只有显式提供新的 `para`
 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,12 @@
 单 study `.rssbundle` 使用 schema v2，NEV
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 208 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。2026-12-09 使用最新代码重建 Release 测试程序，
-完整运行时投影审计确认 `enabled=208, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 209 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。2026-12-10 使用最新代码重建 Release 测试程序，
+完整运行时投影审计确认 `enabled=209, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 208 个发布入口；
-其余 64 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 209 个发布入口；
+其余 63 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
 
 2026-12-09 新增未修改的 `Examples/CIM/IEEE13_CDPSM.dss`，固定 Newton 与精确线路模型。
@@ -1748,3 +1748,14 @@ tensoreval --dss-to-rss --mode bundle \
 新增单相动态限单PV相对中性点、Daily／Static、固定续算步长、PreferQ=false和LimitCurrent=false；零Qmax及其他调度组合继续拒绝。
 Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬移的Parquet逐字节一致。
 当前208个bundle全部可投影，0禁用；详见[发布证据](expcontrol_publication_evidence.md)。
+
+## 2026-12-10 DOC 1_1原始两阶段接入
+
+新增 `Examples/DOCTechNote/1_1.dss`，当前209个已发布、63个未支持独立入口、576个片段。
+六份官方输入保持原始字节，保留68个Relay、77个EnergyMeter及SLG故障。Normal与Newton均以
+精确线路模型通过两阶段1170节点、源／损耗、完整保护绑定／终态、1315支路与624负荷归属、
+231边界相V/I/PQ和81个几何矩阵分量的原生门禁，固定门限1e-3。
+复用 `dss_execution`／40表门面；发布冻结Newton／exact。原位及独立改名搬移的Parquet逐字节一致，
+实际产物最终1170节点最大归一化复电压误差约1.12e-6。原生Snapshot未采样，不声明计量积分、
+容量、EEN/UE、67寄存器映射或详细EventLog文本一致；新区域策略拒绝Take／Save／自动采样和负荷调整。
+只提升1_1；1_2、2_1、2_2仍需独立验证。见[发布证据](doc_1_1_publication_evidence.md)。
