@@ -191,6 +191,168 @@ def check_audit(path, cfg, result):
         require(result[mode]['numerical_retries'] == st['retries'], '数值重试汇总与失败记录不符')
 
 
+def check_workflow_models(path):
+    """从实际CSV逆向命名空间，逐字核对原求解问题与初始状态。"""
+    import csv
+    import re
+    csv.field_size_limit(2_000_000)
+    manifest = json.loads((path/'aoes'/'workflow-manifest.json').read_text())
+    require(manifest['version'] == 1, '未知工作流清单版本')
+    with (path/'aoes'/'control.csv').open(newline='') as stream:
+        rows = list(csv.reader(stream))
+    actions = [row for row in rows if len(row)>5 and row[4] in ['NLP','NONE','SET_POINTS']]
+    expected = [('central_grid',1,'central','grid'),('central_island',1,'central','island'),
+                ('mc3',10,'mc',None),('mc3_cold',11,'mc',None),('mc4',20,'mc',None),('mc4_cold',21,'mc',None),
+                ('mc5',30,'mc',None),('mc5_cold',31,'mc',None),('dms_grid',40,'dms','grid'),
+                ('dms_grid_cold',41,'dms','grid'),('dms_island',40,'dms','island'),('dms_island_cold',41,'dms','island')]
+    require(set(manifest['solvers']) == {str(i) for i in range(1,13)}, '求解器命名空间数量不符')
+    all_names = set()
+    for sid,(name,stage,role,mode) in enumerate(expected,1):
+        spec = manifest['solvers'][str(sid)]
+        require((spec['name'],spec['stage'],spec['role'],spec['mode']) == (name,stage,role,mode), '求解器身份或阶段变更')
+        with (path/'aoes'/f'{name}.csv').open(newline='') as stream:
+            original = list(csv.reader(stream))
+        source = next(row for row in original if len(row)>5 and row[4]=='NLP')
+        target = actions[spec['action_index']]
+        require(target[4] == 'NLP', '工作流未执行真实NLP动作')
+        mapping = spec['variables']
+        require(all(value == name+'_'+key for key,value in mapping.items()), '局部命名空间不独立')
+        require(not all_names.intersection(mapping.values()), '求解器私有缓存重叠')
+        all_names.update(mapping.values())
+        restored = re.sub(r'\b[A-Za-z_][A-Za-z_0-9]*\b',lambda match:{v:k for k,v in mapping.items()}.get(match.group(),match.group()),target[5])
+        require(restored == source[5], '工作流修改了原目标、约束、边界、初值或变量顺序')
+        require(target[6] == source[6], '工作流改变了NLP求解参数')
+        source_initials = dict(item.split(':',1) for item in original[4][1].split(';'))
+        require(set(mapping) == set(source_initials), '求解变量清单不完整')
+        # 定义行的目标是变量而不是动作边，依据第二列名称识别。
+        definitions = next(row[1] for row in rows if len(row)>1 and row[0]=='82040' and 'wf_stage:' in row[1])
+        initials = dict(item.split(':',1) for item in definitions.split(';'))
+        require(all(initials[mapping[key]] == value for key,value in source_initials.items()), '求解器初始缓存偏离原模型')
+        if '_cold' in name:
+            check_same_problem(path/'aoes'/f'{name.removesuffix("_cold")}.csv',path/'aoes'/f'{name}.csv')
+    for row in actions:
+        if row[4]=='SET_POINTS':
+            targets = {item.split(':',1)[0].strip() for text in row[5:7] for item in text.split(';') if ':' in item}
+            require(not targets.intersection(all_names), '算术动作覆盖了求解器私有冷热缓存')
+    return manifest,all_names
+
+
+def check_workflow_audit(path, cfg, result):
+    """从真实逐扫描发布动作独立重建MC、DMS、对偶和终止判断。"""
+    manifest,private_names = check_workflow_models(path)
+    require(hashlib.sha256((path/'aoes'/'workflow-manifest.json').read_bytes()).hexdigest() == result['workflow_manifest_sha256'], '工作流身份清单哈希不符')
+    by_action = {spec['action_index']:spec for spec in manifest['solvers'].values()}
+    with (path/'audit.jsonl').open() as stream:
+        records = [json.loads(line) for line in stream]
+    require([row['mode'] for row in records] == ['grid','island'], '必须按同一进程运行两种外部实验场景')
+    previous_time = -1
+    for record in records:
+        mode = record['mode']
+        require(record['inputs'] == {'island_mode':float(mode=='island')}, '运行器注入了业务答案或协调量')
+        reply = record['reply']
+        workflow = reply['workflow']
+        trace = workflow['trace']
+        require(reply['ok'] and workflow['status']==1 and reply['commands']['cmd_wf_status']==1, 'AOE没有明确完成')
+        require(workflow['scans'] == len(trace), '扫描审计不完整')
+        state = {'z':{f'z{m}_{t}':0.0 for m in [3,4,5] for t in range(24)},
+                 'u':{f'u{m}_{t}':0.0 for m in [3,4,5] for t in range(24)},
+                 'x':{},'plan':{},'mc':set(),'step':0,'central_count':0,'count':0,'retries':[]}
+        pending = None
+        terminal = False
+        feedback = {'failed':0,'kind':0,'action_index':-1}
+        for index,item in enumerate(trace):
+            require(not terminal, '完成后仍继续调度')
+            require(item['scan']==index and item['failure_input']==feedback, '扫描编号或失败反馈时序不正确')
+            require(item['now_ms'] > previous_time, '扫描时钟不连续递增')
+            previous_time = item['now_ms']
+            require(bool(item['reset']) == (index==0), '工作流复位输入不正确')
+            if 'error' in item:
+                error = item['error']
+                require(not item.get('commands'), '失败扫描发布了旧命令')
+                spec = by_action.get(error['action_index'])
+                require(pending is None and spec is not None and spec['role'] in ['mc','dms'] and '_cold' not in spec['name'] and error['kind']=='SolverFailure', '不允许的失败或重复数值回退')
+                pending = spec
+                feedback = {'failed':1,'kind':error['code'],'action_index':error['action_index']}
+                state['retries'].append({'solver':spec['name'],'error':error})
+                continue
+            feedback = {'failed':0,'kind':0,'action_index':-1}
+            commands = item['commands']
+            require(all(math.isfinite(value) for value in commands.values()), '发布命令含非有限值')
+            require(commands['cmd_wf_status'] in [0,1], '成功结果含失败终态')
+            require(int(commands['cmd_iteration']) in [state['step'],state['step']+1], 'AOE迭代编号跳跃')
+            if item['solvers']:
+                require(len(item['solvers'])==1, '同一扫描包含多个求解阶段')
+                audit = item['solvers'][0]
+                require(audit['status']=='locally_optimal', 'NLP未严格成功')
+                spec = by_action.get(audit['action_index'])
+                require(spec is not None and spec == manifest['solvers'][str(int(commands['cmd_solver_id']))], '发布的求解器身份与真实动作不符')
+                if pending:
+                    require(spec['name']==pending['name']+'_cold', 'AOE未选择同问题一次冷启')
+                    pending = None
+                else:
+                    require('_cold' not in spec['name'], '没有失败却选择冷启')
+                numeric = {}
+                for action in item['actions']:
+                    numeric.update(action[2].get('num_result',{}))
+                require(all(target in numeric for target in spec['variables'].values()), '缺少真实求解解')
+                values = {key:numeric[target] for key,target in spec['variables'].items()}
+                if spec['role']=='central':
+                    require(state['central_count']==0 and state['step']==0 and not state['mc'] and spec['mode']==mode, '中央求解次数或模式不正确')
+                    state['central_count'] += 1
+                    central_commands = {key.replace('cmd_central_','cmd_',1):value for key,value in commands.items() if key.startswith('cmd_central_')}
+                    require(all(abs(central_commands[f'cmd_{name}']-value)<1e-8 for name,value in values.items() if f'cmd_{name}' in central_commands), '中央发布值不等于真实解')
+                    require_plan_equal(result[mode]['central']['dispatch'],command_dispatch(cfg,central_commands,range(2,7)))
+                elif spec['role']=='mc':
+                    m = int(spec['name'][2])
+                    require(state['central_count']==1 and state['mc']==set(range(3,m)), 'MC执行顺序不正确')
+                    require(all(abs(commands[f'cmd_z{b}_{t}']-state['z'][f'z{b}_{t}'])<1e-9 and abs(commands[f'cmd_u{b}_{t}']-state['u'][f'u{b}_{t}'])<1e-9 for b in [3,4,5] for t in range(24)), 'MC使用了错误协调消息')
+                    require(all(abs(commands[f'cmd_{name}']-value)<1e-8 for name,value in values.items()), 'MC设备命令不等于求解解')
+                    plan = command_dispatch(cfg,commands,[m])
+                    state['plan'].update(plan)
+                    state['mc'].add(m)
+                    for t,row in enumerate(plan[str(m)]):
+                        require(abs(commands[f'cmd_x{m}_{t}']-row['p'])<1e-8, 'MC的PCC消息不等于实际设备命令')
+                        state['x'][f'x{m}_{t}'] = commands[f'cmd_x{m}_{t}']
+                    state['count'] += 1
+                else:
+                    require(spec['mode']==mode and state['mc']=={3,4,5} and 'new_z' not in state, 'DMS执行顺序或模式不符')
+                    require(all(abs(commands[f'cmd_{key}']-value)<1e-8 for key,value in state['x'].items()), 'DMS未使用本轮MC消息')
+                    require(all(abs(commands[f'cmd_{key}']-value)<1e-8 for key,value in state['u'].items()), 'DMS未使用当前对偶')
+                    state['new_z'] = {f'z{m}_{t}':commands[f'cmd_new_z{m}_{t}'] for m in [3,4,5] for t in range(24)}
+                    require(all(abs(value-values[key])<1e-8 for key,value in state['new_z'].items()), 'DMS共识副本未发布真实解')
+                    require(all(abs(commands[f'cmd_{name}']-value)<1e-8 for name,value in values.items() if f'cmd_{name}' in commands and not name.startswith('z')), 'DMS设备命令不等于真实解')
+                    state['plan'].update(command_dispatch(cfg,commands,[2,6]))
+                    state['count'] += 1
+            if int(commands['cmd_record_kind'])==4:
+                require(not item['solvers'] and 'new_z' in state and state['mc']=={3,4,5}, '对偶在完整本地求解前提交')
+                new_z = state['new_z']
+                primal = max(abs(state['x']['x'+key[1:]]-value) for key,value in new_z.items())
+                dual = cfg['admm']['rho']*max(abs(new_z[key]-state['z'][key]) for key in new_z)
+                aggregate = max(abs(sum(state['x'][f'x{m}_{t}']-new_z[f'z{m}_{t}'] for m in [3,4,5])) for t in range(24))
+                new_u = {key:state['u'][key]+state['x']['x'+key[1:]]-new_z['z'+key[1:]] for key in state['u']}
+                require(all(abs(commands[f'cmd_{key}']-value)<1e-8 for key,value in {**new_z,**new_u}.items()), 'AOE对偶/共识提交不符合ADMM')
+                expected = {'iteration':state['step']+1,'primal_inf_kw':primal,'dual_inf':dual,'aggregate_island_mismatch_kw':aggregate}
+                hist = result[mode]['admm']['history'][state['step']]
+                require(set(hist)==set(expected) and all(abs(hist[key]-value)<1e-8 for key,value in expected.items()), '历史残差或迭代号不等于独立重算')
+                require(all(abs(commands['cmd_'+key]-value)<1e-8 for key,value in expected.items()), 'AOE发布残差不等于独立重算')
+                state.update(z=new_z,u=new_u,x={},mc=set(),step=state['step']+1)
+                del state['new_z']
+                converged = primal<=cfg['admm']['primal_tolerance_kw'] and dual<=cfg['admm']['dual_tolerance'] and (mode=='grid' or aggregate<=.1)
+                state['converged'] = converged
+                require(state['step']<=cfg['admm']['max_iterations'], '超过冻结最大迭代数')
+            if commands['cmd_wf_status']==1:
+                require(state.get('converged') and pending is None and not state['mc'], 'AOE未满足全部残差门槛就结束')
+                terminal = True
+            elif state.get('converged') and item['solvers']:
+                require(False, '收敛后又执行了额外求解')
+        require(terminal and pending is None and reply['commands']==trace[-1]['commands'], '末态命令未绑定最终扫描')
+        require(state['central_count']==1 and state['step']==len(result[mode]['admm']['history']) and state['count']==4*state['step'], '真实求解/对偶计数不符')
+        require(result[mode]['admm']['solve_count']==state['count'] and result[mode]['admm']['dual_update_count']==state['step'], '汇总计数不符')
+        require_plan_equal(result[mode]['admm']['dispatch'],state['plan'])
+        require(result[mode]['admm']['consensus']==state['z'] and result[mode]['admm']['scaled_dual']==state['u'], '末态协调量不等于真实命令')
+        require(result[mode]['numerical_retries']==state['retries'], '回退汇总与失败审计不符')
+
+
 def validate(path):
     path = Path(path).resolve()
     cfg_bytes = (path / 'input.json').read_bytes()
@@ -213,7 +375,10 @@ def validate(path):
             expected = patch['sha256']
             require(hashlib.sha256((path/'verification_code'/name).read_bytes()).hexdigest() == expected, '运行后验证脚本快照不符')
         require(hashlib.sha256((Path(__file__).resolve().parent/name).read_bytes()).hexdigest() == expected, '验收时源代码已偏离记录快照')
-    check_audit(path,cfg,result)
+    if result.get('aoe_workflow_version') == 1:
+        check_workflow_audit(path,cfg,result)
+    else:
+        check_audit(path,cfg,result)
     summary = {}
     for mode in ['grid', 'island']:
         r = result[mode]

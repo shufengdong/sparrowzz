@@ -1,0 +1,97 @@
+AOE ID,Enabled,AOE name,Trigger Type,Trigger Parameter,Variable Definition,
+83012,TRUE,三微网统一实际再调度,Event_Drive,,,
+,,,,,,
+AOE ID,Variable Definition,,,,,
+83012,wf_stage:0;wf_entry_stage:0;wf_status:0;wf_branch_count:0;delta0:0;delta1:0;delta2:0;mg_delta:0;g0:0;g1:0;g2:0;g3:0;actual_mg_u1:0;actual_mg_d1:0;actual_mg_ip1:0;actual_mg_im1:0;actual_mg_u2:0;actual_mg_d2:0;actual_mg_ip2:0;actual_mg_im2:0;actual_central_u0:0;actual_central_d0:0;actual_central_u1:0;actual_central_d1:0;actual_central_u2:0;actual_central_d2:0;actual_central_hp:0;actual_central_hm:0;actual_dno_u0:0;actual_dno_d0:0;actual_dno_hp:0;actual_dno_hm:0,,,,,
+,,,,,,
+AOE ID,event ID,Name,Type,Timeout(ms),Expression,
+83012,1,进入扫描,Condition,0,1,
+83012,2,阶段入口已锁存,Condition,0,1,
+83012,3,工作流请求复位,Condition,0,wf_reset==1,
+83012,4,工作流请求复位唯一分支,Condition,0,1,
+83012,5,工作流请求复位动作0已执行,Condition,0,1,
+83012,6,从实际量测形成净负荷偏差,Condition,0,wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==1 && (1),
+83012,7,从实际量测形成净负荷偏差唯一分支,Condition,0,1,
+83012,8,从实际量测形成净负荷偏差动作0已执行,Condition,0,1,
+83012,9,从实际量测形成净负荷偏差动作1已执行,Condition,0,1,
+83012,10,分主体微网响应,Condition,0,wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==2 && ((strategy==0)+(strategy==1)),
+83012,11,分主体微网响应唯一分支,Condition,0,1,
+83012,12,分主体微网响应动作0已执行,Condition,0,1,
+83012,13,分主体微网响应动作1已执行,Condition,0,1,
+83012,14,分主体微网响应动作2已执行,Condition,0,1,
+83012,15,集中式实际响应,Condition,0,wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==2 && (strategy==2),
+83012,16,集中式实际响应唯一分支,Condition,0,1,
+83012,17,集中式实际响应动作0已执行,Condition,0,1,
+83012,18,集中式实际响应动作1已执行,Condition,0,1,
+83012,19,集中式实际响应动作2已执行,Condition,0,1,
+83012,20,拒绝未知策略编号,Condition,0,wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==2 && ((strategy!=0)*(strategy!=1)*(strategy!=2)),
+83012,21,拒绝未知策略编号唯一分支,Condition,0,1,
+83012,22,拒绝未知策略编号动作0已执行,Condition,0,1,
+83012,23,分主体配电网响应与最终发电命令,Condition,0,wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==3 && (1),
+83012,24,分主体配电网响应与最终发电命令唯一分支,Condition,0,1,
+83012,25,分主体配电网响应与最终发电命令动作0已执行,Condition,0,1,
+83012,26,分主体配电网响应与最终发电命令动作1已执行,Condition,0,1,
+83012,27,分主体配电网响应与最终发电命令动作2已执行,Condition,0,1,
+83012,28,AOE拒绝不可恢复失败,Condition,0,wf_reset==0 && wf_scan_failed!=0 && (1),
+83012,29,AOE拒绝不可恢复失败唯一分支,Condition,0,1,
+83012,30,AOE拒绝不可恢复失败动作0已执行,Condition,0,1,
+83012,31,唯一业务分支已经完成,Condition,0,wf_branch_count==1,
+83012,32,本次阶段命令已发布,Condition,0,1,
+,,,,,,
+AOE ID,Source and Target Node,Name,Fail Mode,Type,Action Parameters1,Action Parameters2
+83012,1;2,锁存入口阶段并清空分支计数,STOP_ALL,SET_POINTS,,wf_entry_stage:wf_stage;wf_branch_count:0
+83012,2;3,工作流请求复位门控,STOP_ALL,NONE,,
+83012,3;4,记录活跃分支,STOP_ALL,SET_POINTS,,wf_branch_count:wf_branch_count+1
+83012,4;5,工作流请求复位动作0,STOP_ALL,SET_POINTS,,delta0:0;delta1:0;delta2:0;mg_delta:0;g0:0;g1:0;g2:0;g3:0;actual_mg_u1:0;actual_mg_d1:0;actual_mg_ip1:0;actual_mg_im1:0;actual_mg_u2:0;actual_mg_d2:0;actual_mg_ip2:0;actual_mg_im2:0;actual_central_u0:0;actual_central_d0:0;actual_central_u1:0;actual_central_d1:0;actual_central_u2:0;actual_central_d2:0;actual_central_hp:0;actual_central_hm:0;actual_dno_u0:0;actual_dno_d0:0;actual_dno_hp:0;actual_dno_hm:0;wf_stage:1;wf_status:0
+83012,2;6,从实际量测形成净负荷偏差门控,STOP_ALL,NONE,,
+83012,6;7,记录活跃分支,STOP_ALL,SET_POINTS,,wf_branch_count:wf_branch_count+1
+83012,7;8,从实际量测形成净负荷偏差动作0,STOP_ALL,SET_POINTS,,delta0:load0-renew0-(3.415);delta1:load1-renew1-renew2-(0.0);delta2:load2-renew3-(0.21999999999999997)
+83012,8;9,从实际量测形成净负荷偏差动作1,STOP_ALL,SET_POINTS,,wf_stage:2
+83012,2;10,分主体微网响应门控,STOP_ALL,NONE,,
+83012,10;11,记录活跃分支,STOP_ALL,SET_POINTS,,wf_branch_count:wf_branch_count+1
+83012,11;12,分主体微网响应动作0,STOP_ALL,MILP,"min((1)*(250*actual_mg_u1+50*actual_mg_d1+900*actual_mg_ip1+(600-sell)*actual_mg_im1)+(1)*(250*actual_mg_u2+50*actual_mg_d2+900*actual_mg_ip2+(600-sell)*actual_mg_im2));
+base1+actual_mg_u1-actual_mg_d1>=0;
+base1+actual_mg_u1-actual_mg_d1<=0.3;
+actual_mg_u1-actual_mg_d1+actual_mg_ip1-actual_mg_im1==delta1;
+base2+actual_mg_u2-actual_mg_d2>=0;
+base2+actual_mg_u2-actual_mg_d2<=0.3;
+actual_mg_u2-actual_mg_d2+actual_mg_ip2-actual_mg_im2==delta2;
+actual_mg_u1:[3/0/0.3],actual_mg_d1:[3/0/0.3],actual_mg_ip1:[3/0/20],actual_mg_im1:[3/0/20],actual_mg_u2:[3/0/0.3],actual_mg_d2:[3/0/0.3],actual_mg_ip2:[3/0/20],actual_mg_im2:[3/0/20]",
+83012,12;13,分主体微网响应动作1,STOP_ALL,SET_POINTS,,mg_delta:actual_mg_ip1-actual_mg_im1+actual_mg_ip2-actual_mg_im2
+83012,13;14,分主体微网响应动作2,STOP_ALL,SET_POINTS,,wf_stage:3
+83012,2;15,集中式实际响应门控,STOP_ALL,NONE,,
+83012,15;16,记录活跃分支,STOP_ALL,SET_POINTS,,wf_branch_count:wf_branch_count+1
+83012,16;17,集中式实际响应动作0,STOP_ALL,MILP,"min((1)*(250*actual_central_u0+50*actual_central_d0)+(1)*(250*actual_central_u1+50*actual_central_d1)+(1)*(250*actual_central_u2+50*actual_central_d2)+(1)*(880*actual_central_hp+320*actual_central_hm));
+base0+actual_central_u0-actual_central_d0>=0;
+base0+actual_central_u0-actual_central_d0<=1.2;
+base1+actual_central_u1-actual_central_d1>=0;
+base1+actual_central_u1-actual_central_d1<=0.3;
+base2+actual_central_u2-actual_central_d2>=0;
+base2+actual_central_u2-actual_central_d2<=0.3;
+actual_central_u0+actual_central_u1+actual_central_u2+actual_central_hp-actual_central_d0-actual_central_d1-actual_central_d2-actual_central_hm==(delta0+delta1+delta2);
+actual_central_u0:[3/0/1.2],actual_central_d0:[3/0/1.2],actual_central_u1:[3/0/0.3],actual_central_d1:[3/0/0.3],actual_central_u2:[3/0/0.3],actual_central_d2:[3/0/0.3],actual_central_hp:[3/0/20],actual_central_hm:[3/0/20]",
+83012,17;18,集中式实际响应动作1,STOP_ALL,SET_POINTS,,g0:base0+actual_central_u0-actual_central_d0;g1:base1+actual_central_u1-actual_central_d1;g2:0.9;g3:base2+actual_central_u2-actual_central_d2
+83012,18;19,集中式实际响应动作2,STOP_ALL,SET_POINTS,,wf_status:1
+83012,2;20,拒绝未知策略编号门控,STOP_ALL,NONE,,
+83012,20;21,记录活跃分支,STOP_ALL,SET_POINTS,,wf_branch_count:wf_branch_count+1
+83012,21;22,拒绝未知策略编号动作0,STOP_ALL,SET_POINTS,,wf_status:-1
+83012,2;23,分主体配电网响应与最终发电命令门控,STOP_ALL,NONE,,
+83012,23;24,记录活跃分支,STOP_ALL,SET_POINTS,,wf_branch_count:wf_branch_count+1
+83012,24;25,分主体配电网响应与最终发电命令动作0,STOP_ALL,MILP,"min((1)*(250*actual_dno_u0+50*actual_dno_d0+880*actual_dno_hp+320*actual_dno_hm));
+base0+actual_dno_u0-actual_dno_d0>=0;
+base0+actual_dno_u0-actual_dno_d0<=1.2;
+actual_dno_u0-actual_dno_d0+actual_dno_hp-actual_dno_hm==(delta0+mg_delta);
+actual_dno_u0:[3/0/1.2],actual_dno_d0:[3/0/1.2],actual_dno_hp:[3/0/20],actual_dno_hm:[3/0/20]",
+83012,25;26,分主体配电网响应与最终发电命令动作1,STOP_ALL,SET_POINTS,,g0:base0+actual_dno_u0-actual_dno_d0;g1:base1+actual_mg_u1-actual_mg_d1;g2:0.9;g3:base2+actual_mg_u2-actual_mg_d2
+83012,26;27,分主体配电网响应与最终发电命令动作2,STOP_ALL,SET_POINTS,,wf_status:1
+83012,2;28,AOE拒绝不可恢复失败门控,STOP_ALL,NONE,,
+83012,28;29,记录活跃分支,STOP_ALL,SET_POINTS,,wf_branch_count:wf_branch_count+1
+83012,29;30,AOE拒绝不可恢复失败动作0,STOP_ALL,SET_POINTS,,wf_status:-1
+83012,5;31,汇合到唯一发布尾,STOP_ALL,NONE,,
+83012,9;31,汇合到唯一发布尾,STOP_ALL,NONE,,
+83012,14;31,汇合到唯一发布尾,STOP_ALL,NONE,,
+83012,19;31,汇合到唯一发布尾,STOP_ALL,NONE,,
+83012,22;31,汇合到唯一发布尾,STOP_ALL,NONE,,
+83012,27;31,汇合到唯一发布尾,STOP_ALL,NONE,,
+83012,30;31,汇合到唯一发布尾,STOP_ALL,NONE,,
+83012,31;32,发布实际控制与工作流状态,STOP_ALL,SET_POINTS,,cmd_g0:g0;cmd_g1:g1;cmd_g2:g2;cmd_g3:g3;cmd_wf_status:wf_status;cmd_wf_stage:wf_stage

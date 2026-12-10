@@ -4,7 +4,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
-from network import ROOT, scenario, topology, simulate
+from network import ROOT, scenario, topology, topology_commands, simulate
 
 def hashes():
     return {str(p.relative_to(ROOT)):hashlib.sha256(p.read_bytes()).hexdigest() for folder in ['inputs','source'] for p in sorted((ROOT/folder).rglob('*')) if p.is_file() and p.name != "frozen.json"}
@@ -38,9 +38,14 @@ def verify(output):
                 kind,lower,upper=definition.strip('[]').split('/')
                 valid=float(lower)-1e-6<=value<=float(upper)+1e-6
             check(mode+' MILP边界 '+name,valid)
+        expected=topology_commands(s,mode)
+        check(mode+' 拓扑及参考命令身份',all(result['commands'].get(name)==value for name,value in expected.items()))
+        check(mode+' 完整发布合同',set(result['commands'])=={'cmd_'+name for name in values} | set(expected))
         # 再运行交流潮流，防止直接信任已有统计量。
-        physics=simulate(s,mode,values); reports[mode]=physics
-        groups,edges,components=topology(s,mode)
+        physics=simulate(s,result['commands']); reports[mode]=physics
+        groups,_,_=topology(s,mode)
+        edges=physics['edges']; components=physics['components']
+        check(mode+' 实际端口与发布一致',all(abs(result['commands'][name]-value)<1e-6 for name,value in physics['applied_commands'].items()))
         for bus in groups:
             value=values['u'+bus]; check(mode+' 二进制 '+bus,math.isfinite(value) and min(abs(value),abs(value-1))<1e-5)
         check(mode+' 交流收敛',physics['converged'])

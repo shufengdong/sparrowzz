@@ -110,6 +110,106 @@ def build(cfg, output):
         write_nlp(output/f'mc{m}.csv',v,'min('+add(j)+')',c,b,outputs=outputs,model_id=82020+m)
     outputs = {f'cmd_u{m}_{t}':f'u{m}_{t}+x{m}_{t}-z{m}_{t}' for m in [3,4,5] for t in range(24)}
     write_solver(output/'dual.csv','NONE','',[],outputs=outputs,model_id=82030)
+    build_workflow(cfg,output)
+
+
+def build_workflow(cfg, output):
+    """将原求解器作为独立局部命名空间展开，全部阶段和停止分支由CSV执行。"""
+    from workflow import Workflow
+    w = Workflow(model_id=82040, name='DECC自主集中及分布式调度')
+    reset = {}
+    def state(name, value=0):
+        w.state(name, value)
+        reset[name] = str(value)
+    for name in ['iteration','primal_inf_kw','dual_inf','aggregate_island_mismatch_kw','solver_id','record_kind']:
+        state(name)
+    w.state('rho',cfg['admm']['rho'])
+    for kind in ['x','z','u','new_z']:
+        for m in [3,4,5]:
+            for t in range(24):
+                state(f'{kind}{m}_{t}')
+    plan_variables = local(cfg,range(2,7))[0]
+    for name in plan_variables:
+        state(f'plan_{name}')
+        state(f'central_{name}')
+    exports = {f'cmd_{name}':f'plan_{name}' for name in plan_variables}
+    exports.update({f'cmd_central_{name}':f'central_{name}' for name in plan_variables})
+    exports.update({f'cmd_{kind}{m}_{t}':f'{kind}{m}_{t}' for kind in ['x','z','u','new_z'] for m in [3,4,5] for t in range(24)})
+    exports.update({f'cmd_{name}':name for name in ['iteration','primal_inf_kw','dual_inf','aggregate_island_mismatch_kw','solver_id','record_kind']})
+    manifest = {'version':1,'solvers':{}}
+    def imported(name, sid, stage, role, mode=None):
+        bindings = {'rho':'rho'}
+        solver = w.import_solver(output/f'{name}.csv', name, bindings)
+        manifest['solvers'][str(sid)] = {'name':name,'stage':stage,'role':role,'mode':mode,
+            'variables':solver.variables,'outputs':solver.outputs}
+        return solver
+    for mode,sid in [('grid',1),('island',2)]:
+        solver = imported(f'central_{mode}',sid,1,'central',mode)
+        stage = w.stage(1,f'{mode}集中式求解',condition=f'island_mode=={int(mode=="island")}')
+        stage.solve(solver)
+        stage.set({f'central_{name}':solver.variables[name] for name in plan_variables})
+        stage.set({'solver_id':str(sid),'record_kind':'1'})
+        stage.goto(10)
+    sid = 3
+    for m,stage_id,next_stage in [(3,10,20),(4,20,30),(5,30,40)]:
+        for cold in [False,True]:
+            name = f'mc{m}'+('_cold' if cold else '')
+            solver = imported(name,sid,stage_id+int(cold),'mc')
+            stage = w.stage(stage_id+int(cold),f'微网{m}'+('冷启' if cold else '热启'))
+            stage.solve(solver)
+            stage.set({**{f'plan_{name}':target for name,target in solver.variables.items()},
+                       **{f'x{m}_{t}':solver.outputs[f'cmd_p{m}_{t}'] for t in range(24)}})
+            stage.set({'solver_id':str(sid),'record_kind':'2'})
+            stage.goto(next_stage)
+            sid += 1
+        w.on_solver_failure(stage_id=stage_id,next_stage=stage_id+1)
+    for mode in ['grid','island']:
+        for cold in [False,True]:
+            name = f'dms_{mode}'+('_cold' if cold else '')
+            solver = imported(name,sid,40+int(cold),'dms',mode)
+            stage = w.stage(40+int(cold),f'{mode}配网'+('冷启' if cold else '热启'),condition=f'island_mode=={int(mode=="island")}')
+            stage.solve(solver)
+            stage.set({**{f'plan_{name}':solver.variables[name] for name in local(cfg,[2,6])[0]},
+                       **{f'new_z{m}_{t}':solver.variables[f'z{m}_{t}'] for m in [3,4,5] for t in range(24)}})
+            stage.set({'solver_id':str(sid),'record_kind':'3'})
+            stage.goto(50)
+            sid += 1
+    w.on_solver_failure(stage_id=40,next_stage=41)
+    stage = w.stage(50,'原子提交对偶与收敛残差')
+    residuals = [f'abs(x{m}_{t}-new_z{m}_{t})' for m in [3,4,5] for t in range(24)]
+    changes = [f'abs(new_z{m}_{t}-z{m}_{t})' for m in [3,4,5] for t in range(24)]
+    aggregate = [f'abs('+ '+'.join(f'(x{m}_{t}-new_z{m}_{t})' for m in [3,4,5])+')' for t in range(24)]
+    def maximum(parts):
+        value = parts[0]
+        for term in parts[1:]:
+            value = f'max({value},{term})'
+        return value
+    stage.set({**{f'u{m}_{t}':f'u{m}_{t}+x{m}_{t}-new_z{m}_{t}' for m in [3,4,5] for t in range(24)},
+               **{f'z{m}_{t}':f'new_z{m}_{t}' for m in [3,4,5] for t in range(24)},
+               'primal_inf_kw':maximum(residuals),'dual_inf':f'rho*{maximum(changes)}',
+               'aggregate_island_mismatch_kw':maximum(aggregate),'iteration':'iteration+1','record_kind':'4'})
+    stage.goto(60)
+    converged = f'primal_inf_kw<={num(cfg["admm"]["primal_tolerance_kw"])} && dual_inf<={num(cfg["admm"]["dual_tolerance"])} && (island_mode==0 || aggregate_island_mismatch_kw<=0.1)'
+    stage = w.stage(60,'收敛交付',condition=converged)
+    stage.set({'record_kind':'5'})
+    stage.complete()
+    stage = w.stage(60,'继续分布式迭代',condition=f'({converged})==0 && iteration<{cfg["admm"]["max_iterations"]}')
+    stage.set({'record_kind':'5'})
+    stage.goto(10)
+    stage = w.stage(60,'达到迭代上限终止',condition=f'({converged})==0 && iteration>={cfg["admm"]["max_iterations"]}')
+    stage.set({'record_kind':'5'})
+    stage.abort()
+    w.write(output/'control.csv',outputs=exports,reset=reset,first_stage=1)
+    import re
+    with (output/'control.csv').open(newline='') as stream:
+        actions = [row for row in csv.reader(stream) if len(row)>5 and row[4] in ['NLP','NONE','SET_POINTS']]
+    for spec in manifest['solvers'].values():
+        token = next(iter(spec['variables'].values()))
+        matches = [index for index,row in enumerate(actions) if row[4]=='NLP' and re.search(r'(?<![A-Za-z0-9_])'+re.escape(token)+r'(?![A-Za-z0-9_])',row[5])]
+        if len(matches) != 1:
+            raise ValueError('工作流求解动作身份不唯一')
+        spec['action_index'] = matches[0]
+    (output/'workflow-manifest.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2)+'\n')
 
 
 if __name__ == '__main__':

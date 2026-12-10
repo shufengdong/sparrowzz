@@ -5,6 +5,7 @@
   "aoe_model_sha256": {
     "central_grid.csv": "119b256924e32c2eb28b05853dc6c097d29129898610f21453daf1c3ea589229",
     "central_island.csv": "73b12278c5e5750ace5a07f95a5eb99944476221439718b19a33406bf7ad87ba",
+    "control.csv": "0ed71f5b725277bcdda92c456e96f2d33946b25d7e9affb82304299ee60666b2",
     "dms_grid.csv": "f97843ff679cad30a287348bf53038a03c2b5326cedf57b0a8474bb0de3fd06f",
     "dms_grid_cold.csv": "82585908422bd481538e7ed019e3a8cb8d70fbf67804830db47bc026abe9e8eb",
     "dms_island.csv": "0401164eee2b99eae6c1167d48fb69c71038ee7c17369b50c004f8996c2160c4",

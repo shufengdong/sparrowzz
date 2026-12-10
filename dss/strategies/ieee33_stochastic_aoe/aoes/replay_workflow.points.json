@@ -1,0 +1,11 @@
+{
+  "outputs": [
+    "cmd_g0",
+    "cmd_g1",
+    "cmd_g2",
+    "cmd_g3",
+    "cmd_wf_status",
+    "cmd_wf_stage"
+  ],
+  "workflow": true
+}

@@ -159,4 +159,6 @@ if __name__=='__main__':
     central_training()
     evaluation()
     dss_model()
+    from build_workflows import training, replay
+    training(); replay()
     print('已生成AOE分主体求解模型和53节点OpenDSS网络。')

@@ -1,7 +1,7 @@
 """生成逐母线恢复 MILP；求解由真实 AOE 执行。"""
 import json
 from pathlib import Path
-from network import ROOT, scenario, topology
+from network import ROOT, scenario, topology, topology_commands
 
 def expression(terms):
     return '+'.join(f'({coefficient:.15f})*{variable}' for coefficient,variable in terms) or '0'
@@ -43,8 +43,11 @@ def build(mode):
             constraints.append(expression(terms)+'==0')
     objective='max('+expression([(g['weight'],'u'+bus) for bus,g in groups.items()])+')'
     path=ROOT/'aoes'/f'{mode}.csv'
-    write_milp(path,variables,objective,constraints,bounds,model_id=81101 if mode=='independent' else 81102)
-    (path.with_suffix('.model.json')).write_text(json.dumps({'variables':variables,'objective':objective,'constraints':constraints,'bounds':bounds},indent=2)+'\n')
+    outputs={f'cmd_{name}':name for name in variables}
+    constants=topology_commands(s,mode)
+    outputs.update(constants)
+    write_milp(path,variables,objective,constraints,bounds,outputs=outputs,model_id=81101 if mode=='independent' else 81102)
+    (path.with_suffix('.model.json')).write_text(json.dumps({'variables':variables,'objective':objective,'constraints':constraints,'bounds':bounds,'topology_commands':constants},indent=2)+'\n')
     return path
 
 if __name__=='__main__':

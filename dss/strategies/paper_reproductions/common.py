@@ -68,12 +68,18 @@ class AoeClient:
             self.process.stdout.close()
 
     def solve(self, model, inputs, outputs=()):
+        return self._request(model, inputs, outputs)
+
+    def run_workflow(self, model, inputs, max_scans=10000):
+        return self._request(model, inputs, (), workflow=True, max_scans=max_scans)
+
+    def _request(self, model, inputs, outputs, **options):
         model = Path(model).resolve()
         if not outputs:
             points = model.with_suffix(".points.json")
             if points.exists():
                 outputs = json.loads(points.read_text())["outputs"]
-        payload = {"model": str(model), "inputs": inputs, "outputs": list(outputs)}
+        payload = {"model": str(model), "inputs": inputs, "outputs": list(outputs), **options}
         serialized = json.dumps(payload, allow_nan=False)
         self.process.stdin.write(serialized + "\n")
         self.process.stdin.flush()
@@ -85,7 +91,9 @@ class AoeClient:
         except json.JSONDecodeError as error:
             raise RuntimeError(f"AOE桥接返回非JSON：{line[:300]}") from error
         if not result.get("ok"):
-            raise RuntimeError(result.get("error", "AOE没有返回成功结果"))
+            error = RuntimeError(result.get("error", "AOE没有返回成功结果"))
+            error.response = result
+            raise error
         if set(result["commands"]) != set(outputs):
             raise RuntimeError("AOE实际发布命令与声明的输出合同不一致")
         for group in [result["values"], result["commands"]]:

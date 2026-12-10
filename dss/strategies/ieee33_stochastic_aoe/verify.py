@@ -18,14 +18,25 @@ def check(output):
     states = {x['id']:x for x in json.loads((ROOT/'inputs'/f"{report['split']}.json").read_text())}
     schedules = json.loads((output/'schedules.json').read_text())['selected']
     audit = [json.loads(x) for x in (output / 'aoe_audit.jsonl').read_text().splitlines()]
-    published = {x['label']:x['response']['commands'] for x in audit}
     errors = []
+    workflow_requests = len(audit) if audit and 'workflow' in audit[0]['response'] else None
+    if workflow_requests is not None:
+        from verify_workflow import expand_audit
+        audit = expand_audit(output,audit,schedules,rows,config,errors)
+        if report.get('workflow_requests')!=workflow_requests or report.get('aoe_calls')!=len(audit):
+            errors.append('工作流请求或真实求解次数与汇总不一致')
+    published = {x['label']:x['response']['commands'] for x in audit}
     manifest = json.loads((output/'run_manifest.json').read_text())
     if manifest['input_hashes'] != report['input_hashes'] or manifest['aoe_binary_sha256'] != report['aoe_binary_sha256']:
         errors.append('运行前后输入身份不一致')
     for name,digest in manifest['input_hashes'].items():
         if hashlib.sha256((output/'input_snapshot'/name).read_bytes()).hexdigest() != digest:
             errors.append('运行前冻结副本身份不一致')
+    if manifest.get('runtime_hashes',{}) != report.get('runtime_hashes',{}):
+        errors.append('共享工作流运行源码身份不一致')
+    for name,digest in manifest.get('runtime_hashes',{}).items():
+        if hashlib.sha256((output/'input_snapshot/runtime'/name).read_bytes()).hexdigest()!=digest:
+            errors.append('共享工作流源码副本身份不一致')
     seen = set()
     forecast = {'load':config['load_mw'],'renewable':config['forecast_mw']}
     forecast_net = [forecast['load'][1]-forecast['renewable'][1]-forecast['renewable'][2],0,forecast['load'][2]-forecast['renewable'][3]]
@@ -152,7 +163,7 @@ def check(output):
             reconstructed = [b[0]+d['u0']-d['d0'],b[1]+m['u1']-m['d1'],.9,b[3]+m['u2']-m['d2']]
         if any(abs(x-y)>tol for x,y in zip(reconstructed,row['g_actual'])):
             errors.append('实际设点与AOE局部求解输出不一致')
-    result = {'passed': not errors, 'checks': ['冻结输入哈希','共同扰动完整覆盖','MT容量与MG2平衡','分主体及全网功率平衡','独立成本重算','内部交易抵消','OpenDSS交流潮流和电压','随机平均成本与再调度改善','真实AOE求解审计','独立交流前推回代复核'], 'errors': sorted(set(errors)), 'metrics': metrics, 'aoe_calls': len(audit), 'independent_physics_max_error':physical_max_error}
+    result = {'passed': not errors, 'checks': ['冻结输入哈希','共同扰动完整覆盖','MT容量与MG2平衡','分主体及全网功率平衡','独立成本重算','内部交易抵消','OpenDSS交流潮流和电压','随机平均成本与再调度改善','真实AOE求解审计','独立交流前推回代复核'], 'errors': sorted(set(errors)), 'metrics': metrics, 'aoe_calls': len(audit), 'workflow_requests':workflow_requests, 'independent_physics_max_error':physical_max_error}
     (output / 'verification.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(result,ensure_ascii=False,indent=2))
     if errors:
