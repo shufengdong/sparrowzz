@@ -10,7 +10,8 @@
     "For single-frame operations the final argument is the input DataFrame.",
     "The arity field on frame_functions is the canonical script arity. The single-frame dispatcher validates only the minimum expression count described by frame_function_arity_contract; script generators must emit the canonical signature and must not add ignored expressions.",
     "DSA functions require a tensoreval installation that includes DSA support.",
-    "New DSA scripts should use the complete network form instead of legacy compact arities."
+    "New DSA scripts should use the complete network form instead of legacy compact arities.",
+    "rename/rename_columns 由整表求值器直接分派，顶层调用严格要求 old_columns、new_columns、frame 三个参数，不适用单表函数的最小表达式数量兼容规则。"
   ],
   "frame_function_arity_contract": {
     "zero_expressions_before_frame": [
@@ -105,6 +106,19 @@
         "expr..."
       ],
       "behavior": "用表达式直接构造参数表或数据表"
+    },
+    {
+      "name": "rename",
+      "aliases": [
+        "rename_columns"
+      ],
+      "arity": 3,
+      "signature": [
+        "old_columns",
+        "new_columns",
+        "frame"
+      ],
+      "behavior": "按对应位置重命名列；新旧列名列表长度必须相同，顶层调用要求恰好三个参数；未匹配旧列名按非严格模式处理"
     },
     {
       "name": "select",
@@ -584,6 +598,10 @@
         "key..."
       ],
       "context": "Only the first argument of top-level agg/aggregate; it is not evaluated as an ordinary expression function."
+    },
+    {
+      "name": "<frame>_columns",
+      "context": "DataFrame 参数位置的兼容引用，不是函数：input_columns 或字符串 \"input_columns\" 将已有 input 的列名按原顺序组成单列 columns:String 表；input 必须存在，后缀区分大小写。"
     }
   ],
   "expression_function_contracts": [
@@ -1115,12 +1133,15 @@
       "signature": [
         "expr",
         "pattern",
-        "literal?"
+        "strict?"
       ],
       "defaults": {
-        "literal": true
+        "strict": true
       },
-      "behavior": "string contains; literal=false enables pattern semantics"
+      "behavior": "按正则表达式匹配字符串；strict 控制非法正则是否报错，不是字面量匹配开关",
+      "constraints": [
+        "第三参数必须是数值字面量；转换为 u8 后大于0启用严格模式，省略时为true"
+      ]
     },
     {
       "names": [

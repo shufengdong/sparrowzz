@@ -166,6 +166,9 @@ select(col(v_mag), voltage)
 | NaN、正负无穷 | 没有通用裸字面量；从输入数据保留，或使用明确支持它的 DataFrame 运算产生 |
 
 因此不要在 RSDss 脚本中把裸 `pi`、`e`、`NAN`、`INF` 或 `NEG_INF` 当作数值。
+同样，普通列表达式中的裸 `true`、`false`、`null` 默认是名称字符串；需要布尔列时可使用
+比较表达式或 `cast(1, bool)` / `cast(0, bool)`。排序、累计等控制参数另按各自字符串规则
+解释；`contains/replace/find` 的末参数按数值开关解释，显式写 `1/0`。
 
 ### 2.6 类型名称
 
@@ -295,10 +298,11 @@ when_then_otherwise(col(v) > 1.0, col(v), 1.0)
 ```
 
 零参数函数仍需圆括号，例如 `all()`、`pi()`、`element()`。参数个数在执行表达式前校验。
+顶层 DataFrame 函数名忽略大小写，嵌套列表达式函数名区分大小写，应统一使用小写。
 
 ### 4.2 运算符
 
-RSDss 列表达式当前执行以下运算符：
+RSDss 列表达式当前执行以下运算符；`&&/||` 构造逐元素表达式，不提供 VM 控制流的短路求值：
 
 | 类别 | 运算符 | 含义 |
 |---|---|---|
@@ -308,7 +312,8 @@ RSDss 列表达式当前执行以下运算符：
 | 逻辑 | `&&`, `||` | 逐元素与、或 |
 | 异或 | `^^` | 逐元素 xor |
 
-使用圆括号明确组合顺序：
+`^` 翻译为 Polars 逐元素幂，`^^` 翻译为 Polars xor，不继承普通 Tensor/VM 模式的
+整数位模式规则。使用圆括号明确组合顺序。
 
 数值列表列支持与标量列之间的逐元素加、减、乘、除。例如主配网案例用
 `col(v_magnitude) * col(vm_pu)` 缩放电压源的各端子幅值；两列必须具有 Polars 可广播的
@@ -383,6 +388,8 @@ filter(all(), col(enabled), input)
 
 | 函数 | 用途 |
 |---|---|
+| `df` | 从一个或多个列表达式直接构造 DataFrame，无需已有表 |
+| `rename` / `rename_columns` | 按名称或零基列序号重命名 |
 | `join` | 按键连接两张表 |
 | `sort` | 按一列或多列排序 |
 | `concat` | 纵向、对角或横向拼接多张表 |
@@ -424,6 +431,11 @@ combined = concat("vertical", first, second, third);
 
 签名、字面量要求、默认值和特殊限制见
 [RSDss 函数参考的列表达式章节](rsdss_function_reference.md#3-列表达式函数)。
+
+启用 `with_tsa` 的构建还注册 `ts_import_case`、`ts_runpf`、`ts_runopf` 和
+`ts_time_series`，使用独立的输电网模型、曲线、事件与算法包参数。签名和固定五表输出见
+[函数参考](rsdss_function_reference.md#输电网入口with_tsa)。它们不属于本目录的 DSA
+受管目录，不能替换 `ds_*` 的网络或参数表。
 
 ### 5.5 DSA 函数
 
@@ -522,16 +534,19 @@ tensoreval --df \
 
 ### 7.3 脚本内数据源
 
-RSDss 不提供通用 DataFrame 表字面量。没有 `--input` 时，第一层必须使用能够自行产生
-DataFrame 的导入或分析节点：
+RSDss 可以用 `df(expr...)` 直接构表，也可以导入外部数据。没有 `--input` 时，第一层可使用：
+
+- `df(alias(...), ...)` 从列表达式构造具名列，例如
+  `para = df(alias("exact", line_model), alias("summary", result));`；
 
 - `import_df_url(URL)` 从 HTTP(S) 读取远程 CSV、Excel 或 Parquet DataFrame，请求超时
   30 秒且响应上限为 64 MiB；
 - `import_dss*`、`import_bmopf*` 从 DSS 或 BMOPF source 产生固定位置的网络表；
-- `ds_*_dss_plan*` 直接读取 DSS source 并运行受支持的执行计划。
+- `ds_dss_execution_plan`、`ds_dss_dynamic_plan` 等直接读取 DSS source 并运行受支持的执行计划。
 
-获得至少一张表后，数值和字符串字面量才可通过 `select`、`with_columns` 等列表达式生成
-或修改列。Tensor 字面量只能在第 9 节的 `{...}` 数值程序中使用，不能替代 RSDss 表输入。
+`df` 在空表上执行列选择，因此可由标量生成单行参数表，也可通过 `arange` 生成多行列；
+列长度兼容性遵循 Polars。`select`、`with_columns` 等则消费已有输入表。方括号名称列表仅用于
+相应控制参数；它不是 DataFrame 行字面量，数值 Tensor 运算应放在第 9 节 `{...}` 程序内。
 
 这些都是 RSDss 表达式节点。`#include`/`#include_url` 只导入程序文本，不产生
 DataFrame；DSS 文件内部的 `Redirect`/`Compile` 只由相应 DSS 导入入口处理。

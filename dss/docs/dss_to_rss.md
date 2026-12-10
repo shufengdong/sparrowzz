@@ -3,8 +3,8 @@
 `tensoreval --dss-to-rss` 把一个本地 OpenDSS `.dss` 入口文件转换成可由
 `tensoreval --df` 执行的
 `.rss` 脚本。转换器在写文件前展开并审计本地 `Redirect`/`Compile` 文件树，按 PSA
-当前契约导入全部电气内容，并用所选 PSA 求解器实际求解一次。任一步失败都不会留下部分
-可执行脚本。`tensoreval` 的全部输入模式、输出文件和暂态 V12 结果见
+当前契约导入电气内容并生成对应入口。普通 linked 转换不执行求解；`--check` 执行求解校验，
+bundle 构建在暂存目录中完成自执行后发布。`tensoreval` 的全部输入模式、输出文件和暂态结果见
 [命令行与暂态仿真参考](tensoreval_cli_reference.md)。
 
 ## 1. 命令
@@ -36,17 +36,20 @@ tensoreval --dss-to-rss path/to/run.dss
 `--dss2rss`、`--dsstorss` 和 `--dss_to_rss` 是 `--dss-to-rss` 的等价别名，输出和错误
 处理合同完全相同。
 
-该参数仍执行严格导入和求解校验。目标 RSS 已存在时会拒绝覆盖；使用 `--output` 选择路径，
-使用 `--force` 覆盖已有输出。
+普通 linked 转换仍执行解析、分类和转换所需的导入检查，但生成成功不等于求解成功。
+需要实际求解校验时添加 `--check`，或随后运行生成的 RSS。目标 RSS 已存在时拒绝覆盖；
+使用 `--output` 选择路径，使用 `--force` 覆盖已有输出。
 
 直接计算和转换共用同一个分类、导入和求解实现。一个 `.dss` 必须是唯一位置参数。
-直接计算不接受 `--input`；转换时 `--input NAME=FILE` 只与 `--mode bundle` 联用。
+直接计算不接受 `--input`；转换时 `--input NAME=FILE` 只与不带 `--check` 的 `--mode bundle`
+联用，运行已有 bundle 时也不接受外部输入覆盖。
 自动选择时保留受支持的 DSS `Algorithm` 数值算法；未指定时默认 Normal（`current_injection`），
 不会仅按辐射状拓扑改选前推回代。Snapshot 转换对要求完整 Newton 的常功率 PV 模型有专门边界：
 Auto 选择 Newton，显式 Normal/Radial 会返回边界诊断。
 
-只检查而不写文件时使用 `tensoreval --dss-to-rss --check INPUT.dss`。输出文件存在时转换器拒绝覆盖；显式使用 `--force`
-才能替换。`--solver auto` 是默认值；`--solver normal`、`--solver radial` 和 `--solver newton-raphson`
+只检查而不写文件时使用 `tensoreval --dss-to-rss --check INPUT.dss`；`--check` 不创建目标产物，
+因此不会因该目标已存在而要求 `--force`。实际生成时才检查已有输出并要求显式覆盖。
+`--solver auto` 是默认值；`--solver normal`、`--solver radial` 和 `--solver newton-raphson`
 可显式覆盖选择。Normal 与 Newton 都要求可用的 Native 稀疏后端（MUMPS 或 MKL）。
 execution/mixed sequence 的 `para.solver=normal` 同样有效，固定 Normal；`radial` 固定辐射状，
 两者拒绝冲突的 `algorithm`。旧 `solver=newton` 为矩阵路由，可搭配 Normal/Newton。
@@ -59,8 +62,10 @@ execution/mixed sequence 的 `para.solver=normal` 同样有效，固定 Normal�
 tensoreval --dss-to-rss --check --study snapshot path/to/model.dss
 ```
 
-`--study` 支持 `snapshot`、`execution`、`harmonic`、`auto-add`、`relcalc` 和 `dynamic`。该参数选择
-PSA adapter，不跳过对应 adapter 的严格语义检查。
+`--study` 支持 `snapshot`、`execution`、`fault-study`、`harmonic`、`study-sequence`、`auto-add`、
+`relcalc` 和 `dynamic`。模型入口需要显式选择适用的研究；已有命令流仍先自动分类，并不是
+任何 `--study` 都会强行覆盖源生命周期。`execution` 可提升单 Snapshot 为执行计划，
+`study-sequence` 可提升符合续接合同且至少包含两个阶段的命令流；它们不跳过严格语义检查。
 
 需要把 DSS 文件树、数据资产和外部输入一起交付时，生成便携 bundle：
 
@@ -75,8 +80,9 @@ tensoreval path/to/case.rssbundle
 `manifest.json`、`main.rss`、`managed.rss`、`dss/` 以及可选的 `inputs/`。DSS 源文件和文件型数据资产都按
 原始 source-root 相对路径复制到 `dss/`；manifest 使用 `dss-source` 和 `data-asset` 角色区分二者。
 这种布局让 Redirect 引入的 DSS 仍能在 acquisition root 内读取 CSV。转换器在临时目录中完成
-路径重写、清单校验和一次自执行后再原子发布。早期 schema v1 bundle 必须重新生成，才能获得
-`managed.rss` 和 `projection` 合同；schema v2 不把旧版顶层 `assets/` 布局视为受管运行输入。
+路径重写、清单校验和一次自执行后再原子发布；不会先从源树重复求解一遍。当前运行器仅接受
+schema v2（单研究）和 v3（`study_sequence`）；schema v1 会被拒绝，必须重新生成，才能获得
+`managed.rss` 和 `projection` 合同。schema v2 不把旧版顶层 `assets/` 布局视为受管运行输入。
 `--source-root` 可显式指定依赖树边界；`--force` 只在新 bundle 完整验证后替换旧目录。
 本页后续章节定义清单字段、路径约束和验证顺序。
 
@@ -89,14 +95,23 @@ schema v2 中，`main.rss` 是原始 DSS 生命周期的便携复放入口；`ma
 `diagnostic` 作为普通诊断资源保存，不传给研究门面。DSS 文件只用于首次投影和审计；
 模型、普通 Data/Struct 资源建立后，受管执行不再读取 `dss/`。
 
-当前五类路径生命周期的映射为：
+主要路径生命周期的映射为：
 
 | DSS 来源函数 | profile | DataFrame 门面 |
 |---|---|---|
 | `ds_dss_execution_plan` | `dss_execution` | `ds_execution_plan` |
+| 调用方显式 Snapshot 的 `ds_dss_execution_plan` | `dss_snapshot_execution` | `ds_execution_plan` |
 | `ds_dss_fault_study` | `dss_fault_study_v1` | `ds_fault_study` |
 | `ds_dss_harmonic_plan` | `dss_harmonic_plan_v1` | `ds_harmonic_execution_plan` |
 | `ds_dss_dynamic_plan` | `dss_dynamic_plan_v1` | `ds_network_dynamics` |
+| 含有界 GFM Snapshot 交接的 `ds_dss_dynamic_plan` | `dss_dynamic_plan_v14` | `ds_network_dynamics` |
+| `ds_dss_study_sequence` | `dss_study_sequence_v1` | `ds_study_sequence` |
+
+V14 使用 35 张位置输入及 18 类结果；普通 V13 原生入口可返回 16 类结果，但旧受管
+`dss_dynamic_plan_v1` 仍可只选择基础 15 类。不能用某一入口的版本推断另一入口的结果全集。
+发布带 `island_status` 的 GFM execution bundle 或 V14 bundle 时，还要求
+`--locked-source-revision REVISION`；此参数仅适用于 bundle 转换。当前 V14 锁定版本为
+`3b208397160213cae4a9e2d0a7d1aa3528ce26e1`，并在 manifest 中记录 `gfm_provenance`。
 
 不具备无损 DataFrame 投影的生命周期由生成器发布 `disabled` profile 和
 `TENSOREVAL.RSS.BUNDLE.PROJECTION_UNAVAILABLE`，不会伪造近似结果。
@@ -108,24 +123,30 @@ schema v2 中，`main.rss` 是原始 DSS 生命周期的便携复放入口；`ma
 | DSS 输入 | 生成的 RSS | 条件 |
 |---|---|---|
 | Daily/Yearly/Duty/PeakDay/LD1/LD2 单个或多个 `Solve` | `ds_dss_execution_plan` | 整个命令流满足 PSA ExecutionStudy 合同；`para.solver` 冻结求解器；LD1/LD2 必须显式设置 `LDCurve` |
-| 一个普通 Snapshot `Solve` | `ds_dss_execution_plan` | 使用 PSA 的单 epoch Snapshot 执行计划，保留控制和有序命令语义 |
+| 一个普通 Snapshot `Solve`，且没有执行敏感对象或 Open/Close | 静态导入或 `project_dss_static_model` 后调用 `ds_pf` 或固定算法版本 | 由分类器选择静态路径，须满足该路径的导入和转换合同 |
+| Snapshot 含控制、保护、曲线、Monitor、计量或 Open/Close；或含多个 Snapshot `Solve` | `ds_dss_execution_plan` | 保留控制和有序命令语义；也可用 `--study execution` 显式提升单 Snapshot |
 | 没有研究命令的纯模型 + `--study snapshot` | `import_dss` 后调用通用 `ds_pf` 或固定算法版本 | 原始模型入口必须满足 StaticPowerFlow 导入合同 |
 | `Mode=Harmonic/HarmonicT` | `ds_dss_harmonic_plan` | 满足 PSA 原生谐波执行合同 |
 | `Mode=AutoAdd` | `ds_dss_auto_add` | 满足 PSA 有界单次 AutoAdd 合同 |
 | Snapshot 后执行 `RelCalc` | `ds_dss_relcalc` | 满足 PSA 辐射状分区可靠性合同 |
-| 可选 Snapshot 初始化后执行 `Dynamic/Dynamics` | `ds_dss_dynamic_plan` | 固定正步长、连续时钟，且所有对象与命令满足 PSA protected Dynamic V12 合同 |
+| 可选 Snapshot 初始化后执行 `Dynamic/Dynamics` | `ds_dss_dynamic_plan` | 固定正步长、连续时钟，且满足 V12/V13 或有界 V14 导入合同 |
+| 支持续接的混合研究命令流 | `ds_dss_study_sequence` | PSA 研究序列导入器认可全部阶段、顺序与状态续接 |
 
 转换器先解析完整命令流再分类。专用生命周期优先于其准备阶段的 Snapshot；Snapshot 初始化
-后继续 Daily/Yearly/Duty 等 QSTS 由同一个 execution plan 表达。一个文件中混合 QSTS、
-Harmonic、AutoAdd、RelCalc 或 Dynamic 仍会以 `TENSOREVAL.DSS.TRANSLATE.MIXED_STUDY_UNSUPPORTED`
-失败。只有模型定义、没有研究命令的入口不会由转换器猜测研究类型，必须使用 `--study`。
+后继续 Daily/Yearly/Duty 等 QSTS 由同一个 execution plan 表达。混合研究会尝试 PSA 有序
+研究导入；符合续接合同的组合进入 `study_sequence`，其余才返回
+`TENSOREVAL.DSS.TRANSLATE.MIXED_STUDY_UNSUPPORTED`。它不表示任意研究类型都可混合。
+只有模型定义、没有研究命令的入口不会由转换器猜测研究类型，必须使用合适的 `--study`。
 
-为保持已有生成脚本合同，Snapshot 和 ExecutionPlan 的 linked RSS 把所选 `bus_phase`
-结果绑定为终端变量 `voltage`；`tensoreval case.dss` 的直接执行结果名仍为 `bus_phase`。
-Harmonic、AutoAdd、RelCalc 和 Dynamic 的终端变量名与各自结果名完全相同。
+为保持已有生成脚本合同，普通 Snapshot 和 ExecutionPlan 的 linked RSS 把所选 `bus_phase`
+结果绑定为终端变量 `voltage`；直接 DSS 使用计算路径返回的结果名。要求权威岛状态或失败感知
+结果的执行计划另有 `bus_phase`、`island_status`、`solve_attempt` 等合同，不能假设所有案例
+都只返回电压。研究序列也可能有阶段前缀或兼容聚合绑定；运行 bundle 应以 `study.results`
+为准。结果选择和文件命名见[CLI 输出协议](tensoreval_cli_reference.md#3-输出协议)。
 
 Dynamic 转换把 `h/step/stepsize`、`number`、`hour`、`sec/seconds` 降为严格等间隔 timeline，
-并输出 V12 的 15 张可选长表。多个 Dynamic `Solve` 可累计，但步长不能改变、时钟不能回拨；
+基础路径输出 V12 的 15 张长表；V13 增加 `monitor`，有界 V14 再增加 `gfm_state` 和
+`island_status`。多个 Dynamic `Solve` 可累计，但步长不能改变、时钟不能回拨；
 运行期对象修改、未映射命令和设置、DynamicEq/DynOut、VCCS、用户 DLL 或 EMT 内容会
 fail closed。该适配器表示 PSA 已覆盖的 RMS/phasor 子集，不表示兼容 OpenDSS 全部暂态扩展。
 `Tolerance` 同时约束基础潮流与动态网络耦合，省略时采用 OpenDSS 缺省值 `1e-4`。
@@ -139,19 +160,21 @@ Dynamic 后普通控制按 `ControlMode=Time` 的延时队列继续运行。结�
 Monitor 当前只接受不改变计算的有界观察器：mode 0 的 Line/Transformer 投影到
 `bus_voltage`/`branch_current`，mode 3 的 IndMach012 投影到 `motor_state`，mode 5 的 Vsource
 投影到 V12 时间轴和 `solver_trace` 可表示的求解状态子集，mode 32 的 Line/Fault 投影到电气量、
-故障、保护和事件表。转换不会另行生成 OpenDSS 原生 Monitor 缓冲区；每个投影均返回
-`PSA.DSS.DYNAMIC.MONITOR_PROJECTED` 警告。
+故障、保护和事件表。V13 还保留 terminal=1 的 PVSystem/Storage mode 0/1/3 定义，并产生
+`monitor` 长表。转换不会另行生成 OpenDSS 原生 Monitor 缓冲区；相应投影以
+`PSA.DSS.DYNAMIC.MONITOR_PROJECTED` 警告说明，采样、保存缓冲区或运行期修改仍有拒绝边界。
 IndMach012 的 Daily/Yearly/Duty LoadShape 会完整解析、校验引用并保留在 motor 输入中，但当前
 原生动态运行时不采样；Load/Generator/PVSystem/Storage 的 Dynamic 曲线消费者仍失败关闭。
 完整三相、整端动作的 Distance/TD21 Relay 已由 `Examples/DistanceRelays` 的 4 个官方入口覆盖；
 逐导体、不完整三相端口和其他未映射 Monitor 模式仍 fail closed。
 
-静态 Snapshot 投影只用于没有原生 `Solve` 的显式静态路径或兼容性处理。原生 `Solve` 不再
-进入该投影，而是统一交给 execution plan。投影可移除以下语句：
+静态 Snapshot 投影用于显式静态模型，以及分类器认可的单 Snapshot 兼容路径；含控制、保护
+或多个求解屏障的命令流使用 execution plan。投影只在验证可等价表示之后移除语句：
 
 - `Set VoltageBases=...`：PSA 从已导入网络得到电压基准；
 - `CalcV` / `CalcVoltageBases`：对应工作已包含在网络构造和潮流入口中；
-- 一个无参数 `Solve`，或只带 `Mode=Snapshot`、`ControlMode=Static/Off` 的 `Solve`；
+- 一个符合静态投影合同的 Snapshot `Solve`；该投影要求 `ControlMode=Static`，不能把
+  `ControlMode=Off` 视为通用可接受输入；需要执行计划语义时显式选 `--study execution`；
 - `BusCoords` / `LatLongCoords`：只影响 OpenDSS 图形布局，不影响生成脚本返回的 `bus_phase`
   电气结果；文件参数可使用引号、括号及行尾注释，转换器按 DSS 词法取得规范化路径；
 - `Plot`、`Show` 和 `Dump`：只读取模型或已求解状态生成图形/报告，不改变电气状态；转换诊断和
@@ -199,7 +222,7 @@ bundle 则复制这些文件，并在解析或执行 RSS 前强制验证清单�
 
 纯模型使用 `--study snapshot` 时保留原始 `Source` 和依赖目录，不为删除
 `Set VoltageBases`/`CalcVoltageBases` 重建扁平内存源。带原生 `Solve` 的入口则由 linked RSS
-直接引用 execution plan 入口。
+由分类器决定使用静态兼容入口还是 execution plan，不能仅根据是否出现 `Solve` 判断。
 
 ## 3. 失败诊断
 
@@ -231,7 +254,7 @@ DSS import produced findings that can change OpenDSS results
 | `TENSOREVAL.DSS.TRANSLATE.SET_UNSUPPORTED` | `Set` 选项尚未映射 |
 | `TENSOREVAL.DSS.TRANSLATE.SOLVE_ARGUMENT_UNSUPPORTED` | Snapshot `Solve` 带有未映射参数 |
 | `TENSOREVAL.DSS.TRANSLATE.POST_SOLVE_MUTATION` | `Solve` 后仍修改模型，且不能进入 execution plan |
-| `TENSOREVAL.DSS.TRANSLATE.MULTIPLE_SNAPSHOT_SOLVES` | 多个 Snapshot barrier 尚无连续状态合同 |
+| `TENSOREVAL.DSS.TRANSLATE.MULTIPLE_SNAPSHOT_SOLVES` | 静态投影不能忽略多个求解屏障；符合合同的多 Snapshot 应走 execution plan |
 | `TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED` | 导入成功，但所选 PSA 求解器未能完成计算 |
 | `TENSOREVAL.DSS.TRANSLATE.STATIC_ENTRY_UNAVAILABLE` | 可直接计算，但没有可供生成 RSS 使用的单一静态模型入口 |
 | `TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED` | 入口只定义模型，没有可分类的研究命令 |
@@ -259,8 +282,9 @@ DSS import produced findings that can change OpenDSS results
 基线重扫结果是：10 个官方原始入口通过严格检查、生成 bundle 并完成构建期自执行；589 个文件
 是没有独立研究命令的模型或公共依赖片段；另有 249 个独立入口因当时未映射的生命周期、对象
 属性、路径、执行顺序或求解问题失败，没有文件超时。后续只在这 249 个独立入口中做定向改造，
-截至2026-12-09，实时 catalog 已有208个入口通过并发布，另有64个独立入口尚未发布，
-576个文件为模型或公共依赖片段；当前独立入口分母为272。新增入口包括 Snapshot/QSTS、
+后续发布数量和剩余诊断随案例持续更新，以[实时发布清单](../rssbundle/README.md)及
+[`conversion_report.csv`](../rssbundle/conversion_report.csv)为准；不要把历史批次数量当成
+当前支持数量。后续新增入口包括 Snapshot/QSTS、
 FaultStudy、HarmonicT、固定步长 Dynamic，以及 `Examples/FreqScan/Run_Scan.dss` 的 188 点
 非整数频率扫描；不包含对官方文件的删改或静态化包装。Dynamic 入口
 `Examples/InductionMachine/Run.dss` 已完成 Snapshot 初始化、5,000 步连续执行、共享目标保护动作、
@@ -293,9 +317,10 @@ EnergyMeter 自动分区边界见[官方发行文件转换清单](../rssbundle/R
 
 ## 5. 数值一致性
 
-转换成功表示同一个 DSS 文件已经通过生成脚本所引用的 PSA 路径导入并求解。HarmonicT、
-AutoAdd 和 RelCalc 在返回脚本前还会实际解析并执行生成的 RSS，结果表顺序分别固定为
-`6/4/4` 张；空 Monitor 和未选中 AutoAdd 均保留固定 schema。仓库测试还会：
+普通 linked 转换成功只表示生成脚本所需的解析、分类和导入检查通过，不证明数值求解成功。
+`--check`、直接运行及 bundle 自执行才验证求解；通过 PSA 仍不等于通过 OpenDSS 独立数值
+对标。当前生成的 Harmonic/HarmonicT、AutoAdd 和 RelCalc 结果数量分别为 `7/4/4`，其中
+谐波包括 `monitor_save`；零行结果仍保留固定 schema。仓库的数值测试还会：
 
 1. 用 OpenDSSDirect.py 0.9.4 / DSS C-API 0.14.5 直接运行
    `models/ieee13_static/IEEE13Nodeckt_run.dss`，锁定 41 个节点的复电压；
@@ -303,11 +328,12 @@ AutoAdd 和 RelCalc 在返回脚本前还会实际解析并执行生成的 RSS�
 3. 重新解析并执行生成文本；
 4. 按 `bus + phase` 与锁定结果连接，检查全部节点覆盖和 `1e-3` 最大相对误差。
 
-需要完整导出命名结果表时，使用 `--result-dir`。每个结果写入 `DIR/结果名.csv`，bundle 的
-`voltage` 因而写入 `DIR/voltage.csv`：
+需要完整导出命名结果表时，使用 `--result-dir`。缺省每个结果写入 `DIR/结果名.csv`，普通
+电压 bundle 的 `voltage` 因而写入 `DIR/voltage.csv`；含 List 等嵌套列的结果必须改用 Parquet：
 
 ```bash
 tensoreval --result-dir /tmp/case-psa path/to/case.rssbundle
+tensoreval --result-dir /tmp/case-parquet --output-format parquet path/to/case.rssbundle
 ```
 
 官方发行扫描的基线 10 个成功 bundle 已完成最终母线复电压对照，并全部通过已有 PSA 案例门限。
@@ -351,4 +377,5 @@ tensoreval path/to/reference-case.dss
 五段各86400步，完整432000时点V/I/PQ、25最终节点及五段源／损耗通过固定1e-3原生门禁。
 新增单相动态限单PV相对中性点、Daily／Static、固定续算步长、PreferQ=false和LimitCurrent=false；零Qmax及其他调度组合继续拒绝。
 Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬移的Parquet逐字节一致。
-当前208个bundle全部可投影，0禁用；详见[发布证据](../rssbundle/expcontrol_publication_evidence.md)。
+该批发布时为208个bundle、全部可投影、0禁用；当前数量见第4节和
+[发布清单](../rssbundle/README.md)。详见[发布证据](../rssbundle/expcontrol_publication_evidence.md)。

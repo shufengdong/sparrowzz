@@ -44,7 +44,8 @@ tensoreval path/to/case.rssbundle
 依赖根目录推断不符合项目布局，应使用
 `tensoreval --dss-to-rss --mode bundle --source-root DIR INPUT.dss` 重新生成。
 
-manifest schema v2 还会校验 `projection` 和 `managed.rss` 的哈希。命令行直接复放 bundle 时
+manifest schema v2/v3 还会校验 `projection` 和 `managed.rss` 的哈希；v3 用于有序研究序列，
+不能把多个阶段拆成彼此无状态的独立调用。命令行直接复放 bundle 时
 执行 `main.rss`；zjudss V4 应读取 `projection.profile`、导入 DataFrame 资源后执行
 `managed.rss`。受管入口出现 `.dss`、`import_dss`、`source_root` 或 URL 表示 bundle 合同损坏，
 必须重新生成，禁止在服务器上补路径。
@@ -73,8 +74,10 @@ QSTS 的结果时间是步末，曲线在步首采样。4Bus 对照把输出 `ti
 
 ## 3. 生成可靠 OpenDSS 基准
 
-1. 保留同一份声明式 `.dss` 网络；OpenDSS 运行命令放在独立 Python/driver 中。
-2. 固定 OpenDSS 版本、control mode、tap/state、负荷电压模型和求解模式。
+1. 保留同一份 `.dss` 网络与需要验证的有序命令流；独立 Python/driver 按相同源顺序运行，
+   不通过删除保护、计量或开关命令把未支持案例改成成功。
+2. 固定 OpenDSS 版本、control mode、tap/state、负荷电压模型和求解模式；
+   PSA 显式设 `line_model=exact`，默认 Modified 忽略线路两端并联导纳，不能用于原生一致性断言。
 3. 以复数实部/虚部导出原始量，避免先舍入幅值和角度。
 4. 保存稳定键：母线为 `lower(bus), phase`，谐波再加 `harmonic`，时间序列再加采样时刻。
 5. 对所有预期键做一一覆盖检查；不能只比较两个结果的交集。
@@ -149,6 +152,18 @@ RSS 图按变量依赖求值。裸标识符在表达式参数中常被翻译为�
 - 同一 `load_shape` 的 `period_s/interpolation/use_actual` 不一致；
 - 用 null 表示缺省，但该列的解析器要求有限数值。
 
+### CSV 无法保存 List/Struct 等嵌套列
+
+`--result-dir` 默认使用 CSV。任一所选结果含嵌套 dtype 时，运行器在创建结果目录和文件前
+返回“CSV 不能保存 List 等嵌套列”，求解成功也不会自动转成字符串。使用：
+
+```bash
+tensoreval --df --result-dir results --output-format parquet path/to/case.rss
+```
+
+命令行 `.dss/.rssbundle` 执行使用相同规则。也可先在 RSS 中显式投影成平坦标量列，
+但不能通过丢弃物理身份或相信息来掩盖 schema 差异。
+
 ### unknown/duplicate result
 
 `para.result` 会转为小写并按逗号拆分。空项、未知名和重复名都会失败。可用结果必须从
@@ -180,10 +195,25 @@ RSS 图按变量依赖求值。裸标识符在表达式参数中常被翻译为�
   也不能用最终raw值替换历史快照来消除诊断。
 - IEEE9500 的当前 `PSA.DSS.LINE.GEOMETRY_INVALID` 包含非正导线载流量；完整官方入口在固定
   原生版本中也达到1000次迭代且产生NaN，不能将其结果当作有效参考。
-- 四个DOCTechNote入口首先被Relay BatchEdit准入检查拒绝；不能删除debugtrace或保护／计量命令
-  后声称完整入口通过。详见[逐入口证据](../rssbundle/remaining_ordered_parity_2026-12-09.json)。
+- DOCTechNote 的旧首诊断已被后续实现与发布覆盖：1_1、1_2、2_1 已按有界 Snapshot 合同发布，
+  2_2 未提升。2_1 保留原始省略端子的开关动作和 9 个 DOC 保护开断；只在被动矩阵 Snapshot
+  与未采样 `native_snapshot` 区域合同内接纳，Take/Save/自动能量采样等仍拒绝。
+  当前边界见[DOC 2_1 证据](../rssbundle/doc_2_1_publication_evidence.md)，
+  [旧逐入口证据](../rssbundle/remaining_ordered_parity_2026-12-09.json) 只代表当时首诊断。
 
 ## 7. 求解和数值差异
+
+### 混合研究 selector / 阶段错误
+
+`ds_dss_study_sequence` 使用 `<index>.<result>`；`study_status` 是唯一不带阶段前缀的
+全局结果，且必须显式请求。索引必须非递减，不能重复、缺失或请求初始化专用阶段的电气结果。
+受管 `ds_study_sequence` 固定 48 参数，`sequence_request` 必须精确匹配
+`study_index:u64,result:str`；每行只写一个不带阶段前缀的结果，不能把逗号列表塞进一格。
+
+当前只注册 Snapshot→Direct/FaultStudy/Harmonic、FaultStudy→Harmonic；未注册的 Daily、
+Yearly、Dynamic 等跨模式组合仍失败关闭。转换器的 `--study study-sequence` 要求至少两个
+导入阶段，不会给纯模型补齐研究命令。任一阶段失败时不返回成功前缀，先检查阶段转换诊断，
+再检查该阶段本身的对象/求解边界。
 
 ### 不收敛
 
@@ -225,7 +255,7 @@ element/terminal/phase 稳定键，不能按行号比较。
 
 | 错误族 | 原因 | 处理 |
 |---|---|---|
-| `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
+| `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy` 构建 |
 | `aoe_strategy_not_enabled` | 未启用策略却请求了 `strategy_summary`/`strategy_step`/`strategy_audit` | 去掉运行时侧车，或追加启用的第 34 个策略表；`strategy_source` 无启用策略时为空表 |
 | `aoe_strategy_unsupported_mode` | `solution.control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
 | `aoe_strategy_unsupported_combination` | 启用策略却走全量落地缓冲路径 | 使用支持的流式/收集式门面路径 |
@@ -271,9 +301,15 @@ debug 下 CIGRE-LV 整网谐波可能需要约 30 分钟，不应据此判断死
 
 ### 同一时刻出现重复结果
 
-这通常是正确的动作边界，不是重复计算。故障投入/切除、保护到期、普通控制和 FRT 状态变化
+V12 基础结果中这通常是正确的动作边界，不是重复计算。故障投入/切除、保护到期、普通控制和 FRT 状态变化
 可以在同一个 `time_s` 形成动作前后多个 `sequence`。按 `(time_s,sequence,身份列)` 排序和
 连接，不要只保留每个时间的第一行或最后一行。
+
+V13 `monitor` 是例外：它沿用 QSTS Monitor 的 `time`（秒）和
+`monitor,element,terminal,phase,channel` 等身份列，不带 `sequence`；只在外部时点
+（不含初始点）投影同刻最小 `sequence` 的设备状态。不能把该投影当成完整边界轨迹。
+V14 `gfm_state` 使用 `time_s` 和 owner 身份，`island_status` 使用 `epoch,step,island`；
+应按各自 schema 连接，不能为扩展表臆造 `sequence`。
 
 ### 暂态运行成功但保护结果不对
 
@@ -288,12 +324,29 @@ debug 下 CIGRE-LV 整网谐波可能需要约 30 分钟，不应据此判断死
 Distance/TD21 只接纳完整三相端口和整端动作的有界子集。逐导体端口、DynamicEq/DynOut、VCCS、
 用户 DLL、EMT 或未映射 Monitor 不会退化运行，而会返回稳定诊断。
 
+### V13 Monitor 或 V14 初始化交接失败
+
+`ds_network_dynamics` 接受 29/30/35 参数。29 参数不能请求 `monitor`，30 参数的末尾是
+`monitor`，35 参数再追加五张 Snapshot/GFM 交接表；不能把它们插到 `para` 之前。
+动态 Monitor 仅对 PVSystem/Storage terminal 1 的 mode 0/1/3 生成单独长表，mode adders、
+residual、action、显式采样及运行期修改等未表示的缓冲区生命周期继续拒绝。
+
+V14 必须提供完整、身份匹配的 Snapshot 前序和交接，不能拿空表绕过校验。DSS 有界 GFM
+生命周期要求恰好两次 Snapshot、其间一次已声明开关 Line terminal 1 动作、之后一次三相
+Storage/PVSystem 的 GFM 激活再进入一次 Dynamic；其他组合会返回
+`PSA.DSS.GFM.DYNAMIC_LIFECYCLE_UNSUPPORTED` 或相应拓扑诊断。发布 V14 bundle 还必须
+提供正确的 `--locked-source-revision`；缺失或不匹配分别报
+`GFM_LOCKED_REVISION_MISSING` / `GFM_LOCKED_REVISION_MISMATCH`。
+
+求解成功后仍检查 `gfm_state` 与 `island_status` 的有效性、owner 和分类结果；
+`psa_gfm_approx_v1` 是有界近似，不能将所有未收敛或限流状态重标为普通收敛。
+
 ### 暂态数值比较在事件附近放大
 
 先用 OpenDSS/PSA 两侧事件的并集确定排除窗口，再比较其余稳态采样。当前已发布 Distance 案例
 排除任一事件前后 1 个外部步长，TD21 排除任一事件前后 5 ms；窗口只用于数值统计，事件顺序、
-次数、动作时刻和最终状态仍须单独比较。完整命令和 15 张结果解释见
-[tensoreval 暂态参考](tensoreval_cli_reference.md#8-v12-暂态输出)。
+次数、动作时刻和最终状态仍须单独比较。完整命令和各版本结果解释见
+[tensoreval 暂态参考](tensoreval_cli_reference.md)。
 
 ## 9. 新脚本合入前检查表
 
@@ -309,5 +362,7 @@ Distance/TD21 只接纳完整三相端口和整端动作的有界子集。逐导
 - 直接 `tensoreval --df` 运行通过；
 - 对应发布前集成测试通过；
 - 大型谐波测试在 release 下运行；
-- 暂态结果按 `time_s,sequence` 和设备身份列连接，并检查 solver/event/终态三类证据；
+- 暂态基础结果按 `time_s,sequence` 和设备身份列连接，V13/V14 扩展表按各自 schema 连接，
+  并检查 solver/event/终态三类证据；
+- 混合研究保留阶段身份，嵌套结果显式使用 Parquet 落盘；
 - 文档、案例和机器可读 catalog 同步更新。

@@ -92,7 +92,8 @@ Rust stream 回调已交付的成功时步不会因后续时步失败而撤回�
 第 34 个 `strategy` 表为零行、一行或多行。零行表示未启用（可以没有列）；非空表允许
 `strategy_dir`、`strategy_url`、`strategy_root`、`enabled`、`strategy_id` 列。
 每行必须且只能提供 `strategy_dir`（本地目录）或 `strategy_url`（远程包），未使用的
-来源列可以缺省或为 null。`enabled` 可选布尔列，默认 `true`。单行时可省略
+来源列可以缺省或为 null。`enabled` 可选布尔列，默认 `true`；列存在时每行必须是非 null
+布尔值。单行时可省略
 `strategy_id` 或提供 null，结果侧车中的 `strategy_id` 为空字符串；多行时 `strategy_id` 必填、
 非空且唯一。完整 34 参数调用必须给出第 34 个位置；旧 33 参数调用整体省略该位置。
 
@@ -299,14 +300,14 @@ cap_states,capacitor_states,Capacitor.cap1,,true,60
 
 | 列 | 必需 | 默认 | 规则 |
 |---|---|---|---|
-| `alias` | 否 | 自动生成 | 表达式使用的唯一别名，最长 128 字节；省略时按物理目标生成稳定标识符并检测碰撞 |
+| `alias` | 否 | 自动生成 | ASCII 字母或 `_` 开头，后接 ASCII 字母、数字或 `_`，最长 128 字节；大小写不敏感唯一，拒绝数字寻址与保留后缀；省略时按物理目标生成并检测碰撞 |
 | `kind` | 是 | — | 24 种点种类之一，见下表 |
 | `element` | 是 | — | 设备或母线名称；可带 `Class.` 前缀，短名跨设备类歧义会拒绝 |
 | `phase` | 否 | 视 `kind` | `avg`、`max`、`total`、`all` 或单相标签 `a/b/c/n/1/2/3` |
 | `terminal` | 否 | 支路为 1，其余省略 | bus 点禁止；支路点只能 1 或 2；其他设备从 1 开始 |
 | `winding` | 否 | 省略 | 仅 `regulator_tap` 允许，从 1 开始 |
 | `command` | 否 | `false` | 接受 `true/false`、`1/0`、`yes/no`；`true` 仅限可写 kind |
-| `delay_s` | 否 | `0` | 秒，有限非负；**非 command 行必须留空** |
+| `delay_s` | 否 | `0` | 秒，有限非负；非 command 行只接受空值或数值 `0` |
 
 #### kind、单位与 phase
 
@@ -394,11 +395,11 @@ PY
 
 | 错误族 | 含义 | 处理 |
 |---|---|---|
-| `aoe_strategy_feature_disabled` | 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy` 构建 |
-| `aoe_strategy_not_enabled` | 未启用策略却请求侧车 | 去掉 `strategy_summary`/`strategy_step`，或提供启用的第 34 表 |
+| `aoe_strategy_feature_disabled` | 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy` 构建 |
+| `aoe_strategy_not_enabled` | 未启用策略却请求运行时侧车 | 去掉 `strategy_summary`/`strategy_step`/`strategy_audit`，或提供启用的第 34 表；`strategy_source` 无启用策略时为空表 |
 | `aoe_strategy_unsupported_mode` | `control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
 | `aoe_strategy_unsupported_combination` | 启用策略却走全量落地缓冲路径 | 使用支持的流式/收集式门面路径 |
-| `aoe_strategy_path_invalid` | 目录或声明路径不安全、越界 | 使用调用根内的相对目录，去掉绝对路径、URI、`..` |
+| `aoe_strategy_path_invalid` | 目录或声明路径不安全、越界 | `strategy_root` 可为存在的绝对目录；`strategy_dir` 和声明文件必须是边界内的安全相对路径，不含 URI、`..` |
 | `aoe_strategy_bundle_missing` | 目录、manifest 或声明文件缺失 | 检查策略目录和声明文件名 |
 | `aoe_strategy_hash_mismatch` | 文件 SHA-256 与声明不符 | 重算清单，不要跳过校验 |
 | `aoe_strategy_manifest_invalid` | schema、schema_version、policy_version、字段或声明不合法 | 按单一 schema 结构修正 manifest |
@@ -426,6 +427,15 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 ```
 
 Normal 与 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
+构建 CLI 的完整示例：
+
+```bash
+cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
+```
+
+远程来源在上述列表中额外启用 `aoe-strategy-remote`；该 feature 不能代替运行时的
+`PSA_AOE_ALLOW_REMOTE=1`。
 
 两个 RSDss 示例（从仓库根执行）：
 

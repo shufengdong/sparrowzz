@@ -7,38 +7,38 @@
   "files": [
     {
       "path": "helics.md",
-      "byte_size": 1324,
-      "sha256": "8695382b72f40b2366d75b47c804720a7685ccd3dde9808f9d8cf865710a3130"
+      "byte_size": 1564,
+      "sha256": "b00e41723ee4df7c656d8a386bb90133fe1deb0c61be9c35825bae845fc38d79"
     },
     {
       "path": "helics-api-reference.md",
-      "byte_size": 1571,
-      "sha256": "d3560e642f4cc20191b1ad1e2b5655e77ca9a3f25f4c3c90ca857fa60042dacc"
+      "byte_size": 2861,
+      "sha256": "c9812f2032c83d6400baab9930fb01fd24dbb47884e3942514977ffcd3b129b9"
     },
     {
       "path": "helics-input-reference.md",
-      "byte_size": 9677,
-      "sha256": "29a2711f8106e3a381f0e5275b681d984fca74cbec2728d895a1f0cc6219f74e"
+      "byte_size": 11206,
+      "sha256": "c3587963a3abfa36263ec0d9b76c087c804f589efafb8b539e065c1f3beb22f3"
     },
     {
       "path": "helics-result-reference.md",
-      "byte_size": 3786,
-      "sha256": "79d080adf6ded68c59fdc9104281d102e90b7ad61a59c9bf04e982515e39168f"
+      "byte_size": 4201,
+      "sha256": "f95d1157c52194f98937f17dda71edbafd7eedfd44277b49200f74f5d7d7f959"
     },
     {
       "path": "helics-workflows.md",
-      "byte_size": 1684,
-      "sha256": "400720f3fd80f5241be203c976a444d23b9e3e7beb54a8513c65c2e4e5d5f762"
+      "byte_size": 1935,
+      "sha256": "3bd34f164be53414c96435af7f7329279309e327b7c7a6bd74006d8924a725e9"
     },
     {
       "path": "helics-examples.md",
-      "byte_size": 1001,
-      "sha256": "57df38a5eee39f20a1c4c883d9caa9dd39aadfd3cc15e1ead3860c6b6cf11641"
+      "byte_size": 1542,
+      "sha256": "2af4f2e7591b8fbd7ae452a846c2822d20f82298fd322b0b410f3cc90de68474"
     },
     {
       "path": "helics-compatibility.md",
-      "byte_size": 1322,
-      "sha256": "547009f1766dce60b282f7753429e8c494cd37412db0e94e3318794b3d1e2875"
+      "byte_size": 2203,
+      "sha256": "94853b875ce588abe27649c2ca7dc89d6d4d9476c375ccdc5d9561ba3764e554"
     },
     {
       "path": "catalog/helics-engine.json",

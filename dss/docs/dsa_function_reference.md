@@ -38,7 +38,7 @@ DataFrame 研究门面的参数分类与 schema 映射以
 `catalog/dataframes.json` 的通用、execution 与 sequence 参数卡已同步
 `algorithm=normal/current_injection/radial/newton`、`caseInsensitive=true`；算法解析去除首尾
 空白并忽略 ASCII 大小写。DSS `solver` 已登记 `normal/radial/newton`，忽略 ASCII 大小写但
-不去除首尾空白；参数卡缺省为省略字段，不能自动填 `newton`，以保留无 `solver` 时的辐射状路由。
+不去除首尾空白；参数卡缺省为省略字段，不能自动填 `newton`，以保留无 `solver` 时的算法继承与默认 Normal 路由。
 固定 normal/radial 路由的冲突校验及矩阵路由语义见[执行计划](#dss-execution-plan)。
 
 目录驱动 Agent、ZJUDSS、参数卡和受管投影仍须服从实际加载的 catalog。消费端本轮同步了
@@ -57,8 +57,8 @@ AOE 自定义控制策略通过 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphso
 |---|---:|---|---|
 | `import_dss/import_dss_url/import_bmopf/import_bmopf_url` | 1 | 不适用 | 固定 21 |
 | `import_dss_execution/import_dss_execution_url` | 1 | 不适用 | 固定 35 |
-| `ds_dss_execution_plan` | 1 或 2 | `bus_voltage` | 由结果字符串或 `para.result` 决定；`para.solver` 选择固定 Normal/辐射状或矩阵执行路径 |
-| `ds_execution_plan` | 40 | `bus_voltage` | 由 `para.result` 决定；只用于受管投影 |
+| `ds_dss_execution_plan` | 1 或 2 | `bus_phase` | 由结果字符串或 `para.result` 决定；`para.solver` 选择固定 Normal/辐射状或矩阵执行路径 |
+| `ds_execution_plan` | 40 | `bus_phase` | 由 `para.result` 决定；只用于受管投影 |
 | `ds_dss_dynamic_plan` | 2 或 3 | `bus_voltage` | 由结果字符串或 `para.result` 决定 |
 | `ds_pf` | 21 | `bus_voltage` | 由 `para.result` 决定；`para.algorithm` 选择 Normal/辐射状/Newton |
 | `ds_radial_pf/ds_newton_raphson_pf` | 21；兼容 6–11 | `bus_voltage` | 由 `para.result` 决定 |
@@ -71,8 +71,9 @@ AOE 自定义控制策略通过 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphso
 | `ds_restore` | 22；兼容 9 | `switches` | 由 `para.result` 决定 |
 | `ds_protection_coordination` | 9 | `operations` | 由 `para.result` 决定 |
 | `ds_fault_location` | 24 | 不适用 | 固定 1 |
-| `ds_network_dynamics` | V12 兼容 29；V13 规范 30 | `bus_voltage` | 由 `para.result` 决定 |
+| `ds_network_dynamics` | V12：29；V13：30；V14：35 | `bus_voltage` | 由 `para.result` 决定 |
 | `ds_motor_dynamics` | 28 | `motor_state` | 由 `para.result` 决定 |
+| `ds_dss_fault_study/ds_dss_harmonic_plan/ds_dss_auto_add/ds_dss_relcalc` | 2 或 3 | 见第 4 节 | 由结果字符串或 `para.result` 决定 |
 | `ds_dss_study_sequence` | 2 或 3 | 每阶段默认结果 | 由结果字符串或 `para.result` 决定 |
 | `ds_study_sequence` | 48 | 每阶段默认结果 | 由 selector 或 `sequence_request` 决定 |
 
@@ -143,6 +144,23 @@ AOE 自定义控制策略通过 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphso
 前者列为 `category,severity,code,target,message`；后者列为 `sequence,source,line,kind,verb,
 arguments,target_class,target_name,parameters`，其中 `parameters` 是 JSON 字符串。
 URL 形式仍只下载一个 source，不能解析远程目录中的相对 include 文件。
+
+### 导入期 `project_dss_*` 投影入口
+
+下列函数各固定接收一个本地 DSS source 路径，执行导入及必要的交接物化，将源生命周期转成
+受管门面的固定表位置；它们不是普通潮流函数的别名。`diagnostic` 行只作导入审计。
+
+| 入口 | 返回表数与去向 |
+|---|---|
+| `project_dss_static_model` | 21；完整网络 20 表及 `para` |
+| `project_dss_execution_plan` / `project_dss_snapshot_execution_plan` | 40；与 `ds_execution_plan` 的固定位置一致 |
+| `project_dss_fault_study` | 23；完整网络 20 表、`fault,para,diagnostic`，前 22 表用于 `ds_fault_study` |
+| `project_dss_dynamic_plan` | 普通路径 31，GFM V14 交接路径 36；详见第 12 节 |
+| `project_dss_harmonic_plan` | 59；前 58 表用于 `ds_harmonic_execution_plan`，末表为 `diagnostic` |
+| `project_dss_study_sequence` | 48；与 `ds_study_sequence` 的固定位置一致，含末尾 `diagnostic` |
+
+具体位置必须按 `case_projections.json.projectorOutputs` 与目标 facade 映射，不按数量猜测
+资源角色。执行计划的 40 表中含自己的 `diagnostic` 位置；不能统一套用“删除最后诊断表”。
 
 ## 3. 静态潮流
 
@@ -291,7 +309,8 @@ voltage = ds_dss_execution_plan("run.dss", "bus_phase");
 设备状态。第二个参数可省略、传一张 `para` 表，或直接传一个逗号分隔的结果字符串。
 省略时默认返回 `bus_phase`；字符串形式直接选择结果且不改变求解参数。`para.result`
 接受上面的全部 QSTS 结果，并额外接受
-`diagnostics` 和 `events`。逐 epoch 结果带 `epoch_index`、`solve_event_sequence`；
+`diagnostics`、`events`、`island_status` 和 `solve_attempt`。后两项只适用于矩阵执行路径，
+分别记录连通分量的权威结果和求解尝试；辐射状路径请求它们会失败。逐 epoch 结果带 `epoch_index`、`solve_event_sequence`；
 `execution_trace` 是覆盖全部 `Solve` 的全局轨迹，也支持 fault-aware 执行计划。
 计划入口的诊断表也带 epoch 标识；全局事件表把每条事件映射到对应 epoch，最后一个
 `Solve` 之后尚未执行的 trailing events 的 epoch 列为空。
@@ -335,7 +354,8 @@ Monitor、计划 Struct、20 张按 `snapshot_index` 分组的 Solve 快照模�
 
 这些入口接收本地 `.dss` 路径和参数 DataFrame 或结果选择字符串；bundle 生成脚本可在两者
 之间增加 `source_root`。
-字符串形式使用 `PfParams` 默认值；DataFrame 形式由 `para.result` 选择结果，并允许设置
+字符串形式采用各入口的求解默认值及其原生 DSS 设置继承规则；FaultStudy 和 Dynamic
+在未传参数表时使用 `line_model=exact`。DataFrame 形式由 `para.result` 选择结果，并允许设置
 通用潮流参数。结果名按逗号顺序与左侧解构位置一一对应；未知名、重复名、错误参数数目
 或无法执行的 DSS 生命周期都会失败，不返回部分表。
 
@@ -361,13 +381,15 @@ fault_result = ds_dss_fault_study("run.dss", "fault_result");
 | `ds_dss_harmonic_plan` | `Harmonic` / `HarmonicT` | `bus_voltage` | `bus_voltage,branch_flow,conductor_flow,bus_sequence,branch_sequence,monitor,monitor_save` |
 | `ds_dss_auto_add` | 有界 `AutoAdd` | `ranking` | `ranking,selection,final_voltage,summary` |
 | `ds_dss_relcalc` | Snapshot 后的有界 `RelCalc` | `meter` | `meter,section,branch,bus` |
-| `ds_dss_dynamic_plan` | 可选 Snapshot 初始化后的有界 `Dynamic/Dynamics` | `bus_voltage` | V12 的 15 项结果，V13 追加 `monitor` |
+| `ds_dss_dynamic_plan` | 可选 Snapshot 初始化后的有界 `Dynamic/Dynamics` | `bus_voltage` | 普通路径可选 V13 的 16 项；有界 GFM Snapshot 交接路径可选 V14 的 18 项 |
 
 `ds_dss_dynamic_plan(path, para_or_results)` 读取本地入口；三参数形式
 `ds_dss_dynamic_plan(path, source_root, para_or_results)` 为 bundle 限定依赖根。第一个参数必须是
 本地字符串路径；最后一个参数必须是结果字符串或具名 DataFrame。直接运行
-`tensoreval run.dss` 时，自动分类为 Dynamic 后请求 V13 的全部 16 张表；在 RSS 中调用函数时只返回
-结果字符串或 `para.result` 指定的表，缺省为 `bus_voltage`。命令行模式、落盘文件和退出码见
+`tensoreval run.dss` 时，自动分类为 Dynamic 后，无 PV/Storage Monitor 定义时请求 V12 的
+15 张表，有该类 Monitor 时请求 V13 的 16 张表，有界 GFM Snapshot 交接路径请求 V14 的
+18 张表。在 RSS 中调用函数时只返回结果字符串或 `para.result` 指定的表，缺省为
+`bus_voltage`；普通路径可显式选择 `monitor`，即使它为固定 schema 的零行表。命令行模式、落盘文件和退出码见
 [tensoreval 命令行参考](tensoreval_cli_reference.md)。它把继承的
 `h/step/stepsize`、`number`、`hour` 和 `sec/seconds` 降为一条严格等间隔 timeline，多个
 Dynamic `Solve` 必须使用同一步长且时钟连续。`MaxIterations`、`MaxControlIter` 和
@@ -446,7 +468,7 @@ RelCalc 只接受 PSA 已限定的互不重叠辐射状 EnergyMeter 区域、显
 [`catalog/study_facades.json`](catalog/study_facades.json) 与
 [`catalog/case_projections.json`](catalog/case_projections.json) 为准；完整的
 `dss_study_sequence_v1` profile 说明见
-[`catalog/README.md`](catalog/README.md#ordered-study-sequence-v1)。
+[`catalog/README.md`](catalog/README.md#有序研究序列-v1)。
 
 ## 5. 谐波
 
@@ -607,7 +629,7 @@ timeline、事件和保护表时用 `ds_network_dynamics`；`ds_motor_dynamics` 
 入口均由 `tensoreval --df` 执行，直接 `.dss/.rssbundle` 的命令行行为见
 [tensoreval 暂态参考](tensoreval_cli_reference.md#5-暂态仿真的三种入口)。
 
-规范 V13 DataFrame 门面为：
+不需要 GFM Snapshot 交接时，V13 DataFrame 门面为：
 
 ```text
 [results...] = ds_network_dynamics(
@@ -624,9 +646,32 @@ V13 固定 30 个参数，在 V12 的 29 个位置末尾追加 `monitor` model �
 `bus_voltage`。V13 前 15 项与 V12 完全同序，统一采用 PSA V12 的
 `time_s,sequence,...` 长表契约。内部事件边界可能在外部 timeline 之间产生额外时点；同刻多行
 用 `sequence` 确定动作前后顺序；第 16 项 `monitor` 使用 `result_frames.qsts_monitor`。
-managed bundle 可以从原生 V13 的 16 项结果中保持选择 V12 的前 15 项，Monitor 是增量能力。
+managed bundle 可以有序选择 V12 的前 15 项，Monitor 是增量能力。
+
+V14 使用同一个函数名，在 V13 的 30 个位置末尾追加完整的五表交接组：
+
+```text
+[results...] = ds_network_dynamics(
+    network_1, ..., network_20,
+    timeline, event, tcc_curve, fuse, recloser, relay, fault, spec, para, monitor,
+    handoff_bus_phase, handoff_storage_state, handoff_control_state,
+    prelude_island_status, dynamic_handoff
+);
+```
+
+固定 35 参数，不能只传其中一部分，也不存在 `ds_network_dynamics_v14` 别名。交接表由
+`project_dss_dynamic_plan` 从有界 GFM Snapshot 前奏物化；`para.line_model` 必须显式为
+`exact`。入口核查完整 schema、所有者、检查点、行数和模型来源，旧交接数据或伪造占位表
+会失败。当前 35 表消费端要求 `owner_class=Storage`；导入器识别 PVSystem 的
+GFM 激活元数据不表示 V14 已支持 PVSystem 所有者的端到端交接。V14 保留 V13 前 16 项，再追加 `gfm_state,island_status`，默认仍只返回
+`bus_voltage`。GFM 结果记录 `psa_gfm_approx_v1` 及 `numerical_parity=false`，不表示与
+OpenDSS 内建 GFM 动态数值完全一致。V12/V13 不接受这两个 V14 结果名。
+
+`project_dss_dynamic_plan(path)` 是一个参数的导入期投影入口：普通路径返回 V13 输入
+30 表加 `diagnostic`（共 31 表），有界 GFM 路径返回 V14 输入 35 表加 `diagnostic`
+（共 36 表）。`diagnostic` 只存档，不传给 `ds_network_dynamics`；不得硬编码截取 29 表。
 输入列、事件种类、默认值和结果表见
-[网络动态 V12/V13 输入与结果](dataframe_schema_reference.md#网络动态-v12v13-输入与结果)。
+[网络动态 V12/V13 及 V14 输入与结果](dataframe_schema_reference.md#网络动态-v12v13-输入与结果)。
 
 原有电机兼容入口继续可用：
 
@@ -654,7 +699,7 @@ managed bundle 可以从原生 V13 的 16 项结果中保持选择 V12 的前 15
 - `result` 必须是非 null 字符串；
 - 多个结果以逗号分隔，按给定顺序返回；
 - 名称匹配转为小写；
-- 空项、未知名称和重复名称均报错；
+- 整个字符串为空或只有空白时选择默认结果；非空列表中的空项、未知名称和重复名称均报错；
 - 左值数量必须与实际返回结果数量一致。
 
 ```text
@@ -669,7 +714,7 @@ para2 = with_columns(
 
 ## 14. 空表、错误和后端边界
 
-- 固定位置必须始终传入 DataFrame 变量。可选设备没有数据时传零行表，不能删除参数；
+- 固定位置必须始终解析为 DataFrame，可引用变量或嵌套单表调用。可选设备没有数据时传零行表，不能删除参数；
 - 解析失败、未知结果、返回数量不匹配、求解失败和不可用后端都通过 RSDss
   `OperationFailed` 或更具体的表达式错误返回，`tensoreval --df` 以非零状态退出；
 - 完整网络中的非空可选表会被实际解析。若某分析明确拒绝该设备族，必须把对应位置改为

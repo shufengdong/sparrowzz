@@ -201,7 +201,7 @@ fault_para = with_columns(alias(exact, line_model), alias("fault,branch_flow", r
 2. 用该表替换完整网络第 20 位；
 3. 构造 `storage_controller`，保持 `element_list` 和 `weights` 同长；
 4. 在 QSTS 的第 24 位传入 controller；
-5. 请求 `load_state`, `branch_flow`, `summary` 或相关状态结果，检查 SOC 与功率限制。
+5. 请求 `storage_state`, `branch_flow`, `summary` 或相关状态结果，检查 SOC 与功率限制。
 
 StorageController 不能靠修改 `shape_assignment` 模拟。控制器会读取监视支路、目标带宽、
 reserve 和 dispatch factor，并与储能状态共同决定实际功率。
@@ -265,7 +265,7 @@ mc_para = with_columns(alias("voltage_statistics,scenario_voltage,summary", resu
 一组最小表，不要把 QSTS `load_shape` 直接当作 replay 输入。当前此入口拒绝非空独立
 storage。
 
-## 9. 网络暂态 V12
+## 9. 网络暂态 V12/V13/V14
 
 已有受支持的 OpenDSS Dynamic/Dynamics 入口时，先用严格转换检查，随后生成并运行 bundle：
 
@@ -276,10 +276,12 @@ tensoreval --result-dir path/to/results path/to/case.rssbundle
 ```
 
 只有模型定义、没有研究命令时，在前两条转换命令中增加 `--study dynamic`。`--check` 不写
-输出；第三条命令运行后，目录中每个终端结果对应一个 CSV。转换器生成的 Dynamic bundle 默认
-请求全部 15 张 V12 结果。
+输出；第三条命令运行后，目录中每个终端结果对应一个文件。默认 CSV 只适用于无嵌套列的结果；
+有 List/Struct 列时给第三条命令增加 `--output-format parquet`。转换器默认请求 15 张基础结果；
+有 V13 Monitor 定义时追加 `monitor`，有 V14 初始化交接时还追加 `gfm_state,island_status`，
+分别为 16 和 18 张。RSS 函数调用省略 `result` 时只返回 `bus_voltage`。
 
-显式 DataFrame 入口固定写成：
+显式 V13 DataFrame 入口可写成（`monitor` 是第 30 个位置）：
 
 ```text
 dynamic_para = with_columns(
@@ -292,17 +294,35 @@ dynamic_para = with_columns(
     motor, transformer_winding, transformer_impedance, current_source,
     generator, ibr, switch, shunt, capacitor, reactor, spectrum,
     control_profile, xy_curve, storage,
-    timeline, event, tcc_curve, fuse, recloser, relay, fault, spec, dynamic_para
+    timeline, event, tcc_curve, fuse, recloser, relay, fault, spec, dynamic_para, monitor
 );
 ```
 
-前 20 张网络表和后 9 张研究表都不能省略。`timeline.time_s` 必须有限并严格递增；没有配置的
-`event/tcc_curve/fuse/recloser/relay/fault/spec` 传零行 DataFrame。故障或保护动作时同一
+前 20 张网络表和后 10 张研究表都不能省略；没有 Monitor 时该位置传零行表。旧 V12 的
+29 参数形式仍兼容，不能请求 `monitor`。`timeline.time_s` 必须有限、非空并严格递增；没有配置的
+`event/tcc_curve/fuse/recloser/relay/fault/spec/monitor` 传零行 DataFrame。故障或保护动作时同一
 `time_s` 可能输出多个 `sequence`，结果连接键必须包含二者和设备身份列。
 
 常用选择：电气稳定性用 `bus_voltage,branch_current,solver_trace`；保护动作加入
 `event,fault_state,protection_state,device_protection_connection`；DER 和电机响应加入
 `pvsystem_state,storage_state,motor_state,generator_state,frt_state,device_state`。
+
+V13 `monitor` 只接纳 PVSystem/Storage terminal 1 的 mode 0/1/3，列类型与
+[动态 schema](dataframe_schema_reference.md#网络动态-v12v13-输入与结果) 一致；
+Monitor action、显式采样、指定缓冲区导出和运行期定义修改仍拒绝。基础 Line/Transformer
+等 Monitor 仅投影到相应电气/设备/求解结果，不承诺原生缓冲区。`monitor` 输出使用
+`time`（秒）与表计/设备/端子/相/通道键，没有 `sequence`；它在外部时点（排除初始点）
+选同刻最小 `sequence` 的三相设备状态，不能替代完整动作边界轨迹。
+
+V14 使用 35 参数，在上述 30 项之后追加
+`handoff_bus_phase,handoff_storage_state,handoff_control_state,prelude_island_status,dynamic_handoff`。
+这些表须来自受支持且身份匹配的 Snapshot/GFM 前序，不能手工拼接无来源的初始化值。
+当前 DSS GFM 动态入口要求恰好两个 Snapshot、其间一次已声明 `switch=yes` 的 Line terminal 1
+开合、最终 Snapshot 后一次三相 owner 的 GFM 激活，再接一次 Dynamic；当前 V14 交接消费端
+只接受 Storage owner，不能把导入器能识别 PVSystem 激活理解为完整动态求解已支持 PV owner。
+其余生命周期继续失败关闭。电气模型标识为 `psa_gfm_approx_v1`，有界支持不等于完整 OpenDSS GFM 数值复现。
+发布此类 bundle 还需 `--locked-source-revision`，值与失败条件见
+[CLI 参考](tensoreval_cli_reference.md)。
 
 可运行案例：
 
@@ -315,7 +335,29 @@ tensoreval --result-dir /tmp/distance-dynamic \
 外部时点。两者均按 OpenDSS 数值、事件顺序、动作次数和终态验证。完整输入、输出、单位和失败
 边界见 [tensoreval 命令行与暂态仿真参考](tensoreval_cli_reference.md)。
 
-## 10. 外部数据与结果后处理
+## 10. 有序混合研究
+
+保留 Snapshot 初始化后续 Direct、FaultStudy、Harmonic 的原始阶段和状态身份：
+
+```text
+[status, fault] = ds_dss_study_sequence(
+    "case/snapshot_fault.dss", "study_status,1.fault_result"
+);
+```
+
+上例要求第 0 阶段为 Snapshot、第 1 阶段为 FaultStudy。路径入口接受 2 或 3 个参数，
+第三参数形式为 `path,source_root,selector_or_para`；传参数表时显式设置 `line_model=exact`。
+selector 中的阶段索引必须非递减，初始化专用阶段不发布电气结果。未给 selector 时，
+每个产生结果的阶段按源顺序只返回一个默认结果，`study_status` 必须显式请求。
+
+已注册跨阶段组合为 Snapshot→Direct/FaultStudy/Harmonic 和 FaultStudy→Harmonic；
+同一 native mode 的连续 Solve 合并在同一阶段。Daily/Yearly/Dynamic 等不能任意混入。
+受管执行应使用 `project_dss_study_sequence` 的 48 张路径无关表和 `ds_study_sequence`，
+以 `sequence_request(study_index:u64,result:str)` 每行选择一个不带阶段前缀的结果。
+任一阶段失败时整个调用失败，不返回成功前缀。
+完整合同见[有序研究参考](dsa_function_reference.md#有序-study-sequenceds_dss_study_sequence--ds_study_sequence)。
+
+## 11. 外部数据与结果后处理
 
 通过 `#include` 或 `#include_url` 读取脚本文本，通过 RSDss 的输入函数读取数据，再使用
 `select/filter/join/aggregate/sort` 处理。组合多张表时显式写方向：
@@ -328,7 +370,7 @@ joined = join(voltage, limits, bus, bus, "left");
 裸标识符在表达式位置通常是字符串字面量；要引用列使用 `col(name)`，要一次选多列使用
 `cols(a, b)`。多返回函数必须用 `[a, b]` 解构，返回数量必须与 `para.result` 匹配。
 
-## 11. 运行命令
+## 12. 运行命令
 
 ```bash
 tensoreval --df path/to/case.rss
@@ -336,5 +378,13 @@ tensoreval --df --result-dir path/to/results path/to/case.rss
 tensoreval --result-dir path/to/results path/to/case.rssbundle
 ```
 
+`--result-dir` 默认写 CSV；任一所选结果含 List/Struct 等嵌套列时必须显式加
+`--output-format parquet`，不支持自动把嵌套值转字符串。
+
 Normal（`current_injection`）、Newton 和状态估计需要安装包含 Native 稀疏后端（MUMPS 或 MKL）的版本。谐波和大模型使用发布版
-`tensoreval`。
+`tensoreval`。构建发布 CLI 时显式关闭默认 features：
+
+```bash
+cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
+```

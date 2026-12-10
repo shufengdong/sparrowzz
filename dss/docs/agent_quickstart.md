@@ -31,8 +31,9 @@
 | 供电恢复重构 | `ds_restore` | 需要显式 switch 和 fault 表 |
 | 保护配合审计 | `ds_protection_coordination` | 消费故障和量测样本，不自行求故障电流 |
 | 故障定位 | `ds_fault_location` | 需要量测和候选开关/线路表 |
-| 完整 RMS/phasor 网络动态 | `ds_network_dynamics` | 29 参数；需要 timeline，可接 Storage、Generator、故障和保护表 |
-| 保留受支持的 DSS Dynamic 命令流 | `ds_dss_dynamic_plan` | 本地 `.dss`，固定步长且满足 PSA V12 有界合同 |
+| 完整 RMS/phasor 网络动态 | `ds_network_dynamics` | V12/V13/V14 分别为 29/30/35 参数；需要 timeline，可接 Storage、Generator、故障、保护和有界初始化交接表 |
+| 保留受支持的 DSS Dynamic 命令流 | `ds_dss_dynamic_plan` | 本地 `.dss`，固定步长，按 V12 基础及 V13/V14 扩展合同导入 |
+| Snapshot/Direct/FaultStudy/Harmonic 有序研究 | `ds_dss_study_sequence` / `ds_study_sequence` | 本地命令流 / 48 张路径无关投影表；只接纳已注册的阶段续接 |
 | 兼容电机网络动态 | `ds_motor_dynamics` | 28 参数；只返回三种旧结果且拒绝非空 Storage |
 
 先保留用户明确选择的门面与算法，再核对网络和设备边界；不要按拓扑自动改写显式算法。
@@ -178,6 +179,9 @@ strategy = select(
 | 暂态电压和收敛 | `bus_voltage,solver_trace` |
 | 暂态故障与保护动作 | `branch_current,event,fault_state,protection_state,device_protection_connection` |
 | 暂态 DER/电机/Generator | `pvsystem_state,storage_state,motor_state,generator_state,frt_state,device_state` |
+| 暂态 V13 Monitor | `monitor`（须使用 30 或 35 参数入口） |
+| 暂态 V14 GFM 与孤岛分类 | `gfm_state,island_status`（须提供完整初始化交接） |
+| 混合研究阶段与状态 | `<index>.<result>`、`study_status` |
 
 输出变量名不能与随后仍作为裸标识符使用的枚举值同名。例如参数中使用
 `alias(bus_phase, result)` 时，把输出命名为 `voltage` 或 `qsts_voltage`，避免形成意外
@@ -185,15 +189,25 @@ strategy = select(
 
 ## 6. 暂态输入和输出检查
 
-显式 V12 门面固定为 29 个参数：20 张网络表，随后依次是
+显式 V12 兼容入口为 29 个参数：20 张网络表，随后依次是
 `timeline,event,tcc_curve,fuse,recloser,relay,fault,spec,para`。`timeline` 必须非空且
 `time_s` 严格递增；其他研究表没有配置时仍传零行 DataFrame。不要交换 `event` 与 `fault`：
 前者描述明确时刻的操作，后者描述带 on/off 生命周期的保护故障对象。
 
-所有暂态结果都是带 `time_s,sequence` 的长表；内部故障、保护、控制和 FRT 边界可能在外部
+V13 在这 29 项之后追加第 30 个 `monitor` 表；V14 再按顺序追加
+`handoff_bus_phase,handoff_storage_state,handoff_control_state,prelude_island_status,dynamic_handoff`，
+共 35 项。V14 交接必须由受支持的 Snapshot/GFM 前序生成且身份匹配，不能用随意空表占位。
+V13 的 `monitor` 仅对 PVSystem/Storage terminal 1 的 mode 0/1/3 生成长表，
+不能据此假定存在完整 OpenDSS Monitor 缓冲区生命周期。
+
+V12 的 15 张基础暂态结果使用 `time_s,sequence`；内部故障、保护、控制和 FRT 边界可能在外部
 时间轴之间插入行。同一时间的动作前后状态靠 `sequence` 区分。验收至少同时检查
 `solver_trace.converged`、`event.applied/reason`、保护终态和 `device_protection_connection`，
 不能只看最终母线电压。
+
+V13 `monitor` 沿用 QSTS Monitor 的 `time` 和表计/设备/端子/相/通道键，不带 `sequence`；
+它只在外部时点（排除初始点）投影同刻最小 `sequence` 的设备状态，目标须有可投影的三相动态状态。V14 `gfm_state` 使用
+`time_s` 和 owner 身份，`island_status` 使用 `epoch,step,island`，扩展表按各自 schema 连接。
 
 已有 DSS Dynamic 入口时优先运行已验证 bundle：
 
@@ -202,8 +216,17 @@ tensoreval --result-dir /tmp/dynamic-results \
   sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
 ```
 
-完整输入、15 张输出和 fail-closed 条件见
+函数调用省略 `para.result` 时只返回 `bus_voltage`；转换器生成的 RSS/bundle 默认请求
+15 张基础结果，有 V13 Monitor 定义时为 16 张，有 V14 交接时为 18 张。V14 使用
+`psa_gfm_approx_v1`，不能将其电气模型称为 OpenDSS 内置 GFM 的完整复现。
+完整输入、输出和 fail-closed 条件见
 [tensoreval 暂态参考](tensoreval_cli_reference.md#5-暂态仿真的三种入口)。
+
+混合研究要先保留源阶段：Snapshot 可续接 Direct、FaultStudy 或 Harmonic，FaultStudy 可续接
+Harmonic；其他跨模式组合仍失败关闭。路径入口用 `ds_dss_study_sequence(path, selector_or_para)`，
+受管入口使用 `project_dss_study_sequence` 产生的 48 张表并调用 `ds_study_sequence`。
+结果需写 `1.fault_result` 这样的阶段限定名，索引必须按源顺序非递减；初始化专用阶段
+不发布电气结果。`study_status` 必须显式请求，不能把成功的前序阶段当成失败研究的部分交付。
 
 ## 7. 生成脚本的最小语法检查
 
@@ -222,6 +245,9 @@ tensoreval --result-dir /tmp/dynamic-results \
 tensoreval --df path/to/case.rss
 tensoreval --df --verbose --result-dir results path/to/case.rss
 ```
+
+`--result-dir` 默认写 CSV；结果含 List/Struct 等嵌套列时必须增加
+`--output-format parquet`，否则落盘失败。需要保留 dtype 的多表注入也优先使用 Parquet。
 
 验收至少检查：
 
@@ -249,5 +275,5 @@ tensoreval --df --verbose --result-dir results path/to/case.rss
 - 不假设角度单位统一；静态 `bus_phase.v_ang` 为 rad，谐波角度为 degree。
 - 不使用结果表的当前行顺序作为业务身份。
 - 不把测试的 `1e-3` 容差推广为所有网络的通用验收标准。
-- 不把 RMS/phasor V12 暂态称为 EMT 或完整 OpenDSS Dynamic Mode。
+- 不把有界 RMS/phasor 暂态称为 EMT 或完整 OpenDSS Dynamic Mode。
 - 不按 `time_s` 单列去重暂态输出；同刻的不同 `sequence` 表示确定的动作前后边界。

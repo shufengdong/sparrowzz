@@ -56,6 +56,7 @@ DSS/rssbundle 的投影还必须读取
 | 故障定位 `para` | `struct` | `analysis_inputs.fault_location_para` | 零行或单行搜索与损失函数配置 |
 | 动态 `timeline`、`event` | `data` | `analysis_inputs.dynamic_timeline`、`analysis_inputs.dynamic_event` | 外部采样要求和按时刻排列的运行事件 |
 | 动态 `spec` | `struct` | `analysis_inputs.dynamic_spec` | 零行或单行动态模型与积分配置 |
+| V14 的五张 Snapshot 交接表 | `data` | `analysis_inputs.dynamic_handoff_*`、`dynamic_prelude_island_status`、`dynamic_handoff` | 同一次 Snapshot 前奏及最终检查点的已物化电压、状态和来源证据；单行证书也不是参数 Struct |
 
 execution-plan 投影中的 `execution_inputs.bus`…`storage` 与 Solve epoch 一起形成 `model`；
 `shape_assignment`、控制器、保护装置、Monitor 和 EnergyMeter 仍为 `model`。`solution`、
@@ -197,16 +198,6 @@ ExpControl 时，分别用从 0 连续递增的 `invcontrol_member_order` 或
 `expcontrol_member_order` 固定 OpenDSS DERList/PVSystemList 的逐设备顺序；这些序号
 不表示 fleet、权重或优先级。
 
-### `storage`
-
-除额定能量、SOC 和充放电效率外，Storage 可选使用成对的
-`inverter_efficiency_curve_x/y:list<f64>` 表示 OpenDSS `EffCurve`。两列必须同时出现、
-长度相等且至少含两个点；X 必须非负并严格递增，Y 必须在 `(0,1]`，同时必须提供
-`s_max`。X 是交流端有功绝对值与设备额定 VA 的比值，Y 是逆变器效率，运行时线性插值并
-按端点斜率外推。放电能量顺序为“交流输出除以曲线效率、加空载损耗、再除以放电效率”；
-充电顺序为“交流输入乘曲线效率、扣空载损耗、再乘充电效率”。机器调用方必须以
-[`catalog/dataframes.json`](catalog/dataframes.json) 的 `frames.storage.contract` 为准。
-
 ### `control_profile`
 
 `name` 必需，`enabled` 默认 true。`mode` 支持 `VOLTVAR`, `VOLTWATT`,
@@ -259,21 +250,33 @@ charge_efficiency, discharge_efficiency
 `import_dss` 的 RSDss 静态返回值当前不会填充这张表；需要储能时，应在 RSS 中构造或从
 外部数据读取后放在完整网络的第 20 位。
 
+除额定能量、SOC 和充放电效率外，Storage 可选使用成对的
+`inverter_efficiency_curve_x/y:list<f64>` 表示 OpenDSS `EffCurve`。两列必须同时出现、
+长度相等且至少含两个点；X 必须非负并严格递增，Y 必须在 `(0,1]`，同时必须提供
+`s_max`。X 是交流端有功绝对值与设备额定 VA 的比值，Y 是逆变器效率，运行时线性插值并
+按端点斜率外推。放电能量顺序为“交流输出除以曲线效率、加空载损耗、再除以放电效率”；
+充电顺序为“交流输入乘曲线效率、扣空载损耗、再乘充电效率”。机器调用方必须以
+[`catalog/dataframes.json`](catalog/dataframes.json) 的 `frames.storage.contract` 为准。
+
 ## 4. `para`
 
 通用 `para` 的公开合同是零行或单行配置表；零行选择该分析默认值。底层 `parse_params`
 在没有 `result` 列时会容忍多行但只读取第 0 行；调用方禁止依赖被忽略的额外行。
-`result` 列存在时，表达式分派会强制表恰好一行。`import_dss` 至少生成：
+`result` 列存在时，表达式分派会强制表恰好一行。`import_dss` 只生成
+`base_frequency_hz` 一列；其余公共参数由调用方按需补充：
 
 | 列 | 类型 | 规则 |
 |---|---|---|
 | `base_frequency_hz` | `f64` | 有限且大于 0 |
-| `max_iter` | 正整数 | 非线性或优化迭代上限 |
-| `max_control_iter` | 正整数 | 离散控制外层迭代上限 |
-| `tol` | `f64` | 有限且大于 0 |
-| `line_model` | `str` | 常用 `exact`；各分析可有自己的默认值 |
+| `max_iter` | 正整数 | 非线性或优化迭代上限，公共默认 100 |
+| `max_control_iter` | 正整数 | 离散控制外层迭代上限，公共默认 30 |
+| `tol` | `f64` | 有限且大于 0，公共默认 `1e-6` |
+| `line_model` | `str` | 公共默认 `modified`，对照 OpenDSS/reference 时显式设置 `exact`；DSS 原生入口可覆盖缺省值 |
 | `algorithm` | `str` | 通用 `ds_pf` / `ds_qsts` 接受 `normal`/`current_injection`/`radial`/`newton`；去除首尾空白、忽略 ASCII 大小写；缺失/null 默认 Normal |
-| `result` | `str` | 逗号分隔、忽略大小写；不得为空、未知或重复 |
+| `result` | `str` | 逗号分隔、忽略大小写；整体空白使用默认结果，列表内部不得有空项、未知项或重复项 |
+
+公共 `parse_params` 会忽略非法或缺失的迭代数、容差和线路模型并保留默认值；严格的
+`algorithm`、结果选择和特定分析参数校验由各门面另外执行，不能将公共容错行为当成所有参数的规则。
 
 每个 `ds_*` 支持的 `result` 名称见 [DSA 函数参考](dsa_function_reference.md)。返回表顺序
 严格跟随 `result` 中的顺序。
@@ -421,7 +424,7 @@ schema `psa.aoe.strategy.bundle` / `schema_version=1`：
 分别核对，不能互相替代。
 完整示例、SHA-256 重算和稳定错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)；
 `points.csv` 的列定义、kind/phase 取值和 `element` 前缀规则见该页的
-[points.csv](aoe_custom_strategy.md#points-csv) 小节。
+[points.csv](aoe_custom_strategy.md#pointscsv) 小节。
 
 ## 6. 保护表
 
@@ -495,7 +498,8 @@ voltage_level, aux1..aux30, action, on_time, action_param, param, reduce_pct`。
 `zone_elements` 使用完整 `Class.Name`，按计量器声明顺序认领支路和负荷。初始成员
 须与当前拓扑一致，控制后重新分区。此策略仅支持 Reset/Clear 和只读 ZoneList，
 拒绝自动采样、Take、Save、分配和削减；不声明能量积分、容量或 EEN/UE 的原生一致性。
-当前只覆盖二端线路、开关及双绕组变压器，开断计量边界和含点负荷名仍拒绝。
+当前只覆盖二端线路、开关及双绕组变压器。计量边界开断后仍保留边界自身，
+另一侧区域按原生规则和声明顺序认领，不能直接清空；含点负荷名仍拒绝。
 
 ### `fault`
 
@@ -610,7 +614,7 @@ loss_parameter`，以及公共潮流列 `max_iter,max_control_iter,tol,line_mode
 ### 网络动态 V12/V13 输入与结果
 
 `ds_network_dynamics` 的前 20 个参数是固定网络表。V12 后接 9 个位置，V13 在末尾增量追加
-第 30 个 `monitor`：
+第 30 个 `monitor`；V14 再追加第 31–35 个 Snapshot 交接位置：
 
 | 位置 | 表 | 行数要求 |
 |---:|---|---|
@@ -623,14 +627,20 @@ loss_parameter`，以及公共潮流列 `max_iter,max_control_iter,tol,line_mode
 | 27 | `fault` | 零行或多行 |
 | 28 | `spec` | 零行或一行 |
 | 29 | `para` | 零行或一行；有 `result` 时必须恰好一行 |
-| 30 | `monitor` | V13；零行或多行，`frames.monitor` model schema |
+| 30 | `monitor` | V13/V14；零行或多行，`frames.monitor` model schema |
+| 31 | `handoff_bus_phase` | 仅 V14；最终 Snapshot 的母线相电压，完整固定 schema |
+| 32 | `handoff_storage_state` | 仅 V14；恰好一行 GFM Storage 交接状态 |
+| 33 | `handoff_control_state` | 仅 V14；完整普通控制状态；即使零行也必须有固定 schema |
+| 34 | `prelude_island_status` | 仅 V14；非空 Snapshot 前奏权威连通分量结果 |
+| 35 | `dynamic_handoff` | 仅 V14；恰好一行交接证书 |
 
 V12 的 29 个位置与 V13 的前 29 个位置完全相同，运行时继续接受旧调用；V13 只在末尾追加
-`monitor`。各版本内部位置不可省略或交换。零行表只表示对应子系统未配置；任何非空表都会按
+`monitor`，V14 保留其前 30 个位置。各版本内部位置不可省略或交换。V12/V13 的零行表
+表示对应子系统未配置；V14 交接组必须整体提供并按固定 schema 验证。任何非空表都会按
 该位置的 schema 解析。
 
 `timeline` 必需 `time_s:f64`，可选 `source_scale_re:f64=1,source_scale_im:f64=0`。所有值必须
-有限，时刻必须严格递增。该表同时用于 `ds_network_dynamics` 和兼容入口
+有限，时刻必须严格递增且保持等间隔。该表同时用于 `ds_network_dynamics` 和兼容入口
 `ds_motor_dynamics`。
 
 `event` 每行必需 `time_s,kind`，`kind` 决定其他列：
@@ -654,13 +664,19 @@ max_corrector_iterations,tolerance,max_network_iterations,voltage_tolerance,rela
 max_same_time_action_rounds=16`。
 `mechanical_load` 接受 `constant_power/constant`、`speed_dependent_torque/torque` 或
 `power_law`；省略的数值取 PSA `MotorNetworkDynamicSpec` 默认值。
+RSDss V12/V13 门面还读取 `initial_snapshot_solve:bool=false`，为 true 时先执行静态初始化；
+该字段不是第 21 位 timeline 的替代品。V14 直接消费已物化交接组，不再次进行此初始化。
+数值默认值为 `frequency_hz=60`、`stall_slip_threshold=0.95`、
+`max_corrector_iterations=20`、`tolerance=1e-10`、`max_network_iterations=40`、
+`voltage_tolerance=1e-8`、`relaxation=0.7`、`locked_rotor=false`；
+`initial_slip/shaft_power_w` 缺省时由设备初始化决定。
 
 `para` 使用公共潮流参数 `max_iter,max_control_iter,tol,line_model,base_frequency_hz`，并用
 `result:str` 选择输出。`base_frequency_hz` 必须有限且大于零；`result` 的逗号项去除首尾空白后
 按顺序返回，空项、未知名称和重复名称失败。零行 `para` 使用默认求解参数和默认结果
 `bus_voltage`。
 
-`ds_network_dynamics` 在上述输入之后还接收 `fault`。它使用保护型动态 fault schema：
+第 27 位 `fault` 使用保护型动态 fault schema：
 声明中至少提供故障名称、母线、故障类型和相别，并可用 `on_time/off_time` 定义生命周期；
 精确列与 DSS `Fault` 导入表一致。`tcc_curve/fuse/recloser/relay` 使用 QSTS 同名输入
 schema。四张表和 `fault` 都可为零行表。
@@ -691,6 +707,48 @@ V13 保持上述 15 项名称、顺序和 schema 不变，并把 `monitor` 作�
 `monitor,time,phase,channel`，包含 mode、element、terminal、复数电压/电流、P/Q、视在功率
 和损耗字段。原生 bundle 的 `manifest.study.results` 可声明完整 16 项；managed projection
 可以有序选择 V12 的 15 项而不投影 monitor，旧的 29 参数调用方无需升级。
+
+#### V14 Snapshot 交接与增量结果
+
+V14 的五张交接表对应 `analysis_inputs.dynamic_handoff_bus_phase`、
+`dynamic_handoff_storage_state`、`dynamic_handoff_control_state`、
+`dynamic_prelude_island_status` 和 `dynamic_handoff`。这些表不是可自由替换的普通时间序列；
+它们必须来自同一次成功 Snapshot 前奏及其最终检查点。列顺序和 dtype 均精确匹配，
+不能省略空表的列：
+
+| 表 | 固定列及类型 |
+|---|---|
+| `handoff_bus_phase` | `bus:str,phase:str,v_re:f64,v_im:f64,v_mag:f64,v_ang:f64` |
+| `handoff_storage_state` | `owner_class:str,owner_name:str,soc:f64,energy:f64,dispatch_state:str,previous_p:f64,previous_q:f64` |
+| `handoff_control_state` | `kind:str,name:str,state:str,position:i64,value:f64` |
+| `prelude_island_status` | 与下方 V14 `island_status` 完全相同 |
+| `dynamic_handoff` | `revision:u32`；`final_snapshot_sequence,dynamic_solve_sequence,checkpoint_epoch,checkpoint_solve_event_sequence,checkpoint_step:u64`；`owner_class,owner_name,line_model,electrical_model,source_model:str`；`numerical_parity:bool`；`locked_source_revision:str`；`bus_phase_rows,storage_state_rows,control_state_rows,island_status_rows:u64`，按此顺序 |
+
+`dynamic_handoff.revision=1`、`line_model=exact`、`electrical_model=psa_gfm_approx_v1`、
+`source_model=opendss_builtin_gfm`、`numerical_parity=false`；四个行数必须与对应表一致，
+`para.line_model` 也必须为 `exact`。当前有界路径要求 `checkpoint_epoch=1`，前奏 epoch 为
+`0,1`，每个 epoch 的 step、每个 step 的 island 均从 0 连续编号且复合键唯一。
+最终检查点至少保留一个 `ENERGIZED_CONVERGED` 和一个 `DEENERGIZED_NO_REFERENCE`
+分量；交接证书、Storage 所有者和源修订版必须与网络设备来源一致。应使用投影器生成完整
+证据，不能手拼假定任意 GFM 网络都能通过这一有界合同。
+
+V14 保留前 16 项结果，再追加下列两项；它们有自己的键和单位，不套用 V12 的
+`time_s,sequence` 前缀规则：
+
+| 结果 | 固定列（按顺序） |
+|---|---|
+| `gfm_state` | `owner_class,owner_name,time_s,mode,frequency_hz,angle_rad,internal_voltage_pu,power_command_w,accepted_p_w,accepted_q_var,terminal_voltage_v,terminal_current_a,stored_kwh,soc_pu,p_limited,q_limited,s_limited,i_limited,electrical_model,source_model,numerical_parity,locked_source_revision` |
+| `island_status` | `epoch,step,time,island,outcome,energized,converged,reference_kind,reference_devices,reason,p_limited,q_limited,s_limited,i_limited,model_identity` |
+
+`gfm_state` 按所有者和 `time_s` 记录频率 Hz、角度 rad、有功 W、无功 var、电压 V、电流 A
+及储能 kWh/SOC。`source_model`、`locked_source_revision` 可空；容量终止行的无法定义数值
+可以为 NaN。它与静态/QSTS 的同名 `gfm_state` schema 不同。
+`island_status` 的 `epoch/step/island` 为 `u64`，`time:f64`，`reference_devices:list<str>`，
+`energized/converged` 与四个限幅标记为 bool，其他列为 str（`reason/model_identity` 可空）。
+它同时保留 Snapshot 前奏和后续动态 epoch，动态 epoch 从前奏最大 epoch 加 1 开始。
+`outcome` 可为 `ENERGIZED_CONVERGED`、`DEENERGIZED_NO_REFERENCE` 或
+`GFM_CAPACITY_INSUFFICIENT`。后两类分别表示无参考失电和 GFM 容量受限，不能仅由零电压
+推断原因。选择前 16 项只改变返回投影；需要判断 V14 完整语义时应同时读取权威状态。
 
 电压、电流、有功、无功和角度分别使用 V、A、W、var 和 degree。`branch_current` 的电流方向为
 从端口母线流入支路；PV/Storage 的 P/Q 正值表示向网络注入，Storage 充电 P 为负；电机 P/Q
@@ -864,6 +922,19 @@ AOE 策略侧车只在第 34 个 `strategy` 表启用且 `para.result` 显式请
 兼容身份分别记录，不能用续算摘要代替 manifest 哈希。`strategy_step` 与
 `strategy_audit` 的 `strategy_id` 追加在尾列，旧单来源为空字符串。
 
+矩阵 execution-plan 路径另可请求 `island_status` 与 `solve_attempt`；它们不属于普通
+`ds_pf` 或 QSTS 的公共结果集合，也不支持辐射状 execution 路径：
+
+| 结果 | 固定列 |
+|---|---|
+| `island_status` | `epoch,step,time,island,outcome,energized,converged,reference_kind,reference_devices,reason,p_limited,q_limited,s_limited,i_limited,model_identity` |
+| `solve_attempt` | `epoch,solve_event_sequence,step,time,outcome,electrical_rows,state_commit,continued,recovery_mode,continuation_source_epoch,continuation_source_step,reason,diagnostic_code` |
+
+`island_status` 使用上方 V14 同名权威状态 schema。`solve_attempt` 的 epoch、sequence、step
+与两个 continuation 标识为 `u64`（后两者可空），`time:f64`、`continued:bool`，其他列为 str。
+`electrical_rows=FULL` 与 `state_commit=NUMERIC_AND_DECLARATIVE` 表示该次求解的电气状态
+完成并接受，不承诺所有历史快照都被选中的结果投影保留。
+
 `execution_trace` 不是逐时步电气结果，不追加 `time/load_multiplier/generation_multiplier`；
 它可以与 AOE 策略侧车同时请求。轨迹记录原生控制、保护、量测和求解动作，策略设点与
 取消动作以 `strategy_audit` 为准；故障期间策略扫描跳过时的空步不产生策略行。
@@ -876,6 +947,8 @@ state_after,profile_causes,controller_solve_causes` 是 JSON 字符串。执行�
 消费者必须支持 v2，不能忽略例外字段后继续按旧版禁止组合；语义与参考执行器见
 [机器目录格式](catalog/README.md#aoe-策略合同与已知边界)。
 
-RSDss 当前没有运行期“查询 schema”的函数。`cols(...)` 是选择器，不会返回列名；脚本
-生成器必须在执行前依据本参考和机器目录选择列。结果对照时，`bus_phase` 的稳定键为
+`cols(...)` 是选择器，不会返回列名。DataFrame 参数解析器保留 `frame_columns` 后缀，
+可把执行上下文中 `frame` 的列名转成单列 `columns:str` 表，但不返回 dtype，也不自动建立
+对图内 `frame` 声明的依赖。RSDss 没有完整运行期 schema 查询函数；脚本生成器仍须在执行前
+依据本参考和机器目录选择列。结果对照时，`bus_phase` 的稳定键为
 `lower(bus),phase`，支路表使用元件、terminal/端点和 phase 作为稳定键。

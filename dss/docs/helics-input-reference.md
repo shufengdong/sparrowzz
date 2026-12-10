@@ -2,6 +2,12 @@
 
 输入按研究列出。模型表只冻结应用必须理解的列；案例投影给出完整列集合。
 
+`<network>` 替换为投影中的网络身份，例如 `dn`、`mg1`。命名覆盖通过 `--input NAME=FILE` 传入普通 Parquet 文件，同一名称不能重复；未覆盖的表沿用案例值。
+
+模型表的“允许额外列”表示注册表只列出公共必需列；覆盖时仍必须保留该案例投影的完整列名、列顺序与类型。只能编辑模板已有设备身份，不能新增或重命名设备；`xy_curve` 可编辑已有曲线的横坐标。合并覆盖后还会校验母线、端子、外键与 PCC。
+
+投影按案例实际非空表输出，最多涉及 `bus`、`line`、`linecode`、`load`、`motor`、`transformer`、`transformer_winding`、`transformer_impedance`、`voltage_source`、`current_source`、`generator`、`ibr`、`switch`、`shunt`、`capacitor`、`reactor`、`spectrum`、`control_profile`、`xy_curve` 共 19 类模型表；具体名称、完整列、主键和哈希以 `project-manifest.json`/`inputs.json` 为准。
+
 ## qsts 输入
 
 状态：可用。
@@ -177,6 +183,8 @@
 | tick | `u64` | - | 否 | 物理 tick，从 0 开始 |
 | multiplier | `f64` | pu | 否 | 配网负荷倍率 |
 
+覆盖表列顺序必须为 `tick,multiplier`，tick 使用 `u64`，倍率使用 `f64`；行数等于 `tick_count`，按行从 tick 0 连续递增至 `tick_count-1`，倍率为非负有限值且无空值。
+
 [//]: # (input-scenario-events)
 ### 输入 scenario.events
 
@@ -263,7 +271,7 @@
 | dataset | `string` | - | 否 | 结果 dataset 名 |
 | selected | `bool` | - | 否 | 是否发布到 result-dir |
 
-结果名来自当前结果目录，至少选择一类。运行只发布确认选择的结果，未选择的表不会自动补发。
+列顺序必须为 `dataset,selected`。必须选择 `bus_voltage`、`pcc_exchange`、`coupling_status`、`summary` 四类核心结果；`event` 可不选。不提供覆盖时默认发布全部五类；未知或重复的结果选择会失败，未选择的表不会自动补发。
 
 [//]: # (input-study-roles)
 ### 输入 study.roles
@@ -300,4 +308,6 @@
 | study | `string` | - | 否 | 研究身份 |
 | step_s | `f64` | s | 否 | 固定步长 |
 | end_s | `f64` | s | 否 | 最后 tick 时间 |
+
+`end_s` 是最后一个 tick 的时间，时间序列包含 tick 0；`end_s = (tick_count - 1) * step_s`。时间覆盖必须与冻结模板逐列逐行相同，不能通过命名输入延长运行。
 

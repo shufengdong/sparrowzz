@@ -41,7 +41,9 @@ flowchart LR
 | 原生 `Solve mode=autoadd` | `ds_dss_auto_add(path, para_or_results)` |
 | 原生 Snapshot 后 `RelCalc` | `ds_dss_relcalc(path, para_or_results)` |
 | 原生有界 `Dynamic/Dynamics` | `ds_dss_dynamic_plan(path, para_or_results)` |
-| 创建 `Fault` 后求解或 `mode=faultstudy` | 构造 `fault` 表后调用 `ds_fault_study(...)` |
+| 原生 `mode=faultstudy` 命令流 | `ds_dss_fault_study(path, para_or_results)` |
+| 已显式准备网络与故障表 | `ds_fault_study(...)` |
+| PSA 支持续接的多研究命令流 | `ds_dss_study_sequence(...)`；DataFrame 形式为 `ds_study_sequence(...)` |
 | `Circuit.AllBusNames`、`Bus.Voltages` | 请求 `bus_phase` 结果 |
 | `CktElement.Currents/Powers/Losses` | 请求 `branch_flow`、`source_flow` 等结果 |
 | Python 中的筛选、拼接和派生列 | RSDss 的 `select`、`filter`、`join`、`with_columns` |
@@ -58,6 +60,9 @@ Harmonic/HarmonicT、AutoAdd、RelCalc 和有界 Dynamic/Dynamics 使用各自�
 [RSDss 函数参考](dsa_function_reference.md#dss-原生-faultstudyharmonicautoaddrelcalc-和-dynamic)。
 
 ## 2. 安装要求
+
+获取工具见[下载地址](https://sgool.zju.edu.cn/zh-CN/solutions/calculator/)；构建命令和完整参数见
+[CLI 参考](tensoreval_cli_reference.md)。
 
 安装的 `tensoreval` 必须包含 DSA 能力。标准 DSA 版本支持辐射状潮流、谐波和短路。
 Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计需要包含 Native 稀疏线性代数后端（MUMPS 或 MKL）的版本；
@@ -106,7 +111,8 @@ case/
 成功而删除一个不认识的对象或属性；导入器采用 fail-closed 策略，错误通常表示该语义
 还不能无损转换，应先确认兼容范围或把相应设备改为显式 DataFrame 输入。
 
-相对路径以运行 `tensoreval` 的进程工作目录和 DSS 文件所在目录为基础解析。对于包含多个
+RSS 中的入口相对路径以运行 `tensoreval` 的进程工作目录为基准；DSS 内的 `Redirect` 和数据
+依赖由导入器按所属 DSS 文件和允许的 acquisition root 解析，两者不是同一个路径基准。对于包含多个
 `Redirect` 文件的模型，优先使用本地 `import_dss`。`import_dss_url` 适合单个、自包含
 的 `.dss` 文件；它不会自动把一个远程目录打包为可解析的文件树。
 
@@ -352,7 +358,8 @@ Monitor DataFrame。可选结果包括
 
 ## 8. 短路计算
 
-短路入口不执行 OpenDSS 命令式 `New Fault ...; Solve`。应先构造 `fault` DataFrame，
+DataFrame 短路入口 `ds_fault_study` 不解释 OpenDSS 命令流；已有原生 FaultStudy 时可用
+`ds_dss_fault_study` 或直接运行 `.dss`。显式 DataFrame 工作流应先构造 `fault` 表，
 再把它交给 `ds_fault_study`。下面从线路端子映射中选择母线 652 的第一组端子，创建
 0.1 Ω 的单相接地故障：
 
@@ -402,6 +409,12 @@ monitor, energy_meter, fault, para
 然后调用：
 
 ```text
+qsts_para = with_columns(
+    alias(exact, line_model),
+    alias("bus_phase,summary,monitor,reliability", result),
+    para
+);
+
 [voltage, summary, monitor_result, reliability] = ds_radial_qsts(
     bus, line, linecode, load, transformer, voltage_source,
     motor, transformer_winding, transformer_impedance, current_source,
@@ -426,12 +439,20 @@ DSS 导入器不会根据 DLL 或
 如果原 DSS 已经使用 PSA 支持的 ExecutionStudy 子集，可以保留命令流并直接执行：
 
 ```text
-# plan_para.result = "bus_phase,summary,execution_trace,diagnostics,events"
+plan_para = df(
+    alias(exact, line_model),
+    alias("bus_phase,summary,execution_trace,diagnostics,events", result)
+);
+
 [voltage, summary, trace, diagnostics, events] = ds_dss_execution_plan(
     "case/run.dss",
     plan_para
 );
 ```
+
+上例用于支持这些结果的普通执行计划；DirectFault 与权威孤岛路径有各自的结果集合，不能
+无条件请求 `summary` 或 `execution_trace`。完整结果选择边界见
+[执行计划参考](dsa_function_reference.md#dss-execution-plan)。
 
 单个 `Solve` 也可以用 `import_dss_execution` 展开成 QSTS 的 33 张输入表，另带
 `diagnostics` 和 `events`。多 `Solve` 计划的逐 epoch 结果增加 `epoch_index` 与
@@ -487,11 +508,19 @@ tensoreval --dss-to-rss path/to/run.dss
 
 该参数也可写成 `--dss2rss`、`--dsstorss` 或 `--dss_to_rss`。
 
-转换器会解析完整命令流，分类为 Snapshot、ExecutionPlan、FaultStudy、Harmonic、AutoAdd、RelCalc 或 Dynamic，
-再通过对应 PSA 入口完成导入和一次实际计算。生成的 specialist RSS 还会通过 RSDss
-重新执行后才返回；可能改变 OpenDSS 结果的导入 Warning 会使转换失败，并逐项输出诊断码
-与源位置。ExecutionPlan 中已经被 typed study 消费的 `READ.DSS.RETAINED_SOURCE_ONLY`
-仍作为提示返回，不会被误判为丢失执行语义。
+转换器解析完整命令流，分类为 Snapshot、ExecutionPlan、FaultStudy、Harmonic、AutoAdd、
+RelCalc、Dynamic 或受支持的 StudySequence。普通 linked 转换不运行生成脚本，需随后执行，
+或用 `--dss-to-rss --check` 做求解校验；bundle 构建在暂存目录中自执行校验后发布。
+导入诊断依据 PSA 的严重性合同处理：Warning 保留并提示，Error 阻断，不能把所有 Warning
+都解释为转换失败。ExecutionPlan 中已由 typed study 消费的 `READ.DSS.RETAINED_SOURCE_ONLY`
+仍作为提示返回。详细规则见[DSS 转换参考](dss_to_rss.md)。
+
+需要保留完整依赖并导出结果时，可分两步运行：
+
+```bash
+tensoreval --dss-to-rss --mode bundle --output path/to/run.rssbundle path/to/run.dss
+tensoreval --result-dir /tmp/run-results --output-format parquet path/to/run.rssbundle
+```
 
 `tensoreval` 命令行工具可以直接运行 RSS 文件。脚本使用 `import_dss` 等自包含入口时
 不需要外部 DataFrame：
@@ -518,8 +547,10 @@ tensoreval --dataframe \
 
 命令会按声明顺序打印最大依赖层产生的具名 DataFrame；声明左侧绑定本身就是输出，禁止追加
 裸变量表达式。`--verbose` 还会打印 schema。RSDss 错误会写入标准错误并返回非零退出码。
-完整结果应使用 `--result-dir` 写为 CSV
-或 Parquet。参数组合、文件命名和暂态输出见
+完整结果应使用 `--result-dir` 写为 CSV 或 Parquet；含 List 等嵌套列时 CSV 会拒绝导出，
+例如缺省 `bus_voltage`、短路相量列表或 `island_status.reference_devices`，应显式选择 Parquet。
+该参数只保存入口返回的表，不自动增加结果或保留全部中间变量；同名文件会覆盖，目录中的
+其他旧文件保留，写文件失败也可能留下部分文件。参数组合、文件命名和暂态输出见
 [tensoreval 命令行与暂态仿真参考](tensoreval_cli_reference.md)，实际参数可用
 `tensoreval --help` 查看。
 
@@ -600,7 +631,7 @@ tensoreval --df path/to/cigre_lv_harmonic.rss
 | 症状 | 原因 | 处理 |
 | --- | --- | --- |
 | `unsupported DataFrame function: import_dss` | 安装版本不包含 DSA 能力 | 安装包含 DSA 或对应 Newton 后端的版本 |
-| `DSS command ... is outside the StaticPowerFlow...` | 模型文件混入 `Solve`、`Clear`、运行时命令 | 拆分模型文件和执行脚本 |
+| `DSS command ... is outside the StaticPowerFlow...` | 模型文件混入 `Solve` 或其他不具备静态语义的运行命令 | 拆分模型与执行脚本，或选择执行型入口；开头的 `Clear` 可以接受 |
 | `Set ... has no StaticPowerFlow DataFrame semantic` | 静态导入只接受基频设置 | 把求解设置写入 `para` 或相应分析配置表 |
 | `expected a .dss file` | 路径/URL 后缀不正确 | 使用实际 `.dss` 入口文件 |
 | `cannot open` / include 错误 | 工作目录、相对路径或远程附件不完整 | 使用本地完整文件树并核对 `Redirect` 路径 |
@@ -612,6 +643,7 @@ tensoreval --df path/to/cigre_lv_harmonic.rss
 | 相角差约 57.3 倍 | rad/deg 混用 | 静态详细结果用 rad，谐波结果用 deg |
 | 末端支路电流符号相反 | OpenDSS 与 `branch_flow.i_to` 方向不同 | 按端口方向约定转换符号 |
 | DSS 中有 Storage，导入后表为空 | 当前 `import_dss` 不输出 Storage 表 | 从外部 DataFrame 提供 Storage |
+| CSV 不能保存 List 等嵌套列 | 结果包含列表或其他嵌套类型 | `--result-dir DIR --output-format parquet` |
 
 ## 14. 推荐迁移顺序
 

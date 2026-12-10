@@ -23,7 +23,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Load` | `load` | 有界 | 支持已实现的负荷模型、电压边界、曲线和 spectrum 绑定 |
 | `Generator` | `generator` | 有界 | 已实现 operating model、Model 3 和 GenDispatcher 子集；组合限制会显式报错 |
 | `PVSystem` | `ibr`, `control_profile`, `xy_curve` | 有界 | DC operating point、曲线和 InvControl/ExpControl 的已声明子集；省略 `%CutIn/%CutOut` 时按 OpenDSS `20%/20%` 导入 |
-| `Storage` | `storage` | 显式表/有界 | PSA/QSTS 有储能契约；执行型导入支持一相、三相及 GFL/PQ 模式的两相 Wye，其他两相接法和 GFM 继续 fail-closed；RSDss `import_dss` 的静态 21 返回值中该表当前固定为空 |
+| `Storage` | `storage` | 显式表/有界 | PSA/QSTS 有储能契约；执行型导入支持一相、三相及 GFL/PQ 模式的两相 Wye；GFM 仅接纳执行计划和 V14 动态各自明确支持的三相有界子集，其他两相接法继续 fail-closed；RSDss `import_dss` 的静态 21 返回值中该表当前固定为空 |
 | `IndMach012` | `motor` | 有界 | 稳态和动态所需的已支持参数 |
 | `Capacitor` | `capacitor` | 有界 | 固定/分级状态和已支持控制字段；省略多步 `states` 时按 OpenDSS 把全部 `numsteps` 初始为投入，显式长度或内容非法仍 fail-closed |
 | `Reactor` | `reactor`, `xy_curve` | 有界 | 包括按频率曲线采样的已支持形式 |
@@ -38,7 +38,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Fuse` | QSTS `fuse` | 显式表/有界 | 曲线、额定电流、开断状态和 reset |
 | `Recloser` | QSTS `recloser` | 显式表/有界 | fast/delayed 曲线和 multi-shot 延续状态 |
 | `Relay` | QSTS `relay` | 显式表/有界 | Current、Voltage、ReversePower、46、47、Generic、DOC、Distance、TD21 按各自 schema 校验 |
-| `Monitor` | QSTS/harmonic `monitor` | 显式表/有界 | 目标类型必须与 mode 匹配；PVSystem terminal 1 支持 mode 0、1、3，远端 `MonBus` 仍按 InvControl 受控子集 |
+| `Monitor` | QSTS/harmonic/动态 V13 `monitor` | 显式表/有界 | 目标类型必须与 mode 匹配；动态 V13 对 PVSystem/Storage terminal 1 的 mode 0/1/3 生成长表；基础动态 Monitor 仅映射已有结果，缓冲区动作/采样/修改仍拒绝；远端 `MonBus` 按 InvControl 受控子集 |
 | `EnergyMeter` | QSTS `energy_meter` | 显式表/有界 | 区域、累计量和可靠性输出使用 PSA 的计量契约 |
 | `Fault` | `fault` | 显式表/有界 | 静态短路或带起止时间的 QSTS 故障；ExecutionStudy 支持接地故障及同母线不同非零节点的 `Phases=1` 相间故障 |
 
@@ -89,16 +89,19 @@ OpenDSS 语言兼容。状态含义如下：
 `tensoreval CASE.dss` 执行转换和计算；`--dss-to-rss` 生成产物但仍先做严格导入和求解检查。
 各生命周期的实际准入范围见[DSS到RSS转换](dss_to_rss.md)。
 
-2026-12-09 发布清单为208个 bundle、64个未支持独立入口及576个模型片段。本轮 CIM IEEE13 和
-北美低压网两例已通过独立原生数值及搬移门禁，见[发布清单](../rssbundle/README.md)。
-IEEE9500 原始脚本在固定原生版本中也未收敛，PSA另有111条导线载流量／几何诊断；四个
-DOCTechNote故障入口停在 `BatchEdit Relay..* debugtrace=yes` 准入检查，不宣称其保护或网状计量已通过。
+发布数量与逐入口当前诊断以[发布清单](../rssbundle/README.md)和
+[`conversion_report.csv`](../rssbundle/conversion_report.csv) 为准。CIM IEEE13、北美低压网等
+已发布入口均有各自的独立原生数值及搬移门禁。IEEE9500 原始脚本在固定原生版本中也未收敛，
+PSA 的导线载流量／几何诊断不能通过放宽数值门限消除。
+DOCTechNote 的 1_1、1_2、2_1 已按各自有界 Snapshot 合同发布，2_2 仍未提升；不能继续把四例
+统一描述为停在 Relay BatchEdit 准入。2_1 仅支持已验证的被动矩阵 Snapshot、本地 DOC Relay
+保护后开断计量区域及关闭能量采样的 `native_snapshot` 合同，不扩展为任意网状计量或动态保护。
+当前证据见[DOC 2_1 发布证据](../rssbundle/doc_2_1_publication_evidence.md)。
 
 同日新增唯一三相 PV 的 WATTVAR／VARMAX Snapshot：允许唯一成员省略 DERList，
 原始点及十二个变体通过静态／执行计划双入口数值门禁，见
 [单 PV Watt-Var 证据](../rssbundle/wattvar_singleton_publication_evidence.md)。
-单成员 VARAVAL 和新 QSTS 继续拒绝。DOC 临时诊断副本越过首层后仍有计量归属／输出身份问题，
-不作为原始源发布成功。
+单成员 VARAVAL 和新 QSTS 继续拒绝。DOC 原始源的后续发布边界见上面的逐入口证据，不能套用早期诊断副本的结论。
 
 Civanlar显式调用方Snapshot已发布：普通线路SwtControl的Snapshot队列及 `c/o` 缩写有原生参考；
 真实Normal取状态API，不采用文本缓存。51节点、114线路相端口、源／损耗及16控制终态均验收，
@@ -109,7 +112,7 @@ Civanlar显式调用方Snapshot已发布：普通线路SwtControl的Snapshot队�
 
 | OpenDSS 工作 | RSS 函数 | 状态 | 说明 |
 |---|---|---|---|
-| Snapshot 潮流 | `ds_radial_pf` | 直接 | 适合辐射状/弱网状配电网，支持完整 20 表 |
+| Snapshot 辐射状潮流 | `ds_radial_pf` | 直接/有界 | 适合满足单电源、连通、无环等辐射状校验的网络，支持完整 20 表 |
 | Snapshot Normal/通用潮流 | `ds_pf` | 直接 | 完整 21 参数；默认 Normal（`current_injection`），需要 Native 稀疏后端（MUMPS 或 MKL） |
 | Snapshot Newton 潮流 | `ds_newton_raphson_pf` | 直接 | 需要 MUMPS 或 MKL feature |
 | Daily/Yearly/Duty/PeakDay/LD1/LD2 | `ds_qsts`, `ds_radial_qsts`, `ds_newton_raphson_qsts` | 显式表 | 固定 33 个研究参数，可选第 34 个 AOE `strategy` 表；时间、曲线、控制和计量独立成表 |
@@ -121,9 +124,10 @@ Civanlar显式调用方Snapshot已发布：普通线路SwtControl的Snapshot队�
 | 保护配合审计 | `ds_protection_coordination` | 显式表 | 消费故障电流和动作证据，不执行网络故障求解 |
 | 故障定位 | `ds_fault_location` | 显式表 | measurement 与候选表；当前拒绝非空 storage |
 | 电机网络动态 | `ds_motor_dynamics` | 显式表 | timeline/event/保护/spec；当前拒绝非空 storage |
-| 完整网络动态 V12 | `ds_network_dynamics` | 显式表 | timeline/event/故障/保护/spec；支持 Storage、PVSystem、Generator、电机、FRT、普通控制和设备保护连接审计 |
-| Dynamic/Dynamics 命令流 | `ds_dss_dynamic_plan` → `ds_network_dynamics` | 直接/有界 | 投影 timeline、typed event、fault、保护模型、spec/para 和可选 Snapshot 初始化；固定正步长和连续时钟；运行期模型修改、未映射设置、DynamicEq/DynOut、VCCS、用户 DLL 与 EMT fail closed |
+| 完整网络动态 V12/V13/V14 | `ds_network_dynamics` | 显式表/有界 | 29/30/35 参数；V13 追加 Monitor，V14 追加匹配的 Snapshot/GFM 交接；结果分别允许 15/16/18 项 |
+| Dynamic/Dynamics 命令流 | `ds_dss_dynamic_plan` → `ds_network_dynamics` | 直接/有界 | 固定正步长和连续时钟；V13 保留受支持的 DER Monitor；V14 仅接纳两 Snapshot、一次开关拓扑动作和一次三相 GFM owner 激活后的 Dynamic，当前交接消费端只接受 Storage owner；其他未映射生命周期、DynamicEq/DynOut、VCCS、用户 DLL 与 EMT 失败关闭 |
 | 多个 `Solve` 连续命令流 | 路径导入 `ds_*_dss_plan` → DataFrame `ds_*_execution_plan` | 有界 | 保留 typed continuation state；结果按 epoch 合并并携带全局 trace；受管执行不读取路径 |
+| Snapshot/Direct/FaultStudy/Harmonic 混合研究 | `ds_dss_study_sequence` → `ds_study_sequence` | 有界 | 48 张路径无关投影表；仅 Snapshot→Direct/FaultStudy/Harmonic、FaultStudy→Harmonic 续接，阶段结果按索引选择；Daily/Yearly/Dynamic 等不能任意拼入 |
 
 AOE 自定义策略是 PSA/RSDss 扩展，不是 OpenDSS 标准对象，也没有对应的 DSS 导入属性。
 它只能通过 QSTS 第 34 个 `strategy` DataFrame 启用；DSS 导入、`ds_*_dss_plan` 和
@@ -139,13 +143,17 @@ QSTS 可直接选择 PSA 当前的 typed continuation state：`storage_state`,
 
 兼容对象并不自动保证逐位相同。对照前至少统一：
 
-1. 线路模型：不平衡网络优先 `line_model=exact`；
+1. 线路模型：凡与 OpenDSS/native reference 做一致性断言，显式设 `line_model=exact`；
+   默认 Modified 忽略线路两端并联导纳，会使无功、电压和损耗产生系统性差异；
 2. 电源模型：短路容量产生的内部阻抗与理想源假设；
 3. 负荷模型及 `Vminpu/Vmaxpu` 外行为；
 4. 变压器 tap、相移、绕组方向和额定基准；
 5. 开关阻抗、控制器模式和初始状态；
 6. 单位和角度：详细功率为 W/var，PF 相角通常为 rad，谐波 `voltage_angle` 为 degree；
 7. 方向：按稳定键连接结果，再按端口定义处理电流/功率符号。
+
+V14 的 `psa_gfm_approx_v1` 是有界近似模型；GFM 准入、孤岛分类、限流或运行成功均不能
+替代适用窗口内独立的 OpenDSS 数值门禁。
 
 兼容性判断应以导入诊断和数值对照为准。对象名相同、脚本成功执行，只能证明 schema 和
 拓扑被接受，不能证明 OpenDSS 的全部内部算法已被复现。

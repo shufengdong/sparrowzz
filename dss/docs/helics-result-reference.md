@@ -4,6 +4,10 @@
 
 只发布确认选择的结果；`event` 允许有 schema 而没有数据行。分析或比较须使用每类结果的完整复合主键，不能省略 `tick` 或 `phase` 造成多对多匹配。
 
+当前应用导出中的 `event` 始终为空表；`summary.total_p_loss_w` 和 `summary.total_q_loss_var` 始终为空值，表示尚未导出损耗汇总，不能解释为零损耗。
+
+`report-dir/result-manifest.json` 记录运行/案例身份、程序与案例哈希，以及每个结果文件的 schema、行数、字节数和 SHA-256。失败或取消不提交部分 Parquet；报告目录可保留诊断。
+
 ## qsts 结果
 
 状态：可用。

@@ -6,7 +6,7 @@
 
 ## 推荐阅读顺序
 
-1. [tensoreval 命令行与暂态仿真参考](tensoreval_cli_reference.md)：选择执行模式、准备输入、落盘输出并运行 V12 暂态。
+1. [tensoreval 命令行与暂态仿真参考](tensoreval_cli_reference.md)：下载工具、选择执行模式、准备输入、落盘输出并区分 V12/V13/V14 暂态合同。
 2. [智能体快速指南](agent_quickstart.md)：从需求选择求解器、输入和输出。
 3. [RSS 语言参考](rss_language_reference.md)：语法、求值图和多结果规则。
 4. [RSDss 函数参考](rsdss_function_reference.md)：DataFrame 变换函数。
@@ -24,6 +24,10 @@
 
 通用 `ds_pf` / `ds_qsts` 默认 Normal，支持 Normal、辐射状和 Newton 选择。本文档描述直接引擎能力；
 机器目录已同步通用 QSTS、算法枚举与固定门面忽略声明；目录驱动 Agent/ZJUDSS 的 snapshot 加载边界见[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
+
+启用 `with_tsa` 的 `tensoreval --df` 还提供 `ts_import_case`、`ts_runpf`、`ts_runopf` 和
+`ts_time_series` 输电网入口，见[RSDss 函数参考](rsdss_function_reference.md)。它们使用
+TSA 表合同，不属于 DSA 的20张网络表门面；本目录的 DSA 受管机器目录尚未发布对应 TSA 门面。
 
 机器可读合同的格式见 [`catalog/README.md`](catalog/README.md)。RSS 研究使用四个互补目录：
 
@@ -49,7 +53,8 @@ HELICS 使用独立的 [`catalog/helics-manifest.json`](catalog/helics-manifest.
 消费者须明确支持 `study_facades` version 2 并拒绝不支持的版本；禁止忽略新条件或回退到
 未表达策略例外的 version 1。参考执行语义和迁移规则见[结果条件合同](catalog/README.md#结果条件合同study_facades-version-2)。
 
-当前 `rssbundle` manifest schema v2 同时发布 `projection` 和 `managed.rss`。`main.rss` 用于
+当前 `rssbundle` manifest 支持单研究 schema v2 和有序研究序列 schema v3，均发布
+`projection` 和 `managed.rss`；schema v1 已不接受。`main.rss` 用于
 复放原始 DSS 来源；受管运行必须使用 `managed.rss` 并由宿主注入 catalog 声明的全部
 DataFrame 别名。受管入口中禁止出现 DSS 路径、`source_root` 或 `import_dss(...)`。
 
@@ -69,9 +74,23 @@ RSDss 已公开相同入口。
 
 文档发布流程会运行目录一致性检查，核对四个 JSON 的版本和内部引用、完整网络顺序、全部
 DataFrame 研究门面、Rust `*_RESULT_NAMES` 常量与 catalog 结果列表、QSTS 状态、计量和轨迹
-构造器及四张策略结果表的固定列，以及 Markdown 本地链接；潮流的 11 张详细结果表也
+构造器及四张策略结果表的固定列，以及 Markdown 本地链接；潮流的详细结果表也
 直接与 PSA DataFrame 构造器核对。它不会替代 Rust 编译和仿真案例测试；QSTS 的
 fault/trace 条件合同仍有[已知差异](catalog/README.md#aoe-策略合同与已知边界)，不能据此宣称全部语义已同步。
+
+HELICS 的 Markdown 是生成文档，修改时还须同步
+`psa-helics/src/app_contract/docs.rs` 模板并重新生成清单哈希；单独手改 Markdown 会造成清单失配，
+后续生成也会丢失修订。注册表校验只能证明目录与声明结构一致，不能代替 CLI 参数联用约束、
+输入覆盖校验和应用结果导出代码的检查。
+
+常见的跨页使用边界如下，完整说明以对应参考页为准：
+
+- 普通 linked DSS 转换不求解；`--check` 执行求解校验，bundle 构建在暂存目录自执行。
+- `--result-dir` 只保存入口返回的具名表；CSV 拒绝 List 等嵌套列，完整类型归档使用 Parquet。
+- `ds_network_dynamics` 支持 29/30/35 参数，分别对应 V12/V13/V14；不能把所有扩展表都按
+  `time_s,sequence` 连接。
+- HELICS 的应用 Parquet 输出与原始运行报告是不同模式，`--report-dir` 和 `--output-format`
+  必须联用；RMS 运行能力不等于 RMS 的应用 Parquet 结果接口已实现。
 
 ## 已验证案例
 

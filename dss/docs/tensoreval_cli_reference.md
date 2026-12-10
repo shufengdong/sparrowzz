@@ -1,4 +1,4 @@
-# tensoreval 命令行与暂态仿真参考
+# tensoreval 命令行使用与暂态仿真参考
 
 本文描述发布给用户的唯一命令行工具 `tensoreval`。命令格式统一写为：
 
@@ -10,12 +10,63 @@ tensoreval [参数] 输入
 [RSS 语言参考](rss_language_reference.md)、[DSA 函数参考](dsa_function_reference.md)和
 [DataFrame schema 参考](dataframe_schema_reference.md)。
 
+## 0. 快速开始：运行仓库中的 bundle 并保存结果
+
+下载 `tensoreval`：访问[下载地址](https://sgool.zju.edu.cn/zh-CN/solutions/calculator/)。
+
+以下命令在仓库根目录执行，并假定 `tensoreval` 已在 `PATH` 中；本地构建后也可替换为
+`./target/release/tensoreval`。输入或输出路径包含空格时，需要用引号包裹整个路径。
+
+只在终端查看结果：
+
+```bash
+tensoreval sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle
+```
+
+保存完整 CSV 结果：
+
+```bash
+tensoreval --result-dir /tmp/ieee13-csv \
+  sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle
+```
+
+该 bundle 声明的结果只有 `voltage`，因此生成 `/tmp/ieee13-csv/voltage.csv`。希望保留字段
+类型、空值和 List 等嵌套结构时，使用 Parquet；它也适合批量仿真和后续程序读取：
+
+```bash
+tensoreval --verbose --result-dir /tmp/ieee13-parquet --output-format parquet \
+  sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle
+```
+
+这会生成 `/tmp/ieee13-parquet/voltage.parquet`，同时在终端打印表格和 schema。
+**`--result-dir` 完整保存本次执行返回的全部结果表，但不会额外请求电流、功率、损耗或其他
+内部计算数据。**输出范围、文件格式和失败行为见第 3 节。
+
 ## 1. 构建能力
 
 配电网分析、DSS 直接执行、DSS→RSS 转换和 `.rssbundle` 运行要求发布版包含 `with_dsa`。
 Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计还要求 Native 稀疏后端
 （MUMPS 或 Intel MKL）。没有所需 feature
 时工具明确失败，不会改用另一种算法。
+
+在仓库根目录构建常用的 MUMPS 发布版：
+
+```bash
+cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
+```
+
+仅使用辐射状求解器、不需要 Native 稀疏后端时：
+
+```bash
+cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy --bin tensoreval
+```
+
+所有 `tensoreval` 构建都必须显式关闭默认 features；常规构建同时启用 `with_tsa`、
+`with_dsa` 和 `aoe-strategy`。无 Native 后端的构建仍须让案例明确选择辐射状求解器；
+`--solver` 是转换参数，不能直接加在运行已有 bundle 的命令上来覆盖算法。
+用 `tensoreval --help` 查看当前二进制实际提供的参数；feature 不同，可用参数和能力也可能不同。
 
 `--dir` 和 `--url` 当前不参与 RSDss 执行；本地脚本使用位置参数和 `#include`，远程脚本片段
 使用 `#include_url`。`--complex` 是普通 Tensor/VM 模式的兼容参数，当前不改变实数、复数或
@@ -36,7 +87,7 @@ RSDss DataFrame 的执行路径。
 | 供电恢复重构 | `ds_restore` | 网络、开关、故障和优化参数 |
 | 保护配合审计 | `ds_protection_coordination` | 保护设备、故障/电流样本、配合对和现场动作 |
 | 故障定位 | `ds_fault_location` | 网络、量测和拓扑/线路假设 |
-| 网络暂态 V12 | `ds_network_dynamics`、`ds_dss_dynamic_plan` | 网络/timeline/事件/保护表，或 DSS Dynamic 命令流 |
+| 网络暂态 V12/V13/V14 | `ds_network_dynamics`、`ds_dss_dynamic_plan` | 网络/timeline/事件/保护表及可选 Monitor、GFM 交接，或 DSS Dynamic 命令流 |
 | DSS 专项研究 | `ds_dss_auto_add`、`ds_dss_relcalc` | 有界 AutoAdd 或 RelCalc 生命周期 |
 
 所有函数的参数数量、固定位置、默认结果和完整结果集合见
@@ -53,10 +104,20 @@ RSDss DataFrame 的执行路径。
 | 运行普通 Tensor/VM 程序 | `tensoreval FILE.rss` | 一至多个普通 RustScript 文件 | Tensor/标量调试文本 |
 | 直接执行 DSS 入口 | `tensoreval FILE.dss` | 恰好一个本地 `.dss` 入口 | 自动分类研究并输出该研究的具名 DataFrame |
 | 运行便携 bundle | `tensoreval FILE.rssbundle` | 恰好一个小写 `.rssbundle` 目录 | 校验 manifest 和资产后执行 `main.rss` |
-| 只转换 DSS | `tensoreval --dss-to-rss FILE.dss` | 恰好一个本地 `.dss` 入口 | 生成 `.rss` 或 `.rssbundle`，不执行 |
+| 转换 DSS | `tensoreval --dss-to-rss FILE.dss` | 恰好一个本地 `.dss` 入口 | 缺省生成 linked `.rss`；bundle 模式还执行自校验，见第 4 节 |
+| 审计已导出的 DSS 结果 | `tensoreval --audit-dss-results DIR` | 指定合同的 Parquet 结果目录，无须位置参数 | 标准输出打印一行 JSON，见第 10 节 |
 
 `--dataframe` 与 `--df` 等价。多个 RSS 文件按命令行顺序拼接后解析；局部 `#include` 在解析前
 展开。`.dss` 和 `.rssbundle` 必须独占位置参数，不能和其他脚本一起执行。
+
+分支选择依次为：结果目录审计、bundle、DSS、普通脚本；脚本再根据 `--df` 选择 DataFrame
+或 Tensor/VM 模式。`.dss` 后缀不区分大小写；bundle 必须是实际存在且后缀恰为小写
+`.rssbundle` 的目录。直接 DSS 和 bundle 自动走 DataFrame 结果路径，无须添加 `--df`；
+普通 `.rss` 即使调用 DSA 函数，也必须显式加 `--df`。
+
+位置参数、`--input`、`--result-dir` 和局部 `#include` 中的相对路径均以进程当前工作目录为
+基准。嵌套 `#include` 也不会改为相对被包含文件的目录；本地展开拒绝循环引用、超过 32 层
+嵌套和超过 16 MiB 的展开文本。bundle 内部路径由已校验的 bundle 根目录定位，因而可搬移运行。
 
 `main.rss` 是 CLI 的原始 DSS 生命周期复放入口。schema v2 bundle 另含只接收 DataFrame 的
 `managed.rss`，供 V4 宿主按 `manifest.projection` 注入资源后运行；CLI 不把它误当作原始入口。
@@ -81,30 +142,128 @@ tensoreval --df --input NAME=FILE [--input NAME2=FILE2] SCRIPT.rss
 读取同一模型。每个 `--input` 只产生一张 DataFrame，不会自动展开 DSS 文件。
 
 `--input` 只适用于 `--df`；处理 `.dss` 时仅可与 `--dss-to-rss --mode bundle` 一起使用，
-此时输入文件及 schema 被写入 bundle 清单。
+此时输入文件及 schema 被写入 bundle 清单。运行已有 bundle 时禁止 `--input`，不能用它
+覆盖 bundle 冻结的输入。`--check` 路径也不接受 `--input`，即使同时指定 `--mode bundle`。
+输入文件后缀按小写匹配，其他大小写会落入 CSV 读取分支。
+
+例如，`/tmp/input.csv` 内容为：
+
+```csv
+value
+1
+2
+```
+
+`/tmp/select.rss` 内容为：
+
+```text
+result = select(col(value), input);
+```
+
+执行后会生成 `/tmp/selected/result.csv`：
+
+```bash
+tensoreval --df --input input=/tmp/input.csv --result-dir /tmp/selected /tmp/select.rss
+```
+
+### 2.2 常用执行参数速查
+
+| 参数 | 用途与适用条件 |
+|---|---|
+| `-h`、`--help` | 查看当前二进制帮助，无须输入文件 |
+| `--dataframe`、`--df` | 将普通脚本作为 DataFrame 程序执行 |
+| `--input NAME=FILE` | 可重复；为 `--df` 注入表，或在 bundle 转换时冻结输入 |
+| `--verbose` | 为结果表打印 schema；VM 路径结束后打印统计 |
+| `--result-dir DIR` | 为 DataFrame、直接 DSS 或 bundle 的返回表创建结果文件 |
+| `--output-format csv\|parquet` | 缺省 `csv`；显式指定时必须同时提供 `--result-dir` |
+| `--audit-dss-results DIR` | 读取指定 Parquet 结果合同并打印 JSON；不执行仿真 |
+| `--dir DIR`、`--url URL` | 当前主函数没有使用这两个参数，不会扫描目录或执行 URL |
+| `--complex` | 当前两个 VM 执行分支相同，不能据此选择 DSA 算法或结果格式 |
+
+转换专用参数见第 4 节。内部性能分析构建启用 `qsts-performance` 后，额外提供隐藏参数
+`--qsts-profile-output FILE`；它要求 `--df`，在普通 DataFrame 脚本成功后写出 QSTS 性能
+JSON，不是仿真结果表。父目录须预先存在；直接 `.dss` 和 bundle 分支不会执行该性能输出逻辑。
 
 ## 3. 输出协议
 
-不指定落盘目录时，工具在标准输出中依次打印结果名和供人查看的 DataFrame 文本；表格显示
-可能因终端宽度而截断，不能用它做完整数值对照。完整结果使用：
+### 3.1 终端显示与文件输出
+
+不指定 `--result-dir` 时，CLI 不主动导出结果表文件，也不会自动写入 bundle 目录；
+它在标准输出中依次打印成功提示、`result NAME:` 和供人查看的 DataFrame 文本。表格显示
+可能省略行、列或缩短数值文本，不能用它做完整数值对照。完整结果使用：
 
 ```text
 tensoreval --result-dir DIR [--output-format csv|parquet] 输入
 ```
 
-- `csv` 为缺省格式，写表头；`parquet` 使用 Snappy 压缩；
-- `--df` 的结果名称来自最大依赖层 DataFrame 声明的左侧绑定；绑定本身就是输出，禁止在
-  脚本末尾追加 `NAME;`；直接 DSS 和 bundle 使用其执行脚本声明的结果名；
-- `--result-dir` 使用这些绑定名称，将每个结果写为 `DIR/NAME.csv` 或 `DIR/NAME.parquet`；
-- 结果名只能包含字母、数字、`_`、`-`、`.`，且不能是 `.` 或 `..`；
+指定目录后仍会打印终端表格；`--verbose` 只增加 schema，不会自动写文件，也不会扩大结果集合。
+如需分别保存终端输出和日志，可使用 shell 重定向：
+
+```bash
+tensoreval --result-dir /tmp/ieee13-run --output-format parquet \
+  sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle \
+  > /tmp/ieee13.stdout.log 2> /tmp/ieee13.stderr.log
+```
+
+### 3.2 “全部结果”的范围
+
+`--result-dir` 对已经返回的每张表保存全部行和列，保持原列名和列顺序，不受终端截断影响。
+它不改变函数的 `para.result`，也不自动返回中间表或引擎支持的所有物理量：
+
+| 执行方式 | 输出表由什么决定 |
+|---|---|
+| 普通 `--df` 脚本 | 依赖图最大层节点的 DataFrame 左侧绑定；不是所有声明，也不等于所有没有下游的节点 |
+| 直接 `.dss` | 自动分类和执行后得到的具名结果集合 |
+| `.rssbundle` | `manifest.entry` 指定的入口（当前发布案例为 `main.rss`）；返回名称和顺序必须与 `manifest.study.results` 完全一致 |
+
+因此，读取 bundle 的 `manifest.json` 中 `study.results` 就能确认会写出哪些文件。
+不要用 `projection.results` 推断 CLI 输出名；它描述宿主的受管投影映射。
+
+例如，当前 IEEE13 bundle 只有 `voltage`，只生成一个文件；`Examples/FreqScan/Run_Scan.rssbundle`
+声明 `bus_voltage`、`branch_flow`、`conductor_flow`、`bus_sequence`、`branch_sequence`、
+`monitor`、`monitor_save`，会分别生成七个文件，即使某张表为零行也会导出。
+不同执行入口的名称可能不同，例如 execution plan 的 linked RSS/bundle 常把母线结果绑定为
+`voltage`，直接 DSS 则使用实际返回名；自动化程序应检查对应入口的合同。
+
+若需要更多物理量，应在独立 RSS 中调用支持这些结果的函数，并正确设置结果选择和左侧绑定；
+不能在脚本末尾追加 `NAME;`。bundle 执行前会校验清单和文件哈希，修改已有 `main.rss` 或
+冻结输入会触发完整性校验失败，应通过转换流程重新生成。
+
+### 3.3 保存格式
+
+| 格式 | 文件 | 保存规则 | 适用场景 |
+|---|---|---|---|
+| `csv`（缺省） | `DIR/NAME.csv` | 逗号分隔文本，首行列名；数据类型不单独记录，读取时重新推断 | 查看平面表、交换简单数据 |
+| `parquet` | `DIR/NAME.parquet` | Snappy 压缩的列式二进制，保留字段类型、空值和嵌套结构 | 完整归档、程序读取、含嵌套列的结果 |
+
+CSV 不是终端表格截图或 OpenDSS 原生报告，文件使用返回 DataFrame 的 schema，不添加日志、
+说明行、独立 schema 文件或额外单位转换。CSV 的数字文本也不带终端显示的截断格式。
+若**任一返回表**含 List 等嵌套列，CSV 会在创建结果目录和写表之前拒绝整个导出，提示：
+
+```text
+CSV 不能保存 List 等嵌套列，请显式使用 --output-format parquet。
+```
+
+此时应改用 `--output-format parquet`，例如带 `reference_devices:List(String)` 的
+`island_status` 结果。Parquet 还可以避免 CSV 回读时把字符串编号、整数宽度或空值误判成
+其他类型；后续 schema 校验和第 10 节的审计应使用 Parquet。
+
+### 3.4 目录、覆盖和失败行为
+
+- `DIR` 不存在时递归创建；相对路径以当前工作目录为基准，一张表对应一个文件。
+- 结果名只能包含 Unicode 字母、数字、`_`、`-`、`.`，不能为空，也不能是 `.` 或 `..`。
+- 同名结果文件直接覆盖，无须 `--force`；目录中的其他文件不会被清理。不同案例应使用不同
+  结果目录，避免覆盖或把旧文件误当成本次结果。
+- 求值成功后先打印成功提示和表格，再顺序写出全部文件；不是边求解边增量落盘。
+- 多文件导出没有原子提交或失败回滚。写到一半失败时，已写出的文件和当前部分文件可能保留；
+  看到 `Run RSS bundle successfully` 也不能保证导出已成功，必须检查最终进程退出码。
 - `--result-dir` 适用于 `--df`、直接 `.dss` 和 `.rssbundle`，不能与 `--dss-to-rss` 同用；
-- `--output-format` 必须与 `--result-dir` 同时出现；
-- `--verbose` 为 DataFrame、DSS 和 bundle 结果额外打印 schema；普通 VM 模式下打印 VM 统计。
+  显式 `--output-format` 必须同时指定 `--result-dir`。
 
 RSDss、直接 DSS、bundle 和转换模式成功退出码为 0；输入、解析、schema、结果选择、求解或
-写文件失败返回非零退出码，且不返回可冒充成功结果的部分表。普通 Tensor/VM 模式的 VM 运行期
-错误当前只打印 `Failed to run prog`，调用方不能把它的进程退出码当作 DSA 成功门禁。诊断文本
-可能写入标准错误、标准输出或日志；配电网自动化调用应同时检查退出码、预期结果名和结果文件。
+写文件失败返回非零退出码。普通 Tensor/VM 模式的 VM 运行期错误当前只打印
+`Failed to run prog`，调用方不能把它的进程退出码当作 DSA 成功门禁。诊断文本可能写入标准
+错误、标准输出或日志；配电网自动化调用应同时检查退出码、预期结果名和本次结果文件。
 
 ## 4. DSS→RSS 转换
 
@@ -116,13 +275,37 @@ tensoreval --dss-to-rss [选项] INPUT.dss
 
 | 参数 | 约束与效果 |
 |---|---|
-| `--mode linked|bundle` | 缺省 `linked`；bundle 冻结 DSS 文件树、外部输入和 manifest |
+| `--mode linked\|bundle` | 缺省 `linked`；bundle 冻结 DSS 文件树、外部输入和 manifest |
 | `--output PATH` | 缺省为同名 `.rss` 或 `.rssbundle` |
 | `--source-root DIR` | DSS 允许访问的依赖根；缺省为入口父目录 |
 | `--solver auto\|normal\|radial\|newton-raphson` | 生成脚本的算法选择；Normal 与 Newton 需要 Native 稀疏后端 |
-| `--study snapshot|execution|fault-study|harmonic|auto-add|relcalc|dynamic` | 为只有模型定义、没有研究命令的入口指定研究 |
+| `--study KIND` | 可选 `snapshot`、`execution`、`fault-study`、`harmonic`、`study-sequence`、`auto-add`、`relcalc`、`dynamic` |
 | `--check` | 完成导入和求解校验，但不写输出 |
 | `--force` | 覆盖已有转换输出 |
+| `--locked-source-revision REVISION` | 仅允许 `--mode bundle`；发布 GFM `island_status` 或 V14 bundle 时提供锁定来源版本 |
+
+上述转换参数均要求同时指定 `--dss-to-rss`。`--output` 选择生成的脚本或 bundle 路径；
+`--result-dir` 才是计算结果目录，二者不能混用。转换校验与正式运行的区别如下：
+
+| 命令形式 | 是否执行求解 | 是否写转换产物 |
+|---|---|---|
+| `--dss-to-rss`（linked） | 不执行；解析和转换检查仍会进行 | 写 `.rss`，保留对原 DSS 源树的引用 |
+| `--dss-to-rss --mode bundle` | 在暂存 bundle 中自执行求解校验 | 校验成功后发布 `.rssbundle` 目录 |
+| `--dss-to-rss --check`（包括指定 bundle 模式） | 执行求解校验 | 不写脚本或 bundle，也不导出结果表 |
+| 随后 `--df CASE.rss` 或 `CASE.rssbundle` | 重新执行 | 仅加 `--result-dir` 时导出结果表 |
+
+生成 linked RSS 成功不等于求解成功；缺少 Native 后端等问题可能到运行脚本时才暴露。
+bundle 转换可能耗时较长，因为它包含自执行求解；它不会自动把校验结果保存到结果目录。
+
+```bash
+tensoreval --dss-to-rss --output /tmp/case.rss path/to/case.dss
+tensoreval --df --result-dir /tmp/case-results --output-format parquet /tmp/case.rss
+```
+
+依赖跨出入口父目录时，转换可显式传 `--source-root` 指定允许的源树；这个参数不适用于直接
+`.dss` 运行。已有 bundle 执行也不接受 `--solver` 或 `--study` 覆盖。
+GFM bundle 缺少锁定版本会报 `GFM_LOCKED_REVISION_MISSING`；当前 V14 还要求版本为
+`3b208397160213cae4a9e2d0a7d1aa3528ce26e1`，否则报 `GFM_LOCKED_REVISION_MISMATCH`。
 
 `--solver auto` 保留源算法，未指定时默认 Normal（`current_injection`）；固定算法的边界见
 [DSS 转换参考](dss_to_rss.md)。execution/mixed sequence 的 `para.solver` 接受
@@ -131,14 +314,19 @@ Normal/Newton。无 `solver` 且 `algorithm=radial` 时走辐射状，其它按�
 默认值依次选择。完整规则见[函数参考](dsa_function_reference.md#dss-execution-plan)。
 本页入口表描述直接引擎能力，受管 Agent/参数卡限制见[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
-转换器先解析完整 DSS 命令流再分类。混合 QSTS、Harmonic、AutoAdd、RelCalc 或 Dynamic 生命周期
-会失败；模型入口也不会被猜成某种研究，必须显式给出 `--study`。详细诊断码、bundle 清单和
-成功条件见 [DSS 到 RSS 严格转换](dss_to_rss.md)。
+转换器先解析完整 DSS 命令流再分类。对 PSA 已支持续接合同的混合研究，当前可自动生成
+`study_sequence`；没有续接合同的组合仍返回 `TENSOREVAL.DSS.TRANSLATE.MIXED_STUDY_UNSUPPORTED`，
+不能理解为任意研究都能拼接。`--study study-sequence` 还可将符合条件的多个阶段显式提升为
+序列，要求至少两个导入阶段；它不是给纯模型自动补齐研究命令的通用开关。
+只有模型定义、没有研究命令的入口仍必须用合适的 `--study` 指定研究。schema v3 bundle
+可记录研究序列及阶段信息，CLI 仍执行清单中的入口并校验完整结果列表。详细诊断码、bundle
+清单和其他语义边界见 [DSS 到 RSS 严格转换](dss_to_rss.md)；本文的执行与导出行为以当前
+CLI 代码为准。
 
 ## 5. 暂态仿真的三种入口
 
-`tensoreval` 当前公开的是有界 RMS/phasor 网络动态 V12，不是 EMT，也不表示完整兼容
-OpenDSS Dynamic Mode。三种入口使用同一 PSA V12 结果合同：
+`tensoreval` 当前公开的是有界 RMS/phasor 网络动态，不是 EMT，也不表示完整兼容
+OpenDSS Dynamic Mode。三种入口使用 PSA V12 基础合同及相应的 V13/V14 扩展：
 
 | 场景 | 入口 | 何时使用 |
 |---|---|---|
@@ -166,7 +354,7 @@ tensoreval --result-dir results CASE.rssbundle
 ```
 
 如果 DSS 已包含 Dynamic/Dynamics `Solve`，通常省略 `--study dynamic`；该参数主要用于没有研究
-命令的模型入口。`--dss-to-rss` 只转换，第二条命令才运行。
+命令的模型入口。上例第一条命令会执行 bundle 构建校验和自执行，第二条重新运行并导出结果。
 
 DSS 动态入口必须满足：
 
@@ -182,8 +370,10 @@ DSS 动态入口必须满足：
 - `ControlMode=Time` 和零时钟 `Time=(0,0)` 可导入；其他控制模式或非零时钟重置失败；
 - Fault、TCC_Curve、Fuse、Recloser 和受支持 Relay 按有界合同导入；无曲线 Voltage Relay 作为
   永不拾取的保护对象保留；
-- 只读 Monitor 仅接受 mode 0 的 Line/Transformer、mode 3 的 IndMach012、mode 5 的 Vsource，
-  以及 mode 32 的 Line/Fault，并投影到现有 V12 结果表；
+- 基础只读 Monitor 接受 mode 0 的 Line/Transformer、mode 3 的 IndMach012、mode 5 的
+  Vsource，以及 mode 32 的 Line/Fault，投影到 V12 结果表；V13 还保留 PVSystem/Storage
+  的 mode 0/1/3 定义，要求 terminal=1，并生成 `monitor` 长表。Monitor action、采样命令和
+  运行期定义修改等未表示的缓冲区生命周期仍失败；
 - IndMach012 的 Daily/Yearly/Duty 曲线会完整校验并保留，但原生动态运行时不采样；其他设备的
   Dynamic 曲线消费者仍失败关闭；
 - 运行期对象修改、未映射 `Set`、Open/Close/Enable/Disable、DynamicEq/DynOut、VCCS、用户 DLL、
@@ -213,7 +403,7 @@ RSS 函数形式为：
 );
 ```
 
-固定 29 个参数，任何位置都不能省略：
+上例为 V12 的 29 参数形式，任何位置都不能省略：
 
 1. 前 20 张表按完整网络顺序传入；`storage` 是第 20 张，可非空；
 2. `timeline` 必须非空，必需 `time_s:f64`，可选
@@ -223,17 +413,32 @@ RSS 函数形式为：
 4. `event` 用于明确时刻的 fault/topology/protection/storage/availability 操作；`fault` 用于带
    `on_time/off_time` 生命周期的受保护故障对象，不能互换；
 5. `spec` 只能为零行或一行，控制电机机械负载、网络校正迭代、容差、松弛和同刻动作轮数；
-6. `para` 必须占据最后位置，可为零行；`result` 选择输出，`base_frequency_hz` 若存在必须是
+6. `para` 必须占据第 29 个位置，可为零行；`result` 选择输出，`base_frequency_hz` 若存在必须是
    有限正数，公共潮流参数按 `PfParams` 解析。
 
+同一个 `ds_network_dynamics` 入口还接受 30 和 35 参数形式；其他参数数量会失败：
+
+| 版本 | 参数数量 | 在前 29 张表之后追加的输入 |
+|---|---:|---|
+| V12 | 29 | 无 |
+| V13 | 30 | `monitor` |
+| V14 | 35 | `monitor`、`handoff_bus_phase`、`handoff_storage_state`、`handoff_control_state`、`prelude_island_status`、`dynamic_handoff` |
+
+V14 的交接表用于已支持的 Snapshot/GFM 初始化续接，需要匹配对应合同；不能以任意零行表
+拼凑通过检查。当前 V14 交接消费端只接受 Storage owner，导入器能识别 PVSystem 激活不代表
+端到端动态求解已支持 PV owner。参数与结果版本应一致，基础 29 参数调用不能请求扩展版本独有的结果。
+
 逐列类型、事件 `kind` 对应的条件必需列、spec 默认值和完整网络顺序见
-[网络动态输入与 V12 结果](dataframe_schema_reference.md#网络动态输入与-v12-结果)。零行表只表示
+[网络动态输入与结果](dataframe_schema_reference.md)。零行表只表示
 子系统未配置，不会绕过对非空表的校验。
 
-## 8. V12 暂态输出
+## 8. 暂态输出及版本扩展
 
-默认只返回 `bus_voltage`。直接执行 Dynamic `.dss` 以及转换器生成的 Dynamic RSS/bundle
-会请求全部 15 张表：
+V12 函数缺省只返回 `bus_voltage`。直接执行 Dynamic `.dss` 以及转换器生成的基础 Dynamic
+RSS/bundle 会请求以下 15 张表；若导入识别为 V13 Monitor 扩展，会再增加 `monitor`；若包含
+V14 Snapshot/GFM 初始化交接，还会增加 `gfm_state`、`island_status`，共 18 张。
+这些扩展不会让旧 bundle 自动增加输出，具体集合仍以该入口及 `study.results` 为准。
+下面列出基础 V12 表：
 
 | 类别 | 结果名 | 主要内容 |
 |---|---|---|
@@ -253,15 +458,20 @@ RSS 函数形式为：
 | 设备汇总 | `device_state` | Load/PV/Storage/Generator 的 enabled、P/Q 和连接原因 |
 | 连接审计 | `device_protection_connection` | owner、端子/导体连接及设备聚合连接状态 |
 
-全部 V12 表均包含 `time_s` 和 `sequence`。除 `event` 的 `sequence` 位于事件身份列之后外，
+以上 15 张 V12 表均包含 `time_s` 和 `sequence`。除 `event` 的 `sequence` 位于事件身份列之后外，
 其余结果以二者开头。引擎会在外部样本之间插入故障切换、保护到期、普通控制和 FRT 边界；同一个
 `time_s` 可以有多个动作前后状态，必须用 `(time_s,sequence,设备身份列)` 连接和排序，不能只按
 时间去重。
 
+扩展表有独立键合同：V13 `monitor` 沿用监视器长表的 `time,monitor,element,terminal,phase,channel`
+等字段，不含 V12 的 `time_s,sequence`；它按外部样本物化，跳过初始 timeline 点，同刻多个内部
+状态选取最小 `sequence`。V14 `gfm_state` 含 `time_s` 但没有 `sequence`，`island_status`
+使用 `epoch,step,time,island`。连接这些表时应分别使用其 schema，不能套用基础15表的键。
+
 电压、电流、有功、无功和角度单位分别为 V、A、W、var 和 degree。PV/Storage 的 P/Q 正值表示
 向网络注入，Storage 充电有功为负；电机 P/Q 正值表示流入电机。未配置的设备族返回带固定 schema
 的零行表。15 张表的精确列顺序见
-[DataFrame schema 参考](dataframe_schema_reference.md#网络动态输入与-v12-结果)，不能从
+[DataFrame schema 参考](dataframe_schema_reference.md)，不能从
 OpenDSS Monitor 列名推断。
 
 ## 9. 暂态结果选择与验收
@@ -292,3 +502,51 @@ tensoreval --result-dir /tmp/dynamic-results \
 
 同目录的 `ReverseDistanceRelayTest`、`TD21RelayTest` 和 `ReverseTD21RelayTest` bundle 也已完成
 OpenDSS 数值、动作顺序、动作次数、终态和独立目录自执行门禁。
+
+## 10. 已导出 DSS 结果的语义审计
+
+```bash
+tensoreval --audit-dss-results /tmp/gfm-results > /tmp/gfm-audit.json
+```
+
+该模式读取已有结果，不运行 DSS 或 RSS，不要求位置参数，也不需要再指定 `--result-dir`。
+成功时标准输出是一行确定性的 JSON；检查失败时返回非零退出码，并在标准错误打印
+`Failed to audit DSS results`。参数解析后审计分支最先执行，建议单独调用，避免与运行参数混用。
+
+它只支持以下两类严格 schema 合同，不是任意 CSV/Parquet 目录的通用审计工具：
+
+| 路径 | 必需文件 | 可选文件 | JSON 主要内容 |
+|---|---|---|---|
+| execution/QSTS 岛状态 | `bus_phase.parquet`、`island_status.parquet` | `solve_attempt.parquet` | 求解尝试数、岛状态计数、owner 序列、限流行及逐尝试状态 |
+| Dynamic GFM | `bus_voltage.parquet`、`gfm_state.parquet`、`island_status.parquet` | 无 | 动态 epoch、样本数、岛状态、owner、锁定版本和容量终止信息 |
+
+目录中只要存在 `bus_voltage.parquet` 或 `gfm_state.parquet`，就选择 Dynamic GFM 路径，
+并要求上述三张表全部存在且 schema 匹配。因此，只有 `voltage.parquet` 的 IEEE13 bundle、
+只有 V12 结果的普通暂态案例，不能直接用于该审计。不要把不同案例的结果混到同一目录。
+审计校验字段类型、状态组合、稳定键和跨表关联，不重新求解，也不完成 OpenDSS 数值对标；
+合法的失电或容量不足状态也可能通过合同审计，应继续检查 JSON 中的 `outcome_counts`。
+
+## 11. 常见用法问题
+
+| 现象 | 原因与处理 |
+|---|---|
+| 终端显示有省略号 | 人类可读的 DataFrame 显示被截断；使用 `--result-dir` 导出完整表 |
+| 只有 `voltage`，没有电流/损耗文件 | 入口只返回这一张表；先核对 `study.results` 或函数的结果选择 |
+| CSV 导出提示不能保存 List | 返回集合包含嵌套列；改用 `--output-format parquet` |
+| `.rss` 调用 DSA 函数却未按表执行 | 普通脚本需要 `--df`；bundle 和直接 DSS 才自动选择结果路径 |
+| `--output-format` 报缺少参数依赖 | 还需要 `--result-dir DIR` |
+| `--solver`、`--study` 报要求转换参数 | 它们只与 `--dss-to-rss` 联用；运行时选择在脚本参数或 bundle 中确定 |
+| bundle 拒绝 `--input` | 输入已冻结，重新转换 bundle，或使用独立 `--df` 脚本 |
+| bundle 报 `HASH_MISMATCH` | 清单记录的文件被修改；恢复原文件或重新生成 bundle |
+| 已有结果目录中混有旧文件 | 导出只覆盖同名文件，不清理目录；为每次案例运行选择独立目录 |
+| 打印成功提示后仍非零退出 | 可能在写文件阶段失败；检查标准错误，不能只匹配成功提示 |
+
+## 12. 本页对应实现
+
+本页按以下代码核对；实际使用时也应确认二进制来自对应源码版本：
+
+- [CLI 参数、模式分派、结果写出及审计](../../../mems/src/bin/tensoreval.rs)
+- [转换参数与 linked/bundle/check 分支](../../../mems/src/bin/dss2rss.rs)
+- [研究分类](../../../mems/src/bin/dss2rss/classify.rs)与[转换执行选项](../../../mems/src/bin/dss2rss/compiler.rs)
+- [bundle 校验、自执行及结果合同](../../../mems/src/bin/dss2rss/bundle.rs)与[生成脚本的结果选择](../../../mems/src/bin/dss2rss/emit.rs)
+- [DataFrame 最大依赖层输出](../../../mems/src/ml/expr_df.rs)、[输入文件读取](../../../mems/src/ml/query/input.rs)与[局部 include 展开](../../../mems/src/ml/parse/includes.rs)

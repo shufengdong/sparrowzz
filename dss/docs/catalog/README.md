@@ -39,7 +39,8 @@ psa-helics-api-docs --layout helics --out sparrowzz/dss/docs --verify
 ```
 
 文档按需读取的入口和实际应用流程见 [HELICS 文档](../helics.md)。
-zjudss 在重启时读取并发布新的不可变资源快照；新研究应使用当前快照，既有运行保留其冻结身份。
+zjudss 集成约定为重启时读取并发布新的不可变资源快照，新研究使用当前快照、既有运行保留其
+冻结身份；实际服务端的确认、CAS、权限及配额流程需另行验收，不能由本仓库 CLI 校验推断已实现。
 
 ## rssbundle 投影合同
 
@@ -52,8 +53,10 @@ zjudss 在重启时读取并发布新的不可变资源快照；新研究应使�
 门面实际选择的有序子集。启用 profile 的 selector 固定使用
 `profile.resultMap(manifest.projection.results)`；不得从原生全集为 managed 调用生成未绑定结果。
 Dynamic V13 因此可以发布 16 项原生结果（末尾含 `monitor`），同时 managed projection 继续
-选择 V12 的 15 项。V12 的 29 参数入口仍由运行时兼容，V13 规范入口为末尾追加 `monitor` 的
-30 参数、16 结果合同。
+选择 V12 的 15 项。统一 `ds_network_dynamics` 的当前规范门面为 V14：35 参数、18 类结果；
+运行时继续兼容 V12 的 29 参数/15 类结果和 V13 的 30 参数/16 类结果。V14 在 `monitor`
+之后追加五张 Snapshot/GFM 交接表，`dss_dynamic_plan_v14` 投影发布对应完整位置合同。
+它不把 V13 `monitor` 的 `time` 键或 V14 岛状态的 `epoch/step` 键改成 V12 的时间键。
 
 每个启用 profile 的 `projectorOutputs` 是 projector 返回 DataFrame 的完整有序合同，位置从 1
 连续编号。每项必须包含 `id`、`alias`、`inputKind`、`schemaRef`、`required`、`position` 和
@@ -105,12 +108,17 @@ bundle manifest schema v2 的 `projection` 包含 `source_function`、`profile`�
 ```
 
 统一执行 profile 不再通过函数名区分 radial 与 Newton。bundle 必须提供一个经过哈希校验的
-`inputs/para.parquet`，其中 `solver` 显式为 `radial` 或 `newton`、`line_model` 为 `exact`，并按
+`inputs/para.parquet`，当前生成器把 `solver` 冻结为 `radial` 或兼容矩阵路由 `newton`、
+`line_model` 为 `exact`，并按
 原顺序冻结 `result`。目录只允许这个 `para` Struct 覆盖 projector 的同名输出；任何模型表或
 数据表 alias 冲突都以 fail-closed 方式拒绝。上述是现有发布 bundle 的冻结参数；通用参数卡的
 `solver` 缺省保持省略，不能自动补 `newton`。直接调用无 `solver` 且 `algorithm=radial` 时走辐射状，
 其余走兼容矩阵路由；实际算法依次取显式 `algorithm`、DSS 源设置、Normal 默认值。省略
 结果选择时默认返回 `bus_phase`。
+
+直接参数解析另接受固定 Normal 的 `solver=normal`；不能据此把既有 bundle 中的 `newton`
+解释为完整 Newton 算法。生成器选择显式 Normal 或 Newton 时，通过 `algorithm` 列冻结
+`current_injection` 或 `newton`；auto 未覆盖时仍可继承逐 epoch 的源算法。
 
 `island_status` 仅在非辐射状的 authoritative buffered 路径可用；请求它或计划本身要求
 权威孤岛状态时，`execution_trace` 不可用。DirectFault 继续只提供 `bus_voltage`、`bus_phase`、
@@ -396,13 +404,12 @@ manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两�
 `enabled=209, disabled=0`。该结果不表示运行服务已
 加载新目录；消费端须以匹配 binary 和资源树重启并发布新 snapshot，旧 snapshot 不热更新。
 
-## Ordered study sequence v1
+## 有序研究序列 v1
 
-`dss_study_sequence_v1` adds `ds_dss_study_sequence(path, [source_root], selector_or_para)`,
-`project_dss_study_sequence(path)`, and the path-independent `ds_study_sequence` facade.
-The projector and managed facade share exactly 48 positional frames, including typed
-empty families and the diagnostic frame. `sequence_inputs` publishes every physical
-column and dtype. `para` 的必需列仍为 `line_model:str`，值为 `exact`；可选列为 `solver:str`、`algorithm:str`、
+`dss_study_sequence_v1` 发布 `ds_dss_study_sequence(path, [source_root], selector_or_para)`、
+`project_dss_study_sequence(path)` 和路径无关的 `ds_study_sequence` 门面。
+投影器与受管门面共享恰好 48 张位置表，包括带类型的空设备族和诊断表。
+`sequence_inputs` 发布全部物理列和类型。`para` 的必需列仍为 `line_model:str`，值为 `exact`；可选列为 `solver:str`、`algorithm:str`、
 `max_iter:u32`、`max_control_iter:u32`、`tol:f64`。sequence 与 execution 的 `solver` 均接受
 `normal`、`radial`、`newton`，忽略 ASCII 大小写但不去除首尾空白；参数卡默认 `state=omitted`。
 `normal` 固定 Normal，`radial` 固定辐射状，两者均拒绝冲突的 `algorithm`；旧 `newton` 是兼容矩阵路由，
@@ -411,32 +418,37 @@ column and dtype. `para` 的必需列仍为 `line_model:str`，值为 `exact`；
 `solver=newton_raphson` 无效。`algorithm` 的四值枚举去除首尾空白并忽略 ASCII 大小写。详见
 [有序研究参考](../dsa_function_reference.md#有序-study-sequenceds_dss_study_sequence--ds_study_sequence)。
 
-Linked selectors use `<index>.<result>`, for example
-`study_status,0.bus_phase,1.fault_result,2.bus_voltage`. A linked parameter frame may
-supply `result` instead of a selector string. Managed selection uses `sequence_request`
-rows with the fixed columns `study_index: u64` and `result: str`; store `bus_phase` at
-index 0 to request `0.bus_phase`. Multiple results at one stage use multiple rows.
-A projected stage-ID request selects that stage's default result. An empty request
-selects one default result for each result-bearing stage. A `study_status` row uses
-any valid stage index and selects the single whole-sequence status frame.
+linked 结果选择器使用 `<index>.<result>`，例如
+`study_status,0.bus_phase,1.fault_result,2.bus_voltage`；也可由参数表的 `result` 代替结果字符串。
+受管选择使用固定列为 `study_index:u64`、`result:str` 的 `sequence_request`；第 0 阶段的
+`bus_phase` 行表示请求 `0.bus_phase`，同一阶段的多个结果分别占行。
+按投影阶段 ID 发起请求时选择该阶段的默认结果；空请求为每个产出结果的阶段选择一张默认表。
+`study_status` 行使用任意有效阶段号，选择唯一的整序列状态表。
 
-Results retain selector order, and stage indices must be nondecreasing. Empty selector entries,
-unqualified, duplicate, unknown, missing-stage, or reversed-stage selectors fail.
-All stages execute before any frame is returned; one stage failure returns an error
-without partial frames. `study_status` includes initialization stages and is returned
-only when explicitly requested. Existing schema-v2 bundle result lists are unchanged.
+结果保留选择器顺序，阶段号须非递减。空项、未限定阶段、重复、未知、阶段不存在或阶段逆序
+的选择器均失败。所有阶段执行成功后才返回表；任一阶段失败不返回部分结果。
+`study_status` 包含初始化阶段，且仅在显式请求时返回。既有 schema v2 bundle 的结果列表不变。
 
-Family-qualified catalog names such as `execution.bus_phase` and
-`harmonic.bus_voltage` are schema-disambiguation keys. Callers use each result's
-`publicName` and `selectorTemplate` to produce public selectors such as `0.bus_phase`;
-family-qualified keys are not runtime selector syntax. Defaults select `bus_voltage`
-for each result-bearing Snapshot/Direct/Harmonic stage and `fault_result` for each
-FaultStudy stage. They never add `study_status` implicitly.
+`execution.bus_phase`、`harmonic.bus_voltage` 等带族前缀的目录名仅用于区分 schema。
+调用方按 `publicName` 和 `selectorTemplate` 生成 `0.bus_phase` 等公开选择器；不能把目录键
+直接当成运行时选择器。缺省对每个产出结果的 Snapshot/Direct/Harmonic 阶段选择
+`bus_voltage`，FaultStudy 阶段选择 `fault_result`，不会隐式追加 `study_status`。
 
-The existing execution projection schemas also publish `execution_epoch.solve_kind`
-and `storage.port_model` as optional, non-null String columns. Current projectors
-emit them; older injected frames may omit them and retain their parser defaults
-(`snapshot_or_qsts` and `PQ` respectively).
+已有执行投影还发布可省略但不可为 null 的 String 列 `execution_epoch.solve_kind` 和
+`storage.port_model`。当前投影器会生成这两列；旧注入表可以省略，分别使用解析器默认值
+`snapshot_or_qsts` 和 `PQ`。
+
+## DataFrame 整表辅助能力
+
+`functions.json` 同步登记 `df(expr...)`、`rename/rename_columns(old,new,frame)` 及
+DataFrame 参数位置的 `<frame>_columns` 列名表兼容引用。`rename` 不是普通列表达式函数，
+顶层要求恰好三个参数；列名表引用也不是可独立调用的函数。完整用法见
+[RSDss 函数参考](../rsdss_function_reference.md)。目录登记不等于服务端旧 snapshot 已加载
+这些能力，宿主仍须消费匹配版本的函数目录。
+
+`with_tsa` 的 `ts_import_case`、`ts_runpf`、`ts_runopf`、`ts_time_series` 属于独立的直接
+引擎能力，当前这组 DSA 函数与受管门面目录没有登记对应 TSA 合同。直接脚本可以按
+[RSDss 函数参考](../rsdss_function_reference.md)调用，目录驱动产品不能据此自动推断支持。
 
 ## 2026-12-09 ExpControl完整五段
 
@@ -444,10 +456,11 @@ emit them; older injected frames may omit them and retain their parser defaults
 五段各86400步，完整432000时点V/I/PQ、25最终节点及五段源／损耗通过固定1e-3原生门禁。
 新增单相动态限单PV相对中性点、Daily／Static、固定续算步长、PreferQ=false和LimitCurrent=false；零Qmax及其他调度组合继续拒绝。
 Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬移的Parquet逐字节一致。
-当前208个bundle全部可投影，0禁用；详见[发布证据](../../rssbundle/expcontrol_publication_evidence.md)。
+该批发布时为208个bundle、全部可投影、0禁用；后续发布数量见上文完整性检查及后续记录。
+详见[发布证据](../../rssbundle/expcontrol_publication_evidence.md)。
 
 
-2026-12-10新增DOC `Examples/DOCTechNote/1_1.dss` 原始两阶段，当前209个bundle。
+2026-12-10新增DOC `Examples/DOCTechNote/1_1.dss` 原始两阶段，该批发布后为209个bundle。
 复用 `dss_execution`／40表执行门面，冻结Newton／exact；未采样Snapshot区域使用可选
 `zone_policy=native_snapshot`，默认legacy与可空字段合同保留；Take／Save／自动采样／负荷调整拒绝。
 完整数值和实际Parquet门禁见[发布证据](../../rssbundle/doc_1_1_publication_evidence.md)。
