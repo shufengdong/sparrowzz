@@ -1,0 +1,20 @@
+{
+  "description": "执行精度修订2：仅停止门槛对齐最初独立验收0.1kW/0.005；经济、物理及优化问题完全不变；从零重跑。",
+  "input_sha256": "9bafc4b3778e4f8da4e24cda1051336dd63078de672833262e306a6ec58a4aa6",
+  "dss_sha256": "20d9652009fd74431de5b61707be70c2b029fb3bbbd340cd173d5e083c5680de",
+  "aoe_model_sha256": {
+    "central_grid.csv": "119b256924e32c2eb28b05853dc6c097d29129898610f21453daf1c3ea589229",
+    "central_island.csv": "73b12278c5e5750ace5a07f95a5eb99944476221439718b19a33406bf7ad87ba",
+    "dms_grid.csv": "f97843ff679cad30a287348bf53038a03c2b5326cedf57b0a8474bb0de3fd06f",
+    "dms_grid_cold.csv": "82585908422bd481538e7ed019e3a8cb8d70fbf67804830db47bc026abe9e8eb",
+    "dms_island.csv": "0401164eee2b99eae6c1167d48fb69c71038ee7c17369b50c004f8996c2160c4",
+    "dms_island_cold.csv": "c1fa6881d1325628705907fffa6bacf2afd19c4d4601e60dc6fb03ab3bf5b3ce",
+    "dual.csv": "8c76c592f353e718faf515f2e92b3bd92f7f0bb58868b6941f4f51993ea11a2e",
+    "mc3.csv": "74d4a42376091936cbd484e54979700c621feb2b1978e13116a73aaab9c6c4db",
+    "mc3_cold.csv": "c54a50e44c9b3015937c982fd0cb0fe0f9e7387eb61d2180283c4da39211021f",
+    "mc4.csv": "38e02d1ddda202af452c0dd143ffd2d88b8e2c282c45ed6d129647e0c30c1ad0",
+    "mc4_cold.csv": "47b18e091ed8646bb49e2de9d001bd207c3d98d56bcea7347c7ee05bd65eb86c",
+    "mc5.csv": "918a62f1f1131e7344013c31112b238ad847b5e5b055cbf5a05283c2c765f260",
+    "mc5_cold.csv": "b643c254bfa0b23a5ff337aed50b70144e9a14bb55e627469eb426341c43c1f5"
+  }
+}
