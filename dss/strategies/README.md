@@ -6,21 +6,27 @@
 |---|---|---|
 | [低电压观察](low_voltage_cap/model.csv) | AOE判定电压，仅`NONE`观察动作 | 原生QSTS推进与量测；此例不主动投切电容 |
 | [开关控制](switch_control/model.csv) | AOE电压条件和开关设点 | 原生设备绑定、执行延时及QSTS |
-| [IEEE13光伏电压控制](ieee13_pv_voltage_control/README.md) | AOE三相电压档位、实际无功反馈、保持和退出 | 原生设备接口、执行延时与QSTS |
-| [IEEE123双AOE微网](ieee123_microgrid_aoe/README.md) | `aoes/grid.csv`、`island.csv`决定计划、模式权限、逐相纠偏和切复负荷 | 通用提案/反馈/提交事务、物理解与能量提交 |
+| [IEEE13光伏电压控制](ieee13_pv_voltage_control/README.md) | `native/main.rss`在tensoreval原生QSTS执行AOE三相无功控制与20秒延时 | 离线派生输入、启动前身份及独立逐时逐相验收 |
+| [IEEE123双AOE微网](ieee123_microgrid_aoe/README.md) | `native/main.rss`经`ds_aoe_snapshot`在tensoreval执行双CSV、分钟物理反馈和唯一能量提交 | 离线配置、运行前冻结、独立验收；不调用专用示例程序 |
 | [IEEE123故障恢复](ieee123_restoration_aoe/README.md) | `native/main.rss`在tensoreval内运行AOE恢复MILP及原生PSA物理；发布完整拓扑/参考源/资源命令 | 离线生成与独立OpenDSS验收；薄启动器仅记录身份并启动一次CLI |
 | [DECC分布式调度](decc_admm_aoe/README.md) | `native/main.rss`在tensoreval内运行完整控制CSV和96个原生物理快照 | 离线生成与独立验收，无外部协调、求解或物理运行 |
 | [IEEE33随机协调](ieee33_stochastic_aoe/README.md) | `native/main.rss`在tensoreval内完成训练、三策略回放、4503个物理快照及结算 | 离线场景生成与独立验收，无外部AOE或物理进程 |
 
-本轮发现并消除的额外业务调度主要位于DECC和IEEE33的Python运行入口；恢复案例同时补齐了拓扑与参考源的发布命令闭环。其余四例已经使用真实AOE或原生AOE事务驱动，不改写冻结历史实验。
+七个案例的当前入口均可由tensoreval独立运行。低电压与开关使用目录外已有RSS；其余五例由各自`native/main.rss`进入原生仿真。专用Rust示例与旧桥接入口保留为历史对照，当前主链不依赖它们。批量工具只枚举独立实验，不承担运行期业务判断。
 
 `paper_reproductions`是[共享运行工具](paper_reproductions/README.md)，不是第八个案例。后三例现在由同一个tensoreval进程通过`aoe_workflow`执行AOE，再通过`ds_pf_batch`把真实命令绑定到原生网络；没有桥接子进程或Python业务/物理循环。通用工作流库只扫描AOE、传递失败、落实资源上限并交付最终状态，不按案例名、微网、价格或残差选择下一业务步骤。失败请求完整回滚，不交付旧命令。
 
-物理仿真、设备端口映射、单位换算、日志和独立拒绝性验收仍由宿主负责。完整实验的场景/基线枚举属于输入配置。开关的30秒、IEEE13的20秒点表延时保留为通用设备执行配置，由原生队列实现；该队列没有案例专属控制分支，不是额外的业务调度器。
+物理仿真、设备端口映射、单位换算和运行日志由tensoreval及原生库完成，独立拒绝性验收由验收工具完成。完整实验的场景/基线枚举属于输入配置。开关的30秒、IEEE13的20秒点表延时保留为通用设备执行配置，由原生队列实现；该队列没有案例专属控制分支，不是额外的业务调度器。
 
 实现边界与验证计划见[AOE自主控制设计](paper_reproductions/aoe-autonomy-design.md)和[实施计划](paper_reproductions/aoe-autonomy-plan.md)。
 
-## 本轮验证
+## 当前统一入口
+
+IEEE123双AOE采用声明式设备映射，复用公开快照事务；没有候选时不推进能量，AOE接受后才提交。IEEE13使用原BMOPF网络派生输入与原V3策略，全时步结果通过`result_steps="all"`显式请求。通用接口见[配置合同](../../../mems/docs/aoe-snapshot.md)，实施证据见[剩余案例迁移记录](../../../psa/docs/plans/2026-12-11-remaining-cases-native.md)。
+
+本地[七案例统一入口验收索引](paper_reproductions/results/all-strategies-native-verification.json)保存当前实际运行与身份记录；原始结果不提交Git。
+
+## 前三个论文案例迁移记录
 
 2026-12-11完成三例原生迁移：
 
@@ -44,4 +50,4 @@
 | DECC | 并网28轮、离网19轮；目标差0.312679%/0.0335635%；离网聚合残差0.0923533kW，96个交流工作点通过 | [结果](decc_admm_aoe/results_aoe_autonomy_03/acceptance.json) |
 | IEEE33 | 1500个共同场景、4500个交流快照、7521次真实MILP；迁移前后计划及成本仅有浮点舍入差 | [结果](ieee33_stochastic_aoe/results_aoe_autonomy_validation_final/verification.json) |
 
-DECC本次完整运行没有触发冷启，冷启选择与失败回滚由共享真实求解合同覆盖；案例测试另核对原问题和冷热缓存隔离。其余四例本轮进行了入口与控制归属审计，没有重跑其历史全部数值实验。本地结果与逐扫描日志不提交Git，汇总见[自主控制验收总表](paper_reproductions/results/aoe-autonomy-verification.json)。
+DECC本次完整运行没有触发冷启，冷启选择与失败回滚由共享真实求解合同覆盖；案例测试另核对原问题和冷热缓存隔离。前三例迁移时，其余四例仅做入口与控制归属审计；后续双AOE与IEEE13的完整原生验证以上面的当前统一入口记录为准。本地结果与逐扫描日志不提交Git，汇总见[自主控制验收总表](paper_reproductions/results/aoe-autonomy-verification.json)。

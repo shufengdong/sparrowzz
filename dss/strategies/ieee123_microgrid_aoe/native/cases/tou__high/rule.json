@@ -1,0 +1,1931 @@
+{
+  "templates": {
+    "0": {
+      "path": "../../../templates/gfm.dss",
+      "acquisition_root": "../../.."
+    },
+    "1": {
+      "path": "../../../templates/gfl.dss",
+      "acquisition_root": "../../.."
+    }
+  },
+  "template_expression": "cmd_grid_connected",
+  "points_json": "../../../points.json",
+  "models": [
+    "../../../aoes/grid.csv",
+    "../../../aoes/island.csv"
+  ],
+  "constants": {
+    "power_limit": 800,
+    "energy_capacity": 6000,
+    "eta_charge": 0.9,
+    "eta_discharge": 0.9,
+    "soc_min": 0.2,
+    "soc_max": 1.0,
+    "soc_initial": 0.6,
+    "terminal_target": 0.6,
+    "soc_terminal": 0.6,
+    "battery_phase_rating_kva": 266.6666666666667,
+    "idle_kw": 8,
+    "study_end_s": 86400.0,
+    "duration_0": 0.25,
+    "connected_0": 1,
+    "load_a_0": 136.2136766666667,
+    "load_b_0": 77.83638666666667,
+    "load_c_0": 97.29548333333334,
+    "available_0": 3.0722,
+    "price_0": 0.3,
+    "duration_1": 0.25,
+    "connected_1": 1,
+    "load_a_1": 133.60512666666668,
+    "load_b_1": 76.34578666666668,
+    "load_c_1": 95.43223333333334,
+    "available_1": 3.0722,
+    "price_1": 0.3,
+    "duration_2": 0.25,
+    "connected_2": 1,
+    "load_a_2": 130.99657666666667,
+    "load_b_2": 74.85518666666667,
+    "load_c_2": 93.56898333333334,
+    "available_2": 3.0722,
+    "price_2": 0.3,
+    "duration_3": 0.25,
+    "connected_3": 1,
+    "load_a_3": 128.38802666666666,
+    "load_b_3": 73.36458666666667,
+    "load_c_3": 91.70573333333333,
+    "available_3": 3.0722,
+    "price_3": 0.3,
+    "duration_4": 0.25,
+    "connected_4": 1,
+    "load_a_4": 126.59655166666668,
+    "load_b_4": 72.34088666666666,
+    "load_c_4": 90.42610833333335,
+    "available_4": 3.0722,
+    "price_4": 0.3,
+    "duration_5": 0.25,
+    "connected_5": 1,
+    "load_a_5": 125.73887666666666,
+    "load_b_5": 71.85078666666666,
+    "load_c_5": 89.81348333333334,
+    "available_5": 3.0722,
+    "price_5": 0.3,
+    "duration_6": 0.25,
+    "connected_6": 1,
+    "load_a_6": 124.88120166666667,
+    "load_b_6": 71.36068666666667,
+    "load_c_6": 89.20085833333334,
+    "available_6": 3.0722,
+    "price_6": 0.3,
+    "duration_7": 0.25,
+    "connected_7": 1,
+    "load_a_7": 124.02352666666665,
+    "load_b_7": 70.87058666666667,
+    "load_c_7": 88.58823333333333,
+    "available_7": 3.0722,
+    "price_7": 0.3,
+    "duration_8": 0.25,
+    "connected_8": 1,
+    "load_a_8": 122.96454333333334,
+    "load_b_8": 70.26545333333334,
+    "load_c_8": 87.83181666666665,
+    "available_8": 3.0722,
+    "price_8": 0.3,
+    "duration_9": 0.25,
+    "connected_9": 1,
+    "load_a_9": 121.67549333333334,
+    "load_b_9": 69.52885333333333,
+    "load_c_9": 86.91106666666666,
+    "available_9": 3.0722,
+    "price_9": 0.3,
+    "duration_10": 0.25,
+    "connected_10": 1,
+    "load_a_10": 120.38644333333333,
+    "load_b_10": 68.79225333333333,
+    "load_c_10": 85.99031666666666,
+    "available_10": 3.0722,
+    "price_10": 0.3,
+    "duration_11": 0.25,
+    "connected_11": 1,
+    "load_a_11": 119.09739333333333,
+    "load_b_11": 68.05565333333334,
+    "load_c_11": 85.06956666666666,
+    "available_11": 3.0722,
+    "price_11": 0.3,
+    "duration_12": 0.25,
+    "connected_12": 1,
+    "load_a_12": 118.33837633333334,
+    "load_b_12": 67.62192933333334,
+    "load_c_12": 84.52741166666668,
+    "available_12": 3.0722,
+    "price_12": 0.3,
+    "duration_13": 0.25,
+    "connected_13": 1,
+    "load_a_13": 118.18511133333332,
+    "load_b_13": 67.53434933333332,
+    "load_c_13": 84.41793666666666,
+    "available_13": 3.0722,
+    "price_13": 0.3,
+    "duration_14": 0.25,
+    "connected_14": 1,
+    "load_a_14": 118.03184633333333,
+    "load_b_14": 67.44676933333334,
+    "load_c_14": 84.30846166666667,
+    "available_14": 3.0722,
+    "price_14": 0.3,
+    "duration_15": 0.25,
+    "connected_15": 1,
+    "load_a_15": 117.87858133333334,
+    "load_b_15": 67.35918933333333,
+    "load_c_15": 84.19898666666667,
+    "available_15": 3.0722,
+    "price_15": 0.3,
+    "duration_16": 0.25,
+    "connected_16": 1,
+    "load_a_16": 118.32308366666666,
+    "load_b_16": 67.61319066666667,
+    "load_c_16": 84.51648833333334,
+    "available_16": 3.0722,
+    "price_16": 0.3,
+    "duration_17": 0.25,
+    "connected_17": 1,
+    "load_a_17": 119.45074866666667,
+    "load_b_17": 68.25757066666667,
+    "load_c_17": 85.32196333333333,
+    "available_17": 3.0722,
+    "price_17": 0.3,
+    "duration_18": 0.25,
+    "connected_18": 1,
+    "load_a_18": 120.57841366666666,
+    "load_b_18": 68.90195066666666,
+    "load_c_18": 86.12743833333334,
+    "available_18": 3.0722,
+    "price_18": 0.3,
+    "duration_19": 0.25,
+    "connected_19": 1,
+    "load_a_19": 121.70607866666667,
+    "load_b_19": 69.54633066666666,
+    "load_c_19": 86.93291333333333,
+    "available_19": 3.0722,
+    "price_19": 0.3,
+    "duration_20": 0.25,
+    "connected_20": 1,
+    "load_a_20": 123.59824166666667,
+    "load_b_20": 70.62756666666668,
+    "load_c_20": 88.28445833333333,
+    "available_20": 3.0722,
+    "price_20": 0.3,
+    "duration_21": 0.25,
+    "connected_21": 1,
+    "load_a_21": 126.36411666666666,
+    "load_b_21": 72.20806666666667,
+    "load_c_21": 90.26008333333333,
+    "available_21": 3.0722,
+    "price_21": 0.3,
+    "duration_22": 0.25,
+    "connected_22": 1,
+    "load_a_22": 129.12999166666665,
+    "load_b_22": 73.78856666666667,
+    "load_c_22": 92.23570833333333,
+    "available_22": 6.021499733333333,
+    "price_22": 0.3,
+    "duration_23": 0.25,
+    "connected_23": 1,
+    "load_a_23": 131.89586666666668,
+    "load_b_23": 75.36906666666667,
+    "load_c_23": 94.21133333333334,
+    "available_23": 18.26933866666667,
+    "price_23": 0.3,
+    "duration_24": 0.25,
+    "connected_24": 1,
+    "load_a_24": 135.51907833333334,
+    "load_b_24": 77.43947333333334,
+    "load_c_24": 96.79934166666666,
+    "available_24": 28.264208,
+    "price_24": 0.3,
+    "duration_25": 0.25,
+    "connected_25": 1,
+    "load_a_25": 140.1221033333333,
+    "load_b_25": 80.06977333333334,
+    "load_c_25": 100.08721666666666,
+    "available_25": 43.051712,
+    "price_25": 0.3,
+    "duration_26": 0.25,
+    "connected_26": 1,
+    "load_a_26": 144.72512833333334,
+    "load_b_26": 82.70007333333334,
+    "load_c_26": 103.37509166666668,
+    "available_26": 48.45877333333333,
+    "price_26": 0.3,
+    "duration_27": 0.25,
+    "connected_27": 1,
+    "load_a_27": 149.32815333333335,
+    "load_b_27": 85.33037333333333,
+    "load_c_27": 106.66296666666668,
+    "available_27": 115.883264,
+    "price_27": 0.3,
+    "duration_28": 0.25,
+    "connected_28": 1,
+    "load_a_28": 153.779605,
+    "load_b_28": 87.87406,
+    "load_c_28": 109.842575,
+    "available_28": 144.06554666666668,
+    "price_28": 0.9,
+    "duration_29": 0.25,
+    "connected_29": 1,
+    "load_a_29": 158.05783000000002,
+    "load_b_29": 90.31876000000001,
+    "load_c_29": 112.89845,
+    "available_29": 171.75621333333336,
+    "price_29": 0.9,
+    "duration_30": 0.25,
+    "connected_30": 1,
+    "load_a_30": 162.33605500000002,
+    "load_b_30": 92.76346,
+    "load_c_30": 115.95432499999998,
+    "available_30": 183.55349333333334,
+    "price_30": 0.9,
+    "duration_31": 0.25,
+    "connected_31": 1,
+    "load_a_31": 166.61427999999998,
+    "load_b_31": 95.20815999999999,
+    "load_c_31": 119.01019999999998,
+    "available_31": 227.99792,
+    "price_31": 0.9,
+    "duration_32": 0.25,
+    "connected_32": 1,
+    "load_a_32": 170.03279999999998,
+    "load_b_32": 97.16159999999999,
+    "load_c_32": 121.452,
+    "available_32": 237.2964266666667,
+    "price_32": 0.9,
+    "duration_33": 0.25,
+    "connected_33": 1,
+    "load_a_33": 172.4688,
+    "load_b_33": 98.55359999999999,
+    "load_c_33": 123.192,
+    "available_33": 240.86031999999997,
+    "price_33": 0.9,
+    "duration_34": 0.25,
+    "connected_34": 1,
+    "load_a_34": 174.90479999999997,
+    "load_b_34": 99.9456,
+    "load_c_34": 124.93199999999999,
+    "available_34": 357.68576,
+    "price_34": 0.9,
+    "duration_35": 0.25,
+    "connected_35": 1,
+    "load_a_35": 177.3408,
+    "load_b_35": 101.33760000000001,
+    "load_c_35": 126.672,
+    "available_35": 321.72032,
+    "price_35": 0.9,
+    "duration_36": 0.25,
+    "connected_36": 1,
+    "load_a_36": 180.061,
+    "load_b_36": 102.892,
+    "load_c_36": 128.61499999999998,
+    "available_36": 309.4315733333333,
+    "price_36": 0.9,
+    "duration_37": 0.25,
+    "connected_37": 1,
+    "load_a_37": 183.10599999999997,
+    "load_b_37": 104.632,
+    "load_c_37": 130.79,
+    "available_37": 425.27392,
+    "price_37": 0.9,
+    "duration_38": 0.25,
+    "connected_38": 1,
+    "load_a_38": 186.15099999999998,
+    "load_b_38": 106.372,
+    "load_c_38": 132.965,
+    "available_38": 470.7015466666666,
+    "price_38": 0.9,
+    "duration_39": 0.25,
+    "connected_39": 1,
+    "load_a_39": 189.19599999999997,
+    "load_b_39": 108.112,
+    "load_c_39": 135.14,
+    "available_39": 520.1024,
+    "price_39": 0.9,
+    "duration_40": 0.25,
+    "connected_40": 0,
+    "load_a_40": 191.98048333333332,
+    "load_b_40": 109.70313333333333,
+    "load_c_40": 137.12891666666664,
+    "available_40": 379.4366933333333,
+    "price_40": 0.6,
+    "duration_41": 0.25,
+    "connected_41": 0,
+    "load_a_41": 194.46723333333333,
+    "load_b_41": 111.12413333333332,
+    "load_c_41": 138.90516666666664,
+    "available_41": 527.39376,
+    "price_41": 0.6,
+    "duration_42": 0.25,
+    "connected_42": 0,
+    "load_a_42": 196.95398333333333,
+    "load_b_42": 112.54513333333333,
+    "load_c_42": 140.68141666666668,
+    "available_42": 382.5498666666667,
+    "price_42": 0.6,
+    "duration_43": 0.25,
+    "connected_43": 0,
+    "load_a_43": 199.44073333333333,
+    "load_b_43": 113.96613333333333,
+    "load_c_43": 142.45766666666665,
+    "available_43": 344.7824,
+    "price_43": 0.6,
+    "duration_44": 0.25,
+    "connected_44": 0,
+    "load_a_44": 200.67226666666664,
+    "load_b_44": 114.66986666666666,
+    "load_c_44": 143.33733333333333,
+    "available_44": 331.14176000000003,
+    "price_44": 0.6,
+    "duration_45": 0.25,
+    "connected_45": 0,
+    "load_a_45": 200.46926666666664,
+    "load_b_45": 114.55386666666666,
+    "load_c_45": 143.19233333333335,
+    "available_45": 372.67792000000003,
+    "price_45": 0.6,
+    "duration_46": 0.25,
+    "connected_46": 0,
+    "load_a_46": 200.26626666666664,
+    "load_b_46": 114.43786666666665,
+    "load_c_46": 143.04733333333334,
+    "available_46": 641.55664,
+    "price_46": 0.6,
+    "duration_47": 0.25,
+    "connected_47": 0,
+    "load_a_47": 200.06326666666666,
+    "load_b_47": 114.32186666666666,
+    "load_c_47": 142.90233333333333,
+    "available_47": 660.7681066666667,
+    "price_47": 0.6,
+    "duration_48": 0.25,
+    "connected_48": 0,
+    "load_a_48": 199.83658333333332,
+    "load_b_48": 114.19233333333334,
+    "load_c_48": 142.74041666666665,
+    "available_48": 568.9298666666667,
+    "price_48": 0.6,
+    "duration_49": 0.25,
+    "connected_49": 0,
+    "load_a_49": 199.58283333333333,
+    "load_b_49": 114.04733333333334,
+    "load_c_49": 142.55916666666664,
+    "available_49": 652.1248533333332,
+    "price_49": 0.6,
+    "duration_50": 0.25,
+    "connected_50": 0,
+    "load_a_50": 199.32908333333333,
+    "load_b_50": 113.90233333333332,
+    "load_c_50": 142.37791666666666,
+    "available_50": 579.1294933333334,
+    "price_50": 0.6,
+    "duration_51": 0.25,
+    "connected_51": 0,
+    "load_a_51": 199.0753333333333,
+    "load_b_51": 113.75733333333332,
+    "load_c_51": 142.19666666666666,
+    "available_51": 364.11674666666664,
+    "price_51": 0.6,
+    "duration_52": 0.25,
+    "connected_52": 0,
+    "load_a_52": 199.17209666666665,
+    "load_b_52": 113.81262666666666,
+    "load_c_52": 142.26578333333333,
+    "available_52": 518.38192,
+    "price_52": 0.6,
+    "duration_53": 0.25,
+    "connected_53": 0,
+    "load_a_53": 199.66944666666666,
+    "load_b_53": 114.09682666666666,
+    "load_c_53": 142.62103333333332,
+    "available_53": 408.19258666666667,
+    "price_53": 0.6,
+    "duration_54": 0.25,
+    "connected_54": 0,
+    "load_a_54": 200.16679666666667,
+    "load_b_54": 114.38102666666667,
+    "load_c_54": 142.97628333333333,
+    "available_54": 233.36405333333332,
+    "price_54": 0.6,
+    "duration_55": 0.25,
+    "connected_55": 0,
+    "load_a_55": 200.66414666666665,
+    "load_b_55": 114.66522666666667,
+    "load_c_55": 143.33153333333334,
+    "available_55": 468.5305066666667,
+    "price_55": 0.6,
+    "duration_56": 0.25,
+    "connected_56": 0,
+    "load_a_56": 201.14728666666667,
+    "load_b_56": 114.94130666666666,
+    "load_c_56": 143.67663333333334,
+    "available_56": 389.6364266666667,
+    "price_56": 0.6,
+    "duration_57": 0.25,
+    "connected_57": 0,
+    "load_a_57": 201.61418666666665,
+    "load_b_57": 115.20810666666667,
+    "load_c_57": 144.01013333333333,
+    "available_57": 398.85312,
+    "price_57": 0.6,
+    "duration_58": 0.25,
+    "connected_58": 0,
+    "load_a_58": 202.08108666666664,
+    "load_b_58": 115.47490666666666,
+    "load_c_58": 144.34363333333334,
+    "available_58": 508.9605866666667,
+    "price_58": 0.6,
+    "duration_59": 0.25,
+    "connected_59": 0,
+    "load_a_59": 202.54798666666665,
+    "load_b_59": 115.74170666666666,
+    "load_c_59": 144.67713333333333,
+    "available_59": 472.8316266666667,
+    "price_59": 0.6,
+    "duration_60": 0.25,
+    "connected_60": 0,
+    "load_a_60": 202.82068333333333,
+    "load_b_60": 115.89753333333333,
+    "load_c_60": 144.87191666666664,
+    "available_60": 446.9021333333333,
+    "price_60": 0.6,
+    "duration_61": 0.25,
+    "connected_61": 0,
+    "load_a_61": 202.8714333333333,
+    "load_b_61": 115.92653333333332,
+    "load_c_61": 144.90816666666666,
+    "available_61": 391.4797866666667,
+    "price_61": 0.6,
+    "duration_62": 0.25,
+    "connected_62": 0,
+    "load_a_62": 202.92218333333332,
+    "load_b_62": 115.95553333333332,
+    "load_c_62": 144.94441666666665,
+    "available_62": 436.1699733333333,
+    "price_62": 0.6,
+    "duration_63": 0.25,
+    "connected_63": 0,
+    "load_a_63": 202.97293333333334,
+    "load_b_63": 115.98453333333333,
+    "load_c_63": 144.98066666666668,
+    "available_63": 369.35994666666664,
+    "price_63": 0.6,
+    "duration_64": 0.25,
+    "connected_64": 1,
+    "load_a_64": 202.00529999999998,
+    "load_b_64": 115.43159999999999,
+    "load_c_64": 144.28949999999998,
+    "available_64": 315.65797333333336,
+    "price_64": 0.6,
+    "duration_65": 0.25,
+    "connected_65": 1,
+    "load_a_65": 199.8738,
+    "load_b_65": 114.2136,
+    "load_c_65": 142.767,
+    "available_65": 299.55968,
+    "price_65": 0.6,
+    "duration_66": 0.25,
+    "connected_66": 1,
+    "load_a_66": 197.7423,
+    "load_b_66": 112.9956,
+    "load_c_66": 141.2445,
+    "available_66": 258.9246933333333,
+    "price_66": 0.6,
+    "duration_67": 0.25,
+    "connected_67": 1,
+    "load_a_67": 195.61079999999998,
+    "load_b_67": 111.77759999999999,
+    "load_c_67": 139.722,
+    "available_67": 259.78496,
+    "price_67": 0.6,
+    "duration_68": 0.25,
+    "connected_68": 1,
+    "load_a_68": 193.95296666666667,
+    "load_b_68": 110.83026666666666,
+    "load_c_68": 138.53783333333334,
+    "available_68": 190.51717333333332,
+    "price_68": 1.2,
+    "duration_69": 0.25,
+    "connected_69": 1,
+    "load_a_69": 192.83646666666667,
+    "load_b_69": 110.19226666666667,
+    "load_c_69": 137.74033333333333,
+    "available_69": 181.62837333333334,
+    "price_69": 1.2,
+    "duration_70": 0.25,
+    "connected_70": 1,
+    "load_a_70": 191.71996666666666,
+    "load_b_70": 109.55426666666666,
+    "load_c_70": 136.94283333333334,
+    "available_70": 134.2755733333333,
+    "price_70": 1.2,
+    "duration_71": 0.25,
+    "connected_71": 1,
+    "load_a_71": 190.60346666666666,
+    "load_b_71": 108.91626666666667,
+    "load_c_71": 136.14533333333333,
+    "available_71": 87.086576,
+    "price_71": 1.2,
+    "duration_72": 0.25,
+    "connected_72": 1,
+    "load_a_72": 189.46328333333335,
+    "load_b_72": 108.26473333333334,
+    "load_c_72": 135.33091666666667,
+    "available_72": 49.400922666666666,
+    "price_72": 1.2,
+    "duration_73": 0.25,
+    "connected_73": 1,
+    "load_a_73": 188.29603333333336,
+    "load_b_73": 107.59773333333334,
+    "load_c_73": 134.49716666666666,
+    "available_73": 28.264218666666668,
+    "price_73": 1.2,
+    "duration_74": 0.25,
+    "connected_74": 1,
+    "load_a_74": 187.12878333333336,
+    "load_b_74": 106.93073333333334,
+    "load_c_74": 133.66341666666668,
+    "available_74": 13.435735466666667,
+    "price_74": 1.2,
+    "duration_75": 0.25,
+    "connected_75": 1,
+    "load_a_75": 185.9615333333333,
+    "load_b_75": 106.26373333333332,
+    "load_c_75": 132.82966666666667,
+    "available_75": 5.325138666666667,
+    "price_75": 1.2,
+    "duration_76": 0.25,
+    "connected_76": 1,
+    "load_a_76": 184.46271666666664,
+    "load_b_76": 105.40726666666666,
+    "load_c_76": 131.75908333333334,
+    "available_76": 3.1541242666666665,
+    "price_76": 1.2,
+    "duration_77": 0.25,
+    "connected_77": 1,
+    "load_a_77": 182.58496666666667,
+    "load_b_77": 104.33426666666668,
+    "load_c_77": 130.41783333333333,
+    "available_77": 3.0722,
+    "price_77": 1.2,
+    "duration_78": 0.25,
+    "connected_78": 1,
+    "load_a_78": 180.70721666666668,
+    "load_b_78": 103.26126666666667,
+    "load_c_78": 129.07658333333333,
+    "available_78": 3.0722,
+    "price_78": 1.2,
+    "duration_79": 0.25,
+    "connected_79": 1,
+    "load_a_79": 178.82946666666666,
+    "load_b_79": 102.18826666666668,
+    "load_c_79": 127.73533333333333,
+    "available_79": 3.0722,
+    "price_79": 1.2,
+    "duration_80": 0.25,
+    "connected_80": 1,
+    "load_a_80": 177.828,
+    "load_b_80": 101.616,
+    "load_c_80": 127.02,
+    "available_80": 3.0722,
+    "price_80": 1.2,
+    "duration_81": 0.25,
+    "connected_81": 1,
+    "load_a_81": 177.828,
+    "load_b_81": 101.616,
+    "load_c_81": 127.02000000000001,
+    "available_81": 3.0722,
+    "price_81": 1.2,
+    "duration_82": 0.25,
+    "connected_82": 1,
+    "load_a_82": 177.828,
+    "load_b_82": 101.616,
+    "load_c_82": 127.02000000000001,
+    "available_82": 3.0722,
+    "price_82": 1.2,
+    "duration_83": 0.25,
+    "connected_83": 1,
+    "load_a_83": 177.828,
+    "load_b_83": 101.616,
+    "load_c_83": 127.02,
+    "available_83": 3.0722,
+    "price_83": 1.2,
+    "duration_84": 0.25,
+    "connected_84": 1,
+    "load_a_84": 176.6912,
+    "load_b_84": 100.96640000000001,
+    "load_c_84": 126.208,
+    "available_84": 3.0722,
+    "price_84": 1.2,
+    "duration_85": 0.25,
+    "connected_85": 1,
+    "load_a_85": 174.2552,
+    "load_b_85": 99.5744,
+    "load_c_85": 124.468,
+    "available_85": 3.0722,
+    "price_85": 1.2,
+    "duration_86": 0.25,
+    "connected_86": 1,
+    "load_a_86": 171.8192,
+    "load_b_86": 98.18239999999999,
+    "load_c_86": 122.728,
+    "available_86": 3.0722,
+    "price_86": 1.2,
+    "duration_87": 0.25,
+    "connected_87": 1,
+    "load_a_87": 169.38319999999996,
+    "load_b_87": 96.79039999999999,
+    "load_c_87": 120.988,
+    "available_87": 3.0722,
+    "price_87": 1.2,
+    "duration_88": 0.25,
+    "connected_88": 1,
+    "load_a_88": 166.37879999999998,
+    "load_b_88": 95.07359999999998,
+    "load_c_88": 118.842,
+    "available_88": 3.0722,
+    "price_88": 0.3,
+    "duration_89": 0.25,
+    "connected_89": 1,
+    "load_a_89": 162.7248,
+    "load_b_89": 92.98559999999999,
+    "load_c_89": 116.23199999999999,
+    "available_89": 3.0722,
+    "price_89": 0.3,
+    "duration_90": 0.25,
+    "connected_90": 1,
+    "load_a_90": 159.0708,
+    "load_b_90": 90.8976,
+    "load_c_90": 113.622,
+    "available_90": 3.0722,
+    "price_90": 0.3,
+    "duration_91": 0.25,
+    "connected_91": 1,
+    "load_a_91": 155.4168,
+    "load_b_91": 88.8096,
+    "load_c_91": 111.012,
+    "available_91": 3.0722,
+    "price_91": 0.3,
+    "duration_92": 0.25,
+    "connected_92": 1,
+    "load_a_92": 151.59701666666666,
+    "load_b_92": 86.62686666666667,
+    "load_c_92": 108.28358333333334,
+    "available_92": 3.0722,
+    "price_92": 0.3,
+    "duration_93": 0.25,
+    "connected_93": 1,
+    "load_a_93": 147.58776666666665,
+    "load_b_93": 84.33586666666666,
+    "load_c_93": 105.41983333333333,
+    "available_93": 3.0722,
+    "price_93": 0.3,
+    "duration_94": 0.25,
+    "connected_94": 1,
+    "load_a_94": 143.57851666666664,
+    "load_b_94": 82.04486666666666,
+    "load_c_94": 102.55608333333333,
+    "available_94": 3.0722,
+    "price_94": 0.3,
+    "duration_95": 0.25,
+    "connected_95": 1,
+    "load_a_95": 139.5692666666667,
+    "load_b_95": 79.75386666666667,
+    "load_c_95": 99.69233333333334,
+    "available_95": 3.0722,
+    "price_95": 0.3,
+    "policy_optimized": 0
+  },
+  "initial_state": {
+    "soc": 0.6,
+    "normal_on": 1,
+    "important_on": 1,
+    "grid_connected": 1,
+    "storage_gfm": 0,
+    "accepted_steps": 0
+  },
+  "commands": [
+    "cmd_battery_kw",
+    "cmd_pv_kw",
+    "cmd_normal_on",
+    "cmd_important_on",
+    "cmd_grid_connected",
+    "cmd_storage_gfm",
+    "trace_plan_battery_kw"
+  ],
+  "decision_alias": "step_decision",
+  "max_attempts": 20,
+  "patches": [
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "band",
+      "value": 1000000000000.0,
+      "column_type": "float"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "rev_band",
+      "value": 1000000000000.0,
+      "column_type": "float"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "v_limit",
+      "value": 0.0,
+      "column_type": "float"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "max_tap_change",
+      "value": 0.0,
+      "column_type": "float"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "reversible",
+      "value": false,
+      "column_type": "bool"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "cogen",
+      "value": false,
+      "column_type": "bool"
+    }
+  ],
+  "bindings": [
+    {
+      "table": "load",
+      "element": "S102c",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S102c",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S103c",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S103c",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S104c",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S104c",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S106b",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_2"
+    },
+    {
+      "table": "load",
+      "element": "S106b",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_2"
+    },
+    {
+      "table": "load",
+      "element": "S107b",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_2"
+    },
+    {
+      "table": "load",
+      "element": "S107b",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_2"
+    },
+    {
+      "table": "load",
+      "element": "S109a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S109a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S111a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S111a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S112a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S112a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S113a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S113a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S114a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S114a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "line",
+      "element": "sw5",
+      "column": "open_from",
+      "column_type": "list_bool",
+      "expression": "1-cmd_grid_connected"
+    },
+    {
+      "table": "line",
+      "element": "l107",
+      "column": "open_from",
+      "column_type": "list_bool",
+      "expression": "1-cmd_normal_on"
+    },
+    {
+      "table": "line",
+      "element": "l104",
+      "column": "open_from",
+      "column_type": "list_bool",
+      "expression": "1-cmd_important_on"
+    },
+    {
+      "table": "ibr",
+      "element": "mypv",
+      "column": "p_avail",
+      "expression": "cmd_pv_kw*1000"
+    },
+    {
+      "table": "ibr",
+      "element": "mypv",
+      "column": "irradiance",
+      "expression": "cmd_pv_kw/800"
+    },
+    {
+      "table": "storage",
+      "element": "mystorage",
+      "column": "soc_initial",
+      "expression": "soc"
+    },
+    {
+      "table": "storage",
+      "element": "mystorage",
+      "column": "p_nom",
+      "when": "cmd_grid_connected==1",
+      "expression": "cmd_battery_kw*1000/3"
+    },
+    {
+      "table": "storage",
+      "element": "mystorage",
+      "column": "dispatch_mode",
+      "value": "EXTERNAL",
+      "when": "cmd_grid_connected==1"
+    },
+    {
+      "table": "storage",
+      "element": "mystorage",
+      "column": "dispatch_state",
+      "when": "cmd_grid_connected==1",
+      "text_cases": {
+        "-1": "CHARGING",
+        "0": "IDLING",
+        "1": "DISCHARGING"
+      },
+      "expression": "(cmd_battery_kw>0)-(cmd_battery_kw<0)"
+    }
+  ],
+  "reads": [
+    {
+      "name": "candidate_converged",
+      "table": "summary",
+      "filters": {},
+      "column": "converged",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "control_actions",
+      "table": "summary",
+      "filters": {},
+      "column": "control_actions",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "physical_iterations",
+      "table": "summary",
+      "filters": {},
+      "column": "iterations",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pcc_open_1",
+      "table": "line",
+      "filters": {
+        "name": [
+          "sw5"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 0
+    },
+    {
+      "name": "pcc_open_2",
+      "table": "line",
+      "filters": {
+        "name": [
+          "sw5"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 1
+    },
+    {
+      "name": "pcc_open_3",
+      "table": "line",
+      "filters": {
+        "name": [
+          "sw5"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 2
+    },
+    {
+      "name": "normal_open",
+      "table": "line",
+      "filters": {
+        "name": [
+          "l107"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 0
+    },
+    {
+      "name": "important_open",
+      "table": "line",
+      "filters": {
+        "name": [
+          "l104"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 0
+    },
+    {
+      "name": "candidate_storage_gfm",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "1"
+        ]
+      },
+      "column": "gfm",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pcc_a_w",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "1"
+        ]
+      },
+      "aggregate": "one",
+      "min_rows": 0,
+      "max_rows": 1,
+      "absent": 0.0
+    },
+    {
+      "name": "pcc_a_rows",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "1"
+        ]
+      },
+      "aggregate": "count",
+      "min_rows": 0,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_a_w",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "1"
+        ]
+      },
+      "column": "p",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_a_var",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "1"
+        ]
+      },
+      "column": "q",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pv_a_w",
+      "table": "ibr_state",
+      "filters": {
+        "ibr": [
+          "mypv"
+        ],
+        "phase": [
+          "1"
+        ]
+      },
+      "column": "p_output",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pcc_b_w",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "2"
+        ]
+      },
+      "aggregate": "one",
+      "min_rows": 0,
+      "max_rows": 1,
+      "absent": 0.0
+    },
+    {
+      "name": "pcc_b_rows",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "2"
+        ]
+      },
+      "aggregate": "count",
+      "min_rows": 0,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_b_w",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "2"
+        ]
+      },
+      "column": "p",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_b_var",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "2"
+        ]
+      },
+      "column": "q",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pv_b_w",
+      "table": "ibr_state",
+      "filters": {
+        "ibr": [
+          "mypv"
+        ],
+        "phase": [
+          "2"
+        ]
+      },
+      "column": "p_output",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pcc_c_w",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "3"
+        ]
+      },
+      "aggregate": "one",
+      "min_rows": 0,
+      "max_rows": 1,
+      "absent": 0.0
+    },
+    {
+      "name": "pcc_c_rows",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "3"
+        ]
+      },
+      "aggregate": "count",
+      "min_rows": 0,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_c_w",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "p",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_c_var",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "q",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pv_c_w",
+      "table": "ibr_state",
+      "filters": {
+        "ibr": [
+          "mypv"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "p_output",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "normal_served_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "109",
+          "111",
+          "112",
+          "113",
+          "114"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 5,
+      "max_rows": 5
+    },
+    {
+      "name": "important_served_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "106",
+          "107"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 2,
+      "max_rows": 2
+    },
+    {
+      "name": "critical_served_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "102",
+          "103",
+          "104"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 3,
+      "max_rows": 3
+    },
+    {
+      "name": "critical_102_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "102"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_102_v",
+      "table": "bus_phase",
+      "filters": {
+        "bus": [
+          "102"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "v_mag",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_103_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "103"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_103_v",
+      "table": "bus_phase",
+      "filters": {
+        "bus": [
+          "103"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "v_mag",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_104_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "104"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_104_v",
+      "table": "bus_phase",
+      "filters": {
+        "bus": [
+          "104"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "v_mag",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "min_v_pu",
+      "table": "bus_phase",
+      "column": "v_pu",
+      "filters": {
+        "bus": [
+          "197",
+          "101",
+          "102",
+          "103",
+          "104",
+          "105",
+          "106",
+          "107",
+          "108",
+          "109",
+          "110",
+          "111",
+          "112",
+          "113",
+          "114",
+          "300",
+          "stobus",
+          "pvbus"
+        ],
+        "phase": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "aggregate": "min",
+      "min_rows": 1,
+      "where_expression": "v_mag>0.000001"
+    },
+    {
+      "name": "max_v_pu",
+      "table": "bus_phase",
+      "column": "v_pu",
+      "filters": {
+        "bus": [
+          "197",
+          "101",
+          "102",
+          "103",
+          "104",
+          "105",
+          "106",
+          "107",
+          "108",
+          "109",
+          "110",
+          "111",
+          "112",
+          "113",
+          "114",
+          "300",
+          "stobus",
+          "pvbus"
+        ],
+        "phase": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "aggregate": "max",
+      "min_rows": 1,
+      "where_expression": "v_mag>0.000001"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "price",
+      "expression": "tariff"
+    },
+    {
+      "name": "normal_kw",
+      "expression": "140*load_factor*phase_factor_1"
+    },
+    {
+      "name": "important_kw",
+      "expression": "80*load_factor*phase_factor_2"
+    },
+    {
+      "name": "critical_kw",
+      "expression": "100*load_factor*phase_factor_3"
+    },
+    {
+      "name": "load_a_kw",
+      "expression": "normal_kw*normal_on"
+    },
+    {
+      "name": "load_b_kw",
+      "expression": "important_kw*important_on"
+    },
+    {
+      "name": "load_c_kw",
+      "expression": "critical_kw"
+    }
+  ],
+  "physical_expressions": [
+    {
+      "name": "candidate_grid_connected",
+      "expression": "pcc_open_1==0 && pcc_open_2==0 && pcc_open_3==0"
+    },
+    {
+      "name": "candidate_normal_on",
+      "expression": "1-normal_open"
+    },
+    {
+      "name": "candidate_important_on",
+      "expression": "1-important_open"
+    },
+    {
+      "name": "pcc_a_kw",
+      "expression": "pcc_a_w/1000"
+    },
+    {
+      "name": "battery_a_kw",
+      "expression": "battery_a_w/1000"
+    },
+    {
+      "name": "battery_a_kvar",
+      "expression": "battery_a_var/1000"
+    },
+    {
+      "name": "pv_a_kw",
+      "expression": "pv_a_w/1000"
+    },
+    {
+      "name": "pcc_b_kw",
+      "expression": "pcc_b_w/1000"
+    },
+    {
+      "name": "battery_b_kw",
+      "expression": "battery_b_w/1000"
+    },
+    {
+      "name": "battery_b_kvar",
+      "expression": "battery_b_var/1000"
+    },
+    {
+      "name": "pv_b_kw",
+      "expression": "pv_b_w/1000"
+    },
+    {
+      "name": "pcc_c_kw",
+      "expression": "pcc_c_w/1000"
+    },
+    {
+      "name": "battery_c_kw",
+      "expression": "battery_c_w/1000"
+    },
+    {
+      "name": "battery_c_kvar",
+      "expression": "battery_c_var/1000"
+    },
+    {
+      "name": "pv_c_kw",
+      "expression": "pv_c_w/1000"
+    },
+    {
+      "name": "actual_battery_kw",
+      "expression": "battery_a_kw+battery_b_kw+battery_c_kw"
+    },
+    {
+      "name": "actual_pv_kw",
+      "expression": "pv_a_kw+pv_b_kw+pv_c_kw"
+    },
+    {
+      "name": "critical_energized_count",
+      "expression": "(critical_102_w>0.000001 && critical_102_v>1)+(critical_103_w>0.000001 && critical_103_v>1)+(critical_104_w>0.000001 && critical_104_v>1)"
+    },
+    {
+      "name": "normal_served_kw",
+      "expression": "normal_served_w/1000"
+    },
+    {
+      "name": "important_served_kw",
+      "expression": "important_served_w/1000"
+    },
+    {
+      "name": "critical_served_kw",
+      "expression": "critical_served_w/1000"
+    },
+    {
+      "name": "served_load_kw",
+      "expression": "normal_served_kw+important_served_kw+critical_served_kw"
+    },
+    {
+      "name": "normal_requested_kw",
+      "expression": "140*load_factor*phase_factor_1"
+    },
+    {
+      "name": "important_requested_kw",
+      "expression": "80*load_factor*phase_factor_2"
+    },
+    {
+      "name": "critical_requested_kw",
+      "expression": "100*load_factor*phase_factor_3"
+    },
+    {
+      "name": "requested_load_kw",
+      "expression": "normal_requested_kw+important_requested_kw+critical_requested_kw"
+    },
+    {
+      "name": "loss_kw",
+      "expression": "pcc_a_kw+pcc_b_kw+pcc_c_kw+actual_battery_kw+actual_pv_kw-served_load_kw"
+    }
+  ],
+  "candidate_expressions": [
+    {
+      "name": "candidate_command_battery_kw",
+      "expression": "cmd_battery_kw"
+    },
+    {
+      "name": "candidate_command_pv_kw",
+      "expression": "cmd_pv_kw"
+    },
+    {
+      "name": "candidate_soc",
+      "expression": "soc-(max(actual_battery_kw+idle_kw,0)/eta_discharge+min(actual_battery_kw+idle_kw,0)*eta_charge)*dt_s/3600/energy_capacity"
+    }
+  ],
+  "state_updates": [
+    {
+      "name": "soc",
+      "expression": "candidate_soc"
+    },
+    {
+      "name": "normal_on",
+      "expression": "candidate_normal_on"
+    },
+    {
+      "name": "important_on",
+      "expression": "candidate_important_on"
+    },
+    {
+      "name": "grid_connected",
+      "expression": "candidate_grid_connected"
+    },
+    {
+      "name": "storage_gfm",
+      "expression": "candidate_storage_gfm"
+    },
+    {
+      "name": "accepted_steps",
+      "expression": "accepted_steps+1"
+    }
+  ],
+  "candidate_guards": [
+    "dt_s==60 && time_s==minute*60 && minute==accepted_steps",
+    "load_factor>=0 && phase_factor_1>=0 && phase_factor_2>=0 && phase_factor_3>=0",
+    "pv_available_kw>=0 && pv_available_kw<=800 && tariff>=0",
+    "soc>=0 && soc<=1",
+    "candidate_converged==1",
+    "control_actions==0",
+    "candidate_grid_connected==cmd_grid_connected",
+    "candidate_storage_gfm==cmd_storage_gfm",
+    "candidate_normal_on==cmd_normal_on",
+    "candidate_important_on==cmd_important_on",
+    "critical_energized_count==3",
+    "candidate_soc>=soc_min-0.0000001 && candidate_soc<=soc_max+0.0000001",
+    "cmd_storage_gfm!=cmd_grid_connected",
+    "cmd_grid_connected==0 || (pcc_a_rows==1 && pcc_a_kw>=-0.000001)",
+    "cmd_grid_connected==0 || (pcc_b_rows==1 && pcc_b_kw>=-0.000001)",
+    "cmd_grid_connected==0 || (pcc_c_rows==1 && pcc_c_kw>=-0.000001)",
+    "cmd_grid_connected==1 || abs(pcc_a_kw)<=0.0000001",
+    "cmd_grid_connected==1 || abs(pcc_b_kw)<=0.0000001",
+    "cmd_grid_connected==1 || abs(pcc_c_kw)<=0.0000001",
+    "sqrt(battery_a_kw^2+battery_a_kvar^2)<=battery_phase_rating_kva+0.001",
+    "sqrt(battery_b_kw^2+battery_b_kvar^2)<=battery_phase_rating_kva+0.001",
+    "sqrt(battery_c_kw^2+battery_c_kvar^2)<=battery_phase_rating_kva+0.001"
+  ],
+  "final_guards": [
+    "accepted_steps==1440",
+    "soc>=soc_terminal-0.00001"
+  ],
+  "initialization_guards": [],
+  "voltage_bases": {
+    "1": 2401.7771198288433,
+    "10": 2401.7771198288433,
+    "100": 2401.7771198288433,
+    "101": 2401.7771198288433,
+    "102": 2401.7771198288433,
+    "103": 2401.7771198288433,
+    "104": 2401.7771198288433,
+    "105": 2401.7771198288433,
+    "106": 2401.7771198288433,
+    "107": 2401.7771198288433,
+    "108": 2401.7771198288433,
+    "109": 2401.7771198288433,
+    "11": 2401.7771198288433,
+    "110": 2401.7771198288433,
+    "111": 2401.7771198288433,
+    "112": 2401.7771198288433,
+    "113": 2401.7771198288433,
+    "114": 2401.7771198288433,
+    "12": 2401.7771198288433,
+    "13": 2401.7771198288433,
+    "135": 2401.7771198288433,
+    "14": 2401.7771198288433,
+    "149": 2401.7771198288433,
+    "15": 2401.7771198288433,
+    "150": 2401.7771198288433,
+    "150r": 2401.7771198288433,
+    "151": 2401.7771198288433,
+    "152": 2401.7771198288433,
+    "16": 2401.7771198288433,
+    "160": 2401.7771198288433,
+    "160r": 2401.7771198288433,
+    "17": 2401.7771198288433,
+    "18": 2401.7771198288433,
+    "19": 2401.7771198288433,
+    "197": 2401.7771198288433,
+    "2": 2401.7771198288433,
+    "20": 2401.7771198288433,
+    "21": 2401.7771198288433,
+    "22": 2401.7771198288433,
+    "23": 2401.7771198288433,
+    "24": 2401.7771198288433,
+    "25": 2401.7771198288433,
+    "250": 2401.7771198288433,
+    "25r": 2401.7771198288433,
+    "26": 2401.7771198288433,
+    "27": 2401.7771198288433,
+    "28": 2401.7771198288433,
+    "29": 2401.7771198288433,
+    "3": 2401.7771198288433,
+    "30": 2401.7771198288433,
+    "300": 2401.7771198288433,
+    "300_open": 2401.7771198288433,
+    "31": 2401.7771198288433,
+    "32": 2401.7771198288433,
+    "33": 2401.7771198288433,
+    "34": 2401.7771198288433,
+    "35": 2401.7771198288433,
+    "36": 2401.7771198288433,
+    "37": 2401.7771198288433,
+    "38": 2401.7771198288433,
+    "39": 2401.7771198288433,
+    "4": 2401.7771198288433,
+    "40": 2401.7771198288433,
+    "41": 2401.7771198288433,
+    "42": 2401.7771198288433,
+    "43": 2401.7771198288433,
+    "44": 2401.7771198288433,
+    "45": 2401.7771198288433,
+    "450": 2401.7771198288433,
+    "46": 2401.7771198288433,
+    "47": 2401.7771198288433,
+    "48": 2401.7771198288433,
+    "49": 2401.7771198288433,
+    "5": 2401.7771198288433,
+    "50": 2401.7771198288433,
+    "51": 2401.7771198288433,
+    "52": 2401.7771198288433,
+    "53": 2401.7771198288433,
+    "54": 2401.7771198288433,
+    "55": 2401.7771198288433,
+    "56": 2401.7771198288433,
+    "57": 2401.7771198288433,
+    "58": 2401.7771198288433,
+    "59": 2401.7771198288433,
+    "6": 2401.7771198288433,
+    "60": 2401.7771198288433,
+    "61": 2401.7771198288433,
+    "610": 277.1281292110204,
+    "61s": 2401.7771198288433,
+    "62": 2401.7771198288433,
+    "63": 2401.7771198288433,
+    "64": 2401.7771198288433,
+    "65": 2401.7771198288433,
+    "66": 2401.7771198288433,
+    "67": 2401.7771198288433,
+    "68": 2401.7771198288433,
+    "69": 2401.7771198288433,
+    "7": 2401.7771198288433,
+    "70": 2401.7771198288433,
+    "71": 2401.7771198288433,
+    "72": 2401.7771198288433,
+    "73": 2401.7771198288433,
+    "74": 2401.7771198288433,
+    "75": 2401.7771198288433,
+    "76": 2401.7771198288433,
+    "77": 2401.7771198288433,
+    "78": 2401.7771198288433,
+    "79": 2401.7771198288433,
+    "8": 2401.7771198288433,
+    "80": 2401.7771198288433,
+    "81": 2401.7771198288433,
+    "82": 2401.7771198288433,
+    "83": 2401.7771198288433,
+    "84": 2401.7771198288433,
+    "85": 2401.7771198288433,
+    "86": 2401.7771198288433,
+    "87": 2401.7771198288433,
+    "88": 2401.7771198288433,
+    "89": 2401.7771198288433,
+    "9": 2401.7771198288433,
+    "90": 2401.7771198288433,
+    "91": 2401.7771198288433,
+    "92": 2401.7771198288433,
+    "93": 2401.7771198288433,
+    "94": 2401.7771198288433,
+    "94_open": 2401.7771198288433,
+    "95": 2401.7771198288433,
+    "96": 2401.7771198288433,
+    "97": 2401.7771198288433,
+    "98": 2401.7771198288433,
+    "99": 2401.7771198288433,
+    "9r": 2401.7771198288433,
+    "stobus": 277.1281292110204,
+    "pvbus": 277.1281292110204
+  },
+  "para": {
+    "line_model": "exact",
+    "algorithm": "newton",
+    "tol": 1e-08,
+    "max_iter": 100,
+    "max_control_iter": 100
+  },
+  "expected_initialization_solvers": 0
+}

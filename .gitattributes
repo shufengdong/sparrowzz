@@ -8,3 +8,5 @@ dss/rssbundle/EPRITestCircuits/ckt24/Run_Ckt24.rssbundle/dss/EPRITestCircuits/ck
 dss/strategies/decc_admm_aoe/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 dss/strategies/ieee123_restoration_aoe/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 dss/strategies/ieee33_stochastic_aoe/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+dss/strategies/ieee123_microgrid_aoe/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+dss/strategies/ieee13_pv_voltage_control/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
