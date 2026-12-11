@@ -4,10 +4,12 @@ import hashlib
 import json
 from pathlib import Path
 import shutil
+import tempfile
 
 ROOT = Path(__file__).resolve().parent
 REL = ROOT.relative_to(Path(__file__).resolve().parents[4])
 NATIVE = ROOT / 'native'
+DSS = ROOT.parents[1]
 
 
 def write_csv(path, rows, columns):
@@ -118,17 +120,33 @@ def generate():
     print('已生成原始场景、物理绑定和原生阶段图；没有执行训练或物理。')
 
 
+def source_path(name):
+    """快照键保持稳定；共享离线生成器和验收支持源显式列入身份。"""
+    shared = {'shared_sources/aoe_build.py':DSS/'tools/aoe_build.py',
+              'shared_sources/paper_support.py':DSS/'strategies/paper_reproductions/common.py'}
+    return shared[name] if name in shared else ROOT/name
+
+
 def freeze_native_inputs():
     """只冻结现有源和原始输入，不重新生成数据或执行求解。"""
     frozen = sorted((ROOT/'inputs').glob('*.json')) + sorted((ROOT/'aoes').glob('*')) + [ROOT/'model/Master.dss']
     frozen += [NATIVE/name for name in ['main.rss','development.rss','development.csv','validation.csv','bindings.csv','network.dss','static_projection.json']]
     frozen += sorted(ROOT.glob('*.py'))
-    hashes={str(path.relative_to(ROOT)):hashlib.sha256(path.read_bytes()).hexdigest() for path in frozen if path.is_file()}
-    snapshot=NATIVE/'input_snapshot'
-    for name in hashes:
-        target=snapshot/name
-        target.parent.mkdir(parents=True,exist_ok=True)
-        shutil.copyfile(ROOT/name,target)
+    sources = {str(path.relative_to(ROOT)):path for path in frozen if path.is_file()}
+    for name in ['shared_sources/aoe_build.py','shared_sources/paper_support.py']:
+        sources[name] = source_path(name)
+    hashes = {name:hashlib.sha256(path.read_bytes()).hexdigest() for name,path in sources.items()}
+    snapshot = NATIVE/'input_snapshot'
+    # 在空目录构建当前快照，避免已移除的历史宿主或测试残留。
+    with tempfile.TemporaryDirectory(prefix='input_snapshot_',dir=NATIVE) as directory:
+        temporary = Path(directory)/'snapshot'
+        temporary.mkdir()
+        for name,path in sources.items():
+            target = temporary/name
+            target.parent.mkdir(parents=True,exist_ok=True)
+            shutil.copyfile(path,target)
+        if snapshot.exists(): shutil.rmtree(snapshot)
+        shutil.move(str(temporary),snapshot)
     (NATIVE/'input_manifest.json').write_text(json.dumps({'input_hashes':hashes,'purpose':'离线生成身份；不包含运行结果或可执行文件身份'},ensure_ascii=False,indent=2)+'\n')
     return json.loads((NATIVE/'input_manifest.json').read_text())
 

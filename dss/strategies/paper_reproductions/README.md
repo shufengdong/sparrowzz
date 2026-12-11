@@ -20,7 +20,9 @@
 | DECC | 并网28步、离网19步；调度目标与集中式相差0.313%、0.033%；离网合计功率残差0.092kW |
 | IEEE33 | 1500个共同实际扰动，随机协调平均综合成本降低6.47%，综合再调度及偏差费用降低52.25% |
 
-本地[原生迁移验收总表](results/native-migration-verification.json)索引当前正式结果；[原始总表](results/verification.json)和[自主控制总表](results/aoe-autonomy-verification.json)保留历史索引。[全目录说明](../README.md)列出验证范围。IEEE33没有复现每个微网利润均增加，且MT移动费用单项上升；DECC比较的是同一近似数学问题的调度目标。详细边界见各案例说明。
+清理前的本地[原生迁移验收总表](results/native-migration-verification.json)索引当前正式结果；[原始总表](results/verification.json)和[自主控制总表](results/aoe-autonomy-verification.json)保留历史索引。[全目录说明](../README.md)列出验证范围。IEEE33没有复现每个微网利润均增加，且MT移动费用单项上升；DECC比较的是同一近似数学问题的调度目标。详细边界见各案例说明。
+
+当前源码整理与新构建的三例完整正式验收见 [入口整理验收](entrypoint-cleanup-verification.md)，包含二进制身份、生成字节证明与原生负例结果。
 
 ## 运行
 
@@ -38,17 +40,17 @@ python3 sparrowzz/dss/strategies/paper_reproductions/run_all.py \
 
 输出目录必须为空或不存在。批量工具只启动每例的一次CLI，再单独验收；不安排业务步骤。薄启动器执行前保存输入/源码/实际二进制身份，随后一次CLI交付真实调度、AOE审计、全部物理端口回读与原生结果。正式验收拒绝缺少运行前身份；裸CLI仍可直接执行RSS，未追踪数据须显式以探测方式验收。已有静态输入与CSV可直接运行，修改输入时才重新离线生成。结果及运行副本不提交Git。
 
-历史薄入口兼容合同检查（不作为当前案例运行器）；仅检查历史协议时另行构建薄入口：
+## 离线生成与回归
+
+公共离线构造工具为 [aoe_build.py](../../tools/aoe_build.py)：统一提供单求解模型写出、局部变量命名空间、阶段展开和失败分支构造。它只生成 AOE CSV 与点表，不执行扫描、求解、控制或物理。DECC 的 `generate.py`、IEEE33 的 `build_models.py` / `build_workflows.py` 和恢复案例的 `scripts/build.py` 使用同一工具。各例原生验收仍保留原始数学与安全门槛。
+
+`common.py` 只提供独立 OpenDSS 验收与 SHA 身份辅助。旧 Python 桥接客户端、旧宿主与专属测试已从当前源删除，可从 Git 历史和历史结果冻结副本追溯；当前回归不再要求构建 JSON 行协议薄入口。公共离线合同可运行：
 
 ```bash
-cargo +1.99.0 build -p eig-aoe --release --no-default-features \
-  --features mumps-static,suitesparse-static,ipopt_quiet --example paper_aoe_bridge \
-  --target-dir target/psa-full-regression-cache-20261204
-```
-
-```bash
-python3 -m unittest discover \
+python3 -B -m unittest discover \
   -s sparrowzz/dss/strategies/paper_reproductions -p 'test_*.py' -v
 ```
 
-`workflow.py`是离线事件图生成器；通用扫描与请求事务已下沉至eig-aoe公共库，由tensoreval直接调用，旧JSON薄入口仅用于历史兼容。`workflow.trace`保存完整扫描、动作、命令及失败身份，失败请求不交付旧命令。NLP审计报告局部最优，不据此宣称非凸问题全局最优。
+通用扫描与请求事务由 eig-aoe 公共库执行，tensoreval 直接调用。`workflow.trace` 保存扫描、动作、命令与失败身份；失败请求不交付旧命令。NLP 审计报告局部最优，不据此宣称非凸问题全局最优。公共 Rust 模型/CSV 导出 API 目前没有等价的业务阶段构造器；此次归位保留必要的离线构造逻辑，没有增加另一套运行调度器。
+
+本轮清理在临时目录从冻结输入重新生成三例，共 58 份 AOE CSV / points 文件；迁移前、迁移后与受控原文件逐字一致，逐文件 SHA 见 [再生成核验记录](aoe-build-regeneration-check.json)。历史正式结果对应旧源码身份；清理后的源与共享工具使用新运行目录和新身份清单，不能通过改写历史哈希声称重跑通过。

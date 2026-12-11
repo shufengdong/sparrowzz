@@ -1,13 +1,16 @@
 """生成逐母线恢复 MILP；求解由真实 AOE 执行。"""
 import json
 from pathlib import Path
+import sys
 from network import ROOT, scenario, topology, topology_commands
+
+sys.path.insert(0, str(ROOT.parents[1]))
+from tools.aoe_build import write_milp
 
 def expression(terms):
     return '+'.join(f'({coefficient:.15f})*{variable}' for coefficient,variable in terms) or '0'
 
 def build(mode):
-    from common import write_milp
     s=scenario(); groups,edges,components=topology(s,mode)
     live=set().union(*(set(c['buses']) for c in components))
     variables=[]; bounds=[]; constraints=[]

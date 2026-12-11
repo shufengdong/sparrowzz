@@ -7,8 +7,8 @@ from pathlib import Path
 
 csv.field_size_limit(2_000_000)
 ROOT = Path(__file__).resolve().parent
-sys.path.insert(0, str(ROOT.parent/'paper_reproductions'))
-from common import write_nlp as common_write_nlp, write_solver
+sys.path.insert(0, str(ROOT.parents[1]))
+from tools.aoe_build import Workflow, write_nlp as common_write_nlp, write_solver
 
 
 def write_nlp(path, variables, objective, constraints, bounds, outputs=None, model_id=82001):
@@ -115,7 +115,6 @@ def build(cfg, output):
 
 def build_workflow(cfg, output):
     """将原求解器作为独立局部命名空间展开，全部阶段和停止分支由CSV执行。"""
-    from workflow import Workflow
     w = Workflow(model_id=82040, name='DECC自主集中及分布式调度')
     reset = {}
     def state(name, value=0):

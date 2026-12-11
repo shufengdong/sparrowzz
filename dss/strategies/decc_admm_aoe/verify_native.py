@@ -52,9 +52,16 @@ def check_identity(path):
         require(sha(path/'aoes'/name)==value and sha(ROOT/'aoes'/name)==value,f'冻结原AOE身份不符：{name}')
     for name,value in identity['native'].items():
         require(sha(path/'model'/name)==value and sha(ROOT/'native'/name)==value,f'运行原生适配身份不符：{name}')
+    shared = {'aoe_build.py':ROOT.parents[1]/'tools/aoe_build.py',
+              'paper_support.py':ROOT.parent/'paper_reproductions/common.py'}
+    seen = set()
     for line in (path/'code.sha256').read_text().splitlines():
         value,name = line.split('  ',1)
-        require(sha(path/name)==value and sha(ROOT/Path(name).name)==value,f'运行/验收代码身份不符：{name}')
+        basename = Path(name).name
+        source = shared.get(basename,ROOT/basename)
+        seen.add(basename)
+        require(sha(path/name)==value and sha(source)==value,f'运行/验收代码身份不符：{name}')
+    require(set(shared).issubset(seen),'缺少共享离线生成与验收支持源身份')
     value,name = (path/'tensoreval.sha256').read_text().strip().split('  ',1)
     require(sha(Path(name))==value,'原生可执行文件已改变')
     lock = json.loads((path/'validation-lock.json').read_text())

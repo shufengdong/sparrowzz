@@ -1,6 +1,6 @@
 """把冻结的分主体模型组合为 AOE 自主训练及实际回放阶段图。"""
 from build_models import BASE, C, ROOT, TRAIN
-from workflow import Workflow
+from tools.aoe_build import Workflow
 
 STRATEGIES = {'deterministic':0, 'stochastic':1, 'centralized':2}
 

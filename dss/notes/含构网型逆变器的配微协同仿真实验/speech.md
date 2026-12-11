@@ -1,3 +1,5 @@
+> 2026-12-11入口更新：当前完整日已统一为策略目录 `native/main.rss`，由同一 tensoreval 完成双AOE及物理反馈；当前教学快照正式入口为 `dss/examples/microgrid_snapshots/`，从 eig-rs 根目录运行。讲稿下述原v3数值、教学复跑和对照实验保留原历史身份，未因入口整理而登记为本轮重跑；PPTX未重新生成，旧页面截图/命令应以本讲稿及当前案例README为准。
+
 # 含构网型逆变器的配微协同仿真实验：逐页讲稿
 
 ## Slide 1: 含构网型逆变器的配微协同仿真实验
@@ -68,9 +70,9 @@ IEEE123是标准馈线的名称。来源还包括调压器辅助点和独立端�
 
 ZJUDSS是系统，tensoreval是包含AOE运行引擎的计算工具。RSS是我们创造的脚本语言，AOE是控制策略的结构化表达。软件组织关系和表达概念分别介绍。
 
-本课快照实验使用tensoreval和RSS；第三版完整日案例当前通过示例程序调用公开AOE快照事务驱动及同一运行引擎。我们分别给出实跑入口，读者先学会快照，再复现完整日；不把两个入口混称为已经统一的CLI。
+本课快照与当前完整日均由tensoreval执行RSS。完整日入口为策略目录native/main.rss，经ds_aoe_snapshot运行原双AOE、物理反馈和唯一能量提交；专用Rust示例保留为独立历史参考。
 
-教学展开：面向用户的整体：ZJUDSS是系统，组织工具、界面、AI Agent，以及模型、实验和结果管理。系统内的工具：tensoreval承担计算执行，可由系统调用，也可以通过CLI独立进行本课实验。教学使用方式：先通过CLI固定输入、命令和输出，再理解这些材料怎样在系统中被组织与分析。解析执行RSS：tensoreval接收RSS脚本，按照脚本描述执行数据处理和计算任务。包含AOE运行引擎：AOE运行引擎位于tensoreval工具中，按AOE结构化表达执行控制策略。本课真实入口：快照用tensoreval＋RSS；完整日用示例程序调用公开AOE事务驱动，命令见实验章。
+教学展开：面向用户的整体：ZJUDSS是系统，组织工具、界面、AI Agent，以及模型、实验和结果管理。系统内的工具：tensoreval承担计算执行，可由系统调用，也可以通过CLI独立进行本课实验。教学使用方式：先通过CLI固定输入、命令和输出，再理解这些材料怎样在系统中被组织与分析。解析执行RSS：tensoreval接收RSS脚本，按照脚本描述执行数据处理和计算任务。包含AOE运行引擎：AOE运行引擎位于tensoreval工具中，按AOE结构化表达执行控制策略。本课当前入口：快照用正式examples/microgrid_snapshots下RSS，完整日用策略目录native/main.rss；均由tensoreval执行。
 
 关系：ZJUDSS系统包含tensoreval工具；tensoreval包含AOE运行引擎。概念定义见前页。
 
@@ -412,19 +414,19 @@ Propose阶段由当前活跃模型发布六个物理命令：光储功率、普�
 
 第一次做实验，先区分工具与案例。tensoreval从本页官网入口选择对应操作系统和架构的版本，按下载页面说明保存或解压。它是包含AOE运行引擎的工具，完整ZJUDSS系统还包含界面及实验管理。
 
-案例从所示GitHub目录或项目提供的实验资料取得，保留source、templates、aoes、points.json和scenarios的完整结构。本课不附额外工具版本包。下面统一用Linux或WSL终端演示；完整日当前另用公开事务驱动的示例入口，需要按附录从工程构建，不能仅凭下载tensoreval就假定该示例已经存在。
+案例从所示GitHub目录或项目提供的实验资料取得，保留source、templates、aoes、points.json和scenarios的完整结构。本课不附额外工具版本包。下面统一用Linux或WSL终端演示；当前完整日要求tensoreval包含ds_aoe_snapshot及AOE、原生电气和数值后端能力；按当前案例README核对版本与构建，不再要求专用示例可执行文件。
 
-教学展开：官网下载：访问项目CLI参考给出的官网下载入口，选择实际操作系统、CPU架构和所需能力。下载后放哪里：按官网说明保存或解压，例如~/zjudss-tools；保留随下载提供的文件与目录。本课命令环境：后续以Linux/WSL终端演示；Windows原生使用对应程序及PowerShell路径语法。完整案例输入：source、templates、aoes、points.json和scenarios一起取得，不能只下载单个CSV。快照教学脚本：报告中的experiments/tensoreval-snapshot及assets/case-v3共同构成快照输入。完整日运行入口：当前完整日使用工程示例，构建方法见附录B；官网工具与示例入口分别准备。
+教学展开：官网下载：访问项目CLI参考给出的官网下载入口，选择实际操作系统、CPU架构和所需能力。下载后放哪里：按官网说明保存或解压，例如~/zjudss-tools；保留随下载提供的文件与目录。本课命令环境：后续以Linux/WSL终端演示；Windows原生使用对应程序及PowerShell路径语法。完整案例输入：source、templates、aoes、points.json和scenarios一起取得，不能只下载单个CSV。快照教学脚本：报告中的experiments/tensoreval-snapshot及assets/case-v3共同构成快照输入。完整日运行入口：策略目录native/main.rss；native/run.sh冻结输入与身份后启动一次tensoreval。
 
-准备清单：对应平台的工具、完整案例输入、快照脚本，以及完整日示例所需工程。
+准备清单：包含所需功能的tensoreval、受控教学快照闭包、完整策略案例输入及新的结果目录。
 
 ## Slide 47: 下载后怎样启动：路径与环境检查
 
 下载之后先不急着运行案例。打开终端，进入实际解压目录；Linux下必要时给程序执行权限，然后使用当前目录的./tensoreval --help确认能够启动。Windows对应版本在PowerShell中使用.\tensoreval.exe --help，命令语法与平台文件必须匹配。
 
-本课用TV_BIN保存工具的绝对路径，后面即使切换到报告目录也能调用它。无需为了第一次实验先配置全局PATH。无法启动时先检查路径、架构、执行权限和官网依赖说明；能够打印帮助只证明启动成功，还要用下一页的快照确认所需计算能力。
+本课用TV_BIN保存工具的绝对路径，后面即使切换工作目录也能调用它。无需为了第一次实验先配置全局PATH。无法启动时先检查路径、架构、执行权限和官网依赖说明；能够打印帮助只证明启动成功，还要用下一页的快照确认所需计算能力。
 
-教学展开：找到实际文件：把目录替换成自己的保存位置；Linux当前目录程序前写./，路径有空格时用引号。先执行帮助：--help应打印用法和参数。找不到文件时先检查目录，不先调整电气参数。保存工具路径：TV_BIN为绝对路径，后续以"$TV_BIN"调用，避免切换工作目录后找错程序。平台与执行权限：Exec format error检查系统/架构；Permission denied检查执行权限及文件所在位置。原生运行依赖：动态库缺失按官网下载说明准备；Newton需要所选版本实际包含相应稀疏后端。进入首个实验：帮助成功后进入报告目录，先跑快照；缺失功能与求解不收敛分别定位。
+教学展开：找到实际文件：把目录替换成自己的保存位置；Linux当前目录程序前写./，路径有空格时用引号。先执行帮助：--help应打印用法和参数。找不到文件时先检查目录，不先调整电气参数。保存工具路径：TV_BIN为绝对路径，后续以"$TV_BIN"调用，避免切换工作目录后找错程序。平台与执行权限：Exec format error检查系统/架构；Permission denied检查执行权限及文件所在位置。原生运行依赖：动态库缺失按官网下载说明准备；Newton需要所选版本实际包含相应稀疏后端。进入首个实验：帮助成功后进入eig-rs工作区根目录，按正式教学README先跑快照；缺失功能与求解不收敛分别定位。
 
 自检：能否不依赖PATH，从任何工作目录使用已保存的工具绝对路径启动？
 
@@ -432,39 +434,39 @@ Propose阶段由当前活跃模型发布六个物理命令：光储功率、普�
 
 RSS是我们创造的脚本语言。本页展示教学脚本的计算声明，实际首跑可以直接使用已提供的gfl.rss，不需要逐行手工重写。
 
-result选择三结果时，左边按顺序解构为voltage、gfm、summary；完整gfl.rss选择六结果。tensoreval解析执行脚本，参数显式配置newton与exact。输入路径相对报告工作目录，运行时必须能找到assets/case-v3/teaching-gfl.dss。
+result选择三结果时，左边按顺序解构为voltage、gfm、summary；完整gfl.rss选择六结果。tensoreval解析执行脚本，参数显式配置newton与exact。当前正式输入路径相对eig-rs工作区根目录，DSS位于sparrowzz/dss/examples/microgrid_snapshots/assets/。原课件截图中的报告路径仅解释旧教学副本。
 
-教学展开：语言与参数声明：RSS是我们创造的脚本语言；本段以df和alias声明para，显式配置newton和exact。选择三个结果：这里请求bus_phase、gfm_state、summary，多结果解构顺序与请求顺序一致。模型导入：ds_dss_execution_plan读取并执行指定DSS；路径相对当前报告目录。结果数量：本页最小RSS输出三张表；下一页六结果脚本额外包括branch、PV和storage。构网状态：并网快照gfm_state为0行，离网为3行；零行本身不代表所有计算失败。错误示例：无效结果名实跑返回非零且不发布成功结果；先区分输入请求错误与电气不可行。
+教学展开：语言与参数声明：RSS是我们创造的脚本语言；本段以df和alias声明para，显式配置newton和exact。选择三个结果：这里请求bus_phase、gfm_state、summary，多结果解构顺序与请求顺序一致。模型导入：ds_dss_execution_plan读取并执行指定DSS；当前正式路径相对eig-rs工作区根目录。结果数量：本页最小RSS输出三张表；下一页六结果脚本额外包括branch、PV和storage。构网状态：并网快照gfm_state为0行，离网为3行；零行本身不代表所有计算失败。错误示例：无效结果名实跑返回非零且不发布成功结果；先区分输入请求错误与电气不可行。
 
 练习：只增加branch_flow输出，需要同时修改结果请求和哪一处多结果解构？
 
 ## Slide 49: 首个快照：运行、保存、导出CSV
 
-先进入报告目录，确认能看到assets和experiments，然后执行左边命令。结果目录是相对于当前报告目录的results/snapshot-gfl，里面应有六张Parquet表。
+当前操作从eig-rs根目录执行tensoreval --df sparrowzz/dss/examples/microgrid_snapshots/gfl.rss --result-dir /tmp/snapshot-gfl --output-format parquet。该目录应有六张Parquet表；原页面相对报告目录的命令保留历史身份。
 
-若要一步得到两套快照、标量CSV与独立检查，执行下方run_snapshots脚本；它使用前页导出的TV_BIN。并网和离网电压表各284行，GFM状态分别0行和3行。再次运行请换一个尚不存在的目录，不覆盖已保存结果。
+当前可分别运行gfl.rss与gfm.rss，再用read-results.rss通过--input注入真实Parquet表导出标量CSV，完整命令见正式教学README。原run_snapshots是报告本地工具，不要求干净检出具备它。原教学并/离网电压表各284行，GFM状态分别0行和3行；本轮实际运行证据另列统一入口清单。
 
-教学展开：工具位置：使用前页TV_BIN中的绝对路径；它不随当前工作目录改变。输入位置：从报告目录定位experiments中的RSS和assets/case-v3中的DSS及全部依赖。输出位置：results/snapshot-gfl由--result-dir明确指定；每次执行使用新的结果目录。六张结果表：voltage、branch、pv、storage、gfm、summary均以Parquet保存，文件名可直接核对。可阅读CSV：一键脚本同时生成gfl-readable与gfm-readable，内有pcc、volts、forming、status的CSV。成功判据：先看退出状态和收敛，再核对284行电压及并/离网构网状态，不能只看到文件就算通过。
+教学展开：工具位置：使用前页TV_BIN中的绝对路径；它不随当前工作目录改变。输入位置：从eig-rs根目录定位dss/examples/microgrid_snapshots中的RSS、DSS及全部依赖。输出位置：results/snapshot-gfl由--result-dir明确指定；每次执行使用新的结果目录。六张结果表：voltage、branch、pv、storage、gfm、summary均以Parquet保存，文件名可直接核对。可阅读CSV：read-results.rss读取实际branch、voltage、gfm、summary输入，再导出pcc、volts、forming、status标量CSV。成功判据：先看退出状态和收敛，再核对284行电压及并/离网构网状态，不能只看到文件就算通过。
 
 操作：在文件管理器打开results，找到Parquet与-readable中的CSV并核对表名和行数。
 
 ## Slide 50: 完整日：运行一个场景并找到输出
 
-完整日当前使用已构建的ieee123_microgrid_aoe示例。四个位置参数依次是案例目录、场景JSON、策略名和结果目录。这里选择tou__normal和optimized，输出到工程根目录下results/ieee123/tou__normal/optimized。
+当前完整日使用策略目录native/run.sh TENSOREVAL tou__normal optimized OUTPUT。四个位置参数依次是tensoreval、场景ID、策略名、结果目录；脚本只冻结身份并向native/main.rss注入inputs/spec，不承担业务判断。
 
-运行器使用公开AOE事务驱动，控制业务在双AOE CSV中。正常日应有1440个接受分钟，优化初始化求解一次、能量提交1440次。准备工具下载与准备完整日示例是两个步骤，后者的构建命令在附录B。结果的具体文件和查看方法见下一页。
+运行器使用公开AOE事务驱动，控制业务在双AOE CSV中。正常日应有1440个接受分钟，优化初始化求解一次、能量提交1440次。完整日使用同一tensoreval，所需功能及直接RSS输入合同见当前案例README；旧专用例程只作对照。结果的具体文件和查看方法见下一页。
 
-教学展开：案例目录：LAB_CASE指向包含电气依赖、双AOE、点表和所有场景的完整目录。场景与策略：场景文件tou__normal.json；策略optimized。改场景路径与改策略名是不同操作。输出目录：最后一个参数是结果位置，相对eig-rs根目录；有旧结果时请换新目录。先核对摘要：打开summary.json，检查steps=1440、energy_commits=1440、初始化求解次数1。再看实际轨迹：measurements.csv与devices.csv各1440行；费用、SOC、逐相边界和供电分别检查。最后独立验收：按手册运行check_complete_day.py；程序退出成功与约束验收通过分别判断。
+教学展开：案例目录：LAB_CASE指向包含电气依赖、双AOE、点表和所有场景的完整目录。场景与策略：当前薄入口接收场景ID tou__normal和策略optimized，已维护的native/cases保存其输入及配置。改场景路径与改策略名是不同操作。输出目录：最后一个参数是结果位置，相对eig-rs根目录；有旧结果时请换新目录。当前原生输出为steps.csv、passes.csv、solvers.csv、voltage.csv、ports.csv和initialization.csv。正式完整验收使用当前scripts/verify_native_migration.py及其新鲜独立参考；正常日1440次接受/唯一能量提交等原目标保持。历史summary/measurements/devices文件名仅用于原v3数据。
 
 操作：准确指出本命令使用的工作目录、场景文件、策略及最终结果的绝对位置。
 
 ## Slide 51: 结果在哪里：目录、文件与查看方法
 
-完整日的结果目录完全由最后一个命令参数决定。本例在工程根目录results/ieee123/tou__normal/optimized下。先打开summary.json查看汇总，再用Excel、文本编辑器或程序读取measurements.csv和devices.csv。
+当前薄入口的结果目录由最后一个参数决定；裸RSS由--result-dir指定。当前原生产物读取steps.csv、ports.csv等六张表；原课件summary.json、measurements.csv、devices.csv属于迁移前v3历史输出，不与当前表名混用。
 
 快照的一键结果则在报告目录results/first-snapshots中，gfl-readable和gfm-readable是已经提取的标量CSV。两个工作目录和功率单位需要分别记住。plan是预测计划，分钟CSV是实际接受量，审计还包含未接受试探；不能把它们混成同一条实际轨迹。
 
-教学展开：先看摘要：summary.json含费用、期末SOC、动作、供电与提交次数，用文本编辑器即可打开。再看实际运行：measurements.csv给出实际功率、逐相PCC和SOC；devices.csv给出设备逐相P/Q。需要追原因时：plan.json看计划，aoe-audit和control-passes看候选、命令与阶段，电压见voltages。目录由参数决定：完整日由最后一个参数指定，快照由--result-dir指定；相对路径从当前工作目录算。CSV和Parquet：Parquet保存完整类型，标量CSV便于表格软件查看；不承诺每个内部量都自动输出。实际值与单位：完整日PCC以kW为主；快照p_from为W。先分清计划/指令/实际，再核对单位和方向。
+历史图表字段解读（仅迁移前v3输出）：summary.json含费用、期末SOC、动作、供电与提交次数，用文本编辑器即可打开。再看实际运行：measurements.csv给出实际功率、逐相PCC和SOC；devices.csv给出设备逐相P/Q。需要追原因时：plan.json看计划，aoe-audit和control-passes看候选、命令与阶段，电压见voltages。目录由参数决定：完整日由最后一个参数指定，快照由--result-dir指定；相对路径从当前工作目录算。CSV和Parquet：Parquet保存完整类型，标量CSV便于表格软件查看；不承诺每个内部量都自动输出。实际值与单位：完整日PCC以kW为主；快照p_from为W。先分清计划/指令/实际，再核对单位和方向。
 
 练习：分别找到一个费用、一个逐相PCC、一个SOC和一条控制审计，说明它们来自哪个文件。
 
@@ -621,17 +623,17 @@ sgool.zju.edu.cn/docs/lcc_in_action/字段与接口：dataframe_schema_reference
 
 本课只提供官网与案例地址，不附额外工具版本包。工具可执行路径、报告工作目录、案例工作区及输出目录都写入实验记录。更换位置时修改调用路径，不要删除DSS的Redirect依赖或只复制一张策略表。
 
-教学展开：工具：按官网下载与平台说明保存实际可执行文件及所需依赖；示例称为tensoreval。完整案例：source、templates、aoes、points.json和scenarios共同构成运行输入。快照脚本：报告assets和experiments保持相对目录，一键脚本从报告目录定位模型。工具绝对路径：用TV_BIN记录可执行文件，切换工作目录后仍使用同一程序。工作目录：快照从报告目录运行；完整日示例从eig-rs工程根目录运行。输出目录：快照由--result-dir指定，完整日由最后一个参数指定；保留日志及输入身份。
+教学展开：工具：按官网下载与平台说明保存实际可执行文件及所需依赖；示例称为tensoreval。完整案例：source、templates、aoes、points.json和scenarios共同构成运行输入。当前正式快照：examples/microgrid_snapshots保留最小严格DSS闭包，RSS按workspace根路径引用。工具绝对路径：用TV_BIN记录可执行文件，切换工作目录后仍使用同一程序。工作目录：当前正式快照与完整日均从eig-rs工作区根目录运行；原报告本地副本保留旧路径身份。输出目录：快照由--result-dir指定，完整日由最后一个参数指定；保留日志及输入身份。
 
 检查：换一台机器后，是否能说明工具、案例、脚本和结果四类位置各在哪里？
 
-## Slide 68: 附录B｜源码构建与完整日示例准备
+## Slide 68: 附录B｜统一tensoreval构建与完整日输入
 
-前一条构建tensoreval快照工具，按仓库约定显式关闭默认功能，并列出CLI、电气、数值后端和AOE运行引擎所需features。后一条构建当前完整日示例入口，使用已验收案例对应的功能。
+当前快照和完整日使用同一tensoreval。构建显式--no-default-features，并列入tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy；无需另建专用完整日示例。
 
-构建从eig-rs工作区根目录执行；运行快照则从报告目录，完整日命令仍从工作区根目录。新环境需要准备实际稀疏求解依赖，构建后记录二进制身份并先运行短检查，不把缓存文件名当作构建证据。
+构建从eig-rs工作区根目录执行；正式教学快照与完整日均从eig-rs工作区根目录运行。新环境需要准备实际稀疏求解依赖，构建后记录二进制身份并先运行短检查，不把缓存文件名当作构建证据。
 
-教学展开：官网工具优先：tensoreval先按官网下载版本使用；修改内核或缺少所需能力时再按此源码构建。完整日示例：psa示例ieee123_microgrid_aoe使用aoe-strategy、tsa、mumps，调用公开事务驱动。共同要求：显式关闭默认features；准备真实数值后端依赖，记录实际二进制与SHA-256。快照入口：tensoreval --df读取RSS，输出Parquet；报告目录为快照命令的工作目录。完整日入口：示例接收案例目录、场景、策略与输出目录；从eig-rs根目录执行并逐项验收。完整日入口准备：ieee123_microgrid_aoe是工程示例，官网工具下载不自动产生该文件；需准备工程并构建。
+教学展开：官网工具优先：tensoreval先按官网下载版本使用；修改内核或缺少所需能力时再按此源码构建。当前完整日：native/main.rss调用公开ds_aoe_snapshot事务，所需AOE及原生物理能力在tensoreval内；Rust示例仅为独立参考。共同要求：显式关闭默认features；准备真实数值后端依赖，记录实际二进制与SHA-256。快照入口：tensoreval --df读取RSS，输出Parquet；当前正式快照从eig-rs根目录定位examples/microgrid_snapshots；旧报告副本从报告目录运行的历史说明保持独立。完整日入口：native/run.sh接收TENSOREVAL、场景ID、策略与输出目录，从eig-rs根目录执行；直接native/main.rss须显式注入inputs/spec。核对实际二进制能力及身份，不仅凭文件名认定兼容。
 
 检查：两个入口的构建功能、工作目录、参数和输出格式是否分别记录完整？
 
@@ -639,7 +641,7 @@ sgool.zju.edu.cn/docs/lcc_in_action/字段与接口：dataframe_schema_reference
 
 十二个场景由九个常规组合与三个扰动场景组成。常规组合是tou、flat、shifted三种电价，与normal、high、shifted_unbalanced三种负荷，通过两个下划线连接。三个扰动场景名称直接使用表中ID。
 
-将SCENE填进scenarios/$SCENE.json，POLICY另外选择optimized或rule。每次执行后核对summary的scenario和policy，再按相同物理与库存口径比较。场景图上写云遮两个字不构成运行输入，真实输入由JSON路径决定。
+当前native/run.sh直接接收SCENE场景ID，POLICY另外选择optimized或rule；native/cases/$SCENE保存已维护输入与配置。执行后核对冻结身份与原生steps等表，再按相同物理与库存口径比较。原scenarios/$SCENE.json及summary是课件历史数据的查阅路径。场景图上写云遮两个字不构成运行输入，真实输入由JSON路径决定。
 
 教学展开：常规九组合：tou/flat/shifted与normal/high/shifted_unbalanced组合，中间使用两个下划线。离网扰动：island_cloud：云遮；island_load_surge：负荷压力。并网扰动：grid_forecast_error：保留预测，只改变实际输入，观察执行偏差。优化策略：POLICY=optimized，初始化MILP一次；分钟纠偏不重新求全天优化。规则策略：POLICY=rule，不求MILP；共用同一安全逻辑、网络及能量账本。结果定位：按SCENE/POLICY分目录，summary再次核对身份；同一组合重跑要换新输出目录。
 
@@ -669,7 +671,7 @@ sgool.zju.edu.cn/docs/lcc_in_action/字段与接口：dataframe_schema_reference
 
 ## Slide 72: 附录F｜结果字段与分析配方
 
-完整日量测字段以kW与kWh为主，按minute和物理对象关联。PCC为pcc_a_kw等逐相字段；设备实际P/Q在devices.csv；SOC由soc_start、soc_end记录接受区间两端。
+原课件v3历史量测字段以kW与kWh为主，按minute和物理对象关联；当前原生六张表按各列合同读取。PCC为pcc_a_kw等逐相字段；设备实际P/Q在devices.csv；SOC由soc_start、soc_end记录接受区间两端。
 
 AOE审计还要带attempt、phase和model_id，区分试探与接受。公开分析器从原始轨迹重算逐相边界、容量、能量、供电和经济比较；tensoreval快照的p_from为W时需要单独换算，不能混用两个输出合同。
 
@@ -683,7 +685,7 @@ AOE审计还要带attempt、phase和model_id，区分试探与接受。公开分
 
 如果场景没有改变，核对命令读取的JSON与summary里的scenario，而不是只看文件夹名。程序结束后仍应检查真实PCC、容量、SOC及关键供电；独立验收失败时保留日志、最后接受点和输入，不用旧成功摘要覆盖。
 
-教学展开：帮助都无法运行：先查平台、架构、权限、程序路径及官网依赖说明，不先改潮流参数。输入文件找不到：快照从报告目录，完整日从工程根目录；相对路径跟随当前工作目录解析。旧目录被拒绝：保留原结果，给--result-dir或最后一个参数指定新的输出目录。场景与策略身份：核对实际JSON、POLICY及summary；只改目录名或图例不会改变输入。输出与格式：Parquet和CSV按实际结果选择；打开可阅读标量CSV，不把零行GFM状态直接当失败。物理解与接受：优化不可行、电气不收敛和控制约束未通过分别记录，保留失败再逐项复验。
+教学展开：帮助都无法运行：先查平台、架构、权限、程序路径及官网依赖说明，不先改潮流参数。输入文件找不到：当前正式快照和完整日均从工程根目录；相对路径跟随当前工作目录解析。旧目录被拒绝：保留原结果，给--result-dir或最后一个参数指定新的输出目录。场景与策略身份：核对实际JSON、POLICY及summary；只改目录名或图例不会改变输入。输出与格式：Parquet和CSV按实际结果选择；打开可阅读标量CSV，不把零行GFM状态直接当失败。物理解与接受：优化不可行、电气不收敛和控制约束未通过分别记录，保留失败再逐项复验。
 
 自检：根据错误位置，你会先查工具、路径、输入、求解还是接受判据？
 

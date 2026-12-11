@@ -6,7 +6,6 @@ from pathlib import Path
 from collections import defaultdict
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT.parent / 'paper_reproductions'))
 
 def load_dss():
     try:

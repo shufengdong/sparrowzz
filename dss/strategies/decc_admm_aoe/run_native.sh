@@ -18,6 +18,8 @@ cp -- "$case_dir/input.json" "$case_dir/decc.dss" "$case_dir/validation-lock.jso
 cp -R -- "$case_dir/native" "$output/model"
 cp -R -- "$case_dir/aoes" "$output/aoes"
 cp -- "$case_dir/"*.py "$case_dir/run_native.sh" "$output/code/"
+cp -- "$case_dir/../../tools/aoe_build.py" "$output/code/aoe_build.py"
+cp -- "$case_dir/../paper_reproductions/common.py" "$output/code/paper_support.py"
 sha256sum -- "$binary" > "$output/tensoreval.sha256"
 (cd "$output" && sha256sum code/*) > "$output/code.sha256"
 cd -- "$repo_dir"

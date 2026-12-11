@@ -1,10 +1,46 @@
-"""把业务阶段和已有求解动作展开为一个真实AOE事件图。"""
+"""公共离线 AOE 模型构造：展开求解动作与阶段图，不执行控制、求解或物理。"""
 
 import csv
 from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
+
+
+def write_solver(path, action, expression, variables, outputs=None, model_id=81001):
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if len(set(variables)) != len(variables):
+        raise ValueError("AOE局部变量重名")
+    if outputs is None:
+        outputs = {f"cmd_{name}": name for name in variables}
+    rows = [
+        ["AOE ID", "Enabled", "AOE name", "Trigger Type", "Trigger Parameter", "Variable Definition", ""],
+        [model_id, "TRUE", "论文案例自定义控制", "Event_Drive", "", "", ""], [""] * 7,
+        ["AOE ID", "Variable Definition", "", "", "", "", ""],
+        [model_id, ";".join(f"{name}:0" for name in variables), "", "", "", "", ""], [""] * 7,
+        ["AOE ID", "event ID", "Name", "Type", "Timeout(ms)", "Expression", ""],
+        [model_id, 1, "接收调度输入", "Condition", 0, "1", ""],
+        [model_id, 2, "计算控制候选", "Condition", 0, "1", ""],
+        [model_id, 3, "发布控制命令", "Condition", 0, "1", ""], [""] * 7,
+        ["AOE ID", "Source and Target Node", "Name", "Fail Mode", "Type", "Action Parameters1", "Action Parameters2"],
+        [model_id, "1;2", "同步求解或表达式路径", "STOP_ALL", action, expression, ""],
+        [model_id, "2;3", "发布真实控制结果", "STOP_ALL", "SET_POINTS", "",
+         ";".join(f"{name}:{value}" for name, value in outputs.items())],
+    ]
+    with path.open("w", newline="") as stream:
+        csv.writer(stream, lineterminator="\n").writerows(rows)
+    path.with_suffix(".points.json").write_text(json.dumps({"outputs": list(outputs)}, ensure_ascii=False, indent=2) + "\n")
+
+
+def write_milp(path, variables, objective, constraints, bounds, outputs=None, model_id=81001):
+    expression = ";\n".join([objective, *constraints, ",".join(bounds)])
+    write_solver(path, "MILP", expression, variables, outputs, model_id)
+
+
+def write_nlp(path, variables, objective, constraints, bounds, outputs=None, model_id=81001):
+    expression = ";\n".join([objective, *constraints, ",".join(bounds)])
+    write_solver(path, "NLP", expression, variables, outputs, model_id)
 
 
 def rewrite(expression, names):

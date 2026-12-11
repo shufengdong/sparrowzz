@@ -5,6 +5,7 @@ import json
 import math
 from pathlib import Path
 from independent_physics import solve as independent_power_flow
+from build_native import source_path
 
 ROOT = Path(__file__).resolve().parent
 
@@ -59,7 +60,7 @@ def check(output):
         if abs(base_physics['hv_mw']-schedule['base_physical']['hv_mw'])>.0002:
             errors.append('第一阶段HV基准未通过独立预测潮流复核')
     for name, digest in report['input_hashes'].items():
-        if hashlib.sha256((ROOT / name).read_bytes()).hexdigest() != digest:
+        if hashlib.sha256(source_path(name).read_bytes()).hexdigest() != digest:
             errors.append(f'冻结输入变化：{name}')
     expected_count = config['validation_count'] if report['split'] == 'validation' else config['development_count']
     if len(rows) != expected_count * 3:

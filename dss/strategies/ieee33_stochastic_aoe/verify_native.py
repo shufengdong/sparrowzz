@@ -5,6 +5,7 @@ import hashlib
 import json
 import math
 from pathlib import Path
+from build_native import source_path
 import shutil
 import sys
 import tempfile
@@ -75,6 +76,8 @@ def check(output, split='validation', allow_probe=False):
     if not run_manifest.is_file() and not allow_probe:
         raise ValueError('缺少正式运行身份；裸 CLI 探测必须显式使用 --allow-probe')
     manifest=json.loads((run_manifest if run_manifest.exists() else ROOT/'native/input_manifest.json').read_text())
+    if not {'shared_sources/aoe_build.py','shared_sources/paper_support.py'}.issubset(manifest['input_hashes']):
+        raise ValueError('缺少共享离线生成与验收支持源身份')
     frozen_root=output/'input_snapshot' if run_manifest.exists() else ROOT/'native/input_snapshot'
     if run_manifest.exists():
         if hashlib.sha256((output/'native_input_manifest.json').read_bytes()).hexdigest()!=manifest['input_manifest_sha256']:
@@ -89,7 +92,7 @@ def check(output, split='validation', allow_probe=False):
         if not binary.is_file() or hashlib.sha256(binary.read_bytes()).hexdigest()!=manifest['binary_sha256']:
             raise ValueError('本次实际原生可执行文件身份变化')
     for name,digest in manifest['input_hashes'].items():
-        for path in [ROOT/name,frozen_root/name]:
+        for path in [source_path(name),frozen_root/name]:
             if hashlib.sha256(path.read_bytes()).hexdigest()!=digest:
                 raise ValueError(f'离线冻结输入身份变化：{path}')
     training=read_frame(output,'training_audit'); replay=read_frame(output,'replay_audit')

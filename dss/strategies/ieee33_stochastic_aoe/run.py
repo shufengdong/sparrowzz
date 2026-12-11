@@ -1,4 +1,4 @@
-"""冻结运行身份后只启动一次原生 CLI；历史宿主见 legacy_run_bridge.py。"""
+"""冻结当前源与共享工具身份后只启动一次原生 CLI。"""
 import argparse
 import datetime
 import hashlib

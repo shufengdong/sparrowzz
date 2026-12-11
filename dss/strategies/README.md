@@ -24,7 +24,9 @@
 
 IEEE123双AOE采用声明式设备映射，复用公开快照事务；没有候选时不推进能量，AOE接受后才提交。IEEE13使用原BMOPF网络派生输入与原V3策略，全时步结果通过`result_steps="all"`显式请求。通用接口见[配置合同](../../../mems/docs/aoe-snapshot.md)，实施证据见[剩余案例迁移记录](../../../psa/docs/plans/2026-12-11-remaining-cases-native.md)。
 
-本地[七案例统一入口验收索引](paper_reproductions/results/all-strategies-native-verification.json)保存当前实际运行与身份记录；原始结果不提交Git。
+前一批[七案例统一入口验收索引](paper_reproductions/results/all-strategies-native-verification.json)保留该批运行与身份记录；原始结果不提交Git。
+
+本次目录整理将必要的离线AOE事件图构造和求解模型导出集中到`dss/tools/aoe_build.py`，删除示例目录的`workflow.py`、旧Python桥接客户端与宿主。三例实际重生成的58份CSV/点表保持原字节；当前三论文案例重新运行与独立验收见[清理后验证](paper_reproductions/entrypoint-cleanup-verification.md)。历史冻结身份不重写，也不当作本轮源码的运行证明。全域入口、输出格式、证据范围及HELICS边界见[示例目录](../docs/example_entrypoints.md)。
 
 ## 前三个论文案例迁移记录
 

@@ -3,6 +3,7 @@ import argparse
 import contextlib
 import csv
 import io
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -33,6 +34,20 @@ class NativeIntegrityChecks(unittest.TestCase):
             for source in BASELINE.glob('native_*.csv'):
                 (output/source.name).symlink_to(source.resolve())
             with contextlib.redirect_stdout(io.StringIO()),self.assertRaisesRegex(ValueError,'缺少正式运行身份'):
+                check(output,SPLIT)
+
+    def test_removed_shared_builder_identity_rejected_even_when_manifests_match(self):
+        with tempfile.TemporaryDirectory(prefix='ieee33_shared_identity_') as temporary:
+            output=Path(temporary)
+            run=json.loads((BASELINE/'native_run_manifest.json').read_text())
+            offline=json.loads((BASELINE/'native_input_manifest.json').read_text())
+            for document in [run,offline]:
+                document['input_hashes'].pop('shared_sources/aoe_build.py')
+            frozen=output/'native_input_manifest.json'
+            frozen.write_text(json.dumps(offline)+'\n')
+            run['input_manifest_sha256']=hashlib.sha256(frozen.read_bytes()).hexdigest()
+            (output/'native_run_manifest.json').write_text(json.dumps(run)+'\n')
+            with self.assertRaisesRegex(ValueError,'缺少共享离线生成与验收支持源身份'):
                 check(output,SPLIT)
 
     def test_synchronized_snapshot_and_ports_cannot_change_aoe_command(self):

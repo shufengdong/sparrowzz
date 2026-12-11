@@ -10,3 +10,6 @@ dss/strategies/ieee123_restoration_aoe/native/**/*.csv -text whitespace=blank-at
 dss/strategies/ieee33_stochastic_aoe/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 dss/strategies/ieee123_microgrid_aoe/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
 dss/strategies/ieee13_pv_voltage_control/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+
+# 教学快照按原始字节记录来源身份，保留 DSS 原有换行和空白。
+dss/examples/microgrid_snapshots/assets/** -text whitespace=-blank-at-eol,-blank-at-eof,-space-before-tab,cr-at-eol

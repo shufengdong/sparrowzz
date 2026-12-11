@@ -20,7 +20,9 @@ def source_paths():
     paths = [ROOT / 'README.md', ROOT / 'source-lock.json']
     for folder in ['native', 'scripts', 'aoes', 'inputs', 'source']:
         paths.extend(path for path in (ROOT / folder).rglob('*') if path.is_file() and '__pycache__' not in path.parts)
-    return sorted(paths)
+    sources = {str(path.relative_to(ROOT)):path for path in sorted(paths)}
+    sources['shared_sources/aoe_build.py'] = ROOT.parents[1]/'tools/aoe_build.py'
+    return sources
 
 
 def prepare_execution(binary, output):
@@ -29,7 +31,7 @@ def prepare_execution(binary, output):
         raise RuntimeError('结果目录非空，拒绝覆盖')
     entry = ROOT / 'native/main.rss'
     binary_sha256 = digest(binary.read_bytes())
-    sources = {str(path.relative_to(ROOT)): path.read_bytes() for path in source_paths()}
+    sources = {name: path.read_bytes() for name,path in source_paths().items()}
     output.mkdir(parents=True, exist_ok=True)
     snapshot = output / 'input_snapshot'
     for name, data in sources.items():
@@ -53,14 +55,15 @@ def validate_execution_identity(output):
     assert path.is_file(), '缺少启动前执行身份；正式运行须用 scripts/run.py，裸 CLI 诊断须显式 --allow-probe'
     identity = json.loads(path.read_text())
     assert identity.get('schema') == IDENTITY_SCHEMA, '执行身份不是受支持的启动前记录'
-    expected = {str(path.relative_to(ROOT)) for path in source_paths()}
+    current_sources = source_paths()
+    expected = set(current_sources)
     manifest = identity['source_sha256']
     assert set(manifest) == expected, '执行前源码快照清单不完整'
     assert identity['snapshot_directory'] == 'input_snapshot'
     for name, expected_digest in manifest.items():
         snapshot = output / 'input_snapshot' / name
         assert snapshot.is_file() and digest(snapshot.read_bytes()) == expected_digest, '执行前快照损坏：' + name
-        assert digest((ROOT / name).read_bytes()) == expected_digest, '执行后案例源码或输入变化：' + name
+        assert digest(current_sources[name].read_bytes()) == expected_digest, '执行后案例源码或输入变化：' + name
     assert identity['entry'] == 'native/main.rss'
     assert identity['entry_sha256'] == manifest['native/main.rss'], '运行入口身份不一致'
     binary = Path(identity['binary'])

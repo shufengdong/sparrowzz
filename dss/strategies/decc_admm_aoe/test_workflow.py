@@ -10,7 +10,6 @@ import unittest
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0,str(ROOT))
-sys.path.insert(0,str(ROOT.parent/'paper_reproductions'))
 from generate import build
 from acceptance import check_workflow_models, check_workflow_audit
 
