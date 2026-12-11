@@ -1,0 +1,166 @@
+{
+  "model_id": 83012,
+  "stages": [
+    {
+      "stage": null,
+      "name": "工作流请求复位",
+      "condition": "wf_reset==1",
+      "entry_node": 3,
+      "actions": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "stage": 1,
+      "name": "从实际量测形成净负荷偏差",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==1 && (1)",
+      "entry_node": 6,
+      "actions": [
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "分主体微网响应",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==2 && ((strategy==0)+(strategy==1))",
+      "entry_node": 10,
+      "actions": [
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "集中式实际响应",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==2 && (strategy==2)",
+      "entry_node": 15,
+      "actions": [
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ],
+        [
+          18,
+          19
+        ]
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "拒绝未知策略编号",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==2 && ((strategy!=0)*(strategy!=1)*(strategy!=2))",
+      "entry_node": 20,
+      "actions": [
+        [
+          21,
+          22
+        ]
+      ]
+    },
+    {
+      "stage": 3,
+      "name": "分主体配电网响应与最终发电命令",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==3 && (1)",
+      "entry_node": 23,
+      "actions": [
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ],
+        [
+          26,
+          27
+        ]
+      ]
+    },
+    {
+      "stage": null,
+      "name": "AOE拒绝不可恢复失败",
+      "condition": "wf_reset==0 && wf_scan_failed!=0 && (1)",
+      "entry_node": 28,
+      "actions": [
+        [
+          29,
+          30
+        ]
+      ]
+    }
+  ],
+  "solvers": [
+    {
+      "prefix": "actual_mg",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg_evaluate.csv",
+      "variables": {
+        "u1": "actual_mg_u1",
+        "d1": "actual_mg_d1",
+        "ip1": "actual_mg_ip1",
+        "im1": "actual_mg_im1",
+        "u2": "actual_mg_u2",
+        "d2": "actual_mg_d2",
+        "ip2": "actual_mg_ip2",
+        "im2": "actual_mg_im2"
+      },
+      "action": "MILP",
+      "expression": "min((1)*(250*actual_mg_u1+50*actual_mg_d1+900*actual_mg_ip1+(600-sell)*actual_mg_im1)+(1)*(250*actual_mg_u2+50*actual_mg_d2+900*actual_mg_ip2+(600-sell)*actual_mg_im2));\nbase1+actual_mg_u1-actual_mg_d1>=0;\nbase1+actual_mg_u1-actual_mg_d1<=0.3;\nactual_mg_u1-actual_mg_d1+actual_mg_ip1-actual_mg_im1==delta1;\nbase2+actual_mg_u2-actual_mg_d2>=0;\nbase2+actual_mg_u2-actual_mg_d2<=0.3;\nactual_mg_u2-actual_mg_d2+actual_mg_ip2-actual_mg_im2==delta2;\nactual_mg_u1:[3/0/0.3],actual_mg_d1:[3/0/0.3],actual_mg_ip1:[3/0/20],actual_mg_im1:[3/0/20],actual_mg_u2:[3/0/0.3],actual_mg_d2:[3/0/0.3],actual_mg_ip2:[3/0/20],actual_mg_im2:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "actual_central",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/central_evaluate.csv",
+      "variables": {
+        "u0": "actual_central_u0",
+        "d0": "actual_central_d0",
+        "u1": "actual_central_u1",
+        "d1": "actual_central_d1",
+        "u2": "actual_central_u2",
+        "d2": "actual_central_d2",
+        "hp": "actual_central_hp",
+        "hm": "actual_central_hm"
+      },
+      "action": "MILP",
+      "expression": "min((1)*(250*actual_central_u0+50*actual_central_d0)+(1)*(250*actual_central_u1+50*actual_central_d1)+(1)*(250*actual_central_u2+50*actual_central_d2)+(1)*(880*actual_central_hp+320*actual_central_hm));\nbase0+actual_central_u0-actual_central_d0>=0;\nbase0+actual_central_u0-actual_central_d0<=1.2;\nbase1+actual_central_u1-actual_central_d1>=0;\nbase1+actual_central_u1-actual_central_d1<=0.3;\nbase2+actual_central_u2-actual_central_d2>=0;\nbase2+actual_central_u2-actual_central_d2<=0.3;\nactual_central_u0+actual_central_u1+actual_central_u2+actual_central_hp-actual_central_d0-actual_central_d1-actual_central_d2-actual_central_hm==(delta0+delta1+delta2);\nactual_central_u0:[3/0/1.2],actual_central_d0:[3/0/1.2],actual_central_u1:[3/0/0.3],actual_central_d1:[3/0/0.3],actual_central_u2:[3/0/0.3],actual_central_d2:[3/0/0.3],actual_central_hp:[3/0/20],actual_central_hm:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "actual_dno",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/dno_evaluate.csv",
+      "variables": {
+        "u0": "actual_dno_u0",
+        "d0": "actual_dno_d0",
+        "hp": "actual_dno_hp",
+        "hm": "actual_dno_hm"
+      },
+      "action": "MILP",
+      "expression": "min((1)*(250*actual_dno_u0+50*actual_dno_d0+880*actual_dno_hp+320*actual_dno_hm));\nbase0+actual_dno_u0-actual_dno_d0>=0;\nbase0+actual_dno_u0-actual_dno_d0<=1.2;\nactual_dno_u0-actual_dno_d0+actual_dno_hp-actual_dno_hm==(delta0+mg_delta);\nactual_dno_u0:[3/0/1.2],actual_dno_d0:[3/0/1.2],actual_dno_hp:[3/0/20],actual_dno_hm:[3/0/20]",
+      "parameters": ""
+    }
+  ]
+}

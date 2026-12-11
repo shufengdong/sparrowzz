@@ -5,7 +5,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
-from run import C, Experiment, ROOT
+from legacy_run_bridge import C, Experiment, ROOT
 from common import AoeClient
 
 BINARY = ROOT.parents[3]/'target/psa-full-regression-cache-20261204/release/examples/paper_aoe_bridge'

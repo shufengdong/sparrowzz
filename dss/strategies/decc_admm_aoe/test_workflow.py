@@ -1,6 +1,6 @@
 """验收工作流数学身份、运行器控制边界及真实轨迹的负向用例。"""
-import ast
 import copy
+import csv
 import json
 import os
 from pathlib import Path
@@ -26,14 +26,16 @@ class WorkflowIdentity(unittest.TestCase):
             self.assertEqual(manifest['solvers']['3']['name'],'mc3')
             self.assertEqual(manifest['solvers']['4']['name'],'mc3_cold')
 
-    def test_runtime_only_starts_one_workflow_per_external_scenario(self):
-        tree = ast.parse((ROOT/'run.py').read_text())
-        calls = [node.func.attr for node in ast.walk(tree) if isinstance(node,ast.Call) and isinstance(node.func,ast.Attribute)]
-        self.assertEqual(calls.count('run_workflow'),1)
-        self.assertNotIn('solve',calls)
-        self.assertNotIn('solve_local',[node.name for node in ast.walk(tree) if isinstance(node,ast.FunctionDef)])
-        comparisons = [node for node in ast.walk(tree) if isinstance(node,ast.Compare)]
-        self.assertFalse(any('tolerance' in ast.unparse(node) or 'residual' in ast.unparse(node) for node in comparisons))
+    def test_native_runtime_keeps_all_control_in_one_workflow(self):
+        program = (ROOT/'native/main.rss').read_text()
+        self.assertEqual(program.count('aoe_workflow('),1)
+        self.assertEqual(program.count('ds_pf_batch('),1)
+        for name in ['run.py','run_native.sh']:
+            runtime = (ROOT/name).read_text()
+            self.assertNotIn('AoeClient',runtime)
+            self.assertNotIn('from physical',runtime)
+            self.assertNotIn('load_dss',runtime)
+        self.assertNotIn('tolerance', (ROOT/'run.py').read_text())
 
 
 @unittest.skipUnless(os.environ.get('DECC_AOE_RESULT'),'需先完成真实工作流运行')
@@ -42,9 +44,18 @@ class WorkflowTraceRejection(unittest.TestCase):
     def setUpClass(cls):
         cls.path = Path(os.environ['DECC_AOE_RESULT']).resolve()
         cls.cfg = json.loads((cls.path/'input.json').read_text())
-        cls.result = json.loads((cls.path/'result.json').read_text())
-        with (cls.path/'audit.jsonl').open() as stream:
-            cls.records = [json.loads(line) for line in stream]
+        result_path = cls.path/('result-native.json' if (cls.path/'result-native.json').exists() else 'result.json')
+        cls.result = json.loads(result_path.read_text())
+        native_audit = cls.path/'frames/out_audit.csv'
+        if native_audit.exists():
+            csv.field_size_limit(1_000_000_000)
+            with native_audit.open(newline='') as stream:
+                cls.records = [{'mode':row['request_id'],'inputs':json.loads(row['inputs_json']),
+                                'reply':json.loads(row['response_json'])} for row in csv.DictReader(stream)]
+        else:
+            with (cls.path/'audit.jsonl').open() as stream:
+                cls.records = [json.loads(line) for line in stream]
+
 
     def check_modified(self, mutate):
         with tempfile.TemporaryDirectory() as directory:
@@ -58,7 +69,11 @@ class WorkflowTraceRejection(unittest.TestCase):
                 check_workflow_audit(path,self.cfg,result)
 
     def test_actual_trace_passes(self):
-        check_workflow_audit(self.path,self.cfg,self.result)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            (path/'aoes').symlink_to(self.path/'aoes',target_is_directory=True)
+            (path/'audit.jsonl').write_text(''.join(json.dumps(row)+'\n' for row in self.records))
+            check_workflow_audit(path,self.cfg,self.result)
 
     def test_forged_residual_is_rejected(self):
         self.check_modified(lambda records,result:result['grid']['admm']['history'][-1].update(primal_inf_kw=0))

@@ -1,0 +1,12 @@
+{
+  "outputs": [
+    "cmd_u1",
+    "cmd_d1",
+    "cmd_ip1",
+    "cmd_im1",
+    "cmd_u2",
+    "cmd_d2",
+    "cmd_ip2",
+    "cmd_im2"
+  ]
+}

@@ -1,70 +1,82 @@
-# DECC六节点：集中式与真实AOE分布式调度
+# DECC六节点：原生AOE集中式与分布式调度
 
-对应Liu等2023年论文《Distributed Energy Management for Networked Microgrids with Hardware-in-the-Loop Validation》的第5节DECC案例，论文入口和所有差异见 [sources.md](sources.md)。三个微网分别位于3、4、5节点，1节点为变电站，2、6节点为配电网直接控制的资源。24小时、1小时间隔；可双向交换功率；每个微网及节点2均有100kW/200kWh储能。
+对应Liu等2023年论文《Distributed Energy Management for Networked Microgrids with Hardware-in-the-Loop Validation》的第5节DECC案例，论文入口和差异见 [sources.md](sources.md)。三个微网分别位于3、4、5节点，1节点为变电站，2、6节点由配电网直接控制。采用24个1小时时段，保留储能、双向交换、发电成本、减载、线性网络约束、损耗与电压惩罚；不声称复现原文MIQCP启停、表5绝对金额或硬件在环实验。
 
-该案例复现“同一数学模型下，分布式残差收敛且目标接近集中式”这一结论。采用凸连续调度模型，保留储能时序、双向交换、发电成本、减载、线性网络约束、损耗与电压惩罚。它不用于复现原文MIQCP的启停结果、表5的绝对金额或硬件在环实验。
+## 原生运行
 
-## 运行
+业务执行由一次 `tensoreval` CLI 完成：`aoe_workflow` 依次执行并网、离网两个完整请求，`ds_pf_batch` 消费本次实际发布命令，完成集中式与ADMM各24小时、共96个原生PSA交流快照。运行过程中不启动外部桥接或OpenDSS，不由Python选择业务阶段、展开设备计划或计算物理。
 
-依赖Python3及`opendssdirect.py`；优化运行依赖项目实际构建的`paper_aoe_bridge`。使用仓库共享工具生成并通过真实AOE执行NLP动作，Python不调用任何优化器。
+在仓库根目录运行。构建必须关闭默认features；此案例的NLP还需显式启用求解器集合：
 
 ```bash
-python3 -m pip install opendssdirect.py
-python3 sparrowzz/dss/strategies/decc_admm_aoe/run.py \
-  --aoe-bin target/psa-full-regression-cache-20261204/release/examples/paper_aoe_bridge \
-  --output /tmp/decc-aoe-autonomy-validation
-python3 sparrowzz/dss/strategies/decc_admm_aoe/acceptance.py \
-  /tmp/decc-aoe-autonomy-validation
+cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy,with_allsolvers \
+  --bin tensoreval
+python3 sparrowzz/dss/strategies/decc_admm_aoe/generate_native.py
+sparrowzz/dss/strategies/decc_admm_aoe/run_native.sh \
+  target/release/tensoreval \
+  sparrowzz/dss/strategies/decc_admm_aoe/results_native_01
 ```
 
-结果目录必须为空；输入和AOE模型先复制并冻结，再执行两种运行模式。`audit.jsonl`保留每个完整工作流的全部扫描、阶段、局部动作、失败反馈、实际命令、求解状态和耗时；`result.json`保存设备调度、每步残差、OpenDSS结果；`acceptance.json`给出独立重算的目标和约束检查。`input_sha256`及每个AOE CSV哈希均保留。
+`generate_native.py` 仅离线生成静态适配，不求解计划或潮流；它先核对原 `validation-lock.json`。`run_native.sh` 要求结果目录不存在，保存输入、原AOE、原生适配、代码及二进制身份，再且仅再执行一次CLI。兼容入口 `run.py --tensoreval-bin BIN --output DIR` 只替换进程启动同一shell。也可直接执行：
 
-修改维护参数后运行`make_inputs.py`及`generate.py`更新输入、DSS及版本化AOE CSV。正式验收不能在运行中改变输入或阈值。已有运行结果留在本地并由`.gitignore`排除。
+```bash
+target/release/tensoreval --df \
+  sparrowzz/dss/strategies/decc_admm_aoe/native/main.rss \
+  --result-dir /tmp/decc-native-frames
+```
 
-## 数学模型与消息边界
+直接CLI输出全部原始表；使用 `run_native.sh` 才同时生成独立验收所需的冻结快照和身份记录。`frames/out_commands.csv` 是每场景唯一最终发布，`out_audit.csv` 包含完整逐扫描JSON，`out_solvers.csv` 保存真实求解器审计。`out_snapshots.csv` 是本次发布与96行静态布局的联接；电压、线路、电源、负荷、汇总和逐字段端口回读分别保存为其余 `out_*.csv`。
 
-各节点有发电量 $g$、减载量 $s$，储能节点另有充电量 $c$、放电量 $d$、能量 $e$。节点向网络注入的有功为 $p=g+d-c+P_{RE}-P_L+s$。储能能量严格满足 $e_t=e_{t-1}+0.95c_t-d_t/0.95$，范围为50至190kWh，初末均为100kWh。连续充放电变量有正退化成本；验收另外拒绝同时充放电的解，不能用后处理钳制修正。
+## 数学与控制身份
 
-节点发电成本为 $a g^2+b g$。微网PCC双向容量为150kW；减载上限为80%，成本1美元/kWh；并网外部容量300kW，离网外部交换为零。线路按串联链1—2—3—4—5—6组织；线性有功潮流由下游注入量直接计算。线性电压平方满足DistFlow关系；规划范围0.96—1.04pu，为后续交流核查留下裕度，交流验收仍要求0.95—1.05pu。
+原 `input.json`、`decc.dss`、`validation-lock.json` 和 `aoes/` 全部保留。原12个NLP动作的目标、约束、边界、初值、变量顺序、冷热命名空间与控制阶段不变。`native/control.csv` 只在原最后一个发布动作追加净P与参考母线诊断命令；验收逐行核对该唯一差异。净注入命令由实际设备变量和原预测常量计算，不接收中央答案或预先生成计划。
 
-统一目标由发电、储能退化、减载、电价结算、0.1倍线性近似损耗和10倍超出0.98—1.02pu优选区间的电压平方偏差组成。`acceptance.py`从设备计划独立重算，完全不读取求解器给出的目标作为通过依据。
+每场景从零共识副本与对偶开始；同一 `aoe_workflow` 调用保持MC自身跨场景热启缓存。CSV自行选择中央、三个MC、DMS、对偶、同问题一次冷启及停止分支。三个MC只收到PCC共识与对偶；DMS只使用MC的PCC消息。宿主只扫描生命周期并反馈结构化失败，不决定收敛。最多600轮；停止仍要求原始残差不超过0.1kW、标准对偶残差不超过0.005，离网聚合失配另须不超过0.1kW。
 
-`aoes/control.csv`是唯一运行控制模型，合并原始求解动作的独立命名空间。每个外部并网/离网实验只请求一次通用`run_workflow`，AOE在持久阶段图中选择集中式、三个MC、DMS、对偶和停止分支；Rust只按生命周期状态重复扫描并反馈结构化求解失败。集中式一次求解全部变量。分布式采用标准两块一致性ADMM：
+节点净注入为 $p=g+d-c+P_{RE}-P_L+s$。储能保持 $e_t=e_{t-1}+0.95c_t-d_t/0.95$，功率100kW、能量50至190kWh，初末均100kWh；独立验收拒绝同时充放电。微网PCC容量150kW、减载最多80%、并网容量300kW、线路规划容量250kW。规划电压0.96至1.04pu，交流验收0.95至1.05pu。
 
-1. CSV依次执行三个MC的AOE NLP动作求解24小时本地模型，增加二次惩罚 $(\rho/2)\|p-z+u\|^2$。
-2. CSV执行DMS的AOE NLP动作，仅使用MC发送的PCC序列 $p$ 和对偶 $u$，优化网络副本 $z$、节点2/6的资源及网络惩罚。
-3. 同一CSV的局部表达式动作更新 $u\leftarrow u+p-z$。对偶、协调消息、三类残差和停止判断由同一控制CSV的局部状态推进。Python仅记录实际发布命令。
+统一目标包括发电二次成本、储能退化、减载、电价、0.1倍近似损耗及10倍电压平方偏差。独立验收从设备计划重算目标，ADMM与中央目标相对差仍不得超过1%。
 
-MC不接收集中式结果；初始化固定为零PCC副本及零对偶；每种运行模式重新初始化协调量；MC自身热启解跨模式保留，与旧有效运行的缓存路径一致。所有MC内部设备变量仅用于审计和独立核查，不传入DMS。二次惩罚参数为0.01；记录原始残差无穷范数及标准对偶残差 $\rho\|z^k-z^{k-1}\|_\infty$，同时满足最初独立验收既定的0.1kW与0.005阈值才停止，最多600步。
+## 原生物理绑定
 
-## 交流核查与离网损耗备用
+`native/network.dss` 只去掉原DSS末尾的三个运行设置 `controlmode=off`、`maxiterations=100`、`tolerance=1e-10`，设备与参数逐行不变；原冻结DSS字节不变。原因是静态导入器不接收 `controlmode=off`。网络本身没有控制设备，两个数值设置在 `pf_para` 显式恢复为100和 `1e-10`，线路模型显式使用 `exact`。
 
-OpenDSS采用平衡三相、恒PQ设备，逐小时执行实际交流潮流。负荷原始功率因数0.9被理想本地无功补偿抵消，因此PCC净无功为零；线路仍保留表1的电抗并产生实际无功损耗。交流核查报告电压、线路电流、功率守恒、损耗和源功率。
+`layout.csv` 只有场景、方法、小时及快照标识，不含计划或物理结果。RSDss将其与本次 `commands` 联接，`bindings.csv` 按快照选择相应小时的实际净P命令。恒PQ负荷每相写入总注入的 $-1000/3$ 倍，单位W，净无功为零；不再次积分储能SOC。
 
-离网关闭外部电源的物理含义通过将唯一参考源移到节点2内部实现，外部交换明确为零。该内部参考源只承担交流线路损耗及ADMM收敛容差，不能补偿大规模能量不足；核查限制其有功备用不超过10kW且不超过节点2燃料电池剩余容量。该损耗备用不计入无损线性调度模型的发电计划或优化目标，其实际出力单列为`loss_reserve_kw`。这是一项明确的物理近似，不构成原文完全交流离网优化或频率稳定性验证。
+源位置也由CSV实际发布：`cmd_reference_bus=1+island_mode` 经静态标识表映射到 `b1`、`b2`，再由原生端口绑定写入唯一源。离网保留线路l1和无负荷b1，唯一源移到b2；没有同时保留外部电源。源原阻抗不变，内部参考仅承担实际线路损耗与ADMM容差，备用不得超过10kW或节点2燃料电池剩余容量，容差保持0.1001kW。
 
-为减少重复寻优，NLP数值初值读取对应控制器同一CSV模型最近一次成功求解的自身AOE局部解，首次CSV局部状态为发电10kW、储能100kWh、其他变量零。若热启求解严格失败，通用宿主只注入错误种类和动作编号，CSV自行选择同一目标/约束/边界/输入的独立冷启命名空间重求一次；失败轮不推进ADMM，不使用旧命令。冷启成功不覆盖热启缓存。全部失败与成功重试保存在逐扫描审计中；验收逐字还原12个求解动作的原问题，独立重建消息、对偶、三类残差、停止判断和最终命令。
+线路电抗和实际无功损耗保留。原负荷无功由理想本地补偿抵消，内部参考源无功仍采用原未设限假设。损耗备用不计入无损线性调度计划或经济目标；本例不声称验证参考机完整P/Q/S容量、频率稳定性或完全交流离网优化。
 
-输入、DSS及AOE哈希由`validation-lock.json`预先固定；运行前与结束验收均核对。所有Python代码也复制到结果目录`code/`并记录哈希。设备计划直接消费并核对AOE发布命令，独立验收从审计重构最终调度，并重新调用冻结DSS逐小时计算潮流，不信任保存的物理统计。
+## 独立验收
 
-节点2参考源的线路无功损耗支撑采用未设限的理想能力；这里只验收有功备用及线路电压/电流，不能据此声称参考机完整P/Q/S容量均已验证。
+Python只在离线验收阶段调用独立OpenDSS，读取本次原生输出，不参与运行输入：
 
-开发中另外探索过0.02kW/0.0002的更严停止标准，并网210步仍未满足额外对偶精度，该运行未标记通过。最终执行精度对齐最初独立验收一直采用的0.1kW/0.005；目标差1%、SOC和交流标准未改变。经济/物理输入及全部AOE/DSS哈希保持不变，更新验证锁后从零重新运行，未接续此前计划或对偶。
+```bash
+python3 sparrowzz/dss/strategies/decc_admm_aoe/verify_native.py \
+  sparrowzz/dss/strategies/decc_admm_aoe/results_native_01
+python3 -m unittest discover \
+  -s sparrowzz/dss/strategies/decc_admm_aoe -p 'test_*.py' -v
+```
 
-迁移前有效对照保留于`results_validation_final_03/`；这份历史结果仍属于原Python调度实现，不作为当前CSV自治工作流的通过证据：并网28轮、离网19轮，目标相对集中式分别差0.312706%、0.0334795%；离网聚合残差0.092442kW。ADMM实际交流电压分别为0.965704—1.039339pu和1.010000—1.018040pu；全部SOC、容量、发布审计和独立交流重算通过。原失败/未完成运行仍保留，不作为成功证据。
+验收环境需 `opendssdirect.py`。已有临时依赖时可仅给验收进程设置 `PYTHONPATH=/tmp/ieee123-oracle-deps`，业务执行不需要此依赖。
+
+`verify_native.py` 核对冻结身份、原生投影和唯一exports差异；从真实trace独立重建MC/DMS消息、冷热求解身份、对偶、三类残差、停止判断及最终计划，复用原 `check_workflow_audit` 和 `check_dispatch`。逐快照回读实际应用的三相负荷和参考源位置，核对原生负荷供电功率，从逐相电压、两端线路电流、电源功率和线路损耗重新聚合统计。96小时均须满足原有电压、电流、功率守恒及离网备用门槛。
+
+随后使用原冻结DSS和最终计划独立OpenDSS重算。两引擎汇总的固定绝对容差为：电压 `1e-5pu`、加载率 `1e-4`、有功/无功/损耗/备用 `0.001kW/kvar`。这是跨引擎数值容差；原来同引擎重复计算的 `1e-6` 一致性门槛仍用于原生原始表与汇总的核对，不能用跨引擎容差放宽电气安全要求。通过后另存 `result-native.json` 与 `acceptance-native.json`。
+
+## 验证状态与历史证据
+
+正式验证位于 `results_native_validation_final_02/`。使用冻结二进制 `target/tensoreval-native-migration-20261211`，SHA256为 `0fb33734e68339930babb42e513ffaf4ca130b59e8ef5cd6471ee9b2858776a7`。单次CLI退出0、独立验收退出0，96个原生PSA快照全部满足原调度、电气、离网备用与独立OpenDSS对标；本次真实trace的13项检查全部通过，无跳过。
 
 | 模式 | 集中式目标 | ADMM目标 | 相对差 | 迭代次数 | 最终原始残差kW | 最终标准对偶残差 |
 |---|---:|---:|---:|---:|---:|---:|
-| 并网 | 65.4711154792 | 65.6758473435 | 0.312706% | 28 | 0.0188625 | 0.00497680 |
-| 离网 | 155.2573021008 | 155.3092815301 | 0.0334795% | 19 | 0.0308841 | 0.00165882 |
+| 并网 | 65.4711154792 | 65.6758300262 | 0.312679% | 28 | 0.0189117764 | 0.0049754173 |
+| 离网 | 155.2573021008 | 155.3094118517 | 0.0335635% | 19 | 0.0308347097 | 0.0016582522 |
 
-当前工作流专项检查：
+离网最终聚合失配0.0923533164kW。ADMM交流电压并网为0.9657034475至1.0393389799pu，离网为1.0099999987至1.0180397857pu；最大线路加载率分别0.6998687653和0.1109700515。离网实际损耗备用最大0.1682283911kW，仍逐小时受原10kW与节点2剩余发电容量共同限制。
 
-```bash
-python3 -m unittest discover -s sparrowzz/dss/strategies/decc_admm_aoe -p test_workflow.py -v
-DECC_AOE_RESULT=/tmp/decc-aoe-autonomy-validation python3 -m unittest discover -s sparrowzz/dss/strategies/decc_admm_aoe -p test_workflow.py -v
-```
+96个快照与独立OpenDSS对标的最大误差：电压 `6.09e-12pu`、线路加载率 `5.13e-11`、源有功 `5.63e-8kW`、线路损耗 `7.42e-10kW`、源无功 `3.19e-8kvar`。净Q铭牌严格为零；正常潮流重建的实际负荷P/Q允许0.001W/var的数值回读误差，不改变原有电气门槛。完整验收结果见 `acceptance-native.json`，最终设备计划和原生物理汇总见 `result-native.json`，全部实际输入/命令/端口/电气原始表见 `frames/`。
 
-第一条验证12个原问题及冷热缓存身份、Python入口边界；第二条在完整新运行后验证真实trace和负向篡改拒绝。新运行必须使用独立空目录，AOE模型哈希更新为合并后身份，输入与DSS哈希保持原值。
-
-当前自治工作流的完整验证位于`results_aoe_autonomy_03/`：并网28轮、离网19轮，分别170和116次通用扫描；集中式与ADMM目标差0.312679%、0.0335635%，离网聚合残差0.0923533kW。全部独立调度/交流验收和9项工作流专项测试通过。输入/DSS和原13个求解CSV哈希保持迁移前值；合并控制CSV另行冻结。与旧有效运行的分布式目标差分别为−0.0000173、+0.0001303，细节见该目录`comparison.json`；新运行没有触发冷启，不宣称逐位相同。
+`results_native_contract_probe_02/` 保留旧二进制缺少 `import_df` 的失败；`results_native_probe_01/` 保留适配帧名误用RSDss保留后缀的失败；`results_native_probe_02/` 保留首版完整探测及其额外微VAR回读检查失败。`results_native_validation_final_01/` 的CLI与独立验收通过，但其原生测试路径适配遗漏一项；修复后重新完整运行到 `final_02`，没有改写这些旧记录。
+旧有效结果 `results_validation_final_03/` 与 `results_aoe_autonomy_03/` 原样保留，属于迁移前实现。后者并网28轮、离网19轮，中央与ADMM目标差约0.312679%和0.0335635%；这些历史数值不作为当前原生迁移通过的证据。旧运行代码快照仍在历史结果 `code/` 中，当前 `run.py` 已停止外部桥接和Python物理路径。

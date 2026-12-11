@@ -1,0 +1,22 @@
+AOE ID,Enabled,AOE name,Trigger Type,Trigger Parameter,Variable Definition,
+83001,TRUE,论文案例自定义控制,Event_Drive,,,
+,,,,,,
+AOE ID,Variable Definition,,,,,
+83001,u0:0;d0:0;u1:0;d1:0;u2:0;d2:0;hp:0;hm:0,,,,,
+,,,,,,
+AOE ID,event ID,Name,Type,Timeout(ms),Expression,
+83001,1,接收调度输入,Condition,0,1,
+83001,2,计算控制候选,Condition,0,1,
+83001,3,发布控制命令,Condition,0,1,
+,,,,,,
+AOE ID,Source and Target Node,Name,Fail Mode,Type,Action Parameters1,Action Parameters2
+83001,1;2,同步求解或表达式路径,STOP_ALL,MILP,"min((1)*(250*u0+50*d0)+(1)*(250*u1+50*d1)+(1)*(250*u2+50*d2)+(1)*(880*hp+320*hm));
+base0+u0-d0>=0;
+base0+u0-d0<=1.2;
+base1+u1-d1>=0;
+base1+u1-d1<=0.3;
+base2+u2-d2>=0;
+base2+u2-d2<=0.3;
+u0+u1+u2+hp-d0-d1-d2-hm==delta;
+u0:[3/0/1.2],d0:[3/0/1.2],u1:[3/0/0.3],d1:[3/0/0.3],u2:[3/0/0.3],d2:[3/0/0.3],hp:[3/0/20],hm:[3/0/20]",
+83001,2;3,发布真实控制结果,STOP_ALL,SET_POINTS,,cmd_u0:u0;cmd_d0:d0;cmd_u1:u1;cmd_d1:d1;cmd_u2:u2;cmd_d2:d2;cmd_hp:hp;cmd_hm:hm

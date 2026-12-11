@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from run import DEFAULT_BIN, run
+from legacy_run_bridge import DEFAULT_BIN, run
 from verify import verify
 from network import scenario, simulate
 

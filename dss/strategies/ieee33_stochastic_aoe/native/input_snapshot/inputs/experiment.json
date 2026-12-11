@@ -1,0 +1,51 @@
+{
+  "development_seed": 20261210,
+  "training_seed": 20142329846,
+  "validation_seed": 2026150015,
+  "training_count": 1000,
+  "reduced_count": 15,
+  "development_count": 96,
+  "validation_count": 1500,
+  "forecast_mw": [
+    0.3,
+    0.6,
+    0.6,
+    0.5
+  ],
+  "renewable_capacity_mw": 0.8,
+  "load_mw": [
+    3.715,
+    1.2,
+    0.72
+  ],
+  "load_std_fraction": 0.02,
+  "mg2_load_mw": 0.9,
+  "mt_capacity_mw": [
+    1.2,
+    0.3,
+    0.9,
+    0.3
+  ],
+  "fuel_per_mwh": 100,
+  "redispatch_per_mwh": 150,
+  "balancing_premium_per_mwh": 600,
+  "wholesale_per_mwh": 280,
+  "mg_import_per_mwh": 300,
+  "export_price_candidates_per_mwh": [
+    230,
+    250,
+    270
+  ],
+  "retail_per_mwh": [
+    300,
+    200,
+    200,
+    200
+  ],
+  "physical_vmin": 0.9,
+  "physical_vmax": 1.1,
+  "min_total_improvement_fraction": 0.005,
+  "min_redispatch_improvement_fraction": 0.005,
+  "feasibility_tolerance": 2e-05,
+  "description": "单时段；MW、Mvar、美元；MG2固定供需相等，冻结检验集不参与选价或训练。"
+}

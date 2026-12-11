@@ -3,3 +3,8 @@
 
 # Bundle manifests hash source assets byte-for-byte; preserve this official CRLF file.
 dss/rssbundle/EPRITestCircuits/ckt24/Run_Ckt24.rssbundle/dss/EPRITestCircuits/ckt24/AllocationFactors_Base.Txt -text
+
+# 原生案例按完整字节校验输入身份，保留生成器输出的 CSV 换行符。
+dss/strategies/decc_admm_aoe/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+dss/strategies/ieee123_restoration_aoe/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+dss/strategies/ieee33_stochastic_aoe/native/**/*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

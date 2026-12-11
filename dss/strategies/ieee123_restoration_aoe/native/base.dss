@@ -1,0 +1,379 @@
+! 冻结 IEEE123 的原生物理基准；源指令按原顺序离线展开。
+Clear
+Set DefaultBaseFrequency=60
+New object=circuit.ieee123
+~ basekv=4.16 Bus1=150 pu=1.00 R1=0 X1=0.0001 R0=0 X0=0.0001
+new transformer.reg1a phases=3 windings=2 buses=[150 150r] conns=[wye wye] kvs=[4.16 4.16] kvas=[5000 5000] XHL=.001 %LoadLoss=0.00001 ppm=0.0
+new regcontrol.creg1a transformer=reg1a winding=2 vreg=120 band=2 ptratio=20 ctprim=700 R=3 X=7.5
+New linecode.1 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.086666667 | 0.029545455 0.088371212 | 0.02907197 0.029924242 0.087405303]
+~ xmatrix = [0.204166667 | 0.095018939 0.198522727 | 0.072897727 0.080227273 0.201723485]
+~ cmatrix = [2.851710072 | -0.920293787  3.004631862 | -0.350755566  -0.585011253 2.71134756]
+New linecode.2 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.088371212 | 0.02992424  0.087405303 | 0.029545455 0.02907197 0.086666667]
+~ xmatrix = [0.198522727 | 0.080227273  0.201723485 | 0.095018939 0.072897727 0.204166667]
+~ cmatrix = [3.004631862 | -0.585011253 2.71134756 | -0.920293787  -0.350755566  2.851710072]
+New linecode.3 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.087405303 | 0.02907197 0.086666667  | 0.029924242 0.029545455 0.088371212]
+~ xmatrix = [0.201723485 | 0.072897727 0.204166667 | 0.080227273 0.095018939 0.198522727]
+~ cmatrix = [2.71134756  | -0.350755566 2.851710072 | -0.585011253 -0.920293787 3.004631862]
+New linecode.4 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.087405303 | 0.029924242 0.088371212 | 0.02907197   0.029545455 0.086666667]
+~ xmatrix = [0.201723485 | 0.080227273 0.198522727 | 0.072897727 0.095018939 0.204166667]
+~ cmatrix = [2.71134756  | -0.585011253 3.004631862 | -0.350755566 -0.920293787 2.851710072]
+New linecode.5 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.088371212  |  0.029545455  0.086666667  |  0.029924242  0.02907197  0.087405303]
+~ xmatrix = [0.198522727  |  0.095018939  0.204166667  |  0.080227273  0.072897727  0.201723485]
+~ cmatrix = [3.004631862  | -0.920293787  2.851710072  |  -0.585011253  -0.350755566  2.71134756]
+New linecode.6 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.086666667 | 0.02907197  0.087405303 | 0.029545455  0.029924242  0.088371212]
+~ xmatrix = [0.204166667 | 0.072897727  0.201723485 | 0.095018939  0.080227273  0.198522727]
+~ cmatrix = [2.851710072 | -0.350755566  2.71134756 | -0.920293787  -0.585011253  3.004631862]
+New linecode.7 nphases=2 BaseFreq=60 units=kft
+~ rmatrix = [0.086666667 | 0.02907197  0.087405303]
+~ xmatrix = [0.204166667 | 0.072897727  0.201723485]
+~ cmatrix = [2.569829596 | -0.52995137  2.597460011]
+New linecode.8 nphases=2 BaseFreq=60 units=kft
+~ rmatrix = [0.086666667 | 0.02907197  0.087405303]
+~ xmatrix = [0.204166667 | 0.072897727  0.201723485]
+~ cmatrix = [2.569829596 | -0.52995137  2.597460011]
+New linecode.9 nphases=1 BaseFreq=60 units=kft
+~ rmatrix = [0.251742424]
+~ xmatrix = [0.255208333]
+~ cmatrix = [2.270366128]
+New linecode.10 nphases=1 BaseFreq=60 units=kft
+~ rmatrix = [0.251742424]
+~ xmatrix = [0.255208333]
+~ cmatrix = [2.270366128]
+New linecode.11 nphases=1 BaseFreq=60 units=kft
+~ rmatrix = [0.251742424]
+~ xmatrix = [0.255208333]
+~ cmatrix = [2.270366128]
+New linecode.12 nphases=3 BaseFreq=60 units=kft
+~ rmatrix = [0.288049242 | 0.09844697  0.29032197 | 0.093257576  0.09844697  0.288049242]
+~ xmatrix = [0.142443182 | 0.052556818  0.135643939 | 0.040852273  0.052556818  0.142443182]
+~ cmatrix = [33.77150149 | 0  33.77150149 | 0  0  33.77150149]
+New linecode.300 nphases=3 basefreq=60   units=kft
+~ rmatrix = [0.253181818   |  0.039791667     0.250719697  |   0.040340909      0.039128788     0.251780303]
+~ xmatrix = [0.252708333   |  0.109450758     0.256988636  |   0.094981061      0.086950758     0.255132576]
+~ CMATRIX = [2.680150309   | -0.769281006     2.5610381    |  -0.499507676     -0.312072984     2.455590387]
+New linecode.301 nphases=3 basefreq=60   units=kft
+~ rmatrix = [0.365530303   |   0.04407197      0.36282197   |   0.04467803       0.043333333     0.363996212]
+~ xmatrix = [0.267329545   |   0.122007576     0.270473485  |   0.107784091      0.099204545     0.269109848]
+~ cmatrix = [2.572492163   |  -0.72160598      2.464381882  |  -0.472329395     -0.298961096     2.368881119]
+New linecode.302 nphases=1 basefreq=60   units=kft
+~ rmatrix = (0.530208 )
+~ xmatrix = (0.281345 )
+~ cmatrix = (2.12257 )
+New linecode.303 nphases=1 basefreq=60   units=kft
+~ rmatrix = (0.530208 )
+~ xmatrix = (0.281345 )
+~ cmatrix = (2.12257 )
+New linecode.304 nphases=1 basefreq=60   units=kft
+~ rmatrix = (0.363958 )
+~ xmatrix = (0.269167 )
+~ cmatrix = (2.1922 )
+New linecode.400 nphases=3 BaseFreq=60
+~ rmatrix = (0.088205 | 0.0312137 0.0901946 | 0.0306264 0.0316143 0.0889665 )
+~ xmatrix = (0.20744 | 0.0935314 0.200783 | 0.0760312 0.0855879 0.204877 )
+~ cmatrix = (2.90301 | -0.679335 3.15896 | -0.22313 -0.481416 2.8965 )
+New linecode.601 nphases=3 BaseFreq=60
+~ rmatrix = [0.065625    | 0.029545455  0.063920455  | 0.029924242  0.02907197  0.064659091]
+~ xmatrix = [0.192784091 | 0.095018939  0.19844697   | 0.080227273  0.072897727  0.195984848]
+~ cmatrix = [3.164838036 | -1.002632425  2.993981593 | -0.632736516  -0.372608713  2.832670203]
+New linecode.602 nphases=3 BaseFreq=60
+~ rmatrix = [0.142537879 | 0.029924242  0.14157197   | 0.029545455  0.02907197  0.140833333]
+~ xmatrix = [0.22375     | 0.080227273  0.226950758  | 0.095018939  0.072897727  0.229393939]
+~ cmatrix = [2.863013423 | -0.543414918  2.602031589 | -0.8492585  -0.330962141  2.725162768]
+New linecode.603 nphases=2 BaseFreq=60
+~ rmatrix = [0.251780303 | 0.039128788  0.250719697]
+~ xmatrix = [0.255132576 | 0.086950758  0.256988636]
+~ cmatrix = [2.366017603 | -0.452083836  2.343963508]
+New linecode.604 nphases=2 BaseFreq=60
+~ rmatrix = [0.250719697 | 0.039128788   0.251780303]
+~ xmatrix = [0.256988636  | 0.086950758  0.255132576]
+~ cmatrix = [2.343963508 | -0.452083836 2.366017603]
+New linecode.605 nphases=1 BaseFreq=60
+~ rmatrix = [0.251742424]
+~ xmatrix = [0.255208333]
+~ cmatrix = [2.270366128]
+New linecode.606 nphases=3 BaseFreq=60
+~ rmatrix = [0.151174242 | 0.060454545  0.149450758 | 0.053958333  0.060454545  0.151174242]
+~ xmatrix = [0.084526515 | 0.006212121  0.076534091 | -0.002708333  0.006212121  0.084526515]
+~ cmatrix = [48.67459408 | 0  48.67459408 | 0  0  48.67459408]
+New linecode.607 nphases=1 BaseFreq=60
+~ rmatrix = [0.254261364]
+~ xmatrix = [0.097045455]
+~ cmatrix = [44.70661522]
+New linecode.721 nphases=3 BaseFreq=60
+~ rmatrix = [0.055416667 | 0.012746212  0.050113636  | 0.006382576  0.012746212  0.055416667]
+~ xmatrix = [0.037367424 | -0.006969697  0.035984848 | -0.007897727  -0.006969697  0.037367424]
+~ cmatrix = [80.27484728 | 0  80.27484728            | 0  0  80.27484728]
+New linecode.722 nphases=3 BaseFreq=60
+~ rmatrix = [0.089981061 | 0.030852273  0.085        | 0.023371212  0.030852273  0.089981061]
+~ xmatrix = [0.056306818 | -0.006174242  0.050719697 | -0.011496212  -0.006174242  0.056306818]
+~ cmatrix = [64.2184109 | 0  64.2184109              | 0  0  64.2184109]
+New linecode.723 nphases=3 BaseFreq=60
+~ rmatrix = [0.245 | 0.092253788  0.246628788 | 0.086837121  0.092253788  0.245]
+~ xmatrix = [0.127140152 | 0.039981061  0.119810606 | 0.028806818  0.039981061  0.127140152]
+~ cmatrix = [37.5977112 | 0  37.5977112 | 0  0  37.5977112]
+New linecode.724 nphases=3 BaseFreq=60
+~ rmatrix = [0.396818182 | 0.098560606  0.399015152 | 0.093295455  0.098560606  0.396818182]
+~ xmatrix = [0.146931818 | 0.051856061  0.140113636 | 0.040208333  0.051856061  0.146931818]
+~ cmatrix = [30.26701029 | 0  30.26701029 | 0  0  30.26701029]
+New Line.L115            Bus1=149        Bus2=1          LineCode=1    Length=0.4    units=kft
+New Line.L1     Phases=1 Bus1=1.2        Bus2=2.2        LineCode=10   Length=0.175  units=kft
+New Line.L2     Phases=1 Bus1=1.3        Bus2=3.3        LineCode=11   Length=0.25   units=kft
+New Line.L3     Phases=3 Bus1=1.1.2.3    Bus2=7.1.2.3    LineCode=1    Length=0.3    units=kft
+New Line.L4     Phases=1 Bus1=3.3        Bus2=4.3        LineCode=11   Length=0.2    units=kft
+New Line.L5     Phases=1 Bus1=3.3        Bus2=5.3        LineCode=11   Length=0.325  units=kft
+New Line.L6     Phases=1 Bus1=5.3        Bus2=6.3        LineCode=11   Length=0.25   units=kft
+New Line.L7     Phases=3 Bus1=7.1.2.3    Bus2=8.1.2.3    LineCode=1    Length=0.2    units=kft
+New Line.L8     Phases=1 Bus1=8.2        Bus2=12.2       LineCode=10   Length=0.225  units=kft
+New Line.L9     Phases=1 Bus1=8.1        Bus2=9.1        LineCode=9    Length=0.225  units=kft
+New Line.L10    Phases=3 Bus1=8.1.2.3    Bus2=13.1.2.3   LineCode=1    Length=0.3    units=kft
+New Line.L11    Phases=1 Bus1=9r.1       Bus2=14.1       LineCode=9    Length=0.425  units=kft
+New Line.L12    Phases=1 Bus1=13.3       Bus2=34.3       LineCode=11   Length=0.15   units=kft
+New Line.L13    Phases=3 Bus1=13.1.2.3   Bus2=18.1.2.3   LineCode=2    Length=0.825  units=kft
+New Line.L14    Phases=1 Bus1=14.1       Bus2=11.1       LineCode=9    Length=0.25   units=kft
+New Line.L15    Phases=1 Bus1=14.1       Bus2=10.1       LineCode=9    Length=0.25   units=kft
+New Line.L16    Phases=1 Bus1=15.3       Bus2=16.3       LineCode=11   Length=0.375  units=kft
+New Line.L17    Phases=1 Bus1=15.3       Bus2=17.3       LineCode=11   Length=0.35   units=kft
+New Line.L18    Phases=1 Bus1=18.1       Bus2=19.1       LineCode=9    Length=0.25   units=kft
+New Line.L19    Phases=3 Bus1=18.1.2.3   Bus2=21.1.2.3   LineCode=2    Length=0.3    units=kft
+New Line.L20    Phases=1 Bus1=19.1       Bus2=20.1       LineCode=9    Length=0.325  units=kft
+New Line.L21    Phases=1 Bus1=21.2       Bus2=22.2       LineCode=10   Length=0.525  units=kft
+New Line.L22    Phases=3 Bus1=21.1.2.3   Bus2=23.1.2.3   LineCode=2    Length=0.25   units=kft
+New Line.L23    Phases=1 Bus1=23.3       Bus2=24.3       LineCode=11   Length=0.55   units=kft
+New Line.L24    Phases=3 Bus1=23.1.2.3   Bus2=25.1.2.3   LineCode=2    Length=0.275  units=kft
+New Line.L25    Phases=2 Bus1=25r.1.3    Bus2=26.1.3     LineCode=7    Length=0.35   units=kft
+New Line.L26    Phases=3 Bus1=25.1.2.3   Bus2=28.1.2.3   LineCode=2    Length=0.2    units=kft
+New Line.L27    Phases=2 Bus1=26.1.3     Bus2=27.1.3     LineCode=7    Length=0.275  units=kft
+New Line.L28    Phases=1 Bus1=26.3       Bus2=31.3       LineCode=11   Length=0.225  units=kft
+New Line.L29    Phases=1 Bus1=27.1       Bus2=33.1       LineCode=9    Length=0.5    units=kft
+New Line.L30    Phases=3 Bus1=28.1.2.3   Bus2=29.1.2.3   LineCode=2    Length=0.3    units=kft
+New Line.L31    Phases=3 Bus1=29.1.2.3   Bus2=30.1.2.3   LineCode=2    Length=0.35   units=kft
+New Line.L32    Phases=3 Bus1=30.1.2.3   Bus2=250.1.2.3  LineCode=2    Length=0.2    units=kft
+New Line.L33    Phases=1 Bus1=31.3       Bus2=32.3       LineCode=11   Length=0.3    units=kft
+New Line.L34    Phases=1 Bus1=34.3       Bus2=15.3       LineCode=11   Length=0.1    units=kft
+New Line.L35    Phases=2 Bus1=35.1.2     Bus2=36.1.2     LineCode=8    Length=0.65   units=kft
+New Line.L36    Phases=3 Bus1=35.1.2.3   Bus2=40.1.2.3   LineCode=1    Length=0.25   units=kft
+New Line.L37    Phases=1 Bus1=36.1       Bus2=37.1       LineCode=9    Length=0.3    units=kft
+New Line.L38    Phases=1 Bus1=36.2       Bus2=38.2       LineCode=10   Length=0.25   units=kft
+New Line.L39    Phases=1 Bus1=38.2       Bus2=39.2       LineCode=10   Length=0.325  units=kft
+New Line.L40    Phases=1 Bus1=40.3       Bus2=41.3       LineCode=11   Length=0.325  units=kft
+New Line.L41    Phases=3 Bus1=40.1.2.3   Bus2=42.1.2.3   LineCode=1    Length=0.25   units=kft
+New Line.L42    Phases=1 Bus1=42.2       Bus2=43.2       LineCode=10   Length=0.5    units=kft
+New Line.L43    Phases=3 Bus1=42.1.2.3   Bus2=44.1.2.3   LineCode=1    Length=0.2    units=kft
+New Line.L44    Phases=1 Bus1=44.1       Bus2=45.1       LineCode=9    Length=0.2    units=kft
+New Line.L45    Phases=3 Bus1=44.1.2.3   Bus2=47.1.2.3   LineCode=1    Length=0.25   units=kft
+New Line.L46    Phases=1 Bus1=45.1       Bus2=46.1       LineCode=9    Length=0.3    units=kft
+New Line.L47    Phases=3 Bus1=47.1.2.3   Bus2=48.1.2.3   LineCode=4    Length=0.15   units=kft
+New Line.L48    Phases=3 Bus1=47.1.2.3   Bus2=49.1.2.3   LineCode=4    Length=0.25   units=kft
+New Line.L49    Phases=3 Bus1=49.1.2.3   Bus2=50.1.2.3   LineCode=4    Length=0.25   units=kft
+New Line.L50    Phases=3 Bus1=50.1.2.3   Bus2=51.1.2.3   LineCode=4    Length=0.25   units=kft
+New Line.L51    Phases=3 Bus1=51.1.2.3   Bus2=151.1.2.3  LineCode=4    Length=0.5    units=kft
+New Line.L52    Phases=3 Bus1=52.1.2.3   Bus2=53.1.2.3   LineCode=1    Length=0.2    units=kft
+New Line.L53    Phases=3 Bus1=53.1.2.3   Bus2=54.1.2.3   LineCode=1    Length=0.125  units=kft
+New Line.L54    Phases=3 Bus1=54.1.2.3   Bus2=55.1.2.3   LineCode=1    Length=0.275  units=kft
+New Line.L55    Phases=3 Bus1=54.1.2.3   Bus2=57.1.2.3   LineCode=3    Length=0.35   units=kft
+New Line.L56    Phases=3 Bus1=55.1.2.3   Bus2=56.1.2.3   LineCode=1    Length=0.275  units=kft
+New Line.L57    Phases=1 Bus1=57.2       Bus2=58.2       LineCode=10   Length=0.25   units=kft
+New Line.L58    Phases=3 Bus1=57.1.2.3   Bus2=60.1.2.3   LineCode=3    Length=0.75   units=kft
+New Line.L59    Phases=1 Bus1=58.2       Bus2=59.2       LineCode=10   Length=0.25   units=kft
+New Line.L60    Phases=3 Bus1=60.1.2.3   Bus2=61.1.2.3   LineCode=5    Length=0.55   units=kft
+New Line.L61    Phases=3 Bus1=60.1.2.3   Bus2=62.1.2.3   LineCode=12   Length=0.25   units=kft
+New Line.L62    Phases=3 Bus1=62.1.2.3   Bus2=63.1.2.3   LineCode=12   Length=0.175  units=kft
+New Line.L63    Phases=3 Bus1=63.1.2.3   Bus2=64.1.2.3   LineCode=12   Length=0.35   units=kft
+New Line.L64    Phases=3 Bus1=64.1.2.3   Bus2=65.1.2.3   LineCode=12   Length=0.425  units=kft
+New Line.L65    Phases=3 Bus1=65.1.2.3   Bus2=66.1.2.3   LineCode=12   Length=0.325  units=kft
+New Line.L66    Phases=1 Bus1=67.1       Bus2=68.1       LineCode=9    Length=0.2    units=kft
+New Line.L67    Phases=3 Bus1=67.1.2.3   Bus2=72.1.2.3   LineCode=3    Length=0.275  units=kft
+New Line.L68    Phases=3 Bus1=67.1.2.3   Bus2=97.1.2.3   LineCode=3    Length=0.25   units=kft
+New Line.L69    Phases=1 Bus1=68.1       Bus2=69.1       LineCode=9    Length=0.275  units=kft
+New Line.L70    Phases=1 Bus1=69.1       Bus2=70.1       LineCode=9    Length=0.325  units=kft
+New Line.L71    Phases=1 Bus1=70.1       Bus2=71.1       LineCode=9    Length=0.275  units=kft
+New Line.L72    Phases=1 Bus1=72.3       Bus2=73.3       LineCode=11   Length=0.275  units=kft
+New Line.L73    Phases=3 Bus1=72.1.2.3   Bus2=76.1.2.3   LineCode=3    Length=0.2    units=kft
+New Line.L74    Phases=1 Bus1=73.3       Bus2=74.3       LineCode=11   Length=0.35   units=kft
+New Line.L75    Phases=1 Bus1=74.3       Bus2=75.3       LineCode=11   Length=0.4    units=kft
+New Line.L76    Phases=3 Bus1=76.1.2.3   Bus2=77.1.2.3   LineCode=6    Length=0.4    units=kft
+New Line.L77    Phases=3 Bus1=76.1.2.3   Bus2=86.1.2.3   LineCode=3    Length=0.7    units=kft
+New Line.L78    Phases=3 Bus1=77.1.2.3   Bus2=78.1.2.3   LineCode=6    Length=0.1    units=kft
+New Line.L79    Phases=3 Bus1=78.1.2.3   Bus2=79.1.2.3   LineCode=6    Length=0.225  units=kft
+New Line.L80    Phases=3 Bus1=78.1.2.3   Bus2=80.1.2.3   LineCode=6    Length=0.475  units=kft
+New Line.L81    Phases=3 Bus1=80.1.2.3   Bus2=81.1.2.3   LineCode=6    Length=0.175  units=kft
+New Line.L82    Phases=3 Bus1=81.1.2.3   Bus2=82.1.2.3   LineCode=6    Length=0.25   units=kft
+New Line.L83    Phases=1 Bus1=81.3       Bus2=84.3       LineCode=11   Length=0.675  units=kft
+New Line.L84    Phases=3 Bus1=82.1.2.3   Bus2=83.1.2.3   LineCode=6    Length=0.25   units=kft
+New Line.L85    Phases=1 Bus1=84.3       Bus2=85.3       LineCode=11   Length=0.475  units=kft
+New Line.L86    Phases=3 Bus1=86.1.2.3   Bus2=87.1.2.3   LineCode=6    Length=0.45   units=kft
+New Line.L87    Phases=1 Bus1=87.1       Bus2=88.1       LineCode=9    Length=0.175  units=kft
+New Line.L88    Phases=3 Bus1=87.1.2.3   Bus2=89.1.2.3   LineCode=6    Length=0.275  units=kft
+New Line.L89    Phases=1 Bus1=89.2       Bus2=90.2       LineCode=10   Length=0.25   units=kft
+New Line.L90    Phases=3 Bus1=89.1.2.3   Bus2=91.1.2.3   LineCode=6    Length=0.225  units=kft
+New Line.L91    Phases=1 Bus1=91.3       Bus2=92.3       LineCode=11   Length=0.3    units=kft
+New Line.L92    Phases=3 Bus1=91.1.2.3   Bus2=93.1.2.3   LineCode=6    Length=0.225  units=kft
+New Line.L93    Phases=1 Bus1=93.1       Bus2=94.1       LineCode=9    Length=0.275  units=kft
+New Line.L94    Phases=3 Bus1=93.1.2.3   Bus2=95.1.2.3   LineCode=6    Length=0.3    units=kft
+New Line.L95    Phases=1 Bus1=95.2       Bus2=96.2       LineCode=10   Length=0.2    units=kft
+New Line.L96    Phases=3 Bus1=97.1.2.3   Bus2=98.1.2.3   LineCode=3    Length=0.275  units=kft
+New Line.L97    Phases=3 Bus1=98.1.2.3   Bus2=99.1.2.3   LineCode=3    Length=0.55   units=kft
+New Line.L98    Phases=3 Bus1=99.1.2.3   Bus2=100.1.2.3  LineCode=3    Length=0.3    units=kft
+New Line.L99    Phases=3 Bus1=100.1.2.3  Bus2=450.1.2.3  LineCode=3    Length=0.8    units=kft
+New Line.L118   Phases=3 Bus1=197.1.2.3  Bus2=101.1.2.3  LineCode=3    Length=0.25   units=kft
+New Line.L100   Phases=1 Bus1=101.3      Bus2=102.3      LineCode=11   Length=0.225  units=kft
+New Line.L101   Phases=3 Bus1=101.1.2.3  Bus2=105.1.2.3  LineCode=3    Length=0.275  units=kft
+New Line.L102   Phases=1 Bus1=102.3      Bus2=103.3      LineCode=11   Length=0.325  units=kft
+New Line.L103   Phases=1 Bus1=103.3      Bus2=104.3      LineCode=11   Length=0.7    units=kft
+New Line.L104   Phases=1 Bus1=105.2      Bus2=106.2      LineCode=10   Length=0.225  units=kft
+New Line.L105   Phases=3 Bus1=105.1.2.3  Bus2=108.1.2.3  LineCode=3    Length=0.325  units=kft
+New Line.L106   Phases=1 Bus1=106.2      Bus2=107.2      LineCode=10   Length=0.575  units=kft
+New Line.L107   Phases=1 Bus1=108.1      Bus2=109.1      LineCode=9    Length=0.45   units=kft
+New Line.L108   Phases=3 Bus1=108.1.2.3  Bus2=300.1.2.3  LineCode=3    Length=1      units=kft
+New Line.L109   Phases=1 Bus1=109.1      Bus2=110.1      LineCode=9    Length=0.3    units=kft
+New Line.L110   Phases=1 Bus1=110.1      Bus2=111.1      LineCode=9    Length=0.575  units=kft
+New Line.L111   Phases=1 Bus1=110.1      Bus2=112.1      LineCode=9    Length=0.125  units=kft
+New Line.L112   Phases=1 Bus1=112.1      Bus2=113.1      LineCode=9    Length=0.525  units=kft
+New Line.L113   Phases=1 Bus1=113.1      Bus2=114.1      LineCode=9    Length=0.325  units=kft
+New Line.L114   Phases=3 Bus1=135.1.2.3  Bus2=35.1.2.3   LineCode=4    Length=0.375  units=kft
+New Line.L116   Phases=3 Bus1=152.1.2.3  Bus2=52.1.2.3   LineCode=1    Length=0.4    units=kft
+New Line.L117   Phases=3 Bus1=160r.1.2.3 Bus2=67.1.2.3   LineCode=6    Length=0.35   units=kft
+New Line.Sw1    phases=3  Bus1=150r   Bus2=149    switch=yes r1=1e-3 r0=1e-3 x1=0.000 x0=0.000 c1=0.000 c0=0.000 Length=0.001
+New Line.Sw2    phases=3  Bus1=13     Bus2=152    switch=yes r1=1e-3 r0=1e-3 x1=0.000 x0=0.000 c1=0.000 c0=0.000 Length=0.001
+New Line.Sw3    phases=3  Bus1=18     Bus2=135    switch=yes r1=1e-3 r0=1e-3 x1=0.000 x0=0.000 c1=0.000 c0=0.000 Length=0.001
+New Line.Sw4    phases=3  Bus1=60     Bus2=160    switch=yes r1=1e-3 r0=1e-3 x1=0.000 x0=0.000 c1=0.000 c0=0.000 Length=0.001
+New Line.Sw5    phases=3  Bus1=97     Bus2=197    switch=yes r1=1e-3 r0=1e-3 x1=0.000 x0=0.000 c1=0.000 c0=0.000 Length=0.001
+New Line.Sw6    phases=3  Bus1=61     Bus2=61s    switch=yes r1=1e-3 r0=1e-3 x1=0.000 x0=0.000 c1=0.000 c0=0.000 Length=0.001
+New Line.Sw7    phases=3  Bus1=151    Bus2=300_OPEN   switch=yes r1=1e-3 r0=1e-3  x1=0.000 x0=0.000 c1=0.000 c0=0.000 Length=0.001
+New Line.Sw8    phases=1  Bus1=54.1   Bus2=94_OPEN.1  switch=yes r1=1e-3 r0=1e-3  x1=0.000 x0=0.000 c1=0.000 c0=0.000 Length=0.001
+New Transformer.XFM1  Phases=3   Windings=2 Xhl=2.72
+~ wdg=1 bus=61s       conn=Delta kv=4.16    kva=150    %r=0.635
+~ wdg=2 bus=610       conn=Delta kv=0.48    kva=150    %r=0.635
+New Capacitor.C83       Bus1=83      Phases=3     kVAR=600     kV=4.16
+New Capacitor.C88a      Bus1=88.1    Phases=1     kVAR=50      kV=2.402
+New Capacitor.C90b      Bus1=90.2    Phases=1     kVAR=50      kV=2.402
+New Capacitor.C92c      Bus1=92.3    Phases=1     kVAR=50      kV=2.402
+new transformer.reg2a phases=1          windings=2   bank=reg2     buses=[9.1     9r.1]   conns=[wye wye]       kvs=[2.402 2.402] kvas=[2000 2000] XHL=.01 %LoadLoss=0.00001 ppm=0.0
+new transformer.reg3a phases=1          windings=2   bank=reg3     buses=[25.1   25r.1]   conns=[wye wye]       kvs=[2.402 2.402] kvas=[2000 2000] XHL=.01 %LoadLoss=0.00001 ppm=0.0
+new transformer.reg4a phases=1          windings=2   bank=reg4     buses=[160.1 160r.1]   conns=[wye wye]       kvs=[2.402 2.402] kvas=[2000 2000] XHL=.01 %LoadLoss=0.00001 ppm=0.0
+new transformer.reg3c like=reg3a                     bank=reg3     buses=[25.3   25r.3]      ppm=0.0
+new transformer.reg4b like=reg4a                     bank=reg4     buses=[160.2 160r.2]      ppm=0.0
+new transformer.reg4c like=reg4a                     bank=reg4     buses=[160.3 160r.3]      ppm=0.0
+new regcontrol.creg2a               transformer=reg2a winding=2         vreg=120     band=2  ptratio=20 ctprim=50  R=0.4   X=0.4
+new regcontrol.creg3a               transformer=reg3a winding=2         vreg=120     band=1  ptratio=20 ctprim=50  R=0.4   X=0.4
+new regcontrol.creg3c like=creg3a   transformer=reg3c
+new regcontrol.creg4a               transformer=reg4a winding=2         vreg=124     band=2  ptratio=20 ctprim=300 R=0.6   X=1.3
+new regcontrol.creg4b like=creg4a   transformer=reg4b                                                              R=1.4   X=2.6
+new regcontrol.creg4c like=creg4a   transformer=reg4c                                                              R=0.2   X=1.4
+New Load.S1a   Bus1=1.1    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S2b   Bus1=2.2    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S4c   Bus1=4.3    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S5c   Bus1=5.3    Phases=1 Conn=Wye   Model=5 kV=2.4   kW=20.0  kvar=10.0
+New Load.S6c   Bus1=6.3    Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S7a   Bus1=7.1    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S9a   Bus1=9.1    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S10a  Bus1=10.1   Phases=1 Conn=Wye   Model=5 kV=2.4   kW=20.0  kvar=10.0
+New Load.S11a  Bus1=11.1   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S12b  Bus1=12.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S16c  Bus1=16.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S17c  Bus1=17.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S19a  Bus1=19.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S20a  Bus1=20.1   Phases=1 Conn=Wye   Model=5 kV=2.4   kW=40.0  kvar=20.0
+New Load.S22b  Bus1=22.2   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S24c  Bus1=24.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S28a  Bus1=28.1   Phases=1 Conn=Wye   Model=5 kV=2.4   kW=40.0  kvar=20.0
+New Load.S29a  Bus1=29.1   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S30c  Bus1=30.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S31c  Bus1=31.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S32c  Bus1=32.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S33a  Bus1=33.1   Phases=1 Conn=Wye   Model=5 kV=2.4   kW=40.0  kvar=20.0
+New Load.S34c  Bus1=34.3   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S35a  Bus1=35.1.2 Phases=1 Conn=Delta Model=1 kV=4.160 kW=40.0  kvar=20.0
+New Load.S37a  Bus1=37.1   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S38b  Bus1=38.2   Phases=1 Conn=Wye   Model=5 kV=2.4   kW=20.0  kvar=10.0
+New Load.S39b  Bus1=39.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S41c  Bus1=41.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S42a  Bus1=42.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S43b  Bus1=43.2   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S45a  Bus1=45.1   Phases=1 Conn=Wye   Model=5 kV=2.4   kW=20.0  kvar=10.0
+New Load.S46a  Bus1=46.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S47   Bus1=47     Phases=3 Conn=Wye   Model=5 kV=4.160 kW=105.0 kvar=75.0
+New Load.S48   Bus1=48     Phases=3 Conn=Wye   Model=2 kV=4.160 kW=210.0 kVAR=150.0
+New Load.S49a  Bus1=49.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=35.0  kvar=25.0
+New Load.S49b  Bus1=49.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=70.0  kvar=50.0
+New Load.S49c  Bus1=49.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=35.0  kvar=20.0
+New Load.S50c  Bus1=50.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S51a  Bus1=51.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S52a  Bus1=52.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S53a  Bus1=53.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S55a  Bus1=55.1   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=20.0  kvar=10.0
+New Load.S56b  Bus1=56.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S58b  Bus1=58.2   Phases=1 Conn=Wye   Model=5 kV=2.4   kW=20.0  kvar=10.0
+New Load.S59b  Bus1=59.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S60a  Bus1=60.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S62c  Bus1=62.3   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S63a  Bus1=63.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S64b  Bus1=64.2   Phases=1 Conn=Wye   Model=5 kV=2.4   kW=75.0  kvar=35.0
+New Load.S65a  Bus1=65.1.2 Phases=1 Conn=Delta Model=2 kV=4.160 kW=35.0  kvar=25.0
+New Load.S65b  Bus1=65.2.3 Phases=1 Conn=Delta Model=2 kV=4.160 kW=35.0  kvar=25.0
+New Load.S65c  Bus1=65.3.1 Phases=1 Conn=Delta Model=2 kV=4.160 kW=70.0  kvar=50.0
+New Load.S66c  Bus1=66.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=75.0  kvar=35.0
+New Load.S68a  Bus1=68.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S69a  Bus1=69.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S70a  Bus1=70.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S71a  Bus1=71.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S73c  Bus1=73.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S74c  Bus1=74.3   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S75c  Bus1=75.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S76a  Bus1=76.1.2 Phases=1 Conn=Delta Model=5 kV=4.160 kW=105.0 kvar=80.0
+New Load.S76b  Bus1=76.2.3 Phases=1 Conn=Delta Model=5 kV=4.160 kW=70.0  kvar=50.0
+New Load.S76c  Bus1=76.3.1 Phases=1 Conn=Delta Model=5 kV=4.160 kW=70.0  kvar=50.0
+New Load.S77b  Bus1=77.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S79a  Bus1=79.1   Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S80b  Bus1=80.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S82a  Bus1=82.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S83c  Bus1=83.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S84c  Bus1=84.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S85c  Bus1=85.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S86b  Bus1=86.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S87b  Bus1=87.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S88a  Bus1=88.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S90b  Bus1=90.2   Phases=1 Conn=Wye   Model=5 kV=2.4   kW=40.0  kvar=20.0
+New Load.S92c  Bus1=92.3   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S94a  Bus1=94.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S95b  Bus1=95.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S96b  Bus1=96.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S98a  Bus1=98.1   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S99b  Bus1=99.2   Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S100c Bus1=100.3  Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S102c Bus1=102.3  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S103c Bus1=103.3  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S104c Bus1=104.3  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S106b Bus1=106.2  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S107b Bus1=107.2  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S109a Bus1=109.1  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0
+New Load.S111a Bus1=111.1  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+New Load.S112a Bus1=112.1  Phases=1 Conn=Wye   Model=5 kV=2.4   kW=20.0  kvar=10.0
+New Load.S113a Bus1=113.1  Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0
+New Load.S114a Bus1=114.1  Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0
+Set VoltageBases = [4.16, 0.48]
+CalcVoltageBases
+BatchEdit RegControl..* enabled=no
+BatchEdit Capacitor..* enabled=no
+BatchEdit Load..* model=1
+Edit Line.sw7 bus2=300
+New Load.paper72 bus1=72.1.2.3 phases=3 conn=wye model=1 kv=4.16 kw=70 kvar=35
+New Generator.dg1 bus1=151.1.2.3 phases=3 conn=wye kv=4.16 kw=0 kvar=0 model=1 vminpu=.8 vmaxpu=1.2
+New Vsource.dg1 bus1=151.1.2.3 phases=3 basekv=4.16 pu=1 r1=.00001 x1=.00001 r0=.00001 x0=.00001
+New Generator.dg2 bus1=50.1.2.3 phases=3 conn=wye kv=4.16 kw=0 kvar=0 model=1 vminpu=.8 vmaxpu=1.2
+New Generator.dg3 bus1=49.1.2.3 phases=3 conn=wye kv=4.16 kw=0 kvar=0 model=1 vminpu=.8 vmaxpu=1.2
+New Generator.dg4 bus1=300.1.2.3 phases=3 conn=wye kv=4.16 kw=0 kvar=0 model=1 vminpu=.8 vmaxpu=1.2
+New Vsource.dg4 bus1=300.1.2.3 phases=3 basekv=4.16 pu=1 r1=.00001 x1=.00001 r0=.00001 x0=.00001
+New Generator.dg5 bus1=108.1.2.3 phases=3 conn=wye kv=4.16 kw=0 kvar=0 model=1 vminpu=.8 vmaxpu=1.2
+New Generator.dg6 bus1=105.1.2.3 phases=3 conn=wye kv=4.16 kw=0 kvar=0 model=1 vminpu=.8 vmaxpu=1.2
+New Generator.dg7 bus1=109.1 phases=1 conn=wye kv=2.402 kw=0 kvar=0 model=1 vminpu=.8 vmaxpu=1.2
+New Generator.dg8 bus1=72.1.2.3 phases=3 conn=wye kv=4.16 kw=0 kvar=0 model=1 vminpu=.8 vmaxpu=1.2
+New Vsource.dg8 bus1=72.1.2.3 phases=3 basekv=4.16 pu=1 r1=.00001 x1=.00001 r0=.00001 x0=.00001
+New Generator.dg9 bus1=86.1.2.3 phases=3 conn=wye kv=4.16 kw=0 kvar=0 model=1 vminpu=.8 vmaxpu=1.2
+CalcVoltageBases

@@ -1,0 +1,61 @@
+// 训练、三策略共同场景回放、原生交流物理与统一结算由一次 CLI 执行。
+
+// replay_states 与 physics_bindings 仅含离线冻结的原始数据和设备布局。
+
+replay_states = import_df("sparrowzz/dss/strategies/ieee33_stochastic_aoe/native/development.csv");
+
+physics_bindings = import_df("sparrowzz/dss/strategies/ieee33_stochastic_aoe/native/bindings.csv");
+
+training_inputs = df(alias("training", request_id));
+
+training_spec = df(alias("sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/training_workflow.csv", model_csv));
+
+[training_commands, training_audit, training_solvers] = aoe_workflow(training_inputs, training_spec);
+
+deterministic_plan = select(alias(0, strategy), alias("forecast_0", forecast_request_id), alias(col(cmd_deterministic_g0), base0), alias(col(cmd_deterministic_g1), base1), alias(col(cmd_deterministic_g3), base2), alias(col(cmd_deterministic_g2), base_g2), alias(col(cmd_deterministic_sell), sell), alias(col(cmd_deterministic_mg0), mg_base0), alias(col(cmd_deterministic_mg1), mg_base1), alias(col(cmd_deterministic_mg2), mg_base2), alias(col(cmd_deterministic_hv), hv_base_linear_mw), alias(col(cmd_deterministic_price_candidate_index), price_candidate_index), training_commands);
+
+stochastic_plan = select(alias(1, strategy), alias("forecast_1", forecast_request_id), alias(col(cmd_stochastic_g0), base0), alias(col(cmd_stochastic_g1), base1), alias(col(cmd_stochastic_g3), base2), alias(col(cmd_stochastic_g2), base_g2), alias(col(cmd_stochastic_sell), sell), alias(col(cmd_stochastic_mg0), mg_base0), alias(col(cmd_stochastic_mg1), mg_base1), alias(col(cmd_stochastic_mg2), mg_base2), alias(col(cmd_stochastic_hv), hv_base_linear_mw), alias(col(cmd_stochastic_price_candidate_index), price_candidate_index), training_commands);
+
+centralized_plan = select(alias(2, strategy), alias("forecast_2", forecast_request_id), alias(col(cmd_centralized_g0), base0), alias(col(cmd_centralized_g1), base1), alias(col(cmd_centralized_g3), base2), alias(col(cmd_centralized_g2), base_g2), alias(col(cmd_centralized_sell), sell), alias(col(cmd_centralized_mg0), mg_base0), alias(col(cmd_centralized_mg1), mg_base1), alias(col(cmd_centralized_mg2), mg_base2), alias(col(cmd_centralized_hv), hv_base_linear_mw), alias(-1, price_candidate_index), training_commands);
+
+plans = concat("vertical", deterministic_plan, stochastic_plan, centralized_plan);
+
+replay_inputs = join(replay_states, plans, strategy, strategy, "inner");
+
+replay_spec = df(alias("sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/replay_workflow.csv", model_csv), alias("strategy,base0,base1,base2,sell,load0,load1,load2,renew0,renew1,renew2,renew3", input_columns));
+
+[replay_commands, replay_audit, replay_solvers] = aoe_workflow(replay_inputs, replay_spec);
+
+actual_snapshots = select(col(request_id), col(load0), col(load1), col(load2), col(renew0), col(renew1), col(renew2), col(renew3), col(cmd_g0), col(cmd_g1), col(cmd_g2), col(cmd_g3), alias(1.0, one), alias(0.0, zero), replay_commands);
+
+forecast_snapshots = select(alias(col(forecast_request_id), request_id), alias(3.715, load0), alias(1.2, load1), alias(0.72, load2), alias(0.3, renew0), alias(0.6, renew1), alias(0.6, renew2), alias(0.5, renew3), alias(col(base0), cmd_g0), alias(col(base1), cmd_g1), alias(col(base_g2), cmd_g2), alias(col(base2), cmd_g3), alias(1.0, one), alias(0.0, zero), plans);
+
+snapshots = concat("vertical", actual_snapshots, forecast_snapshots);
+
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, imported_para] = project_dss_static_model("sparrowzz/dss/strategies/ieee33_stochastic_aoe/native/network.dss");
+
+physics_para = with_columns(alias("exact", line_model), alias("radial", batch_method), alias(1e-10, tol), alias(100, max_iter), alias(12660 / sqrt(3), batch_voltage_base_v), imported_para);
+
+[physical_summary, physical_bus_phase, physical_branch_flow, physical_source_flow, physical_load_state, physical_generator_state, physical_transformer_winding_flow, physical_port_audit] = ds_pf_batch(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, snapshots, physics_bindings, physics_para);
+
+actual_physics = join(replay_commands, physical_summary, request_id, request_id, "inner");
+
+forecast_physics = join(plans, physical_summary, forecast_request_id, request_id, "inner");
+
+baseline = select(col(strategy), alias(col(hv_p_w) / 1e6, hv_base_physical_mw), forecast_physics);
+
+actual_with_baseline = join(actual_physics, baseline, strategy, strategy, "inner");
+
+physical_units = with_columns(alias(col(hv_p_w) / 1e6, hv_mw), alias(col(hv_q_var) / 1e6, hv_mvar), alias(col(p_loss) / 1e6, loss_mw), alias(col(vmin_pu), vmin), alias(col(vmax_pu), vmax), actual_with_baseline);
+
+trades = with_columns(alias(col(load0)+col(load1)+col(load2)+0.9-col(renew0)-col(renew1)-col(renew2)-col(renew3)-col(cmd_g0)-col(cmd_g1)-col(cmd_g2)-col(cmd_g3), hv_linear_mw), alias(col(load1)-col(renew1)-col(renew2)-col(cmd_g1), mg_exchange0), alias(0.0, mg_exchange1), alias(col(load2)-col(renew3)-col(cmd_g3), mg_exchange2), physical_units);
+
+payments = with_columns(alias(300*((col(mg_base0))+abs(col(mg_base0)))/2-col(sell)*(abs(col(mg_base0))-(col(mg_base0)))/2+300*(((col(mg_exchange0)-col(mg_base0)))+abs((col(mg_exchange0)-col(mg_base0))))/2-col(sell)*(abs((col(mg_exchange0)-col(mg_base0)))-((col(mg_exchange0)-col(mg_base0))))/2+600*abs((col(mg_exchange0)-col(mg_base0))), mg_payment0), alias(300*((col(mg_base1))+abs(col(mg_base1)))/2-col(sell)*(abs(col(mg_base1))-(col(mg_base1)))/2+300*(((col(mg_exchange1)-col(mg_base1)))+abs((col(mg_exchange1)-col(mg_base1))))/2-col(sell)*(abs((col(mg_exchange1)-col(mg_base1)))-((col(mg_exchange1)-col(mg_base1))))/2+600*abs((col(mg_exchange1)-col(mg_base1))), mg_payment1), alias(300*((col(mg_base2))+abs(col(mg_base2)))/2-col(sell)*(abs(col(mg_base2))-(col(mg_base2)))/2+300*(((col(mg_exchange2)-col(mg_base2)))+abs((col(mg_exchange2)-col(mg_base2))))/2-col(sell)*(abs((col(mg_exchange2)-col(mg_base2)))-((col(mg_exchange2)-col(mg_base2))))/2+600*abs((col(mg_exchange2)-col(mg_base2))), mg_payment2), trades);
+
+cost_parts = with_columns(alias(150*(abs(col(cmd_g0)-col(base0))+abs(col(cmd_g1)-col(base1))+abs(col(cmd_g2)-col(base_g2))+abs(col(cmd_g3)-col(base2))), mt_redispatch_cost), alias(600*abs(col(hv_mw)-col(hv_base_physical_mw)), balancing_cost), payments);
+
+costs = with_columns(alias(col(mt_redispatch_cost)+col(balancing_cost), redispatch_cost), alias(100*(col(cmd_g0)+col(cmd_g1)+col(cmd_g2)+col(cmd_g3))+280*col(hv_mw)+col(mt_redispatch_cost)+col(balancing_cost), total_cost), cost_parts);
+
+dispatch = with_columns(alias(300*col(load0)-(100*col(cmd_g0)+150*abs(col(cmd_g0)-col(base0)))-280*col(hv_mw)-col(balancing_cost)+col(mg_payment0)+col(mg_payment1)+col(mg_payment2), profit0), alias(200*col(load1)-(100*col(cmd_g1)+150*abs(col(cmd_g1)-col(base1)))-col(mg_payment0), profit1), alias(180-(100*col(cmd_g2)+150*abs(col(cmd_g2)-col(base_g2))), profit2), alias(200*col(load2)-(100*col(cmd_g3)+150*abs(col(cmd_g3)-col(base2)))-col(mg_payment2), profit3), costs);
+
+[native_training_commands, native_training_audit, native_training_solvers, native_plans, native_replay_commands, native_replay_audit, native_replay_solvers, native_physical_summary, native_physical_bus_phase, native_physical_branch_flow, native_physical_source_flow, native_physical_load_state, native_physical_generator_state, native_physical_transformer_winding_flow, native_physical_port_audit, native_snapshots, native_dispatch] = collect_frames(training_commands, training_audit, training_solvers, plans, replay_commands, replay_audit, replay_solvers, physical_summary, physical_bus_phase, physical_branch_flow, physical_source_flow, physical_load_state, physical_generator_state, physical_transformer_winding_flow, physical_port_audit, snapshots, dispatch);
