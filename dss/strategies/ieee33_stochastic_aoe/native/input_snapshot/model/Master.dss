@@ -1,0 +1,125 @@
+! 线路来源和近似范围见SOURCES.md；三相平衡恒功率负荷。
+clear
+new circuit.ieee33 basekv=12.66 pu=1.04 phases=3 bus1=b1 mvasc3=100000 mvasc1=100000
+set defaultbasefrequency=60
+new line.l1_2 bus1=b1 bus2=b2 phases=3 r1=0.0922 x1=0.047 r0=0.0922 x0=0.047 c1=0 c0=0 length=1 units=km
+new line.l2_3 bus1=b2 bus2=b3 phases=3 r1=0.493 x1=0.2511 r0=0.493 x0=0.2511 c1=0 c0=0 length=1 units=km
+new line.l3_4 bus1=b3 bus2=b4 phases=3 r1=0.366 x1=0.1864 r0=0.366 x0=0.1864 c1=0 c0=0 length=1 units=km
+new line.l4_5 bus1=b4 bus2=b5 phases=3 r1=0.3811 x1=0.1941 r0=0.3811 x0=0.1941 c1=0 c0=0 length=1 units=km
+new line.l5_6 bus1=b5 bus2=b6 phases=3 r1=0.819 x1=0.707 r0=0.819 x0=0.707 c1=0 c0=0 length=1 units=km
+new line.l6_7 bus1=b6 bus2=b7 phases=3 r1=0.1872 x1=0.6188 r0=0.1872 x0=0.6188 c1=0 c0=0 length=1 units=km
+new line.l7_8 bus1=b7 bus2=b8 phases=3 r1=0.7114 x1=0.2351 r0=0.7114 x0=0.2351 c1=0 c0=0 length=1 units=km
+new line.l8_9 bus1=b8 bus2=b9 phases=3 r1=1.03 x1=0.74 r0=1.03 x0=0.74 c1=0 c0=0 length=1 units=km
+new line.l9_10 bus1=b9 bus2=b10 phases=3 r1=1.044 x1=0.74 r0=1.044 x0=0.74 c1=0 c0=0 length=1 units=km
+new line.l10_11 bus1=b10 bus2=b11 phases=3 r1=0.1966 x1=0.065 r0=0.1966 x0=0.065 c1=0 c0=0 length=1 units=km
+new line.l11_12 bus1=b11 bus2=b12 phases=3 r1=0.3744 x1=0.1238 r0=0.3744 x0=0.1238 c1=0 c0=0 length=1 units=km
+new line.l12_13 bus1=b12 bus2=b13 phases=3 r1=1.468 x1=1.155 r0=1.468 x0=1.155 c1=0 c0=0 length=1 units=km
+new line.l13_14 bus1=b13 bus2=b14 phases=3 r1=0.5416 x1=0.7129 r0=0.5416 x0=0.7129 c1=0 c0=0 length=1 units=km
+new line.l14_15 bus1=b14 bus2=b15 phases=3 r1=0.591 x1=0.526 r0=0.591 x0=0.526 c1=0 c0=0 length=1 units=km
+new line.l15_16 bus1=b15 bus2=b16 phases=3 r1=0.7463 x1=0.545 r0=0.7463 x0=0.545 c1=0 c0=0 length=1 units=km
+new line.l16_17 bus1=b16 bus2=b17 phases=3 r1=1.289 x1=1.721 r0=1.289 x0=1.721 c1=0 c0=0 length=1 units=km
+new line.l17_18 bus1=b17 bus2=b18 phases=3 r1=0.732 x1=0.574 r0=0.732 x0=0.574 c1=0 c0=0 length=1 units=km
+new line.l2_19 bus1=b2 bus2=b19 phases=3 r1=0.164 x1=0.1565 r0=0.164 x0=0.1565 c1=0 c0=0 length=1 units=km
+new line.l19_20 bus1=b19 bus2=b20 phases=3 r1=1.5042 x1=1.3554 r0=1.5042 x0=1.3554 c1=0 c0=0 length=1 units=km
+new line.l20_21 bus1=b20 bus2=b21 phases=3 r1=0.4095 x1=0.4784 r0=0.4095 x0=0.4784 c1=0 c0=0 length=1 units=km
+new line.l21_22 bus1=b21 bus2=b22 phases=3 r1=0.7089 x1=0.9373 r0=0.7089 x0=0.9373 c1=0 c0=0 length=1 units=km
+new line.l3_23 bus1=b3 bus2=b23 phases=3 r1=0.4512 x1=0.3083 r0=0.4512 x0=0.3083 c1=0 c0=0 length=1 units=km
+new line.l23_24 bus1=b23 bus2=b24 phases=3 r1=0.898 x1=0.7091 r0=0.898 x0=0.7091 c1=0 c0=0 length=1 units=km
+new line.l24_25 bus1=b24 bus2=b25 phases=3 r1=0.896 x1=0.7011 r0=0.896 x0=0.7011 c1=0 c0=0 length=1 units=km
+new line.l6_26 bus1=b6 bus2=b26 phases=3 r1=0.203 x1=0.1034 r0=0.203 x0=0.1034 c1=0 c0=0 length=1 units=km
+new line.l26_27 bus1=b26 bus2=b27 phases=3 r1=0.2842 x1=0.1447 r0=0.2842 x0=0.1447 c1=0 c0=0 length=1 units=km
+new line.l27_28 bus1=b27 bus2=b28 phases=3 r1=1.059 x1=0.9337 r0=1.059 x0=0.9337 c1=0 c0=0 length=1 units=km
+new line.l28_29 bus1=b28 bus2=b29 phases=3 r1=0.8042 x1=0.7006 r0=0.8042 x0=0.7006 c1=0 c0=0 length=1 units=km
+new line.l29_30 bus1=b29 bus2=b30 phases=3 r1=0.5075 x1=0.2585 r0=0.5075 x0=0.2585 c1=0 c0=0 length=1 units=km
+new line.l30_31 bus1=b30 bus2=b31 phases=3 r1=0.9744 x1=0.963 r0=0.9744 x0=0.963 c1=0 c0=0 length=1 units=km
+new line.l31_32 bus1=b31 bus2=b32 phases=3 r1=0.3105 x1=0.3619 r0=0.3105 x0=0.3619 c1=0 c0=0 length=1 units=km
+new line.l32_33 bus1=b32 bus2=b33 phases=3 r1=0.341 x1=0.5302 r0=0.341 x0=0.5302 c1=0 c0=0 length=1 units=km
+new line.l30_34 bus1=b30 bus2=b34 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l34_35 bus1=b34 bus2=b35 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l35_36 bus1=b35 bus2=b36 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l36_37 bus1=b36 bus2=b37 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l37_38 bus1=b37 bus2=b38 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l36_39 bus1=b36 bus2=b39 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l39_40 bus1=b39 bus2=b40 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l14_41 bus1=b14 bus2=b41 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l41_42 bus1=b41 bus2=b42 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l42_43 bus1=b42 bus2=b43 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l43_44 bus1=b43 bus2=b44 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l41_45 bus1=b41 bus2=b45 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l45_46 bus1=b45 bus2=b46 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l46_47 bus1=b46 bus2=b47 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l21_48 bus1=b21 bus2=b48 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l48_49 bus1=b48 bus2=b49 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l49_50 bus1=b49 bus2=b50 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l50_51 bus1=b50 bus2=b51 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l51_52 bus1=b51 bus2=b52 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new line.l52_53 bus1=b52 bus2=b53 phases=3 r1=0.09616536 x1=0.16027560000000002 r0=0.09616536 x0=0.16027560000000002 c1=0 c0=0 length=1 units=km
+new load.ld2 bus1=b2 phases=3 conn=wye kv=12.66 kw=100.0 kvar=60.0 model=1 vminpu=.5
+new load.ld3 bus1=b3 phases=3 conn=wye kv=12.66 kw=90.0 kvar=40.0 model=1 vminpu=.5
+new load.ld4 bus1=b4 phases=3 conn=wye kv=12.66 kw=120.0 kvar=80.0 model=1 vminpu=.5
+new load.ld5 bus1=b5 phases=3 conn=wye kv=12.66 kw=60.0 kvar=30.0 model=1 vminpu=.5
+new load.ld6 bus1=b6 phases=3 conn=wye kv=12.66 kw=60.0 kvar=20.0 model=1 vminpu=.5
+new load.ld7 bus1=b7 phases=3 conn=wye kv=12.66 kw=200.0 kvar=100.0 model=1 vminpu=.5
+new load.ld8 bus1=b8 phases=3 conn=wye kv=12.66 kw=200.0 kvar=100.0 model=1 vminpu=.5
+new load.ld9 bus1=b9 phases=3 conn=wye kv=12.66 kw=60.0 kvar=20.0 model=1 vminpu=.5
+new load.ld10 bus1=b10 phases=3 conn=wye kv=12.66 kw=60.0 kvar=20.0 model=1 vminpu=.5
+new load.ld11 bus1=b11 phases=3 conn=wye kv=12.66 kw=45.0 kvar=30.0 model=1 vminpu=.5
+new load.ld12 bus1=b12 phases=3 conn=wye kv=12.66 kw=60.0 kvar=35.0 model=1 vminpu=.5
+new load.ld13 bus1=b13 phases=3 conn=wye kv=12.66 kw=60.0 kvar=35.0 model=1 vminpu=.5
+new load.ld14 bus1=b14 phases=3 conn=wye kv=12.66 kw=120.0 kvar=80.0 model=1 vminpu=.5
+new load.ld15 bus1=b15 phases=3 conn=wye kv=12.66 kw=60.0 kvar=10.0 model=1 vminpu=.5
+new load.ld16 bus1=b16 phases=3 conn=wye kv=12.66 kw=60.0 kvar=20.0 model=1 vminpu=.5
+new load.ld17 bus1=b17 phases=3 conn=wye kv=12.66 kw=60.0 kvar=20.0 model=1 vminpu=.5
+new load.ld18 bus1=b18 phases=3 conn=wye kv=12.66 kw=90.0 kvar=40.0 model=1 vminpu=.5
+new load.ld19 bus1=b19 phases=3 conn=wye kv=12.66 kw=90.0 kvar=40.0 model=1 vminpu=.5
+new load.ld20 bus1=b20 phases=3 conn=wye kv=12.66 kw=90.0 kvar=40.0 model=1 vminpu=.5
+new load.ld21 bus1=b21 phases=3 conn=wye kv=12.66 kw=90.0 kvar=40.0 model=1 vminpu=.5
+new load.ld22 bus1=b22 phases=3 conn=wye kv=12.66 kw=90.0 kvar=40.0 model=1 vminpu=.5
+new load.ld23 bus1=b23 phases=3 conn=wye kv=12.66 kw=90.0 kvar=50.0 model=1 vminpu=.5
+new load.ld24 bus1=b24 phases=3 conn=wye kv=12.66 kw=420.0 kvar=200.0 model=1 vminpu=.5
+new load.ld25 bus1=b25 phases=3 conn=wye kv=12.66 kw=420.0 kvar=200.0 model=1 vminpu=.5
+new load.ld26 bus1=b26 phases=3 conn=wye kv=12.66 kw=60.0 kvar=25.0 model=1 vminpu=.5
+new load.ld27 bus1=b27 phases=3 conn=wye kv=12.66 kw=60.0 kvar=25.0 model=1 vminpu=.5
+new load.ld28 bus1=b28 phases=3 conn=wye kv=12.66 kw=60.0 kvar=20.0 model=1 vminpu=.5
+new load.ld29 bus1=b29 phases=3 conn=wye kv=12.66 kw=120.0 kvar=70.0 model=1 vminpu=.5
+new load.ld30 bus1=b30 phases=3 conn=wye kv=12.66 kw=200.0 kvar=600.0 model=1 vminpu=.5
+new load.ld31 bus1=b31 phases=3 conn=wye kv=12.66 kw=150.0 kvar=70.0 model=1 vminpu=.5
+new load.ld32 bus1=b32 phases=3 conn=wye kv=12.66 kw=210.0 kvar=100.0 model=1 vminpu=.5
+new load.ld33 bus1=b33 phases=3 conn=wye kv=12.66 kw=60.0 kvar=40.0 model=1 vminpu=.5
+new load.ld34 bus1=b34 phases=3 conn=wye kv=12.66 kw=200.0 kvar=120.0 model=1 vminpu=.5
+new load.ld35 bus1=b35 phases=3 conn=wye kv=12.66 kw=200.0 kvar=120.0 model=1 vminpu=.5
+new load.ld37 bus1=b37 phases=3 conn=wye kv=12.66 kw=200.0 kvar=120.0 model=1 vminpu=.5
+new load.ld38 bus1=b38 phases=3 conn=wye kv=12.66 kw=200.0 kvar=120.0 model=1 vminpu=.5
+new load.ld39 bus1=b39 phases=3 conn=wye kv=12.66 kw=200.0 kvar=120.0 model=1 vminpu=.5
+new load.ld40 bus1=b40 phases=3 conn=wye kv=12.66 kw=200.0 kvar=120.0 model=1 vminpu=.5
+new load.ld42 bus1=b42 phases=3 conn=wye kv=12.66 kw=150.0 kvar=100.0 model=1 vminpu=.5
+new load.ld43 bus1=b43 phases=3 conn=wye kv=12.66 kw=150.0 kvar=100.0 model=1 vminpu=.5
+new load.ld44 bus1=b44 phases=3 conn=wye kv=12.66 kw=150.0 kvar=100.0 model=1 vminpu=.5
+new load.ld45 bus1=b45 phases=3 conn=wye kv=12.66 kw=150.0 kvar=100.0 model=1 vminpu=.5
+new load.ld46 bus1=b46 phases=3 conn=wye kv=12.66 kw=150.0 kvar=100.0 model=1 vminpu=.5
+new load.ld47 bus1=b47 phases=3 conn=wye kv=12.66 kw=150.0 kvar=100.0 model=1 vminpu=.5
+new load.ld48 bus1=b48 phases=3 conn=wye kv=12.66 kw=120.0 kvar=80.0 model=1 vminpu=.5
+new load.ld49 bus1=b49 phases=3 conn=wye kv=12.66 kw=120.0 kvar=80.0 model=1 vminpu=.5
+new load.ld50 bus1=b50 phases=3 conn=wye kv=12.66 kw=120.0 kvar=80.0 model=1 vminpu=.5
+new load.ld51 bus1=b51 phases=3 conn=wye kv=12.66 kw=120.0 kvar=80.0 model=1 vminpu=.5
+new load.ld52 bus1=b52 phases=3 conn=wye kv=12.66 kw=120.0 kvar=80.0 model=1 vminpu=.5
+new load.ld53 bus1=b53 phases=3 conn=wye kv=12.66 kw=120.0 kvar=80.0 model=1 vminpu=.5
+new generator.g2 bus1=b2 phases=3 conn=wye kv=12.66 kw=300 kvar=300 kva=900 model=1 vminpu=.5
+new generator.g7 bus1=b7 phases=3 conn=wye kv=12.66 kw=300 kvar=300 kva=900 model=1 vminpu=.5
+new generator.g19 bus1=b19 phases=3 conn=wye kv=12.66 kw=300 kvar=300 kva=900 model=1 vminpu=.5
+new generator.g26 bus1=b26 phases=3 conn=wye kv=12.66 kw=300 kvar=300 kva=900 model=1 vminpu=.5
+new generator.g39 bus1=b39 phases=3 conn=wye kv=12.66 kw=300 kvar=300 kva=900 model=1 vminpu=.5
+new generator.g42 bus1=b42 phases=3 conn=wye kv=12.66 kw=300 kvar=200 kva=900 model=1 vminpu=.5
+new generator.g45 bus1=b45 phases=3 conn=wye kv=12.66 kw=300 kvar=200 kva=900 model=1 vminpu=.5
+new generator.g47 bus1=b47 phases=3 conn=wye kv=12.66 kw=300 kvar=200 kva=900 model=1 vminpu=.5
+new generator.g52 bus1=b52 phases=3 conn=wye kv=12.66 kw=300 kvar=300 kva=900 model=1 vminpu=.5
+new generator.g10 bus1=b10 phases=3 conn=wye kv=12.66 kw=300 kvar=0 kva=900 model=1 vminpu=.5
+new generator.g35 bus1=b35 phases=3 conn=wye kv=12.66 kw=600 kvar=0 kva=900 model=1 vminpu=.5
+new generator.g36 bus1=b36 phases=3 conn=wye kv=12.66 kw=600 kvar=0 kva=900 model=1 vminpu=.5
+new generator.g49 bus1=b49 phases=3 conn=wye kv=12.66 kw=500 kvar=0 kva=900 model=1 vminpu=.5
+set voltagebases=[12.66]
+calcvoltagebases
+set tolerance=1e-10
+set maxiterations=100
+set maxcontroliter=100
+solve

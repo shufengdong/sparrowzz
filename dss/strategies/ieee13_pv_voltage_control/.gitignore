@@ -12,3 +12,5 @@
 /experiment_archive/events.jsonl
 /experiment_archive/evidence/*
 !/experiment_archive/evidence/study_roles.json
+# 当前原生入口的运行证据和冻结副本。
+/results_native_*/

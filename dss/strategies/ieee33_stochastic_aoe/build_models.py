@@ -3,8 +3,8 @@ import json
 from pathlib import Path
 import sys
 ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT.parent/'paper_reproductions'))
-from common import write_milp
+sys.path.insert(0,str(ROOT.parents[1]))
+from tools.aoe_build import write_milp
 C=json.loads((ROOT/'inputs/experiment.json').read_text())
 TRAIN=json.loads((ROOT/'inputs/training_reduced.json').read_text())
 BASE=[C['load_mw'][0]-.3,C['load_mw'][1]-1.2,C['load_mw'][2]-.5]
@@ -159,4 +159,6 @@ if __name__=='__main__':
     central_training()
     evaluation()
     dss_model()
+    from build_workflows import training, replay
+    training(); replay()
     print('已生成AOE分主体求解模型和53节点OpenDSS网络。')

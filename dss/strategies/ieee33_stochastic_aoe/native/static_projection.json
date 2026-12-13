@@ -1,0 +1,23 @@
+{
+  "source": "model/Master.dss",
+  "projection": "native/network.dss",
+  "removed_commands": [
+    "solve"
+  ],
+  "generator_nameplate_kva": {
+    "g2": 900,
+    "g7": 900,
+    "g19": 900,
+    "g26": 900,
+    "g39": 900,
+    "g42": 900,
+    "g45": 900,
+    "g47": 900,
+    "g52": 900,
+    "g10": 900,
+    "g35": 900,
+    "g36": 900,
+    "g49": 900
+  },
+  "scope": "model=1 恒 PQ 静态投影；容量由原始优化约束验收，物理等价由独立 OpenDSS 逐快照核查"
+}

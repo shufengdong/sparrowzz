@@ -1,0 +1,88 @@
+{
+  "method": "迁移前后分别从冻结输入在两个空临时目录实际再生成；逐文件比较完整字节，并核对受控原始CSV与points文件。未执行求解或修改原始模型。",
+  "temporary_roots": [
+    "/tmp/aoe-cleanup-regeneration/before",
+    "/tmp/aoe-cleanup-regeneration/after"
+  ],
+  "csv_files": 29,
+  "points_files": 29,
+  "source_metadata": "临时生成workflow.json的solver.source为临时模型绝对路径；不参与数学CSV比较。受控workflow.json未修改。",
+  "cases": {
+    "decc_admm_aoe": {
+      "file_count": 28,
+      "before_equals_after_equals_checked_in": true,
+      "sha256": {
+        "aoes/central_grid.csv": "119b256924e32c2eb28b05853dc6c097d29129898610f21453daf1c3ea589229",
+        "aoes/central_island.csv": "73b12278c5e5750ace5a07f95a5eb99944476221439718b19a33406bf7ad87ba",
+        "aoes/control.csv": "0ed71f5b725277bcdda92c456e96f2d33946b25d7e9affb82304299ee60666b2",
+        "aoes/dms_grid.csv": "f97843ff679cad30a287348bf53038a03c2b5326cedf57b0a8474bb0de3fd06f",
+        "aoes/dms_grid_cold.csv": "82585908422bd481538e7ed019e3a8cb8d70fbf67804830db47bc026abe9e8eb",
+        "aoes/dms_island.csv": "0401164eee2b99eae6c1167d48fb69c71038ee7c17369b50c004f8996c2160c4",
+        "aoes/dms_island_cold.csv": "c1fa6881d1325628705907fffa6bacf2afd19c4d4601e60dc6fb03ab3bf5b3ce",
+        "aoes/dual.csv": "8c76c592f353e718faf515f2e92b3bd92f7f0bb58868b6941f4f51993ea11a2e",
+        "aoes/mc3.csv": "74d4a42376091936cbd484e54979700c621feb2b1978e13116a73aaab9c6c4db",
+        "aoes/mc3_cold.csv": "c54a50e44c9b3015937c982fd0cb0fe0f9e7387eb61d2180283c4da39211021f",
+        "aoes/mc4.csv": "38e02d1ddda202af452c0dd143ffd2d88b8e2c282c45ed6d129647e0c30c1ad0",
+        "aoes/mc4_cold.csv": "47b18e091ed8646bb49e2de9d001bd207c3d98d56bcea7347c7ee05bd65eb86c",
+        "aoes/mc5.csv": "918a62f1f1131e7344013c31112b238ad847b5e5b055cbf5a05283c2c765f260",
+        "aoes/mc5_cold.csv": "b643c254bfa0b23a5ff337aed50b70144e9a14bb55e627469eb426341c43c1f5",
+        "aoes/central_grid.points.json": "50c7f0931957af3aebea368b0934d2db827cd3e896272918abf1d5f64663144f",
+        "aoes/central_island.points.json": "50c7f0931957af3aebea368b0934d2db827cd3e896272918abf1d5f64663144f",
+        "aoes/control.points.json": "0bb8deb4ed35283a2fdeddbaf6b649926786fe059cb76538785777d5c79ec7a4",
+        "aoes/dms_grid.points.json": "cc417118a906d60a45592ad144f6d8e43eac3925da2afe64fd4d88022560d793",
+        "aoes/dms_grid_cold.points.json": "cc417118a906d60a45592ad144f6d8e43eac3925da2afe64fd4d88022560d793",
+        "aoes/dms_island.points.json": "cc417118a906d60a45592ad144f6d8e43eac3925da2afe64fd4d88022560d793",
+        "aoes/dms_island_cold.points.json": "cc417118a906d60a45592ad144f6d8e43eac3925da2afe64fd4d88022560d793",
+        "aoes/dual.points.json": "c45058b0feaf1ead0f94d0083387d8cc0c2a9f54700107387f44a0ed47f3784c",
+        "aoes/mc3.points.json": "471782478313d827fdfa41c5004663967631b06929c104410e73e1c09c99bb0d",
+        "aoes/mc3_cold.points.json": "471782478313d827fdfa41c5004663967631b06929c104410e73e1c09c99bb0d",
+        "aoes/mc4.points.json": "4819bcf805e432e7bfc6bc559f730f1e128cdc61bb031f60db573260b18a1024",
+        "aoes/mc4_cold.points.json": "4819bcf805e432e7bfc6bc559f730f1e128cdc61bb031f60db573260b18a1024",
+        "aoes/mc5.points.json": "c25df432300fcb8e82181b99e18ef900ee393baa9e683888c570e54748d58ac9",
+        "aoes/mc5_cold.points.json": "c25df432300fcb8e82181b99e18ef900ee393baa9e683888c570e54748d58ac9"
+      }
+    },
+    "ieee33_stochastic_aoe": {
+      "file_count": 26,
+      "before_equals_after_equals_checked_in": true,
+      "sha256": {
+        "aoes/central_evaluate.csv": "618983a799f2dd5f7c1cd03cad3a5f3c2fe5b39d16d5e4b081c149efbfe926da",
+        "aoes/central_training.csv": "6ee47a782694fa34d8a7abd1e7921ce1e45a86b0faee43f45191e2c864f0c0a9",
+        "aoes/dno_deterministic.csv": "343578385707696f243786fe6fb118dedc8a29eb2ca005d1ae61a4362dd47459",
+        "aoes/dno_evaluate.csv": "0fe7a2430b381b2ab60b9a945d40d2187d68986fee16a9a203d6d6a5e55be6da",
+        "aoes/dno_stochastic.csv": "627f75cdde0bff276e5dafe531d30c503392219aa4b4f8b043972325750a72b5",
+        "aoes/mg1_deterministic.csv": "f25dd2649c177a1b36458f9c1300741533010ba0c375d96a21f527cd805c64b5",
+        "aoes/mg1_stochastic.csv": "6533a36be4705362a0272d7488ad362c75641cea1b92e8352cb89e706dc6cde2",
+        "aoes/mg2_deterministic.csv": "12681e8e180e0c8faeb1884a47eb49400bdfb9838ca9614bc253b123dbcaa487",
+        "aoes/mg2_stochastic.csv": "10edeb9922eaccb83a8da5d58ae28b364949cb8884997190d01ced1fc9323eb7",
+        "aoes/mg_evaluate.csv": "896623c545f27b502892063408c5e54d12d69e39aa70107ae646936446423578",
+        "aoes/replay_workflow.csv": "d58c48f405c245b71f91c4dda3accc3591e9cc395d42158871a49a880dffc9f4",
+        "aoes/training_workflow.csv": "b05d0f11b008b13350554b9dd679202b1482d77335b951b9b5f203eeed252c00",
+        "aoes/upper_price_choice.csv": "084a2a8ba9a57361becc445ae2c45dd43309bf9b8619519e46f41cbcdd128d18",
+        "aoes/central_evaluate.points.json": "746f48ff3db2bce56f20cee0fd72bd01082bdc7572ae0377cb05a13a3f8757f5",
+        "aoes/central_training.points.json": "c779408bed11bf8a7043d2d12802b98e4db12e4945321a3bdb54cc662f58347c",
+        "aoes/dno_deterministic.points.json": "7ea2a66b55e9a3a55cbcb3cf721e9660bf36bd026b709ca87bf8b306877d2e71",
+        "aoes/dno_evaluate.points.json": "493727b0ea878b149dbd4201cea7e00891fa196ef92484db2f5e482b49edfe9f",
+        "aoes/dno_stochastic.points.json": "5d5ef7dae3e4de4b6f41b23df9b3d1bd03d89371d332053bfd318feefd1bfd0a",
+        "aoes/mg1_deterministic.points.json": "56ed1bc94dcbbdd8c07ac9a98ced3dbeff9c1b27ffd1deefea5a0f02cb39b307",
+        "aoes/mg1_stochastic.points.json": "0d7bfdfa0b7e6e8cebe59457670d199a8877bb687b01a3a5bbb91addc81c5d8f",
+        "aoes/mg2_deterministic.points.json": "56ed1bc94dcbbdd8c07ac9a98ced3dbeff9c1b27ffd1deefea5a0f02cb39b307",
+        "aoes/mg2_stochastic.points.json": "0d7bfdfa0b7e6e8cebe59457670d199a8877bb687b01a3a5bbb91addc81c5d8f",
+        "aoes/mg_evaluate.points.json": "4edf48401bba6ee947627584462ca2f2c8efc60461bff1616c9dcb7031c00ff3",
+        "aoes/replay_workflow.points.json": "f7047a79444a74cfee8e6594b25ac00f47eaab7b0213844cad6a32b61f3ca52d",
+        "aoes/training_workflow.points.json": "807d781c49d3094d2077feda32513dece192d3e3a5e1e68abcea5dd700570eef",
+        "aoes/upper_price_choice.points.json": "04674bf9ab6a624af8a55548f198bb941242ae0bebaa8a61f7b939f4cc27edd7"
+      }
+    },
+    "ieee123_restoration_aoe": {
+      "file_count": 4,
+      "before_equals_after_equals_checked_in": true,
+      "sha256": {
+        "aoes/coordinated.csv": "da152f78eae388e5428ab3f62e87a28d0a0e61bd0d1a73e4497137bff769df17",
+        "aoes/independent.csv": "1f4672e1753e30cf62612036649d69edb7648cb663b83874685cdca40a73fdfa",
+        "aoes/coordinated.points.json": "3c673d9ba24c1da5a0ebb7f90ba5a9f8f8ff0e533704db03576d34cce543d9df",
+        "aoes/independent.points.json": "8153d78ba9b5495835bd8633d718c7ab1a5f412cfb639634c46662982c77287f"
+      }
+    }
+  }
+}

@@ -1,0 +1,31 @@
+// 一次 CLI 执行两个真实 AOE MILP，并逐一执行原生 PSA 交流潮流。
+
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, para] = import_dss("sparrowzz/dss/strategies/ieee123_restoration_aoe/native/base.dss");
+
+pf_para = with_columns(alias("exact", line_model), alias("normal", batch_method), alias(1e-10, tol), alias(100, max_iter), para);
+
+independent_inputs = import_df("sparrowzz/dss/strategies/ieee123_restoration_aoe/native/independent_inputs.csv");
+
+independent_spec = import_df("sparrowzz/dss/strategies/ieee123_restoration_aoe/native/independent_spec.csv");
+
+independent_bindings = import_df("sparrowzz/dss/strategies/ieee123_restoration_aoe/native/independent_bindings.csv");
+
+[independent_commands, independent_audit, independent_solvers] = aoe_workflow(independent_inputs, independent_spec);
+
+independent_snapshots = with_columns(alias(col(cmd_resource_enabled_dg1) * (1 - col(cmd_reference_dg1)), native_generator_enabled_dg1), alias(col(cmd_resource_enabled_dg1) * col(cmd_reference_dg1), native_source_enabled_dg1), alias(col(cmd_resource_enabled_dg2) * (1 - col(cmd_reference_dg2)), native_generator_enabled_dg2), alias(col(cmd_resource_enabled_dg3) * (1 - col(cmd_reference_dg3)), native_generator_enabled_dg3), alias(col(cmd_resource_enabled_dg4) * (1 - col(cmd_reference_dg4)), native_generator_enabled_dg4), alias(col(cmd_resource_enabled_dg4) * col(cmd_reference_dg4), native_source_enabled_dg4), alias(col(cmd_resource_enabled_dg5) * (1 - col(cmd_reference_dg5)), native_generator_enabled_dg5), alias(col(cmd_resource_enabled_dg6) * (1 - col(cmd_reference_dg6)), native_generator_enabled_dg6), alias(col(cmd_resource_enabled_dg7) * (1 - col(cmd_reference_dg7)), native_generator_enabled_dg7), alias(col(cmd_resource_enabled_dg8) * (1 - col(cmd_reference_dg8)), native_generator_enabled_dg8), alias(col(cmd_resource_enabled_dg8) * col(cmd_reference_dg8), native_source_enabled_dg8), alias(col(cmd_resource_enabled_dg9) * (1 - col(cmd_reference_dg9)), native_generator_enabled_dg9), independent_commands);
+
+[independent_summary, independent_bus_phase, independent_branch_flow, independent_source_flow, independent_load_state, independent_generator_state, independent_transformer_winding_flow, independent_port_audit] = ds_pf_batch(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, independent_snapshots, independent_bindings, pf_para);
+
+coordinated_inputs = import_df("sparrowzz/dss/strategies/ieee123_restoration_aoe/native/coordinated_inputs.csv");
+
+coordinated_spec = import_df("sparrowzz/dss/strategies/ieee123_restoration_aoe/native/coordinated_spec.csv");
+
+coordinated_bindings = import_df("sparrowzz/dss/strategies/ieee123_restoration_aoe/native/coordinated_bindings.csv");
+
+[coordinated_commands, coordinated_audit, coordinated_solvers] = aoe_workflow(coordinated_inputs, coordinated_spec);
+
+coordinated_snapshots = with_columns(alias(col(cmd_resource_enabled_dg1) * (1 - col(cmd_reference_dg1)), native_generator_enabled_dg1), alias(col(cmd_resource_enabled_dg1) * col(cmd_reference_dg1), native_source_enabled_dg1), alias(col(cmd_resource_enabled_dg2) * (1 - col(cmd_reference_dg2)), native_generator_enabled_dg2), alias(col(cmd_resource_enabled_dg3) * (1 - col(cmd_reference_dg3)), native_generator_enabled_dg3), alias(col(cmd_resource_enabled_dg4) * (1 - col(cmd_reference_dg4)), native_generator_enabled_dg4), alias(col(cmd_resource_enabled_dg4) * col(cmd_reference_dg4), native_source_enabled_dg4), alias(col(cmd_resource_enabled_dg5) * (1 - col(cmd_reference_dg5)), native_generator_enabled_dg5), alias(col(cmd_resource_enabled_dg6) * (1 - col(cmd_reference_dg6)), native_generator_enabled_dg6), alias(col(cmd_resource_enabled_dg7) * (1 - col(cmd_reference_dg7)), native_generator_enabled_dg7), alias(col(cmd_resource_enabled_dg8) * (1 - col(cmd_reference_dg8)), native_generator_enabled_dg8), alias(col(cmd_resource_enabled_dg8) * col(cmd_reference_dg8), native_source_enabled_dg8), alias(col(cmd_resource_enabled_dg9) * (1 - col(cmd_reference_dg9)), native_generator_enabled_dg9), coordinated_commands);
+
+[coordinated_summary, coordinated_bus_phase, coordinated_branch_flow, coordinated_source_flow, coordinated_load_state, coordinated_generator_state, coordinated_transformer_winding_flow, coordinated_port_audit] = ds_pf_batch(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, coordinated_snapshots, coordinated_bindings, pf_para);
+
+[native_independent_commands, native_independent_audit, native_independent_solvers, native_independent_summary, native_independent_bus_phase, native_independent_branch_flow, native_independent_source_flow, native_independent_load_state, native_independent_generator_state, native_independent_transformer_winding_flow, native_independent_port_audit, native_coordinated_commands, native_coordinated_audit, native_coordinated_solvers, native_coordinated_summary, native_coordinated_bus_phase, native_coordinated_branch_flow, native_coordinated_source_flow, native_coordinated_load_state, native_coordinated_generator_state, native_coordinated_transformer_winding_flow, native_coordinated_port_audit] = collect_frames(independent_commands, independent_audit, independent_solvers, independent_summary, independent_bus_phase, independent_branch_flow, independent_source_flow, independent_load_state, independent_generator_state, independent_transformer_winding_flow, independent_port_audit, coordinated_commands, coordinated_audit, coordinated_solvers, coordinated_summary, coordinated_bus_phase, coordinated_branch_flow, coordinated_source_flow, coordinated_load_state, coordinated_generator_state, coordinated_transformer_winding_flow, coordinated_port_audit);

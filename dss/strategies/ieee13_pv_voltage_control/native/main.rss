@@ -1,0 +1,14 @@
+// 原 BMOPF IEEE13 网络只按离线场景升高源幅值并接入同参数光伏。
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, imported_ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, para] = import_bmopf("sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/network.json");
+
+// 仅保留原 Rust 运行器显式构建的八个字段，避免导入器附加 PV 模型默认列。
+ibr = select(col(name), col(bus), col(terminal_map), col(topology), col(prime_mover), col(s_max), col(p_avail), alias(0.0, q_setpoint), imported_ibr);
+
+load_shape = import_df("sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/load_shape.csv");
+shape_assignment = select(alias("LOAD", device_kind), alias(col(name), device), alias("case_load", duty), load);
+solution = df(alias("DUTY", mode), alias("TIME", control_mode), alias(120, number), alias(10.0, step_size_s), alias(0.0, seconds));
+strategy = df(alias("sparrowzz/dss/strategies/ieee13_pv_voltage_control", strategy_dir));
+qsts_para = with_columns(alias("all", result_steps), alias("exact", line_model), alias(1e-9, tol), alias(100, max_iter), alias(50, max_control_iter), alias("bus_phase,ibr_state,load_state,regulator_state,capacitor_state,summary,strategy_summary,strategy_step,strategy_audit,strategy_source", result), para);
+
+// 空 storage 作为未配置的控制、保护、计量及故障表；控制命令完全由原生 AOE 执行。
+[native_bus_phase, native_ibr_state, native_load_state, native_regulator_state, native_capacitor_state, native_summary, native_strategy_summary, native_strategy_step, native_strategy_audit, native_strategy_source] = ds_radial_qsts(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage, storage, storage, storage, storage, storage, storage, storage, storage, qsts_para, strategy);

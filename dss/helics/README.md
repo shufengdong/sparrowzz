@@ -74,3 +74,9 @@ MUMPS/Ipopt/OpenBLAS，并随包提供 GCC 运行时共享库。
 `engine_contract`、`required_capabilities` 与 catalog 哈希会在启动求解前校验，
 版本不匹配直接失败，不会产生部分成功结果。本次只提交本地资源，未推送远端或
 上传发行资产。
+
+## 与统一示例目录的关系
+
+本目录归为[真实协同集成实验](../docs/example_entrypoints.md)，保持 `psa-helics-federate` 原运行器。`cosim run` 在本机创建 HELICS broker，并启动独立的求解、协调和记录角色；无需手工启动外部 broker，不等于单进程单体仿真。源码路径为 `psa-helics/src/case/runner.rs` 和 `psa-helics/src/qsts/runner.rs`。
+
+`tensoreval` 的一体化 Exact Newton 快照/QSTS 可以提供电气 baseline，无法据此验收联邦时间协调、强制迭代、消息重放、角色失联或回收合同。将本例改成单体求解会改变实验目标，不作为“全部由 tensoreval 独立仿真”的等价迁移。本轮仅核查案例资产及 catalog 哈希，未重新启动联邦；上述发布运行验收保持前次证据身份。

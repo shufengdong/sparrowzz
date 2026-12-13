@@ -1,0 +1,7 @@
+// 仅验证导入设备、相别和候选源身份，不执行潮流。
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, para] = import_dss("sparrowzz/dss/strategies/ieee123_restoration_aoe/native/base.dss");
+probe_line = select(col(name), line);
+probe_switch = select(col(name), switch);
+probe_voltage_source = select(col(name), voltage_source);
+probe_generator = select(col(name), generator);
+probe_transformer = select(col(name), transformer);

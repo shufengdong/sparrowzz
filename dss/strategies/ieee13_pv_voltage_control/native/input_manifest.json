@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "scenario": "validation_final",
+  "steps": 120,
+  "upstream_path": "psa/tests/bmopf/ieee13.json",
+  "upstream_sha256": "cddc0d8546555783d93b20ba0bab25f90c2bdac39fcdc6f1425c8263dbcef1a0",
+  "input_hashes": {
+    "native/network.json": "2ba4e48e6eda7d26bedc7b4c95a1908ebea0166535fd2183791233d1b9ce71b6",
+    "native/load_shape.csv": "c4907f23969c816665a9f7bb92b8521f9dafb56044fb93f56acce7195839d96b",
+    "native/main.rss": "3204229c6c5d55f8ede32ba44b2c216d20f646ad02036a4944d652ea936d5dd7",
+    "manifest.json": "c5b6604b8e81bf11ee6a682c157bed2c6621af4803a7cf29e4cca8daf296eaea",
+    "model.csv": "e98339e0dfc31c99e9a7f9f5918adc03871ebbbb899e14863edf78a07b192a41",
+    "points.csv": "673665b4f7862a4975de33e3cc10a449cc1a20564d07126977bc955b816d917a",
+    "experiment_archive/scenarios/validation_final.json": "1edb7379c74ab9028ece26398ad4dc58dabc845f0572e8a04c0b72b80f733622",
+    "scripts/prepare_native.py": "e421c9effd7849ec1fe553181a691903e5ce4a321638fd945166fe78743585f0"
+  }
+}

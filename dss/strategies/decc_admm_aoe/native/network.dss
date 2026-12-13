@@ -1,0 +1,16 @@
+! DECC六节点平衡三相模型；线路阻抗采用论文表1，基准电压为补充参数。
+clear
+new circuit.decc phases=3 bus1=b1 basekv=0.48 pu=1.01 frequency=60
+edit vsource.source r1=0.000001 x1=0.000001 r0=0.000001 x0=0.000001
+new line.l1 phases=3 bus1=b1 bus2=b2 r1=0.0205 x1=0.0284 r0=0.0205 x0=0.0284 c1=0 c0=0 length=1 units=none normamps=300.703265202930
+new line.l2 phases=3 bus1=b2 bus2=b3 r1=0.0644 x1=0.0667 r0=0.0644 x0=0.0667 c1=0 c0=0 length=1 units=none normamps=300.703265202930
+new line.l3 phases=3 bus1=b3 bus2=b4 r1=0.0205 x1=0.0284 r0=0.0205 x0=0.0284 c1=0 c0=0 length=1 units=none normamps=300.703265202930
+new line.l4 phases=3 bus1=b4 bus2=b5 r1=0.0644 x1=0.0667 r0=0.0644 x0=0.0667 c1=0 c0=0 length=1 units=none normamps=300.703265202930
+new line.l5 phases=3 bus1=b5 bus2=b6 r1=0.0205 x1=0.0284 r0=0.0205 x0=0.0284 c1=0 c0=0 length=1 units=none normamps=300.703265202930
+new load.net2 phases=3 bus1=b2 kv=0.48 kw=0 kvar=0 model=1 vminpu=0.8 vmaxpu=1.2
+new load.net3 phases=3 bus1=b3 kv=0.48 kw=0 kvar=0 model=1 vminpu=0.8 vmaxpu=1.2
+new load.net4 phases=3 bus1=b4 kv=0.48 kw=0 kvar=0 model=1 vminpu=0.8 vmaxpu=1.2
+new load.net5 phases=3 bus1=b5 kv=0.48 kw=0 kvar=0 model=1 vminpu=0.8 vmaxpu=1.2
+new load.net6 phases=3 bus1=b6 kv=0.48 kw=0 kvar=0 model=1 vminpu=0.8 vmaxpu=1.2
+set voltagebases=[0.48]
+calcvoltagebases

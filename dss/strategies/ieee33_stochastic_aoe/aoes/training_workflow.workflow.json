@@ -1,0 +1,1318 @@
+{
+  "model_id": 83011,
+  "stages": [
+    {
+      "stage": null,
+      "name": "工作流请求复位",
+      "condition": "wf_reset==1",
+      "entry_node": 3,
+      "actions": [
+        [
+          4,
+          5
+        ]
+      ]
+    },
+    {
+      "stage": 1,
+      "name": "deterministic价格0微网1",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==1 && (1)",
+      "entry_node": 6,
+      "actions": [
+        [
+          7,
+          8
+        ],
+        [
+          8,
+          9
+        ]
+      ]
+    },
+    {
+      "stage": 2,
+      "name": "deterministic价格0微网2",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==2 && (1)",
+      "entry_node": 10,
+      "actions": [
+        [
+          11,
+          12
+        ],
+        [
+          12,
+          13
+        ]
+      ]
+    },
+    {
+      "stage": 3,
+      "name": "deterministic价格0配电网响应与目标",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==3 && (1)",
+      "entry_node": 14,
+      "actions": [
+        [
+          15,
+          16
+        ],
+        [
+          16,
+          17
+        ],
+        [
+          17,
+          18
+        ]
+      ]
+    },
+    {
+      "stage": 4,
+      "name": "deterministic价格1微网1",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==4 && (1)",
+      "entry_node": 19,
+      "actions": [
+        [
+          20,
+          21
+        ],
+        [
+          21,
+          22
+        ]
+      ]
+    },
+    {
+      "stage": 5,
+      "name": "deterministic价格1微网2",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==5 && (1)",
+      "entry_node": 23,
+      "actions": [
+        [
+          24,
+          25
+        ],
+        [
+          25,
+          26
+        ]
+      ]
+    },
+    {
+      "stage": 6,
+      "name": "deterministic价格1配电网响应与目标",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==6 && (1)",
+      "entry_node": 27,
+      "actions": [
+        [
+          28,
+          29
+        ],
+        [
+          29,
+          30
+        ],
+        [
+          30,
+          31
+        ]
+      ]
+    },
+    {
+      "stage": 7,
+      "name": "deterministic价格2微网1",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==7 && (1)",
+      "entry_node": 32,
+      "actions": [
+        [
+          33,
+          34
+        ],
+        [
+          34,
+          35
+        ]
+      ]
+    },
+    {
+      "stage": 8,
+      "name": "deterministic价格2微网2",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==8 && (1)",
+      "entry_node": 36,
+      "actions": [
+        [
+          37,
+          38
+        ],
+        [
+          38,
+          39
+        ]
+      ]
+    },
+    {
+      "stage": 9,
+      "name": "deterministic价格2配电网响应与目标",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==9 && (1)",
+      "entry_node": 40,
+      "actions": [
+        [
+          41,
+          42
+        ],
+        [
+          42,
+          43
+        ],
+        [
+          43,
+          44
+        ]
+      ]
+    },
+    {
+      "stage": 10,
+      "name": "deterministic上层选价与计划选择",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==10 && (1)",
+      "entry_node": 45,
+      "actions": [
+        [
+          46,
+          47
+        ],
+        [
+          47,
+          48
+        ],
+        [
+          48,
+          49
+        ]
+      ]
+    },
+    {
+      "stage": 11,
+      "name": "stochastic价格0微网1",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==11 && (1)",
+      "entry_node": 50,
+      "actions": [
+        [
+          51,
+          52
+        ],
+        [
+          52,
+          53
+        ]
+      ]
+    },
+    {
+      "stage": 12,
+      "name": "stochastic价格0微网2",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==12 && (1)",
+      "entry_node": 54,
+      "actions": [
+        [
+          55,
+          56
+        ],
+        [
+          56,
+          57
+        ]
+      ]
+    },
+    {
+      "stage": 13,
+      "name": "stochastic价格0配电网响应与目标",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==13 && (1)",
+      "entry_node": 58,
+      "actions": [
+        [
+          59,
+          60
+        ],
+        [
+          60,
+          61
+        ],
+        [
+          61,
+          62
+        ]
+      ]
+    },
+    {
+      "stage": 14,
+      "name": "stochastic价格1微网1",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==14 && (1)",
+      "entry_node": 63,
+      "actions": [
+        [
+          64,
+          65
+        ],
+        [
+          65,
+          66
+        ]
+      ]
+    },
+    {
+      "stage": 15,
+      "name": "stochastic价格1微网2",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==15 && (1)",
+      "entry_node": 67,
+      "actions": [
+        [
+          68,
+          69
+        ],
+        [
+          69,
+          70
+        ]
+      ]
+    },
+    {
+      "stage": 16,
+      "name": "stochastic价格1配电网响应与目标",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==16 && (1)",
+      "entry_node": 71,
+      "actions": [
+        [
+          72,
+          73
+        ],
+        [
+          73,
+          74
+        ],
+        [
+          74,
+          75
+        ]
+      ]
+    },
+    {
+      "stage": 17,
+      "name": "stochastic价格2微网1",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==17 && (1)",
+      "entry_node": 76,
+      "actions": [
+        [
+          77,
+          78
+        ],
+        [
+          78,
+          79
+        ]
+      ]
+    },
+    {
+      "stage": 18,
+      "name": "stochastic价格2微网2",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==18 && (1)",
+      "entry_node": 80,
+      "actions": [
+        [
+          81,
+          82
+        ],
+        [
+          82,
+          83
+        ]
+      ]
+    },
+    {
+      "stage": 19,
+      "name": "stochastic价格2配电网响应与目标",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==19 && (1)",
+      "entry_node": 84,
+      "actions": [
+        [
+          85,
+          86
+        ],
+        [
+          86,
+          87
+        ],
+        [
+          87,
+          88
+        ]
+      ]
+    },
+    {
+      "stage": 20,
+      "name": "stochastic上层选价与计划选择",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==20 && (1)",
+      "entry_node": 89,
+      "actions": [
+        [
+          90,
+          91
+        ],
+        [
+          91,
+          92
+        ],
+        [
+          92,
+          93
+        ]
+      ]
+    },
+    {
+      "stage": 21,
+      "name": "集中式随机参照训练",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==21 && (1)",
+      "entry_node": 94,
+      "actions": [
+        [
+          95,
+          96
+        ],
+        [
+          96,
+          97
+        ]
+      ]
+    },
+    {
+      "stage": 22,
+      "name": "发布全部冻结第一阶段计划",
+      "condition": "wf_reset==0 && wf_scan_failed==0 && wf_entry_stage==22 && (1)",
+      "entry_node": 98,
+      "actions": [
+        [
+          99,
+          100
+        ]
+      ]
+    },
+    {
+      "stage": null,
+      "name": "AOE拒绝不可恢复失败",
+      "condition": "wf_reset==0 && wf_scan_failed!=0 && (1)",
+      "entry_node": 101,
+      "actions": [
+        [
+          102,
+          103
+        ]
+      ]
+    }
+  ],
+  "solvers": [
+    {
+      "prefix": "deterministic_c0_mg1",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg1_deterministic.csv",
+      "variables": {
+        "g": "deterministic_c0_mg1_g",
+        "bp": "deterministic_c0_mg1_bp",
+        "bm": "deterministic_c0_mg1_bm"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(deterministic_c0_mg1_g)+(300)*(deterministic_c0_mg1_bp)+(-230)*(deterministic_c0_mg1_bm));\ndeterministic_c0_mg1_g+deterministic_c0_mg1_bp-deterministic_c0_mg1_bm==0.0;\ndeterministic_c0_mg1_g:[3/0/0.3],deterministic_c0_mg1_bp:[3/0/20],deterministic_c0_mg1_bm:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "deterministic_c0_mg2",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg2_deterministic.csv",
+      "variables": {
+        "g": "deterministic_c0_mg2_g",
+        "bp": "deterministic_c0_mg2_bp",
+        "bm": "deterministic_c0_mg2_bm"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(deterministic_c0_mg2_g)+(300)*(deterministic_c0_mg2_bp)+(-230)*(deterministic_c0_mg2_bm));\ndeterministic_c0_mg2_g+deterministic_c0_mg2_bp-deterministic_c0_mg2_bm==0.21999999999999997;\ndeterministic_c0_mg2_g:[3/0/0.3],deterministic_c0_mg2_bp:[3/0/20],deterministic_c0_mg2_bm:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "deterministic_c0_dno",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/dno_deterministic.csv",
+      "variables": {
+        "g": "deterministic_c0_dno_g",
+        "h": "deterministic_c0_dno_h"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(deterministic_c0_dno_g)+(280)*(deterministic_c0_dno_h));\ndeterministic_c0_dno_g+deterministic_c0_dno_h==3.415+((deterministic_c0_mg1_bp-deterministic_c0_mg1_bm)+(deterministic_c0_mg2_bp-deterministic_c0_mg2_bm));\ndeterministic_c0_dno_g:[3/0/1.2],deterministic_c0_dno_h:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "deterministic_c1_mg1",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg1_deterministic.csv",
+      "variables": {
+        "g": "deterministic_c1_mg1_g",
+        "bp": "deterministic_c1_mg1_bp",
+        "bm": "deterministic_c1_mg1_bm"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(deterministic_c1_mg1_g)+(300)*(deterministic_c1_mg1_bp)+(-250)*(deterministic_c1_mg1_bm));\ndeterministic_c1_mg1_g+deterministic_c1_mg1_bp-deterministic_c1_mg1_bm==0.0;\ndeterministic_c1_mg1_g:[3/0/0.3],deterministic_c1_mg1_bp:[3/0/20],deterministic_c1_mg1_bm:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "deterministic_c1_mg2",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg2_deterministic.csv",
+      "variables": {
+        "g": "deterministic_c1_mg2_g",
+        "bp": "deterministic_c1_mg2_bp",
+        "bm": "deterministic_c1_mg2_bm"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(deterministic_c1_mg2_g)+(300)*(deterministic_c1_mg2_bp)+(-250)*(deterministic_c1_mg2_bm));\ndeterministic_c1_mg2_g+deterministic_c1_mg2_bp-deterministic_c1_mg2_bm==0.21999999999999997;\ndeterministic_c1_mg2_g:[3/0/0.3],deterministic_c1_mg2_bp:[3/0/20],deterministic_c1_mg2_bm:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "deterministic_c1_dno",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/dno_deterministic.csv",
+      "variables": {
+        "g": "deterministic_c1_dno_g",
+        "h": "deterministic_c1_dno_h"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(deterministic_c1_dno_g)+(280)*(deterministic_c1_dno_h));\ndeterministic_c1_dno_g+deterministic_c1_dno_h==3.415+((deterministic_c1_mg1_bp-deterministic_c1_mg1_bm)+(deterministic_c1_mg2_bp-deterministic_c1_mg2_bm));\ndeterministic_c1_dno_g:[3/0/1.2],deterministic_c1_dno_h:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "deterministic_c2_mg1",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg1_deterministic.csv",
+      "variables": {
+        "g": "deterministic_c2_mg1_g",
+        "bp": "deterministic_c2_mg1_bp",
+        "bm": "deterministic_c2_mg1_bm"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(deterministic_c2_mg1_g)+(300)*(deterministic_c2_mg1_bp)+(-270)*(deterministic_c2_mg1_bm));\ndeterministic_c2_mg1_g+deterministic_c2_mg1_bp-deterministic_c2_mg1_bm==0.0;\ndeterministic_c2_mg1_g:[3/0/0.3],deterministic_c2_mg1_bp:[3/0/20],deterministic_c2_mg1_bm:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "deterministic_c2_mg2",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg2_deterministic.csv",
+      "variables": {
+        "g": "deterministic_c2_mg2_g",
+        "bp": "deterministic_c2_mg2_bp",
+        "bm": "deterministic_c2_mg2_bm"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(deterministic_c2_mg2_g)+(300)*(deterministic_c2_mg2_bp)+(-270)*(deterministic_c2_mg2_bm));\ndeterministic_c2_mg2_g+deterministic_c2_mg2_bp-deterministic_c2_mg2_bm==0.21999999999999997;\ndeterministic_c2_mg2_g:[3/0/0.3],deterministic_c2_mg2_bp:[3/0/20],deterministic_c2_mg2_bm:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "deterministic_c2_dno",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/dno_deterministic.csv",
+      "variables": {
+        "g": "deterministic_c2_dno_g",
+        "h": "deterministic_c2_dno_h"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(deterministic_c2_dno_g)+(280)*(deterministic_c2_dno_h));\ndeterministic_c2_dno_g+deterministic_c2_dno_h==3.415+((deterministic_c2_mg1_bp-deterministic_c2_mg1_bm)+(deterministic_c2_mg2_bp-deterministic_c2_mg2_bm));\ndeterministic_c2_dno_g:[3/0/1.2],deterministic_c2_dno_h:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "deterministic_price",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/upper_price_choice.csv",
+      "variables": {
+        "z0": "deterministic_price_z0",
+        "z1": "deterministic_price_z1",
+        "z2": "deterministic_price_z2"
+      },
+      "action": "MILP",
+      "expression": "min((deterministic_c0_cost)*(deterministic_price_z0)+(deterministic_c1_cost)*(deterministic_price_z1)+(deterministic_c2_cost)*(deterministic_price_z2));\ndeterministic_price_z0+deterministic_price_z1+deterministic_price_z2==1;\ndeterministic_price_z0:1,deterministic_price_z1:1,deterministic_price_z2:1",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_c0_mg1",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg1_stochastic.csv",
+      "variables": {
+        "g": "stochastic_c0_mg1_g",
+        "bp": "stochastic_c0_mg1_bp",
+        "bm": "stochastic_c0_mg1_bm",
+        "u0": "stochastic_c0_mg1_u0",
+        "d0": "stochastic_c0_mg1_d0",
+        "ip0": "stochastic_c0_mg1_ip0",
+        "im0": "stochastic_c0_mg1_im0",
+        "u1": "stochastic_c0_mg1_u1",
+        "d1": "stochastic_c0_mg1_d1",
+        "ip1": "stochastic_c0_mg1_ip1",
+        "im1": "stochastic_c0_mg1_im1",
+        "u2": "stochastic_c0_mg1_u2",
+        "d2": "stochastic_c0_mg1_d2",
+        "ip2": "stochastic_c0_mg1_ip2",
+        "im2": "stochastic_c0_mg1_im2",
+        "u3": "stochastic_c0_mg1_u3",
+        "d3": "stochastic_c0_mg1_d3",
+        "ip3": "stochastic_c0_mg1_ip3",
+        "im3": "stochastic_c0_mg1_im3",
+        "u4": "stochastic_c0_mg1_u4",
+        "d4": "stochastic_c0_mg1_d4",
+        "ip4": "stochastic_c0_mg1_ip4",
+        "im4": "stochastic_c0_mg1_im4",
+        "u5": "stochastic_c0_mg1_u5",
+        "d5": "stochastic_c0_mg1_d5",
+        "ip5": "stochastic_c0_mg1_ip5",
+        "im5": "stochastic_c0_mg1_im5",
+        "u6": "stochastic_c0_mg1_u6",
+        "d6": "stochastic_c0_mg1_d6",
+        "ip6": "stochastic_c0_mg1_ip6",
+        "im6": "stochastic_c0_mg1_im6",
+        "u7": "stochastic_c0_mg1_u7",
+        "d7": "stochastic_c0_mg1_d7",
+        "ip7": "stochastic_c0_mg1_ip7",
+        "im7": "stochastic_c0_mg1_im7",
+        "u8": "stochastic_c0_mg1_u8",
+        "d8": "stochastic_c0_mg1_d8",
+        "ip8": "stochastic_c0_mg1_ip8",
+        "im8": "stochastic_c0_mg1_im8",
+        "u9": "stochastic_c0_mg1_u9",
+        "d9": "stochastic_c0_mg1_d9",
+        "ip9": "stochastic_c0_mg1_ip9",
+        "im9": "stochastic_c0_mg1_im9",
+        "u10": "stochastic_c0_mg1_u10",
+        "d10": "stochastic_c0_mg1_d10",
+        "ip10": "stochastic_c0_mg1_ip10",
+        "im10": "stochastic_c0_mg1_im10",
+        "u11": "stochastic_c0_mg1_u11",
+        "d11": "stochastic_c0_mg1_d11",
+        "ip11": "stochastic_c0_mg1_ip11",
+        "im11": "stochastic_c0_mg1_im11",
+        "u12": "stochastic_c0_mg1_u12",
+        "d12": "stochastic_c0_mg1_d12",
+        "ip12": "stochastic_c0_mg1_ip12",
+        "im12": "stochastic_c0_mg1_im12",
+        "u13": "stochastic_c0_mg1_u13",
+        "d13": "stochastic_c0_mg1_d13",
+        "ip13": "stochastic_c0_mg1_ip13",
+        "im13": "stochastic_c0_mg1_im13",
+        "u14": "stochastic_c0_mg1_u14",
+        "d14": "stochastic_c0_mg1_d14",
+        "ip14": "stochastic_c0_mg1_ip14",
+        "im14": "stochastic_c0_mg1_im14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(stochastic_c0_mg1_g)+(300)*(stochastic_c0_mg1_bp)+(-230)*(stochastic_c0_mg1_bm)+(0.327)*(250*stochastic_c0_mg1_u0+50*stochastic_c0_mg1_d0+900*stochastic_c0_mg1_ip0+(600-230)*stochastic_c0_mg1_im0)+(0.012)*(250*stochastic_c0_mg1_u1+50*stochastic_c0_mg1_d1+900*stochastic_c0_mg1_ip1+(600-230)*stochastic_c0_mg1_im1)+(0.039)*(250*stochastic_c0_mg1_u2+50*stochastic_c0_mg1_d2+900*stochastic_c0_mg1_ip2+(600-230)*stochastic_c0_mg1_im2)+(0.168)*(250*stochastic_c0_mg1_u3+50*stochastic_c0_mg1_d3+900*stochastic_c0_mg1_ip3+(600-230)*stochastic_c0_mg1_im3)+(0.024)*(250*stochastic_c0_mg1_u4+50*stochastic_c0_mg1_d4+900*stochastic_c0_mg1_ip4+(600-230)*stochastic_c0_mg1_im4)+(0.058)*(250*stochastic_c0_mg1_u5+50*stochastic_c0_mg1_d5+900*stochastic_c0_mg1_ip5+(600-230)*stochastic_c0_mg1_im5)+(0.048)*(250*stochastic_c0_mg1_u6+50*stochastic_c0_mg1_d6+900*stochastic_c0_mg1_ip6+(600-230)*stochastic_c0_mg1_im6)+(0.067)*(250*stochastic_c0_mg1_u7+50*stochastic_c0_mg1_d7+900*stochastic_c0_mg1_ip7+(600-230)*stochastic_c0_mg1_im7)+(0.044)*(250*stochastic_c0_mg1_u8+50*stochastic_c0_mg1_d8+900*stochastic_c0_mg1_ip8+(600-230)*stochastic_c0_mg1_im8)+(0.058)*(250*stochastic_c0_mg1_u9+50*stochastic_c0_mg1_d9+900*stochastic_c0_mg1_ip9+(600-230)*stochastic_c0_mg1_im9)+(0.036)*(250*stochastic_c0_mg1_u10+50*stochastic_c0_mg1_d10+900*stochastic_c0_mg1_ip10+(600-230)*stochastic_c0_mg1_im10)+(0.038)*(250*stochastic_c0_mg1_u11+50*stochastic_c0_mg1_d11+900*stochastic_c0_mg1_ip11+(600-230)*stochastic_c0_mg1_im11)+(0.048)*(250*stochastic_c0_mg1_u12+50*stochastic_c0_mg1_d12+900*stochastic_c0_mg1_ip12+(600-230)*stochastic_c0_mg1_im12)+(0.016)*(250*stochastic_c0_mg1_u13+50*stochastic_c0_mg1_d13+900*stochastic_c0_mg1_ip13+(600-230)*stochastic_c0_mg1_im13)+(0.017)*(250*stochastic_c0_mg1_u14+50*stochastic_c0_mg1_d14+900*stochastic_c0_mg1_ip14+(600-230)*stochastic_c0_mg1_im14));\nstochastic_c0_mg1_g+stochastic_c0_mg1_bp-stochastic_c0_mg1_bm==0.0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u0-stochastic_c0_mg1_d0>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u0-stochastic_c0_mg1_d0<=0.3;\nstochastic_c0_mg1_u0-stochastic_c0_mg1_d0+stochastic_c0_mg1_ip0-stochastic_c0_mg1_im0==-0.2750359778729349;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u1-stochastic_c0_mg1_d1>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u1-stochastic_c0_mg1_d1<=0.3;\nstochastic_c0_mg1_u1-stochastic_c0_mg1_d1+stochastic_c0_mg1_ip1-stochastic_c0_mg1_im1==1.1487803939772572;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u2-stochastic_c0_mg1_d2>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u2-stochastic_c0_mg1_d2<=0.3;\nstochastic_c0_mg1_u2-stochastic_c0_mg1_d2+stochastic_c0_mg1_ip2-stochastic_c0_mg1_im2==0.6250089229362502;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u3-stochastic_c0_mg1_d3>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u3-stochastic_c0_mg1_d3<=0.3;\nstochastic_c0_mg1_u3-stochastic_c0_mg1_d3+stochastic_c0_mg1_ip3-stochastic_c0_mg1_im3==-0.08500727159036581;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u4-stochastic_c0_mg1_d4>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u4-stochastic_c0_mg1_d4<=0.3;\nstochastic_c0_mg1_u4-stochastic_c0_mg1_d4+stochastic_c0_mg1_ip4-stochastic_c0_mg1_im4==0.31892529951420256;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u5-stochastic_c0_mg1_d5>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u5-stochastic_c0_mg1_d5<=0.3;\nstochastic_c0_mg1_u5-stochastic_c0_mg1_d5+stochastic_c0_mg1_ip5-stochastic_c0_mg1_im5==0.3019534325205274;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u6-stochastic_c0_mg1_d6>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u6-stochastic_c0_mg1_d6<=0.3;\nstochastic_c0_mg1_u6-stochastic_c0_mg1_d6+stochastic_c0_mg1_ip6-stochastic_c0_mg1_im6==0.5985568778089259;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u7-stochastic_c0_mg1_d7>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u7-stochastic_c0_mg1_d7<=0.3;\nstochastic_c0_mg1_u7-stochastic_c0_mg1_d7+stochastic_c0_mg1_ip7-stochastic_c0_mg1_im7==0.24789150323218656;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u8-stochastic_c0_mg1_d8>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u8-stochastic_c0_mg1_d8<=0.3;\nstochastic_c0_mg1_u8-stochastic_c0_mg1_d8+stochastic_c0_mg1_ip8-stochastic_c0_mg1_im8==0.21478773909542337;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u9-stochastic_c0_mg1_d9>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u9-stochastic_c0_mg1_d9<=0.3;\nstochastic_c0_mg1_u9-stochastic_c0_mg1_d9+stochastic_c0_mg1_ip9-stochastic_c0_mg1_im9==-0.37626662858279103;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u10-stochastic_c0_mg1_d10>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u10-stochastic_c0_mg1_d10<=0.3;\nstochastic_c0_mg1_u10-stochastic_c0_mg1_d10+stochastic_c0_mg1_ip10-stochastic_c0_mg1_im10==0.41055776766967256;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u11-stochastic_c0_mg1_d11>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u11-stochastic_c0_mg1_d11<=0.3;\nstochastic_c0_mg1_u11-stochastic_c0_mg1_d11+stochastic_c0_mg1_ip11-stochastic_c0_mg1_im11==1.0075605866064694;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u12-stochastic_c0_mg1_d12>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u12-stochastic_c0_mg1_d12<=0.3;\nstochastic_c0_mg1_u12-stochastic_c0_mg1_d12+stochastic_c0_mg1_ip12-stochastic_c0_mg1_im12==0.3180965083736301;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u13-stochastic_c0_mg1_d13>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u13-stochastic_c0_mg1_d13<=0.3;\nstochastic_c0_mg1_u13-stochastic_c0_mg1_d13+stochastic_c0_mg1_ip13-stochastic_c0_mg1_im13==-0.1516238269772775;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u14-stochastic_c0_mg1_d14>=0;\nstochastic_c0_mg1_g+stochastic_c0_mg1_u14-stochastic_c0_mg1_d14<=0.3;\nstochastic_c0_mg1_u14-stochastic_c0_mg1_d14+stochastic_c0_mg1_ip14-stochastic_c0_mg1_im14==0.567011590831959;\nstochastic_c0_mg1_g:[3/0/0.3],stochastic_c0_mg1_bp:[3/0/20],stochastic_c0_mg1_bm:[3/0/20],stochastic_c0_mg1_u0:[3/0/0.3],stochastic_c0_mg1_d0:[3/0/0.3],stochastic_c0_mg1_ip0:[3/0/20],stochastic_c0_mg1_im0:[3/0/20],stochastic_c0_mg1_u1:[3/0/0.3],stochastic_c0_mg1_d1:[3/0/0.3],stochastic_c0_mg1_ip1:[3/0/20],stochastic_c0_mg1_im1:[3/0/20],stochastic_c0_mg1_u2:[3/0/0.3],stochastic_c0_mg1_d2:[3/0/0.3],stochastic_c0_mg1_ip2:[3/0/20],stochastic_c0_mg1_im2:[3/0/20],stochastic_c0_mg1_u3:[3/0/0.3],stochastic_c0_mg1_d3:[3/0/0.3],stochastic_c0_mg1_ip3:[3/0/20],stochastic_c0_mg1_im3:[3/0/20],stochastic_c0_mg1_u4:[3/0/0.3],stochastic_c0_mg1_d4:[3/0/0.3],stochastic_c0_mg1_ip4:[3/0/20],stochastic_c0_mg1_im4:[3/0/20],stochastic_c0_mg1_u5:[3/0/0.3],stochastic_c0_mg1_d5:[3/0/0.3],stochastic_c0_mg1_ip5:[3/0/20],stochastic_c0_mg1_im5:[3/0/20],stochastic_c0_mg1_u6:[3/0/0.3],stochastic_c0_mg1_d6:[3/0/0.3],stochastic_c0_mg1_ip6:[3/0/20],stochastic_c0_mg1_im6:[3/0/20],stochastic_c0_mg1_u7:[3/0/0.3],stochastic_c0_mg1_d7:[3/0/0.3],stochastic_c0_mg1_ip7:[3/0/20],stochastic_c0_mg1_im7:[3/0/20],stochastic_c0_mg1_u8:[3/0/0.3],stochastic_c0_mg1_d8:[3/0/0.3],stochastic_c0_mg1_ip8:[3/0/20],stochastic_c0_mg1_im8:[3/0/20],stochastic_c0_mg1_u9:[3/0/0.3],stochastic_c0_mg1_d9:[3/0/0.3],stochastic_c0_mg1_ip9:[3/0/20],stochastic_c0_mg1_im9:[3/0/20],stochastic_c0_mg1_u10:[3/0/0.3],stochastic_c0_mg1_d10:[3/0/0.3],stochastic_c0_mg1_ip10:[3/0/20],stochastic_c0_mg1_im10:[3/0/20],stochastic_c0_mg1_u11:[3/0/0.3],stochastic_c0_mg1_d11:[3/0/0.3],stochastic_c0_mg1_ip11:[3/0/20],stochastic_c0_mg1_im11:[3/0/20],stochastic_c0_mg1_u12:[3/0/0.3],stochastic_c0_mg1_d12:[3/0/0.3],stochastic_c0_mg1_ip12:[3/0/20],stochastic_c0_mg1_im12:[3/0/20],stochastic_c0_mg1_u13:[3/0/0.3],stochastic_c0_mg1_d13:[3/0/0.3],stochastic_c0_mg1_ip13:[3/0/20],stochastic_c0_mg1_im13:[3/0/20],stochastic_c0_mg1_u14:[3/0/0.3],stochastic_c0_mg1_d14:[3/0/0.3],stochastic_c0_mg1_ip14:[3/0/20],stochastic_c0_mg1_im14:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_c0_mg2",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg2_stochastic.csv",
+      "variables": {
+        "g": "stochastic_c0_mg2_g",
+        "bp": "stochastic_c0_mg2_bp",
+        "bm": "stochastic_c0_mg2_bm",
+        "u0": "stochastic_c0_mg2_u0",
+        "d0": "stochastic_c0_mg2_d0",
+        "ip0": "stochastic_c0_mg2_ip0",
+        "im0": "stochastic_c0_mg2_im0",
+        "u1": "stochastic_c0_mg2_u1",
+        "d1": "stochastic_c0_mg2_d1",
+        "ip1": "stochastic_c0_mg2_ip1",
+        "im1": "stochastic_c0_mg2_im1",
+        "u2": "stochastic_c0_mg2_u2",
+        "d2": "stochastic_c0_mg2_d2",
+        "ip2": "stochastic_c0_mg2_ip2",
+        "im2": "stochastic_c0_mg2_im2",
+        "u3": "stochastic_c0_mg2_u3",
+        "d3": "stochastic_c0_mg2_d3",
+        "ip3": "stochastic_c0_mg2_ip3",
+        "im3": "stochastic_c0_mg2_im3",
+        "u4": "stochastic_c0_mg2_u4",
+        "d4": "stochastic_c0_mg2_d4",
+        "ip4": "stochastic_c0_mg2_ip4",
+        "im4": "stochastic_c0_mg2_im4",
+        "u5": "stochastic_c0_mg2_u5",
+        "d5": "stochastic_c0_mg2_d5",
+        "ip5": "stochastic_c0_mg2_ip5",
+        "im5": "stochastic_c0_mg2_im5",
+        "u6": "stochastic_c0_mg2_u6",
+        "d6": "stochastic_c0_mg2_d6",
+        "ip6": "stochastic_c0_mg2_ip6",
+        "im6": "stochastic_c0_mg2_im6",
+        "u7": "stochastic_c0_mg2_u7",
+        "d7": "stochastic_c0_mg2_d7",
+        "ip7": "stochastic_c0_mg2_ip7",
+        "im7": "stochastic_c0_mg2_im7",
+        "u8": "stochastic_c0_mg2_u8",
+        "d8": "stochastic_c0_mg2_d8",
+        "ip8": "stochastic_c0_mg2_ip8",
+        "im8": "stochastic_c0_mg2_im8",
+        "u9": "stochastic_c0_mg2_u9",
+        "d9": "stochastic_c0_mg2_d9",
+        "ip9": "stochastic_c0_mg2_ip9",
+        "im9": "stochastic_c0_mg2_im9",
+        "u10": "stochastic_c0_mg2_u10",
+        "d10": "stochastic_c0_mg2_d10",
+        "ip10": "stochastic_c0_mg2_ip10",
+        "im10": "stochastic_c0_mg2_im10",
+        "u11": "stochastic_c0_mg2_u11",
+        "d11": "stochastic_c0_mg2_d11",
+        "ip11": "stochastic_c0_mg2_ip11",
+        "im11": "stochastic_c0_mg2_im11",
+        "u12": "stochastic_c0_mg2_u12",
+        "d12": "stochastic_c0_mg2_d12",
+        "ip12": "stochastic_c0_mg2_ip12",
+        "im12": "stochastic_c0_mg2_im12",
+        "u13": "stochastic_c0_mg2_u13",
+        "d13": "stochastic_c0_mg2_d13",
+        "ip13": "stochastic_c0_mg2_ip13",
+        "im13": "stochastic_c0_mg2_im13",
+        "u14": "stochastic_c0_mg2_u14",
+        "d14": "stochastic_c0_mg2_d14",
+        "ip14": "stochastic_c0_mg2_ip14",
+        "im14": "stochastic_c0_mg2_im14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(stochastic_c0_mg2_g)+(300)*(stochastic_c0_mg2_bp)+(-230)*(stochastic_c0_mg2_bm)+(0.327)*(250*stochastic_c0_mg2_u0+50*stochastic_c0_mg2_d0+900*stochastic_c0_mg2_ip0+(600-230)*stochastic_c0_mg2_im0)+(0.012)*(250*stochastic_c0_mg2_u1+50*stochastic_c0_mg2_d1+900*stochastic_c0_mg2_ip1+(600-230)*stochastic_c0_mg2_im1)+(0.039)*(250*stochastic_c0_mg2_u2+50*stochastic_c0_mg2_d2+900*stochastic_c0_mg2_ip2+(600-230)*stochastic_c0_mg2_im2)+(0.168)*(250*stochastic_c0_mg2_u3+50*stochastic_c0_mg2_d3+900*stochastic_c0_mg2_ip3+(600-230)*stochastic_c0_mg2_im3)+(0.024)*(250*stochastic_c0_mg2_u4+50*stochastic_c0_mg2_d4+900*stochastic_c0_mg2_ip4+(600-230)*stochastic_c0_mg2_im4)+(0.058)*(250*stochastic_c0_mg2_u5+50*stochastic_c0_mg2_d5+900*stochastic_c0_mg2_ip5+(600-230)*stochastic_c0_mg2_im5)+(0.048)*(250*stochastic_c0_mg2_u6+50*stochastic_c0_mg2_d6+900*stochastic_c0_mg2_ip6+(600-230)*stochastic_c0_mg2_im6)+(0.067)*(250*stochastic_c0_mg2_u7+50*stochastic_c0_mg2_d7+900*stochastic_c0_mg2_ip7+(600-230)*stochastic_c0_mg2_im7)+(0.044)*(250*stochastic_c0_mg2_u8+50*stochastic_c0_mg2_d8+900*stochastic_c0_mg2_ip8+(600-230)*stochastic_c0_mg2_im8)+(0.058)*(250*stochastic_c0_mg2_u9+50*stochastic_c0_mg2_d9+900*stochastic_c0_mg2_ip9+(600-230)*stochastic_c0_mg2_im9)+(0.036)*(250*stochastic_c0_mg2_u10+50*stochastic_c0_mg2_d10+900*stochastic_c0_mg2_ip10+(600-230)*stochastic_c0_mg2_im10)+(0.038)*(250*stochastic_c0_mg2_u11+50*stochastic_c0_mg2_d11+900*stochastic_c0_mg2_ip11+(600-230)*stochastic_c0_mg2_im11)+(0.048)*(250*stochastic_c0_mg2_u12+50*stochastic_c0_mg2_d12+900*stochastic_c0_mg2_ip12+(600-230)*stochastic_c0_mg2_im12)+(0.016)*(250*stochastic_c0_mg2_u13+50*stochastic_c0_mg2_d13+900*stochastic_c0_mg2_ip13+(600-230)*stochastic_c0_mg2_im13)+(0.017)*(250*stochastic_c0_mg2_u14+50*stochastic_c0_mg2_d14+900*stochastic_c0_mg2_ip14+(600-230)*stochastic_c0_mg2_im14));\nstochastic_c0_mg2_g+stochastic_c0_mg2_bp-stochastic_c0_mg2_bm==0.21999999999999997;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u0-stochastic_c0_mg2_d0>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u0-stochastic_c0_mg2_d0<=0.3;\nstochastic_c0_mg2_u0-stochastic_c0_mg2_d0+stochastic_c0_mg2_ip0-stochastic_c0_mg2_im0==-0.09211238107894348;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u1-stochastic_c0_mg2_d1>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u1-stochastic_c0_mg2_d1<=0.3;\nstochastic_c0_mg2_u1-stochastic_c0_mg2_d1+stochastic_c0_mg2_ip1-stochastic_c0_mg2_im1==-0.31119119790876437;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u2-stochastic_c0_mg2_d2>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u2-stochastic_c0_mg2_d2<=0.3;\nstochastic_c0_mg2_u2-stochastic_c0_mg2_d2+stochastic_c0_mg2_ip2-stochastic_c0_mg2_im2==0.3812336887339879;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u3-stochastic_c0_mg2_d3>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u3-stochastic_c0_mg2_d3<=0.3;\nstochastic_c0_mg2_u3-stochastic_c0_mg2_d3+stochastic_c0_mg2_ip3-stochastic_c0_mg2_im3==0.1322698696462647;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u4-stochastic_c0_mg2_d4>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u4-stochastic_c0_mg2_d4<=0.3;\nstochastic_c0_mg2_u4-stochastic_c0_mg2_d4+stochastic_c0_mg2_ip4-stochastic_c0_mg2_im4==0.4543309800454258;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u5-stochastic_c0_mg2_d5>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u5-stochastic_c0_mg2_d5<=0.3;\nstochastic_c0_mg2_u5-stochastic_c0_mg2_d5+stochastic_c0_mg2_ip5-stochastic_c0_mg2_im5==0.02022595860554166;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u6-stochastic_c0_mg2_d6>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u6-stochastic_c0_mg2_d6<=0.3;\nstochastic_c0_mg2_u6-stochastic_c0_mg2_d6+stochastic_c0_mg2_ip6-stochastic_c0_mg2_im6==-0.16623191790223613;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u7-stochastic_c0_mg2_d7>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u7-stochastic_c0_mg2_d7<=0.3;\nstochastic_c0_mg2_u7-stochastic_c0_mg2_d7+stochastic_c0_mg2_ip7-stochastic_c0_mg2_im7==-0.292764740007748;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u8-stochastic_c0_mg2_d8>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u8-stochastic_c0_mg2_d8<=0.3;\nstochastic_c0_mg2_u8-stochastic_c0_mg2_d8+stochastic_c0_mg2_ip8-stochastic_c0_mg2_im8==0.22388896446429923;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u9-stochastic_c0_mg2_d9>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u9-stochastic_c0_mg2_d9<=0.3;\nstochastic_c0_mg2_u9-stochastic_c0_mg2_d9+stochastic_c0_mg2_ip9-stochastic_c0_mg2_im9==0.33330358104148916;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u10-stochastic_c0_mg2_d10>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u10-stochastic_c0_mg2_d10<=0.3;\nstochastic_c0_mg2_u10-stochastic_c0_mg2_d10+stochastic_c0_mg2_ip10-stochastic_c0_mg2_im10==0.3095341096815579;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u11-stochastic_c0_mg2_d11>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u11-stochastic_c0_mg2_d11<=0.3;\nstochastic_c0_mg2_u11-stochastic_c0_mg2_d11+stochastic_c0_mg2_ip11-stochastic_c0_mg2_im11==-0.2456917016227328;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u12-stochastic_c0_mg2_d12>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u12-stochastic_c0_mg2_d12<=0.3;\nstochastic_c0_mg2_u12-stochastic_c0_mg2_d12+stochastic_c0_mg2_ip12-stochastic_c0_mg2_im12==0.3497307787793891;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u13-stochastic_c0_mg2_d13>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u13-stochastic_c0_mg2_d13<=0.3;\nstochastic_c0_mg2_u13-stochastic_c0_mg2_d13+stochastic_c0_mg2_ip13-stochastic_c0_mg2_im13==-0.2777205849439901;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u14-stochastic_c0_mg2_d14>=0;\nstochastic_c0_mg2_g+stochastic_c0_mg2_u14-stochastic_c0_mg2_d14<=0.3;\nstochastic_c0_mg2_u14-stochastic_c0_mg2_d14+stochastic_c0_mg2_ip14-stochastic_c0_mg2_im14==0.30205672007285034;\nstochastic_c0_mg2_g:[3/0/0.3],stochastic_c0_mg2_bp:[3/0/20],stochastic_c0_mg2_bm:[3/0/20],stochastic_c0_mg2_u0:[3/0/0.3],stochastic_c0_mg2_d0:[3/0/0.3],stochastic_c0_mg2_ip0:[3/0/20],stochastic_c0_mg2_im0:[3/0/20],stochastic_c0_mg2_u1:[3/0/0.3],stochastic_c0_mg2_d1:[3/0/0.3],stochastic_c0_mg2_ip1:[3/0/20],stochastic_c0_mg2_im1:[3/0/20],stochastic_c0_mg2_u2:[3/0/0.3],stochastic_c0_mg2_d2:[3/0/0.3],stochastic_c0_mg2_ip2:[3/0/20],stochastic_c0_mg2_im2:[3/0/20],stochastic_c0_mg2_u3:[3/0/0.3],stochastic_c0_mg2_d3:[3/0/0.3],stochastic_c0_mg2_ip3:[3/0/20],stochastic_c0_mg2_im3:[3/0/20],stochastic_c0_mg2_u4:[3/0/0.3],stochastic_c0_mg2_d4:[3/0/0.3],stochastic_c0_mg2_ip4:[3/0/20],stochastic_c0_mg2_im4:[3/0/20],stochastic_c0_mg2_u5:[3/0/0.3],stochastic_c0_mg2_d5:[3/0/0.3],stochastic_c0_mg2_ip5:[3/0/20],stochastic_c0_mg2_im5:[3/0/20],stochastic_c0_mg2_u6:[3/0/0.3],stochastic_c0_mg2_d6:[3/0/0.3],stochastic_c0_mg2_ip6:[3/0/20],stochastic_c0_mg2_im6:[3/0/20],stochastic_c0_mg2_u7:[3/0/0.3],stochastic_c0_mg2_d7:[3/0/0.3],stochastic_c0_mg2_ip7:[3/0/20],stochastic_c0_mg2_im7:[3/0/20],stochastic_c0_mg2_u8:[3/0/0.3],stochastic_c0_mg2_d8:[3/0/0.3],stochastic_c0_mg2_ip8:[3/0/20],stochastic_c0_mg2_im8:[3/0/20],stochastic_c0_mg2_u9:[3/0/0.3],stochastic_c0_mg2_d9:[3/0/0.3],stochastic_c0_mg2_ip9:[3/0/20],stochastic_c0_mg2_im9:[3/0/20],stochastic_c0_mg2_u10:[3/0/0.3],stochastic_c0_mg2_d10:[3/0/0.3],stochastic_c0_mg2_ip10:[3/0/20],stochastic_c0_mg2_im10:[3/0/20],stochastic_c0_mg2_u11:[3/0/0.3],stochastic_c0_mg2_d11:[3/0/0.3],stochastic_c0_mg2_ip11:[3/0/20],stochastic_c0_mg2_im11:[3/0/20],stochastic_c0_mg2_u12:[3/0/0.3],stochastic_c0_mg2_d12:[3/0/0.3],stochastic_c0_mg2_ip12:[3/0/20],stochastic_c0_mg2_im12:[3/0/20],stochastic_c0_mg2_u13:[3/0/0.3],stochastic_c0_mg2_d13:[3/0/0.3],stochastic_c0_mg2_ip13:[3/0/20],stochastic_c0_mg2_im13:[3/0/20],stochastic_c0_mg2_u14:[3/0/0.3],stochastic_c0_mg2_d14:[3/0/0.3],stochastic_c0_mg2_ip14:[3/0/20],stochastic_c0_mg2_im14:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_c0_dno",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/dno_stochastic.csv",
+      "variables": {
+        "g": "stochastic_c0_dno_g",
+        "h": "stochastic_c0_dno_h",
+        "u0": "stochastic_c0_dno_u0",
+        "d0": "stochastic_c0_dno_d0",
+        "hp0": "stochastic_c0_dno_hp0",
+        "hm0": "stochastic_c0_dno_hm0",
+        "u1": "stochastic_c0_dno_u1",
+        "d1": "stochastic_c0_dno_d1",
+        "hp1": "stochastic_c0_dno_hp1",
+        "hm1": "stochastic_c0_dno_hm1",
+        "u2": "stochastic_c0_dno_u2",
+        "d2": "stochastic_c0_dno_d2",
+        "hp2": "stochastic_c0_dno_hp2",
+        "hm2": "stochastic_c0_dno_hm2",
+        "u3": "stochastic_c0_dno_u3",
+        "d3": "stochastic_c0_dno_d3",
+        "hp3": "stochastic_c0_dno_hp3",
+        "hm3": "stochastic_c0_dno_hm3",
+        "u4": "stochastic_c0_dno_u4",
+        "d4": "stochastic_c0_dno_d4",
+        "hp4": "stochastic_c0_dno_hp4",
+        "hm4": "stochastic_c0_dno_hm4",
+        "u5": "stochastic_c0_dno_u5",
+        "d5": "stochastic_c0_dno_d5",
+        "hp5": "stochastic_c0_dno_hp5",
+        "hm5": "stochastic_c0_dno_hm5",
+        "u6": "stochastic_c0_dno_u6",
+        "d6": "stochastic_c0_dno_d6",
+        "hp6": "stochastic_c0_dno_hp6",
+        "hm6": "stochastic_c0_dno_hm6",
+        "u7": "stochastic_c0_dno_u7",
+        "d7": "stochastic_c0_dno_d7",
+        "hp7": "stochastic_c0_dno_hp7",
+        "hm7": "stochastic_c0_dno_hm7",
+        "u8": "stochastic_c0_dno_u8",
+        "d8": "stochastic_c0_dno_d8",
+        "hp8": "stochastic_c0_dno_hp8",
+        "hm8": "stochastic_c0_dno_hm8",
+        "u9": "stochastic_c0_dno_u9",
+        "d9": "stochastic_c0_dno_d9",
+        "hp9": "stochastic_c0_dno_hp9",
+        "hm9": "stochastic_c0_dno_hm9",
+        "u10": "stochastic_c0_dno_u10",
+        "d10": "stochastic_c0_dno_d10",
+        "hp10": "stochastic_c0_dno_hp10",
+        "hm10": "stochastic_c0_dno_hm10",
+        "u11": "stochastic_c0_dno_u11",
+        "d11": "stochastic_c0_dno_d11",
+        "hp11": "stochastic_c0_dno_hp11",
+        "hm11": "stochastic_c0_dno_hm11",
+        "u12": "stochastic_c0_dno_u12",
+        "d12": "stochastic_c0_dno_d12",
+        "hp12": "stochastic_c0_dno_hp12",
+        "hm12": "stochastic_c0_dno_hm12",
+        "u13": "stochastic_c0_dno_u13",
+        "d13": "stochastic_c0_dno_d13",
+        "hp13": "stochastic_c0_dno_hp13",
+        "hm13": "stochastic_c0_dno_hm13",
+        "u14": "stochastic_c0_dno_u14",
+        "d14": "stochastic_c0_dno_d14",
+        "hp14": "stochastic_c0_dno_hp14",
+        "hm14": "stochastic_c0_dno_hm14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(stochastic_c0_dno_g)+(280)*(stochastic_c0_dno_h)+(0.327)*(250*stochastic_c0_dno_u0+50*stochastic_c0_dno_d0+880*stochastic_c0_dno_hp0+320*stochastic_c0_dno_hm0)+(0.012)*(250*stochastic_c0_dno_u1+50*stochastic_c0_dno_d1+880*stochastic_c0_dno_hp1+320*stochastic_c0_dno_hm1)+(0.039)*(250*stochastic_c0_dno_u2+50*stochastic_c0_dno_d2+880*stochastic_c0_dno_hp2+320*stochastic_c0_dno_hm2)+(0.168)*(250*stochastic_c0_dno_u3+50*stochastic_c0_dno_d3+880*stochastic_c0_dno_hp3+320*stochastic_c0_dno_hm3)+(0.024)*(250*stochastic_c0_dno_u4+50*stochastic_c0_dno_d4+880*stochastic_c0_dno_hp4+320*stochastic_c0_dno_hm4)+(0.058)*(250*stochastic_c0_dno_u5+50*stochastic_c0_dno_d5+880*stochastic_c0_dno_hp5+320*stochastic_c0_dno_hm5)+(0.048)*(250*stochastic_c0_dno_u6+50*stochastic_c0_dno_d6+880*stochastic_c0_dno_hp6+320*stochastic_c0_dno_hm6)+(0.067)*(250*stochastic_c0_dno_u7+50*stochastic_c0_dno_d7+880*stochastic_c0_dno_hp7+320*stochastic_c0_dno_hm7)+(0.044)*(250*stochastic_c0_dno_u8+50*stochastic_c0_dno_d8+880*stochastic_c0_dno_hp8+320*stochastic_c0_dno_hm8)+(0.058)*(250*stochastic_c0_dno_u9+50*stochastic_c0_dno_d9+880*stochastic_c0_dno_hp9+320*stochastic_c0_dno_hm9)+(0.036)*(250*stochastic_c0_dno_u10+50*stochastic_c0_dno_d10+880*stochastic_c0_dno_hp10+320*stochastic_c0_dno_hm10)+(0.038)*(250*stochastic_c0_dno_u11+50*stochastic_c0_dno_d11+880*stochastic_c0_dno_hp11+320*stochastic_c0_dno_hm11)+(0.048)*(250*stochastic_c0_dno_u12+50*stochastic_c0_dno_d12+880*stochastic_c0_dno_hp12+320*stochastic_c0_dno_hm12)+(0.016)*(250*stochastic_c0_dno_u13+50*stochastic_c0_dno_d13+880*stochastic_c0_dno_hp13+320*stochastic_c0_dno_hm13)+(0.017)*(250*stochastic_c0_dno_u14+50*stochastic_c0_dno_d14+880*stochastic_c0_dno_hp14+320*stochastic_c0_dno_hm14));\nstochastic_c0_dno_g+stochastic_c0_dno_h==3.415+((stochastic_c0_mg1_bp-stochastic_c0_mg1_bm)+(stochastic_c0_mg2_bp-stochastic_c0_mg2_bm));\nstochastic_c0_dno_g+stochastic_c0_dno_u0-stochastic_c0_dno_d0>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u0-stochastic_c0_dno_d0<=1.2;\nstochastic_c0_dno_u0-stochastic_c0_dno_d0+stochastic_c0_dno_hp0-stochastic_c0_dno_hm0==0.03145852854049069+((stochastic_c0_mg1_ip0-stochastic_c0_mg1_im0)+(stochastic_c0_mg2_ip0-stochastic_c0_mg2_im0));\nstochastic_c0_dno_g+stochastic_c0_dno_u1-stochastic_c0_dno_d1>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u1-stochastic_c0_dno_d1<=1.2;\nstochastic_c0_dno_u1-stochastic_c0_dno_d1+stochastic_c0_dno_hp1-stochastic_c0_dno_hm1==-0.05376660228735908+((stochastic_c0_mg1_ip1-stochastic_c0_mg1_im1)+(stochastic_c0_mg2_ip1-stochastic_c0_mg2_im1));\nstochastic_c0_dno_g+stochastic_c0_dno_u2-stochastic_c0_dno_d2>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u2-stochastic_c0_dno_d2<=1.2;\nstochastic_c0_dno_u2-stochastic_c0_dno_d2+stochastic_c0_dno_hp2-stochastic_c0_dno_hm2==-0.004553279157051282+((stochastic_c0_mg1_ip2-stochastic_c0_mg1_im2)+(stochastic_c0_mg2_ip2-stochastic_c0_mg2_im2));\nstochastic_c0_dno_g+stochastic_c0_dno_u3-stochastic_c0_dno_d3>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u3-stochastic_c0_dno_d3<=1.2;\nstochastic_c0_dno_u3-stochastic_c0_dno_d3+stochastic_c0_dno_hp3-stochastic_c0_dno_hm3==0.23123753249943801+((stochastic_c0_mg1_ip3-stochastic_c0_mg1_im3)+(stochastic_c0_mg2_ip3-stochastic_c0_mg2_im3));\nstochastic_c0_dno_g+stochastic_c0_dno_u4-stochastic_c0_dno_d4>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u4-stochastic_c0_dno_d4<=1.2;\nstochastic_c0_dno_u4-stochastic_c0_dno_d4+stochastic_c0_dno_hp4-stochastic_c0_dno_hm4==-0.24024175192434738+((stochastic_c0_mg1_ip4-stochastic_c0_mg1_im4)+(stochastic_c0_mg2_ip4-stochastic_c0_mg2_im4));\nstochastic_c0_dno_g+stochastic_c0_dno_u5-stochastic_c0_dno_d5>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u5-stochastic_c0_dno_d5<=1.2;\nstochastic_c0_dno_u5-stochastic_c0_dno_d5+stochastic_c0_dno_hp5-stochastic_c0_dno_hm5==-0.26521121940043635+((stochastic_c0_mg1_ip5-stochastic_c0_mg1_im5)+(stochastic_c0_mg2_ip5-stochastic_c0_mg2_im5));\nstochastic_c0_dno_g+stochastic_c0_dno_u6-stochastic_c0_dno_d6>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u6-stochastic_c0_dno_d6<=1.2;\nstochastic_c0_dno_u6-stochastic_c0_dno_d6+stochastic_c0_dno_hp6-stochastic_c0_dno_hm6==-0.15435710414986925+((stochastic_c0_mg1_ip6-stochastic_c0_mg1_im6)+(stochastic_c0_mg2_ip6-stochastic_c0_mg2_im6));\nstochastic_c0_dno_g+stochastic_c0_dno_u7-stochastic_c0_dno_d7>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u7-stochastic_c0_dno_d7<=1.2;\nstochastic_c0_dno_u7-stochastic_c0_dno_d7+stochastic_c0_dno_hp7-stochastic_c0_dno_hm7==-0.1572447870384721+((stochastic_c0_mg1_ip7-stochastic_c0_mg1_im7)+(stochastic_c0_mg2_ip7-stochastic_c0_mg2_im7));\nstochastic_c0_dno_g+stochastic_c0_dno_u8-stochastic_c0_dno_d8>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u8-stochastic_c0_dno_d8<=1.2;\nstochastic_c0_dno_u8-stochastic_c0_dno_d8+stochastic_c0_dno_hp8-stochastic_c0_dno_hm8==0.3169595047354896+((stochastic_c0_mg1_ip8-stochastic_c0_mg1_im8)+(stochastic_c0_mg2_ip8-stochastic_c0_mg2_im8));\nstochastic_c0_dno_g+stochastic_c0_dno_u9-stochastic_c0_dno_d9>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u9-stochastic_c0_dno_d9<=1.2;\nstochastic_c0_dno_u9-stochastic_c0_dno_d9+stochastic_c0_dno_hp9-stochastic_c0_dno_hm9==-0.392749223801518+((stochastic_c0_mg1_ip9-stochastic_c0_mg1_im9)+(stochastic_c0_mg2_ip9-stochastic_c0_mg2_im9));\nstochastic_c0_dno_g+stochastic_c0_dno_u10-stochastic_c0_dno_d10>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u10-stochastic_c0_dno_d10<=1.2;\nstochastic_c0_dno_u10-stochastic_c0_dno_d10+stochastic_c0_dno_hp10-stochastic_c0_dno_hm10==0.15305776885181732+((stochastic_c0_mg1_ip10-stochastic_c0_mg1_im10)+(stochastic_c0_mg2_ip10-stochastic_c0_mg2_im10));\nstochastic_c0_dno_g+stochastic_c0_dno_u11-stochastic_c0_dno_d11>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u11-stochastic_c0_dno_d11<=1.2;\nstochastic_c0_dno_u11-stochastic_c0_dno_d11+stochastic_c0_dno_hp11-stochastic_c0_dno_hm11==0.05557090236021178+((stochastic_c0_mg1_ip11-stochastic_c0_mg1_im11)+(stochastic_c0_mg2_ip11-stochastic_c0_mg2_im11));\nstochastic_c0_dno_g+stochastic_c0_dno_u12-stochastic_c0_dno_d12>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u12-stochastic_c0_dno_d12<=1.2;\nstochastic_c0_dno_u12-stochastic_c0_dno_d12+stochastic_c0_dno_hp12-stochastic_c0_dno_hm12==-5.0328736838078925e-05+((stochastic_c0_mg1_ip12-stochastic_c0_mg1_im12)+(stochastic_c0_mg2_ip12-stochastic_c0_mg2_im12));\nstochastic_c0_dno_g+stochastic_c0_dno_u13-stochastic_c0_dno_d13>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u13-stochastic_c0_dno_d13<=1.2;\nstochastic_c0_dno_u13-stochastic_c0_dno_d13+stochastic_c0_dno_hp13-stochastic_c0_dno_hm13==-0.06037802136729242+((stochastic_c0_mg1_ip13-stochastic_c0_mg1_im13)+(stochastic_c0_mg2_ip13-stochastic_c0_mg2_im13));\nstochastic_c0_dno_g+stochastic_c0_dno_u14-stochastic_c0_dno_d14>=0;\nstochastic_c0_dno_g+stochastic_c0_dno_u14-stochastic_c0_dno_d14<=1.2;\nstochastic_c0_dno_u14-stochastic_c0_dno_d14+stochastic_c0_dno_hp14-stochastic_c0_dno_hm14==-0.06730278475764218+((stochastic_c0_mg1_ip14-stochastic_c0_mg1_im14)+(stochastic_c0_mg2_ip14-stochastic_c0_mg2_im14));\nstochastic_c0_dno_g:[3/0/1.2],stochastic_c0_dno_h:[3/0/20],stochastic_c0_dno_u0:[3/0/1.2],stochastic_c0_dno_d0:[3/0/1.2],stochastic_c0_dno_hp0:[3/0/20],stochastic_c0_dno_hm0:[3/0/20],stochastic_c0_dno_u1:[3/0/1.2],stochastic_c0_dno_d1:[3/0/1.2],stochastic_c0_dno_hp1:[3/0/20],stochastic_c0_dno_hm1:[3/0/20],stochastic_c0_dno_u2:[3/0/1.2],stochastic_c0_dno_d2:[3/0/1.2],stochastic_c0_dno_hp2:[3/0/20],stochastic_c0_dno_hm2:[3/0/20],stochastic_c0_dno_u3:[3/0/1.2],stochastic_c0_dno_d3:[3/0/1.2],stochastic_c0_dno_hp3:[3/0/20],stochastic_c0_dno_hm3:[3/0/20],stochastic_c0_dno_u4:[3/0/1.2],stochastic_c0_dno_d4:[3/0/1.2],stochastic_c0_dno_hp4:[3/0/20],stochastic_c0_dno_hm4:[3/0/20],stochastic_c0_dno_u5:[3/0/1.2],stochastic_c0_dno_d5:[3/0/1.2],stochastic_c0_dno_hp5:[3/0/20],stochastic_c0_dno_hm5:[3/0/20],stochastic_c0_dno_u6:[3/0/1.2],stochastic_c0_dno_d6:[3/0/1.2],stochastic_c0_dno_hp6:[3/0/20],stochastic_c0_dno_hm6:[3/0/20],stochastic_c0_dno_u7:[3/0/1.2],stochastic_c0_dno_d7:[3/0/1.2],stochastic_c0_dno_hp7:[3/0/20],stochastic_c0_dno_hm7:[3/0/20],stochastic_c0_dno_u8:[3/0/1.2],stochastic_c0_dno_d8:[3/0/1.2],stochastic_c0_dno_hp8:[3/0/20],stochastic_c0_dno_hm8:[3/0/20],stochastic_c0_dno_u9:[3/0/1.2],stochastic_c0_dno_d9:[3/0/1.2],stochastic_c0_dno_hp9:[3/0/20],stochastic_c0_dno_hm9:[3/0/20],stochastic_c0_dno_u10:[3/0/1.2],stochastic_c0_dno_d10:[3/0/1.2],stochastic_c0_dno_hp10:[3/0/20],stochastic_c0_dno_hm10:[3/0/20],stochastic_c0_dno_u11:[3/0/1.2],stochastic_c0_dno_d11:[3/0/1.2],stochastic_c0_dno_hp11:[3/0/20],stochastic_c0_dno_hm11:[3/0/20],stochastic_c0_dno_u12:[3/0/1.2],stochastic_c0_dno_d12:[3/0/1.2],stochastic_c0_dno_hp12:[3/0/20],stochastic_c0_dno_hm12:[3/0/20],stochastic_c0_dno_u13:[3/0/1.2],stochastic_c0_dno_d13:[3/0/1.2],stochastic_c0_dno_hp13:[3/0/20],stochastic_c0_dno_hm13:[3/0/20],stochastic_c0_dno_u14:[3/0/1.2],stochastic_c0_dno_d14:[3/0/1.2],stochastic_c0_dno_hp14:[3/0/20],stochastic_c0_dno_hm14:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_c1_mg1",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg1_stochastic.csv",
+      "variables": {
+        "g": "stochastic_c1_mg1_g",
+        "bp": "stochastic_c1_mg1_bp",
+        "bm": "stochastic_c1_mg1_bm",
+        "u0": "stochastic_c1_mg1_u0",
+        "d0": "stochastic_c1_mg1_d0",
+        "ip0": "stochastic_c1_mg1_ip0",
+        "im0": "stochastic_c1_mg1_im0",
+        "u1": "stochastic_c1_mg1_u1",
+        "d1": "stochastic_c1_mg1_d1",
+        "ip1": "stochastic_c1_mg1_ip1",
+        "im1": "stochastic_c1_mg1_im1",
+        "u2": "stochastic_c1_mg1_u2",
+        "d2": "stochastic_c1_mg1_d2",
+        "ip2": "stochastic_c1_mg1_ip2",
+        "im2": "stochastic_c1_mg1_im2",
+        "u3": "stochastic_c1_mg1_u3",
+        "d3": "stochastic_c1_mg1_d3",
+        "ip3": "stochastic_c1_mg1_ip3",
+        "im3": "stochastic_c1_mg1_im3",
+        "u4": "stochastic_c1_mg1_u4",
+        "d4": "stochastic_c1_mg1_d4",
+        "ip4": "stochastic_c1_mg1_ip4",
+        "im4": "stochastic_c1_mg1_im4",
+        "u5": "stochastic_c1_mg1_u5",
+        "d5": "stochastic_c1_mg1_d5",
+        "ip5": "stochastic_c1_mg1_ip5",
+        "im5": "stochastic_c1_mg1_im5",
+        "u6": "stochastic_c1_mg1_u6",
+        "d6": "stochastic_c1_mg1_d6",
+        "ip6": "stochastic_c1_mg1_ip6",
+        "im6": "stochastic_c1_mg1_im6",
+        "u7": "stochastic_c1_mg1_u7",
+        "d7": "stochastic_c1_mg1_d7",
+        "ip7": "stochastic_c1_mg1_ip7",
+        "im7": "stochastic_c1_mg1_im7",
+        "u8": "stochastic_c1_mg1_u8",
+        "d8": "stochastic_c1_mg1_d8",
+        "ip8": "stochastic_c1_mg1_ip8",
+        "im8": "stochastic_c1_mg1_im8",
+        "u9": "stochastic_c1_mg1_u9",
+        "d9": "stochastic_c1_mg1_d9",
+        "ip9": "stochastic_c1_mg1_ip9",
+        "im9": "stochastic_c1_mg1_im9",
+        "u10": "stochastic_c1_mg1_u10",
+        "d10": "stochastic_c1_mg1_d10",
+        "ip10": "stochastic_c1_mg1_ip10",
+        "im10": "stochastic_c1_mg1_im10",
+        "u11": "stochastic_c1_mg1_u11",
+        "d11": "stochastic_c1_mg1_d11",
+        "ip11": "stochastic_c1_mg1_ip11",
+        "im11": "stochastic_c1_mg1_im11",
+        "u12": "stochastic_c1_mg1_u12",
+        "d12": "stochastic_c1_mg1_d12",
+        "ip12": "stochastic_c1_mg1_ip12",
+        "im12": "stochastic_c1_mg1_im12",
+        "u13": "stochastic_c1_mg1_u13",
+        "d13": "stochastic_c1_mg1_d13",
+        "ip13": "stochastic_c1_mg1_ip13",
+        "im13": "stochastic_c1_mg1_im13",
+        "u14": "stochastic_c1_mg1_u14",
+        "d14": "stochastic_c1_mg1_d14",
+        "ip14": "stochastic_c1_mg1_ip14",
+        "im14": "stochastic_c1_mg1_im14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(stochastic_c1_mg1_g)+(300)*(stochastic_c1_mg1_bp)+(-250)*(stochastic_c1_mg1_bm)+(0.327)*(250*stochastic_c1_mg1_u0+50*stochastic_c1_mg1_d0+900*stochastic_c1_mg1_ip0+(600-250)*stochastic_c1_mg1_im0)+(0.012)*(250*stochastic_c1_mg1_u1+50*stochastic_c1_mg1_d1+900*stochastic_c1_mg1_ip1+(600-250)*stochastic_c1_mg1_im1)+(0.039)*(250*stochastic_c1_mg1_u2+50*stochastic_c1_mg1_d2+900*stochastic_c1_mg1_ip2+(600-250)*stochastic_c1_mg1_im2)+(0.168)*(250*stochastic_c1_mg1_u3+50*stochastic_c1_mg1_d3+900*stochastic_c1_mg1_ip3+(600-250)*stochastic_c1_mg1_im3)+(0.024)*(250*stochastic_c1_mg1_u4+50*stochastic_c1_mg1_d4+900*stochastic_c1_mg1_ip4+(600-250)*stochastic_c1_mg1_im4)+(0.058)*(250*stochastic_c1_mg1_u5+50*stochastic_c1_mg1_d5+900*stochastic_c1_mg1_ip5+(600-250)*stochastic_c1_mg1_im5)+(0.048)*(250*stochastic_c1_mg1_u6+50*stochastic_c1_mg1_d6+900*stochastic_c1_mg1_ip6+(600-250)*stochastic_c1_mg1_im6)+(0.067)*(250*stochastic_c1_mg1_u7+50*stochastic_c1_mg1_d7+900*stochastic_c1_mg1_ip7+(600-250)*stochastic_c1_mg1_im7)+(0.044)*(250*stochastic_c1_mg1_u8+50*stochastic_c1_mg1_d8+900*stochastic_c1_mg1_ip8+(600-250)*stochastic_c1_mg1_im8)+(0.058)*(250*stochastic_c1_mg1_u9+50*stochastic_c1_mg1_d9+900*stochastic_c1_mg1_ip9+(600-250)*stochastic_c1_mg1_im9)+(0.036)*(250*stochastic_c1_mg1_u10+50*stochastic_c1_mg1_d10+900*stochastic_c1_mg1_ip10+(600-250)*stochastic_c1_mg1_im10)+(0.038)*(250*stochastic_c1_mg1_u11+50*stochastic_c1_mg1_d11+900*stochastic_c1_mg1_ip11+(600-250)*stochastic_c1_mg1_im11)+(0.048)*(250*stochastic_c1_mg1_u12+50*stochastic_c1_mg1_d12+900*stochastic_c1_mg1_ip12+(600-250)*stochastic_c1_mg1_im12)+(0.016)*(250*stochastic_c1_mg1_u13+50*stochastic_c1_mg1_d13+900*stochastic_c1_mg1_ip13+(600-250)*stochastic_c1_mg1_im13)+(0.017)*(250*stochastic_c1_mg1_u14+50*stochastic_c1_mg1_d14+900*stochastic_c1_mg1_ip14+(600-250)*stochastic_c1_mg1_im14));\nstochastic_c1_mg1_g+stochastic_c1_mg1_bp-stochastic_c1_mg1_bm==0.0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u0-stochastic_c1_mg1_d0>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u0-stochastic_c1_mg1_d0<=0.3;\nstochastic_c1_mg1_u0-stochastic_c1_mg1_d0+stochastic_c1_mg1_ip0-stochastic_c1_mg1_im0==-0.2750359778729349;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u1-stochastic_c1_mg1_d1>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u1-stochastic_c1_mg1_d1<=0.3;\nstochastic_c1_mg1_u1-stochastic_c1_mg1_d1+stochastic_c1_mg1_ip1-stochastic_c1_mg1_im1==1.1487803939772572;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u2-stochastic_c1_mg1_d2>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u2-stochastic_c1_mg1_d2<=0.3;\nstochastic_c1_mg1_u2-stochastic_c1_mg1_d2+stochastic_c1_mg1_ip2-stochastic_c1_mg1_im2==0.6250089229362502;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u3-stochastic_c1_mg1_d3>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u3-stochastic_c1_mg1_d3<=0.3;\nstochastic_c1_mg1_u3-stochastic_c1_mg1_d3+stochastic_c1_mg1_ip3-stochastic_c1_mg1_im3==-0.08500727159036581;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u4-stochastic_c1_mg1_d4>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u4-stochastic_c1_mg1_d4<=0.3;\nstochastic_c1_mg1_u4-stochastic_c1_mg1_d4+stochastic_c1_mg1_ip4-stochastic_c1_mg1_im4==0.31892529951420256;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u5-stochastic_c1_mg1_d5>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u5-stochastic_c1_mg1_d5<=0.3;\nstochastic_c1_mg1_u5-stochastic_c1_mg1_d5+stochastic_c1_mg1_ip5-stochastic_c1_mg1_im5==0.3019534325205274;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u6-stochastic_c1_mg1_d6>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u6-stochastic_c1_mg1_d6<=0.3;\nstochastic_c1_mg1_u6-stochastic_c1_mg1_d6+stochastic_c1_mg1_ip6-stochastic_c1_mg1_im6==0.5985568778089259;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u7-stochastic_c1_mg1_d7>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u7-stochastic_c1_mg1_d7<=0.3;\nstochastic_c1_mg1_u7-stochastic_c1_mg1_d7+stochastic_c1_mg1_ip7-stochastic_c1_mg1_im7==0.24789150323218656;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u8-stochastic_c1_mg1_d8>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u8-stochastic_c1_mg1_d8<=0.3;\nstochastic_c1_mg1_u8-stochastic_c1_mg1_d8+stochastic_c1_mg1_ip8-stochastic_c1_mg1_im8==0.21478773909542337;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u9-stochastic_c1_mg1_d9>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u9-stochastic_c1_mg1_d9<=0.3;\nstochastic_c1_mg1_u9-stochastic_c1_mg1_d9+stochastic_c1_mg1_ip9-stochastic_c1_mg1_im9==-0.37626662858279103;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u10-stochastic_c1_mg1_d10>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u10-stochastic_c1_mg1_d10<=0.3;\nstochastic_c1_mg1_u10-stochastic_c1_mg1_d10+stochastic_c1_mg1_ip10-stochastic_c1_mg1_im10==0.41055776766967256;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u11-stochastic_c1_mg1_d11>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u11-stochastic_c1_mg1_d11<=0.3;\nstochastic_c1_mg1_u11-stochastic_c1_mg1_d11+stochastic_c1_mg1_ip11-stochastic_c1_mg1_im11==1.0075605866064694;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u12-stochastic_c1_mg1_d12>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u12-stochastic_c1_mg1_d12<=0.3;\nstochastic_c1_mg1_u12-stochastic_c1_mg1_d12+stochastic_c1_mg1_ip12-stochastic_c1_mg1_im12==0.3180965083736301;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u13-stochastic_c1_mg1_d13>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u13-stochastic_c1_mg1_d13<=0.3;\nstochastic_c1_mg1_u13-stochastic_c1_mg1_d13+stochastic_c1_mg1_ip13-stochastic_c1_mg1_im13==-0.1516238269772775;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u14-stochastic_c1_mg1_d14>=0;\nstochastic_c1_mg1_g+stochastic_c1_mg1_u14-stochastic_c1_mg1_d14<=0.3;\nstochastic_c1_mg1_u14-stochastic_c1_mg1_d14+stochastic_c1_mg1_ip14-stochastic_c1_mg1_im14==0.567011590831959;\nstochastic_c1_mg1_g:[3/0/0.3],stochastic_c1_mg1_bp:[3/0/20],stochastic_c1_mg1_bm:[3/0/20],stochastic_c1_mg1_u0:[3/0/0.3],stochastic_c1_mg1_d0:[3/0/0.3],stochastic_c1_mg1_ip0:[3/0/20],stochastic_c1_mg1_im0:[3/0/20],stochastic_c1_mg1_u1:[3/0/0.3],stochastic_c1_mg1_d1:[3/0/0.3],stochastic_c1_mg1_ip1:[3/0/20],stochastic_c1_mg1_im1:[3/0/20],stochastic_c1_mg1_u2:[3/0/0.3],stochastic_c1_mg1_d2:[3/0/0.3],stochastic_c1_mg1_ip2:[3/0/20],stochastic_c1_mg1_im2:[3/0/20],stochastic_c1_mg1_u3:[3/0/0.3],stochastic_c1_mg1_d3:[3/0/0.3],stochastic_c1_mg1_ip3:[3/0/20],stochastic_c1_mg1_im3:[3/0/20],stochastic_c1_mg1_u4:[3/0/0.3],stochastic_c1_mg1_d4:[3/0/0.3],stochastic_c1_mg1_ip4:[3/0/20],stochastic_c1_mg1_im4:[3/0/20],stochastic_c1_mg1_u5:[3/0/0.3],stochastic_c1_mg1_d5:[3/0/0.3],stochastic_c1_mg1_ip5:[3/0/20],stochastic_c1_mg1_im5:[3/0/20],stochastic_c1_mg1_u6:[3/0/0.3],stochastic_c1_mg1_d6:[3/0/0.3],stochastic_c1_mg1_ip6:[3/0/20],stochastic_c1_mg1_im6:[3/0/20],stochastic_c1_mg1_u7:[3/0/0.3],stochastic_c1_mg1_d7:[3/0/0.3],stochastic_c1_mg1_ip7:[3/0/20],stochastic_c1_mg1_im7:[3/0/20],stochastic_c1_mg1_u8:[3/0/0.3],stochastic_c1_mg1_d8:[3/0/0.3],stochastic_c1_mg1_ip8:[3/0/20],stochastic_c1_mg1_im8:[3/0/20],stochastic_c1_mg1_u9:[3/0/0.3],stochastic_c1_mg1_d9:[3/0/0.3],stochastic_c1_mg1_ip9:[3/0/20],stochastic_c1_mg1_im9:[3/0/20],stochastic_c1_mg1_u10:[3/0/0.3],stochastic_c1_mg1_d10:[3/0/0.3],stochastic_c1_mg1_ip10:[3/0/20],stochastic_c1_mg1_im10:[3/0/20],stochastic_c1_mg1_u11:[3/0/0.3],stochastic_c1_mg1_d11:[3/0/0.3],stochastic_c1_mg1_ip11:[3/0/20],stochastic_c1_mg1_im11:[3/0/20],stochastic_c1_mg1_u12:[3/0/0.3],stochastic_c1_mg1_d12:[3/0/0.3],stochastic_c1_mg1_ip12:[3/0/20],stochastic_c1_mg1_im12:[3/0/20],stochastic_c1_mg1_u13:[3/0/0.3],stochastic_c1_mg1_d13:[3/0/0.3],stochastic_c1_mg1_ip13:[3/0/20],stochastic_c1_mg1_im13:[3/0/20],stochastic_c1_mg1_u14:[3/0/0.3],stochastic_c1_mg1_d14:[3/0/0.3],stochastic_c1_mg1_ip14:[3/0/20],stochastic_c1_mg1_im14:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_c1_mg2",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg2_stochastic.csv",
+      "variables": {
+        "g": "stochastic_c1_mg2_g",
+        "bp": "stochastic_c1_mg2_bp",
+        "bm": "stochastic_c1_mg2_bm",
+        "u0": "stochastic_c1_mg2_u0",
+        "d0": "stochastic_c1_mg2_d0",
+        "ip0": "stochastic_c1_mg2_ip0",
+        "im0": "stochastic_c1_mg2_im0",
+        "u1": "stochastic_c1_mg2_u1",
+        "d1": "stochastic_c1_mg2_d1",
+        "ip1": "stochastic_c1_mg2_ip1",
+        "im1": "stochastic_c1_mg2_im1",
+        "u2": "stochastic_c1_mg2_u2",
+        "d2": "stochastic_c1_mg2_d2",
+        "ip2": "stochastic_c1_mg2_ip2",
+        "im2": "stochastic_c1_mg2_im2",
+        "u3": "stochastic_c1_mg2_u3",
+        "d3": "stochastic_c1_mg2_d3",
+        "ip3": "stochastic_c1_mg2_ip3",
+        "im3": "stochastic_c1_mg2_im3",
+        "u4": "stochastic_c1_mg2_u4",
+        "d4": "stochastic_c1_mg2_d4",
+        "ip4": "stochastic_c1_mg2_ip4",
+        "im4": "stochastic_c1_mg2_im4",
+        "u5": "stochastic_c1_mg2_u5",
+        "d5": "stochastic_c1_mg2_d5",
+        "ip5": "stochastic_c1_mg2_ip5",
+        "im5": "stochastic_c1_mg2_im5",
+        "u6": "stochastic_c1_mg2_u6",
+        "d6": "stochastic_c1_mg2_d6",
+        "ip6": "stochastic_c1_mg2_ip6",
+        "im6": "stochastic_c1_mg2_im6",
+        "u7": "stochastic_c1_mg2_u7",
+        "d7": "stochastic_c1_mg2_d7",
+        "ip7": "stochastic_c1_mg2_ip7",
+        "im7": "stochastic_c1_mg2_im7",
+        "u8": "stochastic_c1_mg2_u8",
+        "d8": "stochastic_c1_mg2_d8",
+        "ip8": "stochastic_c1_mg2_ip8",
+        "im8": "stochastic_c1_mg2_im8",
+        "u9": "stochastic_c1_mg2_u9",
+        "d9": "stochastic_c1_mg2_d9",
+        "ip9": "stochastic_c1_mg2_ip9",
+        "im9": "stochastic_c1_mg2_im9",
+        "u10": "stochastic_c1_mg2_u10",
+        "d10": "stochastic_c1_mg2_d10",
+        "ip10": "stochastic_c1_mg2_ip10",
+        "im10": "stochastic_c1_mg2_im10",
+        "u11": "stochastic_c1_mg2_u11",
+        "d11": "stochastic_c1_mg2_d11",
+        "ip11": "stochastic_c1_mg2_ip11",
+        "im11": "stochastic_c1_mg2_im11",
+        "u12": "stochastic_c1_mg2_u12",
+        "d12": "stochastic_c1_mg2_d12",
+        "ip12": "stochastic_c1_mg2_ip12",
+        "im12": "stochastic_c1_mg2_im12",
+        "u13": "stochastic_c1_mg2_u13",
+        "d13": "stochastic_c1_mg2_d13",
+        "ip13": "stochastic_c1_mg2_ip13",
+        "im13": "stochastic_c1_mg2_im13",
+        "u14": "stochastic_c1_mg2_u14",
+        "d14": "stochastic_c1_mg2_d14",
+        "ip14": "stochastic_c1_mg2_ip14",
+        "im14": "stochastic_c1_mg2_im14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(stochastic_c1_mg2_g)+(300)*(stochastic_c1_mg2_bp)+(-250)*(stochastic_c1_mg2_bm)+(0.327)*(250*stochastic_c1_mg2_u0+50*stochastic_c1_mg2_d0+900*stochastic_c1_mg2_ip0+(600-250)*stochastic_c1_mg2_im0)+(0.012)*(250*stochastic_c1_mg2_u1+50*stochastic_c1_mg2_d1+900*stochastic_c1_mg2_ip1+(600-250)*stochastic_c1_mg2_im1)+(0.039)*(250*stochastic_c1_mg2_u2+50*stochastic_c1_mg2_d2+900*stochastic_c1_mg2_ip2+(600-250)*stochastic_c1_mg2_im2)+(0.168)*(250*stochastic_c1_mg2_u3+50*stochastic_c1_mg2_d3+900*stochastic_c1_mg2_ip3+(600-250)*stochastic_c1_mg2_im3)+(0.024)*(250*stochastic_c1_mg2_u4+50*stochastic_c1_mg2_d4+900*stochastic_c1_mg2_ip4+(600-250)*stochastic_c1_mg2_im4)+(0.058)*(250*stochastic_c1_mg2_u5+50*stochastic_c1_mg2_d5+900*stochastic_c1_mg2_ip5+(600-250)*stochastic_c1_mg2_im5)+(0.048)*(250*stochastic_c1_mg2_u6+50*stochastic_c1_mg2_d6+900*stochastic_c1_mg2_ip6+(600-250)*stochastic_c1_mg2_im6)+(0.067)*(250*stochastic_c1_mg2_u7+50*stochastic_c1_mg2_d7+900*stochastic_c1_mg2_ip7+(600-250)*stochastic_c1_mg2_im7)+(0.044)*(250*stochastic_c1_mg2_u8+50*stochastic_c1_mg2_d8+900*stochastic_c1_mg2_ip8+(600-250)*stochastic_c1_mg2_im8)+(0.058)*(250*stochastic_c1_mg2_u9+50*stochastic_c1_mg2_d9+900*stochastic_c1_mg2_ip9+(600-250)*stochastic_c1_mg2_im9)+(0.036)*(250*stochastic_c1_mg2_u10+50*stochastic_c1_mg2_d10+900*stochastic_c1_mg2_ip10+(600-250)*stochastic_c1_mg2_im10)+(0.038)*(250*stochastic_c1_mg2_u11+50*stochastic_c1_mg2_d11+900*stochastic_c1_mg2_ip11+(600-250)*stochastic_c1_mg2_im11)+(0.048)*(250*stochastic_c1_mg2_u12+50*stochastic_c1_mg2_d12+900*stochastic_c1_mg2_ip12+(600-250)*stochastic_c1_mg2_im12)+(0.016)*(250*stochastic_c1_mg2_u13+50*stochastic_c1_mg2_d13+900*stochastic_c1_mg2_ip13+(600-250)*stochastic_c1_mg2_im13)+(0.017)*(250*stochastic_c1_mg2_u14+50*stochastic_c1_mg2_d14+900*stochastic_c1_mg2_ip14+(600-250)*stochastic_c1_mg2_im14));\nstochastic_c1_mg2_g+stochastic_c1_mg2_bp-stochastic_c1_mg2_bm==0.21999999999999997;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u0-stochastic_c1_mg2_d0>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u0-stochastic_c1_mg2_d0<=0.3;\nstochastic_c1_mg2_u0-stochastic_c1_mg2_d0+stochastic_c1_mg2_ip0-stochastic_c1_mg2_im0==-0.09211238107894348;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u1-stochastic_c1_mg2_d1>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u1-stochastic_c1_mg2_d1<=0.3;\nstochastic_c1_mg2_u1-stochastic_c1_mg2_d1+stochastic_c1_mg2_ip1-stochastic_c1_mg2_im1==-0.31119119790876437;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u2-stochastic_c1_mg2_d2>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u2-stochastic_c1_mg2_d2<=0.3;\nstochastic_c1_mg2_u2-stochastic_c1_mg2_d2+stochastic_c1_mg2_ip2-stochastic_c1_mg2_im2==0.3812336887339879;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u3-stochastic_c1_mg2_d3>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u3-stochastic_c1_mg2_d3<=0.3;\nstochastic_c1_mg2_u3-stochastic_c1_mg2_d3+stochastic_c1_mg2_ip3-stochastic_c1_mg2_im3==0.1322698696462647;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u4-stochastic_c1_mg2_d4>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u4-stochastic_c1_mg2_d4<=0.3;\nstochastic_c1_mg2_u4-stochastic_c1_mg2_d4+stochastic_c1_mg2_ip4-stochastic_c1_mg2_im4==0.4543309800454258;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u5-stochastic_c1_mg2_d5>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u5-stochastic_c1_mg2_d5<=0.3;\nstochastic_c1_mg2_u5-stochastic_c1_mg2_d5+stochastic_c1_mg2_ip5-stochastic_c1_mg2_im5==0.02022595860554166;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u6-stochastic_c1_mg2_d6>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u6-stochastic_c1_mg2_d6<=0.3;\nstochastic_c1_mg2_u6-stochastic_c1_mg2_d6+stochastic_c1_mg2_ip6-stochastic_c1_mg2_im6==-0.16623191790223613;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u7-stochastic_c1_mg2_d7>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u7-stochastic_c1_mg2_d7<=0.3;\nstochastic_c1_mg2_u7-stochastic_c1_mg2_d7+stochastic_c1_mg2_ip7-stochastic_c1_mg2_im7==-0.292764740007748;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u8-stochastic_c1_mg2_d8>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u8-stochastic_c1_mg2_d8<=0.3;\nstochastic_c1_mg2_u8-stochastic_c1_mg2_d8+stochastic_c1_mg2_ip8-stochastic_c1_mg2_im8==0.22388896446429923;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u9-stochastic_c1_mg2_d9>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u9-stochastic_c1_mg2_d9<=0.3;\nstochastic_c1_mg2_u9-stochastic_c1_mg2_d9+stochastic_c1_mg2_ip9-stochastic_c1_mg2_im9==0.33330358104148916;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u10-stochastic_c1_mg2_d10>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u10-stochastic_c1_mg2_d10<=0.3;\nstochastic_c1_mg2_u10-stochastic_c1_mg2_d10+stochastic_c1_mg2_ip10-stochastic_c1_mg2_im10==0.3095341096815579;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u11-stochastic_c1_mg2_d11>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u11-stochastic_c1_mg2_d11<=0.3;\nstochastic_c1_mg2_u11-stochastic_c1_mg2_d11+stochastic_c1_mg2_ip11-stochastic_c1_mg2_im11==-0.2456917016227328;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u12-stochastic_c1_mg2_d12>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u12-stochastic_c1_mg2_d12<=0.3;\nstochastic_c1_mg2_u12-stochastic_c1_mg2_d12+stochastic_c1_mg2_ip12-stochastic_c1_mg2_im12==0.3497307787793891;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u13-stochastic_c1_mg2_d13>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u13-stochastic_c1_mg2_d13<=0.3;\nstochastic_c1_mg2_u13-stochastic_c1_mg2_d13+stochastic_c1_mg2_ip13-stochastic_c1_mg2_im13==-0.2777205849439901;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u14-stochastic_c1_mg2_d14>=0;\nstochastic_c1_mg2_g+stochastic_c1_mg2_u14-stochastic_c1_mg2_d14<=0.3;\nstochastic_c1_mg2_u14-stochastic_c1_mg2_d14+stochastic_c1_mg2_ip14-stochastic_c1_mg2_im14==0.30205672007285034;\nstochastic_c1_mg2_g:[3/0/0.3],stochastic_c1_mg2_bp:[3/0/20],stochastic_c1_mg2_bm:[3/0/20],stochastic_c1_mg2_u0:[3/0/0.3],stochastic_c1_mg2_d0:[3/0/0.3],stochastic_c1_mg2_ip0:[3/0/20],stochastic_c1_mg2_im0:[3/0/20],stochastic_c1_mg2_u1:[3/0/0.3],stochastic_c1_mg2_d1:[3/0/0.3],stochastic_c1_mg2_ip1:[3/0/20],stochastic_c1_mg2_im1:[3/0/20],stochastic_c1_mg2_u2:[3/0/0.3],stochastic_c1_mg2_d2:[3/0/0.3],stochastic_c1_mg2_ip2:[3/0/20],stochastic_c1_mg2_im2:[3/0/20],stochastic_c1_mg2_u3:[3/0/0.3],stochastic_c1_mg2_d3:[3/0/0.3],stochastic_c1_mg2_ip3:[3/0/20],stochastic_c1_mg2_im3:[3/0/20],stochastic_c1_mg2_u4:[3/0/0.3],stochastic_c1_mg2_d4:[3/0/0.3],stochastic_c1_mg2_ip4:[3/0/20],stochastic_c1_mg2_im4:[3/0/20],stochastic_c1_mg2_u5:[3/0/0.3],stochastic_c1_mg2_d5:[3/0/0.3],stochastic_c1_mg2_ip5:[3/0/20],stochastic_c1_mg2_im5:[3/0/20],stochastic_c1_mg2_u6:[3/0/0.3],stochastic_c1_mg2_d6:[3/0/0.3],stochastic_c1_mg2_ip6:[3/0/20],stochastic_c1_mg2_im6:[3/0/20],stochastic_c1_mg2_u7:[3/0/0.3],stochastic_c1_mg2_d7:[3/0/0.3],stochastic_c1_mg2_ip7:[3/0/20],stochastic_c1_mg2_im7:[3/0/20],stochastic_c1_mg2_u8:[3/0/0.3],stochastic_c1_mg2_d8:[3/0/0.3],stochastic_c1_mg2_ip8:[3/0/20],stochastic_c1_mg2_im8:[3/0/20],stochastic_c1_mg2_u9:[3/0/0.3],stochastic_c1_mg2_d9:[3/0/0.3],stochastic_c1_mg2_ip9:[3/0/20],stochastic_c1_mg2_im9:[3/0/20],stochastic_c1_mg2_u10:[3/0/0.3],stochastic_c1_mg2_d10:[3/0/0.3],stochastic_c1_mg2_ip10:[3/0/20],stochastic_c1_mg2_im10:[3/0/20],stochastic_c1_mg2_u11:[3/0/0.3],stochastic_c1_mg2_d11:[3/0/0.3],stochastic_c1_mg2_ip11:[3/0/20],stochastic_c1_mg2_im11:[3/0/20],stochastic_c1_mg2_u12:[3/0/0.3],stochastic_c1_mg2_d12:[3/0/0.3],stochastic_c1_mg2_ip12:[3/0/20],stochastic_c1_mg2_im12:[3/0/20],stochastic_c1_mg2_u13:[3/0/0.3],stochastic_c1_mg2_d13:[3/0/0.3],stochastic_c1_mg2_ip13:[3/0/20],stochastic_c1_mg2_im13:[3/0/20],stochastic_c1_mg2_u14:[3/0/0.3],stochastic_c1_mg2_d14:[3/0/0.3],stochastic_c1_mg2_ip14:[3/0/20],stochastic_c1_mg2_im14:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_c1_dno",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/dno_stochastic.csv",
+      "variables": {
+        "g": "stochastic_c1_dno_g",
+        "h": "stochastic_c1_dno_h",
+        "u0": "stochastic_c1_dno_u0",
+        "d0": "stochastic_c1_dno_d0",
+        "hp0": "stochastic_c1_dno_hp0",
+        "hm0": "stochastic_c1_dno_hm0",
+        "u1": "stochastic_c1_dno_u1",
+        "d1": "stochastic_c1_dno_d1",
+        "hp1": "stochastic_c1_dno_hp1",
+        "hm1": "stochastic_c1_dno_hm1",
+        "u2": "stochastic_c1_dno_u2",
+        "d2": "stochastic_c1_dno_d2",
+        "hp2": "stochastic_c1_dno_hp2",
+        "hm2": "stochastic_c1_dno_hm2",
+        "u3": "stochastic_c1_dno_u3",
+        "d3": "stochastic_c1_dno_d3",
+        "hp3": "stochastic_c1_dno_hp3",
+        "hm3": "stochastic_c1_dno_hm3",
+        "u4": "stochastic_c1_dno_u4",
+        "d4": "stochastic_c1_dno_d4",
+        "hp4": "stochastic_c1_dno_hp4",
+        "hm4": "stochastic_c1_dno_hm4",
+        "u5": "stochastic_c1_dno_u5",
+        "d5": "stochastic_c1_dno_d5",
+        "hp5": "stochastic_c1_dno_hp5",
+        "hm5": "stochastic_c1_dno_hm5",
+        "u6": "stochastic_c1_dno_u6",
+        "d6": "stochastic_c1_dno_d6",
+        "hp6": "stochastic_c1_dno_hp6",
+        "hm6": "stochastic_c1_dno_hm6",
+        "u7": "stochastic_c1_dno_u7",
+        "d7": "stochastic_c1_dno_d7",
+        "hp7": "stochastic_c1_dno_hp7",
+        "hm7": "stochastic_c1_dno_hm7",
+        "u8": "stochastic_c1_dno_u8",
+        "d8": "stochastic_c1_dno_d8",
+        "hp8": "stochastic_c1_dno_hp8",
+        "hm8": "stochastic_c1_dno_hm8",
+        "u9": "stochastic_c1_dno_u9",
+        "d9": "stochastic_c1_dno_d9",
+        "hp9": "stochastic_c1_dno_hp9",
+        "hm9": "stochastic_c1_dno_hm9",
+        "u10": "stochastic_c1_dno_u10",
+        "d10": "stochastic_c1_dno_d10",
+        "hp10": "stochastic_c1_dno_hp10",
+        "hm10": "stochastic_c1_dno_hm10",
+        "u11": "stochastic_c1_dno_u11",
+        "d11": "stochastic_c1_dno_d11",
+        "hp11": "stochastic_c1_dno_hp11",
+        "hm11": "stochastic_c1_dno_hm11",
+        "u12": "stochastic_c1_dno_u12",
+        "d12": "stochastic_c1_dno_d12",
+        "hp12": "stochastic_c1_dno_hp12",
+        "hm12": "stochastic_c1_dno_hm12",
+        "u13": "stochastic_c1_dno_u13",
+        "d13": "stochastic_c1_dno_d13",
+        "hp13": "stochastic_c1_dno_hp13",
+        "hm13": "stochastic_c1_dno_hm13",
+        "u14": "stochastic_c1_dno_u14",
+        "d14": "stochastic_c1_dno_d14",
+        "hp14": "stochastic_c1_dno_hp14",
+        "hm14": "stochastic_c1_dno_hm14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(stochastic_c1_dno_g)+(280)*(stochastic_c1_dno_h)+(0.327)*(250*stochastic_c1_dno_u0+50*stochastic_c1_dno_d0+880*stochastic_c1_dno_hp0+320*stochastic_c1_dno_hm0)+(0.012)*(250*stochastic_c1_dno_u1+50*stochastic_c1_dno_d1+880*stochastic_c1_dno_hp1+320*stochastic_c1_dno_hm1)+(0.039)*(250*stochastic_c1_dno_u2+50*stochastic_c1_dno_d2+880*stochastic_c1_dno_hp2+320*stochastic_c1_dno_hm2)+(0.168)*(250*stochastic_c1_dno_u3+50*stochastic_c1_dno_d3+880*stochastic_c1_dno_hp3+320*stochastic_c1_dno_hm3)+(0.024)*(250*stochastic_c1_dno_u4+50*stochastic_c1_dno_d4+880*stochastic_c1_dno_hp4+320*stochastic_c1_dno_hm4)+(0.058)*(250*stochastic_c1_dno_u5+50*stochastic_c1_dno_d5+880*stochastic_c1_dno_hp5+320*stochastic_c1_dno_hm5)+(0.048)*(250*stochastic_c1_dno_u6+50*stochastic_c1_dno_d6+880*stochastic_c1_dno_hp6+320*stochastic_c1_dno_hm6)+(0.067)*(250*stochastic_c1_dno_u7+50*stochastic_c1_dno_d7+880*stochastic_c1_dno_hp7+320*stochastic_c1_dno_hm7)+(0.044)*(250*stochastic_c1_dno_u8+50*stochastic_c1_dno_d8+880*stochastic_c1_dno_hp8+320*stochastic_c1_dno_hm8)+(0.058)*(250*stochastic_c1_dno_u9+50*stochastic_c1_dno_d9+880*stochastic_c1_dno_hp9+320*stochastic_c1_dno_hm9)+(0.036)*(250*stochastic_c1_dno_u10+50*stochastic_c1_dno_d10+880*stochastic_c1_dno_hp10+320*stochastic_c1_dno_hm10)+(0.038)*(250*stochastic_c1_dno_u11+50*stochastic_c1_dno_d11+880*stochastic_c1_dno_hp11+320*stochastic_c1_dno_hm11)+(0.048)*(250*stochastic_c1_dno_u12+50*stochastic_c1_dno_d12+880*stochastic_c1_dno_hp12+320*stochastic_c1_dno_hm12)+(0.016)*(250*stochastic_c1_dno_u13+50*stochastic_c1_dno_d13+880*stochastic_c1_dno_hp13+320*stochastic_c1_dno_hm13)+(0.017)*(250*stochastic_c1_dno_u14+50*stochastic_c1_dno_d14+880*stochastic_c1_dno_hp14+320*stochastic_c1_dno_hm14));\nstochastic_c1_dno_g+stochastic_c1_dno_h==3.415+((stochastic_c1_mg1_bp-stochastic_c1_mg1_bm)+(stochastic_c1_mg2_bp-stochastic_c1_mg2_bm));\nstochastic_c1_dno_g+stochastic_c1_dno_u0-stochastic_c1_dno_d0>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u0-stochastic_c1_dno_d0<=1.2;\nstochastic_c1_dno_u0-stochastic_c1_dno_d0+stochastic_c1_dno_hp0-stochastic_c1_dno_hm0==0.03145852854049069+((stochastic_c1_mg1_ip0-stochastic_c1_mg1_im0)+(stochastic_c1_mg2_ip0-stochastic_c1_mg2_im0));\nstochastic_c1_dno_g+stochastic_c1_dno_u1-stochastic_c1_dno_d1>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u1-stochastic_c1_dno_d1<=1.2;\nstochastic_c1_dno_u1-stochastic_c1_dno_d1+stochastic_c1_dno_hp1-stochastic_c1_dno_hm1==-0.05376660228735908+((stochastic_c1_mg1_ip1-stochastic_c1_mg1_im1)+(stochastic_c1_mg2_ip1-stochastic_c1_mg2_im1));\nstochastic_c1_dno_g+stochastic_c1_dno_u2-stochastic_c1_dno_d2>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u2-stochastic_c1_dno_d2<=1.2;\nstochastic_c1_dno_u2-stochastic_c1_dno_d2+stochastic_c1_dno_hp2-stochastic_c1_dno_hm2==-0.004553279157051282+((stochastic_c1_mg1_ip2-stochastic_c1_mg1_im2)+(stochastic_c1_mg2_ip2-stochastic_c1_mg2_im2));\nstochastic_c1_dno_g+stochastic_c1_dno_u3-stochastic_c1_dno_d3>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u3-stochastic_c1_dno_d3<=1.2;\nstochastic_c1_dno_u3-stochastic_c1_dno_d3+stochastic_c1_dno_hp3-stochastic_c1_dno_hm3==0.23123753249943801+((stochastic_c1_mg1_ip3-stochastic_c1_mg1_im3)+(stochastic_c1_mg2_ip3-stochastic_c1_mg2_im3));\nstochastic_c1_dno_g+stochastic_c1_dno_u4-stochastic_c1_dno_d4>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u4-stochastic_c1_dno_d4<=1.2;\nstochastic_c1_dno_u4-stochastic_c1_dno_d4+stochastic_c1_dno_hp4-stochastic_c1_dno_hm4==-0.24024175192434738+((stochastic_c1_mg1_ip4-stochastic_c1_mg1_im4)+(stochastic_c1_mg2_ip4-stochastic_c1_mg2_im4));\nstochastic_c1_dno_g+stochastic_c1_dno_u5-stochastic_c1_dno_d5>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u5-stochastic_c1_dno_d5<=1.2;\nstochastic_c1_dno_u5-stochastic_c1_dno_d5+stochastic_c1_dno_hp5-stochastic_c1_dno_hm5==-0.26521121940043635+((stochastic_c1_mg1_ip5-stochastic_c1_mg1_im5)+(stochastic_c1_mg2_ip5-stochastic_c1_mg2_im5));\nstochastic_c1_dno_g+stochastic_c1_dno_u6-stochastic_c1_dno_d6>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u6-stochastic_c1_dno_d6<=1.2;\nstochastic_c1_dno_u6-stochastic_c1_dno_d6+stochastic_c1_dno_hp6-stochastic_c1_dno_hm6==-0.15435710414986925+((stochastic_c1_mg1_ip6-stochastic_c1_mg1_im6)+(stochastic_c1_mg2_ip6-stochastic_c1_mg2_im6));\nstochastic_c1_dno_g+stochastic_c1_dno_u7-stochastic_c1_dno_d7>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u7-stochastic_c1_dno_d7<=1.2;\nstochastic_c1_dno_u7-stochastic_c1_dno_d7+stochastic_c1_dno_hp7-stochastic_c1_dno_hm7==-0.1572447870384721+((stochastic_c1_mg1_ip7-stochastic_c1_mg1_im7)+(stochastic_c1_mg2_ip7-stochastic_c1_mg2_im7));\nstochastic_c1_dno_g+stochastic_c1_dno_u8-stochastic_c1_dno_d8>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u8-stochastic_c1_dno_d8<=1.2;\nstochastic_c1_dno_u8-stochastic_c1_dno_d8+stochastic_c1_dno_hp8-stochastic_c1_dno_hm8==0.3169595047354896+((stochastic_c1_mg1_ip8-stochastic_c1_mg1_im8)+(stochastic_c1_mg2_ip8-stochastic_c1_mg2_im8));\nstochastic_c1_dno_g+stochastic_c1_dno_u9-stochastic_c1_dno_d9>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u9-stochastic_c1_dno_d9<=1.2;\nstochastic_c1_dno_u9-stochastic_c1_dno_d9+stochastic_c1_dno_hp9-stochastic_c1_dno_hm9==-0.392749223801518+((stochastic_c1_mg1_ip9-stochastic_c1_mg1_im9)+(stochastic_c1_mg2_ip9-stochastic_c1_mg2_im9));\nstochastic_c1_dno_g+stochastic_c1_dno_u10-stochastic_c1_dno_d10>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u10-stochastic_c1_dno_d10<=1.2;\nstochastic_c1_dno_u10-stochastic_c1_dno_d10+stochastic_c1_dno_hp10-stochastic_c1_dno_hm10==0.15305776885181732+((stochastic_c1_mg1_ip10-stochastic_c1_mg1_im10)+(stochastic_c1_mg2_ip10-stochastic_c1_mg2_im10));\nstochastic_c1_dno_g+stochastic_c1_dno_u11-stochastic_c1_dno_d11>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u11-stochastic_c1_dno_d11<=1.2;\nstochastic_c1_dno_u11-stochastic_c1_dno_d11+stochastic_c1_dno_hp11-stochastic_c1_dno_hm11==0.05557090236021178+((stochastic_c1_mg1_ip11-stochastic_c1_mg1_im11)+(stochastic_c1_mg2_ip11-stochastic_c1_mg2_im11));\nstochastic_c1_dno_g+stochastic_c1_dno_u12-stochastic_c1_dno_d12>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u12-stochastic_c1_dno_d12<=1.2;\nstochastic_c1_dno_u12-stochastic_c1_dno_d12+stochastic_c1_dno_hp12-stochastic_c1_dno_hm12==-5.0328736838078925e-05+((stochastic_c1_mg1_ip12-stochastic_c1_mg1_im12)+(stochastic_c1_mg2_ip12-stochastic_c1_mg2_im12));\nstochastic_c1_dno_g+stochastic_c1_dno_u13-stochastic_c1_dno_d13>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u13-stochastic_c1_dno_d13<=1.2;\nstochastic_c1_dno_u13-stochastic_c1_dno_d13+stochastic_c1_dno_hp13-stochastic_c1_dno_hm13==-0.06037802136729242+((stochastic_c1_mg1_ip13-stochastic_c1_mg1_im13)+(stochastic_c1_mg2_ip13-stochastic_c1_mg2_im13));\nstochastic_c1_dno_g+stochastic_c1_dno_u14-stochastic_c1_dno_d14>=0;\nstochastic_c1_dno_g+stochastic_c1_dno_u14-stochastic_c1_dno_d14<=1.2;\nstochastic_c1_dno_u14-stochastic_c1_dno_d14+stochastic_c1_dno_hp14-stochastic_c1_dno_hm14==-0.06730278475764218+((stochastic_c1_mg1_ip14-stochastic_c1_mg1_im14)+(stochastic_c1_mg2_ip14-stochastic_c1_mg2_im14));\nstochastic_c1_dno_g:[3/0/1.2],stochastic_c1_dno_h:[3/0/20],stochastic_c1_dno_u0:[3/0/1.2],stochastic_c1_dno_d0:[3/0/1.2],stochastic_c1_dno_hp0:[3/0/20],stochastic_c1_dno_hm0:[3/0/20],stochastic_c1_dno_u1:[3/0/1.2],stochastic_c1_dno_d1:[3/0/1.2],stochastic_c1_dno_hp1:[3/0/20],stochastic_c1_dno_hm1:[3/0/20],stochastic_c1_dno_u2:[3/0/1.2],stochastic_c1_dno_d2:[3/0/1.2],stochastic_c1_dno_hp2:[3/0/20],stochastic_c1_dno_hm2:[3/0/20],stochastic_c1_dno_u3:[3/0/1.2],stochastic_c1_dno_d3:[3/0/1.2],stochastic_c1_dno_hp3:[3/0/20],stochastic_c1_dno_hm3:[3/0/20],stochastic_c1_dno_u4:[3/0/1.2],stochastic_c1_dno_d4:[3/0/1.2],stochastic_c1_dno_hp4:[3/0/20],stochastic_c1_dno_hm4:[3/0/20],stochastic_c1_dno_u5:[3/0/1.2],stochastic_c1_dno_d5:[3/0/1.2],stochastic_c1_dno_hp5:[3/0/20],stochastic_c1_dno_hm5:[3/0/20],stochastic_c1_dno_u6:[3/0/1.2],stochastic_c1_dno_d6:[3/0/1.2],stochastic_c1_dno_hp6:[3/0/20],stochastic_c1_dno_hm6:[3/0/20],stochastic_c1_dno_u7:[3/0/1.2],stochastic_c1_dno_d7:[3/0/1.2],stochastic_c1_dno_hp7:[3/0/20],stochastic_c1_dno_hm7:[3/0/20],stochastic_c1_dno_u8:[3/0/1.2],stochastic_c1_dno_d8:[3/0/1.2],stochastic_c1_dno_hp8:[3/0/20],stochastic_c1_dno_hm8:[3/0/20],stochastic_c1_dno_u9:[3/0/1.2],stochastic_c1_dno_d9:[3/0/1.2],stochastic_c1_dno_hp9:[3/0/20],stochastic_c1_dno_hm9:[3/0/20],stochastic_c1_dno_u10:[3/0/1.2],stochastic_c1_dno_d10:[3/0/1.2],stochastic_c1_dno_hp10:[3/0/20],stochastic_c1_dno_hm10:[3/0/20],stochastic_c1_dno_u11:[3/0/1.2],stochastic_c1_dno_d11:[3/0/1.2],stochastic_c1_dno_hp11:[3/0/20],stochastic_c1_dno_hm11:[3/0/20],stochastic_c1_dno_u12:[3/0/1.2],stochastic_c1_dno_d12:[3/0/1.2],stochastic_c1_dno_hp12:[3/0/20],stochastic_c1_dno_hm12:[3/0/20],stochastic_c1_dno_u13:[3/0/1.2],stochastic_c1_dno_d13:[3/0/1.2],stochastic_c1_dno_hp13:[3/0/20],stochastic_c1_dno_hm13:[3/0/20],stochastic_c1_dno_u14:[3/0/1.2],stochastic_c1_dno_d14:[3/0/1.2],stochastic_c1_dno_hp14:[3/0/20],stochastic_c1_dno_hm14:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_c2_mg1",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg1_stochastic.csv",
+      "variables": {
+        "g": "stochastic_c2_mg1_g",
+        "bp": "stochastic_c2_mg1_bp",
+        "bm": "stochastic_c2_mg1_bm",
+        "u0": "stochastic_c2_mg1_u0",
+        "d0": "stochastic_c2_mg1_d0",
+        "ip0": "stochastic_c2_mg1_ip0",
+        "im0": "stochastic_c2_mg1_im0",
+        "u1": "stochastic_c2_mg1_u1",
+        "d1": "stochastic_c2_mg1_d1",
+        "ip1": "stochastic_c2_mg1_ip1",
+        "im1": "stochastic_c2_mg1_im1",
+        "u2": "stochastic_c2_mg1_u2",
+        "d2": "stochastic_c2_mg1_d2",
+        "ip2": "stochastic_c2_mg1_ip2",
+        "im2": "stochastic_c2_mg1_im2",
+        "u3": "stochastic_c2_mg1_u3",
+        "d3": "stochastic_c2_mg1_d3",
+        "ip3": "stochastic_c2_mg1_ip3",
+        "im3": "stochastic_c2_mg1_im3",
+        "u4": "stochastic_c2_mg1_u4",
+        "d4": "stochastic_c2_mg1_d4",
+        "ip4": "stochastic_c2_mg1_ip4",
+        "im4": "stochastic_c2_mg1_im4",
+        "u5": "stochastic_c2_mg1_u5",
+        "d5": "stochastic_c2_mg1_d5",
+        "ip5": "stochastic_c2_mg1_ip5",
+        "im5": "stochastic_c2_mg1_im5",
+        "u6": "stochastic_c2_mg1_u6",
+        "d6": "stochastic_c2_mg1_d6",
+        "ip6": "stochastic_c2_mg1_ip6",
+        "im6": "stochastic_c2_mg1_im6",
+        "u7": "stochastic_c2_mg1_u7",
+        "d7": "stochastic_c2_mg1_d7",
+        "ip7": "stochastic_c2_mg1_ip7",
+        "im7": "stochastic_c2_mg1_im7",
+        "u8": "stochastic_c2_mg1_u8",
+        "d8": "stochastic_c2_mg1_d8",
+        "ip8": "stochastic_c2_mg1_ip8",
+        "im8": "stochastic_c2_mg1_im8",
+        "u9": "stochastic_c2_mg1_u9",
+        "d9": "stochastic_c2_mg1_d9",
+        "ip9": "stochastic_c2_mg1_ip9",
+        "im9": "stochastic_c2_mg1_im9",
+        "u10": "stochastic_c2_mg1_u10",
+        "d10": "stochastic_c2_mg1_d10",
+        "ip10": "stochastic_c2_mg1_ip10",
+        "im10": "stochastic_c2_mg1_im10",
+        "u11": "stochastic_c2_mg1_u11",
+        "d11": "stochastic_c2_mg1_d11",
+        "ip11": "stochastic_c2_mg1_ip11",
+        "im11": "stochastic_c2_mg1_im11",
+        "u12": "stochastic_c2_mg1_u12",
+        "d12": "stochastic_c2_mg1_d12",
+        "ip12": "stochastic_c2_mg1_ip12",
+        "im12": "stochastic_c2_mg1_im12",
+        "u13": "stochastic_c2_mg1_u13",
+        "d13": "stochastic_c2_mg1_d13",
+        "ip13": "stochastic_c2_mg1_ip13",
+        "im13": "stochastic_c2_mg1_im13",
+        "u14": "stochastic_c2_mg1_u14",
+        "d14": "stochastic_c2_mg1_d14",
+        "ip14": "stochastic_c2_mg1_ip14",
+        "im14": "stochastic_c2_mg1_im14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(stochastic_c2_mg1_g)+(300)*(stochastic_c2_mg1_bp)+(-270)*(stochastic_c2_mg1_bm)+(0.327)*(250*stochastic_c2_mg1_u0+50*stochastic_c2_mg1_d0+900*stochastic_c2_mg1_ip0+(600-270)*stochastic_c2_mg1_im0)+(0.012)*(250*stochastic_c2_mg1_u1+50*stochastic_c2_mg1_d1+900*stochastic_c2_mg1_ip1+(600-270)*stochastic_c2_mg1_im1)+(0.039)*(250*stochastic_c2_mg1_u2+50*stochastic_c2_mg1_d2+900*stochastic_c2_mg1_ip2+(600-270)*stochastic_c2_mg1_im2)+(0.168)*(250*stochastic_c2_mg1_u3+50*stochastic_c2_mg1_d3+900*stochastic_c2_mg1_ip3+(600-270)*stochastic_c2_mg1_im3)+(0.024)*(250*stochastic_c2_mg1_u4+50*stochastic_c2_mg1_d4+900*stochastic_c2_mg1_ip4+(600-270)*stochastic_c2_mg1_im4)+(0.058)*(250*stochastic_c2_mg1_u5+50*stochastic_c2_mg1_d5+900*stochastic_c2_mg1_ip5+(600-270)*stochastic_c2_mg1_im5)+(0.048)*(250*stochastic_c2_mg1_u6+50*stochastic_c2_mg1_d6+900*stochastic_c2_mg1_ip6+(600-270)*stochastic_c2_mg1_im6)+(0.067)*(250*stochastic_c2_mg1_u7+50*stochastic_c2_mg1_d7+900*stochastic_c2_mg1_ip7+(600-270)*stochastic_c2_mg1_im7)+(0.044)*(250*stochastic_c2_mg1_u8+50*stochastic_c2_mg1_d8+900*stochastic_c2_mg1_ip8+(600-270)*stochastic_c2_mg1_im8)+(0.058)*(250*stochastic_c2_mg1_u9+50*stochastic_c2_mg1_d9+900*stochastic_c2_mg1_ip9+(600-270)*stochastic_c2_mg1_im9)+(0.036)*(250*stochastic_c2_mg1_u10+50*stochastic_c2_mg1_d10+900*stochastic_c2_mg1_ip10+(600-270)*stochastic_c2_mg1_im10)+(0.038)*(250*stochastic_c2_mg1_u11+50*stochastic_c2_mg1_d11+900*stochastic_c2_mg1_ip11+(600-270)*stochastic_c2_mg1_im11)+(0.048)*(250*stochastic_c2_mg1_u12+50*stochastic_c2_mg1_d12+900*stochastic_c2_mg1_ip12+(600-270)*stochastic_c2_mg1_im12)+(0.016)*(250*stochastic_c2_mg1_u13+50*stochastic_c2_mg1_d13+900*stochastic_c2_mg1_ip13+(600-270)*stochastic_c2_mg1_im13)+(0.017)*(250*stochastic_c2_mg1_u14+50*stochastic_c2_mg1_d14+900*stochastic_c2_mg1_ip14+(600-270)*stochastic_c2_mg1_im14));\nstochastic_c2_mg1_g+stochastic_c2_mg1_bp-stochastic_c2_mg1_bm==0.0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u0-stochastic_c2_mg1_d0>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u0-stochastic_c2_mg1_d0<=0.3;\nstochastic_c2_mg1_u0-stochastic_c2_mg1_d0+stochastic_c2_mg1_ip0-stochastic_c2_mg1_im0==-0.2750359778729349;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u1-stochastic_c2_mg1_d1>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u1-stochastic_c2_mg1_d1<=0.3;\nstochastic_c2_mg1_u1-stochastic_c2_mg1_d1+stochastic_c2_mg1_ip1-stochastic_c2_mg1_im1==1.1487803939772572;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u2-stochastic_c2_mg1_d2>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u2-stochastic_c2_mg1_d2<=0.3;\nstochastic_c2_mg1_u2-stochastic_c2_mg1_d2+stochastic_c2_mg1_ip2-stochastic_c2_mg1_im2==0.6250089229362502;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u3-stochastic_c2_mg1_d3>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u3-stochastic_c2_mg1_d3<=0.3;\nstochastic_c2_mg1_u3-stochastic_c2_mg1_d3+stochastic_c2_mg1_ip3-stochastic_c2_mg1_im3==-0.08500727159036581;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u4-stochastic_c2_mg1_d4>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u4-stochastic_c2_mg1_d4<=0.3;\nstochastic_c2_mg1_u4-stochastic_c2_mg1_d4+stochastic_c2_mg1_ip4-stochastic_c2_mg1_im4==0.31892529951420256;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u5-stochastic_c2_mg1_d5>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u5-stochastic_c2_mg1_d5<=0.3;\nstochastic_c2_mg1_u5-stochastic_c2_mg1_d5+stochastic_c2_mg1_ip5-stochastic_c2_mg1_im5==0.3019534325205274;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u6-stochastic_c2_mg1_d6>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u6-stochastic_c2_mg1_d6<=0.3;\nstochastic_c2_mg1_u6-stochastic_c2_mg1_d6+stochastic_c2_mg1_ip6-stochastic_c2_mg1_im6==0.5985568778089259;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u7-stochastic_c2_mg1_d7>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u7-stochastic_c2_mg1_d7<=0.3;\nstochastic_c2_mg1_u7-stochastic_c2_mg1_d7+stochastic_c2_mg1_ip7-stochastic_c2_mg1_im7==0.24789150323218656;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u8-stochastic_c2_mg1_d8>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u8-stochastic_c2_mg1_d8<=0.3;\nstochastic_c2_mg1_u8-stochastic_c2_mg1_d8+stochastic_c2_mg1_ip8-stochastic_c2_mg1_im8==0.21478773909542337;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u9-stochastic_c2_mg1_d9>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u9-stochastic_c2_mg1_d9<=0.3;\nstochastic_c2_mg1_u9-stochastic_c2_mg1_d9+stochastic_c2_mg1_ip9-stochastic_c2_mg1_im9==-0.37626662858279103;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u10-stochastic_c2_mg1_d10>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u10-stochastic_c2_mg1_d10<=0.3;\nstochastic_c2_mg1_u10-stochastic_c2_mg1_d10+stochastic_c2_mg1_ip10-stochastic_c2_mg1_im10==0.41055776766967256;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u11-stochastic_c2_mg1_d11>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u11-stochastic_c2_mg1_d11<=0.3;\nstochastic_c2_mg1_u11-stochastic_c2_mg1_d11+stochastic_c2_mg1_ip11-stochastic_c2_mg1_im11==1.0075605866064694;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u12-stochastic_c2_mg1_d12>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u12-stochastic_c2_mg1_d12<=0.3;\nstochastic_c2_mg1_u12-stochastic_c2_mg1_d12+stochastic_c2_mg1_ip12-stochastic_c2_mg1_im12==0.3180965083736301;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u13-stochastic_c2_mg1_d13>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u13-stochastic_c2_mg1_d13<=0.3;\nstochastic_c2_mg1_u13-stochastic_c2_mg1_d13+stochastic_c2_mg1_ip13-stochastic_c2_mg1_im13==-0.1516238269772775;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u14-stochastic_c2_mg1_d14>=0;\nstochastic_c2_mg1_g+stochastic_c2_mg1_u14-stochastic_c2_mg1_d14<=0.3;\nstochastic_c2_mg1_u14-stochastic_c2_mg1_d14+stochastic_c2_mg1_ip14-stochastic_c2_mg1_im14==0.567011590831959;\nstochastic_c2_mg1_g:[3/0/0.3],stochastic_c2_mg1_bp:[3/0/20],stochastic_c2_mg1_bm:[3/0/20],stochastic_c2_mg1_u0:[3/0/0.3],stochastic_c2_mg1_d0:[3/0/0.3],stochastic_c2_mg1_ip0:[3/0/20],stochastic_c2_mg1_im0:[3/0/20],stochastic_c2_mg1_u1:[3/0/0.3],stochastic_c2_mg1_d1:[3/0/0.3],stochastic_c2_mg1_ip1:[3/0/20],stochastic_c2_mg1_im1:[3/0/20],stochastic_c2_mg1_u2:[3/0/0.3],stochastic_c2_mg1_d2:[3/0/0.3],stochastic_c2_mg1_ip2:[3/0/20],stochastic_c2_mg1_im2:[3/0/20],stochastic_c2_mg1_u3:[3/0/0.3],stochastic_c2_mg1_d3:[3/0/0.3],stochastic_c2_mg1_ip3:[3/0/20],stochastic_c2_mg1_im3:[3/0/20],stochastic_c2_mg1_u4:[3/0/0.3],stochastic_c2_mg1_d4:[3/0/0.3],stochastic_c2_mg1_ip4:[3/0/20],stochastic_c2_mg1_im4:[3/0/20],stochastic_c2_mg1_u5:[3/0/0.3],stochastic_c2_mg1_d5:[3/0/0.3],stochastic_c2_mg1_ip5:[3/0/20],stochastic_c2_mg1_im5:[3/0/20],stochastic_c2_mg1_u6:[3/0/0.3],stochastic_c2_mg1_d6:[3/0/0.3],stochastic_c2_mg1_ip6:[3/0/20],stochastic_c2_mg1_im6:[3/0/20],stochastic_c2_mg1_u7:[3/0/0.3],stochastic_c2_mg1_d7:[3/0/0.3],stochastic_c2_mg1_ip7:[3/0/20],stochastic_c2_mg1_im7:[3/0/20],stochastic_c2_mg1_u8:[3/0/0.3],stochastic_c2_mg1_d8:[3/0/0.3],stochastic_c2_mg1_ip8:[3/0/20],stochastic_c2_mg1_im8:[3/0/20],stochastic_c2_mg1_u9:[3/0/0.3],stochastic_c2_mg1_d9:[3/0/0.3],stochastic_c2_mg1_ip9:[3/0/20],stochastic_c2_mg1_im9:[3/0/20],stochastic_c2_mg1_u10:[3/0/0.3],stochastic_c2_mg1_d10:[3/0/0.3],stochastic_c2_mg1_ip10:[3/0/20],stochastic_c2_mg1_im10:[3/0/20],stochastic_c2_mg1_u11:[3/0/0.3],stochastic_c2_mg1_d11:[3/0/0.3],stochastic_c2_mg1_ip11:[3/0/20],stochastic_c2_mg1_im11:[3/0/20],stochastic_c2_mg1_u12:[3/0/0.3],stochastic_c2_mg1_d12:[3/0/0.3],stochastic_c2_mg1_ip12:[3/0/20],stochastic_c2_mg1_im12:[3/0/20],stochastic_c2_mg1_u13:[3/0/0.3],stochastic_c2_mg1_d13:[3/0/0.3],stochastic_c2_mg1_ip13:[3/0/20],stochastic_c2_mg1_im13:[3/0/20],stochastic_c2_mg1_u14:[3/0/0.3],stochastic_c2_mg1_d14:[3/0/0.3],stochastic_c2_mg1_ip14:[3/0/20],stochastic_c2_mg1_im14:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_c2_mg2",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/mg2_stochastic.csv",
+      "variables": {
+        "g": "stochastic_c2_mg2_g",
+        "bp": "stochastic_c2_mg2_bp",
+        "bm": "stochastic_c2_mg2_bm",
+        "u0": "stochastic_c2_mg2_u0",
+        "d0": "stochastic_c2_mg2_d0",
+        "ip0": "stochastic_c2_mg2_ip0",
+        "im0": "stochastic_c2_mg2_im0",
+        "u1": "stochastic_c2_mg2_u1",
+        "d1": "stochastic_c2_mg2_d1",
+        "ip1": "stochastic_c2_mg2_ip1",
+        "im1": "stochastic_c2_mg2_im1",
+        "u2": "stochastic_c2_mg2_u2",
+        "d2": "stochastic_c2_mg2_d2",
+        "ip2": "stochastic_c2_mg2_ip2",
+        "im2": "stochastic_c2_mg2_im2",
+        "u3": "stochastic_c2_mg2_u3",
+        "d3": "stochastic_c2_mg2_d3",
+        "ip3": "stochastic_c2_mg2_ip3",
+        "im3": "stochastic_c2_mg2_im3",
+        "u4": "stochastic_c2_mg2_u4",
+        "d4": "stochastic_c2_mg2_d4",
+        "ip4": "stochastic_c2_mg2_ip4",
+        "im4": "stochastic_c2_mg2_im4",
+        "u5": "stochastic_c2_mg2_u5",
+        "d5": "stochastic_c2_mg2_d5",
+        "ip5": "stochastic_c2_mg2_ip5",
+        "im5": "stochastic_c2_mg2_im5",
+        "u6": "stochastic_c2_mg2_u6",
+        "d6": "stochastic_c2_mg2_d6",
+        "ip6": "stochastic_c2_mg2_ip6",
+        "im6": "stochastic_c2_mg2_im6",
+        "u7": "stochastic_c2_mg2_u7",
+        "d7": "stochastic_c2_mg2_d7",
+        "ip7": "stochastic_c2_mg2_ip7",
+        "im7": "stochastic_c2_mg2_im7",
+        "u8": "stochastic_c2_mg2_u8",
+        "d8": "stochastic_c2_mg2_d8",
+        "ip8": "stochastic_c2_mg2_ip8",
+        "im8": "stochastic_c2_mg2_im8",
+        "u9": "stochastic_c2_mg2_u9",
+        "d9": "stochastic_c2_mg2_d9",
+        "ip9": "stochastic_c2_mg2_ip9",
+        "im9": "stochastic_c2_mg2_im9",
+        "u10": "stochastic_c2_mg2_u10",
+        "d10": "stochastic_c2_mg2_d10",
+        "ip10": "stochastic_c2_mg2_ip10",
+        "im10": "stochastic_c2_mg2_im10",
+        "u11": "stochastic_c2_mg2_u11",
+        "d11": "stochastic_c2_mg2_d11",
+        "ip11": "stochastic_c2_mg2_ip11",
+        "im11": "stochastic_c2_mg2_im11",
+        "u12": "stochastic_c2_mg2_u12",
+        "d12": "stochastic_c2_mg2_d12",
+        "ip12": "stochastic_c2_mg2_ip12",
+        "im12": "stochastic_c2_mg2_im12",
+        "u13": "stochastic_c2_mg2_u13",
+        "d13": "stochastic_c2_mg2_d13",
+        "ip13": "stochastic_c2_mg2_ip13",
+        "im13": "stochastic_c2_mg2_im13",
+        "u14": "stochastic_c2_mg2_u14",
+        "d14": "stochastic_c2_mg2_d14",
+        "ip14": "stochastic_c2_mg2_ip14",
+        "im14": "stochastic_c2_mg2_im14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(stochastic_c2_mg2_g)+(300)*(stochastic_c2_mg2_bp)+(-270)*(stochastic_c2_mg2_bm)+(0.327)*(250*stochastic_c2_mg2_u0+50*stochastic_c2_mg2_d0+900*stochastic_c2_mg2_ip0+(600-270)*stochastic_c2_mg2_im0)+(0.012)*(250*stochastic_c2_mg2_u1+50*stochastic_c2_mg2_d1+900*stochastic_c2_mg2_ip1+(600-270)*stochastic_c2_mg2_im1)+(0.039)*(250*stochastic_c2_mg2_u2+50*stochastic_c2_mg2_d2+900*stochastic_c2_mg2_ip2+(600-270)*stochastic_c2_mg2_im2)+(0.168)*(250*stochastic_c2_mg2_u3+50*stochastic_c2_mg2_d3+900*stochastic_c2_mg2_ip3+(600-270)*stochastic_c2_mg2_im3)+(0.024)*(250*stochastic_c2_mg2_u4+50*stochastic_c2_mg2_d4+900*stochastic_c2_mg2_ip4+(600-270)*stochastic_c2_mg2_im4)+(0.058)*(250*stochastic_c2_mg2_u5+50*stochastic_c2_mg2_d5+900*stochastic_c2_mg2_ip5+(600-270)*stochastic_c2_mg2_im5)+(0.048)*(250*stochastic_c2_mg2_u6+50*stochastic_c2_mg2_d6+900*stochastic_c2_mg2_ip6+(600-270)*stochastic_c2_mg2_im6)+(0.067)*(250*stochastic_c2_mg2_u7+50*stochastic_c2_mg2_d7+900*stochastic_c2_mg2_ip7+(600-270)*stochastic_c2_mg2_im7)+(0.044)*(250*stochastic_c2_mg2_u8+50*stochastic_c2_mg2_d8+900*stochastic_c2_mg2_ip8+(600-270)*stochastic_c2_mg2_im8)+(0.058)*(250*stochastic_c2_mg2_u9+50*stochastic_c2_mg2_d9+900*stochastic_c2_mg2_ip9+(600-270)*stochastic_c2_mg2_im9)+(0.036)*(250*stochastic_c2_mg2_u10+50*stochastic_c2_mg2_d10+900*stochastic_c2_mg2_ip10+(600-270)*stochastic_c2_mg2_im10)+(0.038)*(250*stochastic_c2_mg2_u11+50*stochastic_c2_mg2_d11+900*stochastic_c2_mg2_ip11+(600-270)*stochastic_c2_mg2_im11)+(0.048)*(250*stochastic_c2_mg2_u12+50*stochastic_c2_mg2_d12+900*stochastic_c2_mg2_ip12+(600-270)*stochastic_c2_mg2_im12)+(0.016)*(250*stochastic_c2_mg2_u13+50*stochastic_c2_mg2_d13+900*stochastic_c2_mg2_ip13+(600-270)*stochastic_c2_mg2_im13)+(0.017)*(250*stochastic_c2_mg2_u14+50*stochastic_c2_mg2_d14+900*stochastic_c2_mg2_ip14+(600-270)*stochastic_c2_mg2_im14));\nstochastic_c2_mg2_g+stochastic_c2_mg2_bp-stochastic_c2_mg2_bm==0.21999999999999997;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u0-stochastic_c2_mg2_d0>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u0-stochastic_c2_mg2_d0<=0.3;\nstochastic_c2_mg2_u0-stochastic_c2_mg2_d0+stochastic_c2_mg2_ip0-stochastic_c2_mg2_im0==-0.09211238107894348;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u1-stochastic_c2_mg2_d1>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u1-stochastic_c2_mg2_d1<=0.3;\nstochastic_c2_mg2_u1-stochastic_c2_mg2_d1+stochastic_c2_mg2_ip1-stochastic_c2_mg2_im1==-0.31119119790876437;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u2-stochastic_c2_mg2_d2>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u2-stochastic_c2_mg2_d2<=0.3;\nstochastic_c2_mg2_u2-stochastic_c2_mg2_d2+stochastic_c2_mg2_ip2-stochastic_c2_mg2_im2==0.3812336887339879;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u3-stochastic_c2_mg2_d3>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u3-stochastic_c2_mg2_d3<=0.3;\nstochastic_c2_mg2_u3-stochastic_c2_mg2_d3+stochastic_c2_mg2_ip3-stochastic_c2_mg2_im3==0.1322698696462647;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u4-stochastic_c2_mg2_d4>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u4-stochastic_c2_mg2_d4<=0.3;\nstochastic_c2_mg2_u4-stochastic_c2_mg2_d4+stochastic_c2_mg2_ip4-stochastic_c2_mg2_im4==0.4543309800454258;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u5-stochastic_c2_mg2_d5>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u5-stochastic_c2_mg2_d5<=0.3;\nstochastic_c2_mg2_u5-stochastic_c2_mg2_d5+stochastic_c2_mg2_ip5-stochastic_c2_mg2_im5==0.02022595860554166;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u6-stochastic_c2_mg2_d6>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u6-stochastic_c2_mg2_d6<=0.3;\nstochastic_c2_mg2_u6-stochastic_c2_mg2_d6+stochastic_c2_mg2_ip6-stochastic_c2_mg2_im6==-0.16623191790223613;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u7-stochastic_c2_mg2_d7>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u7-stochastic_c2_mg2_d7<=0.3;\nstochastic_c2_mg2_u7-stochastic_c2_mg2_d7+stochastic_c2_mg2_ip7-stochastic_c2_mg2_im7==-0.292764740007748;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u8-stochastic_c2_mg2_d8>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u8-stochastic_c2_mg2_d8<=0.3;\nstochastic_c2_mg2_u8-stochastic_c2_mg2_d8+stochastic_c2_mg2_ip8-stochastic_c2_mg2_im8==0.22388896446429923;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u9-stochastic_c2_mg2_d9>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u9-stochastic_c2_mg2_d9<=0.3;\nstochastic_c2_mg2_u9-stochastic_c2_mg2_d9+stochastic_c2_mg2_ip9-stochastic_c2_mg2_im9==0.33330358104148916;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u10-stochastic_c2_mg2_d10>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u10-stochastic_c2_mg2_d10<=0.3;\nstochastic_c2_mg2_u10-stochastic_c2_mg2_d10+stochastic_c2_mg2_ip10-stochastic_c2_mg2_im10==0.3095341096815579;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u11-stochastic_c2_mg2_d11>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u11-stochastic_c2_mg2_d11<=0.3;\nstochastic_c2_mg2_u11-stochastic_c2_mg2_d11+stochastic_c2_mg2_ip11-stochastic_c2_mg2_im11==-0.2456917016227328;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u12-stochastic_c2_mg2_d12>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u12-stochastic_c2_mg2_d12<=0.3;\nstochastic_c2_mg2_u12-stochastic_c2_mg2_d12+stochastic_c2_mg2_ip12-stochastic_c2_mg2_im12==0.3497307787793891;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u13-stochastic_c2_mg2_d13>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u13-stochastic_c2_mg2_d13<=0.3;\nstochastic_c2_mg2_u13-stochastic_c2_mg2_d13+stochastic_c2_mg2_ip13-stochastic_c2_mg2_im13==-0.2777205849439901;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u14-stochastic_c2_mg2_d14>=0;\nstochastic_c2_mg2_g+stochastic_c2_mg2_u14-stochastic_c2_mg2_d14<=0.3;\nstochastic_c2_mg2_u14-stochastic_c2_mg2_d14+stochastic_c2_mg2_ip14-stochastic_c2_mg2_im14==0.30205672007285034;\nstochastic_c2_mg2_g:[3/0/0.3],stochastic_c2_mg2_bp:[3/0/20],stochastic_c2_mg2_bm:[3/0/20],stochastic_c2_mg2_u0:[3/0/0.3],stochastic_c2_mg2_d0:[3/0/0.3],stochastic_c2_mg2_ip0:[3/0/20],stochastic_c2_mg2_im0:[3/0/20],stochastic_c2_mg2_u1:[3/0/0.3],stochastic_c2_mg2_d1:[3/0/0.3],stochastic_c2_mg2_ip1:[3/0/20],stochastic_c2_mg2_im1:[3/0/20],stochastic_c2_mg2_u2:[3/0/0.3],stochastic_c2_mg2_d2:[3/0/0.3],stochastic_c2_mg2_ip2:[3/0/20],stochastic_c2_mg2_im2:[3/0/20],stochastic_c2_mg2_u3:[3/0/0.3],stochastic_c2_mg2_d3:[3/0/0.3],stochastic_c2_mg2_ip3:[3/0/20],stochastic_c2_mg2_im3:[3/0/20],stochastic_c2_mg2_u4:[3/0/0.3],stochastic_c2_mg2_d4:[3/0/0.3],stochastic_c2_mg2_ip4:[3/0/20],stochastic_c2_mg2_im4:[3/0/20],stochastic_c2_mg2_u5:[3/0/0.3],stochastic_c2_mg2_d5:[3/0/0.3],stochastic_c2_mg2_ip5:[3/0/20],stochastic_c2_mg2_im5:[3/0/20],stochastic_c2_mg2_u6:[3/0/0.3],stochastic_c2_mg2_d6:[3/0/0.3],stochastic_c2_mg2_ip6:[3/0/20],stochastic_c2_mg2_im6:[3/0/20],stochastic_c2_mg2_u7:[3/0/0.3],stochastic_c2_mg2_d7:[3/0/0.3],stochastic_c2_mg2_ip7:[3/0/20],stochastic_c2_mg2_im7:[3/0/20],stochastic_c2_mg2_u8:[3/0/0.3],stochastic_c2_mg2_d8:[3/0/0.3],stochastic_c2_mg2_ip8:[3/0/20],stochastic_c2_mg2_im8:[3/0/20],stochastic_c2_mg2_u9:[3/0/0.3],stochastic_c2_mg2_d9:[3/0/0.3],stochastic_c2_mg2_ip9:[3/0/20],stochastic_c2_mg2_im9:[3/0/20],stochastic_c2_mg2_u10:[3/0/0.3],stochastic_c2_mg2_d10:[3/0/0.3],stochastic_c2_mg2_ip10:[3/0/20],stochastic_c2_mg2_im10:[3/0/20],stochastic_c2_mg2_u11:[3/0/0.3],stochastic_c2_mg2_d11:[3/0/0.3],stochastic_c2_mg2_ip11:[3/0/20],stochastic_c2_mg2_im11:[3/0/20],stochastic_c2_mg2_u12:[3/0/0.3],stochastic_c2_mg2_d12:[3/0/0.3],stochastic_c2_mg2_ip12:[3/0/20],stochastic_c2_mg2_im12:[3/0/20],stochastic_c2_mg2_u13:[3/0/0.3],stochastic_c2_mg2_d13:[3/0/0.3],stochastic_c2_mg2_ip13:[3/0/20],stochastic_c2_mg2_im13:[3/0/20],stochastic_c2_mg2_u14:[3/0/0.3],stochastic_c2_mg2_d14:[3/0/0.3],stochastic_c2_mg2_ip14:[3/0/20],stochastic_c2_mg2_im14:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_c2_dno",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/dno_stochastic.csv",
+      "variables": {
+        "g": "stochastic_c2_dno_g",
+        "h": "stochastic_c2_dno_h",
+        "u0": "stochastic_c2_dno_u0",
+        "d0": "stochastic_c2_dno_d0",
+        "hp0": "stochastic_c2_dno_hp0",
+        "hm0": "stochastic_c2_dno_hm0",
+        "u1": "stochastic_c2_dno_u1",
+        "d1": "stochastic_c2_dno_d1",
+        "hp1": "stochastic_c2_dno_hp1",
+        "hm1": "stochastic_c2_dno_hm1",
+        "u2": "stochastic_c2_dno_u2",
+        "d2": "stochastic_c2_dno_d2",
+        "hp2": "stochastic_c2_dno_hp2",
+        "hm2": "stochastic_c2_dno_hm2",
+        "u3": "stochastic_c2_dno_u3",
+        "d3": "stochastic_c2_dno_d3",
+        "hp3": "stochastic_c2_dno_hp3",
+        "hm3": "stochastic_c2_dno_hm3",
+        "u4": "stochastic_c2_dno_u4",
+        "d4": "stochastic_c2_dno_d4",
+        "hp4": "stochastic_c2_dno_hp4",
+        "hm4": "stochastic_c2_dno_hm4",
+        "u5": "stochastic_c2_dno_u5",
+        "d5": "stochastic_c2_dno_d5",
+        "hp5": "stochastic_c2_dno_hp5",
+        "hm5": "stochastic_c2_dno_hm5",
+        "u6": "stochastic_c2_dno_u6",
+        "d6": "stochastic_c2_dno_d6",
+        "hp6": "stochastic_c2_dno_hp6",
+        "hm6": "stochastic_c2_dno_hm6",
+        "u7": "stochastic_c2_dno_u7",
+        "d7": "stochastic_c2_dno_d7",
+        "hp7": "stochastic_c2_dno_hp7",
+        "hm7": "stochastic_c2_dno_hm7",
+        "u8": "stochastic_c2_dno_u8",
+        "d8": "stochastic_c2_dno_d8",
+        "hp8": "stochastic_c2_dno_hp8",
+        "hm8": "stochastic_c2_dno_hm8",
+        "u9": "stochastic_c2_dno_u9",
+        "d9": "stochastic_c2_dno_d9",
+        "hp9": "stochastic_c2_dno_hp9",
+        "hm9": "stochastic_c2_dno_hm9",
+        "u10": "stochastic_c2_dno_u10",
+        "d10": "stochastic_c2_dno_d10",
+        "hp10": "stochastic_c2_dno_hp10",
+        "hm10": "stochastic_c2_dno_hm10",
+        "u11": "stochastic_c2_dno_u11",
+        "d11": "stochastic_c2_dno_d11",
+        "hp11": "stochastic_c2_dno_hp11",
+        "hm11": "stochastic_c2_dno_hm11",
+        "u12": "stochastic_c2_dno_u12",
+        "d12": "stochastic_c2_dno_d12",
+        "hp12": "stochastic_c2_dno_hp12",
+        "hm12": "stochastic_c2_dno_hm12",
+        "u13": "stochastic_c2_dno_u13",
+        "d13": "stochastic_c2_dno_d13",
+        "hp13": "stochastic_c2_dno_hp13",
+        "hm13": "stochastic_c2_dno_hm13",
+        "u14": "stochastic_c2_dno_u14",
+        "d14": "stochastic_c2_dno_d14",
+        "hp14": "stochastic_c2_dno_hp14",
+        "hm14": "stochastic_c2_dno_hm14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(stochastic_c2_dno_g)+(280)*(stochastic_c2_dno_h)+(0.327)*(250*stochastic_c2_dno_u0+50*stochastic_c2_dno_d0+880*stochastic_c2_dno_hp0+320*stochastic_c2_dno_hm0)+(0.012)*(250*stochastic_c2_dno_u1+50*stochastic_c2_dno_d1+880*stochastic_c2_dno_hp1+320*stochastic_c2_dno_hm1)+(0.039)*(250*stochastic_c2_dno_u2+50*stochastic_c2_dno_d2+880*stochastic_c2_dno_hp2+320*stochastic_c2_dno_hm2)+(0.168)*(250*stochastic_c2_dno_u3+50*stochastic_c2_dno_d3+880*stochastic_c2_dno_hp3+320*stochastic_c2_dno_hm3)+(0.024)*(250*stochastic_c2_dno_u4+50*stochastic_c2_dno_d4+880*stochastic_c2_dno_hp4+320*stochastic_c2_dno_hm4)+(0.058)*(250*stochastic_c2_dno_u5+50*stochastic_c2_dno_d5+880*stochastic_c2_dno_hp5+320*stochastic_c2_dno_hm5)+(0.048)*(250*stochastic_c2_dno_u6+50*stochastic_c2_dno_d6+880*stochastic_c2_dno_hp6+320*stochastic_c2_dno_hm6)+(0.067)*(250*stochastic_c2_dno_u7+50*stochastic_c2_dno_d7+880*stochastic_c2_dno_hp7+320*stochastic_c2_dno_hm7)+(0.044)*(250*stochastic_c2_dno_u8+50*stochastic_c2_dno_d8+880*stochastic_c2_dno_hp8+320*stochastic_c2_dno_hm8)+(0.058)*(250*stochastic_c2_dno_u9+50*stochastic_c2_dno_d9+880*stochastic_c2_dno_hp9+320*stochastic_c2_dno_hm9)+(0.036)*(250*stochastic_c2_dno_u10+50*stochastic_c2_dno_d10+880*stochastic_c2_dno_hp10+320*stochastic_c2_dno_hm10)+(0.038)*(250*stochastic_c2_dno_u11+50*stochastic_c2_dno_d11+880*stochastic_c2_dno_hp11+320*stochastic_c2_dno_hm11)+(0.048)*(250*stochastic_c2_dno_u12+50*stochastic_c2_dno_d12+880*stochastic_c2_dno_hp12+320*stochastic_c2_dno_hm12)+(0.016)*(250*stochastic_c2_dno_u13+50*stochastic_c2_dno_d13+880*stochastic_c2_dno_hp13+320*stochastic_c2_dno_hm13)+(0.017)*(250*stochastic_c2_dno_u14+50*stochastic_c2_dno_d14+880*stochastic_c2_dno_hp14+320*stochastic_c2_dno_hm14));\nstochastic_c2_dno_g+stochastic_c2_dno_h==3.415+((stochastic_c2_mg1_bp-stochastic_c2_mg1_bm)+(stochastic_c2_mg2_bp-stochastic_c2_mg2_bm));\nstochastic_c2_dno_g+stochastic_c2_dno_u0-stochastic_c2_dno_d0>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u0-stochastic_c2_dno_d0<=1.2;\nstochastic_c2_dno_u0-stochastic_c2_dno_d0+stochastic_c2_dno_hp0-stochastic_c2_dno_hm0==0.03145852854049069+((stochastic_c2_mg1_ip0-stochastic_c2_mg1_im0)+(stochastic_c2_mg2_ip0-stochastic_c2_mg2_im0));\nstochastic_c2_dno_g+stochastic_c2_dno_u1-stochastic_c2_dno_d1>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u1-stochastic_c2_dno_d1<=1.2;\nstochastic_c2_dno_u1-stochastic_c2_dno_d1+stochastic_c2_dno_hp1-stochastic_c2_dno_hm1==-0.05376660228735908+((stochastic_c2_mg1_ip1-stochastic_c2_mg1_im1)+(stochastic_c2_mg2_ip1-stochastic_c2_mg2_im1));\nstochastic_c2_dno_g+stochastic_c2_dno_u2-stochastic_c2_dno_d2>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u2-stochastic_c2_dno_d2<=1.2;\nstochastic_c2_dno_u2-stochastic_c2_dno_d2+stochastic_c2_dno_hp2-stochastic_c2_dno_hm2==-0.004553279157051282+((stochastic_c2_mg1_ip2-stochastic_c2_mg1_im2)+(stochastic_c2_mg2_ip2-stochastic_c2_mg2_im2));\nstochastic_c2_dno_g+stochastic_c2_dno_u3-stochastic_c2_dno_d3>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u3-stochastic_c2_dno_d3<=1.2;\nstochastic_c2_dno_u3-stochastic_c2_dno_d3+stochastic_c2_dno_hp3-stochastic_c2_dno_hm3==0.23123753249943801+((stochastic_c2_mg1_ip3-stochastic_c2_mg1_im3)+(stochastic_c2_mg2_ip3-stochastic_c2_mg2_im3));\nstochastic_c2_dno_g+stochastic_c2_dno_u4-stochastic_c2_dno_d4>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u4-stochastic_c2_dno_d4<=1.2;\nstochastic_c2_dno_u4-stochastic_c2_dno_d4+stochastic_c2_dno_hp4-stochastic_c2_dno_hm4==-0.24024175192434738+((stochastic_c2_mg1_ip4-stochastic_c2_mg1_im4)+(stochastic_c2_mg2_ip4-stochastic_c2_mg2_im4));\nstochastic_c2_dno_g+stochastic_c2_dno_u5-stochastic_c2_dno_d5>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u5-stochastic_c2_dno_d5<=1.2;\nstochastic_c2_dno_u5-stochastic_c2_dno_d5+stochastic_c2_dno_hp5-stochastic_c2_dno_hm5==-0.26521121940043635+((stochastic_c2_mg1_ip5-stochastic_c2_mg1_im5)+(stochastic_c2_mg2_ip5-stochastic_c2_mg2_im5));\nstochastic_c2_dno_g+stochastic_c2_dno_u6-stochastic_c2_dno_d6>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u6-stochastic_c2_dno_d6<=1.2;\nstochastic_c2_dno_u6-stochastic_c2_dno_d6+stochastic_c2_dno_hp6-stochastic_c2_dno_hm6==-0.15435710414986925+((stochastic_c2_mg1_ip6-stochastic_c2_mg1_im6)+(stochastic_c2_mg2_ip6-stochastic_c2_mg2_im6));\nstochastic_c2_dno_g+stochastic_c2_dno_u7-stochastic_c2_dno_d7>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u7-stochastic_c2_dno_d7<=1.2;\nstochastic_c2_dno_u7-stochastic_c2_dno_d7+stochastic_c2_dno_hp7-stochastic_c2_dno_hm7==-0.1572447870384721+((stochastic_c2_mg1_ip7-stochastic_c2_mg1_im7)+(stochastic_c2_mg2_ip7-stochastic_c2_mg2_im7));\nstochastic_c2_dno_g+stochastic_c2_dno_u8-stochastic_c2_dno_d8>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u8-stochastic_c2_dno_d8<=1.2;\nstochastic_c2_dno_u8-stochastic_c2_dno_d8+stochastic_c2_dno_hp8-stochastic_c2_dno_hm8==0.3169595047354896+((stochastic_c2_mg1_ip8-stochastic_c2_mg1_im8)+(stochastic_c2_mg2_ip8-stochastic_c2_mg2_im8));\nstochastic_c2_dno_g+stochastic_c2_dno_u9-stochastic_c2_dno_d9>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u9-stochastic_c2_dno_d9<=1.2;\nstochastic_c2_dno_u9-stochastic_c2_dno_d9+stochastic_c2_dno_hp9-stochastic_c2_dno_hm9==-0.392749223801518+((stochastic_c2_mg1_ip9-stochastic_c2_mg1_im9)+(stochastic_c2_mg2_ip9-stochastic_c2_mg2_im9));\nstochastic_c2_dno_g+stochastic_c2_dno_u10-stochastic_c2_dno_d10>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u10-stochastic_c2_dno_d10<=1.2;\nstochastic_c2_dno_u10-stochastic_c2_dno_d10+stochastic_c2_dno_hp10-stochastic_c2_dno_hm10==0.15305776885181732+((stochastic_c2_mg1_ip10-stochastic_c2_mg1_im10)+(stochastic_c2_mg2_ip10-stochastic_c2_mg2_im10));\nstochastic_c2_dno_g+stochastic_c2_dno_u11-stochastic_c2_dno_d11>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u11-stochastic_c2_dno_d11<=1.2;\nstochastic_c2_dno_u11-stochastic_c2_dno_d11+stochastic_c2_dno_hp11-stochastic_c2_dno_hm11==0.05557090236021178+((stochastic_c2_mg1_ip11-stochastic_c2_mg1_im11)+(stochastic_c2_mg2_ip11-stochastic_c2_mg2_im11));\nstochastic_c2_dno_g+stochastic_c2_dno_u12-stochastic_c2_dno_d12>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u12-stochastic_c2_dno_d12<=1.2;\nstochastic_c2_dno_u12-stochastic_c2_dno_d12+stochastic_c2_dno_hp12-stochastic_c2_dno_hm12==-5.0328736838078925e-05+((stochastic_c2_mg1_ip12-stochastic_c2_mg1_im12)+(stochastic_c2_mg2_ip12-stochastic_c2_mg2_im12));\nstochastic_c2_dno_g+stochastic_c2_dno_u13-stochastic_c2_dno_d13>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u13-stochastic_c2_dno_d13<=1.2;\nstochastic_c2_dno_u13-stochastic_c2_dno_d13+stochastic_c2_dno_hp13-stochastic_c2_dno_hm13==-0.06037802136729242+((stochastic_c2_mg1_ip13-stochastic_c2_mg1_im13)+(stochastic_c2_mg2_ip13-stochastic_c2_mg2_im13));\nstochastic_c2_dno_g+stochastic_c2_dno_u14-stochastic_c2_dno_d14>=0;\nstochastic_c2_dno_g+stochastic_c2_dno_u14-stochastic_c2_dno_d14<=1.2;\nstochastic_c2_dno_u14-stochastic_c2_dno_d14+stochastic_c2_dno_hp14-stochastic_c2_dno_hm14==-0.06730278475764218+((stochastic_c2_mg1_ip14-stochastic_c2_mg1_im14)+(stochastic_c2_mg2_ip14-stochastic_c2_mg2_im14));\nstochastic_c2_dno_g:[3/0/1.2],stochastic_c2_dno_h:[3/0/20],stochastic_c2_dno_u0:[3/0/1.2],stochastic_c2_dno_d0:[3/0/1.2],stochastic_c2_dno_hp0:[3/0/20],stochastic_c2_dno_hm0:[3/0/20],stochastic_c2_dno_u1:[3/0/1.2],stochastic_c2_dno_d1:[3/0/1.2],stochastic_c2_dno_hp1:[3/0/20],stochastic_c2_dno_hm1:[3/0/20],stochastic_c2_dno_u2:[3/0/1.2],stochastic_c2_dno_d2:[3/0/1.2],stochastic_c2_dno_hp2:[3/0/20],stochastic_c2_dno_hm2:[3/0/20],stochastic_c2_dno_u3:[3/0/1.2],stochastic_c2_dno_d3:[3/0/1.2],stochastic_c2_dno_hp3:[3/0/20],stochastic_c2_dno_hm3:[3/0/20],stochastic_c2_dno_u4:[3/0/1.2],stochastic_c2_dno_d4:[3/0/1.2],stochastic_c2_dno_hp4:[3/0/20],stochastic_c2_dno_hm4:[3/0/20],stochastic_c2_dno_u5:[3/0/1.2],stochastic_c2_dno_d5:[3/0/1.2],stochastic_c2_dno_hp5:[3/0/20],stochastic_c2_dno_hm5:[3/0/20],stochastic_c2_dno_u6:[3/0/1.2],stochastic_c2_dno_d6:[3/0/1.2],stochastic_c2_dno_hp6:[3/0/20],stochastic_c2_dno_hm6:[3/0/20],stochastic_c2_dno_u7:[3/0/1.2],stochastic_c2_dno_d7:[3/0/1.2],stochastic_c2_dno_hp7:[3/0/20],stochastic_c2_dno_hm7:[3/0/20],stochastic_c2_dno_u8:[3/0/1.2],stochastic_c2_dno_d8:[3/0/1.2],stochastic_c2_dno_hp8:[3/0/20],stochastic_c2_dno_hm8:[3/0/20],stochastic_c2_dno_u9:[3/0/1.2],stochastic_c2_dno_d9:[3/0/1.2],stochastic_c2_dno_hp9:[3/0/20],stochastic_c2_dno_hm9:[3/0/20],stochastic_c2_dno_u10:[3/0/1.2],stochastic_c2_dno_d10:[3/0/1.2],stochastic_c2_dno_hp10:[3/0/20],stochastic_c2_dno_hm10:[3/0/20],stochastic_c2_dno_u11:[3/0/1.2],stochastic_c2_dno_d11:[3/0/1.2],stochastic_c2_dno_hp11:[3/0/20],stochastic_c2_dno_hm11:[3/0/20],stochastic_c2_dno_u12:[3/0/1.2],stochastic_c2_dno_d12:[3/0/1.2],stochastic_c2_dno_hp12:[3/0/20],stochastic_c2_dno_hm12:[3/0/20],stochastic_c2_dno_u13:[3/0/1.2],stochastic_c2_dno_d13:[3/0/1.2],stochastic_c2_dno_hp13:[3/0/20],stochastic_c2_dno_hm13:[3/0/20],stochastic_c2_dno_u14:[3/0/1.2],stochastic_c2_dno_d14:[3/0/1.2],stochastic_c2_dno_hp14:[3/0/20],stochastic_c2_dno_hm14:[3/0/20]",
+      "parameters": ""
+    },
+    {
+      "prefix": "stochastic_price",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/upper_price_choice.csv",
+      "variables": {
+        "z0": "stochastic_price_z0",
+        "z1": "stochastic_price_z1",
+        "z2": "stochastic_price_z2"
+      },
+      "action": "MILP",
+      "expression": "min((stochastic_c0_cost)*(stochastic_price_z0)+(stochastic_c1_cost)*(stochastic_price_z1)+(stochastic_c2_cost)*(stochastic_price_z2));\nstochastic_price_z0+stochastic_price_z1+stochastic_price_z2==1;\nstochastic_price_z0:1,stochastic_price_z1:1,stochastic_price_z2:1",
+      "parameters": ""
+    },
+    {
+      "prefix": "central_training",
+      "source": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee33_stochastic_aoe/aoes/central_training.csv",
+      "variables": {
+        "g0": "central_training_g0",
+        "g1": "central_training_g1",
+        "g2": "central_training_g2",
+        "h": "central_training_h",
+        "u0s0": "central_training_u0s0",
+        "d0s0": "central_training_d0s0",
+        "u1s0": "central_training_u1s0",
+        "d1s0": "central_training_d1s0",
+        "u2s0": "central_training_u2s0",
+        "d2s0": "central_training_d2s0",
+        "hp0": "central_training_hp0",
+        "hm0": "central_training_hm0",
+        "u0s1": "central_training_u0s1",
+        "d0s1": "central_training_d0s1",
+        "u1s1": "central_training_u1s1",
+        "d1s1": "central_training_d1s1",
+        "u2s1": "central_training_u2s1",
+        "d2s1": "central_training_d2s1",
+        "hp1": "central_training_hp1",
+        "hm1": "central_training_hm1",
+        "u0s2": "central_training_u0s2",
+        "d0s2": "central_training_d0s2",
+        "u1s2": "central_training_u1s2",
+        "d1s2": "central_training_d1s2",
+        "u2s2": "central_training_u2s2",
+        "d2s2": "central_training_d2s2",
+        "hp2": "central_training_hp2",
+        "hm2": "central_training_hm2",
+        "u0s3": "central_training_u0s3",
+        "d0s3": "central_training_d0s3",
+        "u1s3": "central_training_u1s3",
+        "d1s3": "central_training_d1s3",
+        "u2s3": "central_training_u2s3",
+        "d2s3": "central_training_d2s3",
+        "hp3": "central_training_hp3",
+        "hm3": "central_training_hm3",
+        "u0s4": "central_training_u0s4",
+        "d0s4": "central_training_d0s4",
+        "u1s4": "central_training_u1s4",
+        "d1s4": "central_training_d1s4",
+        "u2s4": "central_training_u2s4",
+        "d2s4": "central_training_d2s4",
+        "hp4": "central_training_hp4",
+        "hm4": "central_training_hm4",
+        "u0s5": "central_training_u0s5",
+        "d0s5": "central_training_d0s5",
+        "u1s5": "central_training_u1s5",
+        "d1s5": "central_training_d1s5",
+        "u2s5": "central_training_u2s5",
+        "d2s5": "central_training_d2s5",
+        "hp5": "central_training_hp5",
+        "hm5": "central_training_hm5",
+        "u0s6": "central_training_u0s6",
+        "d0s6": "central_training_d0s6",
+        "u1s6": "central_training_u1s6",
+        "d1s6": "central_training_d1s6",
+        "u2s6": "central_training_u2s6",
+        "d2s6": "central_training_d2s6",
+        "hp6": "central_training_hp6",
+        "hm6": "central_training_hm6",
+        "u0s7": "central_training_u0s7",
+        "d0s7": "central_training_d0s7",
+        "u1s7": "central_training_u1s7",
+        "d1s7": "central_training_d1s7",
+        "u2s7": "central_training_u2s7",
+        "d2s7": "central_training_d2s7",
+        "hp7": "central_training_hp7",
+        "hm7": "central_training_hm7",
+        "u0s8": "central_training_u0s8",
+        "d0s8": "central_training_d0s8",
+        "u1s8": "central_training_u1s8",
+        "d1s8": "central_training_d1s8",
+        "u2s8": "central_training_u2s8",
+        "d2s8": "central_training_d2s8",
+        "hp8": "central_training_hp8",
+        "hm8": "central_training_hm8",
+        "u0s9": "central_training_u0s9",
+        "d0s9": "central_training_d0s9",
+        "u1s9": "central_training_u1s9",
+        "d1s9": "central_training_d1s9",
+        "u2s9": "central_training_u2s9",
+        "d2s9": "central_training_d2s9",
+        "hp9": "central_training_hp9",
+        "hm9": "central_training_hm9",
+        "u0s10": "central_training_u0s10",
+        "d0s10": "central_training_d0s10",
+        "u1s10": "central_training_u1s10",
+        "d1s10": "central_training_d1s10",
+        "u2s10": "central_training_u2s10",
+        "d2s10": "central_training_d2s10",
+        "hp10": "central_training_hp10",
+        "hm10": "central_training_hm10",
+        "u0s11": "central_training_u0s11",
+        "d0s11": "central_training_d0s11",
+        "u1s11": "central_training_u1s11",
+        "d1s11": "central_training_d1s11",
+        "u2s11": "central_training_u2s11",
+        "d2s11": "central_training_d2s11",
+        "hp11": "central_training_hp11",
+        "hm11": "central_training_hm11",
+        "u0s12": "central_training_u0s12",
+        "d0s12": "central_training_d0s12",
+        "u1s12": "central_training_u1s12",
+        "d1s12": "central_training_d1s12",
+        "u2s12": "central_training_u2s12",
+        "d2s12": "central_training_d2s12",
+        "hp12": "central_training_hp12",
+        "hm12": "central_training_hm12",
+        "u0s13": "central_training_u0s13",
+        "d0s13": "central_training_d0s13",
+        "u1s13": "central_training_u1s13",
+        "d1s13": "central_training_d1s13",
+        "u2s13": "central_training_u2s13",
+        "d2s13": "central_training_d2s13",
+        "hp13": "central_training_hp13",
+        "hm13": "central_training_hm13",
+        "u0s14": "central_training_u0s14",
+        "d0s14": "central_training_d0s14",
+        "u1s14": "central_training_u1s14",
+        "d1s14": "central_training_d1s14",
+        "u2s14": "central_training_u2s14",
+        "d2s14": "central_training_d2s14",
+        "hp14": "central_training_hp14",
+        "hm14": "central_training_hm14"
+      },
+      "action": "MILP",
+      "expression": "min((100)*(central_training_g0+central_training_g1+central_training_g2)+(280)*(central_training_h)+(0.327)*(250*central_training_u0s0+50*central_training_d0s0)+(0.327)*(250*central_training_u1s0+50*central_training_d1s0)+(0.327)*(250*central_training_u2s0+50*central_training_d2s0)+(0.327)*(880*central_training_hp0+320*central_training_hm0)+(0.012)*(250*central_training_u0s1+50*central_training_d0s1)+(0.012)*(250*central_training_u1s1+50*central_training_d1s1)+(0.012)*(250*central_training_u2s1+50*central_training_d2s1)+(0.012)*(880*central_training_hp1+320*central_training_hm1)+(0.039)*(250*central_training_u0s2+50*central_training_d0s2)+(0.039)*(250*central_training_u1s2+50*central_training_d1s2)+(0.039)*(250*central_training_u2s2+50*central_training_d2s2)+(0.039)*(880*central_training_hp2+320*central_training_hm2)+(0.168)*(250*central_training_u0s3+50*central_training_d0s3)+(0.168)*(250*central_training_u1s3+50*central_training_d1s3)+(0.168)*(250*central_training_u2s3+50*central_training_d2s3)+(0.168)*(880*central_training_hp3+320*central_training_hm3)+(0.024)*(250*central_training_u0s4+50*central_training_d0s4)+(0.024)*(250*central_training_u1s4+50*central_training_d1s4)+(0.024)*(250*central_training_u2s4+50*central_training_d2s4)+(0.024)*(880*central_training_hp4+320*central_training_hm4)+(0.058)*(250*central_training_u0s5+50*central_training_d0s5)+(0.058)*(250*central_training_u1s5+50*central_training_d1s5)+(0.058)*(250*central_training_u2s5+50*central_training_d2s5)+(0.058)*(880*central_training_hp5+320*central_training_hm5)+(0.048)*(250*central_training_u0s6+50*central_training_d0s6)+(0.048)*(250*central_training_u1s6+50*central_training_d1s6)+(0.048)*(250*central_training_u2s6+50*central_training_d2s6)+(0.048)*(880*central_training_hp6+320*central_training_hm6)+(0.067)*(250*central_training_u0s7+50*central_training_d0s7)+(0.067)*(250*central_training_u1s7+50*central_training_d1s7)+(0.067)*(250*central_training_u2s7+50*central_training_d2s7)+(0.067)*(880*central_training_hp7+320*central_training_hm7)+(0.044)*(250*central_training_u0s8+50*central_training_d0s8)+(0.044)*(250*central_training_u1s8+50*central_training_d1s8)+(0.044)*(250*central_training_u2s8+50*central_training_d2s8)+(0.044)*(880*central_training_hp8+320*central_training_hm8)+(0.058)*(250*central_training_u0s9+50*central_training_d0s9)+(0.058)*(250*central_training_u1s9+50*central_training_d1s9)+(0.058)*(250*central_training_u2s9+50*central_training_d2s9)+(0.058)*(880*central_training_hp9+320*central_training_hm9)+(0.036)*(250*central_training_u0s10+50*central_training_d0s10)+(0.036)*(250*central_training_u1s10+50*central_training_d1s10)+(0.036)*(250*central_training_u2s10+50*central_training_d2s10)+(0.036)*(880*central_training_hp10+320*central_training_hm10)+(0.038)*(250*central_training_u0s11+50*central_training_d0s11)+(0.038)*(250*central_training_u1s11+50*central_training_d1s11)+(0.038)*(250*central_training_u2s11+50*central_training_d2s11)+(0.038)*(880*central_training_hp11+320*central_training_hm11)+(0.048)*(250*central_training_u0s12+50*central_training_d0s12)+(0.048)*(250*central_training_u1s12+50*central_training_d1s12)+(0.048)*(250*central_training_u2s12+50*central_training_d2s12)+(0.048)*(880*central_training_hp12+320*central_training_hm12)+(0.016)*(250*central_training_u0s13+50*central_training_d0s13)+(0.016)*(250*central_training_u1s13+50*central_training_d1s13)+(0.016)*(250*central_training_u2s13+50*central_training_d2s13)+(0.016)*(880*central_training_hp13+320*central_training_hm13)+(0.017)*(250*central_training_u0s14+50*central_training_d0s14)+(0.017)*(250*central_training_u1s14+50*central_training_d1s14)+(0.017)*(250*central_training_u2s14+50*central_training_d2s14)+(0.017)*(880*central_training_hp14+320*central_training_hm14));\ncentral_training_g0+central_training_g1+central_training_g2+central_training_h==3.635;\ncentral_training_g0+central_training_u0s0-central_training_d0s0>=0;\ncentral_training_g0+central_training_u0s0-central_training_d0s0<=1.2;\ncentral_training_g1+central_training_u1s0-central_training_d1s0>=0;\ncentral_training_g1+central_training_u1s0-central_training_d1s0<=0.3;\ncentral_training_g2+central_training_u2s0-central_training_d2s0>=0;\ncentral_training_g2+central_training_u2s0-central_training_d2s0<=0.3;\ncentral_training_u0s0+central_training_u1s0+central_training_u2s0+central_training_hp0-central_training_d0s0-central_training_d1s0-central_training_d2s0-central_training_hm0==-0.33568983041138756;\ncentral_training_g0+central_training_u0s1-central_training_d0s1>=0;\ncentral_training_g0+central_training_u0s1-central_training_d0s1<=1.2;\ncentral_training_g1+central_training_u1s1-central_training_d1s1>=0;\ncentral_training_g1+central_training_u1s1-central_training_d1s1<=0.3;\ncentral_training_g2+central_training_u2s1-central_training_d2s1>=0;\ncentral_training_g2+central_training_u2s1-central_training_d2s1<=0.3;\ncentral_training_u0s1+central_training_u1s1+central_training_u2s1+central_training_hp1-central_training_d0s1-central_training_d1s1-central_training_d2s1-central_training_hm1==0.7838225937811343;\ncentral_training_g0+central_training_u0s2-central_training_d0s2>=0;\ncentral_training_g0+central_training_u0s2-central_training_d0s2<=1.2;\ncentral_training_g1+central_training_u1s2-central_training_d1s2>=0;\ncentral_training_g1+central_training_u1s2-central_training_d1s2<=0.3;\ncentral_training_g2+central_training_u2s2-central_training_d2s2>=0;\ncentral_training_g2+central_training_u2s2-central_training_d2s2<=0.3;\ncentral_training_u0s2+central_training_u1s2+central_training_u2s2+central_training_hp2-central_training_d0s2-central_training_d1s2-central_training_d2s2-central_training_hm2==1.0016893325131875;\ncentral_training_g0+central_training_u0s3-central_training_d0s3>=0;\ncentral_training_g0+central_training_u0s3-central_training_d0s3<=1.2;\ncentral_training_g1+central_training_u1s3-central_training_d1s3>=0;\ncentral_training_g1+central_training_u1s3-central_training_d1s3<=0.3;\ncentral_training_g2+central_training_u2s3-central_training_d2s3>=0;\ncentral_training_g2+central_training_u2s3-central_training_d2s3<=0.3;\ncentral_training_u0s3+central_training_u1s3+central_training_u2s3+central_training_hp3-central_training_d0s3-central_training_d1s3-central_training_d2s3-central_training_hm3==0.27850013055533696;\ncentral_training_g0+central_training_u0s4-central_training_d0s4>=0;\ncentral_training_g0+central_training_u0s4-central_training_d0s4<=1.2;\ncentral_training_g1+central_training_u1s4-central_training_d1s4>=0;\ncentral_training_g1+central_training_u1s4-central_training_d1s4<=0.3;\ncentral_training_g2+central_training_u2s4-central_training_d2s4>=0;\ncentral_training_g2+central_training_u2s4-central_training_d2s4<=0.3;\ncentral_training_u0s4+central_training_u1s4+central_training_u2s4+central_training_hp4-central_training_d0s4-central_training_d1s4-central_training_d2s4-central_training_hm4==0.5330145276352809;\ncentral_training_g0+central_training_u0s5-central_training_d0s5>=0;\ncentral_training_g0+central_training_u0s5-central_training_d0s5<=1.2;\ncentral_training_g1+central_training_u1s5-central_training_d1s5>=0;\ncentral_training_g1+central_training_u1s5-central_training_d1s5<=0.3;\ncentral_training_g2+central_training_u2s5-central_training_d2s5>=0;\ncentral_training_g2+central_training_u2s5-central_training_d2s5<=0.3;\ncentral_training_u0s5+central_training_u1s5+central_training_u2s5+central_training_hp5-central_training_d0s5-central_training_d1s5-central_training_d2s5-central_training_hm5==0.05696817172563318;\ncentral_training_g0+central_training_u0s6-central_training_d0s6>=0;\ncentral_training_g0+central_training_u0s6-central_training_d0s6<=1.2;\ncentral_training_g1+central_training_u1s6-central_training_d1s6>=0;\ncentral_training_g1+central_training_u1s6-central_training_d1s6<=0.3;\ncentral_training_g2+central_training_u2s6-central_training_d2s6>=0;\ncentral_training_g2+central_training_u2s6-central_training_d2s6<=0.3;\ncentral_training_u0s6+central_training_u1s6+central_training_u2s6+central_training_hp6-central_training_d0s6-central_training_d1s6-central_training_d2s6-central_training_hm6==0.2779678557568208;\ncentral_training_g0+central_training_u0s7-central_training_d0s7>=0;\ncentral_training_g0+central_training_u0s7-central_training_d0s7<=1.2;\ncentral_training_g1+central_training_u1s7-central_training_d1s7>=0;\ncentral_training_g1+central_training_u1s7-central_training_d1s7<=0.3;\ncentral_training_g2+central_training_u2s7-central_training_d2s7>=0;\ncentral_training_g2+central_training_u2s7-central_training_d2s7<=0.3;\ncentral_training_u0s7+central_training_u1s7+central_training_u2s7+central_training_hp7-central_training_d0s7-central_training_d1s7-central_training_d2s7-central_training_hm7==-0.20211802381403343;\ncentral_training_g0+central_training_u0s8-central_training_d0s8>=0;\ncentral_training_g0+central_training_u0s8-central_training_d0s8<=1.2;\ncentral_training_g1+central_training_u1s8-central_training_d1s8>=0;\ncentral_training_g1+central_training_u1s8-central_training_d1s8<=0.3;\ncentral_training_g2+central_training_u2s8-central_training_d2s8>=0;\ncentral_training_g2+central_training_u2s8-central_training_d2s8<=0.3;\ncentral_training_u0s8+central_training_u1s8+central_training_u2s8+central_training_hp8-central_training_d0s8-central_training_d1s8-central_training_d2s8-central_training_hm8==0.7556362082952122;\ncentral_training_g0+central_training_u0s9-central_training_d0s9>=0;\ncentral_training_g0+central_training_u0s9-central_training_d0s9<=1.2;\ncentral_training_g1+central_training_u1s9-central_training_d1s9>=0;\ncentral_training_g1+central_training_u1s9-central_training_d1s9<=0.3;\ncentral_training_g2+central_training_u2s9-central_training_d2s9>=0;\ncentral_training_g2+central_training_u2s9-central_training_d2s9<=0.3;\ncentral_training_u0s9+central_training_u1s9+central_training_u2s9+central_training_hp9-central_training_d0s9-central_training_d1s9-central_training_d2s9-central_training_hm9==-0.43571227134281987;\ncentral_training_g0+central_training_u0s10-central_training_d0s10>=0;\ncentral_training_g0+central_training_u0s10-central_training_d0s10<=1.2;\ncentral_training_g1+central_training_u1s10-central_training_d1s10>=0;\ncentral_training_g1+central_training_u1s10-central_training_d1s10<=0.3;\ncentral_training_g2+central_training_u2s10-central_training_d2s10>=0;\ncentral_training_g2+central_training_u2s10-central_training_d2s10<=0.3;\ncentral_training_u0s10+central_training_u1s10+central_training_u2s10+central_training_hp10-central_training_d0s10-central_training_d1s10-central_training_d2s10-central_training_hm10==0.8731496462030481;\ncentral_training_g0+central_training_u0s11-central_training_d0s11>=0;\ncentral_training_g0+central_training_u0s11-central_training_d0s11<=1.2;\ncentral_training_g1+central_training_u1s11-central_training_d1s11>=0;\ncentral_training_g1+central_training_u1s11-central_training_d1s11<=0.3;\ncentral_training_g2+central_training_u2s11-central_training_d2s11>=0;\ncentral_training_g2+central_training_u2s11-central_training_d2s11<=0.3;\ncentral_training_u0s11+central_training_u1s11+central_training_u2s11+central_training_hp11-central_training_d0s11-central_training_d1s11-central_training_d2s11-central_training_hm11==0.8174397873439485;\ncentral_training_g0+central_training_u0s12-central_training_d0s12>=0;\ncentral_training_g0+central_training_u0s12-central_training_d0s12<=1.2;\ncentral_training_g1+central_training_u1s12-central_training_d1s12>=0;\ncentral_training_g1+central_training_u1s12-central_training_d1s12<=0.3;\ncentral_training_g2+central_training_u2s12-central_training_d2s12>=0;\ncentral_training_g2+central_training_u2s12-central_training_d2s12<=0.3;\ncentral_training_u0s12+central_training_u1s12+central_training_u2s12+central_training_hp12-central_training_d0s12-central_training_d1s12-central_training_d2s12-central_training_hm12==0.667776958416181;\ncentral_training_g0+central_training_u0s13-central_training_d0s13>=0;\ncentral_training_g0+central_training_u0s13-central_training_d0s13<=1.2;\ncentral_training_g1+central_training_u1s13-central_training_d1s13>=0;\ncentral_training_g1+central_training_u1s13-central_training_d1s13<=0.3;\ncentral_training_g2+central_training_u2s13-central_training_d2s13>=0;\ncentral_training_g2+central_training_u2s13-central_training_d2s13<=0.3;\ncentral_training_u0s13+central_training_u1s13+central_training_u2s13+central_training_hp13-central_training_d0s13-central_training_d1s13-central_training_d2s13-central_training_hm13==-0.4897224332885597;\ncentral_training_g0+central_training_u0s14-central_training_d0s14>=0;\ncentral_training_g0+central_training_u0s14-central_training_d0s14<=1.2;\ncentral_training_g1+central_training_u1s14-central_training_d1s14>=0;\ncentral_training_g1+central_training_u1s14-central_training_d1s14<=0.3;\ncentral_training_g2+central_training_u2s14-central_training_d2s14>=0;\ncentral_training_g2+central_training_u2s14-central_training_d2s14<=0.3;\ncentral_training_u0s14+central_training_u1s14+central_training_u2s14+central_training_hp14-central_training_d0s14-central_training_d1s14-central_training_d2s14-central_training_hm14==0.8017655261471672;\ncentral_training_g0:[3/0/1.2],central_training_g1:[3/0/0.3],central_training_g2:[3/0/0.3],central_training_h:[3/0/20],central_training_u0s0:[3/0/1.2],central_training_d0s0:[3/0/1.2],central_training_u1s0:[3/0/0.3],central_training_d1s0:[3/0/0.3],central_training_u2s0:[3/0/0.3],central_training_d2s0:[3/0/0.3],central_training_hp0:[3/0/20],central_training_hm0:[3/0/20],central_training_u0s1:[3/0/1.2],central_training_d0s1:[3/0/1.2],central_training_u1s1:[3/0/0.3],central_training_d1s1:[3/0/0.3],central_training_u2s1:[3/0/0.3],central_training_d2s1:[3/0/0.3],central_training_hp1:[3/0/20],central_training_hm1:[3/0/20],central_training_u0s2:[3/0/1.2],central_training_d0s2:[3/0/1.2],central_training_u1s2:[3/0/0.3],central_training_d1s2:[3/0/0.3],central_training_u2s2:[3/0/0.3],central_training_d2s2:[3/0/0.3],central_training_hp2:[3/0/20],central_training_hm2:[3/0/20],central_training_u0s3:[3/0/1.2],central_training_d0s3:[3/0/1.2],central_training_u1s3:[3/0/0.3],central_training_d1s3:[3/0/0.3],central_training_u2s3:[3/0/0.3],central_training_d2s3:[3/0/0.3],central_training_hp3:[3/0/20],central_training_hm3:[3/0/20],central_training_u0s4:[3/0/1.2],central_training_d0s4:[3/0/1.2],central_training_u1s4:[3/0/0.3],central_training_d1s4:[3/0/0.3],central_training_u2s4:[3/0/0.3],central_training_d2s4:[3/0/0.3],central_training_hp4:[3/0/20],central_training_hm4:[3/0/20],central_training_u0s5:[3/0/1.2],central_training_d0s5:[3/0/1.2],central_training_u1s5:[3/0/0.3],central_training_d1s5:[3/0/0.3],central_training_u2s5:[3/0/0.3],central_training_d2s5:[3/0/0.3],central_training_hp5:[3/0/20],central_training_hm5:[3/0/20],central_training_u0s6:[3/0/1.2],central_training_d0s6:[3/0/1.2],central_training_u1s6:[3/0/0.3],central_training_d1s6:[3/0/0.3],central_training_u2s6:[3/0/0.3],central_training_d2s6:[3/0/0.3],central_training_hp6:[3/0/20],central_training_hm6:[3/0/20],central_training_u0s7:[3/0/1.2],central_training_d0s7:[3/0/1.2],central_training_u1s7:[3/0/0.3],central_training_d1s7:[3/0/0.3],central_training_u2s7:[3/0/0.3],central_training_d2s7:[3/0/0.3],central_training_hp7:[3/0/20],central_training_hm7:[3/0/20],central_training_u0s8:[3/0/1.2],central_training_d0s8:[3/0/1.2],central_training_u1s8:[3/0/0.3],central_training_d1s8:[3/0/0.3],central_training_u2s8:[3/0/0.3],central_training_d2s8:[3/0/0.3],central_training_hp8:[3/0/20],central_training_hm8:[3/0/20],central_training_u0s9:[3/0/1.2],central_training_d0s9:[3/0/1.2],central_training_u1s9:[3/0/0.3],central_training_d1s9:[3/0/0.3],central_training_u2s9:[3/0/0.3],central_training_d2s9:[3/0/0.3],central_training_hp9:[3/0/20],central_training_hm9:[3/0/20],central_training_u0s10:[3/0/1.2],central_training_d0s10:[3/0/1.2],central_training_u1s10:[3/0/0.3],central_training_d1s10:[3/0/0.3],central_training_u2s10:[3/0/0.3],central_training_d2s10:[3/0/0.3],central_training_hp10:[3/0/20],central_training_hm10:[3/0/20],central_training_u0s11:[3/0/1.2],central_training_d0s11:[3/0/1.2],central_training_u1s11:[3/0/0.3],central_training_d1s11:[3/0/0.3],central_training_u2s11:[3/0/0.3],central_training_d2s11:[3/0/0.3],central_training_hp11:[3/0/20],central_training_hm11:[3/0/20],central_training_u0s12:[3/0/1.2],central_training_d0s12:[3/0/1.2],central_training_u1s12:[3/0/0.3],central_training_d1s12:[3/0/0.3],central_training_u2s12:[3/0/0.3],central_training_d2s12:[3/0/0.3],central_training_hp12:[3/0/20],central_training_hm12:[3/0/20],central_training_u0s13:[3/0/1.2],central_training_d0s13:[3/0/1.2],central_training_u1s13:[3/0/0.3],central_training_d1s13:[3/0/0.3],central_training_u2s13:[3/0/0.3],central_training_d2s13:[3/0/0.3],central_training_hp13:[3/0/20],central_training_hm13:[3/0/20],central_training_u0s14:[3/0/1.2],central_training_d0s14:[3/0/1.2],central_training_u1s14:[3/0/0.3],central_training_d1s14:[3/0/0.3],central_training_u2s14:[3/0/0.3],central_training_d2s14:[3/0/0.3],central_training_hp14:[3/0/20],central_training_hm14:[3/0/20]",
+      "parameters": ""
+    }
+  ]
+}

@@ -14,16 +14,18 @@ HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README
 AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字段统一为 `control_models`；
 已经生成的策略案例及资料快照也已迁移，不再接受旧 `models` 清单字段。
 迁移同步了路径和哈希引用。
+全部入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行 `python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check` 检查当前非 bundle 入口。214 个已检查 bundle 本轮仅复用既有发布记录，不重复检查。
+教学稳态快照的受控输入及正负示例见[微网教学快照](examples/microgrid_snapshots/README.md)。
 生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/generated_artifacts.md)。
-本次没有重跑历史数值仿真，复放新格式须使用重新构建的程序。`models/` 中的 DSS 电气网络模型
+历史数值证据保持原身份；本轮根目录18个RSS的实际CLI运行与教学正负例登记在入口机器清单，独立数值对标与退出成功分别说明。`models/` 中的 DSS 电气网络模型
 仍按其原有含义使用，不属于 AOE 控制模型目录。
 
 ## 定位
 
 `tensoreval` 不是 OpenDSS 的替代求解器，而是把 OpenDSS 工作流编译进 Rust 原生运行时
 的编译器与运行时：`import_dss` 把声明式 `.dss` 模型转成 21 张类型化网络表，`ds_*`
-函数执行分析，`--dss-to-rss` 产出可移植的 RSS 脚本或 `.rssbundle`。数值上它以
-OpenDSS 为 oracle 复现结果（复电压相对误差门限 `1e-3`），而不是宣称超越它；日常
+函数执行分析，`--dss-to-rss` 产出可移植的 RSS 脚本或 `.rssbundle`。有独立数值门禁的案例以
+OpenDSS 为 oracle 对标（相应复电压相对误差门限 `1e-3`）；16个带 `numerical_parity=false` 的 GFM 近似 bundle 保持其有界语义，不宣称完整数值等价。日常
 仿真、DataFrame 后处理和流程编排由 RSDss 承担，OpenDSS 保留为独立基准生成器。
 
 ## 相比 Python + OpenDSS 的优势
@@ -123,8 +125,7 @@ DSS 命令流必须保持固定正步长和连续时钟。显式表入口必须�
 ## 案例说明
 
 以下案例均可从 eig-rs 工作区根目录用 `tensoreval --df` 运行；除特别说明外，
-`--result-dir DIR --output-format csv|parquet` 可把每张具名结果表完整落盘。数值对照以
-OpenDSS 复电压/复相量为基准，相对误差门限 `1e-3`。
+`--result-dir DIR --output-format csv|parquet` 可把每张具名结果表完整落盘。独立数值对照范围以各案例发布记录为准；实际CLI运行成功与独立OpenDSS复相量门禁不是同一证据。
 
 ### 静态潮流
 
@@ -182,8 +183,10 @@ tensoreval --df sparrowzz/dss/ieee13_harmonic.rss
 母线的终端相映射，显式构造 `fault` 表，设置 `line_model=exact`，调用 `ds_fault_study`。
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_short_circuit.rss
+tensoreval --df sparrowzz/dss/ieee13_short_circuit.rss --output-format parquet --result-dir /tmp/ieee13-sc
 ```
+
+`fault_result` 包含 List 嵌套列，落盘须用 Parquet；CSV 导出会明确拒绝，不能将其误判为仿真失败。
 
 **预期结果**：`fault_result` 包含故障电流、故障点电压及相关结果；与 OpenDSS 复相量
 逐点对照。
@@ -205,9 +208,13 @@ tensoreval --df sparrowzz/dss/ieee13_short_circuit.rss
 tensoreval --df sparrowzz/dss/4bus_daily_qsts.rss
 ```
 
-**预期结果**：`4bus_daily_qsts` 的 `bus_phase` 为 36 行 OpenDSS 复电压（3 时点 ×
-12 母线相）；`ieee13_daily_qsts` 返回逐相电压、负荷实际状态和每步求解摘要；逐时步结果
-自动追加 `time`、`load_multiplier`、`generation_multiplier`。
+**当前默认输出**：`4bus_daily_qsts` 求解3个时点，`qsts_voltage` 仅导出末态12行；
+`ieee13_daily_qsts` 的电压、负荷与摘要分别为41、15、1行；链接执行计划 `4bus_dy_run` 也导出末态12行。
+结果带 `time`、`load_multiplier`、`generation_multiplier`，不应把求解过的时步数当作已导出的时步数。
+
+需要原生QSTS全部时步时，在已有参数表上显式加入 `alias("all", result_steps)`，例如
+`qsts_para = with_columns(alias("all", result_steps), qsts_para);` 后再传入求解函数。
+这不改变时间轴、控制条件或默认行为；DSS执行计划门面应按其输入/输出合同配置。
 
 ### 主从分裂
 
@@ -222,8 +229,8 @@ tensoreval --df sparrowzz/dss/4bus_daily_qsts.rss
 tensoreval --df sparrowzz/dss/case14_4bus_master_slave_pf.rss
 ```
 
-**预期结果**：每轮输出 `bus0..3`、`gen`、`branch`、`d2` 等 DataFrame，PCC 功率与电压
-在轮次间交换；第三轮是显式展开，不表示已经收敛。
+**当前默认输出**：脚本最深依赖层只导出 `td_iteration_report`（4行）；中间 `bus0..3`、
+`gen`、`branch` 等参与三轮计算，不会自动全部落盘。前三行是主网输入/求解，第四行仅为第三轮配网反馈；第三轮显式展开，不表示已经收敛。
 
 ### 暂态 bundle
 
@@ -265,7 +272,7 @@ DataFrame 加载策略包；完整格式、调用根和错误族见
 | [`models/aoe_low_voltage_cap/two_bus.dss`](models/aoe_low_voltage_cap/two_bus.dss) | 230 V 单相两母线模型 |
 | [`strategies/low_voltage_cap/`](strategies/low_voltage_cap/) | 策略包 |
 
-需要带 `aoe-strategy` 的构建（`--no-default-features --features tensoreval-cli,with_dsa,aoe-strategy`）：
+需要带 `aoe-strategy` 的构建（`--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy`）：
 
 ```bash
 tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
@@ -273,11 +280,11 @@ tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
 
 **预期结果**：
 
-- `qsts_voltage` (8, 9)、`strategy_summary` (1, 2)、`strategy_step` (16, 16)；
+- `qsts_voltage` (2, 9)（末态）、`strategy_summary` (1, 2)、`strategy_step` (16, 16)；
 - `scan_count=4`、`skipped_count=0`；
 - 30/60/90/120 s 每步 model=sampled、事件 1（`load_v < 228`）和事件 2（`done`）均
   happened=true、`NONE` 动作 action_status=success、command_count=0；
-- `loadbus` 电压四个时步均为 226.209936 V（无设备变化）。
+- `loadbus` 在四个求解时步均为 226.209936 V（无设备变化），常规电压表默认仅导出120 s末态；策略审计累计保留全部扫描。
 
 ### 开关写控制：`aoe_switch_control_qsts.rss`
 
@@ -292,7 +299,7 @@ tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
 | [`models/aoe_switch_control/two_bus.dss`](models/aoe_switch_control/two_bus.dss) | 含并联辅助支路和开关 `sw1` 的模型 |
 | [`strategies/switch_control/`](strategies/switch_control/) | 策略包（写目标 `Switch.sw1`） |
 
-需要 MUMPS 后端（`--no-default-features --features tensoreval-cli,with_dsa_mumps,aoe-strategy`）：
+需要 MUMPS 后端（`--no-default-features --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy`）：
 
 ```bash
 tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
@@ -304,7 +311,7 @@ tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
   挂起（command_count=1）；
 - 60 s：命令到期执行，开关 `sw1` 断开，电压降到 224.650188 V；事件 1 变为 false；
 - 90/120 s：电压保持 224.650188 V，不再动作；
-- `qsts_voltage` (12, 9)、`strategy_summary` 为 `scan_count=5, skipped_count=0`、
+- `qsts_voltage` (3, 9)（末态）、`strategy_summary` 为 `scan_count=5, skipped_count=0`、
   `strategy_step` (10, 16)；30 s 的动作行 action_status=success，60 s 起无新 action 行。
 
 主从分裂案例的每轮主网计算都是独立 Prog，通过
@@ -334,7 +341,7 @@ DataFrame，便于查看和修改每张输入表。
 逐时点或逐谐波与 OpenDSS 复电压基准比较，最大允许相对误差为 `1e-3`。
 
 官方 OpenDSS 发行文件的便携转换结果集中在 [`rssbundle`](rssbundle/README.md)，
-其中列出 205 个已发布入口、尚未支持文件的原因和与 OpenDSS 的数值对照。官方
+其中列出 214 个已发布入口、尚未支持文件的原因和与 OpenDSS 的数值对照。官方
 `Examples/FreqScan/Run_Scan.dss` 已转换为可搬移 bundle，完整重放 188 个非整数频点并以
 564 行 Monitor 数据与 OpenDSS 逐点比较。
 针对 249 个独立入口中后续 8 个候选的定向分析见
@@ -345,13 +352,13 @@ YYD 完整入口仍需要跨研究 Direct 专用合同。InductionMachine 可进
 Dynamic/Dynamics V12 adapter，但仍须通过该入口的保护、Monitor 和数值门禁，不能只按语法成功计入。
 `Examples/DistanceRelays` 的 4 个固定步长 Distance/TD21 入口已经完成上述门禁并发布 bundle。
 
-截至 2026-12-09，实时 catalog 为 205 个已发布入口、65 个尚未发布的独立入口和 578 个模型片段；
-独立入口分母为 270。本轮新增 CIM IEEE13 两阶段及北美低压网 Master／SecPar，均固定完整 Newton
+当前既有转换报告为214个已发布入口、58个尚未发布的独立入口和576个非独立模型片段；
+独立入口分母为272，总记录848。按本轮要求，214个bundle不重复核查；58项和576项仅复用报告分类，不自动运行或修复。本轮新增 CIM IEEE13 两阶段及北美低压网 Master／SecPar，均固定完整 Newton
 和精确线路模型，通过独立原生数值门禁及原位／改名搬移验证。CIM 各阶段覆盖57个原生节点；
 低压网每例覆盖1170个节点及420个变压器物理相端口。证据见
 [CIM 发布记录](rssbundle/cim_ieee13_publication_evidence.md)和
 [北美低压网发布记录](rssbundle/lv_north_american_publication_evidence.md)。
-全目录运行时投影审计为205启用、0禁用；此前十五个GFM案例的独立历史证据继续见
+此前全目录运行时投影审计为214启用、0禁用；本轮不重复检查。此前十五个GFM案例的独立历史证据继续见
 [`gfm_fifteen_final_audit_completion.md`](rssbundle/gfm_fifteen_final_audit_completion.md)。
 
 ## 运行
@@ -383,8 +390,8 @@ QSTS 脚本也可直接运行：
 tensoreval --df sparrowzz/dss/4bus_daily_qsts.rss
 ```
 
-该脚本用 0、3600 和 7200 秒的负荷曲线样本求解三个一小时时步；结果时间是每个时步
-的结束时刻，即 3600、7200 和 10800 秒。
+该脚本用0、3600和7200秒负荷曲线样本求解三个一小时时步；对应结束时刻为3600、7200和10800秒。
+当前默认只导出10800秒末态；全部时点输出须显式请求 `result_steps="all"`。
 
 已发布的 Distance 暂态保护 bundle 可直接运行并完整落盘：
 

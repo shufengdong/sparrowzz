@@ -1,0 +1,13 @@
+{
+  "native/base.dss": "a28d0e19f1168c18aee633cca9ef937df182ff05d38038880c1b2d39a4835c31",
+  "native/coordinated_bindings.csv": "0e62c413549c6427151593a2200a59f2e894c3d83116edfbb0d4f91e3b4c4a32",
+  "native/coordinated_inputs.csv": "06960412ce6b72fc05574f5c9d4bd141247622aa8264ca5293abf73d97655d27",
+  "native/coordinated_spec.csv": "4d7984c729a62252dfb296b39bb84e08790527bf9f6371498a16af7b819221b0",
+  "native/import_probe.rss": "82ce5e09ff00351a47aac552f0bd7a09440a2254c3278d704f302fe7c79ca887",
+  "native/independent_bindings.csv": "358036cb55c0472dbde711e4ea6b17c0ac761cc875584d1bb220d946c1842b6b",
+  "native/independent_inputs.csv": "89a3dd9f9783f322c44aab2d70b91f4d48dd866c96550ad2b0af8362b95f33e9",
+  "native/independent_spec.csv": "46b2412cd89a725060ab7e73c801a65f9a1b2cd4535c23e3e1578e9587b7e026",
+  "native/inventory.json": "7b06abb8ceaa0fb8d936e0bb38361a8dc9cadf2f4d4837a86bc70632243fe5cd",
+  "native/main.rss": "480560fe269a7183955153963fb6af55b34ccf682712a9a8c794da5a2a7300ee",
+  "native/run.sh": "aa7e848f3d1d02a94f91f4ccdc4e05850aa153481bfd962faf007b623b403fda"
+}

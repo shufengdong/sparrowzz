@@ -1,0 +1,132 @@
+{
+  "schema": "dss.microgrid-snapshots-source/1",
+  "scope": "由本地V3教学副本提取最小11文件DSS闭包；输入逐字节保留，不含结果/快照/PPT",
+  "files": [
+    {
+      "path": "assets/IEEELineCodes.DSS",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/IEEELineCodes.DSS",
+      "sha256": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3",
+      "byte_size": 12032
+    },
+    {
+      "path": "assets/source/IEEE123Loads.DSS",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/source/IEEE123Loads.DSS",
+      "sha256": "fd28f52836205506a1980b52c5a7e12ca585aa626c52a6249502c1c3b2fc2255",
+      "byte_size": 8289
+    },
+    {
+      "path": "assets/source/IEEE123Master.dss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/source/IEEE123Master.dss",
+      "sha256": "c92a69d9b218b1b2646ec7911783826229309038e72f16b848304c0457c0a54d",
+      "byte_size": 17096
+    },
+    {
+      "path": "assets/source/IEEE123Regulators.DSS",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/source/IEEE123Regulators.DSS",
+      "sha256": "cd6ad77980dc018631ce39faab528afce40b0b9a50a6bc1c9ac8049ffb8207d7",
+      "byte_size": 1861
+    },
+    {
+      "path": "assets/source/IEEELineCodes.DSS",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/source/IEEELineCodes.DSS",
+      "sha256": "40ef533dfcb22738edb1125b1e15e4a1a5d41b2cca4a2f969f5d955c9784daeb",
+      "byte_size": 30
+    },
+    {
+      "path": "assets/teaching-gfl-pv100.dss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/teaching-gfl-pv100.dss",
+      "sha256": "5b761d233e7aa78b19e34c96a1817272a15cbb7dcfba8fa48b2effc1c3806297",
+      "byte_size": 762
+    },
+    {
+      "path": "assets/teaching-gfl-pv300.dss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/teaching-gfl-pv300.dss",
+      "sha256": "fbf2cfcda4332f0b3835d474f27173790ed406fdf73148b974544b517ce24890",
+      "byte_size": 762
+    },
+    {
+      "path": "assets/teaching-gfl.dss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/teaching-gfl.dss",
+      "sha256": "0e6779dc5e8884b43779c724c1a1e442ce37582550cc2639d15a8c6116bb843f",
+      "byte_size": 81
+    },
+    {
+      "path": "assets/teaching-gfm.dss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/teaching-gfm.dss",
+      "sha256": "99e87c288f8d34b5c62176a5e37bb1cb14047e13ff5e5a58e8ef254ff829a7d5",
+      "byte_size": 81
+    },
+    {
+      "path": "assets/templates/gfl.dss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/templates/gfl.dss",
+      "sha256": "a2b0423340fac1e4c098033936278b97b7c48e2933581c76ac170037316eb31a",
+      "byte_size": 748
+    },
+    {
+      "path": "assets/templates/gfm.dss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/assets/case-v3/templates/gfm.dss",
+      "sha256": "436d18a73393fcbbbe9e109851c8540d707778ec1bfcb15695bd270f87ba4bce",
+      "byte_size": 777
+    }
+  ],
+  "rss": [
+    {
+      "path": "gfl.rss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/experiments/tensoreval-snapshot/gfl.rss",
+      "source_sha256": "3389cb6d7568d1d2ae3d69aa192cf41cd8df0f5229bbf941af928d0cb15d35d8",
+      "sha256": "5637b11a652912d42624ba41c9f41d33e4cbb85f3d650a85f81654644c191130",
+      "change": "仅更改输入路径和工作目录说明；表达式、数学及请求结果不变"
+    },
+    {
+      "path": "gfm.rss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/experiments/tensoreval-snapshot/gfm.rss",
+      "source_sha256": "377d5f0e418dc4b524e370cc17e2798759453f34aa2c56e4f6cb0d03e835cabd",
+      "sha256": "1132cff951a4122dcf0f6202890b851641ccd7cf12a792a0ddc0ff84c07f5097",
+      "change": "仅更改输入路径和工作目录说明；表达式、数学及请求结果不变"
+    },
+    {
+      "path": "invalid-result.rss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/experiments/tensoreval-snapshot/invalid-result.rss",
+      "source_sha256": "d17bc0d5f2362a620c90ecc327a61c976c21a33239bce341e695fd153d94e8ee",
+      "sha256": "f9244c8b0e75f116ed62000783dcd8adc3a8d1fe6a4e142eb220feadff015869",
+      "change": "仅更改输入路径和工作目录说明；表达式、数学及请求结果不变"
+    },
+    {
+      "path": "minimal.rss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/experiments/tensoreval-snapshot/minimal.rss",
+      "source_sha256": "36e2ce911fba405894e78694fba99c31b7b4cacf0401be32e8e081578c394144",
+      "sha256": "4f051038239c99125b1c2a01df4c71c8248a0e7c23cef02357535179ce0fc4e4",
+      "change": "仅更改输入路径和工作目录说明；表达式、数学及请求结果不变"
+    },
+    {
+      "path": "pv100.rss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/experiments/tensoreval-snapshot/pv100.rss",
+      "source_sha256": "e0f4db028e1d8ef10fdd7026ea6029c207cf78908cb9bdbada9e2de8b334d720",
+      "sha256": "08d06f1c2c6c2906ef93a6f26beb8f27edd1fdcec61f3d2c0c0131790cbc4541",
+      "change": "仅更改输入路径和工作目录说明；表达式、数学及请求结果不变"
+    },
+    {
+      "path": "pv300.rss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/experiments/tensoreval-snapshot/pv300.rss",
+      "source_sha256": "8ff4ff408d117cada9bd3f79b8324c28fffd9f7e9f49d57047709809a11d72b2",
+      "sha256": "12c940cd8ab58ad58dabf08ab4187242112b206ee822fd4584c2d8541a3cac5a",
+      "change": "仅更改输入路径和工作目录说明；表达式、数学及请求结果不变"
+    },
+    {
+      "path": "read-pv.rss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/experiments/tensoreval-snapshot/read-pv.rss",
+      "source_sha256": "3be6a5a20fcff4a04f91affe3a16fdeee20f288dd2255bec09c5be71dd92c494",
+      "sha256": "3be6a5a20fcff4a04f91affe3a16fdeee20f288dd2255bec09c5be71dd92c494",
+      "change": "仅更改输入路径和工作目录说明；表达式、数学及请求结果不变"
+    },
+    {
+      "path": "read-results.rss",
+      "source": "sparrowzz/dss/notes/含构网型逆变器的配微协同仿真实验/experiments/tensoreval-snapshot/read-results.rss",
+      "source_sha256": "ad294f4315f46bd5ae0db8e8eee99c8b8240b6143d3320fe39d098919bdab549",
+      "sha256": "ad294f4315f46bd5ae0db8e8eee99c8b8240b6143d3320fe39d098919bdab549",
+      "change": "仅更改输入路径和工作目录说明；表达式、数学及请求结果不变"
+    }
+  ],
+  "source_case": "sparrowzz/dss/strategies/ieee123_microgrid_aoe",
+  "validation": "另见README及统一入口清单execution_evidence；来源身份不代表新数值验收"
+}

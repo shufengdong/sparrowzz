@@ -1,0 +1,5 @@
+// 从命令行注入真实Parquet结果，只导出可读的标量列。
+pcc = select(col(element), col(bus_from), col(bus_to), col(phase_from), col(p_from), col(q_from), branch);
+volts = select(col(bus), col(phase), col(v_mag), voltage);
+forming = select(col(owner_class), col(owner_name), col(phase), col(p), col(q), gfm);
+status = select(col(converged), summary);
