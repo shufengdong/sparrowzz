@@ -1095,11 +1095,11 @@
       "sha256": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83"
     },
     {
-      "byte_size": 116985,
+      "byte_size": 117079,
       "path": "baseline/expected.json",
       "purpose": "baseline",
       "schema": null,
-      "sha256": "f5199f4e11165a313e81f194ceba696980d3d0c743fc44c99b705053f884e431"
+      "sha256": "b8a4691f8df451dfca8ee79550d2d20cd90c475455b191b1b508ffa1f75389d0"
     },
     {
       "byte_size": 446,
