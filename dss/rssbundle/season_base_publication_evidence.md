@@ -29,4 +29,4 @@ python3 psa/ci/check_season_base_publication.py \
 原生第114小时先执行储能即时动作，重采样取消Reg2的延时升档；PSA当前先完成调压再采样储能，漏掉本时点放电。
 需要跨控制器共同队列、重新采样与取消动作的专项改造，已按此前停止条件结束自动接入。
 临时年度步数、季节数组及内部曲线下放均撤回，没有把失败探针留作已支持功能。
-详见[停止依据和可重现队列诊断](../../../psa/docs/plans/2026-12-10-priority-bundle-followup-results.md)。
+停止依据摘要见[PSA 导入与发布契约](../../../psa/docs/PSA_IMPORT_AND_RELEASE.md) §8.3，可重现队列诊断见[探针脚本](../../../psa/docs/plans/2026-12-10-season-target-queue-probe.py)。

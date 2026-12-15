@@ -22,7 +22,7 @@
 
 ## 当前统一入口
 
-IEEE123双AOE采用声明式设备映射，复用公开快照事务；没有候选时不推进能量，AOE接受后才提交。IEEE13使用原BMOPF网络派生输入与原V3策略，全时步结果通过`result_steps="all"`显式请求。通用接口见[配置合同](../../../mems/docs/aoe-snapshot.md)，实施证据见[剩余案例迁移记录](../../../psa/docs/plans/2026-12-11-remaining-cases-native.md)。
+IEEE123双AOE采用声明式设备映射，复用公开快照事务；没有候选时不推进能量，AOE接受后才提交。IEEE13使用原BMOPF网络派生输入与原V3策略，全时步结果通过`result_steps="all"`显式请求。通用接口见[配置合同](../../../mems/docs/aoe-snapshot.md)，实施契约与结论见[PSA 导入与发布契约](../../../psa/docs/PSA_IMPORT_AND_RELEASE.md)及两个案例目录的 README。
 
 前一批[七案例统一入口验收索引](paper_reproductions/results/all-strategies-native-verification.json)保留该批运行与身份记录；原始结果不提交Git。
 
@@ -40,7 +40,7 @@ IEEE123双AOE采用声明式设备映射，复用公开快照事务；没有候�
 
 三例均逐快照独立对标OpenDSS，原数学、冻结场景、设备容量与安全门槛保留。薄启动器只在执行前保存源/输入及实际二进制身份，然后运行一次CLI；直接执行RSS也能完成仿真，但无运行前身份的数据只能显式作为探测验收，不能冒充正式结果。历史桥接代码仅在明确归档或旧结果快照中保留。
 
-共享执行迁移通过MEMS完整227项测试、3项原生接口合同（已包含于227项）、1项单次请求事务回归及旧协议9项兼容合同。入口、边界与本地证据索引见[原生迁移计划](../../../psa/docs/plans/2026-12-11-paper-cases-native-migration.md)及[共享说明](paper_reproductions/README.md)。
+共享执行迁移通过MEMS完整227项测试、3项原生接口合同（已包含于227项）、1项单次请求事务回归及旧协议9项兼容合同。入口、边界与本地证据索引见[共享说明](paper_reproductions/README.md)及[PSA 导入与发布契约](../../../psa/docs/PSA_IMPORT_AND_RELEASE.md)。
 
 ### 迁移前自主控制记录
 

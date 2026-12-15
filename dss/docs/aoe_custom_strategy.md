@@ -25,7 +25,7 @@ PSA Rust API、示例和 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts`
 修复进一步加入逐文件立即核验、DNS 调用等待、分段正文总时限和远程路径错误族回归。系统 DNS 线程不能
 强制取消，超时后仍占有槽位直到完成，后台解析全进程最多 8 个，迟到结果不发起 HTTP。
 受控 HTTPS 测试显式信任测试 CA，生产信任链、地址限制和代理规则不变。
-当前证据见[push 前审核记录](../../../psa/docs/plans/2026-12-02-psa-aoe-strategy-pre-push-review.md)，
+当前验证边界与历史审核结论见[实现约束、调度事务与安全边界](../../../psa/docs/aoe_custom_strategy.md#aoe-implementation-contracts)，
 前期快照见[验收记录](../../../psa/docs/aoe_custom_strategy_acceptance.md)。
 
 ## 当前可用入口
@@ -58,7 +58,7 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 结果使用 feature-only 的 `AoeStrategyStudyResult` / `AoeStrategyStreamResult` /
 `AoeStrategyStepResult`，不改变既有 `TimeSeriesPowerFlowResult` 或
 `TimeSeriesStreamResult`。完整 API 合同见
-[`../../../psa/docs/plans/2026-11-29-psa-aoe-strategy-public-api-design.md`](../../../psa/docs/plans/2026-11-29-psa-aoe-strategy-public-api-design.md)。
+[`../../../psa/docs/aoe_custom_strategy.md`](../../../psa/docs/aoe_custom_strategy.md)。
 
 ### 投影流与检查点
 
@@ -235,8 +235,8 @@ cargo run -p psa --locked --no-default-features --features aoe-strategy \
 `skipped`；同一 `command_id` 跨时步稳定；失败时整次研究失败，不交付部分审计。
 
 不要把 `model_csv`/`points_csv` 拼进 `para`；不要假设存在新的 `ds_*aoe_strategy*`
-函数名。目录、manifest、模型/点表和所有权冲突均 fail closed。完整接口设计见
-[`../../../psa/docs/plans/2026-12-01-aoe-strategy-rsdss-facade-design.md`](../../../psa/docs/plans/2026-12-01-aoe-strategy-rsdss-facade-design.md)。
+函数名。目录、manifest、模型/点表和所有权冲突均 fail closed。完整调用合同见
+[`../../../psa/docs/aoe_custom_strategy.md`](../../../psa/docs/aoe_custom_strategy.md)。
 
 ## 与 PLCC AOE 运行时的区别
 

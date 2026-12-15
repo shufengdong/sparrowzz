@@ -119,8 +119,7 @@ def strategy_entries():
                     python_role='只用于离线生成、运行前身份记录及独立验收；不参与运行期业务/物理闭环',
                     evidence_level='前次完整数值验收已检查；本轮静态核查当前入口，不把旧结果当新运行',
                     evidence=['sparrowzz/dss/strategies/README.md',
-                              'psa/docs/plans/2026-12-11-remaining-cases-native.md',
-                              'psa/docs/plans/2026-12-11-paper-cases-native-migration.md'],
+                              'psa/docs/PSA_IMPORT_AND_RELEASE.md'],
                     previous_binary_sha256='3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e',
                     previous_scope='同一二进制七例；IEEE123双AOE 12场景×2策略完整日、IEEE13 120步、三论文案例独立OpenDSS验收、低电压/开关原RSS',
                     formal_verification='正式验收另要求启动前身份记录和独立参考；裸 CLI 仿真完成与正式验收通过分别判断')
