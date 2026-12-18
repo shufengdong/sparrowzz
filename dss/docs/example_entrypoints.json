@@ -1,6 +1,6 @@
 {
   "schema": "dss.example-entrypoints/1",
-  "scope": "目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的214 bundle",
+  "scope": "目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的216 bundle",
   "evidence_levels": {
     "static": "本轮检查入口/显式依赖或声明的哈希；不证明数值",
     "previous_numeric": "已读取的前次实际完整验收；不能冒充本轮当前源码重跑",
@@ -12,8 +12,8 @@
     "source": "sparrowzz/dss/rssbundle/conversion_report.csv",
     "publication_evidence": "sparrowzz/dss/rssbundle/README.md",
     "counts": {
-      "converted": 214,
-      "unsupported": 58,
+      "converted": 216,
+      "unsupported": 56,
       "not_standalone_entry": 576
     },
     "standalone_count": 272,
@@ -1128,6 +1128,24 @@
           "reason": "24-step Storage kVA threshold conversion, OpenDSS monitor comparison, and bundle self-execution passed"
         },
         {
+          "source_path": "Examples/InverterTechNote/kWRated/11_2_kWRatedViolation.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原始 Storage Volt-Watt 10 个 Solve epoch 与 24 点 Daily 轨迹通过原生 1e-3 数值及 2 Wh 能量门禁；normal/exact/tol=1e-4；默认末态电压；原位与改名搬移一致"
+        },
+        {
+          "source_path": "Examples/InverterTechNote/ReactivePower/11_3_ReactivePowerViolation.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原始 Storage VV_DRC 15 个 Solve epoch 与 24 点秒级 Daily 轨迹通过原生 1e-3 数值及 2 Wh 能量门禁；normal/exact/tol=1e-4；默认末态电压；原位与改名搬移一致"
+        },
+        {
           "source_path": "Examples/Matlab/HarmonicT_MATLAB/IEEE_519.DSS",
           "status": "converted",
           "primary_diagnostic": "",
@@ -2162,24 +2180,6 @@
           "diagnostic_count": "3",
           "source_root": ".",
           "reason": "/private/tmp/dss-capability-audit-20261020/Distrib/Examples/IBRDynamics_Cases/GFL_IEEE123/Run_IEEE123Bus_GFLDaily_DynExp.DSS: 88: native DSS lifecycle 'dynamics' has no PSA adapter"
-        },
-        {
-          "source_path": "Examples/InverterTechNote/kWRated/11_2_kWRatedViolation.dss",
-          "status": "unsupported",
-          "primary_diagnostic": "READ.DSS.PROPERTY_UNKNOWN",
-          "all_diagnostic_codes": "READ.DSS.PROPERTY_UNKNOWN;READ.DSS.RETAINED_SOURCE_ONLY;READINESS.SOURCE.DEFAULTED;PSA.DSS.PROPERTY.SEMANTIC_UNREPRESENTABLE",
-          "diagnostic_count": "5",
-          "source_root": "Examples/InverterTechNote/kWRated",
-          "reason": "InvControl.VoltWatt.voltWattCH_curve is not in the retained parser contract, and the Storage-only Volt-Watt DERList has no typed runtime target"
-        },
-        {
-          "source_path": "Examples/InverterTechNote/ReactivePower/11_3_ReactivePowerViolation.dss",
-          "status": "unsupported",
-          "primary_diagnostic": "PSA.DSS.PROPERTY.SEMANTIC_UNREPRESENTABLE",
-          "all_diagnostic_codes": "PSA.DSS.PROPERTY.SEMANTIC_UNREPRESENTABLE",
-          "diagnostic_count": "1",
-          "source_root": "Examples/InverterTechNote/ReactivePower",
-          "reason": "VV_DRC InvControl targets Storage.A, while the current typed InvControl runtime accepts PVSystem members only"
         },
         {
           "source_path": "Examples/Loadshapes/LoadShape_How_To.DSS",

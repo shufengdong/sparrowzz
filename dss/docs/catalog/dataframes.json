@@ -4474,6 +4474,7 @@
         "name": "str"
       },
       "optional": {
+        "storage_invcontrol_member": "str",
         "enabled": "bool",
         "mode": "str",
         "combi_mode": "str",
@@ -4565,6 +4566,13 @@
             "dtype": "str",
             "required": true,
             "nullable": false,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "storage_invcontrol_member",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
             "unit": "not_applicable"
           },
           {
@@ -37547,6 +37555,7 @@
         "exp_t_response",
         "prefer_q",
         "drc_average_method",
+        "storage_invcontrol_member",
         "monitored_nodes",
         "monitored_v_bases",
         "invcontrol_overlap_member",
@@ -37971,6 +37980,13 @@
           },
           {
             "name": "drc_average_method",
+            "dtype": "str",
+            "required": true,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "storage_invcontrol_member",
             "dtype": "str",
             "required": true,
             "nullable": true,

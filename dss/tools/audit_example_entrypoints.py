@@ -69,7 +69,7 @@ def audit_rss(path, root=REPOSITORY):
 
 
 def official_inventory():
-    """只分类既有转换报告；用户要求本轮不重复检查 214 个 bundle。"""
+    """只分类既有转换报告；不重复执行已发布 bundle。"""
     with (DSS / 'rssbundle/conversion_report.csv').open() as stream:
         rows = list(csv.DictReader(stream))
     groups = {key: [row for row in rows if row['status'] == key]
@@ -242,7 +242,7 @@ def make_catalog(execution_evidence):
                                                   'report_path': paper_report.get('report_path')}
             item['evidence_level'] = '本轮当前源码正式原生运行及独立OpenDSS验收，详见execution_evidence；前次证据另存'
     return {'schema': 'dss.example-entrypoints/1',
-            'scope': '目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的214 bundle',
+            'scope': f"目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的{official['counts']['converted']} bundle",
             'evidence_levels': {'static': '本轮检查入口/显式依赖或声明的哈希；不证明数值',
                                 'previous_numeric': '已读取的前次实际完整验收；不能冒充本轮当前源码重跑',
                                 'execution': 'execution_evidence登记的实际CLI运行；退出成功与独立数值验收分别记录',
@@ -262,7 +262,7 @@ def render(data):
     paper_text = ('本轮当前源码正式验收：' + '、'.join(paper_names) + '，详细报告见JSON。') if paper_names else '本轮当前源码正式验收尚未登记。'
     lines = ['# 示例入口与证据目录', '', '本文件由 `dss/tools/audit_example_entrypoints.py --write` 生成，机器清单见 [example_entrypoints.json](example_entrypoints.json)。从 eig-rs 根目录执行：', '',
              '```bash', 'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check', '```', '',
-             '工具不构建、不执行仿真。按用户要求，214 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。58 个未支持入口和 576 个片段仅分类，不自动运行或修复。', '',
+             f"工具不构建、不执行仿真。{official['counts']['converted']} 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。{official['counts']['unsupported']} 个未支持入口和 {official['counts']['not_standalone_entry']} 个片段仅分类，不自动运行或修复。", '',
              '## 如何判断“独立运行”', '',
              '一个 tensoreval 进程须完成该案例的业务判断、求解、物理反馈和状态推进。Python 离线生成、身份冻结与独立验收分别登记；零 `dssprocess` 不能推导零 Python 业务宿主。真实 HELICS 实验单列协同集成，不能以单体潮流替代。', '',
              '静态依赖检查、前次完整数值验收、本轮实际 CLI 运行及真实协同协议验收是不同证据。本次运行元数据在 JSON 的 `execution_evidence` 中登记；生成工具保留该登记，不据 `/tmp` 是否仍在而伪造新验收。', '',

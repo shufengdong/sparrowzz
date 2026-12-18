@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/InverterTechNote/kWRated/11_2_kWRatedViolation.dss
+// dss2rss.source-tree-sha256=1a4a69209a7d0b269a95bf8727b59af509656a8d4d3785066b8faef91a6e42b1
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Examples/InverterTechNote/kWRated/11_2_kWRatedViolation.dss", para);

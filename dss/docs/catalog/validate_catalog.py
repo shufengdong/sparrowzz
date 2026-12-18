@@ -6,6 +6,8 @@ import json
 import hashlib
 import re
 import struct
+import math
+import itertools
 import sys
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
@@ -1545,7 +1547,7 @@ class _CompactProtocolReader:
 
 
 def execution_para_values(path, label):
-    """直接读取单行字符串参数，不依赖可选的 Parquet 软件包。"""
+    """直接读取单行字符串参数及可选数值精度，不依赖可选的 Parquet 软件包。"""
     contents = path.read_bytes()
     if len(contents) < 12 or contents[:4] != b"PAR1" or contents[-4:] != b"PAR1":
         fail(f"{label} frozen para input is not a Parquet file")
@@ -1567,8 +1569,10 @@ def execution_para_values(path, label):
         for field in schema[1:]
         if isinstance(field, dict)
     ]
-    if actual_schema == expected_schema + [(b"algorithm", 6, 1)]:
-        expected_schema = actual_schema
+    if len(actual_schema) > len(expected_schema) and actual_schema[len(expected_schema)] == (b"algorithm", 6, 1):
+        expected_schema.append((b"algorithm", 6, 1))
+    if len(actual_schema) > len(expected_schema) and actual_schema[len(expected_schema)] == (b"tol", 5, 1):
+        expected_schema.append((b"tol", 5, 1))
     if (
         not isinstance(schema, list)
         or not schema
@@ -1590,7 +1594,7 @@ def execution_para_values(path, label):
         statistics = column.get(12) if isinstance(column, dict) else None
         if (
             not isinstance(column, dict)
-            or column.get(1) != 6
+            or column.get(1) not in (5, 6)
             or column.get(5) != 1
             or not isinstance(path_parts, list)
             or len(path_parts) != 1
@@ -1604,7 +1608,16 @@ def execution_para_values(path, label):
         if not isinstance(minimum, bytes) or minimum != maximum:
             fail(f"{label} frozen para column lacks exact one-row statistics")
         try:
-            values[path_parts[0].decode("utf-8")] = minimum.decode("utf-8")
+            name = path_parts[0].decode("utf-8")
+            if column.get(1) == 5:
+                if name != "tol" or len(minimum) != 8:
+                    fail(f"{label} frozen numeric parameter must be Float64 tol")
+                value = struct.unpack("<d", minimum)[0]
+                if not math.isfinite(value) or value <= 0:
+                    fail(f"{label} frozen tol must be finite and positive")
+                values[name] = value
+            else:
+                values[name] = minimum.decode("utf-8")
         except UnicodeDecodeError:
             fail(f"{label} frozen para column value is not UTF-8")
     if list(values) != [name.decode("utf-8") for name, _, _ in expected_schema]:
@@ -1650,7 +1663,9 @@ def validate_projector_input_overrides(label, manifest, profile, bundle_dir=None
             fail(f"{label} frozen para input has invalid {field}")
     required = contract.get("columns", [])
     schemas = {}
-    for columns in (required, required + contract.get("optionalColumns", [])):
+    optional = contract.get("optionalColumns", [])
+    layouts = [required + list(subset) for size in range(len(optional) + 1) for subset in itertools.combinations(optional, size)]
+    for columns in layouts:
         schema_hasher = hashlib.sha256()
         for column in columns:
             name = column.get("name") if isinstance(column, dict) else None
@@ -1694,6 +1709,11 @@ def validate_projector_input_overrides(label, manifest, profile, bundle_dir=None
             if expected_algorithm is None:
                 fail(f"{label} frozen algorithm requires a matrix power-flow method")
             expected_values["algorithm"] = expected_algorithm
+        if "tol" in values:
+            tolerance = values["tol"]
+            if not isinstance(tolerance, float) or not math.isfinite(tolerance) or tolerance <= 0:
+                fail(f"{label} frozen tol must be finite and positive")
+            expected_values["tol"] = tolerance
         if values != expected_values:
             fail(f"{label} frozen para values differ: expected={expected_values}, actual={values}")
 
@@ -1843,12 +1863,14 @@ def validate_unified_execution_catalog(functions, dataframes, study_facades, cas
             {"name": "line_model", "dtype": "str", "rustDtype": "String"},
             {"name": "result", "dtype": "str", "rustDtype": "String"},
         ],
-        "optionalColumns": [{"name": "algorithm", "dtype": "str", "rustDtype": "String"}],
+        "optionalColumns": [{"name": "algorithm", "dtype": "str", "rustDtype": "String"},
+                            {"name": "tol", "dtype": "f64", "rustDtype": "Float64"}],
         "values": {
             "solver": "manifest.study.solver: radial|normal|newton-raphson -> radial|newton|newton",
             "line_model": "exact",
             "result": "ordered profile.bundleResultMap(manifest.study.results)",
             "algorithm": "可选的显式算法：current_injection 或 newton；省略时保留逐时段源设置",
+            "tol": "可选的显式求解精度：有限正数；由生成器合并到参数表",
         },
     }:
         fail("dss_execution frozen para contract differs from the generator contract")

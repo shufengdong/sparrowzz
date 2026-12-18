@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 214 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入 SeasonTarget基础Snapshot |
-| 当前尚未发布的独立入口 | 58 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
+| 已转换并发布 bundle | 216 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入 Storage Volt-Watt 与 VV_DRC |
+| 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-214 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+216 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解器固定在 `inputs/para.parquet` 的 `solver=radial|newton`，调用方只有显式提供新的 `para`
 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,25 @@
 单 study `.rssbundle` 使用 schema v2，NEV
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 214 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=214, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 216 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=216, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 214 个发布入口；
-其余 58 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 216 个发布入口；
+其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-18 新增未修改的 `Examples/InverterTechNote/kWRated/11_2_kWRatedViolation.dss` 和
+`Examples/InverterTechNote/ReactivePower/11_3_ReactivePowerViolation.dss`，分别保留 10/15 个
+Solve epoch 和 24 点轨迹，冻结 Normal、`line_model=exact` 与原生精度 `tol=1e-4`。
+两例默认导出末态电压；验收通过同一投影和执行计划显式选择完整 Monitor、储能、源功率与汇总，
+逐点比较实际落盘的 Parquet。固定归一化误差门槛 `1e-3`、能量误差门槛 `2 Wh`，
+未放宽数值门禁。原位和隐藏采集根后的改名搬移输出逐字节一致。运行仅依赖 `tensoreval`；
+Python 仅用于离线独立参考和验收。来源、哈希、逐项误差和边界见
+[机器证据](storage_invcontrol_publication_evidence.json)。
+
+本次复核发现 7 个旧 schema-v3 sequence bundle 的四张冻结输入表缺少当前模板新增的列。
+七个常规 `main.rss` 入口均实跑通过；直接绑定旧冻结表运行 `managed.rss` 会被严格 schema
+校验拒绝。全库投影审计验证的是从来源重新投影的能力，不代表旧冻结表已迁移；本轮未重写旧包。
 
 2026-12-09 新增未修改的 `Examples/CIM/IEEE13_CDPSM.dss`，固定 Newton 与精确线路模型。
 两个原生 Snapshot 各比较全部 57 个节点（包含通过绕组电流恢复的非零中性点）、

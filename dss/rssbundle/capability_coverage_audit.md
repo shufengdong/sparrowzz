@@ -283,12 +283,12 @@ Distance/TD21 Relay 已不再是统一能力缺口。`Examples/DistanceRelays` �
 门禁并发布 bundle。该结论只覆盖完整三相端口、整端开断和 V12 有界 RMS/phasor 合同；超出该
 边界的 Distance/TD21 配置仍由导入器明确拒绝。
 
-- 当前仅 1 个入口以 `PSA.DSS.PROPERTY.SEMANTIC_UNREPRESENTABLE` 为首诊断：
-  `11_3_ReactivePowerViolation.dss` 的 Storage-target VV_DRC。单 PV 和已取证 multi-target/overlap
-  PVSystem 合同已闭合；Storage member 仍等待统一状态运行时。
+- Storage-target InvControl 的两个有界入口已于 2026-12-18 发布：`11_3_ReactivePowerViolation.dss`
+  的 VV_DRC 和 `11_2_kWRatedViolation.dss` 的 Volt-Watt 均通过逐点原生门禁。支持边界及证据见
+  `storage_invcontrol_publication_evidence.json`；不推导任意 Storage/InvControl 组合均已支持。
 - PFPriority 的 4 个有界官方入口已在第二十三轮发布，不再属于当前未发布分组。
 - `%kWrated`、`EffCurve` 和 `DebugTrace` 已被第二十四、二十九轮消费；当前剩余 Storage 首诊断集中在
-  GFM `AmpLimit` 以及 `11_2` 的 Storage Volt-Watt 充/放电曲线和成员类型。
+  GFM `AmpLimit` 等超出已发布有界合同的配置；`11_2` 的 Storage Volt-Watt 已闭合。
 - `LoadShape Action=Normalize` 已实现有界导入；其他 Action 以及 Normalize 后继续修改曲线仍没有
   可证明等价的执行合同。
 - GFM 的部分动态命令 lowering、DynamicExp 启动后网络事件、VCCS、用户 DLL、AutoTrans 未支持接法
@@ -315,7 +315,7 @@ linked RSS，0 个超时。随后对其中 16 个非 Yearly、非 P174 入口执
 | NEV 多 study bundle | 1 | 主模型是已支持的无源网络；入口按 Snapshot→FaultStudy→Harmonic 顺序执行，当前只由 `MIXED_STUDY_UNSUPPORTED` 阻断 | **第三优先**。三个 adapter 已独立存在；需要结果命名、study 顺序和状态 continuation 合同，不能把 mode 互相别名化 |
 | P174 2,900 步 Duty | 1 | 当前仅转换通过；60 秒内未重现旧版 epoch 0 即时失败，也未完成。已有完整 2,900 步 locked projection | **独立长门禁**。先固定当前 release 哈希跑完整首 Snapshot 和 2,900 步，再决定是求解回退、性能问题还是已经恢复；观察超时不算失败或通过 |
 | Yearly ckt24/ckt7 | 4 | 两个 ckt24 AnnualSimulation、Scripts AnnualSimulation 和 ckt7 已能生成 RSS；ckt7 60 秒内持续执行 | **独立长门禁**。需要 8,760 时点收敛、状态和轨迹门禁；不适合普通快速复扫 |
-| Storage-target InvControl | 2 | `11_2_kWRatedViolation.dss` 缺 `voltWattCH_curve` 与 Storage Volt-Watt member；`11_3_ReactivePowerViolation.dss` 缺 Storage-target VV_DRC。已有 P2-E-057/064 singleton/overlap 原生证据 | **高可信但大改造**。必须统一 Storage 与 IBR 的控制动作、idle loss、SOC、dispatch state 和区间推进；禁止只放宽 DERList 校验 |
+| Storage-target InvControl | 2 | `11_2_kWRatedViolation.dss` 缺 `voltWattCH_curve` 与 Storage Volt-Watt member；`11_3_ReactivePowerViolation.dss` 缺 Storage-target VV_DRC。已有 P2-E-057/064 singleton/overlap 原生证据 | **现已闭合并发布两例**（2026-12-18）。已统一控制动作、idle loss、SOC、dispatch state 和区间推进，并通过完整轨迹原生门禁；原诊断保留作历史分层依据 |
 
 ### 本轮排除的生成期假阳性
 

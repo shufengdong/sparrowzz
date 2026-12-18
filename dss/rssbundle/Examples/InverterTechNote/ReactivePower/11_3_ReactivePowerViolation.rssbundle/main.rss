@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/InverterTechNote/ReactivePower/11_3_ReactivePowerViolation.dss
+// dss2rss.source-tree-sha256=53e9cc3e378763925a41a2e025a88ecc9f036448debb6b3b42eb57feb02d2798
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Examples/InverterTechNote/ReactivePower/11_3_ReactivePowerViolation.dss", para);

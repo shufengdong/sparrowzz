@@ -392,7 +392,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
             self.read("study_facades.json"),
             self.read("dataframes.json"),
         )
-        self.assertEqual(count, 214)
+        self.assertEqual(count, 216)
 
     def sequence_manifest_and_profile(self):
         manifest_path = (
@@ -1300,9 +1300,11 @@ class UnifiedExecutionCatalogTests(unittest.TestCase):
             "line_model": "exact",
             "result": "ordered profile.bundleResultMap(manifest.study.results)",
             "algorithm": "可选的显式算法：current_injection 或 newton；省略时保留逐时段源设置",
+            "tol": "可选的显式求解精度：有限正数；由生成器合并到参数表",
         })
         self.assertEqual(profile["frozenInputContracts"]["para"]["optionalColumns"], [
             {"name": "algorithm", "dtype": "str", "rustDtype": "String"},
+            {"name": "tol", "dtype": "f64", "rustDtype": "Float64"},
         ])
         self.assertEqual(profile["resultAvailability"]["island_status"], {
             "solver": ["newton"],

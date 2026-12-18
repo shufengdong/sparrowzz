@@ -6,7 +6,7 @@
 python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 ```
 
-工具不构建、不执行仿真。按用户要求，214 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。58 个未支持入口和 576 个片段仅分类，不自动运行或修复。
+工具不构建、不执行仿真。216 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。56 个未支持入口和 576 个片段仅分类，不自动运行或修复。
 
 ## 如何判断“独立运行”
 
@@ -18,8 +18,8 @@ python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 
 | 分类 | 数量 | 证据 |
 |---|---:|---|
-| 已发布 bundle | 214 | [既有转换报告](../rssbundle/conversion_report.csv) |
-| 尚未支持独立入口 | 58 | [既有转换报告](../rssbundle/conversion_report.csv) |
+| 已发布 bundle | 216 | [既有转换报告](../rssbundle/conversion_report.csv) |
+| 尚未支持独立入口 | 56 | [既有转换报告](../rssbundle/conversion_report.csv) |
 | 非独立模型片段 | 576 | [既有转换报告](../rssbundle/conversion_report.csv) |
 
 独立入口分母为 272。全部原始诊断/路径分类保存在 JSON，最新发布依据见 [rssbundle/README.md](../rssbundle/README.md)。
