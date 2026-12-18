@@ -115,8 +115,8 @@
       "name": "para",
       "path": "inputs/para.parquet",
       "format": "parquet",
-      "sha256": "fcdab33d2a645fa8dc682378cc1a90196fc878495da8de72272a3ec5214d2521",
-      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+      "sha256": "0cca1e2af6cbc0b8180815ae2de602ae25233267d23040303632958ffc3bc722",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
     }
   ]
 }

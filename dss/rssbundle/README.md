@@ -18,7 +18,7 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 222 | 按各自引擎历史验收后发布；当前数值重验例外见下；最新加入 NEVMASTER 全导体独立 Snapshot |
+| 已转换并发布 bundle | 222 | 按各自引擎历史验收后发布；最新精度复核范围见下；最新加入 NEVMASTER 全导体独立 Snapshot |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
@@ -37,6 +37,15 @@ schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的
 静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 222 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-18 精度跟进：既有 Ckt5 zone_2 的公共 `tol` 冻结为 `1e-8`，默认迭代上限保持 100。
+2332 个节点、3830 个线路端口、1656 个变压器端口、源功率、损耗及全部电容终态通过原有
+`1e-3` 门槛；原位、搬移、受管与 40 表离线受管输出逐字节一致，原始 DSS 和脚本保持原样。
+通用导纳到传输矩阵换基已改为稳定恒等式，防止低阻抗线路产生伪并联项；输入 Y 自身的
+舍入误差仍会保留。TnD 与 ckt24 zone_2 的原始 OpenDSS 近零功率对比仍独立记录，未晋级发布。
+2715 个 PSA、163 个 CLI、99 个目录测试及全部 222 个包运行和公开投影审计通过。
+最新证据见既有[机器证据](partial_phase_source_snapshot_publication_evidence.json)的
+`low_impedance_precision_followup`；历史默认容差异常继续保留，不当作新参数的验收结论。
 
 2026-12-18 新增原样 `IEEETestCases/NEVTestCase/NEVMASTER.DSS` 的独立 Snapshot，明确冻结
 Newton/exact。全部 378 个节点、1076 个线路/电抗器端口、68 个变压器端口、6 个电源端口和
@@ -67,8 +76,8 @@ TnD Transmission zone_2 剩余约 0.038 VA 的近零线路功率比较未过门�
 三组电容关闭终态均通过固定 `1e-3` 门禁。原位、改名搬移、受管和全部 DSS 不可见时的 40 表离线
 受管输出逐字节一致，运行只依赖 `tensoreval`。未修改生产求解逻辑，也不代表并行 A-Diakoptics。
 详见既有[机器证据](partial_phase_source_snapshot_publication_evidence.json)中 `epri-ckt5-zone2`。
-以上为原引擎的历史验收。通用开关线路修复后，Ckt5 本轮重验的四个近零功率比较未过
-固定门槛，节点电压、电流、源功率与损耗仍通过；当前引擎不能沿用历史全端口通过结论。
+以上为原引擎的历史验收。通用开关线路修复后，Ckt5 在默认容差下曾有四个近零功率比较
+未过固定门槛；当前已冻结公开 `tol=1e-8` 并重新完成全端口门禁。各轮参数与证据分别保留。
 
 2026-12-18 新增 `Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss` 与
 `Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss`。两个原始声明模型均由调用方

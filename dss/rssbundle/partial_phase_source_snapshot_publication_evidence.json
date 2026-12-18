@@ -3815,13 +3815,13 @@
       "label": "epri-ckt5-zone2",
       "source_entry": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/master.dss",
       "bundle": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/master.rssbundle",
-      "manifest_sha256": "a7f13823263197cd137abf41d23b120589f71cd5ce89bff724f50d21b45c7b37",
+      "manifest_sha256": "62f2e9b2b25ca6613e7f9c78ffed2ee28313901609983781c9c89a9733cf13ff",
       "source_tree_sha256": "1d944b2f73f60f4056d1d650460648f97b6d556e2365a0bf59de9d700a445b3a",
       "files_sha256": {
-        "manifest.json": "a7f13823263197cd137abf41d23b120589f71cd5ce89bff724f50d21b45c7b37",
+        "manifest.json": "62f2e9b2b25ca6613e7f9c78ffed2ee28313901609983781c9c89a9733cf13ff",
         "managed.rss": "7f80ac4a8ef98130ea742aa163185a3eb1fe4a2bf62886c40c6e6c483dbb0c61",
         "main.rss": "5d1f41defc1a5d1f24a7533a145707b76d90434de9d968dd2de7c32cce25748d",
-        "inputs/para.parquet": "fcdab33d2a645fa8dc682378cc1a90196fc878495da8de72272a3ec5214d2521",
+        "inputs/para.parquet": "0cca1e2af6cbc0b8180815ae2de602ae25233267d23040303632958ffc3bc722",
         "dss/Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/Capacitors.dss": "67da41c77e2b3f55f3b4ad569f1e0a57a0f004d2e3a8761418e137bc31962b4e",
         "dss/Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/Loads.dss": "0e10e383d9de559bdfcb14c42da949509a8beed339e29913c939b9b26ce3ee5c",
         "dss/Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/Transformers.dss": "a5ee2dba3a8b4d52d8e276869fe6152d880af3488c0bcff6593a6d190a9ddafb",
@@ -3840,10 +3840,11 @@
         "solver": "newton",
         "line_model": "exact",
         "result": "bus_phase",
-        "algorithm": "current_injection"
+        "algorithm": "current_injection",
+        "tol": 1e-08
       },
       "projected_frozen_inputs_sha256": {
-        "para": "fcdab33d2a645fa8dc682378cc1a90196fc878495da8de72272a3ec5214d2521",
+        "para": "0cca1e2af6cbc0b8180815ae2de602ae25233267d23040303632958ffc3bc722",
         "projection_diagnostic": "e484f8cbe0bea0be9b2e7b6dc46398394dbd92352057f7241fdc04fe0e413a09",
         "execution_event": "f447bd37c565b081136d8dada24a57e3fee91c30161fba0849e4fde61654395c",
         "execution_reference": "3500c7f9d0922da9bcf1fdd38d84fa154eae33933b735eee61238193f228558a",
@@ -3880,16 +3881,16 @@
         "voltage_source": "0577c4d27fcff1e9acd0277775bd543dde3acfa231a0da28daabe74f3a2e95bb",
         "transformer": "9468b9e21d8dbf8c8b2c879cfecc8cc10e22cbbde72a6d8a1c8bee1199c4bd1d",
         "load": "7901746343d72fc9be0bbbfc8e8e33b3c30f5e3033365d113a18350adc4d6f6c",
-        "linecode": "7173efaa00dd8cdb5f87287c8a1165fba58141e3279fce3910f7fe7e7e3f55b6",
+        "linecode": "7d30258ca601eef7b77c5be28dd611b588cd3cf59922aa0bfe97f3493dc58633",
         "line": "859aee104918a1eddd1560ffb32ce9a47bfb3f05006d79d0ad74850b5fcaa47c",
         "bus": "eed5cdbd6b44a4d79247366d7bb06d6918ccb7dc8b40a51a624507ea6a09e8c9"
       },
       "output_hashes": {
-        "original": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0",
-        "relocated": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0",
-        "managed": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0",
-        "offline_managed": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0",
-        "full_measurement": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0"
+        "original": "0dd3094bc2d182f8fc632fedf07183b48bcebd5343ec067c5c25fcdb68ddd0dc",
+        "relocated": "0dd3094bc2d182f8fc632fedf07183b48bcebd5343ec067c5c25fcdb68ddd0dc",
+        "managed": "0dd3094bc2d182f8fc632fedf07183b48bcebd5343ec067c5c25fcdb68ddd0dc",
+        "offline_managed": "0dd3094bc2d182f8fc632fedf07183b48bcebd5343ec067c5c25fcdb68ddd0dc",
+        "full_measurement": "0dd3094bc2d182f8fc632fedf07183b48bcebd5343ec067c5c25fcdb68ddd0dc"
       },
       "parity": {
         "index": 9,
@@ -3922,21 +3923,21 @@
           "native_capacitors": 3
         },
         "max_normalized_errors": {
-          "node_voltage": 4.856726110553773e-06,
-          "line_V": 4.856726110553773e-06,
-          "line_I": 0.00010381270144879425,
-          "line_PQ": 0.00024824419735861166,
-          "transformer_V": 4.581466271691312e-06,
-          "transformer_I": 0.00010388912971126574,
-          "transformer_PQ": 0.00010399686564224412,
-          "source_V": 1.7398904284202905e-09,
-          "source_I": 3.667482804892719e-05,
-          "source_PQ": 3.667593009380831e-05,
+          "node_voltage": 4.859356408597157e-06,
+          "line_V": 4.859356408597157e-06,
+          "line_I": 0.00010386951617683236,
+          "line_PQ": 0.0002777847105891616,
+          "transformer_V": 4.584001985844653e-06,
+          "transformer_I": 0.00010394594059085609,
+          "transformer_PQ": 0.0001040551547036232,
+          "source_V": 1.741130998995018e-09,
+          "source_I": 3.670581989974718e-05,
+          "source_PQ": 3.6706928779095574e-05,
           "source_return_V": 0,
-          "source_return_I": 3.667482804892719e-05,
+          "source_return_I": 3.670581989974718e-05,
           "source_return_PQ": 0,
-          "total_source_PQ": 3.121793179150438e-05,
-          "loss_PQ": 4.731014842452846e-05
+          "total_source_PQ": 3.125144192442865e-05,
+          "loss_PQ": 4.516592494539387e-05
         },
         "failures": [],
         "failure_count": 0
@@ -130270,30 +130271,30 @@
         "iterations": 4,
         "control_iterations": 2
       },
-      "runtime_binary_sha256": "4af96fd29c4dac1464d45376f42469eb033416abd6cdfb7fbe1a5bd65b4ee7ad",
+      "runtime_binary_sha256": "562bf407ed3dad05c4e221bb203af6a80b0a25ad4657794c35888ee1084462ca",
       "runtime_path": "/nonexistent",
       "scope": "官方原始声明模型的独立Snapshot；三个冻结单相边界源；不代表并行A-Diakoptics、主配协同或时序续接。",
       "validation_details": {
         "line_orientation": "OpenDSS所有端口流入元件；PSA第二端电流及功率流出，比较时反号。",
-        "single_phase_transformers": "按两侧母线和相节点唯一匹配等效相腿，不按结果行号或名称推断；覆盖414台原始变压器。",
+        "single_phase_transformers": "按两端母线和相节点匹配等效相腿，重合候选再按原始元件名称消歧；不按结果行号配对，覆盖414台变压器。",
         "ground_returns": "单相接地绕组返回电流由同端正相电流反号得到；V/PQ为零，仍逐项对比原生地端。",
         "tap_state": "原始模型没有RegControl；全部828个绕组tap固定为1，参考逐项确认。",
         "capacitors": "三组单步电容均由静态CapControl关闭，结果名称集合、步数与状态计数与原生完全一致。",
-        "alternative_algorithm": "已有Newton路径未通过5个近零线路功率门禁，未作为此包冻结算法，也未放宽1e-3门限。"
+        "alternative_algorithm": "本包显式冻结已有 Normal/current_injection；Newton 的原始近零功率门禁历史异常继续保留，局部KCL诊断不替代发布验收。"
       },
       "native_generator": "from pathlib import Path\nimport sys,json,os,opendssdirect as odd\nsource=Path(sys.argv[1]);out=Path(sys.argv[2]);out.mkdir(exist_ok=True,parents=True);os.chdir(out)\nd=odd.NewContext();d.Basic.AllowEditor(False);d.Basic.AllowForms(False);d.Basic.AllowChangeDir(False);d.Basic.DataPath(str(out))\nd.Text.Command(f'compile [{source}]');d.Text.Command('solve');assert d.Solution.Converged()\nr={'node_names':d.Circuit.AllNodeNames(),'node_voltage':d.Circuit.AllBusVolts(),'losses':d.Circuit.Losses(),'total_power':d.Circuit.TotalPower(),'elements':{},'tap':{},'capacitors':{},'connections':{},'versions':{'direct':odd.__version__,'api':d.Basic.Version()},'iterations':d.Solution.Iterations(),'control_iterations':d.Solution.ControlIterations()}\nfor name in d.Circuit.AllElementNames():\n d.Circuit.SetActiveElement(name)\n r['elements'][name.lower()]={'bus_names':d.CktElement.BusNames(),'node_order':d.CktElement.NodeOrder(),'n_conductors':d.CktElement.NumConductors(),'n_terminals':d.CktElement.NumTerminals(),'V':d.CktElement.Voltages(),'I':d.CktElement.Currents(),'PQ_kva':d.CktElement.Powers(),'losses':d.CktElement.Losses(),'enabled':d.CktElement.Enabled()}\nfor name in d.Transformers.AllNames():\n if name=='NONE':continue\n d.Transformers.Name(name);taps=[];connections=[]\n for winding in range(1,d.Transformers.NumWindings()+1):d.Transformers.Wdg(winding);taps.append(d.Transformers.Tap());connections.append('delta' if d.Transformers.IsDelta() else 'wye')\n r['tap'][name.lower()]=taps;r['connections'][name.lower()]=connections\nfor name in d.Capacitors.AllNames():\n if name=='NONE':continue\n d.Capacitors.Name(name);r['capacitors'][name.lower()]={'states':d.Capacitors.States(),'steps':d.Capacitors.NumSteps()}\n(out/'reference.json').write_text(json.dumps(r,ensure_ascii=False,indent=2)+'\\n');print('nodes',len(r['node_names']),'elements',len(r['elements']),'capacitors',r['capacitors'])\n",
-      "comparison_script": "from pathlib import Path\nimport csv,json,math,collections\nW=Path('/tmp/psa-bundle-next-20261218');reports=[]\ndef z(r,a,b):return complex(float(r[a]),float(r[b]))\nfor index in [9]:\n label=f'case-{index:02d}';n=json.loads((W/(label+'-native/reference.json')).read_text());checks=collections.Counter();maxima={};failures=[];coverage={}\n def check(kind,actual,expected,key):\n  error=abs(actual-expected)/max(abs(expected),1);checks[kind]+=1;maxima[kind]=max(maxima.get(kind,0),error)\n  if not math.isfinite(error) or error>1e-3:failures.append({'kind':kind,'key':key,'actual':str(actual),'expected':str(expected),'error':error})\n def rows(name):return list(csv.DictReader((W/(label+'-normal-'+name+'-read/recorded_copy.csv')).open()))\n voltage={name:complex(*n['node_voltage'][2*i:2*i+2]) for i,name in enumerate(n['node_names'])};actual_voltage={}\n for r in rows('voltage'):\n  key=r['bus'].lower()+'.'+r['phase'];assert key not in actual_voltage;actual_voltage[key]=z(r,'v_re','v_im');check('node_voltage',actual_voltage[key],voltage[key],key)\n assert actual_voltage.keys()==voltage.keys()\n branches=rows('branch');line_seen=set();expected_lines=set();bank_rows=collections.defaultdict(list)\n for r in branches:\n  name='line.'+r['element'].lower()\n  if name not in n['elements']:\n   bank_rows[(r['bus_from'].lower(),r['phase_from'],r['bus_to'].lower(),r['phase_to'])].append(r);continue\n  item=n['elements'][name]\n  for t,side in [(0,'from'),(1,'to')]:\n   node=int(r['phase_'+side]);start=t*item['n_conductors'];pos=start+item['node_order'][start:start+item['n_conductors']].index(node);key=(name,t,node);assert key not in line_seen;line_seen.add(key)\n   for kind,value,field,sign,scale in [('V',z(r,'v_'+side+'_re','v_'+side+'_im'),'V',1,1),('I',z(r,'i_'+side+'_re','i_'+side+'_im'),'I',1 if t==0 else -1,1),('PQ',z(r,'p_'+side,'q_'+side),'PQ_kva',1 if t==0 else -1,1000)]:check('line_'+kind,value,sign*scale*complex(*item[field][2*pos:2*pos+2]),key)\n for name,item in n['elements'].items():\n  if name.startswith('line.'):\n   for t in range(item['n_terminals']):\n    for node in item['node_order'][t*item['n_conductors']:(t+1)*item['n_conductors']]:assert node>0;expected_lines.add((name,t,node))\n assert line_seen==expected_lines\n coverage['line_ports']=len(line_seen)\n winding_groups=collections.defaultdict(dict)\n for r in rows('windings'):\n  key=(r['transformer'].lower(),int(r['winding'])-1);assert r['phase'] not in winding_groups[key];winding_groups[key][r['phase']]=r\n transformer_seen=set();expected_transformers=set();bank_used=set()\n for name,item in n['elements'].items():\n  if not name.startswith('transformer.'):continue\n  short=name.split('.',1)[1];nc=item['n_conductors'];nodes=item['node_order'];ports={};nonzero=[j for j in range(nc) if nodes[j]!=0]\n  if len(nonzero)==1:\n   assert item['n_terminals']==2\n   node1=str(nodes[nonzero[0]]);next_nonzero=[j for j in range(nc,2*nc) if nodes[j]!=0];assert len(next_nonzero)==1;node2=str(nodes[next_nonzero[0]])\n   key=(item['bus_names'][0].split('.')[0].lower(),node1,item['bus_names'][1].split('.')[0].lower(),node2)\n   matched=bank_rows[key];assert len(matched)==1,(name,key,len(matched));r=matched[0];assert key not in bank_used;bank_used.add(key)\n   for t,side in [(0,'from'),(1,'to')]:\n    j=nonzero[0] if t==0 else next_nonzero[0];v=z(r,'v_'+side+'_re','v_'+side+'_im');current=z(r,'i_'+side+'_re','i_'+side+'_im')*(1 if t==0 else -1);ports[j]=(v,current)\n  else:\n   assert len(nonzero)==3\n   for t in range(item['n_terminals']):\n    group=winding_groups[(short,t)];phase_nodes=[node for node in nodes[t*nc:(t+1)*nc] if node!=0];assert set(group)=={str(node) for node in phase_nodes},(name,t,group.keys(),phase_nodes)\n    delta=n['connections'][short][t]=='delta';bus=item['bus_names'][t].split('.')[0].lower()\n    for k,node in enumerate(phase_nodes):\n     r=group[str(node)];v=actual_voltage[bus+'.'+str(node)];current=z(r,'i_re','i_im')\n     if delta:\n      next_node=phase_nodes[(k-1)%3];check('delta_coil_V',z(r,'v_re','v_im'),complex(*item['V'][2*(t*nc+k):2*(t*nc+k)+2])-complex(*item['V'][2*(t*nc+(k-1)%3):2*(t*nc+(k-1)%3)+2]),(name,t,node))\n      current-=z(group[str(phase_nodes[(k+1)%3])],'i_re','i_im')\n     else:check('wye_coil_V',z(r,'v_re','v_im'),complex(*item['V'][2*(t*nc+k):2*(t*nc+k)+2]),(name,t,node))\n     check('winding_tap',float(r['tap']),n['tap'][short][t],(name,t,node));ports[t*nc+k]=(v,current)\n  for t in range(item['n_terminals']):\n   positive=[j for j in range(t*nc,(t+1)*nc) if nodes[j]!=0];ground=[j for j in range(t*nc,(t+1)*nc) if nodes[j]==0];assert len(ground)<=1\n   if ground:ports[ground[0]]=(0j,-sum(ports[j][1] for j in positive))\n   for j in range(t*nc,(t+1)*nc):\n    key=(name,t,j-t*nc);expected_transformers.add(key);v,current=ports[j];transformer_seen.add(key)\n    for kind,actual,field,scale in [('V',v,'V',1),('I',current,'I',1),('PQ',v*current.conjugate(),'PQ_kva',1000)]:check('transformer_'+kind,actual,scale*complex(*item[field][2*j:2*j+2]),key)\n assert transformer_seen==expected_transformers;coverage['transformer_ports']=len(transformer_seen);coverage['transformers']=len(n['tap']);assert all(tap==1 for taps in n['tap'].values() for tap in taps)\n capacitor_seen=set()\n for r in rows('capacitors'):\n  assert r['capacitor'].lower() not in capacitor_seen;capacitor_seen.add(r['capacitor'].lower())\n  ref=n['capacitors'][r['capacitor'].lower()];assert int(r['steps'])==ref['steps'] and int(r['states'])==sum(ref['states']);checks['capacitor_state']+=1\n coverage['capacitor_rows']=len(rows('capacitors'));coverage['native_capacitors']=len(n['capacitors'])\n if index==9:assert capacitor_seen==set(n['capacitors'])\n total=0j;seen_sources=set()\n for r in rows('sources'):\n  name='vsource.'+r['source'].lower();item=n['elements'][name];assert name not in seen_sources;seen_sources.add(name);v=z(r,'v_re','v_im');current=z(r,'i_re','i_im');power=z(r,'p','q');total+=power\n  assert item['node_order']==[int(r['phase']),0]\n  for kind,actual,field,scale in [('V',v,'V',1),('I',current,'I',1),('PQ',power,'PQ_kva',1000)]:check('source_'+kind,actual,scale*complex(*item[field][:2]),name)\n  check('source_return_V',0j,complex(*item['V'][2:4]),name);check('source_return_I',-current,complex(*item['I'][2:4]),name);check('source_return_PQ',0j,complex(*item['PQ_kva'][2:4])*1000,name)\n assert seen_sources=={k for k in n['elements'] if k.startswith('vsource.')}\n check('total_source_PQ',total,1000*complex(*n['total_power']),'total');summary=rows('summary');assert len(summary)==1 and summary[0]['converged']=='true' and summary[0]['method']=='current_injection';check('loss_PQ',z(summary[0],'p_loss','q_loss'),complex(*n['losses']),'total')\n report={'index':index,'label':label,'passed':not failures,'threshold':1e-3,'counts':dict(checks),'coverage':coverage,'max_normalized_errors':maxima,'failures':failures[:30],'failure_count':len(failures)};reports.append(report);print(label,'PASS' if not failures else 'FAIL',coverage,maxima,'failures',len(failures),flush=True)\n(W/'publication-parity.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\\n')\nraise SystemExit(any(not r['passed'] for r in reports))\n",
+      "comparison_script": "from pathlib import Path\nimport csv,json,math,collections\nW=Path('/tmp/psa-low-impedance-fix-20261218');reports=[]\ndef z(r,a,b):return complex(float(r[a]),float(r[b]))\nfor index in [9]:\n label=f'case-{index:02d}';n=json.loads((W/(label+'-native/reference.json')).read_text());checks=collections.Counter();maxima={};failures=[];coverage={}\n def check(kind,actual,expected,key):\n  error=abs(actual-expected)/max(abs(expected),1);checks[kind]+=1;maxima[kind]=max(maxima.get(kind,0),error)\n  if not math.isfinite(error) or error>1e-3:failures.append({'kind':kind,'key':key,'actual':str(actual),'expected':str(expected),'error':error})\n def rows(name):return list(csv.DictReader((W/(label+'-'+name+'-read/recorded_copy.csv')).open()))\n voltage={name:complex(*n['node_voltage'][2*i:2*i+2]) for i,name in enumerate(n['node_names'])};actual_voltage={}\n for r in rows('voltage'):\n  key=r['bus'].lower()+'.'+r['phase'];assert key not in actual_voltage;actual_voltage[key]=z(r,'v_re','v_im');check('node_voltage',actual_voltage[key],voltage[key],key)\n assert actual_voltage.keys()==voltage.keys()\n branches=rows('branch');line_seen=set();expected_lines=set();bank_rows=collections.defaultdict(list)\n for r in branches:\n  name='line.'+r['element'].lower()\n  if name not in n['elements']:\n   bank_rows[(r['bus_from'].lower(),r['phase_from'],r['bus_to'].lower(),r['phase_to'])].append(r);continue\n  item=n['elements'][name]\n  for t,side in [(0,'from'),(1,'to')]:\n   node=int(r['phase_'+side]);start=t*item['n_conductors'];pos=start+item['node_order'][start:start+item['n_conductors']].index(node);key=(name,t,node);assert key not in line_seen;line_seen.add(key)\n   for kind,value,field,sign,scale in [('V',z(r,'v_'+side+'_re','v_'+side+'_im'),'V',1,1),('I',z(r,'i_'+side+'_re','i_'+side+'_im'),'I',1 if t==0 else -1,1),('PQ',z(r,'p_'+side,'q_'+side),'PQ_kva',1 if t==0 else -1,1000)]:check('line_'+kind,value,sign*scale*complex(*item[field][2*pos:2*pos+2]),key)\n for name,item in n['elements'].items():\n  if name.startswith('line.'):\n   for t in range(item['n_terminals']):\n    for node in item['node_order'][t*item['n_conductors']:(t+1)*item['n_conductors']]:assert node>0;expected_lines.add((name,t,node))\n assert line_seen==expected_lines\n coverage['line_ports']=len(line_seen)\n winding_groups=collections.defaultdict(dict)\n for r in rows('windings'):\n  key=(r['transformer'].lower(),int(r['winding'])-1);assert r['phase'] not in winding_groups[key];winding_groups[key][r['phase']]=r\n transformer_seen=set();expected_transformers=set();bank_used=set()\n for name,item in n['elements'].items():\n  if not name.startswith('transformer.'):continue\n  short=name.split('.',1)[1];nc=item['n_conductors'];nodes=item['node_order'];ports={};nonzero=[j for j in range(nc) if nodes[j]!=0]\n  if len(nonzero)==1:\n   assert item['n_terminals']==2\n   node1=str(nodes[nonzero[0]]);next_nonzero=[j for j in range(nc,2*nc) if nodes[j]!=0];assert len(next_nonzero)==1;node2=str(nodes[next_nonzero[0]])\n   key=(item['bus_names'][0].split('.')[0].lower(),node1,item['bus_names'][1].split('.')[0].lower(),node2)\n   matched=bank_rows[key];named=[row for row in matched if row['element'].lower()==short];matched=named or matched;assert len(matched)==1,(name,key,len(matched));r=matched[0];identity=(key,r['branch']);assert identity not in bank_used;bank_used.add(identity)\n   for t,side in [(0,'from'),(1,'to')]:\n    j=nonzero[0] if t==0 else next_nonzero[0];v=z(r,'v_'+side+'_re','v_'+side+'_im');current=z(r,'i_'+side+'_re','i_'+side+'_im')*(1 if t==0 else -1);ports[j]=(v,current)\n  else:\n   assert len(nonzero)==3\n   for t in range(item['n_terminals']):\n    group=winding_groups[(short,t)];phase_nodes=[node for node in nodes[t*nc:(t+1)*nc] if node!=0];assert set(group)=={str(node) for node in phase_nodes},(name,t,group.keys(),phase_nodes)\n    delta=n['connections'][short][t]=='delta';bus=item['bus_names'][t].split('.')[0].lower()\n    for k,node in enumerate(phase_nodes):\n     r=group[str(node)];v=actual_voltage[bus+'.'+str(node)];current=z(r,'i_re','i_im')\n     if delta:\n      next_node=phase_nodes[(k-1)%3];check('delta_coil_V',z(r,'v_re','v_im'),complex(*item['V'][2*(t*nc+k):2*(t*nc+k)+2])-complex(*item['V'][2*(t*nc+(k-1)%3):2*(t*nc+(k-1)%3)+2]),(name,t,node))\n      current-=z(group[str(phase_nodes[(k+1)%3])],'i_re','i_im')\n     else:check('wye_coil_V',z(r,'v_re','v_im'),complex(*item['V'][2*(t*nc+k):2*(t*nc+k)+2]),(name,t,node))\n     check('winding_tap',float(r['tap']),n['tap'][short][t],(name,t,node));ports[t*nc+k]=(v,current)\n  for t in range(item['n_terminals']):\n   positive=[j for j in range(t*nc,(t+1)*nc) if nodes[j]!=0];ground=[j for j in range(t*nc,(t+1)*nc) if nodes[j]==0];assert len(ground)<=1\n   if ground:ports[ground[0]]=(0j,-sum(ports[j][1] for j in positive))\n   for j in range(t*nc,(t+1)*nc):\n    key=(name,t,j-t*nc);expected_transformers.add(key);v,current=ports[j];transformer_seen.add(key)\n    for kind,actual,field,scale in [('V',v,'V',1),('I',current,'I',1),('PQ',v*current.conjugate(),'PQ_kva',1000)]:check('transformer_'+kind,actual,scale*complex(*item[field][2*j:2*j+2]),key)\n assert transformer_seen==expected_transformers;coverage['transformer_ports']=len(transformer_seen);coverage['transformers']=len(n['tap']);assert all(tap==1 for taps in n['tap'].values() for tap in taps)\n if index in [12,13]:\n  transformer_pairs=set()\n  for name,item in n['elements'].items():\n   if not name.startswith('transformer.'):continue\n   nc=item['n_conductors'];nodes=item['node_order'];assert item['n_terminals']==2\n   for a in nodes[:nc]:\n    for b in nodes[nc:]:\n     if a and b:transformer_pairs.add((item['bus_names'][0].split('.')[0].lower(),str(a),item['bus_names'][1].split('.')[0].lower(),str(b)))\n  assert set(bank_rows)<=transformer_pairs\n capacitor_seen=set()\n for r in rows('capacitors'):\n  assert r['capacitor'].lower() not in capacitor_seen;capacitor_seen.add(r['capacitor'].lower())\n  ref=n['capacitors'][r['capacitor'].lower()];assert int(r['steps'])==ref['steps'] and int(r['states'])==sum(ref['states']);checks['capacitor_state']+=1\n assert capacitor_seen==set(n['capacitors'])\n coverage['capacitor_rows']=len(rows('capacitors'));coverage['native_capacitors']=len(n['capacitors'])\n total=0j;seen_sources=set()\n for r in rows('sources'):\n  name='vsource.'+r['source'].lower();item=n['elements'][name];assert name not in seen_sources;seen_sources.add(name);v=z(r,'v_re','v_im');current=z(r,'i_re','i_im');power=z(r,'p','q');total+=power\n  assert item['node_order']==[int(r['phase']),0]\n  for kind,actual,field,scale in [('V',v,'V',1),('I',current,'I',1),('PQ',power,'PQ_kva',1000)]:check('source_'+kind,actual,scale*complex(*item[field][:2]),name)\n  check('source_return_V',0j,complex(*item['V'][2:4]),name);check('source_return_I',-current,complex(*item['I'][2:4]),name);check('source_return_PQ',0j,complex(*item['PQ_kva'][2:4])*1000,name)\n assert seen_sources=={k for k in n['elements'] if k.startswith('vsource.')}\n check('total_source_PQ',total,1000*complex(*n['total_power']),'total');summary=rows('summary');assert len(summary)==1 and summary[0]['converged']=='true' and summary[0]['method']=='current_injection';check('loss_PQ',z(summary[0],'p_loss','q_loss'),complex(*n['losses']),'total')\n report={'index':index,'label':label,'passed':not failures,'threshold':1e-3,'counts':dict(checks),'coverage':coverage,'max_normalized_errors':maxima,'failures':failures[:30],'failure_count':len(failures)};reports.append(report);print(label,'PASS' if not failures else 'FAIL',coverage,maxima,'failures',len(failures),flush=True)\n(W/'normal-parity.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\\n')\nraise SystemExit(any(not r['passed'] for r in reports))\n",
       "executions": [
         {
           "label": "original",
           "command": [
-            "/tmp/psa-product-execution-20261218/tensoreval-verified",
+            "/tmp/psa-low-impedance-fix-20261218/tensoreval",
             "--df",
             "--output-format",
             "parquet",
             "--result-dir",
-            "/tmp/psa-bundle-next-20261218/publication/original",
-            "/tmp/psa-bundle-next-20261218/case-09-normal.rssbundle"
+            "/tmp/psa-low-impedance-fix-20261218/publication-final-09/original",
+            "/tmp/psa-low-impedance-fix-20261218/case-09.rssbundle"
           ],
           "exit_code": 0,
           "elapsed_s": 0.253,
@@ -130302,224 +130303,291 @@
         {
           "label": "project",
           "command": [
-            "/tmp/psa-product-execution-20261218/tensoreval-verified",
+            "/tmp/psa-low-impedance-fix-20261218/tensoreval",
             "--df",
             "--output-format",
             "parquet",
             "--result-dir",
-            "/tmp/psa-bundle-next-20261218/publication/frames",
-            "/tmp/psa-bundle-next-20261218/publication/project.rss"
+            "/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames",
+            "/tmp/psa-low-impedance-fix-20261218/publication-final-09/project.rss"
           ],
           "exit_code": 0,
-          "elapsed_s": 0.179,
+          "elapsed_s": 0.187,
           "log_sha256": "a9ad65af0b8364203880a9125f1bb766354c85b05124fd008011e786505743cd"
         },
         {
           "label": "managed",
           "command": [
-            "/tmp/psa-product-execution-20261218/tensoreval-verified",
+            "/tmp/psa-low-impedance-fix-20261218/tensoreval",
             "--df",
             "--input",
-            "bus=/tmp/psa-bundle-next-20261218/publication/frames/bus.parquet",
+            "bus=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/bus.parquet",
             "--input",
-            "line=/tmp/psa-bundle-next-20261218/publication/frames/line.parquet",
+            "line=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/line.parquet",
             "--input",
-            "linecode=/tmp/psa-bundle-next-20261218/publication/frames/linecode.parquet",
+            "linecode=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/linecode.parquet",
             "--input",
-            "load=/tmp/psa-bundle-next-20261218/publication/frames/load.parquet",
+            "load=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/load.parquet",
             "--input",
-            "transformer=/tmp/psa-bundle-next-20261218/publication/frames/transformer.parquet",
+            "transformer=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/transformer.parquet",
             "--input",
-            "voltage_source=/tmp/psa-bundle-next-20261218/publication/frames/voltage_source.parquet",
+            "voltage_source=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/voltage_source.parquet",
             "--input",
-            "motor=/tmp/psa-bundle-next-20261218/publication/frames/motor.parquet",
+            "motor=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/motor.parquet",
             "--input",
-            "transformer_winding=/tmp/psa-bundle-next-20261218/publication/frames/transformer_winding.parquet",
+            "transformer_winding=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/transformer_winding.parquet",
             "--input",
-            "transformer_impedance=/tmp/psa-bundle-next-20261218/publication/frames/transformer_impedance.parquet",
+            "transformer_impedance=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/transformer_impedance.parquet",
             "--input",
-            "current_source=/tmp/psa-bundle-next-20261218/publication/frames/current_source.parquet",
+            "current_source=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/current_source.parquet",
             "--input",
-            "generator=/tmp/psa-bundle-next-20261218/publication/frames/generator.parquet",
+            "generator=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/generator.parquet",
             "--input",
-            "ibr=/tmp/psa-bundle-next-20261218/publication/frames/ibr.parquet",
+            "ibr=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/ibr.parquet",
             "--input",
-            "switch=/tmp/psa-bundle-next-20261218/publication/frames/switch.parquet",
+            "switch=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/switch.parquet",
             "--input",
-            "shunt=/tmp/psa-bundle-next-20261218/publication/frames/shunt.parquet",
+            "shunt=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/shunt.parquet",
             "--input",
-            "capacitor=/tmp/psa-bundle-next-20261218/publication/frames/capacitor.parquet",
+            "capacitor=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/capacitor.parquet",
             "--input",
-            "reactor=/tmp/psa-bundle-next-20261218/publication/frames/reactor.parquet",
+            "reactor=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/reactor.parquet",
             "--input",
-            "spectrum=/tmp/psa-bundle-next-20261218/publication/frames/spectrum.parquet",
+            "spectrum=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/spectrum.parquet",
             "--input",
-            "control_profile=/tmp/psa-bundle-next-20261218/publication/frames/control_profile.parquet",
+            "control_profile=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/control_profile.parquet",
             "--input",
-            "xy_curve=/tmp/psa-bundle-next-20261218/publication/frames/xy_curve.parquet",
+            "xy_curve=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/xy_curve.parquet",
             "--input",
-            "storage=/tmp/psa-bundle-next-20261218/publication/frames/storage.parquet",
+            "storage=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/storage.parquet",
             "--input",
-            "solution=/tmp/psa-bundle-next-20261218/publication/frames/solution.parquet",
+            "solution=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/solution.parquet",
             "--input",
-            "load_shape=/tmp/psa-bundle-next-20261218/publication/frames/load_shape.parquet",
+            "load_shape=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/load_shape.parquet",
             "--input",
-            "shape_assignment=/tmp/psa-bundle-next-20261218/publication/frames/shape_assignment.parquet",
+            "shape_assignment=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/shape_assignment.parquet",
             "--input",
-            "storage_controller=/tmp/psa-bundle-next-20261218/publication/frames/storage_controller.parquet",
+            "storage_controller=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/storage_controller.parquet",
             "--input",
-            "switch_control=/tmp/psa-bundle-next-20261218/publication/frames/switch_control.parquet",
+            "switch_control=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/switch_control.parquet",
             "--input",
-            "tcc_curve=/tmp/psa-bundle-next-20261218/publication/frames/tcc_curve.parquet",
+            "tcc_curve=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/tcc_curve.parquet",
             "--input",
-            "fuse=/tmp/psa-bundle-next-20261218/publication/frames/fuse.parquet",
+            "fuse=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/fuse.parquet",
             "--input",
-            "recloser=/tmp/psa-bundle-next-20261218/publication/frames/recloser.parquet",
+            "recloser=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/recloser.parquet",
             "--input",
-            "relay=/tmp/psa-bundle-next-20261218/publication/frames/relay.parquet",
+            "relay=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/relay.parquet",
             "--input",
-            "monitor_input=/tmp/psa-bundle-next-20261218/publication/frames/monitor_input.parquet",
+            "monitor_input=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/monitor_input.parquet",
             "--input",
-            "energy_meter_input=/tmp/psa-bundle-next-20261218/publication/frames/energy_meter_input.parquet",
+            "energy_meter_input=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/energy_meter_input.parquet",
             "--input",
-            "fault=/tmp/psa-bundle-next-20261218/publication/frames/fault.parquet",
+            "fault=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/fault.parquet",
             "--input",
-            "execution_epoch=/tmp/psa-bundle-next-20261218/publication/frames/execution_epoch.parquet",
+            "execution_epoch=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_epoch.parquet",
             "--input",
-            "execution_setting=/tmp/psa-bundle-next-20261218/publication/frames/execution_setting.parquet",
+            "execution_setting=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_setting.parquet",
             "--input",
-            "execution_mutation=/tmp/psa-bundle-next-20261218/publication/frames/execution_mutation.parquet",
+            "execution_mutation=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_mutation.parquet",
             "--input",
-            "post_solve_action=/tmp/psa-bundle-next-20261218/publication/frames/post_solve_action.parquet",
+            "post_solve_action=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/post_solve_action.parquet",
             "--input",
-            "execution_reference=/tmp/psa-bundle-next-20261218/publication/frames/execution_reference.parquet",
+            "execution_reference=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_reference.parquet",
             "--input",
-            "execution_event=/tmp/psa-bundle-next-20261218/publication/frames/execution_event.parquet",
+            "execution_event=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_event.parquet",
             "--input",
-            "projection_diagnostic=/tmp/psa-bundle-next-20261218/publication/frames/projection_diagnostic.parquet",
+            "projection_diagnostic=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/projection_diagnostic.parquet",
             "--input",
-            "para=/tmp/psa-bundle-next-20261218/publication/frames/para.parquet",
+            "para=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/para.parquet",
             "--output-format",
             "parquet",
             "--result-dir",
-            "/tmp/psa-bundle-next-20261218/publication/managed",
-            "/tmp/psa-bundle-next-20261218/publication/managed.rss"
+            "/tmp/psa-low-impedance-fix-20261218/publication-final-09/managed",
+            "/tmp/psa-low-impedance-fix-20261218/publication-final-09/managed.rss"
           ],
           "exit_code": 0,
-          "elapsed_s": 0.138,
+          "elapsed_s": 0.186,
           "log_sha256": "6dd3397d7d068e6eba45951a7ffd20320eb672551f8b89a8008c83d83937ae32"
         },
         {
           "label": "relocated",
           "command": [
-            "/tmp/psa-product-execution-20261218/tensoreval-verified",
+            "/tmp/psa-low-impedance-fix-20261218/tensoreval",
             "--df",
             "--output-format",
             "parquet",
             "--result-dir",
-            "/tmp/psa-bundle-next-20261218/publication/relocated",
-            "/tmp/psa-bundle-next-20261218/publication/independently-renamed.rssbundle"
+            "/tmp/psa-low-impedance-fix-20261218/publication-final-09/relocated",
+            "/tmp/psa-low-impedance-fix-20261218/publication-final-09/independently-renamed.rssbundle"
           ],
           "exit_code": 0,
-          "elapsed_s": 0.249,
+          "elapsed_s": 0.251,
           "log_sha256": "d118057efd18917cc9fb7a7a40cb68adcf103f0bb2263c1152fc0a7f024f2a32"
         },
         {
           "label": "offline-managed",
           "command": [
-            "/tmp/psa-product-execution-20261218/tensoreval-verified",
+            "/tmp/psa-low-impedance-fix-20261218/tensoreval",
             "--df",
             "--input",
-            "bus=/tmp/psa-bundle-next-20261218/publication/frames/bus.parquet",
+            "bus=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/bus.parquet",
             "--input",
-            "line=/tmp/psa-bundle-next-20261218/publication/frames/line.parquet",
+            "line=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/line.parquet",
             "--input",
-            "linecode=/tmp/psa-bundle-next-20261218/publication/frames/linecode.parquet",
+            "linecode=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/linecode.parquet",
             "--input",
-            "load=/tmp/psa-bundle-next-20261218/publication/frames/load.parquet",
+            "load=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/load.parquet",
             "--input",
-            "transformer=/tmp/psa-bundle-next-20261218/publication/frames/transformer.parquet",
+            "transformer=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/transformer.parquet",
             "--input",
-            "voltage_source=/tmp/psa-bundle-next-20261218/publication/frames/voltage_source.parquet",
+            "voltage_source=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/voltage_source.parquet",
             "--input",
-            "motor=/tmp/psa-bundle-next-20261218/publication/frames/motor.parquet",
+            "motor=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/motor.parquet",
             "--input",
-            "transformer_winding=/tmp/psa-bundle-next-20261218/publication/frames/transformer_winding.parquet",
+            "transformer_winding=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/transformer_winding.parquet",
             "--input",
-            "transformer_impedance=/tmp/psa-bundle-next-20261218/publication/frames/transformer_impedance.parquet",
+            "transformer_impedance=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/transformer_impedance.parquet",
             "--input",
-            "current_source=/tmp/psa-bundle-next-20261218/publication/frames/current_source.parquet",
+            "current_source=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/current_source.parquet",
             "--input",
-            "generator=/tmp/psa-bundle-next-20261218/publication/frames/generator.parquet",
+            "generator=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/generator.parquet",
             "--input",
-            "ibr=/tmp/psa-bundle-next-20261218/publication/frames/ibr.parquet",
+            "ibr=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/ibr.parquet",
             "--input",
-            "switch=/tmp/psa-bundle-next-20261218/publication/frames/switch.parquet",
+            "switch=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/switch.parquet",
             "--input",
-            "shunt=/tmp/psa-bundle-next-20261218/publication/frames/shunt.parquet",
+            "shunt=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/shunt.parquet",
             "--input",
-            "capacitor=/tmp/psa-bundle-next-20261218/publication/frames/capacitor.parquet",
+            "capacitor=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/capacitor.parquet",
             "--input",
-            "reactor=/tmp/psa-bundle-next-20261218/publication/frames/reactor.parquet",
+            "reactor=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/reactor.parquet",
             "--input",
-            "spectrum=/tmp/psa-bundle-next-20261218/publication/frames/spectrum.parquet",
+            "spectrum=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/spectrum.parquet",
             "--input",
-            "control_profile=/tmp/psa-bundle-next-20261218/publication/frames/control_profile.parquet",
+            "control_profile=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/control_profile.parquet",
             "--input",
-            "xy_curve=/tmp/psa-bundle-next-20261218/publication/frames/xy_curve.parquet",
+            "xy_curve=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/xy_curve.parquet",
             "--input",
-            "storage=/tmp/psa-bundle-next-20261218/publication/frames/storage.parquet",
+            "storage=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/storage.parquet",
             "--input",
-            "solution=/tmp/psa-bundle-next-20261218/publication/frames/solution.parquet",
+            "solution=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/solution.parquet",
             "--input",
-            "load_shape=/tmp/psa-bundle-next-20261218/publication/frames/load_shape.parquet",
+            "load_shape=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/load_shape.parquet",
             "--input",
-            "shape_assignment=/tmp/psa-bundle-next-20261218/publication/frames/shape_assignment.parquet",
+            "shape_assignment=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/shape_assignment.parquet",
             "--input",
-            "storage_controller=/tmp/psa-bundle-next-20261218/publication/frames/storage_controller.parquet",
+            "storage_controller=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/storage_controller.parquet",
             "--input",
-            "switch_control=/tmp/psa-bundle-next-20261218/publication/frames/switch_control.parquet",
+            "switch_control=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/switch_control.parquet",
             "--input",
-            "tcc_curve=/tmp/psa-bundle-next-20261218/publication/frames/tcc_curve.parquet",
+            "tcc_curve=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/tcc_curve.parquet",
             "--input",
-            "fuse=/tmp/psa-bundle-next-20261218/publication/frames/fuse.parquet",
+            "fuse=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/fuse.parquet",
             "--input",
-            "recloser=/tmp/psa-bundle-next-20261218/publication/frames/recloser.parquet",
+            "recloser=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/recloser.parquet",
             "--input",
-            "relay=/tmp/psa-bundle-next-20261218/publication/frames/relay.parquet",
+            "relay=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/relay.parquet",
             "--input",
-            "monitor_input=/tmp/psa-bundle-next-20261218/publication/frames/monitor_input.parquet",
+            "monitor_input=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/monitor_input.parquet",
             "--input",
-            "energy_meter_input=/tmp/psa-bundle-next-20261218/publication/frames/energy_meter_input.parquet",
+            "energy_meter_input=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/energy_meter_input.parquet",
             "--input",
-            "fault=/tmp/psa-bundle-next-20261218/publication/frames/fault.parquet",
+            "fault=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/fault.parquet",
             "--input",
-            "execution_epoch=/tmp/psa-bundle-next-20261218/publication/frames/execution_epoch.parquet",
+            "execution_epoch=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_epoch.parquet",
             "--input",
-            "execution_setting=/tmp/psa-bundle-next-20261218/publication/frames/execution_setting.parquet",
+            "execution_setting=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_setting.parquet",
             "--input",
-            "execution_mutation=/tmp/psa-bundle-next-20261218/publication/frames/execution_mutation.parquet",
+            "execution_mutation=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_mutation.parquet",
             "--input",
-            "post_solve_action=/tmp/psa-bundle-next-20261218/publication/frames/post_solve_action.parquet",
+            "post_solve_action=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/post_solve_action.parquet",
             "--input",
-            "execution_reference=/tmp/psa-bundle-next-20261218/publication/frames/execution_reference.parquet",
+            "execution_reference=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_reference.parquet",
             "--input",
-            "execution_event=/tmp/psa-bundle-next-20261218/publication/frames/execution_event.parquet",
+            "execution_event=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/execution_event.parquet",
             "--input",
-            "projection_diagnostic=/tmp/psa-bundle-next-20261218/publication/frames/projection_diagnostic.parquet",
+            "projection_diagnostic=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/projection_diagnostic.parquet",
             "--input",
-            "para=/tmp/psa-bundle-next-20261218/publication/frames/para.parquet",
+            "para=/tmp/psa-low-impedance-fix-20261218/publication-final-09/frames/para.parquet",
             "--output-format",
             "parquet",
             "--result-dir",
-            "/tmp/psa-bundle-next-20261218/publication/offline-managed",
-            "/tmp/psa-bundle-next-20261218/publication/managed.rss"
+            "/tmp/psa-low-impedance-fix-20261218/publication-final-09/offline-managed",
+            "/tmp/psa-low-impedance-fix-20261218/publication-final-09/managed.rss"
           ],
           "exit_code": 0,
-          "elapsed_s": 0.129,
+          "elapsed_s": 0.132,
           "log_sha256": "6dd3397d7d068e6eba45951a7ffd20320eb672551f8b89a8008c83d83937ae32"
         }
-      ]
+      ],
+      "before_tol_refinement": {
+        "manifest_sha256": "a7f13823263197cd137abf41d23b120589f71cd5ce89bff724f50d21b45c7b37",
+        "frozen_para": {
+          "solver": "newton",
+          "line_model": "exact",
+          "result": "bus_phase",
+          "algorithm": "current_injection"
+        },
+        "output_hashes": {
+          "original": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0",
+          "relocated": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0",
+          "managed": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0",
+          "offline_managed": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0",
+          "full_measurement": "709d854f8c615c12f716b15a7e3c36cb38e94b1c97ec2e48aafef3d3c74c2dc0"
+        },
+        "parity": {
+          "index": 9,
+          "label": "case-09",
+          "passed": true,
+          "threshold": 0.001,
+          "counts": {
+            "node_voltage": 2332,
+            "line_V": 3830,
+            "line_I": 3830,
+            "line_PQ": 3830,
+            "transformer_V": 1656,
+            "transformer_I": 1656,
+            "transformer_PQ": 1656,
+            "capacitor_state": 3,
+            "source_V": 3,
+            "source_I": 3,
+            "source_PQ": 3,
+            "source_return_V": 3,
+            "source_return_I": 3,
+            "source_return_PQ": 3,
+            "total_source_PQ": 1,
+            "loss_PQ": 1
+          },
+          "coverage": {
+            "line_ports": 3830,
+            "transformer_ports": 1656,
+            "transformers": 414,
+            "capacitor_rows": 3,
+            "native_capacitors": 3
+          },
+          "max_normalized_errors": {
+            "node_voltage": 4.856726110553773e-06,
+            "line_V": 4.856726110553773e-06,
+            "line_I": 0.00010381270144879425,
+            "line_PQ": 0.00024824419735861166,
+            "transformer_V": 4.581466271691312e-06,
+            "transformer_I": 0.00010388912971126574,
+            "transformer_PQ": 0.00010399686564224412,
+            "source_V": 1.7398904284202905e-09,
+            "source_I": 3.667482804892719e-05,
+            "source_PQ": 3.667593009380831e-05,
+            "source_return_V": 0,
+            "source_return_I": 3.667482804892719e-05,
+            "source_return_PQ": 0,
+            "total_source_PQ": 3.121793179150438e-05,
+            "loss_PQ": 4.731014842452846e-05
+          },
+          "failures": [],
+          "failure_count": 0
+        },
+        "runtime_binary_sha256": "4af96fd29c4dac1464d45376f42469eb033416abd6cdfb7fbe1a5bd65b4ee7ad"
+      }
     },
     {
       "label": "epri-ckt7-zone2",
@@ -227813,5 +227881,408 @@
       "single_command": 16,
       "cross_command": 4
     }
+  },
+  "low_impedance_precision_followup": {
+    "engine_base_commit": "0ff8c566772fc8d1e3299e72728e67f1052cc791",
+    "binary_sha256": "562bf407ed3dad05c4e221bb203af6a80b0a25ad4657794c35888ee1084462ca",
+    "production_source_sha256": {
+      "psa/src/dsa/gm/series.rs": "136b7bd5c3545dd400bdbfef7eb63f04c60e7e0c515e5928cae7530fa6c8acaf"
+    },
+    "regression_test_source_sha256": {
+      "mems/src/bin/dss2rss/bundle.rs": "174f3f80e708d480bf35ec27812ad9fcb3ffac77e2203cddc57e32f970183b12"
+    },
+    "ckt5_frozen_para": {
+      "solver": "newton",
+      "line_model": "exact",
+      "result": "bus_phase",
+      "algorithm": "current_injection",
+      "tol": 1e-08
+    },
+    "ckt5_status": "默认tol=1e-6的历史4项异常保留；当前公开tol=1e-8配置通过原有全端口门禁及搬移/40表离线受管。",
+    "source_files_changed": false,
+    "normalized_tolerance": 0.001,
+    "numerical_fix": "有限导纳转传输矩阵使用C=(Yff+Yft)+D*(Ytt+Ytf)，D=-Yff*inv(Ytf)。避免从大串联项相减时引入伪并联项；无案例名称分支，无依赖或接口变化。",
+    "failing_test_evidence": "\nrunning 2 tests\ntest dsa::gm::series::tests::admittance_transfer_does_not_invent_shunts_on_low_impedance_lines ... FAILED\ntest dsa::gm::series::tests::admittance_transfer_keeps_small_open_circuit_charging_power ... FAILED\n\nfailures:\n\nfailures:\n    dsa::gm::series::tests::admittance_transfer_does_not_invent_shunts_on_low_impedance_lines\n    dsa::gm::series::tests::admittance_transfer_keeps_small_open_circuit_charging_power\n\ntest result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 2713 filtered out; finished in 0.00s\n\n\nthread 'dsa::gm::series::tests::admittance_transfer_does_not_invent_shunts_on_low_impedance_lines' (77) panicked at psa/src/dsa/gm/series.rs:282:13:\nassertion `left == right` failed: 纯串联线路换基不能凭空产生并联项：z=Complex { re: 1.7e-7, im: 1.7e-7 }\n  left: Complex { re: -4.656612873077393e-10, im: 4.656612873077393e-10 }\n right: Complex { re: 0.0, im: 0.0 }\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\nthread 'dsa::gm::series::tests::admittance_transfer_keeps_small_open_circuit_charging_power' (78) panicked at psa/src/dsa/gm/series.rs:302:13:\n低阻抗线路换基丢失真实充电功率：r=0.000081, actual=Complex { re: -0.0007439666659230237, im: -0.9816000000000003 }, expected=Complex { re: 8.482103908136196e-14, im: -0.9816 }\n",
+    "passing_test_evidence": "admittance_transfer_ 0 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 2713 filtered out; finished in 0.00s\ndsa::gm:: 0 test result: ok. 79 passed; 0 failed; 0 ignored; 0 measured; 2636 filtered out; finished in 0.07s\n",
+    "verification": {
+      "psa": {
+        "sha256": "fc6b9c8f56438e678ffdc51d0b00c639c081a5dedbb82ea136daf8680483f031",
+        "results": [
+          "test result: ok. 2715 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 39.36s"
+        ]
+      },
+      "cli": {
+        "sha256": "99e4896b23601ce850bcb4acb8232ff52e1bb50aad1565168c83e2717b9c8ed3",
+        "results": [
+          "test result: ok. 163 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.71s"
+        ]
+      },
+      "catalog": {
+        "sha256": "5922dd595567e707413ca975d7df772882f3a087502a6e9ae97c6c5318df0628",
+        "results": [
+          "Ran 99 tests in 2.240s",
+          "OK"
+        ]
+      },
+      "catalog_validation": {
+        "sha256": "6e23b71bccb136e28adcae0e72d9085d73d74bbe4bed2fdde7406ab6ceafbcce",
+        "results": [
+          "validated 33 DSA functions, 20 DataFrame study facades, 105 model, 55 data, 10 struct and 135 direct result schemas (151 including inherited bases), 222 projected bundles, zero completeness diagnostics"
+        ]
+      },
+      "projection": {
+        "sha256": "a79a289a102ddf06078c817f27c339c29030d676022c0b9ee6ff1e2788614398",
+        "results": [
+          "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 225 filtered out; finished in 31.92s"
+        ],
+        "enabled": 222,
+        "disabled": 0
+      },
+      "runtime": {
+        "count": 222,
+        "passed": 222,
+        "failed": 0,
+        "outputs": 412,
+        "audits": 16,
+        "path": "/nonexistent",
+        "report_sha256": "c5ede81d582a251d4e8c3f349292da0b76f0cccefdb8a4c95893589ee6438b28"
+      }
+    },
+    "runtime_verification_script": "from pathlib import Path\nimport subprocess,json,hashlib,shutil,re,os,time,sys\nINDEX=int(sys.argv[1])\nR=Path('/home/dongshufeng/IdeaProjects/eig-rs');W=Path('/tmp/psa-low-impedance-fix-20261218');OLD=Path('/tmp/psa-next-bundle-20261218');CLI=W/'tensoreval';OUT=W/('publication-final-'+str(INDEX).zfill(2));OUT.mkdir(exist_ok=True);B=W/('case-'+str(INDEX).zfill(2)+'.rssbundle');M=json.loads((B/'manifest.json').read_text());ENV=os.environ.copy();ENV['PATH']='/nonexistent';runs=[]\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ndef run(label,args):\n start=time.monotonic();p=subprocess.run([str(CLI),*map(str,args)],env=ENV,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120);log=OUT/(label+'.log');log.write_text(p.stdout);runs.append({'label':label,'command':[str(CLI),*map(str,args)],'exit_code':p.returncode,'elapsed_s':round(time.monotonic()-start,3),'log_sha256':sha(log)});assert p.returncode==0,(label,p.stdout[-2000:]);return p.stdout\nrun('original',['--df','--output-format','parquet','--result-dir',OUT/'original',B])\nline=next(s for s in (B/'main.rss').read_text().splitlines() if '= project_dss_snapshot_execution_plan(' in s);aliases=[v.strip() for v in line.split(']')[0].lstrip('[').split(',')];source_literal=re.search(r'project_dss_snapshot_execution_plan\\((\".*\")\\)',line);line=line[:source_literal.start(1)]+json.dumps(str(B/M['source']['entry']))+line[source_literal.end(1):]\nprojector=OUT/'project.rss';projector.write_text(line+'\\n');frames=OUT/'frames';run('project',['--df','--output-format','parquet','--result-dir',frames,projector]);para=next(i for i in M['inputs'] if i['name']=='para');shutil.copy2(B/para['path'],frames/'para.parquet')\nbindings=[]\nfor alias in aliases:\n if alias=='snapshot_model_para':continue\n assert (frames/(alias+'.parquet')).exists();bindings+=['--input',alias+'='+str(frames/(alias+'.parquet'))]\nbindings+=['--input','para='+str(frames/'para.parquet')];assert len(bindings)==80\nmanaged=OUT/'managed.rss';managed.write_bytes((B/'managed.rss').read_bytes());run('managed',['--df',*bindings,'--output-format','parquet','--result-dir',OUT/'managed',managed])\nmoved=OUT/'independently-renamed.rssbundle';shutil.copytree(B,moved);hidden=[]\ntry:\n for p in [B,OLD/'Distrib']:\n  target=p.with_name(p.name+'-hidden');assert not target.exists();p.rename(target);hidden.append((p,target))\n run('relocated',['--df','--output-format','parquet','--result-dir',OUT/'relocated',moved])\n p=moved/'dss';target=moved/'dss-hidden';p.rename(target);hidden.append((p,target));run('offline-managed',['--df',*bindings,'--output-format','parquet','--result-dir',OUT/'offline-managed',managed])\nfinally:\n for p,target in reversed(hidden):target.rename(p)\nbinding=M['projection']['results'][0]['binding'];hashes={'original':sha(OUT/'original/voltage.parquet'),'relocated':sha(OUT/'relocated/voltage.parquet'),'managed':sha(OUT/'managed'/(binding+'.parquet')),'offline_managed':sha(OUT/'offline-managed'/(binding+'.parquet')),'full_measurement':sha(W/('case-'+str(INDEX).zfill(2)+'-detail/voltage.parquet'))};assert len(set(hashes.values()))==1,hashes\nreference_hashes=json.loads((OLD/'source-hashes.json').read_text());source_files={}\nfor f in M['files']:\n assert sha(B/f['path'])==f['sha256']\n if f['path'].startswith('dss/'):\n  assert f['sha256']==reference_hashes[f['path'][4:]];source_files[f['path']]=f['sha256']\n(OUT/'runs.json').write_text(json.dumps(runs,ensure_ascii=False,indent=2)+'\\n');report={'source_entry':M['source']['entry'][4:],'runtime_binary_sha256':sha(CLI),'runtime_path':'/nonexistent','frozen_input_count':40,'output_hashes':hashes,'source_files_sha256':source_files,'projected_inputs_sha256':{p.name:sha(p) for p in frames.glob('*.parquet') if p.name!='snapshot_model_para.parquet'},'manifest_sha256':sha(B/'manifest.json'),'native_reference_sha256':sha(W/('case-'+str(INDEX).zfill(2)+'-native/reference.json')),'native_generator_sha256':sha(W/'native_reference.py')};assert len(report['projected_inputs_sha256'])==40;(W/('publication-'+str(INDEX).zfill(2)+'.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\\n');print('原位、搬移、受管、40表离线受管、全量测电压字节一致；原始DSS哈希通过',hashes,flush=True)\n",
+    "remaining_candidate_checks": [
+      {
+        "label": "tnd",
+        "algorithm": "current_injection",
+        "tol": 1e-06,
+        "raw_native_selected_ports_checked": 2,
+        "raw_native_failures": [
+          {
+            "line": "line.mdv201_1163443elb",
+            "terminal": 1,
+            "phase": 3,
+            "actual": "0j",
+            "expected": "(-0.03130732524912814-0.0215757288878251j)",
+            "normalized_error": 0.03802184492230259
+          },
+          {
+            "line": "line.mdv201_1163443elb",
+            "terminal": 2,
+            "phase": 3,
+            "actual": "(-0+0j)",
+            "expected": "(-0.031307325249128146-0.021575728887825104j)",
+            "normalized_error": 0.038021844922302594
+          }
+        ],
+        "high_precision_leaf_KCL": [
+          {
+            "line": "line.mdv201_1163443elb",
+            "terminal": 2,
+            "phase": 3,
+            "power_VA": "(-0+0j)",
+            "error_VA": 0.0,
+            "passed": true
+          }
+        ],
+        "high_precision_scope": "仅用于已核对拓扑为单支路悬空端口的KCL诊断，不能替代完整原生对标或发布验收。"
+      },
+      {
+        "label": "tnd",
+        "algorithm": "newton",
+        "tol": 1e-06,
+        "raw_native_selected_ports_checked": 2,
+        "raw_native_failures": [
+          {
+            "line": "line.mdv201_1163443elb",
+            "terminal": 1,
+            "phase": 3,
+            "actual": "0j",
+            "expected": "(-0.03130732524912814-0.0215757288878251j)",
+            "normalized_error": 0.03802184492230259
+          },
+          {
+            "line": "line.mdv201_1163443elb",
+            "terminal": 2,
+            "phase": 3,
+            "actual": "0j",
+            "expected": "(-0.031307325249128146-0.021575728887825104j)",
+            "normalized_error": 0.038021844922302594
+          }
+        ],
+        "high_precision_leaf_KCL": [
+          {
+            "line": "line.mdv201_1163443elb",
+            "terminal": 2,
+            "phase": 3,
+            "power_VA": "0j",
+            "error_VA": 0.0,
+            "passed": true
+          }
+        ],
+        "high_precision_scope": "仅用于已核对拓扑为单支路悬空端口的KCL诊断，不能替代完整原生对标或发布验收。"
+      },
+      {
+        "label": "ckt24",
+        "algorithm": "current_injection",
+        "tol": 1e-06,
+        "raw_native_selected_ports_checked": 24,
+        "raw_native_failures": [
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 1,
+            "phase": 2,
+            "actual": "(-0.0003122201074094999-2.135234727612106j)",
+            "expected": "(0.0019548321629758725-2.1343466249258767j)",
+            "normalized_error": 0.001140770306516197
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 2,
+            "actual": "(0.003863579915407997+0.002960300280480068j)",
+            "expected": "(0.0061306217100684105+0.0038484090384082515j)",
+            "normalized_error": 0.0024347927354593964
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 1,
+            "phase": 3,
+            "actual": "(0.002667050994268394-2.1537196407818j)",
+            "expected": "(0.0002507454988179836-2.1533567147923196j)",
+            "normalized_error": 0.0011346977314707568
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 3,
+            "actual": "(-0+0j)",
+            "expected": "(-0.0024163098505089976+0.00036292122193685723j)",
+            "normalized_error": 0.0024434125945077215
+          }
+        ],
+        "high_precision_leaf_KCL": [
+          {
+            "line": "line.05410_4133207bb",
+            "terminal": 2,
+            "phase": 2,
+            "power_VA": "(-0.0010519793911538072+2.391745795380111e-05j)",
+            "error_VA": 0.0010522512457618223,
+            "passed": false
+          },
+          {
+            "line": "line.05410_4133207bb",
+            "terminal": 2,
+            "phase": 3,
+            "power_VA": "(-0.0012083546440984114+0.00018091502642710386j)",
+            "error_VA": 0.0012218228974369887,
+            "passed": false
+          },
+          {
+            "line": "line.05410_17088bb",
+            "terminal": 2,
+            "phase": 1,
+            "power_VA": "(0.0004177954531117572-6.799995760677855e-05j)",
+            "error_VA": 0.0004232930838974128,
+            "passed": true
+          },
+          {
+            "line": "line.05410_17074bb",
+            "terminal": 2,
+            "phase": 2,
+            "power_VA": "(3.8030846633104755e-05+0.00042626529955280346j)",
+            "error_VA": 0.0004279584686607709,
+            "passed": true
+          },
+          {
+            "line": "line.05410_17074bb",
+            "terminal": 2,
+            "phase": 3,
+            "power_VA": "(-0+0j)",
+            "error_VA": 0.0,
+            "passed": true
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 1,
+            "power_VA": "(7.697972615256638e-05-0.001257873713209819j)",
+            "error_VA": 0.0012602270258262127,
+            "passed": false
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 2,
+            "power_VA": "(0.003863579915407997+0.002960300280480068j)",
+            "error_VA": 0.004867301872018463,
+            "passed": false
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 3,
+            "power_VA": "(-0+0j)",
+            "error_VA": 0.0,
+            "passed": true
+          }
+        ],
+        "high_precision_scope": "仅用于已核对拓扑为单支路悬空端口的KCL诊断，不能替代完整原生对标或发布验收。"
+      },
+      {
+        "label": "ckt24",
+        "algorithm": "newton",
+        "tol": 1e-06,
+        "raw_native_selected_ports_checked": 24,
+        "raw_native_failures": [
+          {
+            "line": "line.05410_4133207bb",
+            "terminal": 2,
+            "phase": 3,
+            "actual": "0j",
+            "expected": "(-0.0012535833982499818-0.00012117363775060172j)",
+            "normalized_error": 0.001259426213342285
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 1,
+            "actual": "-0j",
+            "expected": "(7.698122361875258e-05-0.0012578740954232205j)",
+            "normalized_error": 0.0012602274987979852
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 1,
+            "phase": 2,
+            "actual": "(-0.002085483212197259-2.136233697142671j)",
+            "expected": "(0.0019548321629758725-2.1343466249258767j)",
+            "normalized_error": 0.002089294867384717
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 2,
+            "actual": "(-0+0j)",
+            "expected": "(0.0061306217100684105+0.0038484090384082515j)",
+            "normalized_error": 0.007238423494025785
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 1,
+            "phase": 3,
+            "actual": "(0.0032923231504412565-2.153469589076099j)",
+            "expected": "(0.0002507454988179836-2.1533567147923196j)",
+            "normalized_error": 0.001413454304447595
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 3,
+            "actual": "0j",
+            "expected": "(-0.0024163098505089976+0.00036292122193685723j)",
+            "normalized_error": 0.0024434125945077215
+          }
+        ],
+        "high_precision_leaf_KCL": [
+          {
+            "line": "line.05410_4133207bb",
+            "terminal": 2,
+            "phase": 2,
+            "power_VA": "(-0+0j)",
+            "error_VA": 0.0,
+            "passed": true
+          },
+          {
+            "line": "line.05410_4133207bb",
+            "terminal": 2,
+            "phase": 3,
+            "power_VA": "0j",
+            "error_VA": 0.0,
+            "passed": true
+          },
+          {
+            "line": "line.05410_17088bb",
+            "terminal": 2,
+            "phase": 1,
+            "power_VA": "-0j",
+            "error_VA": 0.0,
+            "passed": true
+          },
+          {
+            "line": "line.05410_17074bb",
+            "terminal": 2,
+            "phase": 2,
+            "power_VA": "(-0+0j)",
+            "error_VA": 0.0,
+            "passed": true
+          },
+          {
+            "line": "line.05410_17074bb",
+            "terminal": 2,
+            "phase": 3,
+            "power_VA": "0j",
+            "error_VA": 0.0,
+            "passed": true
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 1,
+            "power_VA": "-0j",
+            "error_VA": 0.0,
+            "passed": true
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 2,
+            "power_VA": "(-0+0j)",
+            "error_VA": 0.0,
+            "passed": true
+          },
+          {
+            "line": "line.05410_29097394bb",
+            "terminal": 2,
+            "phase": 3,
+            "power_VA": "0j",
+            "error_VA": 0.0,
+            "passed": true
+          }
+        ],
+        "high_precision_scope": "仅用于已核对拓扑为单支路悬空端口的KCL诊断，不能替代完整原生对标或发布验收。"
+      }
+    ],
+    "remaining_candidate_status": "TnD/ckt24原始OpenDSS功率门禁仍失败，均未发布。局部高精度KCL诊断不能替代完整原生对标。",
+    "reference_comparison_script": "from pathlib import Path\nimport json,collections\nW=Path('/tmp/psa-low-impedance-fix-20261218');O=Path('/tmp/psa-near-zero-analysis-20261218');ps=json.loads((W/'psa-probes.json').read_text())['records'];ns=json.loads((O/'native-probes.json').read_text());leaf=json.loads((O/'local-leaf-reference.json').read_text());out=[]\nfor p in ps:\n if p['exit_code']:continue\n n=next(x for x in ns if x['label']==p['label'] and x['setting']=='default');lookup={e['name']:e for e in n['lines']};raw=[];checked=0\n for r in p['lines']:\n  name='line.'+r['element'].lower();e=lookup[name];nc=e['n_conductors']\n  for t,side in [(0,'from'),(1,'to')]:\n   i=t*nc+e['node_order'][t*nc:(t+1)*nc].index(int(r['phase_'+side]));a=complex(r['p_'+side],r['q_'+side]);b=1000*complex(*e['PQ_kva'][2*i:2*i+2])*(1 if t==0 else -1);error=abs(a-b)/max(abs(b),1);checked+=1\n   if error>1e-3:raw.append({'line':name,'terminal':t+1,'phase':int(r['phase_'+side]),'actual':str(a),'expected':str(b),'normalized_error':error})\n kcl=[]\n for ref in leaf:\n  if ref['label']!=p['label']:continue\n  side='from' if ref['terminal']==1 else 'to';r=next(r for r in p['lines'] if 'line.'+r['element'].lower()==ref['line'] and int(r['phase_'+side])==ref['phase']);v=complex(r['v_'+side+'_re'],r['v_'+side+'_im']);current=complex(r['i_'+side+'_re'],r['i_'+side+'_im']);power=v*current.conjugate();kcl.append({'line':ref['line'],'terminal':ref['terminal'],'phase':ref['phase'],'power_VA':str(power),'error_VA':abs(power),'passed':abs(power)<=1e-3})\n record={'label':p['label'],'algorithm':p['algorithm'],'tol':p['tol'],'raw_native_selected_ports_checked':checked,'raw_native_failures':raw,'high_precision_leaf_KCL':kcl,'high_precision_scope':'仅用于已核对拓扑为单支路悬空端口的KCL诊断，不能替代完整原生对标或发布验收。'};out.append(record)\n print(p['label'],p['algorithm'],p['tol'],'raw fail',len(raw),'leaf KCL fail',sum(not x['passed'] for x in kcl),'/',len(kcl),flush=True)\n(W/'reference-comparison.json').write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\\n')\n",
+    "reference_comparison_sha256": "b3d4e30988e85841c0022d12f4ed0031e6b8ede372969ba81c6c2f2537fda366",
+    "high_precision_leaf_reference_script": "from pathlib import Path\nimport json,decimal,math\nW=Path('/tmp/psa-near-zero-analysis-20261218');D=decimal.Decimal;decimal.getcontext().prec=80\nzero=(D(0),D(0))\ndef add(a,b):return a[0]+b[0],a[1]+b[1]\ndef neg(a):return -a[0],-a[1]\ndef sub(a,b):return add(a,neg(b))\ndef mul(a,b):return a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]\ndef div(a,b):\n den=b[0]*b[0]+b[1]*b[1];return (a[0]*b[0]+a[1]*b[1])/den,(a[1]*b[0]-a[0]*b[1])/den\ndef norm(a):return float((a[0]*a[0]+a[1]*a[1]).sqrt())\ndef conv(a):return D.from_float(a[0]),D.from_float(a[1])\ndef summ(xs):\n s=zero\n for x in xs:s=add(s,x)\n return s\nrecords=[]\nfor r in json.loads((W/'native-probes.json').read_text()):\n if r['setting']!='tol-10':continue\n for e in r['lines']:\n  nc=e['n_conductors'];size=2*nc;y=[[conv(e['Yprim'][2*(j*size+i):2*(j*size+i)+2]) for j in range(size)] for i in range(size)];v=[conv(e['V'][2*i:2*i+2]) for i in range(size)];leaf=[]\n  for i in range(size):\n   key=e['bus_names'][i//nc].split('.')[0].lower()+'.'+str(e['node_order'][i])\n   if len(r['kcl'][key])==1:leaf.append(i)\n  if not leaf:continue\n  known=[i for i in range(size) if i not in leaf];a=[[y[i][j] for j in leaf] for i in leaf];b=[neg(summ(mul(y[i][j],v[j]) for j in known)) for i in leaf];m=len(leaf)\n  for col in range(m):\n   pivot=max(range(col,m),key=lambda k:norm(a[k][col]));a[col],a[pivot]=a[pivot],a[col];b[col],b[pivot]=b[pivot],b[col]\n   for row in range(col+1,m):\n    factor=div(a[row][col],a[col][col]);a[row]=[sub(x,mul(factor,z)) for x,z in zip(a[row],a[col])];b[row]=sub(b[row],mul(factor,b[col]))\n  solution=[zero]*m\n  for i in reversed(range(m)):solution[i]=div(sub(b[i],summ(mul(a[i][j],solution[j]) for j in range(i+1,m))),a[i][i])\n  original=list(v)\n  for i,value in zip(leaf,solution):v[i]=value\n  current=[summ(mul(a,b) for a,b in zip(row,v)) for row in y]\n  for i in leaf:\n   change=norm(sub(v[i],original[i]));voltage=complex(*map(float,original[i]));s=mul(v[i],(current[i][0],-current[i][1]));actual=complex(*e['PQ_kva'][2*i:2*i+2])*1000;records.append({'label':r['label'],'line':e['name'],'terminal':i//nc+1,'phase':e['node_order'][i],'V_corrected_re':str(v[i][0]),'V_corrected_im':str(v[i][1]),'V_correction_abs':change,'V_component_ulp':max(math.ulp(voltage.real),math.ulp(voltage.imag)),'high_precision_leaf_I_A':norm(current[i]),'high_precision_leaf_power_VA':norm(s),'native_power_VA':abs(actual),'source_end_power_VA':[str(complex(*map(float,mul(v[j],(current[j][0],-current[j][1]))))) for j in known]})\n(W/'local-leaf-reference.json').write_text(json.dumps(records,ensure_ascii=False,indent=2)+'\\n')\nfor label in ['tnd','ckt5','ckt24']:\n rs=[r for r in records if r['label']==label];print(label,'leaf ports',len(rs),'max correction V',max(r['V_correction_abs'] for r in rs),'max correction/ulp',max(r['V_correction_abs']/r['V_component_ulp'] for r in rs),'max leaf current A',max(r['high_precision_leaf_I_A'] for r in rs),'max leaf power VA',max(r['high_precision_leaf_power_VA'] for r in rs))\n",
+    "high_precision_leaf_reference_sha256": "a559df86a387d8c807ce3abb83f096dd5a10f64a74c1319a1e2d2c6a68bb3a92",
+    "ckt5_numerical_scope": "本轮关闭的是固定原生数值门禁的4项差异。Normal/tol=1e-8的悬空端口仍有与原生相同量级的舍入残差；不作为一般小阻抗KCL误差已经完全消除的证明。",
+    "independent_code_review": "换基恒等式、矩阵次序、物理回归、Ckt5冻结参数及全部产物逐文件哈希已独立复核，无明确P1/P2。",
+    "no_default_features": true,
+    "features": [
+      "tensoreval-cli",
+      "with_tsa",
+      "with_dsa",
+      "aoe-strategy",
+      "suitesparse-static"
+    ],
+    "build_command": [
+      "cargo",
+      "build",
+      "-p",
+      "mems",
+      "--release",
+      "--no-default-features",
+      "--features",
+      "tensoreval-cli,with_tsa,with_dsa,aoe-strategy,suitesparse-static",
+      "--config",
+      "profile.release.package.mems.opt-level=0",
+      "--config",
+      "profile.release.package.mems.codegen-units=64",
+      "--bin",
+      "tensoreval"
+    ],
+    "build_log_sha256": "4e52827dbba81410e54aaa2624066c67414d262b71fd54b9c41d9ad9bc18f881",
+    "all_bundle_runtime_verification_script": "from pathlib import Path\nimport concurrent.futures,subprocess,os,json,time,re,hashlib,traceback\nR=Path('/home/dongshufeng/IdeaProjects/eig-rs'); W=Path('/tmp/psa-low-impedance-fix-20261218'); B=W/'published-runtime-final';B.mkdir(exist_ok=True)\nCLI=W/'tensoreval'; ROOT=R/'sparrowzz/dss/rssbundle'\nENV=os.environ.copy();ENV['PATH']='/nonexistent'\ndef one(pair):\n idx,p=pair; rel=str(p.parent.relative_to(ROOT)); m=json.loads(p.read_text()); d=B/f'{idx:03d}';d.mkdir(exist_ok=True);out=d/'results'\n rec={'index':idx,'bundle':rel,'kind':m['study']['kind'],'expected':m['study']['results'],'passed':False};start=time.monotonic()\n try:\n  with (d/'run.log').open('w') as log:\n   proc=subprocess.run([str(CLI),'--df','--output-format','parquet','--result-dir',str(out),str(p.parent)],env=ENV,stdout=log,stderr=subprocess.STDOUT,timeout=600)\n  rec['exit_code']=proc.returncode; text=(d/'run.log').read_text(errors='replace')\n  if proc.returncode:raise RuntimeError('执行失败: '+text[-2500:])\n  shapes={n:{'rows':int(a.replace('_','').replace(',','')),'columns':int(b.replace('_',''))} for n,a,b in re.findall(r'result ([^:\\n]+):\\s*shape: \\(([\\d_,]+), ([\\d_]+)\\)',text)}\n  assert set(shapes)==set(rec['expected']),(list(shapes),rec['expected'])\n  assert {f.stem for f in out.glob('*.parquet')}==set(rec['expected'])\n  for name,shape in shapes.items():\n   f=out/(name+'.parquet');size=f.stat().st_size\n   with f.open('rb') as h:\n    assert h.read(4)==b'PAR1';h.seek(-4,2);assert h.read(4)==b'PAR1'\n   shape['bytes']=size\n  primary=next((name for name in ['voltage','bus_phase','bus_voltage','fault','s0_bus_phase'] if name in shapes),None)\n  assert primary and shapes[primary]['rows']>0,(primary,shapes)\n  rec['outputs']=shapes\n  if 'island_status' in shapes:\n   audit=subprocess.run([str(CLI),'--audit-dss-results',str(out)],env=ENV,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120)\n   (d/'audit.log').write_text(audit.stdout);rec['audit_exit_code']=audit.returncode\n   if audit.returncode:raise RuntimeError('结果审计失败: '+audit.stdout[-2500:])\n   rec['audit']=json.loads(audit.stdout)\n  rec['passed']=True\n except Exception as ex:\n  rec['error']=str(ex)\n rec['elapsed_s']=round(time.monotonic()-start,3);(d/'record.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2)+'\\n');return rec\nstart=time.monotonic();records=[];items=list(enumerate(sorted(ROOT.rglob('manifest.json')),1))\nassert len(items)==222\nprint('开始执行222个已发布bundle；CLI子进程PATH为空；并发2',flush=True)\nwith concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:\n for rec in pool.map(one,items):\n  records.append(rec);print(f\"[{len(records)}/222] {'PASS' if rec['passed'] else 'FAIL'} {rec['bundle']} ({rec['elapsed_s']}s)\",flush=True)\n  if not rec['passed']:print(rec.get('error',''),flush=True)\n  summary={'count':len(records),'passed':sum(x['passed'] for x in records),'failed':sum(not x['passed'] for x in records),'elapsed_s':round(time.monotonic()-start,3),'binary_sha256':hashlib.sha256(CLI.read_bytes()).hexdigest(),'records':records}\n  (W/'published-runtime-final-summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\\n')\nprint('完成',summary['passed'],'通过',summary['failed'],'失败',summary['elapsed_s'],'秒',flush=True)\nraise SystemExit(bool(summary['failed']))\n"
   }
 }
