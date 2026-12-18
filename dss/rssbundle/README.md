@@ -18,25 +18,37 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 221 | 按各自引擎历史验收后发布；当前数值重验例外见下；最新加入 Ckt7 zone_2/zone_3 独立 Snapshot |
+| 已转换并发布 bundle | 222 | 按各自引擎历史验收后发布；当前数值重验例外见下；最新加入 NEVMASTER 全导体独立 Snapshot |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-221 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+222 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
 `TENSOREVAL.DSS.EXECUTION.RESULT_UNAVAILABLE` 失败关闭，不会切换求解器或伪造输出。
 
-单 study `.rssbundle` 使用 schema v2，NEV
+单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 221 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=221, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 222 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=222, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 221 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 222 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-18 新增原样 `IEEETestCases/NEVTestCase/NEVMASTER.DSS` 的独立 Snapshot，明确冻结
+Newton/exact。全部 378 个节点、1076 个线路/电抗器端口、68 个变压器端口、6 个电源端口和
+24 个电容端口通过固定 `1e-3`；默认电压表有 192 个普通相节点，其余导体通过详细端口表核对。
+PSA 摘要统计全部物理支路；OpenDSS `Circuit.Losses` 不计这 94 个并联接地电抗器，因此用
+原生 Line+Transformer+Reactor 同范围求和对标，并另核对原生 Circuit.Losses 的统计关系。
+原位、改名搬移、受管及 40 表离线受管的电压输出逐字节一致，运行只依赖 `tensoreval`。
+负荷 `xfkVA=0` 的通用导入语义及跨命令属性结算已修复，无案例专用生产分支。ckt24 zone_2
+仍未通过近零线路功率门槛；完整 ckt24/ckt5 的曲线、监测及计量语义未闭合，均未发布。
+当前 222 个已发布、56 个未支持独立入口、570 个模型或片段。全导体对标及本轮边界记录在
+既有[机器证据](partial_phase_source_snapshot_publication_evidence.json)的 `full_conductor_snapshots`
+及 `load_allocation_followup`。该包不代表既有 Normal 全导体详细输出问题已解决。
 
 2026-12-18 本轮三个候选中，新增 Ckt7 `Torn_Circuit/zone_2`、`zone_3` 两个原始声明模型。
 分别覆盖 1178/518 个节点、2090/930 个线路端口和 452/180 个变压器物理端口，源 V/I/PQ、

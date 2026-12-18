@@ -1,0 +1,102 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/IEEETestCases/NEVTestCase/NEVMASTER.DSS",
+    "root": "dss",
+    "tree_sha256": "b4fe6aa755190d02a78f5ff3c42788b56ee6d5f592dd0996e1e857545a04cdf6"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_snapshot_execution",
+    "projector": "project_dss_snapshot_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/IEEETestCases/NEVTestCase/Capacitors.DSS",
+      "role": "dss-source",
+      "sha256": "8162bcce948417f39539c6597840ed5fe1d0ba0bcb5f41e259511f8093b84c90"
+    },
+    {
+      "path": "dss/IEEETestCases/NEVTestCase/Grounds.DSS",
+      "role": "dss-source",
+      "sha256": "806a2129dd0e700f745b5439392afd2f1fc20dd14f8afdeb8faf9374335ad124"
+    },
+    {
+      "path": "dss/IEEETestCases/NEVTestCase/LineCodes.DSS",
+      "role": "dss-source",
+      "sha256": "5da7c397f22ca92d27fede2572cb8023744807093ee061bb769822224f39b269"
+    },
+    {
+      "path": "dss/IEEETestCases/NEVTestCase/LineGeometry.DSS",
+      "role": "dss-source",
+      "sha256": "fe40fe3282666f5437ea05bb46156e5c89e53d0c579ef9a0cb407a8f767fbf37"
+    },
+    {
+      "path": "dss/IEEETestCases/NEVTestCase/Lines.DSS",
+      "role": "dss-source",
+      "sha256": "7f7b574a1b775e313b41054b8a88a0cc066c5988e544ec51745f84d4af0d2abe"
+    },
+    {
+      "path": "dss/IEEETestCases/NEVTestCase/Loads.DSS",
+      "role": "dss-source",
+      "sha256": "60a6fedb1fe1978e1655c2f61cfd2f217d096ea63d1e5c3ef4ce7f5680dff90e"
+    },
+    {
+      "path": "dss/IEEETestCases/NEVTestCase/NEVMASTER.DSS",
+      "role": "dss-entry",
+      "sha256": "8bb3f588e4e133772ff7f19f10a5e1f96b7eea12abff2245710ce7d677d20355"
+    },
+    {
+      "path": "dss/IEEETestCases/NEVTestCase/Spectra.DSS",
+      "role": "dss-source",
+      "sha256": "b96e9a56a8ba991c28335928bee4a75c64f32004b70c8636b87a5c6658045569"
+    },
+    {
+      "path": "dss/IEEETestCases/NEVTestCase/Substation.DSS",
+      "role": "dss-source",
+      "sha256": "d9afce8472379d00456d11a5b9cf79f54446a20dbcc1256d6f815d881511f411"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "d7ec0c41f7abe6f010f9e1779ac0c6d08c902099afd2840a61ec7fc23733d6ba"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+      "schema_sha256": "a53b7b8da9e3b691f36e354282e95b268ef55d46aa8e089412982035fe73c850"
+    }
+  ]
+}
