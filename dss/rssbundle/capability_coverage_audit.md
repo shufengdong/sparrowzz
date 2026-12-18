@@ -1205,3 +1205,11 @@ Celso路径／调用方研究及PV debugtrace小修候选已经执行验证，�
 IEEE13 zone_2 与 IEEE123 zone_3 两个原样模型完成全节点、线路端口和源功率/损耗门禁及四十表离线受管搬移验证，
 以显式调用方 Snapshot 发布。当前为 218 个已发布、56 个未支持独立入口、574 个模型或片段；
 不将独立分区 Snapshot 计为并行 A-Diakoptics 支持。证据见 `partial_phase_source_snapshot_publication_evidence.json`。
+
+2026-12-18 后续：Ckt5 zone_2 原样声明模型通过独立 Snapshot 全端口门禁，冻结公共 Normal/exact，
+无新增生产模型或案例分支。原位、搬移与四十表离线受管一致；当前 219 个已发布、56 个未支持独立入口、573 个模型或片段。
+完整数值与来源证据继续保存在 `partial_phase_source_snapshot_publication_evidence.json` 的 `epri-ckt5-zone2` 条目。
+
+2026-12-18 本轮 Ckt7 zone_2/zone_3 通过独立 Snapshot 全端口门禁并发布，公共开关线路π模型及
+单位/相数属性顺序已修复，无案例名分支。当前 221 个发布入口；TnD zone_2 及既有 Ckt5 的
+近零线路功率重验未通过固定门槛，当前结论与历史证据分别记录在既有机器证据 `publication_batch`。

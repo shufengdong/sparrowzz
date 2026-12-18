@@ -18,25 +18,45 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 218 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入两个分区 Snapshot 模型 |
+| 已转换并发布 bundle | 221 | 按各自引擎历史验收后发布；当前数值重验例外见下；最新加入 Ckt7 zone_2/zone_3 独立 Snapshot |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-218 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+221 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
-求解器固定在 `inputs/para.parquet` 的 `solver=radial|newton`，调用方只有显式提供新的 `para`
-才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
+求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
+辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
 `TENSOREVAL.DSS.EXECUTION.RESULT_UNAVAILABLE` 失败关闭，不会切换求解器或伪造输出。
 
 单 study `.rssbundle` 使用 schema v2，NEV
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 218 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=218, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 221 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=221, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 218 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 221 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-18 本轮三个候选中，新增 Ckt7 `Torn_Circuit/zone_2`、`zone_3` 两个原始声明模型。
+分别覆盖 1178/518 个节点、2090/930 个线路端口和 452/180 个变压器物理端口，源 V/I/PQ、
+总功率、损耗及全部电容终态通过固定 `1e-3`。冻结公共 Normal/current_injection/exact；原位、
+改名搬移、受管及四十表离线受管输出逐字节一致，运行仅需 `tensoreval`。
+TnD Transmission zone_2 剩余约 0.038 VA 的近零线路功率比较未过门槛，未发布，未修改源文件或放宽阈值。
+最终 2711 个 PSA、162 个 CLI 测试及 221 个包实际运行全部通过，公开 DataFrame 投影禁用数为 0。
+单相调压器与旁路线的通用归并已补齐，两个旧 J1 包继续输出 4259 行；全目录运行子进程使用空 PATH。
+当前为 221 个已发布、56 个未支持独立入口、571 个模型或片段。本轮源字节、执行哈希与未通过项
+记录在既有[机器证据](partial_phase_source_snapshot_publication_evidence.json)的 `publication_batch`。
+
+2026-12-18 继续新增未修改的 `Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/master.dss`，
+显式选择独立 Snapshot，冻结已有 Normal 算法和 `line_model=exact`。manifest 的 `solver=normal`
+对应参数表的通用内核路由 `solver=newton` 与实际迭代算法 `algorithm=current_injection`。
+全部 2332 节点、3830 线路端口、414 台变压器的 1656 个物理端口及源 V/I/PQ、总功率、损耗和
+三组电容关闭终态均通过固定 `1e-3` 门禁。原位、改名搬移、受管和全部 DSS 不可见时的 40 表离线
+受管输出逐字节一致，运行只依赖 `tensoreval`。未修改生产求解逻辑，也不代表并行 A-Diakoptics。
+详见既有[机器证据](partial_phase_source_snapshot_publication_evidence.json)中 `epri-ckt5-zone2`。
+以上为原引擎的历史验收。通用开关线路修复后，Ckt5 本轮重验的四个近零功率比较未过
+固定门槛，节点电压、电流、源功率与损耗仍通过；当前引擎不能沿用历史全端口通过结论。
 
 2026-12-18 新增 `Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss` 与
 `Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss`。两个原始声明模型均由调用方
