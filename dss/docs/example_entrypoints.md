@@ -6,7 +6,7 @@
 python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 ```
 
-工具不构建、不执行仿真。216 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。56 个未支持入口和 576 个片段仅分类，不自动运行或修复。
+工具不构建、不执行仿真。218 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。56 个未支持入口和 574 个片段仅分类，不自动运行或修复。
 
 ## 如何判断“独立运行”
 
@@ -18,11 +18,11 @@ python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 
 | 分类 | 数量 | 证据 |
 |---|---:|---|
-| 已发布 bundle | 216 | [既有转换报告](../rssbundle/conversion_report.csv) |
+| 已发布 bundle | 218 | [既有转换报告](../rssbundle/conversion_report.csv) |
 | 尚未支持独立入口 | 56 | [既有转换报告](../rssbundle/conversion_report.csv) |
-| 非独立模型片段 | 576 | [既有转换报告](../rssbundle/conversion_report.csv) |
+| 非独立模型片段 | 574 | [既有转换报告](../rssbundle/conversion_report.csv) |
 
-独立入口分母为 272。全部原始诊断/路径分类保存在 JSON，最新发布依据见 [rssbundle/README.md](../rssbundle/README.md)。
+独立入口分母为 274。全部原始诊断/路径分类保存在 JSON，最新发布依据见 [rssbundle/README.md](../rssbundle/README.md)。
 
 既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。
 

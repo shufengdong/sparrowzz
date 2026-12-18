@@ -1,6 +1,6 @@
 {
   "schema": "dss.example-entrypoints/1",
-  "scope": "目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的216 bundle",
+  "scope": "目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的218 bundle",
   "evidence_levels": {
     "static": "本轮检查入口/显式依赖或声明的哈希；不证明数值",
     "previous_numeric": "已读取的前次实际完整验收；不能冒充本轮当前源码重跑",
@@ -12,11 +12,11 @@
     "source": "sparrowzz/dss/rssbundle/conversion_report.csv",
     "publication_evidence": "sparrowzz/dss/rssbundle/README.md",
     "counts": {
-      "converted": 216,
+      "converted": 218,
       "unsupported": 56,
-      "not_standalone_entry": 576
+      "not_standalone_entry": 574
     },
-    "standalone_count": 272,
+    "standalone_count": 274,
     "numerical_boundary": "既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。",
     "entries": {
       "converted": [
@@ -91,6 +91,24 @@
           "diagnostic_count": "0",
           "source_root": "EPRITestCircuits/epri_dpv/M1",
           "reason": "Two-epoch Snapshot/Newton conversion, Exact OpenDSS final-state comparison, relocation, and bundle self-execution passed"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原始分区模型由调用方显式Snapshot；Newton/exact；全部节点、线路端口和源V/I/PQ及损耗通过固定1e-3门禁；原位、搬移和40表离线受管输出字节一致；不代表并行A-Diakoptics"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原始分区模型由调用方显式Snapshot；Newton/exact；全部节点、线路端口和源V/I/PQ及损耗通过固定1e-3门禁；原位、搬移和40表离线受管输出字节一致；不代表并行A-Diakoptics"
         },
         {
           "source_path": "Examples/AutoTrans/Auto1bus.dss",
@@ -4929,15 +4947,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/Spectrum.DSS",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -5182,15 +5191,6 @@
         },
         {
           "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/LoadShape.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",

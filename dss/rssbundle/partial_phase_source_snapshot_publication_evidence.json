@@ -1,0 +1,3929 @@
+{
+  "schema": "dss.partial-phase-source.snapshot-publication/1",
+  "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+  "engine_base_commit": "7fbd8568e2c57f4de08900fcf0f0bea39432ce07",
+  "working_tree_dirty": true,
+  "scope": "两个原始分区声明模型，由调用方显式请求独立Snapshot；边界电源维持源文件冻结值，不代表A-Diakoptics并行迭代或主配协同。",
+  "fix_scope": "仅GeneralNetwork潮流的单端接地有限源Norton端口映射；原有完整母线归一化继续供Bus2仿射、动态、全导体及辐射状路径使用。",
+  "source_files_unchanged": true,
+  "archive_sha256": "d14f16aacf2fd47ae9b00b6ca0312e4634abb5b576db2a9a8944f124537e4d23",
+  "binary_sha256": "ff5bef0dcfe87569f3be0c35424dc7d6f4163c6706441d696da9116f14925aed",
+  "no_default_features": true,
+  "features": [
+    "tensoreval-cli",
+    "with_tsa",
+    "with_dsa",
+    "aoe-strategy",
+    "suitesparse-static"
+  ],
+  "production_source_sha256": {
+    "psa/src/dsa/devices/source.rs": "977d48d39aea3a75073798c1f36ff95915f2e6fe04e7db4141bdc3bd90445bce",
+    "psa/src/dsa/model/numeric_blocks.rs": "1c5fc494951b2d69e55cd1e0c8d0f0ecfea4b9c39194d7021c74f84bfbb909a3",
+    "mems/src/bin/dss2rss.rs": "559d3fecf0890e8a4fc516bf92c19edcf88b841e806d6cd5c230d412a022e348",
+    "mems/src/bin/dss2rss/compiler.rs": "89586b911c096969a82608f32e5d501c541fafb8b93e91d1f51ca76a6cec5d65"
+  },
+  "runtime_dependencies": [
+    "tensoreval"
+  ],
+  "offline_reference_dependencies": [
+    "OpenDSSDirect.py 0.9.4",
+    "DSS C-API 0.14.5",
+    "Python"
+  ],
+  "acceptance": {
+    "normalized_tolerance": 0.001,
+    "reference_node_pairing": "AllNodeNames 与 AllBusVolts；不能把AllNodeNames与YNodeVArray按索引混用",
+    "line_orientation": "PSA to端电流和功率流出支路；OpenDSS所有端口流入元件，比较时仅第二端I/PQ变号",
+    "source_ground_return": "第二端接地，V/PQ为零，电流为第一端相反数，逐项对标原生两个端口",
+    "default_output": "单Snapshot末态bus_phase，分别19/52行",
+    "controlled_devices": 0,
+    "capacitors": "原生固定电容参与电气门禁；没有投切控制或动态能力声明"
+  },
+  "native_generator": "from pathlib import Path\nimport os,json,sys,opendssdirect as odd\nW=Path('/tmp/psa-next-bundle-20261218');work=W/(sys.argv[2]+'-native');work.mkdir(exist_ok=True);os.chdir(work)\nsource=Path(sys.argv[1])\nd=odd.NewContext();d.Basic.AllowEditor(False);d.Basic.AllowForms(False);d.Basic.AllowChangeDir(False);d.Basic.DataPath(str(work))\nd.Text.Command(f'compile [{source}]');d.Text.Command('solve');assert d.Solution.Converged()\nresult={'node_names':d.Circuit.AllNodeNames(),'node_voltage':d.Circuit.AllBusVolts(),'losses':d.Circuit.Losses(),'total_power':d.Circuit.TotalPower(),'elements':{},'tap':{},'versions':{'direct':odd.__version__,'api':d.Basic.Version()},'iterations':d.Solution.Iterations(),'control_iterations':d.Solution.ControlIterations()}\nfor name in d.Circuit.AllElementNames():\n d.Circuit.SetActiveElement(name)\n result['elements'][name.lower()]={'bus_names':d.CktElement.BusNames(),'node_order':d.CktElement.NodeOrder(),'n_conductors':d.CktElement.NumConductors(),'n_terminals':d.CktElement.NumTerminals(),'V':d.CktElement.Voltages(),'I':d.CktElement.Currents(),'PQ_kva':d.CktElement.Powers(),'losses':d.CktElement.Losses()}\nfor name in d.Transformers.AllNames():\n d.Transformers.Name(name);taps=[]\n for winding in range(1,d.Transformers.NumWindings()+1):d.Transformers.Wdg(winding);taps.append(d.Transformers.Tap())\n result['tap'][name.lower()]=taps\n(work/'reference.json').write_text(json.dumps(result,indent=2)+'\\n');print('native',len(result['node_names']),'节点',len(result['elements']),'器件','iterations',result['iterations'])\n",
+  "comparison_script": "from pathlib import Path\nimport csv,json,math\nW=Path('/tmp/psa-next-bundle-20261218');reports=[]\nfor label in ['ieee13-zone2','ieee123-zone3']:\n n=json.loads((W/(label+'-native/reference.json')).read_text());maxima={};counts={}\n def check(category,actual,expected):\n  error=abs(actual-expected)/max(abs(expected),1);assert math.isfinite(error) and error<=1e-3,(label,category,actual,expected,error)\n  maxima[category]=max(maxima.get(category,0),error);counts[category]=counts.get(category,0)+1\n def rows(table):return list(csv.DictReader((W/(label+'-fixed-'+table+'-readback/recorded_copy.csv')).open()))\n def z(row,re,im):return complex(float(row[re]),float(row[im]))\n voltage={name:complex(*n['node_voltage'][2*i:2*i+2]) for i,name in enumerate(n['node_names'])};seen=set()\n for row in rows('voltage'):\n  key=row['bus'].lower()+'.'+row['phase'];assert key not in seen;seen.add(key);check('node_voltage',z(row,'v_re','v_im'),voltage[key])\n assert seen==set(voltage)\n expected_ports=set();actual_ports=set()\n for name,item in n['elements'].items():\n  if not name.startswith('line.'):continue\n  for terminal in range(item['n_terminals']):\n   for conductor in range(item['n_conductors']):\n    index=terminal*item['n_conductors']+conductor;node=item['node_order'][index];assert node>0\n    expected_ports.add((name,terminal,node))\n for row in rows('branch'):\n  name='line.'+row['element'].lower();item=n['elements'][name]\n  for terminal,side in [(0,'from'),(1,'to')]:\n   node=int(row['phase_'+side]);start=terminal*item['n_conductors'];offset=item['node_order'][start:start+item['n_conductors']].index(node);index=start+offset\n   key=(name,terminal,node);assert key not in actual_ports;actual_ports.add(key)\n   check('line_voltage',z(row,'v_'+side+'_re','v_'+side+'_im'),complex(*item['V'][2*index:2*index+2]))\n   check('line_current',z(row,'i_'+side+'_re','i_'+side+'_im'),(1 if terminal==0 else -1)*complex(*item['I'][2*index:2*index+2]))\n   check('line_power',z(row,'p_'+side,'q_'+side),(1 if terminal==0 else -1)*1000*complex(*item['PQ_kva'][2*index:2*index+2]))\n assert actual_ports==expected_ports,(label,'line coverage',len(actual_ports),len(expected_ports))\n seen_sources=set();source_total=0j\n for row in rows('sources'):\n  name='vsource.'+row['source'].lower();item=n['elements'][name];assert name not in seen_sources;seen_sources.add(name)\n  assert item['n_conductors']==1 and item['n_terminals']==2 and item['node_order'][1]==0\n  av=z(row,'v_re','v_im');ai=z(row,'i_re','i_im');ap=z(row,'p','q');source_total+=ap\n  check('source_voltage',av,complex(*item['V'][:2]));check('source_current',ai,complex(*item['I'][:2]));check('source_power',ap,1000*complex(*item['PQ_kva'][:2]))\n  check('source_return_voltage',0j,complex(*item['V'][2:4]));check('source_return_current',-ai,complex(*item['I'][2:4]));check('source_return_power',0j,1000*complex(*item['PQ_kva'][2:4]))\n assert seen_sources=={name for name in n['elements'] if name.startswith('vsource.')}\n check('total_source_power',source_total,1000*complex(*n['total_power']))\n summary=rows('summary');assert len(summary)==1 and summary[0]['converged']=='true' and summary[0]['method']=='newton'\n check('total_loss',z(summary[0],'p_loss','q_loss'),complex(*n['losses']))\n report={'label':label,'threshold':1e-3,'line_model':'exact','solver':'newton','counts':counts,'max_normalized_errors':maxima};reports.append(report);print(label,counts,maxima)\n(W/'fixed-parity.json').write_text(json.dumps(reports,ensure_ascii=False,indent=2)+'\\n')\n",
+  "builds": [
+    {
+      "label": "ieee13-zone2",
+      "source": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--force",
+        "--dss-to-rss",
+        "--mode",
+        "bundle",
+        "--study",
+        "snapshot",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-next-bundle-20261218/Distrib",
+        "--locked-source-revision",
+        "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+        "--output",
+        "/tmp/psa-next-bundle-20261218/ieee13-zone2.rssbundle",
+        "/tmp/psa-next-bundle-20261218/Distrib/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss"
+      ],
+      "exit_code": 0
+    },
+    {
+      "label": "ieee123-zone3",
+      "source": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--force",
+        "--dss-to-rss",
+        "--mode",
+        "bundle",
+        "--study",
+        "snapshot",
+        "--solver",
+        "newton-raphson",
+        "--source-root",
+        "/tmp/psa-next-bundle-20261218/Distrib",
+        "--locked-source-revision",
+        "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+        "--output",
+        "/tmp/psa-next-bundle-20261218/ieee123-zone3.rssbundle",
+        "/tmp/psa-next-bundle-20261218/Distrib/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "executions": [
+    {
+      "label": "ieee13-zone2-original",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-original",
+        "/tmp/psa-next-bundle-20261218/ieee13-zone2.rssbundle"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.013776865089312196,
+      "log_sha256": "a875861c380d4629c3b7e7a19b93bb9daec479eddb00e4520a0529d8456e3b17"
+    },
+    {
+      "label": "ieee13-zone2-project",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-project.rss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.039355314103886485,
+      "log_sha256": "3fc76da6332d0797ef1bd4a976c34e8569c39c58384fcc4e17c5fef8f88bbfa5"
+    },
+    {
+      "label": "ieee13-zone2-managed",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--input",
+        "bus=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/bus.parquet",
+        "--input",
+        "line=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/line.parquet",
+        "--input",
+        "linecode=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/linecode.parquet",
+        "--input",
+        "load=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/load.parquet",
+        "--input",
+        "transformer=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/transformer.parquet",
+        "--input",
+        "voltage_source=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/voltage_source.parquet",
+        "--input",
+        "motor=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/motor.parquet",
+        "--input",
+        "transformer_winding=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/transformer_winding.parquet",
+        "--input",
+        "transformer_impedance=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/transformer_impedance.parquet",
+        "--input",
+        "current_source=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/current_source.parquet",
+        "--input",
+        "generator=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/generator.parquet",
+        "--input",
+        "ibr=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/ibr.parquet",
+        "--input",
+        "switch=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/switch.parquet",
+        "--input",
+        "shunt=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/shunt.parquet",
+        "--input",
+        "capacitor=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/capacitor.parquet",
+        "--input",
+        "reactor=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/reactor.parquet",
+        "--input",
+        "spectrum=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/spectrum.parquet",
+        "--input",
+        "control_profile=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/control_profile.parquet",
+        "--input",
+        "xy_curve=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/xy_curve.parquet",
+        "--input",
+        "storage=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/storage.parquet",
+        "--input",
+        "solution=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/solution.parquet",
+        "--input",
+        "load_shape=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/load_shape.parquet",
+        "--input",
+        "shape_assignment=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/shape_assignment.parquet",
+        "--input",
+        "storage_controller=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/storage_controller.parquet",
+        "--input",
+        "switch_control=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/switch_control.parquet",
+        "--input",
+        "tcc_curve=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/tcc_curve.parquet",
+        "--input",
+        "fuse=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/fuse.parquet",
+        "--input",
+        "recloser=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/recloser.parquet",
+        "--input",
+        "relay=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/relay.parquet",
+        "--input",
+        "monitor_input=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/monitor_input.parquet",
+        "--input",
+        "energy_meter_input=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/energy_meter_input.parquet",
+        "--input",
+        "fault=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/fault.parquet",
+        "--input",
+        "execution_epoch=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_epoch.parquet",
+        "--input",
+        "execution_setting=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_setting.parquet",
+        "--input",
+        "execution_mutation=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_mutation.parquet",
+        "--input",
+        "post_solve_action=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/post_solve_action.parquet",
+        "--input",
+        "execution_reference=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_reference.parquet",
+        "--input",
+        "execution_event=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_event.parquet",
+        "--input",
+        "projection_diagnostic=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/projection_diagnostic.parquet",
+        "--input",
+        "para=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/para.parquet",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-managed",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-managed.rss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.037189844995737076,
+      "log_sha256": "26f13972b77d09da91cc0703d68c7d5c4d19443c6385c5f0c530813c9cf3be7c"
+    },
+    {
+      "label": "ieee13-zone2-moved",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-moved",
+        "/tmp/psa-next-bundle-20261218/publication-final/renamed-ieee13-zone2.rssbundle"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.03578348597511649,
+      "log_sha256": "a875861c380d4629c3b7e7a19b93bb9daec479eddb00e4520a0529d8456e3b17"
+    },
+    {
+      "label": "ieee13-zone2-offline-managed",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--input",
+        "bus=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/bus.parquet",
+        "--input",
+        "line=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/line.parquet",
+        "--input",
+        "linecode=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/linecode.parquet",
+        "--input",
+        "load=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/load.parquet",
+        "--input",
+        "transformer=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/transformer.parquet",
+        "--input",
+        "voltage_source=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/voltage_source.parquet",
+        "--input",
+        "motor=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/motor.parquet",
+        "--input",
+        "transformer_winding=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/transformer_winding.parquet",
+        "--input",
+        "transformer_impedance=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/transformer_impedance.parquet",
+        "--input",
+        "current_source=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/current_source.parquet",
+        "--input",
+        "generator=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/generator.parquet",
+        "--input",
+        "ibr=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/ibr.parquet",
+        "--input",
+        "switch=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/switch.parquet",
+        "--input",
+        "shunt=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/shunt.parquet",
+        "--input",
+        "capacitor=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/capacitor.parquet",
+        "--input",
+        "reactor=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/reactor.parquet",
+        "--input",
+        "spectrum=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/spectrum.parquet",
+        "--input",
+        "control_profile=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/control_profile.parquet",
+        "--input",
+        "xy_curve=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/xy_curve.parquet",
+        "--input",
+        "storage=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/storage.parquet",
+        "--input",
+        "solution=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/solution.parquet",
+        "--input",
+        "load_shape=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/load_shape.parquet",
+        "--input",
+        "shape_assignment=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/shape_assignment.parquet",
+        "--input",
+        "storage_controller=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/storage_controller.parquet",
+        "--input",
+        "switch_control=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/switch_control.parquet",
+        "--input",
+        "tcc_curve=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/tcc_curve.parquet",
+        "--input",
+        "fuse=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/fuse.parquet",
+        "--input",
+        "recloser=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/recloser.parquet",
+        "--input",
+        "relay=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/relay.parquet",
+        "--input",
+        "monitor_input=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/monitor_input.parquet",
+        "--input",
+        "energy_meter_input=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/energy_meter_input.parquet",
+        "--input",
+        "fault=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/fault.parquet",
+        "--input",
+        "execution_epoch=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_epoch.parquet",
+        "--input",
+        "execution_setting=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_setting.parquet",
+        "--input",
+        "execution_mutation=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_mutation.parquet",
+        "--input",
+        "post_solve_action=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/post_solve_action.parquet",
+        "--input",
+        "execution_reference=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_reference.parquet",
+        "--input",
+        "execution_event=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/execution_event.parquet",
+        "--input",
+        "projection_diagnostic=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/projection_diagnostic.parquet",
+        "--input",
+        "para=/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-frames/para.parquet",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-offline-managed",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee13-zone2-managed.rss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.04231876297853887,
+      "log_sha256": "26f13972b77d09da91cc0703d68c7d5c4d19443c6385c5f0c530813c9cf3be7c"
+    },
+    {
+      "label": "ieee123-zone3-original",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-original",
+        "/tmp/psa-next-bundle-20261218/ieee123-zone3.rssbundle"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.016663928981870413,
+      "log_sha256": "2f7303329e48a201c047108b8d62fdea5821b4485cd03a9e027b697e5578ca33"
+    },
+    {
+      "label": "ieee123-zone3-project",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-project.rss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.020867712795734406,
+      "log_sha256": "3da720375cee2ebbd3b113a33ae0b7fcfce3e6541d72608aa2306a04b3f4e6c4"
+    },
+    {
+      "label": "ieee123-zone3-managed",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--input",
+        "bus=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/bus.parquet",
+        "--input",
+        "line=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/line.parquet",
+        "--input",
+        "linecode=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/linecode.parquet",
+        "--input",
+        "load=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/load.parquet",
+        "--input",
+        "transformer=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/transformer.parquet",
+        "--input",
+        "voltage_source=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/voltage_source.parquet",
+        "--input",
+        "motor=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/motor.parquet",
+        "--input",
+        "transformer_winding=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/transformer_winding.parquet",
+        "--input",
+        "transformer_impedance=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/transformer_impedance.parquet",
+        "--input",
+        "current_source=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/current_source.parquet",
+        "--input",
+        "generator=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/generator.parquet",
+        "--input",
+        "ibr=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/ibr.parquet",
+        "--input",
+        "switch=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/switch.parquet",
+        "--input",
+        "shunt=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/shunt.parquet",
+        "--input",
+        "capacitor=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/capacitor.parquet",
+        "--input",
+        "reactor=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/reactor.parquet",
+        "--input",
+        "spectrum=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/spectrum.parquet",
+        "--input",
+        "control_profile=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/control_profile.parquet",
+        "--input",
+        "xy_curve=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/xy_curve.parquet",
+        "--input",
+        "storage=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/storage.parquet",
+        "--input",
+        "solution=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/solution.parquet",
+        "--input",
+        "load_shape=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/load_shape.parquet",
+        "--input",
+        "shape_assignment=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/shape_assignment.parquet",
+        "--input",
+        "storage_controller=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/storage_controller.parquet",
+        "--input",
+        "switch_control=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/switch_control.parquet",
+        "--input",
+        "tcc_curve=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/tcc_curve.parquet",
+        "--input",
+        "fuse=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/fuse.parquet",
+        "--input",
+        "recloser=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/recloser.parquet",
+        "--input",
+        "relay=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/relay.parquet",
+        "--input",
+        "monitor_input=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/monitor_input.parquet",
+        "--input",
+        "energy_meter_input=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/energy_meter_input.parquet",
+        "--input",
+        "fault=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/fault.parquet",
+        "--input",
+        "execution_epoch=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_epoch.parquet",
+        "--input",
+        "execution_setting=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_setting.parquet",
+        "--input",
+        "execution_mutation=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_mutation.parquet",
+        "--input",
+        "post_solve_action=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/post_solve_action.parquet",
+        "--input",
+        "execution_reference=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_reference.parquet",
+        "--input",
+        "execution_event=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_event.parquet",
+        "--input",
+        "projection_diagnostic=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/projection_diagnostic.parquet",
+        "--input",
+        "para=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/para.parquet",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-managed",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-managed.rss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.031308459118008614,
+      "log_sha256": "a9ba7e2b631bf286dee8364cd812ee5fb0f4f8da377c3a0e681d871074212cab"
+    },
+    {
+      "label": "ieee123-zone3-moved",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-moved",
+        "/tmp/psa-next-bundle-20261218/publication-final/renamed-ieee123-zone3.rssbundle"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.025604578899219632,
+      "log_sha256": "2f7303329e48a201c047108b8d62fdea5821b4485cd03a9e027b697e5578ca33"
+    },
+    {
+      "label": "ieee123-zone3-offline-managed",
+      "command": [
+        "/tmp/psa-next-bundle-20261218/tensoreval-final",
+        "--df",
+        "--input",
+        "bus=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/bus.parquet",
+        "--input",
+        "line=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/line.parquet",
+        "--input",
+        "linecode=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/linecode.parquet",
+        "--input",
+        "load=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/load.parquet",
+        "--input",
+        "transformer=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/transformer.parquet",
+        "--input",
+        "voltage_source=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/voltage_source.parquet",
+        "--input",
+        "motor=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/motor.parquet",
+        "--input",
+        "transformer_winding=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/transformer_winding.parquet",
+        "--input",
+        "transformer_impedance=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/transformer_impedance.parquet",
+        "--input",
+        "current_source=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/current_source.parquet",
+        "--input",
+        "generator=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/generator.parquet",
+        "--input",
+        "ibr=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/ibr.parquet",
+        "--input",
+        "switch=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/switch.parquet",
+        "--input",
+        "shunt=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/shunt.parquet",
+        "--input",
+        "capacitor=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/capacitor.parquet",
+        "--input",
+        "reactor=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/reactor.parquet",
+        "--input",
+        "spectrum=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/spectrum.parquet",
+        "--input",
+        "control_profile=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/control_profile.parquet",
+        "--input",
+        "xy_curve=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/xy_curve.parquet",
+        "--input",
+        "storage=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/storage.parquet",
+        "--input",
+        "solution=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/solution.parquet",
+        "--input",
+        "load_shape=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/load_shape.parquet",
+        "--input",
+        "shape_assignment=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/shape_assignment.parquet",
+        "--input",
+        "storage_controller=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/storage_controller.parquet",
+        "--input",
+        "switch_control=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/switch_control.parquet",
+        "--input",
+        "tcc_curve=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/tcc_curve.parquet",
+        "--input",
+        "fuse=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/fuse.parquet",
+        "--input",
+        "recloser=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/recloser.parquet",
+        "--input",
+        "relay=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/relay.parquet",
+        "--input",
+        "monitor_input=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/monitor_input.parquet",
+        "--input",
+        "energy_meter_input=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/energy_meter_input.parquet",
+        "--input",
+        "fault=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/fault.parquet",
+        "--input",
+        "execution_epoch=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_epoch.parquet",
+        "--input",
+        "execution_setting=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_setting.parquet",
+        "--input",
+        "execution_mutation=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_mutation.parquet",
+        "--input",
+        "post_solve_action=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/post_solve_action.parquet",
+        "--input",
+        "execution_reference=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_reference.parquet",
+        "--input",
+        "execution_event=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/execution_event.parquet",
+        "--input",
+        "projection_diagnostic=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/projection_diagnostic.parquet",
+        "--input",
+        "para=/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-frames/para.parquet",
+        "--output-format",
+        "parquet",
+        "--result-dir",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-offline-managed",
+        "/tmp/psa-next-bundle-20261218/publication-final/ieee123-zone3-managed.rss"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.03813234809786081,
+      "log_sha256": "a9ba7e2b631bf286dee8364cd812ee5fb0f4f8da377c3a0e681d871074212cab"
+    }
+  ],
+  "cases": [
+    {
+      "label": "ieee13-zone2",
+      "source_entry": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss",
+      "bundle": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.rssbundle",
+      "manifest_sha256": "ed96a1eebc69ef6559d8e0366b948471d06e5879509db556637b969fa7d8c4c2",
+      "source_tree_sha256": "09764191d12079af94314f0086a82537f0a859c7daaf86aa0cfc264d6865773f",
+      "files_sha256": {
+        "manifest.json": "ed96a1eebc69ef6559d8e0366b948471d06e5879509db556637b969fa7d8c4c2",
+        "managed.rss": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829",
+        "main.rss": "542d12b80bf527be70c6ca542c4aed1496d4fd47c1605e628dba0a5cf3aca138",
+        "inputs/para.parquet": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/Capacitors.dss": "73c4d6e8abe4a025bd0c035e883b2fa39e7649aa0eef557e1531bbdf3fc776fa",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/Loads.dss": "074dcdeea0f20a14c274bcd1b31f33c6b4388ee2a7915d3f9d17d5a879eb029f",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/Branches.dss": "4ced6aa1bf500a0b0cbdaf1d5fcb75f8ac5ccb03dd94d5e253cd544a35a42e54",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/Spectrum.DSS": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/TCC_Curve.DSS": "024272ff7719449655d6b87326c498f51bcc07a9565fcddc894cb3435c9c9fa3",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/GrowthShape.DSS": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/LoadShape.DSS": "d69e2f2040fe0e080f2afbf7e88df868b376a9ae245a7704cc581b56e8e0770a",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/LineCode.DSS": "247591631fdb3d275c502ec136dc99f45a374d5c6b804c16edc4b5a6794ebb80",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/Vsource.dss": "34e9382a8591e63b663806ca97f6d7672c5fc2b8fcd02a893a881208599be8e2",
+        "dss/Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss": "77b39bd6efa946076f567ed03d018b9a145c995996c95aa9f60fbd12b0c9507c"
+      },
+      "frozen_para": {
+        "solver": "newton",
+        "line_model": "exact",
+        "result": "bus_phase",
+        "algorithm": "newton"
+      },
+      "projected_frozen_inputs_sha256": {
+        "para": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+        "projection_diagnostic": "2f40c56ca3eea1a28b2b24587a1fba2049af1731d7e8761fd31a927b005e70d4",
+        "execution_event": "c6aba452a559f56f235bf5227cc1893574548833bc39055f7866ed5dfdbeae3e",
+        "execution_reference": "a91ab9bc5c4d9967bca4dc1fd25bb85db4e4ecff4619b13323372ba96bacf52f",
+        "post_solve_action": "e3fe127c623f5fabb24f0b494fb2a30b1d1ee3b2b3fa6e88ac3e30018416f788",
+        "execution_mutation": "7b98f8e0cd994207d10517dbbbac0c757b4105719ed2ba72de28e15a48bb5e97",
+        "execution_setting": "a6435283b3e572921f02241685f3ba6ba9c308f7e38d08af818ec9b98b0b2186",
+        "execution_epoch": "d7b23084409ec5079f468fb762871d0021315b38add7b03345e7fb46ac143235",
+        "fault": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "energy_meter_input": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "monitor_input": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "relay": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "recloser": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "fuse": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "tcc_curve": "e80842124e5eb695eb97386493954dc01e5c31de4a08b912cfea7dfd5880b219",
+        "switch_control": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "storage_controller": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "shape_assignment": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "load_shape": "709b400ac2f752cabbd273eb76d5543668c39fec6cb50588ee21e4938fa90777",
+        "solution": "1ff234da893696aca5a204668b9a8f8dea481cc5def4f9c18a72e5846a87ebcb",
+        "storage": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "xy_curve": "22caf562ddf59edcf6be4463d1c0386c8261345d1b63190d10fe3361a56c03f7",
+        "control_profile": "d36c42a32d103683a734032217c9d3e8297b7063fd870bf75109d86df98a7968",
+        "spectrum": "8498c41069caac04ba38b0e113e8e193a6981a1186ba0e6980f79ba4a924bf58",
+        "reactor": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "capacitor": "4e6ef8346e205fa278465a4caba17a6b09031d3c445e27e5fe1ef3913b8e7201",
+        "shunt": "9dd6bf1ec05fb13e5fb9c6ec590191a9bb62cc6c21c5b594e5397da454ee80f3",
+        "switch": "4f026cec7f0ab7a1d1d9ad2693806e5ebf3dadb775991c368550feea06110930",
+        "ibr": "e6a5bc27b0c429ea14a284598a158b850b57e2fa3ffb4f45dc2441fc58485163",
+        "generator": "c3963bc5a5f30a60df8cdcd021489224e9b73d0f1fe2886594c2fcd9c86ff94f",
+        "current_source": "1b909c27012e1370f721382adad7ddbb0957484fe0c317c2c6c57a05daa2bfb2",
+        "transformer_impedance": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "transformer_winding": "ec14afc98289f3715960b3981e48c91483f2c7f2706e9a452fb4c3a60f69fe51",
+        "motor": "01b691adaa57be7756651c669b248deae106b524e59ac537ef96294648f8368a",
+        "voltage_source": "0f46478b0f34bc61af3e2dd794505584dd662c8b59e2331089fbe95c5696116f",
+        "transformer": "b2f92d766e22a668f902df885cf273bea73b681a8eb50c8fb83d43d127d63174",
+        "load": "05e6ba2929e746d582e37fc106f5aa79675f2590fe395670aeaa36a0400830eb",
+        "linecode": "b6ae93f340d5908ad468f5967093f3e13bb87c730a6e6248b9423406312a8a94",
+        "line": "b2d02ffd4e3378b387a0276fcc9b9913d5f2977ca0c41d6374f17f2d469f1023",
+        "bus": "939f4a1d14c3fca1eb0d21c4c55a56d2b43a513d19f10fae034dbf823bf64d9b"
+      },
+      "output_hashes": {
+        "original": "550d7f06e8da858f923e9882805601efe39cccbcd6805753d40bc4427f615e1a",
+        "moved": "550d7f06e8da858f923e9882805601efe39cccbcd6805753d40bc4427f615e1a",
+        "managed": "550d7f06e8da858f923e9882805601efe39cccbcd6805753d40bc4427f615e1a",
+        "offline_managed": "550d7f06e8da858f923e9882805601efe39cccbcd6805753d40bc4427f615e1a",
+        "full_measurement_voltage": "550d7f06e8da858f923e9882805601efe39cccbcd6805753d40bc4427f615e1a"
+      },
+      "parity": {
+        "label": "ieee13-zone2",
+        "threshold": 0.001,
+        "line_model": "exact",
+        "solver": "newton",
+        "counts": {
+          "node_voltage": 19,
+          "line_voltage": 32,
+          "line_current": 32,
+          "line_power": 32,
+          "source_voltage": 3,
+          "source_current": 3,
+          "source_power": 3,
+          "source_return_voltage": 3,
+          "source_return_current": 3,
+          "source_return_power": 3,
+          "total_source_power": 1,
+          "total_loss": 1
+        },
+        "max_normalized_errors": {
+          "node_voltage": 1.1457548154234812e-07,
+          "line_voltage": 1.1457548154234812e-07,
+          "line_current": 1.465117782085593e-05,
+          "line_power": 1.465015180660121e-05,
+          "source_voltage": 1.6016636768091463e-09,
+          "source_current": 6.419106981774943e-06,
+          "source_power": 6.418602927178517e-06,
+          "source_return_voltage": 0,
+          "source_return_current": 6.419106981774943e-06,
+          "source_return_power": 0,
+          "total_source_power": 3.2081803876614253e-06,
+          "total_loss": 1.591489851514433e-05
+        }
+      },
+      "native_reference": {
+        "node_names": [
+          "671.1",
+          "671.2",
+          "671.3",
+          "670.1",
+          "670.2",
+          "670.3",
+          "692.1",
+          "692.2",
+          "692.3",
+          "675.1",
+          "675.2",
+          "675.3",
+          "684.1",
+          "684.3",
+          "652.1",
+          "611.3",
+          "680.1",
+          "680.2",
+          "680.3"
+        ],
+        "node_voltage": [
+          2349.8573038421287,
+          -221.50771007991645,
+          -1338.5450039182888,
+          -2109.6715065310764,
+          -1014.9833879625329,
+          2083.19436352781,
+          2349.8573546520115,
+          -221.50774120165832,
+          -1338.5450452363236,
+          -2109.671555328593,
+          -1014.9833956409682,
+          2083.1944252409826,
+          2349.8572819333976,
+          -221.50770277359132,
+          -1338.5450077566136,
+          -2109.671500856696,
+          -1014.9833821762551,
+          2083.1943464505543,
+          2333.276767735018,
+          -230.1793347773005,
+          -1348.1229320139892,
+          -2110.282583274012,
+          -1013.5459186590199,
+          2078.7277058792524,
+          2345.1686386671354,
+          -222.02688366913804,
+          -1009.1463887262145,
+          2080.6105030130016,
+          2332.209725877079,
+          -217.7343091632875,
+          -1001.7044681436906,
+          2078.830169062479,
+          2349.8573324369836,
+          -221.50772759465215,
+          -1338.5450271713075,
+          -2109.6715339934085,
+          -1014.9833922838128,
+          2083.1943982588327
+        ],
+        "losses": [
+          5924.189214139198,
+          3498.215660114639
+        ],
+        "total_power": [
+          -2455.9629326592017,
+          -746.4898830009059
+        ],
+        "elements": {
+          "vsource.source": {
+            "bus_names": [
+              "671.1",
+              "671.0.0.0"
+            ],
+            "node_order": [
+              1,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              2349.8573038421287,
+              -221.50771007991645,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -421.96642860985594,
+              215.4592493972741,
+              421.96642860985594,
+              -215.4592493972741
+            ],
+            "PQ_kva": [
+              -1039.286779194576,
+              -412.8296735445576,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              -1039286.779194576,
+              -412829.6735445576
+            ]
+          },
+          "vsource.vph_2": {
+            "bus_names": [
+              "671.2",
+              "671.0.0.0"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1338.5450039182888,
+              -2109.6715065310764,
+              0.0,
+              0.0
+            ],
+            "I": [
+              127.71982142329216,
+              139.0766507673543,
+              -127.71982142329216,
+              -139.0766507673543
+            ],
+            "PQ_kva": [
+              -464.36477621514445,
+              -83.28651202962608,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              -464364.77621514443,
+              -83286.51202962609
+            ]
+          },
+          "vsource.vph_3": {
+            "bus_names": [
+              "671.3",
+              "671.0.0.0"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1014.9833879625329,
+              2083.19436352781,
+              0.0,
+              0.0
+            ],
+            "I": [
+              82.87006810144521,
+              -416.7636251170188,
+              -82.87006810144521,
+              416.7636251170188
+            ],
+            "PQ_kva": [
+              -952.3113772494816,
+              -250.3736974267223,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              -952311.3772494815,
+              -250373.6974267223
+            ]
+          },
+          "line.670671": {
+            "bus_names": [
+              "670.1.2.3",
+              "671.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2349.8573546520115,
+              -221.50774120165832,
+              -1338.5450452363236,
+              -2109.671555328593,
+              -1014.9833956409682,
+              2083.1944252409826,
+              2349.8573038421287,
+              -221.50771007991645,
+              -1338.5450039182888,
+              -2109.6715065310764,
+              -1014.9833879625329,
+              2083.19436352781
+            ],
+            "I": [
+              -1.3642420526593924e-12,
+              -2.2737367544323206e-12,
+              1.3642420526593924e-12,
+              2.2737367544323206e-13,
+              0.0,
+              -1.8189894035458565e-12,
+              5.751820708610467e-05,
+              0.000760619532684359,
+              0.0006685248508802033,
+              -0.000432941286589994,
+              -0.0006882795369165251,
+              -0.00032823728270159336
+            ],
+            "PQ_kva": [
+              -2.702123928405737e-12,
+              5.645147210482279e-12,
+              -2.3057832156033633e-12,
+              -2.5737527463969022e-12,
+              -3.789308585039148e-12,
+              -1.8462440414459128e-12,
+              -3.33235119017814e-05,
+              -0.001800088090662873,
+              1.8513297178899934e-05,
+              -0.001989879225464894,
+              1.4810239021174288e-05,
+              -0.001766975441088115
+            ],
+            "losses": [
+              1.5501077095525506e-08,
+              -5.556942755990732
+            ]
+          },
+          "line.671692": {
+            "bus_names": [
+              "671",
+              "692"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2349.8573038421287,
+              -221.50771007991645,
+              -1338.5450039182888,
+              -2109.6715065310764,
+              -1014.9833879625329,
+              2083.19436352781,
+              2349.8572819333976,
+              -221.50770277359132,
+              -1338.5450077566136,
+              -2109.671500856696,
+              -1014.9833821762551,
+              2083.1943464505543
+            ],
+            "I": [
+              219.08731079101562,
+              -73.06325101852417,
+              38.38324737548828,
+              -56.74380111694336,
+              -57.86277961730957,
+              170.77255630493164,
+              -219.08731079101562,
+              73.06325101852417,
+              -38.38324737548828,
+              56.74380111694336,
+              57.86277961730957,
+              -170.77255630493164
+            ],
+            "PQ_kva": [
+              531.0079908655059,
+              123.15868552744502,
+              68.33307638006207,
+              -156.9301748046189,
+              414.48218683257534,
+              52.7918914125708,
+              -531.0079855317571,
+              -123.15868552744504,
+              -68.3330759107488,
+              156.93017480461887,
+              -414.4821835814387,
+              -52.7918914125708
+            ],
+            "losses": [
+              0.009054198686499149,
+              -5.820766091346741e-11
+            ]
+          },
+          "line.692675": {
+            "bus_names": [
+              "692.1.2.3",
+              "675.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2349.8572819333976,
+              -221.50770277359132,
+              -1338.5450077566136,
+              -2109.671500856696,
+              -1014.9833821762551,
+              2083.1943464505543,
+              2333.276767735018,
+              -230.1793347773005,
+              -1348.1229320139892,
+              -2110.282583274012,
+              -1013.5459186590199,
+              2078.7277058792524
+            ],
+            "I": [
+              205.88396678972776,
+              -20.02362813952368,
+              38.38324721523395,
+              -56.74380620746706,
+              -44.6594334745223,
+              117.73293241222564,
+              -205.8808711725883,
+              20.055723791608216,
+              -38.35432594655731,
+              56.725393247557804,
+              44.63090992580328,
+              -117.74683484807974
+            ],
+            "PQ_kva": [
+              488.2333264645542,
+              1.4477838728792412,
+              68.33308686458919,
+              -156.93018128043,
+              290.5891620262398,
+              26.46269060347973,
+              -484.99346678887605,
+              0.5939675868075573,
+              -68.00026304919741,
+              157.4112695027786,
+              -289.99908447962827,
+              -26.566314893920264
+            ],
+            "losses": [
+              4162.761037681368,
+              2419.215391594844
+            ]
+          },
+          "line.671684": {
+            "bus_names": [
+              "671.1.3",
+              "684.1.3"
+            ],
+            "node_order": [
+              1,
+              3,
+              1,
+              3
+            ],
+            "n_conductors": 2,
+            "n_terminals": 2,
+            "V": [
+              2349.8573038421287,
+              -221.50771007991645,
+              -1014.9833879625329,
+              2083.19436352781,
+              2345.1686386671354,
+              -222.02688366913804,
+              -1009.1463887262145,
+              2080.6105030130016
+            ],
+            "I": [
+              48.578992709057275,
+              -39.62804707706891,
+              -36.810303530577585,
+              60.89026810015639,
+              -48.57895265182606,
+              39.62820087820455,
+              36.81017581654578,
+              -60.890358969787485
+            ],
+            "PQ_kva": [
+              122.9316187936524,
+              82.35963442807787,
+              164.20810988933783,
+              -14.880406224403385,
+              -122.7243622047605,
+              -82.14898043717119,
+              -163.835976398416,
+              15.140352559056431
+            ],
+            "losses": [
+              579.3900798137765,
+              470.6003255597243
+            ]
+          },
+          "line.684652": {
+            "bus_names": [
+              "684.1",
+              "652.1"
+            ],
+            "node_order": [
+              1,
+              1
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              2345.1686386671354,
+              -222.02688366913804,
+              2332.209725877079,
+              -217.7343091632875
+            ],
+            "I": [
+              48.57895265182378,
+              -39.62820087820819,
+              -48.575988597955075,
+              39.659727083042526
+            ],
+            "PQ_kva": [
+              122.72436220475598,
+              82.14898043718023,
+              -121.92467633027572,
+              -81.91814190940289
+            ],
+            "losses": [
+              799.6858744802594,
+              230.8385277773341
+            ]
+          },
+          "line.684611": {
+            "bus_names": [
+              "684.3",
+              "611.3"
+            ],
+            "node_order": [
+              3,
+              3
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1009.1463887262145,
+              2080.6105030130016,
+              -1001.7044681436906,
+              2078.830169062479
+            ],
+            "I": [
+              -36.81017581655033,
+              60.89035896977657,
+              36.810051083535654,
+              -60.89041927103244
+            ],
+            "PQ_kva": [
+              163.83597639839786,
+              -15.14035255907692,
+              -163.45363323046075,
+              15.52763966624903
+            ],
+            "losses": [
+              382.34316793709877,
+              387.28710717210924
+            ]
+          },
+          "line.671680": {
+            "bus_names": [
+              "671.1.2.3",
+              "680.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2349.8573038421287,
+              -221.50771007991645,
+              -1338.5450039182888,
+              -2109.6715065310764,
+              -1014.9833879625329,
+              2083.19436352781,
+              2349.8573324369836,
+              -221.50772759465215,
+              -1338.5450271713075,
+              -2109.6715339934085,
+              -1014.9833922838128,
+              2083.1943982588327
+            ],
+            "I": [
+              4.314944089855999e-05,
+              0.0005706073034161818,
+              0.000501519015415397,
+              -0.0003247871568419214,
+              -0.000516338734087185,
+              -0.0002462395223119529,
+              4.547473508864641e-13,
+              -2.2737367544323206e-12,
+              -1.3642420526593924e-12,
+              -1.3642420526593924e-12,
+              0.0,
+              1.8189894035458565e-12
+            ],
+            "PQ_kva": [
+              -2.4998888282409078e-05,
+              -0.0013504036734028452,
+              1.3888438022342408e-05,
+              -0.0014927826029329622,
+              1.1110452702055796e-05,
+              -0.0013255629651279701,
+              1.5722416585095946e-12,
+              5.242226932109709e-12,
+              4.704202039417464e-12,
+              1.0520032085270497e-12,
+              3.789308535958904e-12,
+              1.8462440353392826e-12
+            ],
+            "losses": [
+              1.250774135868772e-08,
+              -4.168749233323304
+            ]
+          },
+          "load.671": {
+            "bus_names": [
+              "671.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 1,
+            "V": [
+              2349.8573038421287,
+              -221.50771007991645,
+              -1338.5450039182888,
+              -2109.6715065310764,
+              -1014.9833879625329,
+              2083.19436352781
+            ],
+            "I": [
+              154.300035605191,
+              -102.7692790454949,
+              -166.10424392705642,
+              -82.3320961434178,
+              11.804208321865438,
+              185.1013751889127
+            ],
+            "PQ_kva": [
+              385.3472533178901,
+              207.31449342349057,
+              396.0316831449318,
+              240.2201745719064,
+              373.62106612004675,
+              212.46528114778468
+            ],
+            "losses": [
+              1155000.0025828686,
+              659999.9491431817
+            ]
+          },
+          "load.692": {
+            "bus_names": [
+              "692.3.1"
+            ],
+            "node_order": [
+              3,
+              1
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1014.9833821762551,
+              2083.1943464505543,
+              2349.8572819333976,
+              -221.50770277359132
+            ],
+            "I": [
+              -13.203346183227168,
+              53.03962384522333,
+              13.203346183227168,
+              -53.03962384522333
+            ],
+            "PQ_kva": [
+              123.89302149732912,
+              26.329200676652782,
+              42.774664408474706,
+              121.71090344173521
+            ],
+            "losses": [
+              166667.6859058038,
+              148040.104118388
+            ]
+          },
+          "load.675a": {
+            "bus_names": [
+              "675.1"
+            ],
+            "node_order": [
+              1,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              2333.276767735018,
+              -230.1793347773005,
+              0.0,
+              0.0
+            ],
+            "I": [
+              197.90185179472013,
+              -100.95272377715382,
+              -197.90185179472013,
+              100.95272377715382
+            ],
+            "PQ_kva": [
+              484.99702388734096,
+              189.99772843149896,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              484997.02388734097,
+              189997.72843149895
+            ]
+          },
+          "load.675b": {
+            "bus_names": [
+              "675.2"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1348.1229320139892,
+              -2110.282583274012,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -34.81088973778893,
+              -9.984861154666516,
+              34.81088973778893,
+              9.984861154666516
+            ],
+            "PQ_kva": [
+              68.00023733042569,
+              59.99999402634641,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              68000.23733042569,
+              59999.99402634641
+            ]
+          },
+          "load.675c": {
+            "bus_names": [
+              "675.3"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1013.5459186590199,
+              2078.7277058792524,
+              0.0,
+              0.0
+            ],
+            "I": [
+              27.440642069730384,
+              152.887524609682,
+              -27.440642069730384,
+              -152.887524609682
+            ],
+            "PQ_kva": [
+              289.9991825142838,
+              212.000149519488,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              289999.1825142838,
+              212000.14951948798
+            ]
+          },
+          "load.652": {
+            "bus_names": [
+              "652.1"
+            ],
+            "node_order": [
+              1,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              2332.209725877079,
+              -217.7343091632875,
+              0.0,
+              0.0
+            ],
+            "I": [
+              48.575985043750684,
+              -39.65971196434014,
+              -48.575985043750684,
+              39.65971196434014
+            ],
+            "PQ_kva": [
+              121.92466474926545,
+              81.9181074232904,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              121924.66474926544,
+              81918.10742329039
+            ]
+          },
+          "load.611": {
+            "bus_names": [
+              "611.3"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1001.7044681436906,
+              2078.830169062479,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -0.7192990322114706,
+              78.2812546598768,
+              0.7192990322114706,
+              -78.2812546598768
+            ],
+            "PQ_kva": [
+              163.45395891351234,
+              76.91938203595404,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              163453.95891351232,
+              76919.38203595404
+            ]
+          },
+          "capacitor.cap1": {
+            "bus_names": [
+              "675",
+              "675.0.0.0"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              0,
+              0,
+              0
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2333.276767735018,
+              -230.1793347773005,
+              -1348.1229320139892,
+              -2110.282583274012,
+              -1013.5459186590199,
+              2078.7277058792524,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "I": [
+              7.980515027874232,
+              80.89670746122705,
+              73.16530775959268,
+              -46.74057872644656,
+              -72.071273086605,
+              -35.1405066103118,
+              -7.980515027874232,
+              -80.89670746122705,
+              -73.16530775959268,
+              46.74057872644656,
+              72.071273086605,
+              35.1405066103118
+            ],
+            "PQ_kva": [
+              0.0,
+              -190.59135774583353,
+              0.0,
+              -217.41152070167917,
+              0.0,
+              -185.43306921760737,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              0.0,
+              -593435.94766512
+            ]
+          },
+          "capacitor.cap2": {
+            "bus_names": [
+              "611.3",
+              "611.0.0.0"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1001.7044681436906,
+              2078.830169062479,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -36.090801546223595,
+              -17.390702571939073,
+              36.090801546223595,
+              17.390702571939073
+            ],
+            "PQ_kva": [
+              0.0,
+              -92.44699155040571,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              0.0,
+              -92446.99155040571
+            ]
+          }
+        },
+        "tap": {},
+        "versions": {
+          "direct": "0.9.4",
+          "api": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4"
+        },
+        "iterations": 2,
+        "control_iterations": 1
+      }
+    },
+    {
+      "label": "ieee123-zone3",
+      "source_entry": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss",
+      "bundle": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.rssbundle",
+      "manifest_sha256": "2ddd804cddf3e2cb4ce150f784e6f5d58bd7a582cc33481d6e897742c7945499",
+      "source_tree_sha256": "347f2043ebe99f5820d56d23c24c5029a48cb05ced4d07730d772be4a36f0914",
+      "files_sha256": {
+        "manifest.json": "2ddd804cddf3e2cb4ce150f784e6f5d58bd7a582cc33481d6e897742c7945499",
+        "managed.rss": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829",
+        "main.rss": "706a8e7ab076520d21c36bdd8260fddb9df6c5da8a23552afbc307e4489270eb",
+        "inputs/para.parquet": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/Capacitors.dss": "38f7ae1963f9edaca6e7ffa549feea587efb62e5a52aac8d94537262b5478166",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/Loads.dss": "8bfc98e874baaa73c7197935ead447d15a322223a0540312abd51d4f97f67ced",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/Branches.dss": "109dd1cc15d73e6f1cbcc85b7bbbf4518e148c58cb455348d1cb6ddeeff27145",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/Spectrum.DSS": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/TCC_Curve.DSS": "024272ff7719449655d6b87326c498f51bcc07a9565fcddc894cb3435c9c9fa3",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/GrowthShape.DSS": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/LoadShape.DSS": "d69e2f2040fe0e080f2afbf7e88df868b376a9ae245a7704cc581b56e8e0770a",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/LineCode.DSS": "93354cecbfdc51a2c587b1c79f7cdeb13340c6b7d56b9563ea3f7e623c0f6708",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/Vsource.dss": "9f9c8ec64f550ec3aebd8da49bb65b199bc084d26a047f8861c5aec172143023",
+        "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss": "630bc9df16aee1e62c08f5c9d078ea7ed4590c14eea5e843d63801bcbe321881"
+      },
+      "frozen_para": {
+        "solver": "newton",
+        "line_model": "exact",
+        "result": "bus_phase",
+        "algorithm": "newton"
+      },
+      "projected_frozen_inputs_sha256": {
+        "para": "8105de7cc70672d4d7d741813c04896a38a9ebf0b079a8142ca64a5c69e6342b",
+        "projection_diagnostic": "f9007f9056b11280e3f2838b76670247565d9d87d7940f996d2dfedd5c6b17f6",
+        "execution_event": "6a7820513d9d6d3c200e53859527c03cf52b75373c961f38db38a5c558dd428c",
+        "execution_reference": "a91ab9bc5c4d9967bca4dc1fd25bb85db4e4ecff4619b13323372ba96bacf52f",
+        "post_solve_action": "e3fe127c623f5fabb24f0b494fb2a30b1d1ee3b2b3fa6e88ac3e30018416f788",
+        "execution_mutation": "9b9eb001846958b4bf8d9015ddaecb34ebf8a94215a80d9640fba38eac9b8362",
+        "execution_setting": "a6435283b3e572921f02241685f3ba6ba9c308f7e38d08af818ec9b98b0b2186",
+        "execution_epoch": "bdb28ae27c9427b8708bc90736450f6c8362c8dcaa450d699ba7b3ea0acfa9c0",
+        "fault": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "energy_meter_input": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "monitor_input": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "relay": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "recloser": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "fuse": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "tcc_curve": "bf2e080cd6f937730d2d5ba7d1fb8aa7736d99912bbbf481053a06ae2fc72b52",
+        "switch_control": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "storage_controller": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "shape_assignment": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "load_shape": "709b400ac2f752cabbd273eb76d5543668c39fec6cb50588ee21e4938fa90777",
+        "solution": "1ff234da893696aca5a204668b9a8f8dea481cc5def4f9c18a72e5846a87ebcb",
+        "storage": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "xy_curve": "22caf562ddf59edcf6be4463d1c0386c8261345d1b63190d10fe3361a56c03f7",
+        "control_profile": "d36c42a32d103683a734032217c9d3e8297b7063fd870bf75109d86df98a7968",
+        "spectrum": "8498c41069caac04ba38b0e113e8e193a6981a1186ba0e6980f79ba4a924bf58",
+        "reactor": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "capacitor": "4e6ef8346e205fa278465a4caba17a6b09031d3c445e27e5fe1ef3913b8e7201",
+        "shunt": "1cbe1d8568ca3b84705796e4ea3c6149326eb11975f67dcd603230e2dca0950f",
+        "switch": "4f026cec7f0ab7a1d1d9ad2693806e5ebf3dadb775991c368550feea06110930",
+        "ibr": "e6a5bc27b0c429ea14a284598a158b850b57e2fa3ffb4f45dc2441fc58485163",
+        "generator": "c3963bc5a5f30a60df8cdcd021489224e9b73d0f1fe2886594c2fcd9c86ff94f",
+        "current_source": "1b909c27012e1370f721382adad7ddbb0957484fe0c317c2c6c57a05daa2bfb2",
+        "transformer_impedance": "cd5c7874794731f1c01b4f755a1b8445f5bf0e8f8c3289e5c96175e5f2598bd3",
+        "transformer_winding": "ec14afc98289f3715960b3981e48c91483f2c7f2706e9a452fb4c3a60f69fe51",
+        "motor": "01b691adaa57be7756651c669b248deae106b524e59ac537ef96294648f8368a",
+        "voltage_source": "e11bbb92af9f55b75dbc545dc10c65a76275b129b9acdcdb21165c8483d745c6",
+        "transformer": "b2f92d766e22a668f902df885cf273bea73b681a8eb50c8fb83d43d127d63174",
+        "load": "9c46ccf0f2453f4258d8e9775b678deb04b5e314c8bd6fccb6e2a51235aabdce",
+        "linecode": "6fa619456c53f7067238447d32680ae902c460948bbe37425124326a64a162dd",
+        "line": "fa9db39f2dae29192dc7ca5817266b57887c1cf413657d53631026c4dc5a2459",
+        "bus": "f6c220cc021d8949ce0f6c22473c80ce732c2331dc62598826146d0a31f9594c"
+      },
+      "output_hashes": {
+        "original": "ad6bcfe34d0e2374554f08a91ecbe74e43d45ff32b81e54abd7a4fd9dda447f0",
+        "moved": "ad6bcfe34d0e2374554f08a91ecbe74e43d45ff32b81e54abd7a4fd9dda447f0",
+        "managed": "ad6bcfe34d0e2374554f08a91ecbe74e43d45ff32b81e54abd7a4fd9dda447f0",
+        "offline_managed": "ad6bcfe34d0e2374554f08a91ecbe74e43d45ff32b81e54abd7a4fd9dda447f0",
+        "full_measurement_voltage": "ad6bcfe34d0e2374554f08a91ecbe74e43d45ff32b81e54abd7a4fd9dda447f0"
+      },
+      "parity": {
+        "label": "ieee123-zone3",
+        "threshold": 0.001,
+        "line_model": "exact",
+        "solver": "newton",
+        "counts": {
+          "node_voltage": 52,
+          "line_voltage": 98,
+          "line_current": 98,
+          "line_power": 98,
+          "source_voltage": 3,
+          "source_current": 3,
+          "source_power": 3,
+          "source_return_voltage": 3,
+          "source_return_current": 3,
+          "source_return_power": 3,
+          "total_source_power": 1,
+          "total_loss": 1
+        },
+        "max_normalized_errors": {
+          "node_voltage": 5.094685454982622e-08,
+          "line_voltage": 5.094685454982622e-08,
+          "line_current": 7.738443150013114e-06,
+          "line_power": 7.703875450023247e-06,
+          "source_voltage": 3.750632044993765e-10,
+          "source_current": 2.0739548799111223e-06,
+          "source_power": 2.074276152435683e-06,
+          "source_return_voltage": 0,
+          "source_return_current": 2.0739548799111223e-06,
+          "source_return_power": 0,
+          "total_source_power": 1.3547092440336128e-06,
+          "total_loss": 1.7798506371744158e-06
+        }
+      },
+      "native_reference": {
+        "node_names": [
+          "76.1",
+          "76.2",
+          "76.3",
+          "72.1",
+          "72.2",
+          "72.3",
+          "77.1",
+          "77.2",
+          "77.3",
+          "78.1",
+          "78.2",
+          "78.3",
+          "79.1",
+          "79.2",
+          "79.3",
+          "80.1",
+          "80.2",
+          "80.3",
+          "81.1",
+          "81.2",
+          "81.3",
+          "82.1",
+          "82.2",
+          "82.3",
+          "83.1",
+          "83.2",
+          "83.3",
+          "84.3",
+          "85.3",
+          "86.1",
+          "86.2",
+          "86.3",
+          "87.1",
+          "87.2",
+          "87.3",
+          "88.1",
+          "89.1",
+          "89.2",
+          "89.3",
+          "90.2",
+          "91.1",
+          "91.2",
+          "91.3",
+          "92.3",
+          "93.1",
+          "93.2",
+          "93.3",
+          "94.1",
+          "95.1",
+          "95.2",
+          "95.3",
+          "96.2"
+        ],
+        "node_voltage": [
+          2463.7630040163685,
+          -169.65622366296174,
+          -1324.8949961641968,
+          -2087.8178713595257,
+          -1138.2789726789285,
+          2190.6683502310016,
+          2463.763011259136,
+          -169.6562278796977,
+          -1324.8950034881552,
+          -2087.817876479775,
+          -1138.2789722391276,
+          2190.6683582955025,
+          2466.317135594538,
+          -172.60798909063823,
+          -1329.2707029998944,
+          -2088.3022121968693,
+          -1136.2933559986225,
+          2194.0673968431624,
+          2466.9783639827897,
+          -173.48587728842202,
+          -1330.312572512488,
+          -2088.8170344359937,
+          -1135.7687569070893,
+          2194.765047948196,
+          2466.207293687736,
+          -174.05431356045128,
+          -1330.580934856432,
+          -2089.0241155854055,
+          -1136.087508092752,
+          2194.476790161949,
+          2471.7469506889793,
+          -176.4557716176154,
+          -1334.6948416657544,
+          -2090.8252223359373,
+          -1132.6039905540945,
+          2198.687352075681,
+          2473.5431129581234,
+          -177.79440063902857,
+          -1336.2193351750288,
+          -2092.2528344623724,
+          -1131.3891281120987,
+          2199.866689619102,
+          2475.460714633798,
+          -179.5124418380675,
+          -1338.9449147158762,
+          -2094.094378299034,
+          -1131.0100277576666,
+          2202.1385303652146,
+          2478.1836582730994,
+          -180.63916161249733,
+          -1341.3901681554776,
+          -2095.720472789135,
+          -1130.2978962112988,
+          2204.710359743277,
+          -1126.6549270009548,
+          2195.2920484118963,
+          -1124.43338653292,
+          2193.144667529322,
+          2461.5233989101,
+          -170.75495450324706,
+          -1328.5505238165956,
+          -2080.459343048821,
+          -1138.6468333695686,
+          2194.319502879328,
+          2460.199794836826,
+          -171.68228937910484,
+          -1330.774739072304,
+          -2076.773231234577,
+          -1138.4946520856188,
+          2195.8669773778897,
+          2459.98598577924,
+          -172.97912726345515,
+          2459.1813279272365,
+          -171.3865679321397,
+          -1332.099174583246,
+          -2075.168041626006,
+          -1138.502022555533,
+          2196.93793407786,
+          -1333.5661224661355,
+          -2073.9664857969265,
+          2458.7063451339445,
+          -171.25042936954137,
+          -1332.1881639944556,
+          -2074.180518667702,
+          -1138.1146059951384,
+          2197.7074949588955,
+          -1136.0278311733512,
+          2198.563493195109,
+          2457.9272549250713,
+          -171.4720876607091,
+          -1332.555498223239,
+          -2073.485879286572,
+          -1138.4781786722192,
+          2197.7787674790015,
+          2456.196311416107,
+          -171.93017869094783,
+          2457.8608066664992,
+          -171.04989291040778,
+          -1332.706850511283,
+          -2072.298223432813,
+          -1138.5610228622463,
+          2198.2376870442217,
+          -1332.550256389028,
+          -2071.6665117883135
+        ],
+        "losses": [
+          2560.7695343036216,
+          4960.019874143041
+        ],
+        "total_power": [
+          -757.8166895478129,
+          358.37296463644515
+        ],
+        "elements": {
+          "vsource.source": {
+            "bus_names": [
+              "76.1",
+              "76.0.0.0"
+            ],
+            "node_order": [
+              1,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              2463.7630040163685,
+              -169.65622366296174,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -109.72024731780402,
+              -44.781893032602966,
+              109.72024731780402,
+              44.781893032602966
+            ],
+            "PQ_kva": [
+              -262.72715927274163,
+              128.9466941228504,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              -262727.15927274164,
+              128946.6941228504
+            ]
+          },
+          "vsource.vph_2": {
+            "bus_names": [
+              "76.2",
+              "76.0.0.0"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1324.8949961641968,
+              -2087.8178713595257,
+              0.0,
+              0.0
+            ],
+            "I": [
+              39.252061089500785,
+              119.85248319990933,
+              -39.252061089500785,
+              -119.85248319990933
+            ],
+            "PQ_kva": [
+              -302.23501567819903,
+              76.84080063905773,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              -302235.015678199,
+              76840.80063905774
+            ]
+          },
+          "vsource.vph_3": {
+            "bus_names": [
+              "76.3",
+              "76.0.0.0"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1138.2789726789285,
+              2190.6683502310016,
+              0.0,
+              0.0
+            ],
+            "I": [
+              90.86350054526702,
+              -40.82156138913706,
+              -90.86350054526702,
+              40.82156138913706
+            ],
+            "PQ_kva": [
+              -192.85451459687224,
+              152.58546987453707,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              -192854.51459687224,
+              152585.46987453706
+            ]
+          },
+          "line.l73": {
+            "bus_names": [
+              "72.1.2.3",
+              "76.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2463.763011259136,
+              -169.6562278796977,
+              -1324.8950034881552,
+              -2087.817876479775,
+              -1138.2789722391276,
+              2190.6683582955025,
+              2463.7630040163685,
+              -169.65622366296174,
+              -1324.8949961641968,
+              -2087.8178713595257,
+              -1138.2789726789285,
+              2190.6683502310016
+            ],
+            "I": [
+              -7.275957614183426e-12,
+              -1.4551915228366852e-11,
+              3.637978807091713e-12,
+              -3.637978807091713e-12,
+              3.637978807091713e-11,
+              7.275957614183426e-12,
+              7.609557906107511e-05,
+              0.0005889157910132781,
+              0.0005964302581560332,
+              -0.0002710448425204959,
+              -0.0006486365164164454,
+              -0.0002746113168541342
+            ],
+            "PQ_kva": [
+              -1.5457412195244545e-11,
+              3.7086882005663713e-11,
+              2.775497243389035e-12,
+              -1.2415377132012256e-11,
+              -2.547113765394996e-11,
+              8.79781201635825e-11,
+              8.756824330108078e-05,
+              -0.0014638590269604984,
+              -0.00022431519843772895,
+              -0.0016043437075892596,
+              0.00013674698710094147,
+              -0.00173353177495233
+            ],
+            "losses": [
+              -6.188759338332517e-09,
+              -4.801734396852463
+            ]
+          },
+          "line.l76": {
+            "bus_names": [
+              "76.1.2.3",
+              "77.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2463.7630040163685,
+              -169.65622366296174,
+              -1324.8949961641968,
+              -2087.8178713595257,
+              -1138.2789726789285,
+              2190.6683502310016,
+              2466.317135594538,
+              -172.60798909063823,
+              -1329.2707029998944,
+              -2088.3022121968693,
+              -1136.2933559986225,
+              2194.0673968431624
+            ],
+            "I": [
+              38.27749771940489,
+              66.95220519520262,
+              41.69995995245699,
+              -65.05670979264869,
+              -76.81681472657874,
+              -2.961848976192414,
+              -38.277230320665694,
+              -66.95091713738293,
+              -41.698921871103266,
+              65.05613714552419,
+              76.81561343852809,
+              2.961108666826476
+            ],
+            "PQ_kva": [
+              82.9478244680649,
+              -171.4483819115946,
+              80.57849307568453,
+              -173.25523089490278,
+              80.95053614112882,
+              -171.6515751969252,
+              -82.84752586809898,
+              171.72914993330681,
+              -80.42771992804197,
+              173.55716794753783,
+              -80.78819920276428,
+              171.90332111848684
+            ],
+            "losses": [
+              413.40868597298686,
+              834.4509959089628
+            ]
+          },
+          "line.l78": {
+            "bus_names": [
+              "77.1.2.3",
+              "78.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2466.317135594538,
+              -172.60798909063823,
+              -1329.2707029998944,
+              -2088.3022121968693,
+              -1136.2933559986225,
+              2194.0673968431624,
+              2466.9783639827897,
+              -173.48587728842202,
+              -1330.312572512488,
+              -2088.8170344359937,
+              -1135.7687569070893,
+              2194.765047948196
+            ],
+            "I": [
+              38.2772303206948,
+              66.95091713737929,
+              57.19132195845668,
+              -55.76321832701797,
+              -76.81561343852081,
+              -2.961108666830114,
+              -38.27716320069885,
+              -66.95059495779424,
+              -57.191062367179256,
+              55.76307483941491,
+              76.81531280704075,
+              2.960923735619872
+            ],
+            "PQ_kva": [
+              82.8475258681714,
+              -171.7291499333029,
+              40.42770344631761,
+              -193.55717659140024,
+              80.78819920274803,
+              -171.903321118475,
+              -82.81395074952756,
+              171.80621645463896,
+              -40.39687131469466,
+              193.6439848308838,
+              -80.74590041370318,
+              171.95448836660213
+            ],
+            "losses": [
+              106.70603931164078,
+              215.04200894679525
+            ]
+          },
+          "line.l79": {
+            "bus_names": [
+              "78.1.2.3",
+              "79.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2466.9783639827897,
+              -173.48587728842202,
+              -1330.312572512488,
+              -2088.8170344359937,
+              -1135.7687569070893,
+              2194.765047948196,
+              2466.207293687736,
+              -174.05431356045128,
+              -1330.580934856432,
+              -2089.0241155854055,
+              -1136.087508092752,
+              2194.476790161949
+            ],
+            "I": [
+              16.52223548425718,
+              -9.771205378398008,
+              0.0005841519887326285,
+              -0.00032300122984452173,
+              -0.0006765473881387152,
+              -0.00041603219870012254,
+              -16.522084284086304,
+              9.771930280592642,
+              0.0,
+              -9.094947017729282e-12,
+              1.4551915228366852e-11,
+              2.1827872842550278e-11
+            ],
+            "PQ_kva": [
+              42.4551636015279,
+              21.238977740787902,
+              -0.00010241426382617625,
+              -0.0016498792217635402,
+              -0.00014469154251302117,
+              -0.0019573789339184552,
+              -42.4477313854863,
+              -21.223865692751055,
+              1.8999563650008037e-11,
+              -1.2101563105319946e-11,
+              3.1368511221810643e-11,
+              5.6732213885713676e-11
+            ],
+            "losses": [
+              7.185110285627419,
+              11.504789925791483
+            ]
+          },
+          "line.l80": {
+            "bus_names": [
+              "78.1.2.3",
+              "80.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2466.9783639827897,
+              -173.48587728842202,
+              -1330.312572512488,
+              -2088.8170344359937,
+              -1135.7687569070893,
+              2194.765047948196,
+              2471.7469506889793,
+              -176.4557716176154,
+              -1334.6948416657544,
+              -2090.8252223359373,
+              -1132.6039905540945,
+              2198.687352075681
+            ],
+            "I": [
+              21.754927716454404,
+              76.72180033623772,
+              57.19047821524873,
+              -55.762751838190525,
+              -76.81463625960168,
+              -2.960507703399344,
+              -21.754607612541804,
+              -76.72026873057439,
+              -57.189244423128,
+              55.76206859154627,
+              76.81320656797834,
+              2.9596301093733928
+            ],
+            "PQ_kva": [
+              40.35878714802318,
+              -193.04519419554128,
+              40.39697372889243,
+              -193.64233495179087,
+              80.74604510523577,
+              -171.95253098753165,
+              -40.234150812171144,
+              193.4718163633458,
+              -40.258549930520545,
+              193.99805999595964,
+              -80.4916429978466,
+              172.24031462583093
+            ],
+            "losses": [
+              517.4622416131024,
+              1070.1308502725733
+            ]
+          },
+          "line.l81": {
+            "bus_names": [
+              "80.1.2.3",
+              "81.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2471.7469506889793,
+              -176.4557716176154,
+              -1334.6948416657544,
+              -2090.8252223359373,
+              -1132.6039905540945,
+              2198.687352075681,
+              2473.5431129581234,
+              -177.79440063902857,
+              -1336.2193351750288,
+              -2092.2528344623724,
+              -1131.3891281120987,
+              2199.866689619102
+            ],
+            "I": [
+              21.754607612536347,
+              76.72026873057257,
+              72.66218300541914,
+              -46.50812367711114,
+              -76.81320656798198,
+              -2.959630109369755,
+              -21.75448915911329,
+              -76.71970390186834,
+              -72.66172809453747,
+              46.50787126590512,
+              76.81267913677584,
+              2.9593071340350434
+            ],
+            "PQ_kva": [
+              40.23415081215798,
+              -193.47181636334037,
+              0.25851718611721297,
+              -213.99807770511322,
+              80.49164299785872,
+              -172.24031462583483,
+              -40.17033306301041,
+              193.6373215759057,
+              -0.21421947374955927,
+              214.17142338606376,
+              -80.39494888799534,
+              172.32578209158513
+            ],
+            "losses": [
+              204.8095713786024,
+              424.3183592661808
+            ]
+          },
+          "line.l82": {
+            "bus_names": [
+              "81.1.2.3",
+              "82.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2473.5431129581234,
+              -177.79440063902857,
+              -1336.2193351750288,
+              -2092.2528344623724,
+              -1131.3891281120987,
+              2199.866689619102,
+              2475.460714633798,
+              -179.5124418380675,
+              -1338.9449147158762,
+              -2094.094378299034,
+              -1131.0100277576666,
+              2202.1385303652146
+            ],
+            "I": [
+              21.754489159093282,
+              76.71970390185015,
+              72.66172809453928,
+              -46.50787126588875,
+              -76.5317536630464,
+              -30.164480980492954,
+              -21.754319433493947,
+              -76.71889650351659,
+              -72.6610777595306,
+              46.50751003008554,
+              76.53099947852752,
+              30.164019768963044
+            ],
+            "PQ_kva": [
+              40.170333062964154,
+              -193.63732157585716,
+              0.21421947371287386,
+              -214.17142338604575,
+              20.229357131088587,
+              -202.4874214179444,
+              -40.079966684740604,
+              193.81978536654339,
+              -0.10193473878971418,
+              214.43014850826262,
+              -20.131977680599825,
+              202.6476715552033
+            ],
+            "losses": [
+              300.0305636354751,
+              601.4390501620946
+            ]
+          },
+          "line.l84": {
+            "bus_names": [
+              "82.1.2.3",
+              "83.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2475.460714633798,
+              -179.5124418380675,
+              -1338.9449147158762,
+              -2094.094378299034,
+              -1131.0100277576666,
+              2202.1385303652146,
+              2478.1836582730994,
+              -180.63916161249733,
+              -1341.3901681554776,
+              -2095.720472789135,
+              -1130.2978962112988,
+              2204.710359743277
+            ],
+            "I": [
+              6.263084979991618,
+              85.92156174466436,
+              72.66107775954515,
+              -46.50751003010191,
+              -76.53099947850569,
+              -30.164019768955768,
+              -6.262914719362016,
+              -85.92075368457154,
+              -72.66042689497408,
+              46.50714802683615,
+              76.53024438919965,
+              30.16355865321384
+            ],
+            "PQ_kva": [
+              0.0800314650572709,
+              -213.81975231709646,
+              0.10193473880451347,
+              -214.43014850831503,
+              20.131977680591167,
+              -202.64767155514699,
+              1.3891622074879705e-11,
+              214.05873535176949,
+              2.274464350193739e-11,
+              214.66017531754486,
+              -20.000063980184407,
+              202.82082952652698
+            ],
+            "losses": [
+              313.87990430517675,
+              642.1678152828536
+            ]
+          },
+          "line.l83": {
+            "bus_names": [
+              "81.3",
+              "84.3"
+            ],
+            "node_order": [
+              3,
+              3
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1131.3891281120987,
+              2199.866689619102,
+              -1126.6549270009548,
+              2195.2920484118963
+            ],
+            "I": [
+              -0.2809254737280753,
+              27.205173846467005,
+              0.27965584903677154,
+              -27.205826125182284
+            ],
+            "PQ_kva": [
+              60.165591756925224,
+              30.161639326372516,
+              -60.03980940327122,
+              -30.037651785385613
+            ],
+            "losses": [
+              125.78235365400906,
+              123.98754098690188
+            ]
+          },
+          "line.l85": {
+            "bus_names": [
+              "84.3",
+              "85.3"
+            ],
+            "node_order": [
+              3,
+              3
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1126.6549270009548,
+              2195.2920484118963,
+              -1124.43338653292,
+              2193.144667529322
+            ],
+            "I": [
+              -0.1843659902260697,
+              18.144268460773674,
+              0.1834739170717512,
+              -18.14472605776973
+            ],
+            "PQ_kva": [
+              40.039685127446816,
+              20.037592265817814,
+              -40.00031339529147,
+              -20.00015092599351
+            ],
+            "losses": [
+              39.371732155341306,
+              37.44133982430503
+            ]
+          },
+          "line.l77": {
+            "bus_names": [
+              "76.1.2.3",
+              "86.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2463.7630040163685,
+              -169.65622366296174,
+              -1324.8949961641968,
+              -2087.8178713595257,
+              -1138.2789726789285,
+              2190.6683502310016,
+              2461.5233989101,
+              -170.75495450324706,
+              -1328.5505238165956,
+              -2080.459343048821,
+              -1138.6468333695686,
+              2194.319502879328
+            ],
+            "I": [
+              32.75059577080174,
+              2.86095691007813,
+              -37.0063205601391,
+              -44.26442174185286,
+              -19.300256362921573,
+              8.220746366623644,
+              -32.750328420830556,
+              -2.8588963084985153,
+              37.008405689691244,
+              44.2634718577292,
+              19.297985496466936,
+              -8.221707035289
+            ],
+            "PQ_kva": [
+              80.20432707416995,
+              -12.605062192321869,
+              141.44553971461207,
+              18.61674654483534,
+              39.97800486586524,
+              -32.9229580367424,
+              -80.1275290207777,
+              12.629520997892122,
+              -141.25589034684765,
+              -18.188224665932044,
+              -40.01464217045877,
+              32.984325260555686
+            ],
+            "losses": [
+              229.81011656310875,
+              514.3479082868325
+            ]
+          },
+          "line.l86": {
+            "bus_names": [
+              "86.1.2.3",
+              "87.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2461.5233989101,
+              -170.75495450324706,
+              -1328.5505238165956,
+              -2080.459343048821,
+              -1138.6468333695686,
+              2194.319502879328,
+              2460.199794836826,
+              -171.68228937910484,
+              -1330.774739072304,
+              -2076.773231234577,
+              -1138.4946520856188,
+              2195.8669773778897
+            ],
+            "I": [
+              32.75032842082874,
+              2.8588963084948773,
+              -29.23343521948391,
+              -39.61517617811842,
+              -19.29798549645784,
+              8.221707035292638,
+              -32.750026567950044,
+              -2.8574489108614216,
+              29.234598982501666,
+              39.6145311396067,
+              19.296633581958304,
+              -8.222539629714447
+            ],
+            "PQ_kva": [
+              80.12752902077386,
+              -12.629520997882857,
+              121.25585908009542,
+              8.188210369261826,
+              40.0146421704564,
+              -32.984325260531584,
+              -80.08103527257079,
+              12.652494762670154,
+              -121.17506367146588,
+              -7.995615251955292,
+              -40.02471737938626,
+              33.01152306219149
+            ],
+            "losses": [
+              117.21394790273916,
+              242.76668375373993
+            ]
+          },
+          "line.l87": {
+            "bus_names": [
+              "87.1",
+              "88.1"
+            ],
+            "node_order": [
+              1,
+              1
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              2460.199794836826,
+              -171.68228937910484,
+              2459.98598577924,
+              -172.97912726345515
+            ],
+            "I": [
+              17.110499061273003,
+              12.090969690707425,
+              -17.11047324891115,
+              -12.09060120846334
+            ],
+            "PQ_kva": [
+              40.01944092278553,
+              -32.68377080371506,
+              -40.00010275724154,
+              32.7024642621267
+            ],
+            "losses": [
+              19.338165543987998,
+              18.693458411638858
+            ]
+          },
+          "line.l88": {
+            "bus_names": [
+              "87.1.2.3",
+              "89.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2460.199794836826,
+              -171.68228937910484,
+              -1330.774739072304,
+              -2076.773231234577,
+              -1138.4946520856188,
+              2195.8669773778897,
+              2459.1813279272365,
+              -171.3865679321397,
+              -1332.099174583246,
+              -2075.168041626006,
+              -1138.502022555533,
+              2196.93793407786
+            ],
+            "I": [
+              15.639527506669765,
+              -9.233520779838727,
+              -13.658090573013396,
+              -30.335100767417316,
+              -19.296633581972856,
+              8.222539629707171,
+              -15.639342726537507,
+              9.234405012022762,
+              13.65880108577403,
+              30.334706116667803,
+              19.29580713449468,
+              -8.223048195519368
+            ],
+            "PQ_kva": [
+              40.061594349766104,
+              20.03127604102826,
+              81.17496715910356,
+              -12.004428916680281,
+              40.02471737938685,
+              -33.01152306223174,
+              -40.0426325960616,
+              -20.028703105468328,
+              -81.14449033758227,
+              12.064529479113663,
+              -40.03384196395068,
+              33.029733660251146
+            ],
+            "losses": [
+              40.31399066197628,
+              80.88409601271997
+            ]
+          },
+          "line.l89": {
+            "bus_names": [
+              "89.2",
+              "90.2"
+            ],
+            "node_order": [
+              2,
+              2
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1332.099174583246,
+              -2075.168041626006,
+              -1333.5661224661355,
+              -2073.9664857969265
+            ],
+            "I": [
+              1.950206575966149,
+              -21.068803170925094,
+              -1.9497626663578558,
+              21.068517975440045
+            ],
+            "PQ_kva": [
+              41.12343844550108,
+              -32.112741674460025,
+              -41.09526274776869,
+              32.1400042478999
+            ],
+            "losses": [
+              28.17569773238938,
+              27.262573439878906
+            ]
+          },
+          "line.l90": {
+            "bus_names": [
+              "89.1.2.3",
+              "91.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2459.1813279272365,
+              -171.3865679321397,
+              -1332.099174583246,
+              -2075.168041626006,
+              -1138.502022555533,
+              2196.93793407786,
+              2458.7063451339445,
+              -171.25042936954137,
+              -1332.1881639944556,
+              -2074.180518667702,
+              -1138.1146059951384,
+              2197.7074949588955
+            ],
+            "I": [
+              15.639342726537507,
+              -9.234405012015486,
+              -15.609007661743817,
+              -9.265902945744529,
+              -19.295807134505594,
+              8.223048195548472,
+              -15.639191484613548,
+              9.235128300289944,
+              15.60958874429707,
+              9.265579899931254,
+              19.295130796846934,
+              -8.223464153052191
+            ],
+            "PQ_kva": [
+              40.04263259606036,
+              20.028703105450433,
+              40.021051892089815,
+              20.048212195351486,
+              40.03384196402704,
+              -33.02973366024199,
+              -40.033699022691536,
+              -20.0282502933164,
+              -40.013394692570074,
+              -20.033609002602272,
+              -40.03283898816671,
+              33.04580890397657
+            ],
+            "losses": [
+              17.593748748884536,
+              31.131248617828533
+            ]
+          },
+          "line.l91": {
+            "bus_names": [
+              "91.3",
+              "92.3"
+            ],
+            "node_order": [
+              3,
+              3
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1138.1146059951384,
+              2197.7074949588955,
+              -1136.0278311733512,
+              2198.563493195109
+            ],
+            "I": [
+              -19.29355249791297,
+              8.224434587518772,
+              19.292988077475457,
+              -8.224726555978123
+            ],
+            "PQ_kva": [
+              40.03317543419791,
+              -33.04123579893954,
+              -39.9999549499936,
+              33.07334099040434
+            ],
+            "losses": [
+              33.22048420430656,
+              32.10519146479783
+            ]
+          },
+          "line.l92": {
+            "bus_names": [
+              "91.1.2.3",
+              "93.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2458.7063451339445,
+              -171.25042936954137,
+              -1332.1881639944556,
+              -2074.180518667702,
+              -1138.1146059951384,
+              2197.7074949588955,
+              2457.9272549250713,
+              -171.4720876607091,
+              -1332.555498223239,
+              -2073.485879286572,
+              -1138.4781786722192,
+              2197.7787674790015
+            ],
+            "I": [
+              15.639191484604453,
+              -9.235128300275392,
+              -15.609588744300709,
+              -9.265579899934892,
+              -0.0015782989648869261,
+              -0.0009704344993224367,
+              -15.639040174497495,
+              9.23585144273602,
+              15.610169653009507,
+              9.265256819704518,
+              0.000901892562978901,
+              0.0005545402964344248
+            ],
+            "PQ_kva": [
+              40.03369902266668,
+              20.02825029328218,
+              40.01339469258247,
+              20.033609002604972,
+              -0.00033644606796278385,
+              -0.0045731051422583085,
+              -40.023313813975655,
+              -20.019392115809122,
+              -40.0127965829363,
+              -20.020997431235365,
+              0.0001919718867568514,
+              0.0026134923521472634
+            ],
+            "losses": [
+              10.838844155993916,
+              19.510136052556447
+            ]
+          },
+          "line.l93": {
+            "bus_names": [
+              "93.1",
+              "94.1"
+            ],
+            "node_order": [
+              1,
+              1
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              2457.9272549250713,
+              -171.4720876607091,
+              2456.196311416107,
+              -171.93017869094783
+            ],
+            "I": [
+              15.638838395107086,
+              -9.236815529831802,
+              -15.638797981011521,
+              9.237393859923031
+            ],
+            "PQ_kva": [
+              40.02298316893948,
+              20.021796371291284,
+              -40.00014469291739,
+              -20.0000713944538
+            ],
+            "losses": [
+              22.838476022094255,
+              21.724976837482245
+            ]
+          },
+          "line.l94": {
+            "bus_names": [
+              "93.1.2.3",
+              "95.1.2.3"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              1,
+              2,
+              3
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2457.9272549250713,
+              -171.4720876607091,
+              -1332.555498223239,
+              -2073.485879286572,
+              -1138.4781786722192,
+              2197.7787674790015,
+              2457.8608066664992,
+              -171.04989291040778,
+              -1332.706850511283,
+              -2072.298223432813,
+              -1138.5610228622463,
+              2198.2376870442217
+            ],
+            "I": [
+              0.0002017793922277633,
+              0.000964087088505039,
+              -15.610169653042249,
+              -9.265256819715432,
+              -0.0009018925447890069,
+              -0.0005545402818825096,
+              9.094947017729282e-12,
+              1.8189894035458565e-11,
+              15.610943930943904,
+              9.264825998083325,
+              -1.8189894035458565e-11,
+              -7.275957614183426e-12
+            ],
+            "PQ_kva": [
+              0.00033064504188614176,
+              -0.0024042554645900983,
+              40.01279658300256,
+              20.02099743128871,
+              -0.0001919718754837585,
+              -0.0026134922956028627,
+              1.9242734386768314e-11,
+              -4.626391734057876e-11,
+              -40.00429437595869,
+              -20.003234297763623,
+              4.716020121933209e-12,
+              -4.826983233559295e-11
+            ],
+            "losses": [
+              8.640880234235118,
+              12.7453856703603
+            ]
+          },
+          "line.l95": {
+            "bus_names": [
+              "95.2",
+              "96.2"
+            ],
+            "node_order": [
+              2,
+              2
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1332.706850511283,
+              -2072.298223432813,
+              -1332.550256389028,
+              -2071.6665117883135
+            ],
+            "I": [
+              -7.806468969291018,
+              -4.632774099216476,
+              7.806823654485925,
+              4.632545977763584
+            ],
+            "PQ_kva": [
+              20.004224209049745,
+              10.003201997448123,
+              -20.000075228821615,
+              -10.000034798032525
+            ],
+            "losses": [
+              4.148980228132132,
+              3.1671994155985885
+            ]
+          },
+          "load.s76a": {
+            "bus_names": [
+              "76.1.2"
+            ],
+            "node_order": [
+              1,
+              2
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              2463.7630040163685,
+              -169.65622366296174,
+              -1324.8949961641968,
+              -2087.8178713595257
+            ],
+            "I": [
+              31.20523496510459,
+              -5.756110797427268,
+              -31.20523496510459,
+              5.756110797427268
+            ],
+            "PQ_kva": [
+              77.85886345953982,
+              8.8875305070254,
+              29.325948667000922,
+              72.7770896329966
+            ],
+            "losses": [
+              107184.81212654074,
+              81664.620140022
+            ]
+          },
+          "load.s76b": {
+            "bus_names": [
+              "76.2.3"
+            ],
+            "node_order": [
+              2,
+              3
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1324.8949961641968,
+              -2087.8178713595257,
+              -1138.2789726789285,
+              2190.6683502310016
+            ],
+            "I": [
+              -12.741061908811607,
+              -16.287190978082744,
+              12.741061908811607,
+              16.287190978082744
+            ],
+            "PQ_kva": [
+              50.88525756708953,
+              5.022198924882509,
+              21.176950929453074,
+              46.45080808632492
+            ],
+            "losses": [
+              72062.2084965426,
+              51473.00701120743
+            ]
+          },
+          "load.s76c": {
+            "bus_names": [
+              "76.3.1"
+            ],
+            "node_order": [
+              3,
+              1
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1138.2789726789285,
+              2190.6683502310016,
+              2463.7630040163685,
+              -169.65622366296174
+            ],
+            "I": [
+              -7.486842491578554,
+              19.275747405146284,
+              7.486842491578554,
+              -19.275747405146284
+            ],
+            "PQ_kva": [
+              50.7488851474243,
+              5.539989064482681,
+              21.716056060687222,
+              46.22068390728331
+            ],
+            "losses": [
+              72464.94120811153,
+              51760.67297176599
+            ]
+          },
+          "load.s77b": {
+            "bus_names": [
+              "77.2"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1329.2707029998944,
+              -2088.3022121968693,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -15.492395517130678,
+              -9.292918905131902,
+              15.492395517130678,
+              9.292918905131902
+            ],
+            "PQ_kva": [
+              40.000010587561775,
+              19.99999898470716,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              40000.010587561774,
+              19999.998984707163
+            ]
+          },
+          "load.s79a": {
+            "bus_names": [
+              "79.1"
+            ],
+            "node_order": [
+              1,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              2466.207293687736,
+              -174.05431356045128,
+              0.0,
+              0.0
+            ],
+            "I": [
+              16.522089243967223,
+              -9.77193436998589,
+              -16.522089243967223,
+              9.77193436998589
+            ],
+            "PQ_kva": [
+              42.44774432935733,
+              21.223874914753846,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              42447.74432935733,
+              21223.874914753847
+            ]
+          },
+          "load.s80b": {
+            "bus_names": [
+              "80.2"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1334.6948416657544,
+              -2090.8252223359373,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -15.472928058773117,
+              -9.253947416437931,
+              15.472928058773117,
+              9.253947416437931
+            ],
+            "PQ_kva": [
+              40.00002392996871,
+              19.999992366906422,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              40000.02392996871,
+              19999.992366906423
+            ]
+          },
+          "load.s82a": {
+            "bus_names": [
+              "82.1"
+            ],
+            "node_order": [
+              1,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              2475.460714633798,
+              -179.5124418380675,
+              0.0,
+              0.0
+            ],
+            "I": [
+              15.491245603282529,
+              -9.202676119346705,
+              -15.491245603282529,
+              9.202676119346705
+            ],
+            "PQ_kva": [
+              39.999964773298245,
+              19.999991877582907,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              39999.96477329825,
+              19999.991877582906
+            ]
+          },
+          "load.s83c": {
+            "bus_names": [
+              "83.3"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1130.2978962112988,
+              2204.710359743277,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -0.0910314767894084,
+              9.024824633641462,
+              0.0910314767894084,
+              -9.024824633641462
+            ],
+            "PQ_kva": [
+              20.00001705135973,
+              10.000042257140512,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              20000.01705135973,
+              10000.042257140512
+            ]
+          },
+          "load.s84c": {
+            "bus_names": [
+              "84.3"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1126.6549270009548,
+              2195.2920484118963,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -0.09527197351474971,
+              9.061529159129519,
+              0.09527197351474971,
+              -9.061529159129519
+            ],
+            "PQ_kva": [
+              20.00004154785507,
+              10.000066667402653,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              20000.041547855068,
+              10000.066667402652
+            ]
+          },
+          "load.s85c": {
+            "bus_names": [
+              "85.3"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1124.43338653292,
+              2193.144667529322,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -0.18343269210598517,
+              18.144654037091094,
+              0.18343269210598517,
+              -18.144654037091094
+            ],
+            "PQ_kva": [
+              40.00010908879629,
+              20.00016035585177,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              40000.10908879629,
+              20000.160355851767
+            ]
+          },
+          "load.s86b": {
+            "bus_names": [
+              "86.2"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1328.5505238165956,
+              -2080.459343048821,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -7.774968871675787,
+              -4.6482844090801905,
+              7.774968871675787,
+              4.6482844090801905
+            ],
+            "PQ_kva": [
+              20.000005695141645,
+              10.000025944459642,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              20000.005695141645,
+              10000.025944459641
+            ]
+          },
+          "load.s87b": {
+            "bus_names": [
+              "87.2"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1330.774739072304,
+              -2076.773231234577,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -15.57650367855859,
+              -9.279395150148567,
+              15.57650367855859,
+              9.279395150148567
+            ],
+            "PQ_kva": [
+              40.0000170683691,
+              20.000081216169637,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              40000.017068369096,
+              20000.081216169638
+            ]
+          },
+          "load.s88a": {
+            "bus_names": [
+              "88.1"
+            ],
+            "node_order": [
+              1,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              2459.98598577924,
+              -172.97912726345515,
+              0.0,
+              0.0
+            ],
+            "I": [
+              15.611395056791842,
+              -9.227889727430673,
+              -15.611395056791842,
+              9.227889727430673
+            ],
+            "PQ_kva": [
+              40.000045369705596,
+              20.00003391550679,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              40000.04536970559,
+              20000.033915506792
+            ]
+          },
+          "load.s90b": {
+            "bus_names": [
+              "90.2"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1333.5661224661355,
+              -2073.9664857969265,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -16.0234433091258,
+              -9.511650053563468,
+              16.0234433091258,
+              9.511650053563468
+            ],
+            "PQ_kva": [
+              41.09516459802601,
+              20.54767013000846,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              41095.16459802601,
+              20547.67013000846
+            ]
+          },
+          "load.s92c": {
+            "bus_names": [
+              "92.3"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1136.0278311733512,
+              2198.563493195109,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -0.24000685595464072,
+              18.06967459310463,
+              0.24000685595464072,
+              -18.06967459310463
+            ],
+            "PQ_kva": [
+              39.99998136235191,
+              19.99998292639445,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              39999.98136235191,
+              19999.98292639445
+            ]
+          },
+          "load.s94a": {
+            "bus_names": [
+              "94.1"
+            ],
+            "node_order": [
+              1,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              2456.196311416107,
+              -171.93017869094783,
+              0.0,
+              0.0
+            ],
+            "I": [
+              15.638765523024047,
+              -9.23738273902519,
+              -15.638765523024047,
+              9.23738273902519
+            ],
+            "PQ_kva": [
+              40.00006305771033,
+              20.00004965985313,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              40000.06305771033,
+              20000.049659853128
+            ]
+          },
+          "load.s95b": {
+            "bus_names": [
+              "95.2"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1332.706850511283,
+              -2072.298223432813,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -7.804471216360751,
+              -4.632026706317291,
+              7.804471216360751,
+              4.632026706317291
+            ],
+            "PQ_kva": [
+              20.000012969056762,
+              10.00005811323664,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              20000.012969056763,
+              10000.05811323664
+            ]
+          },
+          "load.s96b": {
+            "bus_names": [
+              "96.2"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 2,
+            "n_terminals": 1,
+            "V": [
+              -1332.550256389028,
+              -2071.6665117883135,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -7.806819114402571,
+              -4.632519817548637,
+              7.806819114402571,
+              4.632519817548637
+            ],
+            "PQ_kva": [
+              20.00001498369113,
+              10.000060252295015,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              20000.01498369113,
+              10000.060252295014
+            ]
+          },
+          "capacitor.c83": {
+            "bus_names": [
+              "83",
+              "83.0.0.0"
+            ],
+            "node_order": [
+              1,
+              2,
+              3,
+              0,
+              0,
+              0
+            ],
+            "n_conductors": 3,
+            "n_terminals": 2,
+            "V": [
+              2478.1836582730994,
+              -180.63916161249733,
+              -1341.3901681554776,
+              -2095.720472789135,
+              -1130.2978962112988,
+              2204.710359743277,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "I": [
+              6.262914719368204,
+              85.92075368457954,
+              72.66042689496354,
+              -46.50714802684025,
+              -76.43919978769682,
+              -39.18839784386437,
+              -6.262914719368204,
+              -85.92075368457954,
+              -72.66042689496354,
+              46.50714802684025,
+              76.43919978769682,
+              39.18839784386437
+            ],
+            "PQ_kva": [
+              0.0,
+              -214.05873535179043,
+              0.0,
+              -214.66017531752829,
+              0.0,
+              -212.82085930123256,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              0.0,
+              -641539.7699705514
+            ]
+          },
+          "capacitor.c88a": {
+            "bus_names": [
+              "88.1",
+              "88.0.0.0"
+            ],
+            "node_order": [
+              1,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              2459.98598577924,
+              -172.97912726345515,
+              0.0,
+              0.0
+            ],
+            "I": [
+              1.4990554573888877,
+              21.318499378633604,
+              -1.4990554573888877,
+              -21.318499378633604
+            ],
+            "PQ_kva": [
+              4.547473508864641e-16,
+              -52.70251501402075,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              4.547473508864641e-13,
+              -52702.51501402075
+            ]
+          },
+          "capacitor.c90b": {
+            "bus_names": [
+              "90.2",
+              "90.0.0.0"
+            ],
+            "node_order": [
+              2,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1333.5661224661355,
+              -2073.9664857969265,
+              0.0,
+              0.0
+            ],
+            "I": [
+              17.973213463150383,
+              -11.556825411814529,
+              -17.973213463150383,
+              11.556825411814529
+            ],
+            "PQ_kva": [
+              -3.637978807091713e-15,
+              -52.68763321709961,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              -3.637978807091713e-12,
+              -52687.63321709961
+            ]
+          },
+          "capacitor.c92c": {
+            "bus_names": [
+              "92.3",
+              "92.0.0.0"
+            ],
+            "node_order": [
+              3,
+              0
+            ],
+            "n_conductors": 1,
+            "n_terminals": 2,
+            "V": [
+              -1136.0278311733512,
+              2198.563493195109,
+              0.0,
+              0.0
+            ],
+            "I": [
+              -19.052984339957373,
+              -9.84493763500364,
+              19.052984339957373,
+              9.84493763500364
+            ],
+            "PQ_kva": [
+              -3.637978807091713e-15,
+              -53.073318955778475,
+              0.0,
+              0.0
+            ],
+            "losses": [
+              -3.637978807091713e-12,
+              -53073.31895577848
+            ]
+          }
+        },
+        "tap": {},
+        "versions": {
+          "direct": "0.9.4",
+          "api": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4"
+        },
+        "iterations": 2,
+        "control_iterations": 1
+      }
+    }
+  ],
+  "verification": {
+    "release_build": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/final-release-build-final.log",
+      "log_sha256": "232c190efbe76a586d34f9d71b7ab907832703888fd6e7f434a890d7db39a320",
+      "results": [
+        "Finished `release` profile [optimized] target(s) in 2m 53s"
+      ]
+    },
+    "cli_tests": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/published-cli-tests-final.log",
+      "log_sha256": "2d6c3a46d82d9f538c9dd0210ac84b5e3d36870f1d13640fc02273fdac4efb6d",
+      "results": [
+        "Finished `release` profile [optimized] target(s) in 1m 28s",
+        "test result: ok. 157 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.42s"
+      ]
+    },
+    "all_bundle_projection": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/published-projection.log",
+      "log_sha256": "b4362062af3ff9813e17e98590fcba4a13e40ec2ae5e69ae99e2083d5be22ece",
+      "results": [
+        "Finished `release` profile [optimized] target(s) in 2m 55s",
+        "RSSBUNDLE_PROJECTION_AUDIT enabled=218 disabled=0",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 225 filtered out; finished in 29.27s"
+      ]
+    },
+    "source_and_nodal_model_tests": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/review-green.log",
+      "log_sha256": "53505780bb836d5f2e2485ea12580f5f170e2bd25577fa074f0acb448f8832cc",
+      "results": [
+        "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 2666 filtered out; finished in 0.00s",
+        "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 2647 filtered out; finished in 1.55s",
+        "test result: ok. 65 passed; 0 failed; 0 ignored; 0 measured; 2608 filtered out; finished in 0.05s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2672 filtered out; finished in 0.01s",
+        "test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2672 filtered out; finished in 0.00s"
+      ]
+    },
+    "boundary_and_dynamic_tests": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/review-boundary-regression.log",
+      "log_sha256": "125fcaee21286b00e9d2e5a09b184fc8ea1edee90bffa2d4a7b78a3de3114535",
+      "results": [
+        "test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 2641 filtered out; finished in 0.16s",
+        "test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 2670 filtered out; finished in 0.00s",
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 2620 filtered out; finished in 0.36s"
+      ]
+    },
+    "catalog_tests": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/published-catalog-tests.log",
+      "log_sha256": "a73641abe4bba261c3b08e27729ca940d01e6072459b5d4e0b5abb91f9436e8f",
+      "results": [
+        "Ran 98 tests"
+      ]
+    },
+    "catalog_validation": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/published-catalog.log",
+      "log_sha256": "e8ef37f7fa271fd2572254f4416ba11ca8f5e8e833f1f42776a751921510ca31",
+      "results": [
+        "validated 33 DSA functions, 20 DataFrame study facades, 105 model, 55 data, 10 struct and 135 direct result schemas (151 including inherited bases), 218 projected bundles, zero completeness diagnostics"
+      ]
+    },
+    "entrypoint_tests": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/published-entrypoint-tests.log",
+      "log_sha256": "120fcf1e1b1ef6883b716f1b33b4fbea79c7089f1d1ff950e98c9608d82abb42",
+      "results": [
+        "Ran 4 tests"
+      ]
+    },
+    "final_parity": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/final-parity.log",
+      "log_sha256": "af3f679c953979487d107c42c1b8f5812d12be3e3c0171912cf3a84745f1caa0",
+      "results": []
+    },
+    "final_relocation": {
+      "exit_code": 0,
+      "log": "/tmp/psa-next-bundle-20261218/publication-runs-final.log",
+      "log_sha256": "d5b82fcb83b0689cce03d7599eff44ec8de7542db97096eee0ed7f01a5399e6c",
+      "results": []
+    },
+    "source_unit_test_count": 188,
+    "cli_test_count": 157,
+    "published_bundle_count": 218,
+    "snapshot_routing_boundary": "只在调用方显式Snapshot、无Solve且声明TCC曲线或负荷实际配置Spectrum时新增执行投影；未使用的Spectrum声明继续保留原有静态Snapshot契约。",
+    "review_findings_resolved": [
+      "Bus2仿射源保留完整母线阻抗",
+      "第四导体通过PhaseMap::new保留",
+      "动态、全导体与辐射状路径继续使用原有归一化入口"
+    ],
+    "upstream_source_files_unchanged": 1468,
+    "preexisting_dirty_files_unchanged": 21
+  },
+  "regression_test_source_sha256": {
+    "mems/src/bin/dss2rss/bundle.rs": "b40f2774ec438c9a296d2c6d388555e7203f53974d577a6aedee59d531d218d1"
+  },
+  "build_command": [
+    "cargo",
+    "build",
+    "-p",
+    "mems",
+    "--release",
+    "--no-default-features",
+    "--features",
+    "tensoreval-cli,with_tsa,with_dsa,aoe-strategy,suitesparse-static",
+    "--bin",
+    "tensoreval"
+  ],
+  "runtime_verification_script": "from pathlib import Path\nimport hashlib,json,re,shutil,subprocess,sys,time\nW=Path('/tmp/psa-next-bundle-20261218');CLI=Path(sys.argv[1]) if len(sys.argv)>1 else W/'tensoreval-final';ROOT=W/'publication-final';ROOT.mkdir(exist_ok=True);RUNS=[];REPORT=[]\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ndef run(label,args):\n start=time.monotonic();p=subprocess.run([str(CLI),*map(str,args)],text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT);log=ROOT/(label+'.log');log.write_text(p.stdout)\n RUNS.append({'label':label,'command':[str(CLI),*map(str,args)],'exit_code':p.returncode,'elapsed_s':time.monotonic()-start,'log_sha256':sha(log)})\n (ROOT/'runs.json').write_text(json.dumps(RUNS,ensure_ascii=False,indent=2)+'\\n');assert p.returncode==0,(label,p.stdout[-2500:])\n return p.stdout\nfor label in ['ieee13-zone2','ieee123-zone3']:\n bundle=W/(label+'.rssbundle');manifest=json.loads((bundle/'manifest.json').read_text());original=ROOT/(label+'-original')\n run(label+'-original',['--df','--output-format','parquet','--result-dir',original,bundle])\n main=(bundle/'main.rss').read_text();prelude=next(line for line in main.splitlines() if '= project_dss_snapshot_execution_plan(' in line)\n aliases=[alias.strip() for alias in prelude.split(']')[0].lstrip('[').split(',')]\n match=re.search(r'project_dss_snapshot_execution_plan\\((\".*\")\\)',prelude);assert match\n prelude=prelude[:match.start(1)]+json.dumps(str(bundle/manifest['source']['entry']))+prelude[match.end(1):]\n projector=ROOT/(label+'-project.rss');projector.write_text(prelude+'\\n');frames=ROOT/(label+'-frames')\n run(label+'-project',['--df','--output-format','parquet','--result-dir',frames,projector])\n para=next(item for item in manifest['inputs'] if item['name']=='para');shutil.copy2(bundle/para['path'],frames/'para.parquet')\n bindings=[]\n for alias in aliases:\n  if alias=='snapshot_model_para':continue\n  assert (frames/(alias+'.parquet')).exists();bindings+=['--input',f'{alias}={frames}/{alias}.parquet']\n bindings+=['--input',f'para={frames}/para.parquet'];assert len(bindings)==80\n managed=ROOT/(label+'-managed.rss');managed.write_bytes((bundle/'managed.rss').read_bytes())\n run(label+'-managed',['--df',*bindings,'--output-format','parquet','--result-dir',ROOT/(label+'-managed'),managed])\n moved=ROOT/('renamed-'+label+'.rssbundle');shutil.copytree(bundle,moved)\n hidden=[]\n try:\n  for path in [bundle,W/'Distrib']:\n   target=path.with_name(path.name+'-hidden');assert not target.exists();path.rename(target);hidden.append((path,target))\n  run(label+'-moved',['--df','--output-format','parquet','--result-dir',ROOT/(label+'-moved'),moved])\n  path=moved/'dss';target=moved/'dss-hidden';path.rename(target);hidden.append((path,target))\n  run(label+'-offline-managed',['--df',*bindings,'--output-format','parquet','--result-dir',ROOT/(label+'-offline-managed'),managed])\n finally:\n  for path,target in reversed(hidden):target.rename(path)\n binding=manifest['projection']['results'][0]['binding'];expected=sha(original/'voltage.parquet')\n hashes={'original':expected,'moved':sha(ROOT/(label+'-moved/voltage.parquet')),'managed':sha(ROOT/(label+'-managed')/(binding+'.parquet')),'offline_managed':sha(ROOT/(label+'-offline-managed')/(binding+'.parquet')),'full_measurement_voltage':sha(W/(label+'-fixed-detail/voltage.parquet'))}\n assert len(set(hashes.values()))==1,(label,hashes)\n files={str(p.relative_to(bundle)):sha(p) for p in bundle.rglob('*') if p.is_file()}\n for item in manifest['files']:\n  assert files[item['path']]==item['sha256']\n  if item['path'].startswith('dss/'):\n   source=W/'Distrib'/item['path'][4:];assert source.exists() and sha(source)==item['sha256']\n REPORT.append({'label':label,'binary_sha256':sha(CLI),'frozen_input_count':40,'output_hashes':hashes,'files_sha256':files,'native_reference':json.loads((W/(label+'-native/reference.json')).read_text()),'native_reference_sha256':sha(W/(label+'-native/reference.json'))})\n (ROOT/'report.json').write_text(json.dumps(REPORT,ensure_ascii=False,indent=2)+'\\n');print(label,'原位/搬移/受管/离线受管一致',flush=True)\n"
+}

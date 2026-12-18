@@ -1198,3 +1198,10 @@ Celso路径／调用方研究及PV debugtrace小修候选已经执行验证，�
 原生端口自身也有超过1mVA的KCL残差，不能把281节点电压通过当成全部量测通过。候选生产代码已撤回，
 当前仍214／58／576，正式参考仍502个case／882张CSV；后续需要单独处理低阻抗支路稳定性与参考精度。
 见[复核与重现](celso_recheck_evidence.md)。
+
+## 2026-12-18 分区声明模型的独立 Snapshot
+
+修复单端接地有限源在多相母线上向未连接相盖章的问题，Bus2 仿射、动态与全导体的原有归一化边界保持。
+IEEE13 zone_2 与 IEEE123 zone_3 两个原样模型完成全节点、线路端口和源功率/损耗门禁及四十表离线受管搬移验证，
+以显式调用方 Snapshot 发布。当前为 218 个已发布、56 个未支持独立入口、574 个模型或片段；
+不将独立分区 Snapshot 计为并行 A-Diakoptics 支持。证据见 `partial_phase_source_snapshot_publication_evidence.json`。

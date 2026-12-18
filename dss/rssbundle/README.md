@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 216 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入 Storage Volt-Watt 与 VV_DRC |
+| 已转换并发布 bundle | 218 | 严格转换、求解、适用数值/语义门禁和 bundle 自执行全部通过；最新加入两个分区 Snapshot 模型 |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-216 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+218 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解器固定在 `inputs/para.parquet` 的 `solver=radial|newton`，调用方只有显式提供新的 `para`
 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,21 @@
 单 study `.rssbundle` 使用 schema v2，NEV
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 216 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=216, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 218 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=218, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 216 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 218 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-18 新增 `Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss` 与
+`Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss`。两个原始声明模型均由调用方
+显式请求独立 Snapshot，保留冻结的三路单相边界电源；不代表 A-Diakoptics 并行迭代。
+修复潮流接地有限源向未连接相盖章的问题后，全部 19/52 节点、32/98 个线路端口及源 V/I/PQ、
+总源功率和损耗通过固定 `1e-3` 门禁。统一冻结 Newton 与 `line_model=exact`，常规、受管、
+改名搬移以及全部 DSS 不可见时的四十表离线受管输出逐字节一致，运行只依赖 `tensoreval`。
+见[机器证据](partial_phase_source_snapshot_publication_evidence.json)。原有模型片段分类由 576 降为 574，
+已发布数由 216 增为 218，尚未支持的独立入口仍为 56。
 
 2026-12-18 新增未修改的 `Examples/InverterTechNote/kWRated/11_2_kWRatedViolation.dss` 和
 `Examples/InverterTechNote/ReactivePower/11_3_ReactivePowerViolation.dss`，分别保留 10/15 个
