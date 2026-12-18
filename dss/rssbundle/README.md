@@ -47,9 +47,12 @@ Solve epoch 和 24 点轨迹，冻结 Normal、`line_model=exact` 与原生精�
 Python 仅用于离线独立参考和验收。来源、哈希、逐项误差和边界见
 [机器证据](storage_invcontrol_publication_evidence.json)。
 
-本次复核发现 7 个旧 schema-v3 sequence bundle 的四张冻结输入表缺少当前模板新增的列。
-七个常规 `main.rss` 入口均实跑通过；直接绑定旧冻结表运行 `managed.rss` 会被严格 schema
-校验拒绝。全库投影审计验证的是从来源重新投影的能力，不代表旧冻结表已迁移；本轮未重写旧包。
+2026-12-18 已修复 7 个旧 schema-v3 sequence bundle 的冻结输入兼容问题。五张表缺少
+当前模板新增列，其他历史列值也存在导入版本差异，因此从未修改的包内原始 DSS 完整重建
+48 张输入，保留研究阶段、状态衔接及公开结果列表。七例常规、受管及改名搬移执行均通过；
+Parquet 按稳定键核对，非浮点值一致，归一化数值差异不超过 `1e-12`，微小相量的无定义相角
+单独记录。新增回归直接执行发布包的冻结表，避免重新投影掩盖旧资产失配。
+完整来源、逐表比较及重建摘要见[兼容修复证据](sequence_frozen_input_compatibility_evidence.json)。
 
 2026-12-09 新增未修改的 `Examples/CIM/IEEE13_CDPSM.dss`，固定 Newton 与精确线路模型。
 两个原生 Snapshot 各比较全部 57 个节点（包含通过绕组电流恢复的非零中性点）、
