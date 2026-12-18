@@ -13271,7 +13271,7 @@
           { "name": "electrical_model", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "source_model", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "numerical_parity", "dtype": "bool", "required": true, "nullable": false, "unit": "not_applicable" },
-          { "name": "locked_source_revision", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "locked_source_revision", "dtype": "str", "required": true, "nullable": true, "unit": "not_applicable" },
           { "name": "bus_phase_rows", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "storage_state_rows", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "control_state_rows", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },

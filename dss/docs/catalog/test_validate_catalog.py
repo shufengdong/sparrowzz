@@ -444,6 +444,12 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
             with self.subTest(name=name), self.assertRaisesRegex(AssertionError, expected):
                 self.validator.validate_sequence_manifest_contract("nev", candidate, profile)
 
+    def test_dynamic_handoff_catalog_allows_unknown_source_revision(self):
+        contract = self.read("dataframes.json")["analysis_inputs"]["dynamic_handoff"]["contract"]
+        revision = next(column for column in contract["columns"] if column["name"] == "locked_source_revision")
+        self.assertTrue(revision["required"])
+        self.assertTrue(revision["nullable"], "未知来源必须以 null 表示，不能伪造固定发布提交")
+
     def test_network_dynamics_catalog_publishes_unified_v14_additively(self):
         functions = self.read("functions.json")
         facades = self.read("study_facades.json")
