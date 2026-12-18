@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/master.dss",
+    "root": "dss",
+    "tree_sha256": "acc98c92632a700cae7f23152dd278dd67551af3376891258c7639de7a669510"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_snapshot_execution",
+    "projector": "project_dss_snapshot_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Branches.dss",
+      "role": "dss-source",
+      "sha256": "12f02aef355417440be85fca307418d49fad8623dfe4ab436dea1ca6d2ede8c8"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Capacitors.dss",
+      "role": "dss-source",
+      "sha256": "816a09be5c8437038e0b2986956d37e8e4357fc4ad61a5caced3aba3b29410bb"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/GrowthShape.DSS",
+      "role": "dss-source",
+      "sha256": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/LineCode.DSS",
+      "role": "dss-source",
+      "sha256": "7981690c0958d9ec8e17dd0a26412300fd17101c33c20fad4ba780de1119256c"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/LineGeometry.DSS",
+      "role": "dss-source",
+      "sha256": "94184d1737c221f81430106d417e28d244d0a05ae5f63eff2f53582d1ec5a99a"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/LoadShape.DSS",
+      "role": "dss-source",
+      "sha256": "8e457d22f4f34405158468bde90a37b33d3082b4fcf7335237e1871209f99b32"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Loads.dss",
+      "role": "dss-source",
+      "sha256": "95976b7c1fdfeea37f318ba7cc7fde17f7c9f70ffc434c5734a4401a623816c9"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Spectrum.DSS",
+      "role": "dss-source",
+      "sha256": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/TCC_Curve.DSS",
+      "role": "dss-source",
+      "sha256": "024272ff7719449655d6b87326c498f51bcc07a9565fcddc894cb3435c9c9fa3"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Transformers.dss",
+      "role": "dss-source",
+      "sha256": "bff6cba5044adc7c41bd9ba523cdba79e0bc4e33184f7c2c4936ca49ef821b26"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Vsource.dss",
+      "role": "dss-source",
+      "sha256": "e58aed6f77e31e0d705dc7f00e651c6cc238f7752a64d214b40f1d5a88cab696"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/WireData.DSS",
+      "role": "dss-source",
+      "sha256": "cfa1635ed33c4634e4faf34b27dfffad724b83e00e3670cdefaf77d9b2b35b86"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/master.dss",
+      "role": "dss-entry",
+      "sha256": "70279bb8efa7cc18df5d4b2f51c720dfe5e81462310311d0b762994e38eedaab"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "9c8650b1c1cc6270da07819dd53779ff341d12f396b7be037d32a9502da04703"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "d1c5f5bed0e483f13cc674a22e8dc554803695ecb96a4f71c89fbb4b0452bc9a",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
+    }
+  ]
+}

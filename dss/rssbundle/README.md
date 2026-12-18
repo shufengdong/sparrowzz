@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 222 | 按各自引擎历史验收后发布；最新精度复核范围见下；最新加入 NEVMASTER 全导体独立 Snapshot |
+| 已转换并发布 bundle | 224 | 按各自参考口径验收；最新加入 TnD Transmission 与 ckt24 zone_2 独立 Snapshot |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-222 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+224 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,32 @@
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 222 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=222, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 224 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=224, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 222 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 224 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-18 新增 TnD Transmission 与 ckt24 的 `Torn_Circuit/zone_2/master.dss` 独立
+Snapshot，冻结已有 Newton/exact 与 `tol=1e-8`，未改上游 DSS、门槛或生产求解逻辑。
+分别覆盖 3440/4514 个节点、5680/7724 个线路端口、2372/2460 个变压器端口、
+全部源端口及 24/12 个固定电容端口，均通过原有归一化 `1e-3` 门槛。
+固定电容使用公开投影的 `shunt.g/b` 与实际 PSA 电压核对全部端口，不以空的电容状态表代替验收。
+
+本批参考是原生 `YPrim` 加声明源/负荷参数的完整网络独立精修，未读取或拟合 PSA 结果。
+原始 C-API 仍有 2/9 项近零功率比较失败；其电流与功率接口的缓存工作点不一致，另有
+原生有限源约 `3.4e-10 rad` 的相位数值偏移。精修不是原始 API 门禁通过的证明，两套结果分开保留。
+离线验证器见 [`refine_dss_reference.py`](../../../psa/ci/refine_dss_reference.py)：用 Decimal 60 位
+工作向量检查全网 KCL 和功率平衡，输入原型及导出数值仍为 binary64，不宣称提高源参数精度。
+原位、改名搬移、受管、40 表离线受管及完整测量的电压输出逐字节一致；运行只依赖 `tensoreval`。
+当前 224 个已发布、56 个未支持独立入口、568 个模型或片段；仅为分区独立 Snapshot，
+不代表 A-Diakoptics 并行或完整 ckt24 的年度曲线、监测与计量均已支持。
+详细证书、raw 失败、覆盖和生成脚本保留在既有[机器证据](partial_phase_source_snapshot_publication_evidence.json)
+的 `refined_snapshot_followup` 与两个新增 `cases` 中；以下各批数量和未发布结论保留为历史记录。
+本轮 11 项离线参考测试、163 项 CLI 测试、99 项目录测试及全部 224 个 bundle 运行通过，
+生成 414 张结果表，完成 16 项结果审计；224 个公开投影全部可用。完整数值重跑入口见
+[`replay_dss_reference_acceptance.py`](../../../psa/ci/replay_dss_reference_acceptance.py)，辅助读取器源码与构建材料保存在同一机器证据。
 
 2026-12-18 精度跟进：既有 Ckt5 zone_2 的公共 `tol` 冻结为 `1e-8`，默认迭代上限保持 100。
 2332 个节点、3830 个线路端口、1656 个变压器端口、源功率、损耗及全部电容终态通过原有
