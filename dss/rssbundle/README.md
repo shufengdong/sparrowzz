@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 224 | 按各自参考口径验收；最新加入 TnD Transmission 与 ckt24 zone_2 独立 Snapshot |
+| 已转换并发布 bundle | 226 | 按各自参考口径验收；最新加入完整 Ckt24/Ckt5 声明模型的独立 Snapshot |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-224 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+226 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,32 @@
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 224 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=224, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 226 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=226, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 224 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 226 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-18 新增原样 `EPRITestCircuits/ckt24/master_ckt24.dss` 与
+`EPRITestCircuits/ckt5/Master_ckt5.dss` 声明模型的独立单 Snapshot，冻结 Newton/exact/tol=`1e-8`。
+通用编译路由改按静态准入能力决定是否使用严格执行计划，保留所有曲线、监测与计量定义及源资产；
+已有静态转换契约保持。另修复 Snapshot 忽略 CapControl FOLLOW 信号的问题，负荷时序倍率仍不参与静态计算。
+两例覆盖全部 7522/3437 个原生节点、13022/5674 个线路端口、3712/2372 个变压器端口、
+全部源、0/6 个电抗器端口及 18/24 个电容端口；Ckt5 额外 36 个声明节点仅关联停用设备，逐项证明为零。
+原生 YPrim 加声明参数的完整高精度独立求解通过固定 `1e-3`，raw API 的近零功率失败继续保留。
+
+Ckt24 的 35 个原生监测数值通道通过显式查询对比；自动监测缓冲区原为零样本，未声称样本数相同。
+PSA 单 Snapshot 结果时标为 `time=1.0`，本轮不声明与原生 hour/sec 时间戳一致。
+电表只验证未采样初态；原生最大值哨兵 `-1e50` 与 PSA 初态归零单独记录，不声称二者数值相等。
+这两个包不代表年度曲线、自动监测缓冲区或动态计量轨迹已完整对标。
+原始 21/13 项源资产逐字节保持，原位/改名搬移/受管/40 表离线受管输出一致，运行只依赖 `tensoreval`。
+当前 226 个已发布、56 个未支持独立入口、566 个模型或片段。来源、完整端口、控制终态与重跑参数
+记录在既有[机器证据](partial_phase_source_snapshot_publication_evidence.json)的 `model_snapshot_cases`
+及 `model_snapshot_followup`；以下各批结论为历史记录。
+本轮 2716 项 PSA、165 项 CLI、99 项目录、20 项离线验证测试全部通过；226 个 bundle
+运行生成 416 张结果表、16 项结果审计通过，226 个公开投影全部可用。新旧两批完整重跑通过，
+原生求解在临时源根副本执行，并于验前验后核对完整文件集合，防止 DebugTrace 污染发布资产。
 
 2026-12-18 新增 TnD Transmission 与 ckt24 的 `Torn_Circuit/zone_2/master.dss` 独立
 Snapshot，冻结已有 Newton/exact 与 `tol=1e-8`，未改上游 DSS、门槛或生产求解逻辑。
