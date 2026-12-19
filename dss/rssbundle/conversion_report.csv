@@ -760,7 +760,7 @@ IEEETestCases/37Bus/IEEELineCodes.DSS,not_standalone_entry,TENSOREVAL.DSS.CLASSI
 IEEETestCases/4Bus-DY-Bal/4Bus-DY-Bal.DSS,converted,,,0,IEEETestCases/4Bus-DY-Bal,validated 22 DSS statements as ExecutionPlan with 1 solve epoch(s)
 IEEETestCases/4Bus-GrdYD-Bal/4Bus-GrdYD-Bal.DSS,converted,,,0,IEEETestCases/4Bus-GrdYD-Bal,validated 22 DSS statements as ExecutionPlan with 1 solve epoch(s)
 IEEETestCases/4Bus-OYOD-Bal/4Bus-OYOD-Bal.DSS,converted,,,0,.,Two-study conversion and bundle self-execution passed
-IEEETestCases/4Bus-OYOD-UnBal/4bus-OYOD-UnBal.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,IEEETestCases/4Bus-OYOD-UnBal,source: a model-only deck requires an explicit --study
+IEEETestCases/4Bus-OYOD-UnBal/4bus-OYOD-UnBal.dss,converted,,,0,.,原样开放Y-开放Delta声明模型Snapshot；通用全导体路由与冻结参数修复；Newton/exact/tol=1e-8；原生API及独立参考全部12节点/12线端口/8变压器端口/6源端口/4tap通过固定1e-3，不减公共电位
 IEEETestCases/4Bus-YD-Bal/4Bus-YD-Bal.DSS,converted,,,0,IEEETestCases/4Bus-YD-Bal,validated 22 DSS statements as ExecutionPlan with 1 solve epoch(s)
 IEEETestCases/4Bus-YY-Bal/4Bus-YY-Bal.DSS,converted,,,0,IEEETestCases/4Bus-YY-Bal,validated 22 DSS statements as ExecutionPlan with 1 solve epoch(s)
 IEEETestCases/4Bus-YYD/YYD-Master-step1.DSS,converted,,,0,.,Newton conversion and bundle self-execution passed

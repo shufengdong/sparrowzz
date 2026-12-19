@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 231 | 按各自参考口径验收；最新加入 IEEE123 显式常开开关版本的独立 Snapshot |
+| 已转换并发布 bundle | 232 | 按各自参考口径验收；最新加入四节点开放Y-开放Δ不平衡声明模型的独立 Snapshot |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-231 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+232 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,30 @@
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 231 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=231, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 232 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=232, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 231 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 232 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-19 新增原样 `IEEETestCases/4Bus-OYOD-UnBal/4bus-OYOD-UnBal.dss` 声明模型
+的单次 Snapshot，冻结 Newton/exact/tol=`1e-8`。原始 API 与完整独立参考均通过固定 `1e-3`，
+覆盖全部 12 个对地节点电压、12 个线路端口、8 个变压器物理端口、6 个源端口、4 行绕组 V/I/tap
+和 12 个线路导体端子状态；没有减去公共电位来绕过电压门禁。
+
+此前简化变压器组固定了三线侧公共电位，忽略其由不对称线路对地电容确定的物理约束。
+现按通用接线与精确线路能力复用已有全导体模型，原先约 5%～7% 的电压差消除；
+独立非对称电容夹具直接校验总对地充电电流 KCL，不新增模型、案例 feature 或固定节点规则。
+另修复静态 bundle 导入覆盖冻结同名输入的问题，有效单步迭代预算不足以收敛时必须拒绝发布。
+
+公开 `dss_static_newton_v1` 合同的 21 表原位、改名搬移、受管及离线受管电压结果逐字节一致，
+运行仅需 `tensoreval`；离线重放同时支持该合同及既有 40 表 Snapshot 执行合同。
+来源、完整参考、参数与通用修复回归材料追加到既有
+[机器证据](partial_phase_source_snapshot_publication_evidence.json)的 `single_phase_port_model_snapshot_cases`
+和 `single_phase_port_model_snapshot_followup`。本例无电容控制、调压器、Monitor、EnergyMeter；
+不声明自动控制、计量、年度时序或原生时间戳等价。
+当前为 232 个已发布、56 个未支持独立入口、560 个模型或片段；以下数量保留为历史记录。
 
 2026-12-19 新增原样 `IEEETestCases/123Bus/IEEE123Switches.dss` 声明模型的显式单次
 Snapshot，冻结 Newton/exact/tol=`1e-8`；DSS 字节、生产求解器和固定 `1e-3` 门槛未改。
