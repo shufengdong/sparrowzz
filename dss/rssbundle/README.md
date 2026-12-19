@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 226 | 按各自参考口径验收；最新加入完整 Ckt24/Ckt5 声明模型的独立 Snapshot |
+| 已转换并发布 bundle | 227 | 按各自参考口径验收；最新加入完整 Ckt7 声明模型的独立 Snapshot |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-226 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+227 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,38 @@
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 226 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=226, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 227 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=227, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 226 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 227 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-19 新增原样 `EPRITestCircuits/ckt7/Master_ckt7.dss` 声明模型的独立单 Snapshot，
+冻结 Newton/exact/tol=`1e-8`，未修改生产求解器、官方 DSS 字节或固定 `1e-3` 门槛。
+覆盖全部 2452 个节点、4456 个线路端口、776 个变压器物理端口、6 个电源端口及 12 个电容端口，
+并逐项核对两个 CapControl 的电容终态。一个 EnergyMeter 仅验证未采样初态，
+原生 10 个最大值寄存器的 `-1e50` 哨兵与 PSA 归零分开记录；不声称区域寄存器或年度轨迹等价。
+本例没有 RegControl 或 Monitor，不据此增加相应功能声明。
+
+离线独立参考显式选 `--line-precision declared_pi`：从原生 binary64 的线路 R/X/C、长度和
+基频在 Decimal 中重组闭合 π 线路，保留未被双精度大串联导纳表达的微小并联电容；其他元件
+沿用原生 YPrim 与声明源/负荷参数。原型系数另作舍入一致性校验，额外中性导体、非基频、
+开断及 LongLineCorrection 分布参数模型拒绝。通用三相空载线路的解析充电功率回归
+验证该参考，不以 PSA 结果拟合；旧默认 YPrim 精修保持原合同。
+原始 API 及原 YPrim 精修各有 6 项近零线路功率失败，均继续保存，不宣称它们通过。
+声明 π 参考的完整 KCL 小于 `3e-22 A`、功率平衡残差小于 `5e-18 VA`，
+全部节点和端口仍按固定输出门槛比较；仅原生已接受控制终态被用于电气精修，PSA 控制终态另行核对。
+
+原位、独立改名搬移、受管及 40 表离线受管的电压 Parquet 逐字节一致；搬移时隐藏实际转换输入
+和原候选目录，离线执行时再隐藏全部 DSS 源。运行只需 `tensoreval`，不依赖 Python/OpenDSS。
+来源、完整通过/失败结果、可重跑生成器、文件集合及哈希保存在既有[机器证据](partial_phase_source_snapshot_publication_evidence.json)
+的 `declared_pi_model_snapshot_cases` 和 `declared_pi_model_snapshot_followup`。
+本轮 24 项离线参考、165 项 CLI、99 项目录和 64 项 PSA 契约测试通过；
+227 个 bundle 全量实际执行通过，生成 417 张结果表，16 项结果审计通过；
+公开投影为 227 个启用、0 个禁用。新版工具默认模式对旧 Ckt24/Ckt5 两例完整重跑，
+冻结参考逐值一致；1468 份锁定上游文件哈希不变。
+当前为 227 个已发布、56 个未支持独立入口、565 个模型或片段；以下数量保留为历史快照。
 
 2026-12-18 新增原样 `EPRITestCircuits/ckt24/master_ckt24.dss` 与
 `EPRITestCircuits/ckt5/Master_ckt5.dss` 声明模型的独立单 Snapshot，冻结 Newton/exact/tol=`1e-8`。

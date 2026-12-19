@@ -44,7 +44,7 @@ EPRITestCircuits/ckt7/Lines_ckt7.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIF
 EPRITestCircuits/ckt7/Load_XFMR_ckt7.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,EPRITestCircuits/ckt7,source: a model-only deck requires an explicit --study
 EPRITestCircuits/ckt7/Loads_ckt7.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,EPRITestCircuits/ckt7,source: a model-only deck requires an explicit --study
 EPRITestCircuits/ckt7/Loadshapes_ckt7.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,EPRITestCircuits/ckt7,source: a model-only deck requires an explicit --study
-EPRITestCircuits/ckt7/Master_ckt7.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,EPRITestCircuits/ckt7,source: a model-only deck requires an explicit --study
+EPRITestCircuits/ckt7/Master_ckt7.dss,converted,,,0,.,原样完整Ckt7显式单Snapshot；Newton/exact/tol=1e-8；独立R/X/C高精度π参考完整2452节点/4456线路端口/776变压器端口及源/电容终态通过固定1e-3；原始API与YPrim精修失败独立保留；非年度轨迹
 EPRITestCircuits/ckt7/Monitors_ckt7.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,EPRITestCircuits/ckt7,source: a model-only deck requires an explicit --study
 EPRITestCircuits/ckt7/RunDSS_ckt7.dss,converted,,,0,.,validated 6095 DSS statements as ExecutionPlan with 2 solve epoch(s) and 8760 Yearly points
 EPRITestCircuits/ckt7/Services_ckt7.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,EPRITestCircuits/ckt7,source: a model-only deck requires an explicit --study
