@@ -1,0 +1,8 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/IEEETestCases/34Bus/ieee34Mod2.dss
+// dss2rss.source-tree-sha256=b921d377a3dca7df48d96b8a3fd3c7b183c4d813606bfc44992f5741d9a49cbb
+// dss2rss.psa-contract-version=0.1.0
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, snapshot_model_para] = project_dss_snapshot_execution_plan("dss/IEEETestCases/34Bus/ieee34Mod2.dss");
+voltage = ds_execution_plan(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, para);

@@ -750,8 +750,8 @@ IEEETestCases/123Bus/WindRamp.DSS,unsupported,READ.IO.OPEN,READ.IO.OPEN,1,.,sour
 IEEETestCases/123Bus/WindRampRevRegTest.DSS,unsupported,READ.IO.OPEN,READ.IO.OPEN,1,.,source: cannot open referenced file `IEEETestCases/123Bus/Windoutput.txt`
 IEEETestCases/13Bus/IEEE13Nodeckt.dss,converted,,,0,.,validated 201 DSS statements as ExecutionPlan with 1 solve epoch(s)
 IEEETestCases/13Bus/IEEELineCodes.DSS,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,.,source: a model-only deck requires an explicit --study
-IEEETestCases/34Bus/ieee34Mod1.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,.,source: a model-only deck requires an explicit --study
-IEEETestCases/34Bus/ieee34Mod2.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,.,source: a model-only deck requires an explicit --study
+IEEETestCases/34Bus/ieee34Mod1.dss,converted,,,0,.,原样声明模型显式单Snapshot；Newton/exact/tol=1e-8；原生API与独立参考均通过95节点、全部线路/变压器/源/固定电容端口和24行tap固定1e-3；非年度或连续分布负荷模型
+IEEETestCases/34Bus/ieee34Mod2.dss,converted,,,0,.,原样声明模型显式单Snapshot；Newton/exact/tol=1e-8；原生API与独立参考均通过138节点、全部线路/变压器/源/固定电容端口和24行tap固定1e-3；非年度或连续分布负荷模型
 IEEETestCases/34Bus/IEEELineCodes.DSS,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,.,source: a model-only deck requires an explicit --study
 IEEETestCases/34Bus/Run_IEEE34Mod1.dss,converted,,,0,.,Two-epoch conversion numerical comparison and bundle self-execution passed
 IEEETestCases/34Bus/Run_IEEE34Mod2.dss,converted,,,0,.,Two-epoch conversion numerical comparison and bundle self-execution passed
