@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 227 | 按各自参考口径验收；最新加入完整 Ckt7 声明模型的独立 Snapshot |
+| 已转换并发布 bundle | 228 | 按各自参考口径验收；最新加入 IEEE123 声明模型的独立 Snapshot |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-227 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+228 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,35 @@
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 227 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=227, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 228 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=228, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 227 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 228 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-19 新增原样 `IEEETestCases/123Bus/IEEE123Master.dss` 声明模型的一次显式 Snapshot，
+冻结 Newton/exact/tol=`1e-8`。全部 278 个节点、526 个线路端口、40 个变压器物理端口、
+6 个电源端口及 12 个固定电容端口通过固定 `1e-3` 门槛；8 个变压器的 24 行绕组 tap
+全部核对，覆盖 7 个 RegControl 的最终档位。源文件和 PSA 生产求解器未改。
+
+离线参考显式使用 `--line-precision declared_pi --allow-delta-loads`，以声明线电压、功率
+和线圈关联关系表示单相线间/三相三角形负荷模型 1～5；默认参考合同仍拒绝三角形负荷。
+本例有 7 个单相线间负荷，参考生成器同时通过非平衡三相、端子重排和低/中/高电压段的独立验证；
+二相与开断负荷继续失败关闭。三角形绕组观测量按绕组位置及 Lead/Lag 对应相邻导体，
+再还原成物理端子 V/I/PQ 核对，未把线圈标签直接等同于原生端子相号。
+独立参考全网 KCL 小于 `7e-23 A`，功率平衡残差小于 `5e-19 VA`；
+原始 API 的两个近零线路功率失败继续保留，不作为原始 API 门禁通过声明。
+
+原位、独立改名搬移、受管及 40 表离线受管输出逐字节一致，运行只需 `tensoreval`。
+本例没有 EnergyMeter 或 Monitor；只验证单 Snapshot 的电气与档位终态，不声明年度时序、
+控制队列全过程或原生 hour/sec 时戳一致。可重跑参考、全部量测、控制和原始失败记录见既有
+[机器证据](partial_phase_source_snapshot_publication_evidence.json)的 `delta_model_snapshot_cases`
+与 `delta_model_snapshot_followup`。本轮 28 项离线参考、165 项 CLI、99 项目录及 64 项 PSA
+契约测试通过；228 个 bundle 实际执行生成 418 张结果表，16 项结果审计通过，公开投影全部可用。
+新包完整隔离重放通过；当前生成器对旧 Ckt24/Ckt5 默认参考及 Ckt7 声明 π 参考逐值重现，
+1468 份锁定上游文件哈希不变。
+当前为 228 个已发布、56 个未支持独立入口、564 个模型或片段；以下数量及未发布结论保留为历史快照。
 
 2026-12-19 新增原样 `EPRITestCircuits/ckt7/Master_ckt7.dss` 声明模型的独立单 Snapshot，
 冻结 Newton/exact/tol=`1e-8`，未修改生产求解器、官方 DSS 字节或固定 `1e-3` 门槛。
