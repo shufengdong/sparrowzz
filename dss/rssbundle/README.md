@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 230 | 按各自参考口径验收；最新加入 IEEE34 Mod1/Mod2 声明模型的独立 Snapshot |
+| 已转换并发布 bundle | 231 | 按各自参考口径验收；最新加入 IEEE123 显式常开开关版本的独立 Snapshot |
 | 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-230 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+231 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,36 @@
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 230 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=230, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 231 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=231, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 230 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 231 个发布入口；
 其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-19 新增原样 `IEEETestCases/123Bus/IEEE123Switches.dss` 声明模型的显式单次
+Snapshot，冻结 Newton/exact/tol=`1e-8`；DSS 字节、生产求解器和固定 `1e-3` 门槛未改。
+覆盖全部 274 个节点、526 个线路端口、40 个变压器物理端口、6 个源端口、12 个固定电容端口
+及 24 行绕组 tap，核对 7 个调压器终态。
+
+本例保留 Sw7、Sw8 的实际终端开断及原母线连接，未改成另命名的空接母线。
+原生 `IsOpen` 通过显式 `--capture-observations --capture-line-states` 导出，按节点顺序核对
+公共投影的 126 个线路、526 个导体端子状态，其中 4 个为开断；另有端子重排、两端部分开断、
+闭合和停用线路回归。PSA 常开支路电流/功率为零，原生微小正则电流保留在参考中并实际比较。
+
+独立参考使用完整原生 YPrim 加声明源/负荷参数，不重组开断线路；全网 KCL 小于 `5e-23 A`、
+功率平衡残差小于 `6e-19 VA`。原始 API 的两项近零线路功率失败独立保留，不声明其完整门禁通过；
+原始 API 的固定电容端口及开断状态补充门禁通过。
+原位、改名搬移、受管、40 表离线受管及全量测电压字节一致，运行仅需 `tensoreval`。
+本例无 Monitor/EnergyMeter，仅验证单 Snapshot 电气、档位及开断终态，不声明动作时序、
+年度轨迹或原生时间戳一致。完整来源、参考、失败记录及重放材料追加到既有
+[机器证据](partial_phase_source_snapshot_publication_evidence.json)的 `open_switch_model_snapshot_cases`
+与 `open_switch_model_snapshot_followup`。
+本轮 29 项参考、165 项 CLI、99 项目录和 64 项 PSA 契约测试通过；231 个 bundle
+实际运行生成 421 张结果表，16 项结果审计通过，231 个公开投影全部启用。
+新包完整隔离重放通过；当前生成器在旧 Ckt24/Ckt5/Ckt7/IEEE123/IEEE34 Mod1/Mod2 六例中
+逐值重现参考与默认观察量，原始 API 通过或失败状态保持。1468 份官方源文件集合与哈希不变。
+当前为 231 个已发布、56 个未支持独立入口、561 个模型或片段；以下数量保留为历史记录。
 
 2026-12-19 新增原样 `IEEETestCases/34Bus/ieee34Mod1.dss` 与 `ieee34Mod2.dss`
 声明模型的显式单次 Snapshot，冻结 Newton/exact/tol=`1e-8`；源文件和生产求解器未改。

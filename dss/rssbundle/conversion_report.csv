@@ -735,7 +735,7 @@ IEEETestCases/123Bus/CircuitPlottingScripts.dss,not_standalone_entry,TENSOREVAL.
 IEEETestCases/123Bus/IEEE123Loads.DSS,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,IEEETestCases/123Bus,source: a model-only deck requires an explicit --study
 IEEETestCases/123Bus/IEEE123Master.dss,converted,,,0,.,原样IEEE123声明模型显式单Snapshot；Newton/exact/tol=1e-8；独立声明π与Delta负荷参考通过278节点/526线端口/40变压器端口/源/电容及24绕组tap固定1e-3；原生API近零2项失败保留，非年度轨迹
 IEEETestCases/123Bus/IEEE123Regulators.DSS,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,IEEETestCases/123Bus,source: a model-only deck requires an explicit --study
-IEEETestCases/123Bus/IEEE123Switches.dss,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,.,source: a model-only deck requires an explicit --study
+IEEETestCases/123Bus/IEEE123Switches.dss,converted,,,0,.,原样显式常开开关声明模型单Snapshot；Newton/exact/tol=1e-8；完整独立参考274节点/526线路端口/40变压器端口/源/固定电容及24tap通过1e-3；126线路526导体端子状态逐项核对，4开断；raw近零2项失败保留
 IEEETestCases/123Bus/IEEELineCodes.DSS,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,.,source: a model-only deck requires an explicit --study
 IEEETestCases/123Bus/P174_Run_SolarRamp.DSS,converted,,,0,.,Three-epoch Duty conversion numerical comparison and bundle self-execution passed
 IEEETestCases/123Bus/P174_Run_VoltageProfile.DSS,converted,,,0,.,Two-epoch voltage-profile comparison and bundle self-execution passed
