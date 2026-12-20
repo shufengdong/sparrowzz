@@ -1,0 +1,122 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/Celso_Example/DSSFiles/IEEE123Master.dss",
+    "root": "dss",
+    "tree_sha256": "5fcc3d02be304936b9036210eea3a07955f1655d2ee2ffe88895ae3aa7fa2187"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_snapshot_execution",
+    "projector": "project_dss_snapshot_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/Capacitors.dss",
+      "role": "dss-source",
+      "sha256": "627fc1a6fc16c33087bd97f7426c9dea940c2e15f109301adf61ee7fa95b2607"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/IEEE123Master.dss",
+      "role": "dss-entry",
+      "sha256": "5e3a262ac3ee3d286157cbfd2eaaa281c5ee1cba654940e97169ef1d78ddb61c"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS",
+      "role": "dss-source",
+      "sha256": "953bc5890998b2ee6321a6fedc997f406fcd51743a324929e127e277c14fa983"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/Lines.dss",
+      "role": "dss-source",
+      "sha256": "58bb240f8ff1a55f2dde5a8e06132ddee1ced9a4fe58c4c69931d49b7c0925d5"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/Loads.dss",
+      "role": "dss-source",
+      "sha256": "bda184ab4fb689654710b205d0233536edbd4cc66ecd3d4793ad2adccb5139e6"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/LoadshapePV2.csv",
+      "role": "data-asset",
+      "sha256": "7c8213588289b423a929a3a90f4c7ed6356f16c0a1199b179f42e3da54daf811"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/Loadshape_carga.csv",
+      "role": "data-asset",
+      "sha256": "6e95399cf0cdcd575e16d662ebf3158a1e98ddde0d1f3607b9fd273df35e6208"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/Loadshapes.dss",
+      "role": "dss-source",
+      "sha256": "a1ef3e1d82f3dee532321fd0c3148ef4247fd58765b0bf8cafad9d275c097fb7"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/Meters.dss",
+      "role": "dss-source",
+      "sha256": "9a10b3b6c16a93c9459f3af4af05cf5d99c729d3bc59aff2f816f79ba57be3df"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/PVSystem.dss",
+      "role": "dss-source",
+      "sha256": "2bb56c6084ab635e00ec2a586eacc7bb219e0a0d3e3f14c582345758894bbeca"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/Regulators.dss",
+      "role": "dss-source",
+      "sha256": "d0f07ad8fa32165f079e51d696752b685af71f7c5e06b959fad1314a95f8f7d8"
+    },
+    {
+      "path": "dss/Examples/Celso_Example/DSSFiles/Switches.dss",
+      "role": "dss-source",
+      "sha256": "fdd110feb395d23f7f7ae9fef42a59e3bd7f6f622e6f56f12068ce6b57ee6f94"
+    },
+    {
+      "path": "dss/Examples/IEEETestCases/IEEELineCodes.DSS",
+      "role": "dss-source",
+      "sha256": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "a327329035bc9c2f8248ee80b87eabdbaa1404a468a9bceb34c1cfc1d0e5c6da"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "5e2f1d9597cb91a9e85f9525ef56eff057520693e0a72934bf678547974582fd",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
+    }
+  ]
+}

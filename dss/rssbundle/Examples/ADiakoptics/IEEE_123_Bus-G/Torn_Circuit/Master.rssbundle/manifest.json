@@ -1,0 +1,127 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Master.DSS",
+    "root": "dss",
+    "tree_sha256": "08c98e6bce32f4cdaadd852ee7ea192c8276675ef14f19045318f63c11ef081b"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_snapshot_execution",
+    "projector": "project_dss_snapshot_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/BusVoltageBases.dss",
+      "role": "dss-source",
+      "sha256": "b10fac8646fb51992368be8a9dbd167d186bc3e82c66671c094a58a238f77113"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/GIScoords.dss",
+      "role": "data-asset",
+      "sha256": "671faf142d744bd3b6c9c841aeb9b91ec526da906530e397f1e7e14d309f6cdd"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/GrowthShape.DSS",
+      "role": "dss-source",
+      "sha256": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Line.DSS",
+      "role": "dss-source",
+      "sha256": "fcb1b79a3ebb6da0044f6c2f098d0d5440feb250e76ba4642d85ab9b313d13fb"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/LineCode.DSS",
+      "role": "dss-source",
+      "sha256": "93354cecbfdc51a2c587b1c79f7cdeb13340c6b7d56b9563ea3f7e623c0f6708"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Load.DSS",
+      "role": "dss-source",
+      "sha256": "fa415fc9ec5d82ef8deee32f06d2446434bf7373d5ace7b40e285d4d53c95689"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/LoadShape.DSS",
+      "role": "dss-source",
+      "sha256": "d69e2f2040fe0e080f2afbf7e88df868b376a9ae245a7704cc581b56e8e0770a"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Master.DSS",
+      "role": "dss-entry",
+      "sha256": "02cea2ecb0e1db27b62c3de6544b02a905644afabe725110206a2dffae18e90a"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/RegControl.DSS",
+      "role": "dss-source",
+      "sha256": "d6710cbdfbe2d67045beb5e8ca791d8ffb11ce490516d3f8a69ca2e304b6a58a"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Spectrum.DSS",
+      "role": "dss-source",
+      "sha256": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/TCC_Curve.DSS",
+      "role": "dss-source",
+      "sha256": "024272ff7719449655d6b87326c498f51bcc07a9565fcddc894cb3435c9c9fa3"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Transformer.DSS",
+      "role": "dss-source",
+      "sha256": "450b5be928b1440dcac2fbba37634c0b0f7cb0757af4727ef7c32fd1eb76ac5c"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Vsource.dss",
+      "role": "dss-source",
+      "sha256": "e425305491ec55ad60c948c706570fca68b2339ef9e7fcf492a362d88411270a"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/buscoords.dss",
+      "role": "data-asset",
+      "sha256": "9c1442ad99921bd7a8738c758e404a37b5271c944bb4f219512882c8004fce7d"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "56d547fbb37b4986597e16daba60c0d8fafaaa451add9c594f1f631a4bbb2464"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "5e2f1d9597cb91a9e85f9525ef56eff057520693e0a72934bf678547974582fd",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
+    }
+  ]
+}

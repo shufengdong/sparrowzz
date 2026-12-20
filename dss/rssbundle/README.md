@@ -18,11 +18,11 @@
 
 | 状态 | 文件数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 232 | 按各自参考口径验收；最新加入四节点开放Y-开放Δ不平衡声明模型的独立 Snapshot |
-| 当前尚未发布的独立入口 | 56 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
+| 已转换并发布 bundle | 244 | 按各自参考口径验收；最新加入 Celso 和 ADiakoptics 既有设备模型的 12 个独立 Snapshot |
+| 当前尚未发布的独立入口 | 55 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
 | 超时 | 0 | 无 |
 
-232 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+244 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -31,12 +31,31 @@
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 232 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=232, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。当前完整 catalog 审计确认 244 个已发布入口均有可用投影，
+稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=244, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 232 个发布入口；
-其余 56 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 244 个发布入口；
+其余 55 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
 当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-19 新增 Celso 光伏示例以及 ADiakoptics 的 IEEE13、IEEE123、EPRI Ckt5、Ckt7、Ckt24
+及 IEEE123 的 zone_2 分区，共 12 个原样声明模型入口；其入口文件没有 Solve，由调用方显式要求单次 Snapshot，冻结
+Newton/exact/tol=`1e-10`。完整独立参考按固定 `1e-3` 验收全部节点、线路/变压器/源物理端口、
+绕组 V/I/物理 tap、光伏相端及回流端，并核对电容、开断、实际 Monitor 和 EnergyMeter。
+原始 API 的近零量差异及原生 Newton 不收敛限制分别保留，不宣称这些原始门禁已全部通过。
+
+本轮仅补齐已有设备能力的通用导入与输出：路径和 GIS 坐标资产、严格限定的非电气元数据、
+零电流额定值、RegControl 初始 TapNum 的源顺序及跨 Solve 传递、变压器物理导体量测和分组绕组身份。
+没有增加设备模型，没有改动潮流方程、案例专用规则或原始 DSS 字节；少量官方路径差异通过
+逐一登记的同字节数据别名处理。12 例均完成 40 表原位、改名搬移、受管和离线受管输出字节一致验证，
+运行仅需 `tensoreval`。完整参考和可重放验收追加到既有
+[机器证据](partial_phase_source_snapshot_publication_evidence.json)的 `existing_model_frontier_snapshot_cases`
+和 `existing_model_frontier_snapshot_followup`。
+
+后续明确的设备模型边界包括启用的 VCCS、AC/DC VSConverter，以及 Generator Model=6 的
+外部 UserModel 接口；IEEE9500 的原生不收敛另记为参考后端阻塞，不能等同设备模型缺失。
+本次 Snapshot 验收不增加年度时序、ADiakoptics 多 actor 并行或原生时间戳等价声明。
+当前为 244 个已发布、55 个未支持独立入口、549 个模型或片段；以下数量保留为历史记录。
 
 2026-12-19 新增原样 `IEEETestCases/4Bus-OYOD-UnBal/4bus-OYOD-UnBal.dss` 声明模型
 的单次 Snapshot，冻结 Newton/exact/tol=`1e-8`。原始 API 与完整独立参考均通过固定 `1e-3`，

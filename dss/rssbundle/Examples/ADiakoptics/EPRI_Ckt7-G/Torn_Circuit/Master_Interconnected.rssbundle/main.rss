@@ -1,0 +1,8 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/Master_Interconnected.dss
+// dss2rss.source-tree-sha256=32ffb01b6eb2d1db56f434746f1a04a5853a74ff831efa191e91450db1a84766
+// dss2rss.psa-contract-version=0.1.0
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, snapshot_model_para] = project_dss_snapshot_execution_plan("dss/Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/Master_Interconnected.dss");
+voltage = ds_execution_plan(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, para);

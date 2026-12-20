@@ -1,0 +1,107 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/master.dss",
+    "root": "dss",
+    "tree_sha256": "183c6dc877fd3237d182d78ca89e4a5e114c5a9d94520445cae63b36bceeee79"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_snapshot_execution",
+    "projector": "project_dss_snapshot_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/Branches.dss",
+      "role": "dss-source",
+      "sha256": "14329889f1f2ee295dd376260a84539584692b820781d44190f741ac8452789a"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/GrowthShape.DSS",
+      "role": "dss-source",
+      "sha256": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/LineCode.DSS",
+      "role": "dss-source",
+      "sha256": "93354cecbfdc51a2c587b1c79f7cdeb13340c6b7d56b9563ea3f7e623c0f6708"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/LoadShape.DSS",
+      "role": "dss-source",
+      "sha256": "d69e2f2040fe0e080f2afbf7e88df868b376a9ae245a7704cc581b56e8e0770a"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/Loads.dss",
+      "role": "dss-source",
+      "sha256": "7a888e184bd1554bb0da4d3dcefe622694b1cad68a06738ed1129426f3552169"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/Spectrum.DSS",
+      "role": "dss-source",
+      "sha256": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/TCC_Curve.DSS",
+      "role": "dss-source",
+      "sha256": "024272ff7719449655d6b87326c498f51bcc07a9565fcddc894cb3435c9c9fa3"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/Transformers.dss",
+      "role": "dss-source",
+      "sha256": "a22801b8576c5bf2e8d239955710a8fea028bdc5b17ed12661c90dd4de70fec1"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/Vsource.dss",
+      "role": "dss-source",
+      "sha256": "e1dfc10a3e525307311d6cef5da0bd54c382ee3b36ecd44e6bcf13b0cb8b9763"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/master.dss",
+      "role": "dss-entry",
+      "sha256": "4432b45112f6d7a6bfc42824ca4674d9c583b074f1af8d07fabebd12f38bcf03"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "58b2b562599c7f761eaa30cfbe3056809841d3970b62b1d7ecb26d01cf2e9b50"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "5e2f1d9597cb91a9e85f9525ef56eff057520693e0a72934bf678547974582fd",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/Master_Interconnected.dss",
+    "root": "dss",
+    "tree_sha256": "34a656fda41ae182ac422b64d5974ecfce9f952c2fc8b9c8acdf0a9ec41ac459"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_snapshot_execution",
+    "projector": "project_dss_snapshot_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/BusVoltageBases.dss",
+      "role": "dss-source",
+      "sha256": "d4a137374a76ef2c0982fc224a2458c3bd44b8f186aab2a587cd0d8fc70f9430"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/Capacitor.DSS",
+      "role": "dss-source",
+      "sha256": "7f8bbfd22a618b8d77d12f9dbf10d2044fe2759ca95cccb696f1ea77fe09b899"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/EnergyMeter.DSS",
+      "role": "dss-source",
+      "sha256": "6142ea39324bc7be97b34ebf274f6ab71fa8e6f6d0641a8a02ec917dde3a70a3"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/GIScoords.dss",
+      "role": "data-asset",
+      "sha256": "249effe8030d2fd4ca321e86a369855b4aa04210e027e48647d6f12d238e02cb"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/GrowthShape.DSS",
+      "role": "dss-source",
+      "sha256": "41b019f3062ae332e35984c84fb3144df22b0dc4a9722e94bc37f975959f59ec"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/Line.DSS",
+      "role": "dss-source",
+      "sha256": "3fda9e53026dd82ccd1005f882ec0a7091b6582461b0078ae613439ef1eee499"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/LineCode.DSS",
+      "role": "dss-source",
+      "sha256": "7981690c0958d9ec8e17dd0a26412300fd17101c33c20fad4ba780de1119256c"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/LineGeometry.DSS",
+      "role": "dss-source",
+      "sha256": "94184d1737c221f81430106d417e28d244d0a05ae5f63eff2f53582d1ec5a99a"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/Load.DSS",
+      "role": "dss-source",
+      "sha256": "1360b7f05a82002785b52f8c33808c068946ccea54e181ede1bb665a5a0e9de8"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/LoadShape.DSS",
+      "role": "dss-source",
+      "sha256": "8e457d22f4f34405158468bde90a37b33d3082b4fcf7335237e1871209f99b32"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/Master_Interconnected.dss",
+      "role": "dss-entry",
+      "sha256": "e2e7e8599aa5eeac196d433cbf4dd0fe3179836a47fd3550049a16f3620fe10e"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/Monitor.DSS",
+      "role": "dss-source",
+      "sha256": "74144a2391a26f93d8aaaa5e9a889930da5fdef1b41f949e02d3748a5ebb93ac"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/RegControl.DSS",
+      "role": "dss-source",
+      "sha256": "19bc0a8f1af4cabe5eee6e993ea53c80a40934f1b7db2f3f13512baf3828be2d"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/Spectrum.DSS",
+      "role": "dss-source",
+      "sha256": "d0a01558a272003b91d79af55a43de8fe1e0e925f01e7957c8687b3752f40766"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/TCC_Curve.DSS",
+      "role": "dss-source",
+      "sha256": "024272ff7719449655d6b87326c498f51bcc07a9565fcddc894cb3435c9c9fa3"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/Transformer.DSS",
+      "role": "dss-source",
+      "sha256": "27b8df8d1cf1bfba656a15750d3cd6bbc256f5984565872be70d005403f35435"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/Vsource.dss",
+      "role": "dss-source",
+      "sha256": "0f31b4da9438a5ec2b4ade30debb377cf0bc175485af7c99a6053ccfbaf4e4e2"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/WireData.DSS",
+      "role": "dss-source",
+      "sha256": "cfa1635ed33c4634e4faf34b27dfffad724b83e00e3670cdefaf77d9b2b35b86"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/buscoords.dss",
+      "role": "data-asset",
+      "sha256": "48f278486d78b2ec506a857c0807e73c43758a06d6e7fd7902d6d2cfaf90e529"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Branches.dss",
+      "role": "dss-source",
+      "sha256": "12f02aef355417440be85fca307418d49fad8623dfe4ab436dea1ca6d2ede8c8"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Capacitors.dss",
+      "role": "dss-source",
+      "sha256": "816a09be5c8437038e0b2986956d37e8e4357fc4ad61a5caced3aba3b29410bb"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Loads.dss",
+      "role": "dss-source",
+      "sha256": "95976b7c1fdfeea37f318ba7cc7fde17f7c9f70ffc434c5734a4401a623816c9"
+    },
+    {
+      "path": "dss/Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/Transformers.dss",
+      "role": "dss-source",
+      "sha256": "bff6cba5044adc7c41bd9ba523cdba79e0bc4e33184f7c2c4936ca49ef821b26"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "a1bc67e8612cab445aac53279f5bde566ff04fa442d0052ce6ba252fc90185de"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "5e2f1d9597cb91a9e85f9525ef56eff057520693e0a72934bf678547974582fd",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
+    }
+  ]
+}
