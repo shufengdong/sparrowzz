@@ -22,14 +22,14 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 
 | `status` | 来源记录数 | 含义 |
 |---|---:|---|
-| `converted` | 244 | 已按各自参考口径验收并发布；最新加入 12 个既有设备模型的独立 Snapshot |
-| `unsupported` | 55 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
+| `converted` | 245 | 已按各自参考口径验收并发布；最新加入 DOC 完整主脚本 |
+| `unsupported` | 54 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
 | `not_standalone_entry` | 549 | 无研究命令的模型、公共定义、模板或会话片段；其中完整模型可继续评估显式研究请求，不能把全部条目当作可发布案例 |
 | 合计 | 848 | 与转换报告的来源条目集合一致；本次扫描无超时 |
 
 状态表示报告中的处理结果和入口分类，不保证每条 `unsupported` 都已自含完整的 Circuit、Solve 或依赖。
 
-本轮新增 12 个发布入口的来源如下，不能按 `56 - 12` 推算未支持研究入口的剩余数：
+上一批新增 12 个发布入口的来源如下，不能按 `56 - 12` 推算未支持研究入口的剩余数：
 
 | 统计类别 | 本轮前 | 本轮后 | 变化 |
 |---|---:|---:|---:|
@@ -41,7 +41,7 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 后者保留原文件无 Solve 的声明，由调用方显式请求单次 Snapshot，不代表实现原作者的多 actor
 或年度运行流程。完整模型须有唯一 Circuit、依赖闭合且研究语义可表示；会话片段和参数定义不能靠补一次 Solve 凑数。
 
-244 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+245 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -50,12 +50,27 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。当前完整 catalog 审计确认 244 个已发布入口均有可用投影，
-稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=244, disabled=0`。本轮新增 bundle 均完成原位置
+原子发布前完成一次自执行。本轮完整 catalog 运行时投影审计为 `enabled=245, disabled=0`；新增入口实际求解及完整隔离重放通过，
+245 个 manifest 的结构和目录一致性检查均无诊断。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 244 个发布入口；
-其余 55 个 `unsupported` 条目保留研究入口的阻塞诊断。CSV 诊断列可能保留首次扫描的历史失败原因，
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 245 个发布入口；
+其余 54 个 `unsupported` 条目保留研究入口的阻塞诊断。CSV 诊断列可能保留首次扫描的历史失败原因，
 后续复核发现的新阻塞见本节和相应证据；当前发布状态以 `status`、本节和实际 manifest 为准。
+
+2026-12-20 新增原样 `Examples/DOCTechNote/ExamplesMaster.dss`，从 `unsupported` 转为
+`converted`，数量为 **245 / 54 / 549**，848 条来源记录总数不变。保留原始唯一 Solve，冻结
+Newton/exact/tol=`1e-10`；仅补齐通用尾部 Relay DebugTrace 的日志元数据准入，没有增加设备模型。
+
+原始 API 和独立声明 π 参考均按固定 `1e-3` 验收全部 1170 个节点、7470 个线路端口、
+560 个变压器物理端口、6 个电源端口及 140 个绕组档位。完整脚本与包含真实 Solve 的
+原样依赖入口逐项核对全部 1940 个物理元件的原型导纳和源/负荷声明参数完全一致；独立参考
+KCL 小于 `3e-21 A`、功率平衡残差小于 `3e-17 VA`，不读取或拟合 PSA 输出。
+
+原脚本在 Solve 后才声明 68 个 Relay 与 77 个 EnergyMeter，因此保留为尾部轨迹，
+不倒灌到已完成研究，不追加 Solve，不声明后续保护动作、计量采样或原生时间戳等价。
+5 份官方来源字节不变；原位、改名搬移、受管、40 表离线受管和完整量测电压逐字节一致，
+运行仅需 `tensoreval`。完整证据与可重放参考追加到既有
+[DOC 家族机器证据](doc_2_2_publication_evidence.json)的 `standalone_master_publication`。
 
 2026-12-19 新增 Celso 光伏示例以及 ADiakoptics 的 IEEE13、IEEE123、EPRI Ckt5、Ckt7、Ckt24
 及 IEEE123 的 zone_2 分区，共 12 个原样声明模型入口；其入口文件没有 Solve，由调用方显式要求单次 Snapshot，冻结
@@ -76,13 +91,13 @@ Newton/exact/tol=`1e-10`。完整独立参考按固定 `1e-3` 验收全部节点
 | 阻塞类别 | 已观察到的例子 | 后续判断依据 |
 |---|---|---|
 | 新设备或外部模型能力 | VCCS、AC/DC VSConverter、Generator Model=6 UserModel | 需要新的设备/外部模型映射及独立数值证据 |
-| 已有模型的解析或执行编排 | Manual Example1 的 LoadShape 位置参数、SeasonTarget 年度默认步数与跨控制器编排、ExamplesMaster 尾部 BatchEdit | 可能复用既有设备，但补齐首个诊断仍不保证后续完整验收通过 |
+| 已有模型的解析或执行编排 | Manual Example1 的 LoadShape 位置参数、SeasonTarget 年度默认步数与跨控制器编排 | 可能复用既有设备，但补齐首个诊断仍不保证后续完整验收通过 |
 | 数据、模板或会话上下文 | WindRamp 的 `Windoutput.txt`、未解析的模板变量、依赖此前已加载电路的脚本 | 先取得真实声明和依赖，不能虚构数据或把片段当完整案例 |
 | 原生参考后端不收敛 | IEEE9500、两项 TnD 模型 | 保留原生失败证据；IEEE9500 还叠加已有 Generator kVA 属性的映射缺口 |
 | 单纯定义文件 | LineCode、Load、Vsource 等公共定义 | 作为依赖或模型资源使用，不单独增加发布数量 |
 
 本次 Snapshot 验收不增加年度时序、ADiakoptics 多 actor 并行或原生时间戳等价声明。
-当前为 244 个已发布、55 个未支持入口、549 个模型或片段；以下数量保留为历史记录。
+当前为 245 个已发布、54 个未支持入口、549 个模型或片段；以下数量保留为历史记录。
 
 2026-12-19 新增原样 `IEEETestCases/4Bus-OYOD-UnBal/4bus-OYOD-UnBal.dss` 声明模型
 的单次 Snapshot，冻结 Newton/exact/tol=`1e-8`。原始 API 与完整独立参考均通过固定 `1e-3`，
