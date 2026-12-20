@@ -1,8 +1,9 @@
 # OpenDSS 官方发行文件转换清单
 
-本目录记录 `tensoreval` 对 OpenDSS 官方公开发行树中独立入口的严格 DSS→RSS bundle
-扫描结果。扫描不会删除命令、补写模型参数或放宽诊断；只有转换、生成脚本验证和 bundle
-自执行全部成功的案例才会生成 `.rssbundle`。模型定义、公共依赖和其他非独立文件不在本文讨论。
+本目录记录 `tensoreval` 对 OpenDSS 官方公开发行树的严格 DSS→RSS bundle 扫描与发布结果，
+同时区分原有研究入口、调用方明确指定研究的完整模型入口，以及公共定义和会话片段。
+扫描不会删除命令、补写设备参数或放宽诊断；只有适用的转换、数值验收、生成脚本验证和
+bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段不因能解析就计入可运行 bundle。
 
 ## 来源和范围
 
@@ -16,11 +17,29 @@
 
 ## 结果
 
-| 状态 | 文件数 | 含义 |
+以下统计以 `conversion_report.csv` 的 848 条 DSS 来源记录为分母，三种 `status` 互斥；
+848 是来源记录数，不是可独立运行或仍待发布的 bundle 数。
+
+| `status` | 来源记录数 | 含义 |
 |---|---:|---|
-| 已转换并发布 bundle | 244 | 按各自参考口径验收；最新加入 Celso 和 ADiakoptics 既有设备模型的 12 个独立 Snapshot |
-| 当前尚未发布的独立入口 | 55 | 当前报告中的 unsupported 独立入口；每条仍需独立通过适用的执行、数值或语义门禁 |
-| 超时 | 0 | 无 |
+| `converted` | 244 | 已按各自参考口径验收并发布；最新加入 12 个既有设备模型的独立 Snapshot |
+| `unsupported` | 55 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
+| `not_standalone_entry` | 549 | 无研究命令的模型、公共定义、模板或会话片段；其中完整模型可继续评估显式研究请求，不能把全部条目当作可发布案例 |
+| 合计 | 848 | 与转换报告的来源条目集合一致；本次扫描无超时 |
+
+状态表示报告中的处理结果和入口分类，不保证每条 `unsupported` 都已自含完整的 Circuit、Solve 或依赖。
+
+本轮新增 12 个发布入口的来源如下，不能按 `56 - 12` 推算未支持研究入口的剩余数：
+
+| 统计类别 | 本轮前 | 本轮后 | 变化 |
+|---|---:|---:|---:|
+| 已发布 `converted` | 232 | 244 | +12 |
+| 未支持入口 `unsupported` | 56 | 55 | -1 |
+| 模型/片段 `not_standalone_entry` | 560 | 549 | -11 |
+
+其中 Celso 1 个入口来自 `unsupported`；ADiakoptics 11 个入口来自 `not_standalone_entry`。
+后者保留原文件无 Solve 的声明，由调用方显式请求单次 Snapshot，不代表实现原作者的多 actor
+或年度运行流程。完整模型须有唯一 Circuit、依赖闭合且研究语义可表示；会话片段和参数定义不能靠补一次 Solve 凑数。
 
 244 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
@@ -35,8 +54,8 @@ schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的
 稳定禁用和投影失败均为 0。本轮完整运行时投影审计为`enabled=244, disabled=0`。本轮新增 bundle 均完成原位置
 和独立目录改名搬移执行，结果逐字节一致。已经位于 `sparrowzz/dss/models` 的
 静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 244 个发布入口；
-其余 55 个 unsupported 入口记录当前转换或数值门禁诊断。历史首诊断用于说明改造来源，
-当前发布状态以 `status`、本节和实际 manifest 为准。
+其余 55 个 `unsupported` 条目保留研究入口的阻塞诊断。CSV 诊断列可能保留首次扫描的历史失败原因，
+后续复核发现的新阻塞见本节和相应证据；当前发布状态以 `status`、本节和实际 manifest 为准。
 
 2026-12-19 新增 Celso 光伏示例以及 ADiakoptics 的 IEEE13、IEEE123、EPRI Ckt5、Ckt7、Ckt24
 及 IEEE123 的 zone_2 分区，共 12 个原样声明模型入口；其入口文件没有 Solve，由调用方显式要求单次 Snapshot，冻结
@@ -52,10 +71,18 @@ Newton/exact/tol=`1e-10`。完整独立参考按固定 `1e-3` 验收全部节点
 [机器证据](partial_phase_source_snapshot_publication_evidence.json)的 `existing_model_frontier_snapshot_cases`
 和 `existing_model_frontier_snapshot_followup`。
 
-后续明确的设备模型边界包括启用的 VCCS、AC/DC VSConverter，以及 Generator Model=6 的
-外部 UserModel 接口；IEEE9500 的原生不收敛另记为参考后端阻塞，不能等同设备模型缺失。
+剩余诊断分开处理，不能由“本轮遇到新设备模型”推断其他入口都必须增加模型：
+
+| 阻塞类别 | 已观察到的例子 | 后续判断依据 |
+|---|---|---|
+| 新设备或外部模型能力 | VCCS、AC/DC VSConverter、Generator Model=6 UserModel | 需要新的设备/外部模型映射及独立数值证据 |
+| 已有模型的解析或执行编排 | Manual Example1 的 LoadShape 位置参数、SeasonTarget 年度默认步数与跨控制器编排、ExamplesMaster 尾部 BatchEdit | 可能复用既有设备，但补齐首个诊断仍不保证后续完整验收通过 |
+| 数据、模板或会话上下文 | WindRamp 的 `Windoutput.txt`、未解析的模板变量、依赖此前已加载电路的脚本 | 先取得真实声明和依赖，不能虚构数据或把片段当完整案例 |
+| 原生参考后端不收敛 | IEEE9500、两项 TnD 模型 | 保留原生失败证据；IEEE9500 还叠加已有 Generator kVA 属性的映射缺口 |
+| 单纯定义文件 | LineCode、Load、Vsource 等公共定义 | 作为依赖或模型资源使用，不单独增加发布数量 |
+
 本次 Snapshot 验收不增加年度时序、ADiakoptics 多 actor 并行或原生时间戳等价声明。
-当前为 244 个已发布、55 个未支持独立入口、549 个模型或片段；以下数量保留为历史记录。
+当前为 244 个已发布、55 个未支持入口、549 个模型或片段；以下数量保留为历史记录。
 
 2026-12-19 新增原样 `IEEETestCases/4Bus-OYOD-UnBal/4bus-OYOD-UnBal.dss` 声明模型
 的单次 Snapshot，冻结 Newton/exact/tol=`1e-8`。原始 API 与完整独立参考均通过固定 `1e-3`，

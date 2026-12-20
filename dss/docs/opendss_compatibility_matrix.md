@@ -29,7 +29,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Reactor` | `reactor`, `xy_curve` | 有界 | 包括按频率曲线采样的已支持形式 |
 | `Spectrum` | `spectrum` | 直接/有界 | `h`, `mag_pct`, `angle_deg` 及设备引用 |
 | `XYCurve` | `xy_curve` | 直接 | 每曲线多行点表 |
-| `RegControl`, `CapControl` | 设备表、`control_profile` | 有界 | 仅运行时已有等价状态和控制律的组合 |
+| `RegControl`, `CapControl` | 设备表、`control_profile` | 有界 | 自动控制仍限已有等价状态/控制律；RegControl TapNum 在构造时按源顺序修改动作绕组并跨 Solve 传递，EventLog 仅保留严格布尔元数据，Reset 只接受 No |
 | `InvControl`, `ExpControl` | `control_profile`, `ibr` 扩展列 | 有界 | Volt-Watt 支持四种 Y 轴基准、有限正 `DeltaP_factor`、单 PV 隐式成员、固定 PF 联动及停机归零；纯 Volt-Var 支持单 PV 隐式成员、原始 VVC 曲线、有限正 `DeltaQ_factor`、`VARMAX`/`VARAVAL`、OpenDSS 默认控制容差和视在功率受限后的 QSTS 控制记忆；远端监测、多 DER、Storage、DRC、AVR、Watt-PF/Watt-Var 等仍按各自受控子集 |
 | `StorageController` | QSTS `storage_controller` | 显式表/有界 | PSA 执行型导入可生成；RSDss 静态导入不返回该表 |
 | `GenDispatcher` | `generator` 扩展列 | 有界 | 监视线路、成员和功率约束必须能保持身份及顺序 |
@@ -38,7 +38,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Fuse` | QSTS `fuse` | 显式表/有界 | 曲线、额定电流、开断状态和 reset |
 | `Recloser` | QSTS `recloser` | 显式表/有界 | fast/delayed 曲线和 multi-shot 延续状态 |
 | `Relay` | QSTS `relay` | 显式表/有界 | Current、Voltage、ReversePower、46、47、Generic、DOC、Distance、TD21 按各自 schema 校验 |
-| `Monitor` | QSTS/harmonic/动态 V13 `monitor` | 显式表/有界 | 目标类型必须与 mode 匹配；动态 V13 对 PVSystem/Storage terminal 1 的 mode 0/1/3 生成长表；基础动态 Monitor 仅映射已有结果，缓冲区动作/采样/修改仍拒绝；远端 `MonBus` 按 InvControl 受控子集 |
+| `Monitor` | QSTS/harmonic/动态 V13 `monitor` | 显式表/有界 | 目标类型必须与 mode 匹配；DSS Transformer mode 0/1 保留物理回流导体，三相序分量/均值/残差排除回流，单相序分量开关保留第二导体；动态 V13 对 PVSystem/Storage terminal 1 的 mode 0/1/3 生成长表；基础动态 Monitor 仅映射已有结果，缓冲区动作/采样/修改仍拒绝；远端 `MonBus` 按 InvControl 受控子集 |
 | `EnergyMeter` | QSTS `energy_meter` | 显式表/有界 | 区域、累计量和可靠性输出使用 PSA 的计量契约 |
 | `Fault` | `fault` | 显式表/有界 | 静态短路或带起止时间的 QSTS 故障；ExecutionStudy 支持接地故障及同母线不同非零节点的 `Phases=1` 相间故障 |
 
@@ -84,19 +84,28 @@ OpenDSS 语言兼容。状态含义如下：
 无单位纯序分量 LineCode 的快照保留不包含复制、Kron或几何历史；矩阵式和显式 LineCode 单位仍
 走既有适配器，不能据此推断所有开关组合已支持。
 
-`tensoreval --dss-to-rss` 将单个 Snapshot 及多个普通 `Solve` 交给有序 execution plan，
-纯模型加 `--study snapshot` 才走静态投影；`VoltageBases`、`CalcV` 和已审计布局命令按相应合同处理。
+`tensoreval --dss-to-rss` 对不含执行敏感对象的普通单个 Snapshot 采用静态投影，
+需要执行语义的单个 Snapshot 及多个普通 `Solve` 则交给有序 execution plan；
+纯模型必须显式加 `--study snapshot`，先尝试静态投影；需要执行语义时，由严格调用方 Snapshot 计划复用 40 表执行；
+`VoltageBases`、`CalcV` 和已审计布局命令按相应合同处理。
 `tensoreval CASE.dss` 执行转换和计算；`--dss-to-rss` 生成产物但仍先做严格导入和求解检查。
 各生命周期的实际准入范围见[DSS到RSS转换](dss_to_rss.md)。
 
-发布数量与逐入口当前诊断以[发布清单](../rssbundle/README.md)和
-[`conversion_report.csv`](../rssbundle/conversion_report.csv) 为准。CIM IEEE13、北美低压网等
-已发布入口均有各自的独立原生数值及搬移门禁。IEEE9500 原始脚本在固定原生版本中也未收敛，
-PSA 的导线载流量／几何诊断不能通过放宽数值门限消除。
-DOCTechNote 的 1_1、1_2、2_1 已按各自有界 Snapshot 合同发布，2_2 仍未提升；不能继续把四例
-统一描述为停在 Relay BatchEdit 准入。2_1 仅支持已验证的被动矩阵 Snapshot、本地 DOC Relay
-保护后开断计量区域及关闭能量采样的 `native_snapshot` 合同，不扩展为任意网状计量或动态保护。
-当前证据见[DOC 2_1 发布证据](../rssbundle/doc_2_1_publication_evidence.md)。
+当前发布数量与来源分类见[发布清单](../rssbundle/README.md)和
+[`conversion_report.csv`](../rssbundle/conversion_report.csv)。CSV 的状态列随发布更新，
+诊断列可能保留首次扫描的历史失败原因；当前阻塞以发布清单及后续复核证据为准。CIM IEEE13、北美低压网等
+已发布入口均有各自的独立原生数值及搬移门禁。IEEE9500 的零导体额定值准入已补齐，
+当前仍有既有 Generator kVA 属性的映射缺口；原始脚本在锁定原生版本的 Normal/Newton 严格配置下
+均运行 1000 次仍未收敛。后者是参考后端阻塞，不能等同于新增设备模型需求。
+DOCTechNote 的 1_1、1_2、2_1、2_2 已按各自有界 Snapshot 合同发布；ExamplesMaster 的尾部
+BatchEdit 编排仍需独立处理。2_1 保留被动矩阵 Snapshot、本地 DOC Relay 保护后开断计量区域及
+关闭能量采样的 `native_snapshot` 合同；2_2 另覆盖单个永久相间故障的保护后重算。
+这些验收不扩展为任意网状计量或动态保护，证据分别见
+[DOC 2_1](../rssbundle/doc_2_1_publication_evidence.md)和[DOC 2_2](../rssbundle/doc_2_2_publication_evidence.md)。
+
+无 Solve 的完整模型、公共定义和真正未支持的研究入口使用不同统计类别；
+最新 12 个发布中只有 Celso 1 个来自原未支持入口清单，另外 11 个来自模型入口。
+各类数量、迁移及其他阻塞原因以[发布清单](../rssbundle/README.md#结果)为准。
 
 同日新增唯一三相 PV 的 WATTVAR／VARMAX Snapshot：允许唯一成员省略 DERList，
 原始点及十二个变体通过静态／执行计划双入口数值门禁，见

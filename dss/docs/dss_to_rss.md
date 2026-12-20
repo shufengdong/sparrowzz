@@ -125,7 +125,8 @@ V14 使用 35 张位置输入及 18 类结果；普通 V13 原生入口可返回
 | Daily/Yearly/Duty/PeakDay/LD1/LD2 单个或多个 `Solve` | `ds_dss_execution_plan` | 整个命令流满足 PSA ExecutionStudy 合同；`para.solver` 冻结求解器；LD1/LD2 必须显式设置 `LDCurve` |
 | 一个普通 Snapshot `Solve`，且没有执行敏感对象或 Open/Close | 静态导入或 `project_dss_static_model` 后调用 `ds_pf` 或固定算法版本 | 由分类器选择静态路径，须满足该路径的导入和转换合同 |
 | Snapshot 含控制、保护、曲线、Monitor、计量或 Open/Close；或含多个 Snapshot `Solve` | `ds_dss_execution_plan` | 保留控制和有序命令语义；也可用 `--study execution` 显式提升单 Snapshot |
-| 没有研究命令的纯模型 + `--study snapshot` | `import_dss` 后调用通用 `ds_pf` 或固定算法版本 | 原始模型入口必须满足 StaticPowerFlow 导入合同 |
+| 无 Solve 的完整模型 + `--study snapshot`，且可静态表示 | 静态导入/`project_dss_static_model` 后调用 `ds_pf` 或固定算法版本 | 保留已有 StaticPowerFlow 合同和冻结参数 |
+| 无 Solve 的完整模型 + `--study snapshot`，需要控制、开断或量测执行语义 | `project_dss_snapshot_execution_plan` 后调用 `ds_execution_plan` | 静态导入失败后由严格 Snapshot 执行计划独立验证；受管 profile 为 `dss_snapshot_execution`，复用 40 表 |
 | `Mode=Harmonic/HarmonicT` | `ds_dss_harmonic_plan` | 满足 PSA 原生谐波执行合同 |
 | `Mode=AutoAdd` | `ds_dss_auto_add` | 满足 PSA 有界单次 AutoAdd 合同 |
 | Snapshot 后执行 `RelCalc` | `ds_dss_relcalc` | 满足 PSA 辐射状分区可靠性合同 |
@@ -137,6 +138,16 @@ V14 使用 35 张位置输入及 18 类结果；普通 V13 原生入口可返回
 研究导入；符合续接合同的组合进入 `study_sequence`，其余才返回
 `TENSOREVAL.DSS.TRANSLATE.MIXED_STUDY_UNSUPPORTED`。它不表示任意研究类型都可混合。
 只有模型定义、没有研究命令的入口不会由转换器猜测研究类型，必须使用合适的 `--study`。
+
+显式请求 Snapshot 不会改写官方 DSS，也不允许覆盖文件中已声明的非 Snapshot 研究。
+完整模型必须有唯一 Circuit 和可解析的依赖；没有 Circuit 的会话片段不能靠增加 --study 参数变为
+独立案例。两种来源都可在验收通过后发布，因此发布数量的增加不一定全部来自原 `unsupported` 清单；
+`converted`、`unsupported` 与 `not_standalone_entry` 的统计口径及本轮 12=1+11 来源见
+[发布清单](../rssbundle/README.md#结果)。
+
+布局资产 `BusCoords`、`LatLongCoords`、`GIScoords` 按依赖账本冻结，不参与电气求解；
+有效且无需移植改写的相对反斜杠路径保持原字节。缺失数据、变量模板、执行编排、原生不收敛和
+设备模型缺口必须分别记录，不能只因第一次诊断被修正就宣称整个入口已可发布。
 
 为保持已有生成脚本合同，普通 Snapshot 和 ExecutionPlan 的 linked RSS 把所选 `bus_phase`
 结果绑定为终端变量 `voltage`；直接 DSS 使用计算路径返回的结果名。要求权威岛状态或失败感知
