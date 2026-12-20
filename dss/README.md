@@ -1,7 +1,10 @@
-# 配电网仿真工具 TensorEval
+# 配电网与 AOE 自定义策略仿真环境 TensorEval
 
-本目录保存经过回归测试验证的 RustScriptSimulation（RSS）脚本（以下简称为 RSS 脚本），
-统一使用 `.rss` 扩展名。
+`tensoreval` 将配电网物理仿真、AOE 自定义控制策略和优化求解放在统一的 Rust 运行环境中，
+支持策略开发、闭环验证与可复现实验。
+
+本目录提供配电网模型、RustScriptSimulation（RSS）脚本、AOE 自定义策略案例和便携仿真 bundle。
+RSS 脚本统一使用 `.rss` 扩展名；各案例的运行入口与验证范围由对应说明和发布记录给出。
 请在 eig-rs 工作区根目录运行命令，因为脚本中的 DSS 路径相对于进程工作目录解析。
 
 从现有 OpenDSS 模型和 Python 仿真脚本迁移时，请参阅
@@ -14,38 +17,53 @@ HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README
 AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字段统一为 `control_models`；
 已经生成的策略案例及资料快照也已迁移，不再接受旧 `models` 清单字段。
 迁移同步了路径和哈希引用。
-全部入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行 `python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check` 检查当前非 bundle 入口。214 个已检查 bundle 本轮仅复用既有发布记录，不重复检查。
+全部入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行
+`python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check` 检查非 bundle 入口。
+官方源树 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/README.md)。
 教学稳态快照的受控输入及正负示例见[微网教学快照](examples/microgrid_snapshots/README.md)。
 生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/generated_artifacts.md)。
-历史数值证据保持原身份；本轮根目录18个RSS的实际CLI运行与教学正负例登记在入口机器清单，独立数值对标与退出成功分别说明。`models/` 中的 DSS 电气网络模型
-仍按其原有含义使用，不属于 AOE 控制模型目录。
+历史数值证据保留原身份；CLI 运行成功与独立数值对标分别说明。
+`models/` 保存 DSS 电气网络模型，AOE 控制模型放在策略包的 `aoes/` 中。
 
 ## 定位
 
-`tensoreval` 不是 OpenDSS 的替代求解器，而是把 OpenDSS 工作流编译进 Rust 原生运行时
-的编译器与运行时：`import_dss` 把声明式 `.dss` 模型转成 21 张类型化网络表，`ds_*`
-函数执行分析，`--dss-to-rss` 产出可移植的 RSS 脚本或 `.rssbundle`。有独立数值门禁的案例以
-OpenDSS 为 oracle 对标（相应复电压相对误差门限 `1e-3`）；16个带 `numerical_parity=false` 的 GFM 近似 bundle 保持其有界语义，不宣称完整数值等价。日常
-仿真、DataFrame 后处理和流程编排由 RSDss 承担，OpenDSS 保留为独立基准生成器。
+`tensoreval` 是以 PSA 原生电力计算和 AOE 策略引擎为基础的配电网仿真与控制策略验证环境。
+它在同一个 Rust 进程中组织电气网络求解、时序与事件推进、自定义策略、优化求解及 DataFrame
+后处理，让用户在同一网络和场景下编写、替换、比较控制策略，观察设备动作及其电气反馈。
 
-## 相比 Python + OpenDSS 的优势
+AOE 自定义策略仿真是核心用途之一：策略以模型 CSV、点绑定及配置表达事件条件、控制动作和
+求解任务，仿真环境提供量测、设备端口、物理求解与审计，支持“量测—策略决策／优化—设备动作—物理反馈”
+闭环。既可做 QSTS 时序闭环控制，也可做带候选反馈的快照事务及多阶段调度、故障恢复实验，
+入口与案例见[AOE 自定义策略案例](#aoe-自定义策略案例)。
 
-- **执行模型分离**：声明式模型（`import_dss`）与命令式执行（`ds_*`）拆开，同一份
-  `model.dss` 可同时喂给 OpenDSS 作 oracle、喂给 tensoreval 作日常仿真。
-- **原生执行，无 Python / OpenDSS 运行时**：单一 Rust 二进制，无需 `opendssdirect`、
-  DSS C-API 的版本管理；核心计算是原生 Rust + MUMPS/MKL，拼接与索引等内核快于解释型
-  循环（见 [`../rspower/bench/PF_PERFORMANCE.md`](../rspower/bench/PF_PERFORMANCE.md)）。
-- **失败关闭 + 有界**：`import_dss` 是转换器而非解释器，无法无损表达的 OpenDSS 命令或
-  对象会被拒绝并返回诊断码，而不是静默忽略；URL 下载、ExecutionStudy 子集均有边界。
-- **类型化 DataFrame 契约**：20 张网络表固定顺序、`para.result` 契约、每张结果表的
-  列/类型/单位由 schema 与机器可读 catalog 固定，可被一致性检查校验。
-- **可打包部署**：`--dss-to-rss --mode bundle` 把模型、脚本与外部数据冻结为自包含的
-  `.rssbundle`。
-- **超出 OpenDSS 的分析面**：状态估计、故障定位、恢复重构、保护配合审计、Monte
-  Carlo、电机网络动态等入口在 OpenDSS/Python 生态中不原生提供。
+OpenDSS 模型接入是该环境的一条输入路径：静态 `import_dss` 返回 20 张网络表与一张参数表，
+执行型入口按各自合同保留研究命令及跨 Solve 状态；`ds_*` 使用 PSA 求解，`--dss-to-rss`
+生成 RSS 或 `.rssbundle`。适用案例以 OpenDSS 或其他独立参考验证数值；GFM 近似模型及
+`numerical_parity=false` 发布项按各自有界合同说明，运行成功不等于完整数值等价。
 
-边界：纯潮流求解速度与编译型 OpenDSS 内核大致相当，优势集中在后处理、流程编排与
-工程化；兼容面有界，未覆盖对象会 fail-closed 拒绝，迁移需先拆分模型与 `Solve`。
+## 核心优势
+
+- **AOE 自定义策略的闭环仿真环境**：策略逻辑与电气模型独立配置，支持量测采样、事件判断、
+  优化求解、设点与延时动作，再通过网络重求解检验控制效果。可用于光伏调压、储能调度、
+  多策略协调和故障恢复；多来源策略、命令所有权及执行审计由通用运行时管理。
+- **控制、优化与物理计算在同一进程运行**：AOE 可执行 `MILP`、`SIMPLE_MILP`、`SOLVE`、
+  `NLSOLVE`、`NLP` 等动作，并把结果通过显式设点用于设备控制。策略扫描、求解与原生电气
+  仿真由 tensoreval 执行，运行期无需 Python 业务循环或 OpenDSS 进程；所需数值后端按构建选择。
+- **模型复用与多种分析组合**：同一份受支持的 DSS 模型可用于独立参考和 PSA 仿真；
+  RSS 将潮流、QSTS、短路、谐波、暂态及状态估计、故障定位、恢复重构等已公开入口与
+  DataFrame 处理组合，便于组织场景、基线与策略对比实验。
+- **类型化输入、结果与过程审计**：DataFrame 的列、类型、单位和结果选择由接口合同定义；
+  策略扫描、命令生命周期和实际求解记录按请求输出，可把控制效果追溯到输入、模型及动作。
+- **可复现运行与便携部署**：受支持的 DSS 研究可将模型、脚本、参数及数据资产冻结为
+  `.rssbundle`，在包含相应功能和数值后端的 tensoreval 中搬移运行；AOE 策略实验另保留
+  各入口规定的策略包、绑定和配置身份，具体复现步骤见案例说明。
+- **明确的兼容与失败诊断**：DSS 导入和执行只接纳能够表达的对象及生命周期；超出合同的
+  输入返回明确诊断。策略命令还受设备能力、所有权、执行队列和事务边界校验。
+
+AOE 能力需要构建启用 `aoe-strategy`，求解动作还需对应后端；设备可写范围及模式组合以
+各接口合同为准。受支持的 DSS 研究可直接执行，接入自定义策略须显式选择下述策略入口，
+DSS 导入不会自动加载策略。性能数据按各自模型、算法、后端与输出范围解读，
+实测口径见[PF/OPF 性能记录](../rspower/bench/PF_PERFORMANCE.md)。
 
 ## tensoreval 功能入口
 
@@ -53,7 +71,7 @@ OpenDSS 为 oracle 对标（相应复电压相对误差门限 `1e-3`）；16个�
 
 | 输入与参数 | 功能 | 主要输出 |
 |---|---|---|
-| `tensoreval --df FILE.rss` | 执行 RSDss DataFrame 图；可调用全部 `ds_*` 分析 | 脚本最深依赖层的具名 DataFrame |
+| `tensoreval --df FILE.rss` | 执行 RSDss DataFrame 图；调用构建已启用的分析和 AOE 策略入口 | 脚本最深依赖层的具名 DataFrame |
 | `tensoreval FILE.dss` | 自动分类并直接执行受支持的 DSS 研究 | 研究对应的规范结果表 |
 | `tensoreval FILE.rssbundle` | 校验并执行便携 bundle | bundle `main.rss` 声明的结果表 |
 | `tensoreval --dss-to-rss FILE.dss` | 只转换为 linked RSS 或 bundle | `.rss` 文件或 `.rssbundle` 目录 |
@@ -63,18 +81,22 @@ OpenDSS 为 oracle 对标（相应复电压相对误差门限 `1e-3`）；16个�
 可能截断。输入组合、参数约束、退出码和结果文件命名见
 [tensoreval 命令行参考](docs/tensoreval_cli_reference.md)。
 
+普通 linked RSS 转换默认不求解，`--check` 增加求解校验；bundle 构建会在暂存目录自执行。
+
 ## 暂态仿真
 
-新增暂态能力是有界 RMS/phasor 网络动态 V12，共有两条主要使用路径：
+暂态能力为有界 RMS/phasor 网络动态，提供 V12/V13/V14 合同，主要使用路径为：
 
 - 已有 OpenDSS Dynamic/Dynamics 入口时，直接运行 `.dss`，或先用
   `tensoreval --dss-to-rss --study dynamic` 生成可审查的 RSS/bundle；
-- 已有类型化网络和事件表时，在 `--df` 脚本中调用固定 29 参数的 `ds_network_dynamics`。
+- 已有类型化网络和事件表时，在 `--df` 脚本中调用 `ds_network_dynamics`；29/30/35 参数
+  分别对应 V12/V13/V14，按研究需要选择。
 
 DSS 命令流必须保持固定正步长和连续时钟。显式表入口必须提供严格递增的 `timeline.time_s`，
-并按固定位置传入网络、事件、保护、故障、spec 和 para 表。两条路径统一输出可选的 15 张 V12
-长表，覆盖电压、支路电流、电源功率、PV/Storage/电机/Generator 状态、事件、求解轨迹、故障、
-保护、FRT、普通控制、设备汇总和逐 owner 连接审计。同一 `time_s` 可出现多个 `sequence`，
+并按固定位置传入网络、事件、保护、故障、spec 和 para 表。各合同分别提供最多 15/16/18 项
+结果，覆盖电压、支路电流、电源功率、设备状态、事件、求解轨迹、故障、保护与连接审计；
+V13 追加受支持的 DER Monitor，V14 追加有界 Snapshot/GFM 交接，具体准入见参考文档。
+同一 `time_s` 可出现多个 `sequence`，
 动作前后状态不能只按时间去重。
 
 这是 PSA 已取证的有界暂态子集，不是 EMT，也不代表完整 OpenDSS Dynamic Mode。逐项输入、输出、
@@ -92,12 +114,12 @@ DSS 命令流必须保持固定正步长和连续时钟。显式表入口必须�
   `NLP`/`MILP`/`Wasm` 节点混编成一条流水线，而不是孤立的命令行计算。
 - **类型化 DataFrame 在节点间显式流动**：潮流输出的 `bus_phase` 等结果直接沿边进入
   下游变换、优化或持久化，无需 CSV/pickle 中转。
-- **同源零拷贝运行时**：DSA、DataFrame 变换与优化共享 polars 与 `eig_expr`/`eig_aoe`，
-  结果不跨 Python 序列化边界。
+- **共享原生 DataFrame 运行时**：DSA、DataFrame 变换与优化使用 polars 与 `eig_expr`/`eig_aoe`，
+  结果沿流程以 DataFrame 交接，减少跨语言数据转换。
 - **触发与持久化**：`DfTriggerType`（定时/手动/依赖）让 QSTS/时序潮流成为可周期性重跑
   的持续仿真任务，结果按 `DfSaveMode` 落库。
 - **与优化/求解混编闭环**：潮流或状态估计结果可作为 `NLP`/`MILP` 节点的初值与约束
-  输入，形成"分析 → 优化"闭环。
+  输入，形成从电气分析到调度决策的计算流程。
 
 ## 脚本
 
@@ -255,9 +277,20 @@ OpenDSS 对照，Distance 案例含 29 个事件、9 组 Relay 终态。
 
 ## AOE 自定义策略案例
 
-两个案例都通过 `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个 `strategy`
-DataFrame 加载策略包；完整格式、调用根和错误族见
-[docs/aoe_custom_strategy.md](docs/aoe_custom_strategy.md)。所有命令从 eig-rs 工作区根目录执行。
+策略由 AOE 模型描述事件、表达式、求解动作和局部状态；网络求解、量测与设备绑定由仿真环境提供。
+根据需要把策略嵌入时序仿真，或组织候选试算、反馈与接受提交，当前入口如下：
+
+| 入口 | 策略与物理计算的配合 | 适用场景 |
+|---|---|---|
+| `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` + 第 34 个 `strategy` 表 | 按时钟和控制模式采样量测、扫描策略、应用设备命令并重求解 | 电压控制、开关与储能时序控制、多来源策略对比 |
+| `ds_aoe_snapshot(inputs, spec)` | 初始化、候选试算、物理反馈与接受提交；未接受的试算不推进已提交状态 | 双 AOE 微网等需要多轮反馈的策略实验 |
+| `aoe_workflow(inputs, spec)` + `ds_pf_batch` | AOE 执行业务阶段图与求解，实际输出命令映射到批量物理快照 | 故障恢复、分布式调度、随机协调与场景对比 |
+
+QSTS 的包格式、绑定和审计见[AOE 自定义控制策略](docs/aoe_custom_strategy.md)；
+快照事务配置见[声明式 AOE 快照接口](../../mems/docs/aoe-snapshot.md)；
+光伏电压控制、双 AOE 微网、恢复和调度的完整实验见[策略案例目录](strategies/README.md)。
+以下两个入门案例演示只读咨询和开关写控制，均通过可选第 34 个 `strategy` DataFrame 加载策略包。
+所有命令从 eig-rs 工作区根目录执行。
 
 ### 只读咨询：`aoe_low_voltage_cap_qsts.rss`
 
@@ -341,24 +374,27 @@ DataFrame，便于查看和修改每张输入表。
 逐时点或逐谐波与 OpenDSS 复电压基准比较，最大允许相对误差为 `1e-3`。
 
 官方 OpenDSS 发行文件的便携转换结果集中在 [`rssbundle`](rssbundle/README.md)，
-其中列出 214 个已发布入口、尚未支持文件的原因和与 OpenDSS 的数值对照。官方
+其中列出 244 个已发布入口、尚未支持文件的原因和各自的独立数值验收范围。官方
 `Examples/FreqScan/Run_Scan.dss` 已转换为可搬移 bundle，完整重放 188 个非整数频点并以
 564 行 Monitor 数据与 OpenDSS 逐点比较。
-针对 249 个独立入口中后续 8 个候选的定向分析见
+此前一批候选的定向分析见
 [`rssbundle/capability_coverage_audit.md`](rssbundle/capability_coverage_audit.md)：IEEE34 的两个入口、
 三个 IEEE123 入口和 IEEE37 已补齐 `LoadShape.default`、RegControl `Like` 有序回放、`Mode=F`
 规范化、Mode 时钟/控制队列和 DSS 母线名大小写语义，完成 OpenDSS 数值门禁并发布 bundle。
-YYD 完整入口仍需要跨研究 Direct 专用合同。InductionMachine 可进入新增的有界
-Dynamic/Dynamics V12 adapter，但仍须通过该入口的保护、Monitor 和数值门禁，不能只按语法成功计入。
+YYD 已按有序多研究合同发布；InductionMachine 的 `Run.dss` 也已按有界 Dynamic 合同发布，
+初始化、保护动作和数值验证范围见发布记录。
 `Examples/DistanceRelays` 的 4 个固定步长 Distance/TD21 入口已经完成上述门禁并发布 bundle。
 
-当前既有转换报告为214个已发布入口、58个尚未发布的独立入口和576个非独立模型片段；
-独立入口分母为272，总记录848。按本轮要求，214个bundle不重复核查；58项和576项仅复用报告分类，不自动运行或修复。本轮新增 CIM IEEE13 两阶段及北美低压网 Master／SecPar，均固定完整 Newton
+当前转换报告含 244 个已发布入口、55 个未支持入口和 549 个模型或片段，总记录 848。
+三类为互斥来源分类，模型中仍可有适合显式研究请求的完整电路，未发布项也不都需要新设备模型。
+当前统计及每批分类迁移以[发布清单](rssbundle/README.md#结果)为准。
+CIM IEEE13 两阶段及北美低压网 Master／SecPar 均固定完整 Newton
 和精确线路模型，通过独立原生数值门禁及原位／改名搬移验证。CIM 各阶段覆盖57个原生节点；
 低压网每例覆盖1170个节点及420个变压器物理相端口。证据见
 [CIM 发布记录](rssbundle/cim_ieee13_publication_evidence.md)和
 [北美低压网发布记录](rssbundle/lv_north_american_publication_evidence.md)。
-此前全目录运行时投影审计为214启用、0禁用；本轮不重复检查。此前十五个GFM案例的独立历史证据继续见
+最近全目录运行时投影审计为 244 启用、0 禁用；这是既有审计记录，本次 README 修订不重新运行仿真。
+此前十五个 GFM 案例的独立历史证据继续见
 [`gfm_fifteen_final_audit_completion.md`](rssbundle/gfm_fifteen_final_audit_completion.md)。
 
 ## 运行
