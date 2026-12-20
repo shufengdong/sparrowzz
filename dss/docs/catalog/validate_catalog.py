@@ -1304,15 +1304,20 @@ def validate_case_projections(case_projections, study_facades, dataframes, dsa_b
     if any(not isinstance(value, str) or not value for value in ids) or len(ids) != len(set(ids)):
         fail("case projection profile ids must be non-empty and unique")
     if len(sources) != len(set(sources)):
-        # 显式调用方Snapshot复用执行门面，只允许导入器和profile身份不同。
+        # 显式调用方请求只改变导入器和身份，复用完整执行计划契约。
         execution = [profile for profile in profiles if profile.get("sourceFunction") == "ds_dss_execution_plan"]
         original = next((profile for profile in execution if profile.get("id") == "dss_execution"), None)
-        snapshot = next((profile for profile in execution if profile.get("id") == "dss_snapshot_execution"), None)
-        expected_snapshot = copy.deepcopy(original)
-        if expected_snapshot is not None:
-            expected_snapshot.update(id="dss_snapshot_execution", projector="project_dss_snapshot_execution_plan")
-        if len(sources) != len(set(sources)) + 1 or len(execution) != 2 or snapshot != expected_snapshot:
-            fail("each path study function must have exactly one case projection profile except the bounded caller Snapshot")
+        expected = []
+        for identity, projector in [("dss_execution", "project_dss_execution_plan"),
+                                    ("dss_snapshot_execution", "project_dss_snapshot_execution_plan"),
+                                    ("dss_requested_execution", "project_dss_requested_execution_plan")]:
+            profile = copy.deepcopy(original)
+            if profile is not None:
+                profile.update(id=identity, projector=projector)
+            expected.append(profile)
+        if len(sources) != len(set(sources)) + 2 or len(execution) != 3 or any(profile not in execution for profile in expected):
+            fail("each path study function must have exactly one case projection profile except the bounded caller requests")
+
     if set(sources) != expected_sources:
         fail(
             "case projection source mismatch: "
@@ -1627,7 +1632,7 @@ def execution_para_values(path, label):
 
 def validate_projector_input_overrides(label, manifest, profile, bundle_dir=None):
     """执行计划只允许冻结参数表，并校验可选的显式算法。"""
-    if profile.get("projector") not in {"project_dss_execution_plan", "project_dss_snapshot_execution_plan"}:
+    if profile.get("projector") not in {"project_dss_execution_plan", "project_dss_snapshot_execution_plan", "project_dss_requested_execution_plan"}:
         return
     allowed = profile.get("frozenInputOverrides")
     if allowed != ["para"]:

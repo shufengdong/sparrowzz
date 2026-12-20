@@ -334,5 +334,825 @@
       "catalog-tests-final.log": "46baea548ed4e5d62a682f39b37657bbc8f7d85593ceaff4e549b2c258512c94",
       "bundle-audit-final.log": "a78574dc5579a2c4caf83a5261381848382e87439b86756331e2b2ff238bc400"
     }
+  },
+  "existing_model_frontier_20261220": {
+    "baseline_counts": {
+      "converted": 245,
+      "unsupported": 54,
+      "not_standalone_entry": 549
+    },
+    "current_counts": {
+      "not_standalone_entry": 547,
+      "unsupported": 54,
+      "converted": 247
+    },
+    "cases": [
+      {
+        "source_path": "Examples/Manual/Example1.DSS",
+        "bundle": "Examples/Manual/Example1.rssbundle",
+        "previous_status": "not_standalone_entry",
+        "requested_study": "execution",
+        "original_solve_count": 0,
+        "mode": "Duty",
+        "number": 2400,
+        "step_s": 1,
+        "control_mode": "Time",
+        "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+        "new_device_models": false,
+        "line_model": "exact",
+        "solver": "newton",
+        "tolerance": 1e-10,
+        "native": {
+          "native_versions": {
+            "direct": "0.9.4",
+            "api": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4"
+          },
+          "steps": 2400,
+          "nodes": 18,
+          "elements": 10,
+          "original_batch_equals_step_replay": true,
+          "all_monitor_rows_equal": true,
+          "all_final_physical_values_equal": true,
+          "elapsed_s": 1.8641634399536997,
+          "precision": {
+            "tolerance": 1e-12,
+            "maxiterations": 200
+          },
+          "source_sha256": {
+            "Example1.DSS": "15097f14b87dd8b31ab08e26240b1073d19e4295f0b36ae41cbd344da6e01c3b",
+            "ZavWind.csv": "c1ca290614528c1ff6a54504bd4956e87bbb232f38b99865ed02e34f94c8da4c",
+            "zavwind.csv": "c1ca290614528c1ff6a54504bd4956e87bbb232f38b99865ed02e34f94c8da4c"
+          },
+          "reference_sha256": "43aeb7771eb0800a4ffe75d228be3ae832a80537d609966cc22c71ecddfdf8c5"
+        },
+        "reference_payload_sha256": "125698d2b4a19109d871fccc4b849bd2fce44d1c3f62478690ad1f86ea6b2787",
+        "parity": {
+          "passed": true,
+          "threshold": 0.001,
+          "steps": 2400,
+          "counts": {
+            "node_voltage": 43200,
+            "line_V": 43200,
+            "line_I": 43200,
+            "line_PQ": 43200,
+            "transformer_V": 28800,
+            "transformer_I": 28800,
+            "transformer_PQ": 28800,
+            "source_V": 7200,
+            "source_I": 7200,
+            "source_PQ": 7200,
+            "tap": 28800,
+            "capacitor_states": 2400,
+            "total_loss": 2400,
+            "monitor": 43200,
+            "transformer_ground_I": 9600,
+            "transformer_ground_V": 9600,
+            "transformer_ground_PQ": 9600,
+            "winding_V": 28800,
+            "winding_I": 28800,
+            "load_PQ": 4800,
+            "generator_PQ": 7200,
+            "generator_I_magnitude": 7200,
+            "generator_V_magnitude": 7200,
+            "regulator_tap": 4800,
+            "capacitor_I_max": 2400
+          },
+          "max_normalized_errors": {
+            "node_voltage": 3.380184150789522e-10,
+            "line_V": 2.8370354737097993e-10,
+            "line_I": 3.161593757295408e-10,
+            "line_PQ": 1.7135404793332448e-10,
+            "transformer_V": 3.380184150789522e-10,
+            "transformer_I": 3.1615200231384245e-10,
+            "transformer_PQ": 1.7129186683023822e-10,
+            "source_V": 3.380184150789522e-10,
+            "source_I": 2.7894176849962764e-10,
+            "source_PQ": 1.687251916203074e-10,
+            "total_loss": 1.4041014322516588e-11,
+            "monitor": 8.399963102311828e-08,
+            "transformer_ground_I": 2.329017002726779e-06,
+            "winding_V": 2.8370354737097993e-10,
+            "winding_I": 2.834418574876853e-06,
+            "load_PQ": 4.356814694982796e-11,
+            "generator_PQ": 6.55963572538762e-11,
+            "generator_I_magnitude": 2.5489418688525683e-12,
+            "generator_V_magnitude": 6.542995765485275e-11,
+            "capacitor_I_max": 6.718745685884817e-11
+          },
+          "failure_counts": {},
+          "failure_samples": []
+        },
+        "runtime": {
+          "runtime_dependencies": [
+            "tensoreval"
+          ],
+          "runtime_path": "/nonexistent",
+          "binary_sha256": "08bffd599ece5c52fb6b067b7560072b22117f8e385621d950d6216145aa9967",
+          "frozen_input_count": 40,
+          "source_files_sha256": {
+            "dss/Examples/Manual/Example1.DSS": "15097f14b87dd8b31ab08e26240b1073d19e4295f0b36ae41cbd344da6e01c3b",
+            "dss/Examples/Manual/zavwind.csv": "c1ca290614528c1ff6a54504bd4956e87bbb232f38b99865ed02e34f94c8da4c"
+          },
+          "files_sha256": {
+            "manifest.json": "3d576943b7092b1190115f8c739018382dde21ff2509bfbd36f2d33459344531",
+            "managed.rss": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829",
+            "main.rss": "b6165365ee6ca786c5868bb42a69d83dbab87eb14f31faf68402154543373494",
+            "inputs/para.parquet": "5e2f1d9597cb91a9e85f9525ef56eff057520693e0a72934bf678547974582fd",
+            "dss/Examples/Manual/zavwind.csv": "c1ca290614528c1ff6a54504bd4956e87bbb232f38b99865ed02e34f94c8da4c",
+            "dss/Examples/Manual/Example1.DSS": "15097f14b87dd8b31ab08e26240b1073d19e4295f0b36ae41cbd344da6e01c3b"
+          },
+          "outputs_sha256": {
+            "original/voltage.parquet": "637f89f8bd29cbba8cf4e9caf4f7ad036df6f967604ba16c25bb15616768164c",
+            "managed/result_voltage.parquet": "637f89f8bd29cbba8cf4e9caf4f7ad036df6f967604ba16c25bb15616768164c",
+            "relocated/voltage.parquet": "637f89f8bd29cbba8cf4e9caf4f7ad036df6f967604ba16c25bb15616768164c",
+            "offline-managed/result_voltage.parquet": "637f89f8bd29cbba8cf4e9caf4f7ad036df6f967604ba16c25bb15616768164c"
+          },
+          "all_step_final_matches_default": true,
+          "executions": [
+            {
+              "label": "project",
+              "exit_code": 0,
+              "elapsed_s": 0.04053838108666241,
+              "log_sha256": "1f3dcba4f39435e6c8a4841ddf89a3883cbd46aa2e935bb18cb7f5134e7401b9"
+            },
+            {
+              "label": "original",
+              "exit_code": 0,
+              "elapsed_s": 0.369373707100749,
+              "log_sha256": "134ecc8b2bd87adfd1637fa6f0e32d9aff24cd2786e5d5439dea41a774898594"
+            },
+            {
+              "label": "managed",
+              "exit_code": 0,
+              "elapsed_s": 0.35747310193255544,
+              "log_sha256": "2aa5ec647e03b3ae8c476702ae35f88673d2d7af9cf3de867465cd59d918362c"
+            },
+            {
+              "label": "relocated",
+              "exit_code": 0,
+              "elapsed_s": 0.35869534802623093,
+              "log_sha256": "134ecc8b2bd87adfd1637fa6f0e32d9aff24cd2786e5d5439dea41a774898594"
+            },
+            {
+              "label": "offline-managed",
+              "exit_code": 0,
+              "elapsed_s": 0.3572498850990087,
+              "log_sha256": "2aa5ec647e03b3ae8c476702ae35f88673d2d7af9cf3de867465cd59d918362c"
+            }
+          ],
+          "alias_provenance": {
+            "dss/Examples/Manual/zavwind.csv": "官方ZavWind.csv的同字节大小写别名；DSS原始引用未改写"
+          }
+        },
+        "reference_generator": "from pathlib import Path\nimport opendssdirect as odd,json,os,shutil,hashlib,time,gzip\nW=Path('/tmp/psa-existing-model-frontier-20261220');official=Path('/tmp/psa-bundle-to-model-frontier-20261219/isolated-input/Distrib/Examples/Manual');copied=W/'manual1-native-input';copied.mkdir(exist_ok=True)\nfor name in ['Example1.DSS','ZavWind.csv']:shutil.copy2(official/name,copied/name)\nshutil.copy2(copied/'ZavWind.csv',copied/'zavwind.csv')\ndef open_native():\n d=odd.NewContext();d.Basic.AllowChangeDir(False);d.Basic.AllowForms(False);d.Basic.AllowEditor(False);d.Basic.DataPath(str(W));os.chdir(copied);d.Text.Command('compile ['+str(copied/'Example1.DSS')+']');d.Text.Command('set tolerance=1e-12 maxiterations=200');return d\ndef monitors(d):\n out={}\n for name in d.Monitors.AllNames():\n  d.Monitors.Name(name);d.Monitors.Save();out[name]={'header':d.Monitors.Header(),'samples':d.Monitors.SampleCount(),'data':d.Monitors.AsMatrix().tolist()}\n return out\ndef capture(d):\n nodes=dict(zip(d.Circuit.AllNodeNames(),[complex(*pair) for pair in zip(*[iter(d.Circuit.AllBusVolts())]*2)]));elements={}\n for name in d.Circuit.AllElementNames():\n  d.Circuit.SetActiveElement(name)\n  if name.split('.')[0].lower() in ['monitor','capcontrol','regcontrol']:continue\n  elements[name.casefold()]={'nodes':d.CktElement.NodeOrder(),'buses':d.CktElement.BusNames(),'conductors':d.CktElement.NumConductors(),'terminals':d.CktElement.NumTerminals(),'v':d.CktElement.Voltages(),'i':d.CktElement.Currents(),'pq':d.CktElement.Powers()}\n tap={};windings={}\n for name in d.Transformers.AllNames():\n  d.Transformers.Name(name);v=[]\n  for i in range(1,d.Transformers.NumWindings()+1):d.Transformers.Wdg(i);v.append(d.Transformers.Tap())\n  tap[name.casefold()]=v\n  currents=d.Transformers.WdgCurrents();nw=d.Transformers.NumWindings();values=[]\n  for winding in range(1,nw+1):\n   d.Transformers.Wdg(winding);voltage=d.Transformers.WdgVoltages();values.append({'v':voltage,'all_current':currents})\n  windings[name.casefold()]=values\n cap={}\n for name in d.Capacitors.AllNames():d.Capacitors.Name(name);cap[name.casefold()]=d.Capacitors.States()\n return {'hour':d.Solution.DblHour(),'nodes':{k:[v.real,v.imag] for k,v in nodes.items()},'elements':elements,'tap':tap,'windings':windings,'capacitors':cap,'losses':d.Circuit.Losses(),'total_power':d.Circuit.TotalPower()}\nt0=time.monotonic();batch=open_native();batch.Solution.Solve();assert batch.Solution.Converged();batch_monitor=monitors(batch);batch_final=capture(batch);assert all(v['samples']==2400 for v in batch_monitor.values());print('batch2400',batch.Solution.DblHour(),flush=True)\nstep=open_native();step.Solution.Number(1);trajectory=[]\nfor i in range(2400):\n step.Solution.Solve();assert step.Solution.Converged(),i;trajectory.append(capture(step))\nstep_monitor=monitors(step);assert step_monitor==batch_monitor,'逐步执行必须与原生完整2400步的所有Monitor字节数值一致';assert trajectory[-1]==batch_final,'逐步和原生整批最终全部物理量一致'\nwith gzip.open(W/'manual1-reference.json.gz','wt') as f:json.dump({'trajectory':trajectory,'monitors':batch_monitor},f,separators=(',',':'))\nproof={'native_versions':{'direct':odd.__version__,'api':batch.Basic.Version()},'steps':len(trajectory),'nodes':len(batch_final['nodes']),'elements':len(batch_final['elements']),'original_batch_equals_step_replay':True,'all_monitor_rows_equal':True,'all_final_physical_values_equal':True,'elapsed_s':time.monotonic()-t0,'precision':{'tolerance':1e-12,'maxiterations':200},'source_sha256':{name:hashlib.sha256((copied/name).read_bytes()).hexdigest() for name in ['Example1.DSS','ZavWind.csv','zavwind.csv']},'reference_sha256':hashlib.sha256((W/'manual1-reference.json.gz').read_bytes()).hexdigest()}\n(W/'manual1-native-proof.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\\n');print('all2400 native ready',proof['elapsed_s'],flush=True)\n",
+        "comparison_script": "from pathlib import Path\nimport json,gzip,collections,math\nW=Path('/tmp/psa-existing-model-frontier-20261220');ref=json.load(gzip.open(W/'manual1-reference.json.gz','rt'));trajectory=ref['trajectory'];counts=collections.Counter();maximum={};bad=collections.Counter();samples=[]\ndef check(kind,a,b,key):\n error=abs(a-b)/max(abs(b),1);counts[kind]+=1\n if error>maximum.get(kind,0):maximum[kind]=error\n if not math.isfinite(error) or error>1e-3:\n  bad[kind]+=1\n  if len(samples)<25:samples.append(dict(kind=kind,key=key,actual=str(a),expected=str(b),error=error))\ndef rows(name):return json.loads((W/('manual1-'+name+'.json')).read_text())\ndef pair(r,a,b):return complex(r[a],r[b])\ndef nref(row):\n step=int(row['time'])-1;assert row['time']==step+1;return trajectory[step]\n\n# 严格核对既有验收范围，缺失量测文件或漏行不能得到通过。\nexpected_rows={'voltage': 43200, 'branch': 36000, 'sources': 7200, 'windings': 28800, 'capacitors': 2400, 'summary': 2400, 'monitor': 43200, 'conductor': 0, 'loads': 4800, 'generators': 7200, 'regulators': 4800}\nfor name,count in expected_rows.items():\n assert (W/(\"manual1-\"+name+\".json\")).is_file(),name\n assert len(rows(name))==count,(name,count,len(rows(name)))\n\nseen=set()\nfor r in rows('voltage'):\n key=r['bus'].casefold()+'.'+r['phase'];assert (r['time'],key) not in seen;seen.add((r['time'],key));n=nref(r);check('node_voltage',pair(r,'v_re','v_im'),complex(*n['nodes'][key]),(r['time'],key))\nassert len(seen)==2400*18\nfor r in rows('branch'):\n n=nref(r);name=next(prefix+r['element'].casefold() for prefix in ['line.','transformer.'] if prefix+r['element'].casefold() in n['elements']);e=n['elements'][name]\n for t,side,sign in [(0,'from',1),(1,'to',-1)]:\n  c=int(r['phase_'+side]);start=t*e['conductors'];index=start+e['nodes'][start:start+e['conductors']].index(c);key=(r['time'],name,t,c)\n  for kind,a,f,scale in [('V',pair(r,'v_'+side+'_re','v_'+side+'_im'),'v',1),('I',sign*pair(r,'i_'+side+'_re','i_'+side+'_im'),'i',1),('PQ',sign*pair(r,'p_'+side,'q_'+side),'pq',1000)]:check(name.split('.')[0]+'_'+kind,a,scale*complex(*e[f][index*2:index*2+2]),key)\nfor r in rows('sources'):\n n=nref(r);e=n['elements']['vsource.'+r['source'].casefold()];c=e['nodes'][:e['conductors']].index(int(r['phase']));\n for kind,a,f,scale in [('V',pair(r,'v_re','v_im'),'v',1),('I',pair(r,'i_re','i_im'),'i',1),('PQ',pair(r,'p','q'),'pq',1000)]:check('source_'+kind,a,scale*complex(*e[f][c*2:c*2+2]),(r['time'],r['phase']))\nfor r in rows('windings'):check('tap',r['tap'],nref(r)['tap'][r['transformer'].casefold()][r['winding']-1],(r['time'],r['transformer'],r['winding']))\nfor r in rows('capacitors'):check('capacitor_states',r['states'],sum(nref(r)['capacitors'][r['capacitor'].casefold()]),r['time'])\nfor r in rows('summary'):assert r['converged'];check('total_loss',pair(r,'p_loss','q_loss'),complex(*nref(r)['losses']),r['time'])\nfor r in rows('monitor'):\n n=ref['monitors'][r['monitor'].casefold()]['data'][int(r['time'])-1];phase=int(r['phase']);index=(phase if r['mode']==48 else phase-1)+(3 if r['channel'].startswith('I') else 0)+2\n assert n[0]*3600+n[1]==r['time'];assert r['validity']=='value';check('monitor',r['value'],n[index],(r['time'],r['monitor'],r['channel']))\n# 接地回线按同端口KCL恢复，不用原生电流拟合；补齐全部物理中性端口。\ngroups=collections.defaultdict(list)\nfor r in rows('branch'):\n if 'transformer.'+r['element'].casefold() in nref(r)['elements']:\n  for terminal,side,sign in [(0,'from',1),(1,'to',-1)]:groups[(r['time'],r['element'].casefold(),terminal)].append(sign*pair(r,'i_'+side+'_re','i_'+side+'_im'))\nfor (time,name,terminal),currents in groups.items():\n e=trajectory[int(time)-1]['elements']['transformer.'+name];start=terminal*e['conductors'];nodes=e['nodes'][start:start+e['conductors']];assert nodes.count(0)==1;i=start+nodes.index(0)\n check('transformer_ground_I',-sum(currents),complex(*e['i'][2*i:2*i+2]),(time,name,terminal))\n check('transformer_ground_V',0j,complex(*e['v'][2*i:2*i+2]),(time,name,terminal))\n check('transformer_ground_PQ',0j,1000*complex(*e['pq'][2*i:2*i+2]),(time,name,terminal))\nfor r in rows('windings'):\n w=nref(r)['windings'][r['transformer'].casefold()][r['winding']-1];phase=int(r['phase'])-1;current_offset=phase*8+(r['winding']-1)*4\n check('winding_V',pair(r,'v_re','v_im'),complex(*w['v'][phase*2:phase*2+2]),(r['time'],r['transformer'],r['winding'],r['phase']))\n check('winding_I',pair(r,'i_re','i_im'),complex(*w['all_current'][current_offset:current_offset+2]),(r['time'],r['transformer'],r['winding'],r['phase']))\nfor r in rows('loads'):\n e=nref(r)['elements']['load.'+r['load'].casefold()];expected=1000*sum(complex(*e['pq'][i:i+2]) for i in range(0,len(e['pq']),2));check('load_PQ',pair(r,'served_p','served_q'),expected,(r['time'],r['load']));assert not r['deenergized']\nfor r in rows('generators'):\n e=nref(r)['elements']['generator.'+r['generator'].casefold()];i=e['nodes'].index(int(r['phase']));check('generator_PQ',pair(r,'p','q'),-1000*complex(*e['pq'][i*2:i*2+2]),(r['time'],r['phase']));check('generator_I_magnitude',r['i_mag'],abs(complex(*e['i'][i*2:i*2+2])),(r['time'],r['phase']));check('generator_V_magnitude',r['v_mag'],abs(complex(*e['v'][i*2:i*2+2])),(r['time'],r['phase']))\nfor r in rows('regulators'):check('regulator_tap',r['tap_winding_tap'],nref(r)['tap'][r['transformer'].casefold()][r['tap_winding']-1],(r['time'],r['transformer']))\nfor r in rows('capacitors'):\n e=nref(r)['elements']['capacitor.'+r['capacitor'].casefold()];expected=max(abs(complex(*e['i'][i:i+2])) for i in range(0,len(e['i']),2));check('capacitor_I_max',r['i_actual_max'],expected,r['time'])\nreport={'passed':not bad,'threshold':1e-3,'steps':2400,'counts':dict(counts),'max_normalized_errors':maximum,'failure_counts':dict(bad),'failure_samples':samples}\n(W/'manual1-parity.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\\n');print('PASS' if report['passed'] else 'FAIL',bad,maximum);print(samples[:8])\n",
+        "runtime_verifier": "from pathlib import Path\nimport json,subprocess,shutil,os,hashlib,re,time\nW=Path('/tmp/psa-existing-model-frontier-20261220');B=W/'manual1.rssbundle';CLI=Path('/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-tensoreval-final');OUT=Path('/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-manual1-final-runtime-20261220');OUT.mkdir(exist_ok=True);M=json.loads((B/'manifest.json').read_text());env=dict(os.environ,PATH='/nonexistent');runs=[]\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ndef run(label,args):\n t=time.monotonic();p=subprocess.run([str(CLI),*map(str,args)],env=env,capture_output=True,text=True,timeout=120);log=OUT/(label+'.log');log.write_text(p.stdout+p.stderr);runs.append({'label':label,'exit_code':p.returncode,'elapsed_s':time.monotonic()-t,'log_sha256':sha(log)});assert p.returncode==0,(label,(p.stdout+p.stderr)[-1600:])\nmanaged=(B/'managed.rss').read_text();names=[v.strip() for v in re.search(r'ds_execution_plan\\(([^)]+)\\)',managed).group(1).split(',')[:-1]];assert len(names)==39\nprojector=W/'manual1-bundle-project.rss';projector.write_text('['+', '.join(names+['model_para'])+'] = project_dss_requested_execution_plan('+json.dumps(str(B/M['source']['entry']))+');\\n');frames=W/'manual1-frozen-frames';run('project',['--df','--output-format','parquet','--result-dir',frames,projector]);shutil.copy2(B/M['inputs'][0]['path'],frames/'para.parquet')\ninputs=[]\nfor name in names+['para']:assert (frames/(name+'.parquet')).exists();inputs+=['--input',name+'='+str(frames/(name+'.parquet'))]\nrun('original',['--df','--output-format','parquet','--result-dir',OUT/'original',B]);script=OUT/'managed.rss';script.write_text(managed);run('managed',['--df',*inputs,'--output-format','parquet','--result-dir',OUT/'managed',script])\nmoved=OUT/'renamed-without-original-parent.rssbundle';assert not moved.exists();shutil.copytree(B,moved);hidden=[]\ntry:\n for path in [B,W/'input']:\n  target=path.with_name(path.name+'-hidden');assert not target.exists();path.rename(target);hidden.append((path,target))\n run('relocated',['--df','--output-format','parquet','--result-dir',OUT/'relocated',moved]);path=moved/'dss';target=moved/'dss-hidden';path.rename(target);hidden.append((path,target));run('offline-managed',['--df',*inputs,'--output-format','parquet','--result-dir',OUT/'offline-managed',script])\nfinally:\n for path,target in reversed(hidden):target.rename(path)\nbinding=M['projection']['results'][0]['binding'];paths=[OUT/'original/voltage.parquet',OUT/'managed'/(binding+'.parquet'),OUT/'relocated/voltage.parquet',OUT/'offline-managed'/(binding+'.parquet')];digests={str(p.relative_to(OUT)):sha(p) for p in paths};assert len(set(digests.values()))==1\nreader='/tmp/psa-bundle-frontier-20261218/read_parquet';actual=json.loads(subprocess.check_output([reader,str(paths[0])]));all_steps=json.loads((W/'manual1-voltage.json').read_text());assert actual==[r for r in all_steps if r['time']==2400]\nsource={p['path']:sha(B/p['path']) for p in M['files'] if p['path'].startswith('dss/')};official=Path('/tmp/psa-bundle-to-model-frontier-20261219/isolated-input/Distrib/Examples/Manual');assert source['dss/Examples/Manual/Example1.DSS']==sha(official/'Example1.DSS');assert source['dss/Examples/Manual/zavwind.csv']==sha(official/'ZavWind.csv')\nfiles={str(p.relative_to(B)):sha(p) for p in B.rglob('*') if p.is_file()};assert set(files)=={'manifest.json'}|{v['path'] for v in M['files']}|{v['path'] for v in M['inputs']}\nproof={'runtime_dependencies':['tensoreval'],'runtime_path':'/nonexistent','binary_sha256':sha(CLI),'frozen_input_count':40,'source_files_sha256':source,'files_sha256':files,'outputs_sha256':digests,'all_step_final_matches_default':True,'executions':runs,'alias_provenance':{'dss/Examples/Manual/zavwind.csv':'官方ZavWind.csv的同字节大小写别名；DSS原始引用未改写'}};(W/'manual1-runtime-proof.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\\n');print('PASS 原位/搬移/受管/无DSS40表离线，全部末态字节一致且等于2400步末态；来源字节与别名哈希通过')\n",
+        "source_semantics": "调用方追加一次裸Solve，保持原Duty与2400步；原DSS字节不变，原脚本没有Solve并非截取或覆盖其研究；不宣称原生格式CSV、浮点Monitor格式或未执行研究等价。",
+        "default_voltage_only_byte_identity": true,
+        "detailed_result_preparation_script": "// dss2rss 生成文件。\n// dss2rss.mode=linked\n// dss2rss.study=execution_plan\n// dss2rss.source-entry=/tmp/psa-existing-model-frontier-20261220/input/Distrib/Examples/Manual/Example1.DSS\n// dss2rss.source-tree-sha256=41829bb0d4949a793a75e1c4090be6670cf282f54487f508bf2c39b71cf7b3ad\n// dss2rss.psa-contract-version=0.1.0\nexecution_para = df(alias(newton, solver), alias(newton, algorithm), alias(exact, line_model), alias(1e-10,tol), alias(100,max_iter), alias(\"bus_phase,branch_flow,conductor_flow,source_flow,summary,capacitor_state,transformer_winding_flow,monitor,load_state,generator_state,regulator_state,execution_trace\", result), alias(all,result_steps));\n[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, snapshot_model_para] = project_dss_requested_execution_plan(\"/tmp/psa-existing-model-frontier-20261220/input/Distrib/Examples/Manual/Example1.DSS\");\n[voltage, branch, conductor, sources, summary, capacitors, windings, monitor, loads, generators, regulators, trace] = ds_execution_plan(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, execution_para);\n",
+        "replay_inputs": {
+          "workspace": "代码中W为一次性工作目录，可统一替换；过程日志路径不是bundle运行依赖",
+          "source_root_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+          "native_python_packages": {
+            "OpenDSSDirect.py": "0.9.4",
+            "dss-python": "0.15.7",
+            "dss-python-backend": "0.14.5"
+          },
+          "tensoreval": "将CLI绑定到相同构建功能的可执行文件；本轮最终二进制SHA见runtime",
+          "parquet_reader": "仅离线对标使用，源码见下方；不进入bundle",
+          "parquet_to_json": "详细RSS按table名称输出Parquet，逐表用reader导出为W/<manual>-<table>.json，再执行包含严格行数断言的comparison_script",
+          "runtime_output_scope": "四种运行方式比较的是manifest默认voltage；详细量测另外逐项通过固定1e-3，不声明全部详细表的字节相同"
+        }
+      },
+      {
+        "source_path": "Examples/Manual/Example2.DSS",
+        "bundle": "Examples/Manual/Example2.rssbundle",
+        "previous_status": "not_standalone_entry",
+        "requested_study": "execution",
+        "original_solve_count": 0,
+        "mode": "Snapshot",
+        "actual_electrical_calculations": 1,
+        "declared_load_model": "Admittance",
+        "effective_load_equations": "既有恒阻抗Model=2",
+        "fault_count": 6,
+        "source_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+        "new_device_models": false,
+        "line_model": "exact",
+        "solver": "newton",
+        "source_tolerance": 0.001,
+        "caller_tolerance": 1e-10,
+        "native": {
+          "versions": {
+            "direct": "0.9.4",
+            "api": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4"
+          },
+          "caller_solve_count": 1,
+          "automatic_monitor_counts": {
+            "tr1": 0,
+            "tr2": 0,
+            "tr3": 0
+          },
+          "supplementary_monitor_sample_all": true,
+          "mode": 0,
+          "number_property": 100,
+          "actual_samples": {
+            "tr1": 1,
+            "tr2": 1,
+            "tr3": 1
+          },
+          "nodes": 42,
+          "elements": 23,
+          "source_sha256": "007935e99a03cf1c678e5c8987cc4b29812b7237d4d383d61627b7b7cc870887",
+          "elapsed_s": 0.011731836013495922
+        },
+        "reference_payload_sha256": "37e973896db071ce4c5fdb7554068536dddeee852d3d997158d11cc8838bfaa1",
+        "parity": {
+          "passed": true,
+          "threshold": 0.001,
+          "steps": 1,
+          "counts": {
+            "node_voltage": 42,
+            "line_V": 54,
+            "line_I": 54,
+            "line_PQ": 54,
+            "transformer_V": 24,
+            "transformer_I": 24,
+            "transformer_PQ": 24,
+            "source_V": 3,
+            "source_I": 3,
+            "source_PQ": 3,
+            "tap": 24,
+            "total_loss": 1,
+            "monitor": 24,
+            "transformer_ground_I": 8,
+            "transformer_ground_V": 8,
+            "transformer_ground_PQ": 8,
+            "winding_V": 24,
+            "winding_I": 24,
+            "load_PQ": 3,
+            "fault_I": 6
+          },
+          "max_normalized_errors": {
+            "node_voltage": 3.3819607004429924e-10,
+            "line_V": 3.362952761291685e-10,
+            "line_I": 1.4476938940929577e-09,
+            "line_PQ": 4.547660998949886e-09,
+            "transformer_V": 3.3819607004429924e-10,
+            "transformer_I": 1.4429535888808982e-09,
+            "transformer_PQ": 1.4222663237802252e-09,
+            "source_V": 3.3819607004429924e-10,
+            "source_I": 2.852080038194039e-10,
+            "source_PQ": 6.610849197063842e-11,
+            "total_loss": 6.0358286483671254e-12,
+            "monitor": 1.003944966743737e-06,
+            "transformer_ground_I": 2.199792217304896e-06,
+            "winding_V": 2.8355004880555687e-10,
+            "winding_I": 7.590953135080204e-07,
+            "load_PQ": 2.225738473096875e-11,
+            "fault_I": 6.282306258592798e-11
+          },
+          "snapshot_sampling_scope": {
+            "native_automatic_monitor_samples": 0,
+            "supplementary_native_sample_all": true,
+            "psa_time_s": 1,
+            "native_time_s": 0,
+            "native_automatic_sampling_or_timestamp_parity_claimed": false
+          },
+          "failure_counts": {},
+          "failure_samples": []
+        },
+        "runtime": {
+          "runtime_dependencies": [
+            "tensoreval"
+          ],
+          "runtime_path": "/nonexistent",
+          "binary_sha256": "08bffd599ece5c52fb6b067b7560072b22117f8e385621d950d6216145aa9967",
+          "frozen_input_count": 40,
+          "source_files_sha256": {
+            "dss/Examples/Manual/Example2.DSS": "007935e99a03cf1c678e5c8987cc4b29812b7237d4d383d61627b7b7cc870887"
+          },
+          "files_sha256": {
+            "manifest.json": "f86db1c1f55f2fffbab3cdaf826676a32d8164341ba8732acb2889744ec02ce7",
+            "managed.rss": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829",
+            "main.rss": "72b73c024e0db2fe102a34306be90b5f5cf9f15947a4b044246aa1f3ff3acb09",
+            "inputs/para.parquet": "5e2f1d9597cb91a9e85f9525ef56eff057520693e0a72934bf678547974582fd",
+            "dss/Examples/Manual/Example2.DSS": "007935e99a03cf1c678e5c8987cc4b29812b7237d4d383d61627b7b7cc870887"
+          },
+          "outputs_sha256": {
+            "original/voltage.parquet": "2d3c56c71829b81d1996ffd267ac47eaa49252c497a6c037152d82418b075db7",
+            "managed/result_voltage.parquet": "2d3c56c71829b81d1996ffd267ac47eaa49252c497a6c037152d82418b075db7",
+            "relocated/voltage.parquet": "2d3c56c71829b81d1996ffd267ac47eaa49252c497a6c037152d82418b075db7",
+            "offline-managed/result_voltage.parquet": "2d3c56c71829b81d1996ffd267ac47eaa49252c497a6c037152d82418b075db7"
+          },
+          "all_step_final_matches_default": true,
+          "executions": [
+            {
+              "label": "project",
+              "exit_code": 0,
+              "elapsed_s": 0.027002074057236314,
+              "log_sha256": "6917e5c8326c7b5cb1c61b0f6c5fd2b1a04cf008e87fdfc091a54aa86e7391c8"
+            },
+            {
+              "label": "original",
+              "exit_code": 0,
+              "elapsed_s": 0.01797208096832037,
+              "log_sha256": "cacfcd362a9998766fdc5a0d8d749d270336b87d5e3f1b05460ef9e5f12a7193"
+            },
+            {
+              "label": "managed",
+              "exit_code": 0,
+              "elapsed_s": 0.02142396313138306,
+              "log_sha256": "029a25ce939e5238c51f9baa9c0e8225af45df2a2bfcc5269776360381206d24"
+            },
+            {
+              "label": "relocated",
+              "exit_code": 0,
+              "elapsed_s": 0.019989354070276022,
+              "log_sha256": "cacfcd362a9998766fdc5a0d8d749d270336b87d5e3f1b05460ef9e5f12a7193"
+            },
+            {
+              "label": "offline-managed",
+              "exit_code": 0,
+              "elapsed_s": 0.02033423795364797,
+              "log_sha256": "029a25ce939e5238c51f9baa9c0e8225af45df2a2bfcc5269776360381206d24"
+            }
+          ],
+          "alias_provenance": {}
+        },
+        "reference_generator": "from pathlib import Path\nimport opendssdirect as odd,json,os,shutil,hashlib,time,gzip\nW=Path('/tmp/psa-existing-model-frontier-20261220');official=Path('/tmp/psa-bundle-to-model-frontier-20261219/isolated-input/Distrib/Examples/Manual');copied=W/'manual2-native-input';copied.mkdir(exist_ok=True)\nfor name in ['Example2.DSS']:shutil.copy2(official/name,copied/name)\ndef open_native():\n d=odd.NewContext();d.Basic.AllowChangeDir(False);d.Basic.AllowForms(False);d.Basic.AllowEditor(False);d.Basic.DataPath(str(W));os.chdir(copied);d.Text.Command('compile ['+str(copied/'Example2.DSS')+']');d.Text.Command('set tolerance=1e-12 maxiterations=200');return d\ndef monitors(d):\n out={}\n for name in d.Monitors.AllNames():\n  d.Monitors.Name(name);d.Monitors.Save();out[name]={'header':d.Monitors.Header(),'samples':d.Monitors.SampleCount(),'data':d.Monitors.AsMatrix().tolist() if d.Monitors.SampleCount() else []}\n return out\ndef capture(d):\n nodes=dict(zip(d.Circuit.AllNodeNames(),[complex(*pair) for pair in zip(*[iter(d.Circuit.AllBusVolts())]*2)]));elements={}\n for name in d.Circuit.AllElementNames():\n  d.Circuit.SetActiveElement(name)\n  if name.split('.')[0].lower() in ['monitor','capcontrol','regcontrol']:continue\n  elements[name.casefold()]={'nodes':d.CktElement.NodeOrder(),'buses':d.CktElement.BusNames(),'conductors':d.CktElement.NumConductors(),'terminals':d.CktElement.NumTerminals(),'v':d.CktElement.Voltages(),'i':d.CktElement.Currents(),'pq':d.CktElement.Powers()}\n tap={};windings={}\n for name in d.Transformers.AllNames():\n  d.Transformers.Name(name);v=[]\n  for i in range(1,d.Transformers.NumWindings()+1):d.Transformers.Wdg(i);v.append(d.Transformers.Tap())\n  tap[name.casefold()]=v\n  currents=d.Transformers.WdgCurrents();nw=d.Transformers.NumWindings();values=[]\n  for winding in range(1,nw+1):\n   d.Transformers.Wdg(winding);voltage=d.Transformers.WdgVoltages();values.append({'v':voltage,'all_current':currents})\n  windings[name.casefold()]=values\n cap={}\n for name in d.Capacitors.AllNames():d.Capacitors.Name(name);cap[name.casefold()]=d.Capacitors.States()\n return {'hour':d.Solution.DblHour(),'nodes':{k:[v.real,v.imag] for k,v in nodes.items()},'elements':elements,'tap':tap,'windings':windings,'capacitors':cap,'losses':d.Circuit.Losses(),'total_power':d.Circuit.TotalPower()}\nt0=time.monotonic();d=open_native();d.Text.Command('Solve');assert d.Solution.Converged();physical=capture(d);automatic=monitors(d);d.Monitors.SampleAll();d.Monitors.SaveAll();reference={'trajectory':[physical],'monitors':monitors(d)}\nwith gzip.open(W/'manual2-reference.json.gz','wt') as f:json.dump(reference,f,separators=(',',':'))\nproof={'versions':{'direct':odd.__version__,'api':d.Basic.Version()},'caller_solve_count':1,'automatic_monitor_counts':{k:v['samples'] for k,v in automatic.items()},'supplementary_monitor_sample_all':True,'mode':d.Solution.Mode(),'number_property':d.Solution.Number(),'actual_samples':{k:v['samples'] for k,v in reference['monitors'].items()},'nodes':d.Circuit.NumNodes(),'elements':len(reference['trajectory'][0]['elements']),'source_sha256':hashlib.sha256((copied/'Example2.DSS').read_bytes()).hexdigest(),'elapsed_s':time.monotonic()-t0};(W/'manual2-native-proof.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\\n');print(proof)\n",
+        "comparison_script": "from pathlib import Path\nimport json,gzip,collections,math\nW=Path('/tmp/psa-existing-model-frontier-20261220');ref=json.load(gzip.open(W/'manual2-reference.json.gz','rt'));trajectory=ref['trajectory'];counts=collections.Counter();maximum={};bad=collections.Counter();samples=[]\ndef check(kind,a,b,key):\n error=abs(a-b)/max(abs(b),1);counts[kind]+=1\n if error>maximum.get(kind,0):maximum[kind]=error\n if not math.isfinite(error) or error>1e-3:\n  bad[kind]+=1\n  if len(samples)<25:samples.append(dict(kind=kind,key=key,actual=str(a),expected=str(b),error=error))\ndef rows(name):return json.loads((W/('manual2-'+name+'.json')).read_text()) if (W/('manual2-'+name+'.json')).exists() else []\ndef pair(r,a,b):return complex(r[a],r[b])\ndef nref(row):\n step=int(row['time'])-1;assert row['time']==step+1;return trajectory[step]\n\n# 严格核对既有验收范围，缺失量测文件或漏行不能得到通过。\nexpected_rows={'voltage': 42, 'branch': 39, 'sources': 3, 'windings': 24, 'summary': 1, 'monitor': 24, 'conductor': 0, 'loads': 3, 'faults': 6}\nfor name,count in expected_rows.items():\n assert (W/(\"manual2-\"+name+\".json\")).is_file(),name\n assert len(rows(name))==count,(name,count,len(rows(name)))\n\nseen=set()\nfor r in rows('voltage'):\n key=r['bus'].casefold()+'.'+r['phase'];assert (r['time'],key) not in seen;seen.add((r['time'],key));n=nref(r);check('node_voltage',pair(r,'v_re','v_im'),complex(*n['nodes'][key]),(r['time'],key))\nassert len(seen)==42\nfor r in rows('branch'):\n n=nref(r);name=next(prefix+r['element'].casefold() for prefix in ['line.','transformer.'] if prefix+r['element'].casefold() in n['elements']);e=n['elements'][name]\n for t,side,sign in [(0,'from',1),(1,'to',-1)]:\n  c=int(r['phase_'+side]);start=t*e['conductors'];index=start+e['nodes'][start:start+e['conductors']].index(c);key=(r['time'],name,t,c)\n  for kind,a,f,scale in [('V',pair(r,'v_'+side+'_re','v_'+side+'_im'),'v',1),('I',sign*pair(r,'i_'+side+'_re','i_'+side+'_im'),'i',1),('PQ',sign*pair(r,'p_'+side,'q_'+side),'pq',1000)]:check(name.split('.')[0]+'_'+kind,a,scale*complex(*e[f][index*2:index*2+2]),key)\nfor r in rows('sources'):\n n=nref(r);e=n['elements']['vsource.'+r['source'].casefold()];c=e['nodes'][:e['conductors']].index(int(r['phase']));\n for kind,a,f,scale in [('V',pair(r,'v_re','v_im'),'v',1),('I',pair(r,'i_re','i_im'),'i',1),('PQ',pair(r,'p','q'),'pq',1000)]:check('source_'+kind,a,scale*complex(*e[f][c*2:c*2+2]),(r['time'],r['phase']))\nfor r in rows('windings'):check('tap',r['tap'],nref(r)['tap'][r['transformer'].casefold()][r['winding']-1],(r['time'],r['transformer'],r['winding']))\nfor r in rows('capacitors'):check('capacitor_states',r['states'],sum(nref(r)['capacitors'][r['capacitor'].casefold()]),r['time'])\nfor r in rows('summary'):assert r['converged'];check('total_loss',pair(r,'p_loss','q_loss'),complex(*nref(r)['losses']),r['time'])\nfor r in rows('monitor'):\n n=ref['monitors'][r['monitor'].casefold()]['data'][int(r['time'])-1];phase=4 if r['phase']=='N' else int(r['phase']);index=(phase if r['mode']==48 else phase-1)+((len(n)-2)//2 if r['channel'].startswith('I') else 0)+2\n assert n[0]*3600+n[1]==0;assert r['validity']=='value';check('monitor',r['value'],n[index],(r['time'],r['monitor'],r['channel']))\n# 接地回线按同端口KCL恢复，不用原生电流拟合；补齐全部物理中性端口。\ngroups=collections.defaultdict(list)\nfor r in rows('branch'):\n if 'transformer.'+r['element'].casefold() in nref(r)['elements']:\n  for terminal,side,sign in [(0,'from',1),(1,'to',-1)]:groups[(r['time'],r['element'].casefold(),terminal)].append(sign*pair(r,'i_'+side+'_re','i_'+side+'_im'))\nfor (time,name,terminal),currents in groups.items():\n e=trajectory[int(time)-1]['elements']['transformer.'+name];start=terminal*e['conductors'];nodes=e['nodes'][start:start+e['conductors']];assert nodes.count(0)==1;i=start+nodes.index(0)\n check('transformer_ground_I',-sum(currents),complex(*e['i'][2*i:2*i+2]),(time,name,terminal))\n check('transformer_ground_V',0j,complex(*e['v'][2*i:2*i+2]),(time,name,terminal))\n check('transformer_ground_PQ',0j,1000*complex(*e['pq'][2*i:2*i+2]),(time,name,terminal))\nfor r in rows('windings'):\n w=nref(r)['windings'][r['transformer'].casefold()][r['winding']-1];phase=int(r['phase'])-1;current_offset=phase*8+(r['winding']-1)*4\n check('winding_V',pair(r,'v_re','v_im'),complex(*w['v'][phase*2:phase*2+2]),(r['time'],r['transformer'],r['winding'],r['phase']))\n check('winding_I',pair(r,'i_re','i_im'),complex(*w['all_current'][current_offset:current_offset+2]),(r['time'],r['transformer'],r['winding'],r['phase']))\nfor r in rows('loads'):\n e=nref(r)['elements']['load.'+r['load'].casefold()];expected=1000*sum(complex(*e['pq'][i:i+2]) for i in range(0,len(e['pq']),2));check('load_PQ',pair(r,'served_p','served_q'),expected,(r['time'],r['load']));assert not r['deenergized']\nfor r in rows('generators'):\n e=nref(r)['elements']['generator.'+r['generator'].casefold()];i=e['nodes'].index(int(r['phase']));check('generator_PQ',pair(r,'p','q'),-1000*complex(*e['pq'][i*2:i*2+2]),(r['time'],r['phase']));check('generator_I_magnitude',r['i_mag'],abs(complex(*e['i'][i*2:i*2+2])),(r['time'],r['phase']));check('generator_V_magnitude',r['v_mag'],abs(complex(*e['v'][i*2:i*2+2])),(r['time'],r['phase']))\nfor r in rows('regulators'):check('regulator_tap',r['tap_winding_tap'],nref(r)['tap'][r['transformer'].casefold()][r['tap_winding']-1],(r['time'],r['transformer']))\nfor r in rows('capacitors'):\n e=nref(r)['elements']['capacitor.'+r['capacitor'].casefold()];expected=max(abs(complex(*e['i'][i:i+2])) for i in range(0,len(e['i']),2));check('capacitor_I_max',r['i_actual_max'],expected,r['time'])\n# 快照Fault只比较实际故障端口电流，不把Monte Carlo挑选逻辑引入本次研究。\nfault_names=[name for name in trajectory[0]['elements'] if name.startswith('fault.')]\nfor r in rows('faults'):\n e=trajectory[0]['elements'][fault_names[r['index']]];expected=max(abs(complex(*e['i'][i:i+2])) for i in range(0,len(e['i']),2));assert r['active'] and not r['cleared'];check('fault_I',r['current'],expected,fault_names[r['index']])\nreport={'passed':not bad,'threshold':1e-3,'steps':1,'counts':dict(counts),'max_normalized_errors':maximum,'snapshot_sampling_scope':{'native_automatic_monitor_samples':0,'supplementary_native_sample_all':True,'psa_time_s':1,'native_time_s':0,'native_automatic_sampling_or_timestamp_parity_claimed':False},'failure_counts':dict(bad),'failure_samples':samples}\n(W/'manual2-parity.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\\n');print('PASS' if report['passed'] else 'FAIL',bad,maximum);print(samples[:8])\n",
+        "runtime_verifier": "from pathlib import Path\nimport json,subprocess,shutil,os,hashlib,re,time\nW=Path('/tmp/psa-existing-model-frontier-20261220');B=W/'manual2.rssbundle';CLI=Path('/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-tensoreval-final');OUT=Path('/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-manual2-final-runtime-20261220');OUT.mkdir(exist_ok=True);M=json.loads((B/'manifest.json').read_text());env=dict(os.environ,PATH='/nonexistent');runs=[]\ndef sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()\ndef run(label,args):\n t=time.monotonic();p=subprocess.run([str(CLI),*map(str,args)],env=env,capture_output=True,text=True,timeout=120);log=OUT/(label+'.log');log.write_text(p.stdout+p.stderr);runs.append({'label':label,'exit_code':p.returncode,'elapsed_s':time.monotonic()-t,'log_sha256':sha(log)});assert p.returncode==0,(label,(p.stdout+p.stderr)[-1600:])\nmanaged=(B/'managed.rss').read_text();names=[v.strip() for v in re.search(r'ds_execution_plan\\(([^)]+)\\)',managed).group(1).split(',')[:-1]];assert len(names)==39\nprojector=W/'manual2-bundle-project.rss';projector.write_text('['+', '.join(names+['model_para'])+'] = project_dss_requested_execution_plan('+json.dumps(str(B/M['source']['entry']))+');\\n');frames=W/'manual2-frozen-frames';run('project',['--df','--output-format','parquet','--result-dir',frames,projector]);shutil.copy2(B/M['inputs'][0]['path'],frames/'para.parquet')\ninputs=[]\nfor name in names+['para']:assert (frames/(name+'.parquet')).exists();inputs+=['--input',name+'='+str(frames/(name+'.parquet'))]\nrun('original',['--df','--output-format','parquet','--result-dir',OUT/'original',B]);script=OUT/'managed.rss';script.write_text(managed);run('managed',['--df',*inputs,'--output-format','parquet','--result-dir',OUT/'managed',script])\nmoved=OUT/'renamed-without-original-parent.rssbundle';assert not moved.exists();shutil.copytree(B,moved);hidden=[]\ntry:\n for path in [B,W/'input']:\n  target=path.with_name(path.name+'-hidden');assert not target.exists();path.rename(target);hidden.append((path,target))\n run('relocated',['--df','--output-format','parquet','--result-dir',OUT/'relocated',moved]);path=moved/'dss';target=moved/'dss-hidden';path.rename(target);hidden.append((path,target));run('offline-managed',['--df',*inputs,'--output-format','parquet','--result-dir',OUT/'offline-managed',script])\nfinally:\n for path,target in reversed(hidden):target.rename(path)\nbinding=M['projection']['results'][0]['binding'];paths=[OUT/'original/voltage.parquet',OUT/'managed'/(binding+'.parquet'),OUT/'relocated/voltage.parquet',OUT/'offline-managed'/(binding+'.parquet')];digests={str(p.relative_to(OUT)):sha(p) for p in paths};assert len(set(digests.values()))==1\nreader='/tmp/psa-bundle-frontier-20261218/read_parquet';actual=json.loads(subprocess.check_output([reader,str(paths[0])]));all_steps=json.loads((W/'manual2-voltage.json').read_text());assert actual==[r for r in all_steps if r['time']==1]\nsource={p['path']:sha(B/p['path']) for p in M['files'] if p['path'].startswith('dss/')};official=Path('/tmp/psa-bundle-to-model-frontier-20261219/isolated-input/Distrib/Examples/Manual');assert source['dss/Examples/Manual/Example2.DSS']==sha(official/'Example2.DSS')\nfiles={str(p.relative_to(B)):sha(p) for p in B.rglob('*') if p.is_file()};assert set(files)=={'manifest.json'}|{v['path'] for v in M['files']}|{v['path'] for v in M['inputs']}\nproof={'runtime_dependencies':['tensoreval'],'runtime_path':'/nonexistent','binary_sha256':sha(CLI),'frozen_input_count':40,'source_files_sha256':source,'files_sha256':files,'outputs_sha256':digests,'all_step_final_matches_default':True,'executions':runs,'alias_provenance':{}};(W/'manual2-runtime-proof.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\\n');print('PASS 原位/搬移/受管/无DSS40表离线，默认电压末态字节一致；来源字节与别名哈希通过')\n",
+        "delta_delta_native_direction": [
+          {
+            "leadlag": "lag",
+            "max_coil_error_to_next_phase_by_winding": [
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "leadlag": "lead",
+            "max_coil_error_to_next_phase_by_winding": [
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "source_semantics": "调用方追加一次裸Solve，保留原始全局Admittance、全部6个永久初始故障与原DSS字节。Snapshot原生自动Monitor样本为0，补充量测由显式SampleAll取得；PSA既有Snapshot时刻1s、原生0s，只对电气量与补充监测值验收，不声称自动采样或原生时间戳等价。",
+        "default_voltage_only_byte_identity": true,
+        "detailed_result_preparation_script": "// dss2rss 生成文件。\n// dss2rss.mode=linked\n// dss2rss.study=execution_plan\n// dss2rss.source-entry=/tmp/psa-bundle-to-model-frontier-20261219/isolated-input/Distrib/Examples/Manual/Example2.DSS\n// dss2rss.source-tree-sha256=c973bf0736491f687a2fe0579a4ef7ced381aaf4d63cbc49a12bc723c3a1520c\n// dss2rss.psa-contract-version=0.1.0\nexecution_para = df(alias(newton, solver), alias(newton, algorithm), alias(exact, line_model), alias(\"bus_phase,branch_flow,conductor_flow,source_flow,summary,transformer_winding_flow,monitor,load_state,fault_state\", result));\n[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, snapshot_model_para] = project_dss_requested_execution_plan(\"/tmp/psa-bundle-to-model-frontier-20261219/isolated-input/Distrib/Examples/Manual/Example2.DSS\");\n[voltage, branch, conductor, sources, summary, windings, monitor, loads, faults] = ds_execution_plan(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, solution, load_shape, shape_assignment, storage_controller, switch_control, tcc_curve, fuse, recloser, relay, monitor_input, energy_meter_input, fault, execution_epoch, execution_setting, execution_mutation, post_solve_action, execution_reference, execution_event, projection_diagnostic, execution_para);\n",
+        "replay_inputs": {
+          "workspace": "代码中W为一次性工作目录，可统一替换；过程日志路径不是bundle运行依赖",
+          "source_root_revision": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+          "native_python_packages": {
+            "OpenDSSDirect.py": "0.9.4",
+            "dss-python": "0.15.7",
+            "dss-python-backend": "0.14.5"
+          },
+          "tensoreval": "将CLI绑定到相同构建功能的可执行文件；本轮最终二进制SHA见runtime",
+          "parquet_reader": "仅离线对标使用，源码见下方；不进入bundle",
+          "parquet_to_json": "详细RSS按table名称输出Parquet，逐表用reader导出为W/<manual>-<table>.json，再执行包含严格行数断言的comparison_script",
+          "runtime_output_scope": "四种运行方式比较的是manifest默认voltage；详细量测另外逐项通过固定1e-3，不声明全部详细表的字节相同"
+        }
+      }
+    ],
+    "offline_parquet_reader_source": "use polars_core::prelude::*;\nuse polars_io::prelude::*;\nuse serde_json::{Value,json};\nfn cell(value: AnyValue<'_>) -> Value {\n    match value {\n        AnyValue::Null=>Value::Null,\n        AnyValue::Boolean(v)=>json!(v),\n        AnyValue::String(v)=>json!(v),\n        AnyValue::StringOwned(v)=>json!(v.as_str()),\n        AnyValue::Float64(v)=>json!(v),\n        AnyValue::Float32(v)=>json!(v),\n        AnyValue::Int64(v)=>json!(v),\n        AnyValue::Int32(v)=>json!(v),\n        AnyValue::UInt64(v)=>json!(v),\n        AnyValue::UInt32(v)=>json!(v),\n        AnyValue::List(v)=>Value::Array((0..v.len()).map(|i|cell(v.get(i).unwrap())).collect()),\n        v=>panic!(\"未处理的读取类型：{v:?}\"),\n    }\n}\nfn main() {\n    let path=std::env::args().nth(1).unwrap();\n    let frame=ParquetReader::new(std::fs::File::open(path).unwrap()).finish().unwrap();\n    let rows=(0..frame.height()).map(|index| {\n        let fields=frame.columns().iter().map(|column|(column.name().as_str().to_owned(),cell(column.get(index).unwrap()))).collect();\n        Value::Object(fields)\n    }).collect::<Vec<_>>();\n    println!(\"{}\",serde_json::to_string(&rows).unwrap());\n}\n",
+    "final_validation": {
+      "binary_sha256": "08bffd599ece5c52fb6b067b7560072b22117f8e385621d950d6216145aa9967",
+      "build_features": [
+        "tensoreval-cli",
+        "with_tsa",
+        "with_dsa",
+        "aoe-strategy",
+        "suitesparse-static"
+      ],
+      "default_features": false,
+      "psa_base": "3b449e349",
+      "data_base": "0c66f83cabc5c11da08451962cdd9abf67381bc3",
+      "tests": {
+        "psa_library": 2739,
+        "dss_import": 565,
+        "existing_season_boundary": 4,
+        "mems_cli": 168,
+        "execution_result_steps": 1,
+        "catalog_projection_audit": 1,
+        "catalog_contract": 101
+      },
+      "projection_audit": {
+        "enabled": 247,
+        "disabled": 0,
+        "passed": true
+      },
+      "catalog_runtime": {
+        "count": 247,
+        "passed": 247,
+        "failed": 0,
+        "elapsed_s": 403.795,
+        "runtime_dependencies": [
+          "tensoreval"
+        ],
+        "path_environment": "/nonexistent",
+        "command_template": [
+          "tensoreval",
+          "--df",
+          "--output-format",
+          "parquet",
+          "--result-dir",
+          "OUT",
+          "BUNDLE"
+        ],
+        "unique_bundle_path_set_sha256": "12de48da7407ba7edccecee54e3391a5de199da099ec35ea0dd7b47f6dfcda88",
+        "island_status_audits_passed": 16,
+        "summary_sha256": "ef762237942811ced510921dae1b9240e824fd61ecda9b7ff311f931e5891959",
+        "all_247_native_numeric_revalidation_claimed": false,
+        "numeric_scope": "本轮两例独立详细量测固定1e-3重新验收；247例此次验证运行成功及交付结构"
+      },
+      "original_source_files": 1468,
+      "original_source_hashes_unchanged": true,
+      "unpublished_yearly_changes_in_production": false
+    },
+    "remaining_scan": {
+      "count": 601,
+      "elapsed_s": 85.495,
+      "binary_sha256": "08bffd599ece5c52fb6b067b7560072b22117f8e385621d950d6216145aa9967",
+      "source_classifications": {
+        "not_standalone_entry": 547,
+        "unsupported": 54
+      },
+      "translation_success": 321,
+      "translation_failure": 280,
+      "timeouts": 0,
+      "complete_circuit_candidates": [
+        {
+          "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master.DSS",
+          "requested_study": "snapshot",
+          "psa_check_exit_code": 0,
+          "decision": "unpublished",
+          "reason": "PSA调用方Snapshot可解，但原生Normal/Newton显式Snapshot均不收敛，不能替换独立参考"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master_Interconnected.dss",
+          "requested_study": "snapshot",
+          "psa_check_exit_code": 0,
+          "decision": "unpublished",
+          "reason": "PSA调用方Snapshot可解，但原生Normal/Newton显式Snapshot均不收敛，不能替换独立参考"
+        },
+        {
+          "source_path": "Examples/Paulo_Example/DSSFiles/subestacao.dss",
+          "requested_study": "snapshot",
+          "psa_check_exit_code": 0,
+          "decision": "unpublished",
+          "reason": "仅电源声明的子站片段，不包装为新的完整电气案例"
+        },
+        {
+          "source_path": "IEEETestCases/LineCodes/IEEELineGeometry.dss",
+          "requested_study": "execution",
+          "psa_check_exit_code": 0,
+          "decision": "unpublished",
+          "reason": "为线路参数报告创建dummy Circuit，不发布虚构的无负荷潮流案例"
+        },
+        {
+          "source_path": "IEEETestCases/LVTestCaseNorthAmerican/Source/LineConstants.dss",
+          "requested_study": "execution",
+          "psa_check_exit_code": 0,
+          "decision": "unpublished",
+          "reason": "为线路参数报告创建dummy Circuit，不发布虚构的无负荷潮流案例"
+        }
+      ],
+      "scan_receipt_sha256": "ec338cb58d4511f734885c886d021a42f2fa1ee05b833a260e1f58804a388d40",
+      "all_remaining_require_new_models": false,
+      "interpretation": "547条模型/片段不是547个待发bundle；54条旧unsupported也包含缺输入、脚本片段和原生后端/参考失败。仅完整Circuit且有完整独立参考才进入发布门禁。"
+    },
+    "new_device_model_boundaries": [
+      {
+        "source_path": "Examples/VCCS/HWDyn.dss",
+        "required_device_model": "VCCS反馈受控电流源及动态状态",
+        "source_entry_sha256": "692611b5a43a9f8602190177071be4cc9acd765fe2de7f6dcce2a4f84fd0e362",
+        "enabled_device_declarations": [
+          "New vccs.pv Phases=1 Bus1=SourceBus.1 Prated=190 Vrated=208 Ppct=89.5"
+        ],
+        "diagnostic_output": "DSS Dynamic execution profile could not be imported\n- [READ.DSS.RETAINED_SOURCE_ONLY] source: 4 `monitor` object(s) are outside the static circuit profile (schedules, calculation instructions, and output requests are not interpreted); retained for exact same format writing\n- [PSA.DSS.OBJECT.UNSUPPORTED] vccs.pv: DSS object has no lossless mapping to the current PSA DataFrame schemas\n- [PSA.DSS.DYNAMIC.MONITOR_TARGET_UNSUPPORTED] Monitor.invvi.element: Monitor target is not represented by the selected V12 result-table projection\n- [PSA.DSS.DYNAMIC.MONITOR_TARGET_UNSUPPORTED] Monitor.invpq.element: Monitor target is not represented by the selected V12 result-table projection\n- [PSA.DSS.DYNAMIC.MONITOR_TARGET_UNSUPPORTED] Monitor.invst.element: protected Dynamic mode 3 is represented only for an existing IndMach012 target at terminal 1\n- [PSA.DSS.DYNAMIC.MONITOR_TARGET_UNSUPPORTED] Monitor.fltvi.element: Monitor target is not represented by the selected V12 result-table projection\n\n",
+        "command": [
+          "/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-tensoreval-final",
+          "--dss-to-rss",
+          "--check",
+          "--solver",
+          "newton-raphson",
+          "--source-root",
+          "/tmp/psa-bundle-to-model-frontier-20261219/alias-input/Distrib",
+          "/tmp/psa-bundle-to-model-frontier-20261219/alias-input/Distrib/Examples/VCCS/HWDyn.dss"
+        ],
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.DYNAMIC.MONITOR_TARGET_UNSUPPORTED",
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "READ.DSS.RETAINED_SOURCE_ONLY"
+        ],
+        "runtime_binary_sha256": "08bffd599ece5c52fb6b067b7560072b22117f8e385621d950d6216145aa9967"
+      },
+      {
+        "source_path": "Examples/VSConverter/vsctest.dss",
+        "required_device_model": "VSConverter耦合AC/DC端口",
+        "source_entry_sha256": "8fc5d3be873b2ffb540718c337f650647d8830c543ed9ccb6732f4262ee7f814",
+        "enabled_device_declarations": [
+          "New VSConverter.vsc1 Phases=4 Ndc=1 Bus1=Sub1.1.2.3.4 Rac=0.02 Xac=0.19 Mmax=1.0 VacRef=7967.4 VdcRef=5000.0 VscMode=Fixed"
+        ],
+        "diagnostic_output": "DSS execution plan contains unsupported content\n- [READ.DSS.RETAINED_SOURCE_ONLY] source: LineCode.DCcable is retained as a source definition; per-meter linecodes carry the electrical snapshots Lines fetched from it\n- [READ.DSS.RETAINED_SOURCE_ONLY] source: Line.dc1 has no declared length unit: a one-meter electrical equivalent is used and the source length is retained in extras; no geographic distance is inferred\n- [READ.DSS.CONTROL_NOT_EXECUTED] source: regcontrol Sub1 is retained without running it; transformer `Sub1` keeps its written taps\n- [READINESS.SOURCE.DEFAULTED] vsource.source: source defaults supplied angle\n- [PSA.DSS.OBJECT.UNSUPPORTED] vsconverter.vsc1: DSS object has no lossless mapping to the current PSA DataFrame schemas\n\n",
+        "command": [
+          "/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-tensoreval-final",
+          "--dss-to-rss",
+          "--check",
+          "--solver",
+          "newton-raphson",
+          "--source-root",
+          "/tmp/psa-bundle-to-model-frontier-20261219/alias-input/Distrib",
+          "/tmp/psa-bundle-to-model-frontier-20261219/alias-input/Distrib/Examples/VSConverter/vsctest.dss"
+        ],
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.OBJECT.UNSUPPORTED",
+          "READ.DSS.CONTROL_NOT_EXECUTED",
+          "READ.DSS.RETAINED_SOURCE_ONLY",
+          "READINESS.SOURCE.DEFAULTED"
+        ],
+        "runtime_binary_sha256": "08bffd599ece5c52fb6b067b7560072b22117f8e385621d950d6216145aa9967"
+      },
+      {
+        "source_path": "IEEETestCases/4wire-Delta/Kersting4wire_Lagging.dss",
+        "required_device_model": "Generator Model=6外部UserModel接口，不等同所有感应电机",
+        "source_entry_sha256": "e06444ed2bf9e002d5419e61a2d5763aa16cafbb69c7daf129eff3bb82680a71",
+        "enabled_device_declarations": [
+          "New Generator.Ind_Motor bus1=loadbus kv=0.24 kw=-18.65 kva=25 conn=delta model=6 Usermodel=IndMach012a  !25 hp"
+        ],
+        "diagnostic_output": "DSS snapshot model contains unsupported content\n- [PSA.DSS.GENERATOR.USER_MODEL_UNSUPPORTED] Generator.Ind_Motor.model: Generator Model 6 requires an external user model and cannot be represented by the PSA runtime\n\n",
+        "command": [
+          "/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-tensoreval-final",
+          "--dss-to-rss",
+          "--check",
+          "--solver",
+          "newton-raphson",
+          "--source-root",
+          "/tmp/psa-bundle-to-model-frontier-20261219/alias-input/Distrib",
+          "/tmp/psa-bundle-to-model-frontier-20261219/alias-input/Distrib/IEEETestCases/4wire-Delta/Kersting4wire_Lagging.dss"
+        ],
+        "exit_code": 1,
+        "diagnostics": [
+          "PSA.DSS.GENERATOR.USER_MODEL_UNSUPPORTED"
+        ],
+        "runtime_binary_sha256": "08bffd599ece5c52fb6b067b7560072b22117f8e385621d950d6216145aa9967"
+      }
+    ],
+    "native_reference_failures": [
+      {
+        "source_path": "Examples/NCIM/Xmission_System_Kundur2Area/Master.dss",
+        "exit_code": 0,
+        "stdout": "{\"source_path\": \"Examples/NCIM/Xmission_System_Kundur2Area/Master.dss\", \"error\": \"(#24713) Error: Unknown Export command: \\\"deltaf\\\"\\n[file: \\\"/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-native-full-20261220/Examples/NCIM/Xmission_System_Kundur2Area/Master.dss\\\", line: 30]\", \"elapsed_s\": 0.007409221027046442}\n",
+        "stderr": "",
+        "elapsed_s": 0.2802342581562698
+      },
+      {
+        "source_path": "IEEETestCases/IEEE118Bus/master_file.dss",
+        "exit_code": 0,
+        "stdout": "{\"source_path\": \"IEEETestCases/IEEE118Bus/master_file.dss\", \"converged\": false, \"nodes\": 354, \"mode\": 0, \"number\": 1, \"hour\": 0.0, \"elapsed_s\": 0.02937541389837861}\n",
+        "stderr": "",
+        "elapsed_s": 0.3001930939499289
+      },
+      {
+        "source_path": "Examples/ADiakoptics/ckt24/master_ckt24.dss",
+        "exit_code": 0,
+        "stdout": "{\"source_path\": \"Examples/ADiakoptics/ckt24/master_ckt24.dss\", \"error\": \"(#243) Redirect file not found: \\\"LineCodes_ckt24.dss\\\"\\n[file: \\\"/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-native-full-20261220/Examples/ADiakoptics/ckt24/master_ckt24.dss\\\", line: 18]\", \"elapsed_s\": 0.007189939962700009}\n",
+        "stderr": "",
+        "elapsed_s": 0.2796978091355413
+      },
+      {
+        "source_path": "Examples/ADiakoptics/IEEE_13_Bus/IEEE13Nodeckt.dss",
+        "exit_code": 0,
+        "stdout": "{\"source_path\": \"Examples/ADiakoptics/IEEE_13_Bus/IEEE13Nodeckt.dss\", \"error\": \"(#130) Unknown parameter \\\"Num_SubCircuits\\\" for Set Command\\n[file: \\\"/home/dongshufeng/IdeaProjects/eig-rs/target/psa-existing-model-native-full-20261220/Examples/ADiakoptics/IEEE_13_Bus/IEEE13Nodeckt.dss\\\", line: 180]\", \"elapsed_s\": 0.008074139012023807}\n",
+        "stderr": "",
+        "elapsed_s": 0.2770322891883552
+      },
+      {
+        "source_path": "EPRITestCircuits/ckt5/Run_Master_ckt5.dss",
+        "exit_code": -11,
+        "stdout": "",
+        "stderr": "",
+        "elapsed_s": 0.6574160500895232
+      },
+      {
+        "source_path": "IEEETestCases/ieee9500dss/ieee9500_base.dss",
+        "exit_code": 0,
+        "stdout": "{\"source_path\": \"IEEETestCases/ieee9500dss/ieee9500_base.dss\", \"converged\": false, \"nodes\": 9495, \"mode\": 0, \"number\": 100, \"hour\": 0.0, \"elapsed_s\": 0.44549233093857765}\n",
+        "stderr": "",
+        "elapsed_s": 0.7163877240382135
+      }
+    ],
+    "tnd_native_snapshot_probes": [
+      {
+        "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master.DSS",
+        "converged": false,
+        "nodes": 93,
+        "mode": 0,
+        "number": 1,
+        "hour": 0.0,
+        "elapsed_s": 0.02113003609701991
+      },
+      {
+        "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master.DSS",
+        "converged": false,
+        "nodes": 93,
+        "mode": 0,
+        "number": 1,
+        "hour": 0.0,
+        "elapsed_s": 0.018021131865680218
+      },
+      {
+        "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master_Interconnected.dss",
+        "converged": false,
+        "nodes": 3530,
+        "mode": 0,
+        "number": 1,
+        "hour": 0.0,
+        "elapsed_s": 0.1315077489707619
+      },
+      {
+        "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master_Interconnected.dss",
+        "converged": false,
+        "nodes": 3530,
+        "mode": 0,
+        "number": 1,
+        "hour": 0.0,
+        "elapsed_s": 0.1853563638869673
+      }
+    ],
+    "season_target_unpublished_boundary": {
+      "native_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4",
+      "diagnostic_only": true,
+      "published": false,
+      "source_bytes_unchanged": true,
+      "precision": {
+        "tolerance": 1e-12,
+        "maxiterations": 200
+      },
+      "yearly_steps": 8158,
+      "before": {
+        "hour": 8158.0,
+        "storage_state": 0,
+        "storage_w": 1251.1432178386399,
+        "elements": {
+          "Line.650632": {
+            "i": [
+              391.57382498577863,
+              -187.3197998599403,
+              -239.61429401813484,
+              -218.97193216303913,
+              -58.309842896982445,
+              449.6848254793731,
+              -391.57380532432603,
+              187.32100491832648,
+              239.61533006523086,
+              218.97131501295212,
+              58.30879070676747,
+              -449.685411006657
+            ],
+            "v": [
+              2521.554665158733,
+              -0.47598193081214396,
+              -1246.2455251682268,
+              -2157.6666622074863,
+              -1260.3030239599286,
+              2184.0530949362205,
+              2446.125711512775,
+              -85.95044005109631,
+              -1292.305506735375,
+              -2115.561618287317,
+              -1147.9840547513334,
+              2144.8037827916996
+            ]
+          },
+          "Line.632670": {
+            "i": [
+              340.3632911074101,
+              -148.58173073143098,
+              -104.21437875936272,
+              -131.99956559720295,
+              -93.2396580057557,
+              356.91214889555886,
+              -340.3632769753867,
+              148.58212504432413,
+              104.2147192131074,
+              131.99935533948792,
+              93.23930936500437,
+              -356.912332422653
+            ],
+            "v": [
+              2446.125711512775,
+              -85.95044005109631,
+              -1292.305506735375,
+              -2115.561618287317,
+              -1147.9840547513334,
+              2144.8037827916996,
+              2426.769545940995,
+              -116.14124548760445,
+              -1302.296493190556,
+              -2117.1702262772424,
+              -1116.448296719714,
+              2133.978490610046
+            ]
+          }
+        }
+      },
+      "after": {
+        "hour": 8158.0,
+        "storage_state": 0,
+        "storage_w": -9999.999999999643,
+        "elements": {
+          "Line.650632": {
+            "i": [
+              393.1257060970913,
+              -187.57270820482654,
+              -240.47489021562933,
+              -220.20081655433296,
+              -58.88763385667335,
+              451.17242160261594,
+              -393.1256863603453,
+              187.57391321493128,
+              240.47592620433238,
+              220.20019934228685,
+              58.88658166235109,
+              -451.17300702907596
+            ],
+            "v": [
+              2521.5532509062273,
+              -0.4782791444783688,
+              -1246.2469092236174,
+              -2157.6644878207503,
+              -1260.3002468387097,
+              2184.0530980570593,
+              2445.9136897557773,
+              -86.27805843941951,
+              -1292.5738925931219,
+              -2115.3430038016504,
+              -1147.5860514842154,
+              2144.8009422303344
+            ]
+          },
+          "Line.632670": {
+            "i": [
+              341.9161660205209,
+              -148.8242310409214,
+              -105.06127715889625,
+              -133.24893951102422,
+              -93.83082595293854,
+              358.40322816800654,
+              -341.91615183036265,
+              148.82462531658075,
+              105.06161756772008,
+              133.24872920523376,
+              93.83047730891303,
+              -358.40341161718425
+            ],
+            "v": [
+              2445.9136897557773,
+              -86.27805843941951,
+              -1292.5738925931219,
+              -2115.3430038016504,
+              -1147.5860514842154,
+              2144.8009422303344,
+              2426.4874662898105,
+              -116.57775990407909,
+              -1302.656151424696,
+              -2116.88005375704,
+              -1115.9181780508302,
+              2133.975770495367
+            ]
+          }
+        }
+      },
+      "max_current_errors": {
+        "original_cached": 0.008974672814362311,
+        "same_clock_fresh_electrical": 1.390855312071629e-08
+      },
+      "interpretation": "原生储能State已变空闲但没有强制下一次潮流，保留旧放电电气量；同一时钟SolveNoControl后与PSA新解一致。不为匹配旧缓存修改生产求解，不发布完整年度原样Monitor等价声明。",
+      "upstream_code_sha256": "6be226297aa97ff058df782105fc9d0d64d22ec5ac126b36bc80cbee253b0043",
+      "final_importer_keeps_yearly_season_boundary": true,
+      "psa_comparison_was_an_unpublished_prototype": true,
+      "prototype_binary_sha256": "e485639cbb2e5223edba030d27b4d516dab0e33a676b3b4f417655ba4b8f0a4e",
+      "production_support_claimed": false,
+      "failed_monitor_comparisons_at_fixed_threshold": 60,
+      "affected_hourly_samples": 10,
+      "generator": "from pathlib import Path\nimport opendssdirect as odd,json,os,math,hashlib\nW=Path('/tmp/psa-existing-model-frontier-20261220');T=Path('/home/dongshufeng/IdeaProjects/eig-rs/target');F=T/'psa-existing-model-native-full-20261220/Examples/StoCtrl_SeasonTarget';O=T/'psa-existing-model-season-results-20261220'\nd=odd.NewContext();d.Basic.AllowChangeDir(False);d.Basic.AllowForms(False);d.Basic.AllowEditor(False);d.Basic.DataPath(str(W));os.chdir(F);d.Text.Command('Compile ['+str(F/'IEEE13NodecktMOD.dss')+']');d.Text.Command('Redirect ['+str(F/'Add_storage_1target.dss')+']');d.Text.Command('Set mode=yearly number=8158 tolerance=1e-12 maxiterations=200');d.Text.Command('Solve');assert d.Solution.Converged()\ndef sample():\n d.Storages.Name('StorageOL');state=d.Storages.State();d.Circuit.SetActiveElement('Storage.StorageOL');pq=d.CktElement.Powers();p=-sum(pq[::2])*1000;elements={}\n for name in ['Line.650632','Line.632670']:\n  d.Circuit.SetActiveElement(name);elements[name]=dict(i=list(d.CktElement.Currents()),v=list(d.CktElement.Voltages()))\n return dict(hour=d.Solution.DblHour(),storage_state=state,storage_w=p,elements=elements)\nbefore=sample();assert before['storage_state']==0 and before['storage_w']>0\nd.Solution.SolveNoControl();assert d.Solution.Converged();after=sample();assert after['hour']==before['hour'] and after['storage_state']==0 and after['storage_w']<0\nactual=json.loads((O/'monitor.json').read_text());errors={}\nfor key,sample in [('original_cached',before),('same_clock_fresh_electrical',after)]:\n e=[]\n for row in actual:\n  if row['epoch_index']!=3 or row['time']!=8158*3600 or row['monitor'].lower() not in ['feederhead','olline']:continue\n  name='Line.650632' if row['monitor'].lower()=='feederhead' else 'Line.632670';index=int(row['phase'])-1\n  n=complex(*sample['elements'][name]['i'][2*index:2*index+2]);a=complex(row['i_re'],row['i_im']);e.append(abs(a-n)/max(abs(n),1))\n errors[key]=max(e)\nassert errors['original_cached']>1e-3 and errors['same_clock_fresh_electrical']<1e-3\nproof=dict(native_version=d.Basic.Version(),diagnostic_only=True,published=False,source_bytes_unchanged=True,precision={'tolerance':1e-12,'maxiterations':200},yearly_steps=8158,before=before,after=after,max_current_errors=errors,interpretation='原生储能State已变空闲但没有强制下一次潮流，保留旧放电电气量；同一时钟SolveNoControl后与PSA新解一致。不为匹配旧缓存修改生产求解，不发布完整年度原样Monitor等价声明。',upstream_code_sha256=hashlib.sha256((W/'StorageController-0.14.5.pas').read_bytes()).hexdigest())\n(W/'season-native-cache-boundary.json').write_text(json.dumps(proof,ensure_ascii=False,indent=2)+'\\n');print('proved',before['storage_w'],after['storage_w'],errors)\n",
+      "scope": "原生缓存诊断；不属于新模型，不计入发布数，也不为对齐旧缓存修改生产求解。季节输入和共享队列探索已撤回。",
+      "archived_partial_exploration_diff_sha256": "c859c419ba6add3af87c68a24e8a9dc01a6d833141fde3cd1adede298afabdb4",
+      "archived_diff_scope": "仅部分探索文件的差异，不作为完整可发布原型构建清单"
+    },
+    "native_complete_but_new_models": [
+      {
+        "source_path": "Examples/GICExample/GIC_Example.dss",
+        "exit_code": 0,
+        "stdout": "{\"source_path\": \"Examples/GICExample/GIC_Example.dss\", \"converged\": true, \"nodes\": 44, \"mode\": 0, \"number\": 100, \"hour\": 0.0, \"elapsed_s\": 0.01647621882148087}\n",
+        "stderr": "",
+        "elapsed_s": 0.27000039000995457
+      }
+    ]
   }
 }

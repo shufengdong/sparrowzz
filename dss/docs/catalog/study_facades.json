@@ -5716,7 +5716,8 @@
       "differences": [
         "保留 epoch 顺序、typed continuation、运行期 mutation、控制/保护/计量状态和 post-solve 动作。",
         "solver 可省略；normal/radial 固定算法并拒绝冲突，旧 newton 为 Normal/Newton 兼容矩阵路由。省略 solver 时显式 algorithm=radial 进入辐射状，其余按显式算法、DSS 源设置、Normal 默认值选择。",
-        "island_status 和 solve_attempt 仅由矩阵 authoritative buffered 路径提供；该路径不提供 execution_trace。"
+        "island_status 和 solve_attempt 仅由矩阵 authoritative buffered 路径提供；该路径不提供 execution_trace。",
+        "para.result_steps 默认为 final；显式 all 同时保留全部时步的投影和累积结果，普通流式与 authoritative buffered 路径共用此选择。"
       ],
       "inputs": [
         {

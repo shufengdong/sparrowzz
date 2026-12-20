@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/Manual/Example2.DSS",
+    "root": "dss",
+    "tree_sha256": "c973bf0736491f687a2fe0579a4ef7ced381aaf4d63cbc49a12bc723c3a1520c"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_requested_execution",
+    "projector": "project_dss_requested_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/Manual/Example2.DSS",
+      "role": "dss-entry",
+      "sha256": "007935e99a03cf1c678e5c8987cc4b29812b7237d4d383d61627b7b7cc870887"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "72b73c024e0db2fe102a34306be90b5f5cf9f15947a4b044246aa1f3ff3acb09"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "28039933160afcbf368381dbb1f65398cb969c563b868e815b42a3caea9ca829"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "5e2f1d9597cb91a9e85f9525ef56eff057520693e0a72934bf678547974582fd",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
+    }
+  ]
+}

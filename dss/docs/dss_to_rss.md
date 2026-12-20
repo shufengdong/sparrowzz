@@ -64,7 +64,7 @@ tensoreval --dss-to-rss --check --study snapshot path/to/model.dss
 
 `--study` 支持 `snapshot`、`execution`、`fault-study`、`harmonic`、`study-sequence`、`auto-add`、
 `relcalc` 和 `dynamic`。模型入口需要显式选择适用的研究；已有命令流仍先自动分类，并不是
-任何 `--study` 都会强行覆盖源生命周期。`execution` 可提升单 Snapshot 为执行计划，
+任何 `--study` 都会强行覆盖源生命周期。`execution` 可提升单 Snapshot 为执行计划；无 Solve 的唯一完整 Circuit 则在声明后执行一次调用方裸 Solve，保留源中的 Mode、Number、步长和控制设置，
 `study-sequence` 可提升符合续接合同且至少包含两个阶段的命令流；它们不跳过严格语义检查。
 
 <a id="study-selection"></a>
@@ -217,6 +217,7 @@ schema v2 中，`main.rss` 是原始 DSS 生命周期的便携复放入口；`ma
 |---|---|---|
 | `ds_dss_execution_plan` | `dss_execution` | `ds_execution_plan` |
 | 调用方显式 Snapshot 的 `ds_dss_execution_plan` | `dss_snapshot_execution` | `ds_execution_plan` |
+| 调用方显式 Execution 的 `ds_dss_execution_plan` | `dss_requested_execution` | `ds_execution_plan` |
 | `ds_dss_fault_study` | `dss_fault_study_v1` | `ds_fault_study` |
 | `ds_dss_harmonic_plan` | `dss_harmonic_plan_v1` | `ds_harmonic_execution_plan` |
 | `ds_dss_dynamic_plan` | `dss_dynamic_plan_v1` | `ds_network_dynamics` |
@@ -243,11 +244,17 @@ V14 使用 35 张位置输入及 18 类结果；普通 V13 原生入口可返回
 | Snapshot 含控制、保护、曲线、Monitor、计量或 Open/Close；或含多个 Snapshot `Solve` | `ds_dss_execution_plan` | 保留控制和有序命令语义；也可用 `--study execution` 显式提升单 Snapshot |
 | 无 Solve 的完整模型 + `--study snapshot`，且可静态表示 | 静态导入/`project_dss_static_model` 后调用 `ds_pf` 或固定算法版本 | 保留已有 StaticPowerFlow 合同和冻结参数 |
 | 无 Solve 的完整模型 + `--study snapshot`，需要控制、开断或量测执行语义 | `project_dss_snapshot_execution_plan` 后调用 `ds_execution_plan` | 静态导入失败后由严格 Snapshot 执行计划独立验证；受管 profile 为 `dss_snapshot_execution`，复用 40 表 |
+| 无 Solve 的完整模型 + `--study execution` | `project_dss_requested_execution_plan` 后调用 `ds_execution_plan` | 追加一次裸 Solve，保留原有 Duty/Daily/Yearly 等调度；受管 profile 为 `dss_requested_execution`，复用 40 表 |
 | `Mode=Harmonic/HarmonicT` | `ds_dss_harmonic_plan` | 满足 PSA 原生谐波执行合同 |
 | `Mode=AutoAdd` | `ds_dss_auto_add` | 满足 PSA 有界单次 AutoAdd 合同 |
 | Snapshot 后执行 `RelCalc` | `ds_dss_relcalc` | 满足 PSA 辐射状分区可靠性合同 |
 | 可选 Snapshot 初始化后执行 `Dynamic/Dynamics` | `ds_dss_dynamic_plan` | 固定正步长、连续时钟，且满足 V12/V13 或有界 V14 导入合同 |
 | 支持续接的混合研究命令流 | `ds_dss_study_sequence` | PSA 研究序列导入器认可全部阶段、顺序与状态续接 |
+
+LoadShape 新增位置语法支持数值变量和字面文件路径；文件来源、依赖闭包与便携搬移共用属性游标。
+位置文件参数的路径变量尚缺原 token 与赋值路径的联合来源，返回
+`PSA.DSS.LOADSHAPE.VARIABLE_FILE_SOURCE_UNSUPPORTED`；既有命名式单配置的文件变量绑定保持原合同，
+不能据此推断跨目录扁平化或任意变量路径搬移已获支持。
 
 转换器先解析完整命令流再分类。专用生命周期优先于其准备阶段的 Snapshot；Snapshot 初始化
 后继续 Daily/Yearly/Duty 等 QSTS 由同一个 execution plan 表达。混合研究会尝试 PSA 有序

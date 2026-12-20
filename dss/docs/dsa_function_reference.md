@@ -153,7 +153,7 @@ URL 形式仍只下载一个 source，不能解析远程目录中的相对 inclu
 | 入口 | 返回表数与去向 |
 |---|---|
 | `project_dss_static_model` | 21；完整网络 20 表及 `para` |
-| `project_dss_execution_plan` / `project_dss_snapshot_execution_plan` | 40；与 `ds_execution_plan` 的固定位置一致 |
+| `project_dss_execution_plan` / `project_dss_snapshot_execution_plan` / `project_dss_requested_execution_plan` | 40；与 `ds_execution_plan` 的固定位置一致 |
 | `project_dss_fault_study` | 23；完整网络 20 表、`fault,para,diagnostic`，前 22 表用于 `ds_fault_study` |
 | `project_dss_dynamic_plan` | 普通路径 31，GFM V14 交接路径 36；详见第 12 节 |
 | `project_dss_harmonic_plan` | 59；前 58 表用于 `ds_harmonic_execution_plan`，末表为 `diagnostic` |

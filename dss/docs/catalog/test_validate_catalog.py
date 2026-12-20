@@ -358,7 +358,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
             "ds_dss_harmonic_plan", "ds_dss_dynamic_plan",
         }
         path_profiles = [item for item in catalog["profiles"] if item["sourceFunction"] in lifecycle_sources]
-        self.assertEqual(len(path_profiles), 5)
+        self.assertEqual(len(path_profiles), 6)
         self.assertEqual(
             {item["sourceFunction"] for item in path_profiles},
             {
@@ -384,7 +384,22 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         snapshot = next(item for item in catalog["profiles"] if item["id"] == "dss_snapshot_execution")
         snapshot["frozenInputOverrides"] = ["para", "switch_control"]
         self.write("case_projections.json", catalog)
-        self.assert_invalid("bounded caller Snapshot")
+        self.assert_invalid("bounded caller requests")
+
+    def test_caller_execution_profile_reuses_complete_execution_contract(self):
+        catalog = self.read("case_projections.json")
+        original = next(item for item in catalog["profiles"] if item["id"] == "dss_execution")
+        requested = next(item for item in catalog["profiles"] if item["id"] == "dss_requested_execution")
+        expected = copy.deepcopy(original)
+        expected.update(id="dss_requested_execution", projector="project_dss_requested_execution_plan")
+        self.assertEqual(requested, expected)
+
+    def test_caller_execution_profile_rejects_contract_drift(self):
+        catalog = self.read("case_projections.json")
+        requested = next(item for item in catalog["profiles"] if item["id"] == "dss_requested_execution")
+        requested["frozenInputOverrides"] = ["para", "load"]
+        self.write("case_projections.json", catalog)
+        self.assert_invalid("bounded caller requests")
 
     def test_all_published_bundles_have_pathless_dataframe_projections(self):
         count = self.validator.validate_rssbundles(
@@ -392,7 +407,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
             self.read("study_facades.json"),
             self.read("dataframes.json"),
         )
-        self.assertEqual(count, 245)
+        self.assertEqual(count, 247)
 
     def sequence_manifest_and_profile(self):
         manifest_path = (
@@ -651,7 +666,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         }
         self.assertEqual(
             set(execution_columns),
-            {"solver", "algorithm", "line_model", "max_iter", "max_control_iter", "tol", "result"},
+            {"solver", "algorithm", "line_model", "max_iter", "max_control_iter", "tol", "result", "result_steps"},
         )
         self.assertTrue(execution_columns["line_model"]["required"])
         self.assertFalse(execution_columns["result"]["nullable"])

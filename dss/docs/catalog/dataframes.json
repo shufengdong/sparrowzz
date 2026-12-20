@@ -29370,7 +29370,8 @@
         "max_control_iter": "u32_semantics",
         "tol": "f64",
         "result": "str",
-        "algorithm": "str"
+        "algorithm": "str",
+        "result_steps": "str"
       },
       "constraints": [
         "exactly one row",
@@ -29379,7 +29380,8 @@
         "tol is finite and positive when present",
         "result is a comma-separated list without empty, unknown or duplicate names",
         "algorithm 接受 normal/current_injection/radial/newton，忽略首尾空白和 ASCII 大小写；固定 PF/QSTS 门面忽略该字段，通用 PF/QSTS 省略时默认 Normal。",
-        "solver 接受 normal/radial/newton，忽略 ASCII 大小写但不裁剪空白；normal/radial 固定算法并拒绝冲突，newton 保持兼容矩阵路由。省略 solver 且 algorithm=radial 时进入辐射状，其余按显式算法、DSS 源设置、Normal 默认值选择。"
+        "solver 接受 normal/radial/newton，忽略 ASCII 大小写但不裁剪空白；normal/radial 固定算法并拒绝冲突，newton 保持兼容矩阵路由。省略 solver 且 algorithm=radial 时进入辐射状，其余按显式算法、DSS 源设置、Normal 默认值选择。",
+        "result_steps 省略或为 final 时仅交付末步；all 交付全部电气时步，流式与权威缓存路径一致。"
       ],
       "row_count": 1,
       "schema_source": "psa/src/dsa/parse/params.rs",
@@ -29613,6 +29615,39 @@
                 "state": "always"
               }
             }
+          },
+          {
+            "name": "result_steps",
+            "dtype": "str",
+            "required": false,
+            "nullable": false,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "value",
+                "value": "final"
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "not_applicable"
+              },
+              "enum": {
+                "state": "values",
+                "values": [
+                  "final",
+                  "all"
+                ],
+                "caseInsensitive": false
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            }
           }
         ],
         "stableKeys": [],
@@ -29646,6 +29681,15 @@
             "field": "result",
             "delimiter": ",",
             "allowEmpty": false
+          },
+          {
+            "type": "enum",
+            "field": "result_steps",
+            "values": [
+              "final",
+              "all"
+            ],
+            "caseInsensitive": false
           }
         ],
         "source": [
