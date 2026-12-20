@@ -162,9 +162,13 @@ URL 形式仍只下载一个 source，不能解析远程目录中的相对 inclu
 具体位置必须按 `case_projections.json.projectorOutputs` 与目标 facade 映射，不按数量猜测
 资源角色。执行计划的 40 表中含自己的 `diagnostic` 位置；不能统一套用“删除最后诊断表”。
 
-`project_dss_execution_plan` 要求源中已有 Solve；`project_dss_snapshot_execution_plan` 专用于
-无 Solve、唯一 Circuit 的完整模型，追加调用方的裸 Solve 后校验单步 Snapshot。
-两者共用 40 表 ABI，但导入语义和 profile 身份不同，不能互换来绕过缺失研究命令。
+`project_dss_execution_plan` 要求源中已有 Solve。另两个入口均要求无 Solve、唯一 Circuit
+且依赖完整的模型，并在导入会话末尾追加一次调用方的裸 Solve：
+`project_dss_snapshot_execution_plan` 校验单步 Snapshot；
+`project_dss_requested_execution_plan` 继承原 Mode、Number、步长及控制调度，对应 CLI
+`--study execution`。它们均不改写原始文件，也不将 Snapshot 的 Number 解释成时序计算。
+三者共用 40 表 ABI，分别对应 `dss_execution`、`dss_snapshot_execution`、
+`dss_requested_execution` profile；入口和 profile 身份必须匹配。
 转换器如何选择静态或执行计划路径，见[研究类型选择](dss_to_rss.md#study-selection)。
 
 此外，`aoe-strategy` 下的 `aoe_workflow`、`ds_pf_batch` 和 `ds_aoe_snapshot` 由整表分派器
@@ -323,6 +327,18 @@ voltage = ds_dss_execution_plan("run.dss", "bus_phase");
 `execution_trace` 是覆盖全部 `Solve` 的全局轨迹，也支持 fault-aware 执行计划。
 计划入口的诊断表也带 epoch 标识；全局事件表把每条事件映射到对应 epoch，最后一个
 `Solve` 之后尚未执行的 trailing events 的 epoch 列为空。
+
+常规电气表默认仅输出末态。需要全部电气时步时，在传入的单行参数表上设置
+`result_steps="all"`；省略或 `"final"` 均保留默认行为。例如：
+
+```text
+all_para = with_columns(alias("all", result_steps), para);
+voltage = ds_dss_execution_plan("run.dss", all_para);
+```
+
+受管入口 `ds_execution_plan` 使用同一参数。该值严格接受小写 `all` 或 `final`，
+同时控制求解投影和结果累积，普通流式与权威缓存路径一致；不改变求解步数、控制时钟或
+求解器选择，也不把 Monitor、计量、事件、诊断及求解尝试的专属累积/审计合同改成末态表。
 
 初始 `Open/Close` 后可继续声明无关对象和求解设置，只有实际 `Solve` 形成运行屏障。
 目标必须先声明；动作后再改写同一目标的布局、Like等非 enabled 定义仍返回

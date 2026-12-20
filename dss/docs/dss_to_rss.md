@@ -251,6 +251,13 @@ V14 使用 35 张位置输入及 18 类结果；普通 V13 原生入口可返回
 | 可选 Snapshot 初始化后执行 `Dynamic/Dynamics` | `ds_dss_dynamic_plan` | 固定正步长、连续时钟，且满足 V12/V13 或有界 V14 导入合同 |
 | 支持续接的混合研究命令流 | `ds_dss_study_sequence` | PSA 研究序列导入器认可全部阶段、顺序与状态续接 |
 
+三个执行投影器共用 40 表位置，但 profile 身份和研究来源必须对应上表。
+`--study snapshot` 要求最终仍是单步 Snapshot，`--study execution` 保留原声明的调度，
+两者均不覆盖源中的 Mode 或 Number；Snapshot 的 `Number != 1` 不能解释为多步时序。
+执行结果默认只交付常规电气表末态；需要全部时步时，在传给执行门面的参数表上加入
+`result_steps="all"`，详见[执行计划结果选择](dsa_function_reference.md#dss-execution-plan)。
+它改变结果保留范围，不改变实际执行调度；bundle 默认交付的结果仍以 manifest 为准。
+
 LoadShape 新增位置语法支持数值变量和字面文件路径；文件来源、依赖闭包与便携搬移共用属性游标。
 位置文件参数的路径变量尚缺原 token 与赋值路径的联合来源，返回
 `PSA.DSS.LOADSHAPE.VARIABLE_FILE_SOURCE_UNSUPPORTED`；既有命名式单配置的文件变量绑定保持原合同，
