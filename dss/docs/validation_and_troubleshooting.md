@@ -2,6 +2,7 @@
 
 RSS 脚本的验证分三层：语法和依赖图、DataFrame/分析契约、与独立基准的数值一致性。
 “脚本能运行”只覆盖前两层；迁移 OpenDSS 工作时还必须完成第三层。
+文档和目录的静态一致性检查不代替这三层实际执行；维护命令见[文档维护](README.md#文档维护与生成边界)。
 
 ## 1. 最小验证流程
 
@@ -193,15 +194,54 @@ tensoreval --df --result-dir results --output-format parquet path/to/case.rss
 - `PSA.DSS.LINE.SWITCH_IMPEDANCE_INVALID`：先检查引用及参数；仅由开关引用、无单位的纯序分量
   LineCode 已保留赋值时快照。矩阵、显式Code单位、复制或几何历史不能套用该保留规则，
   也不能用最终raw值替换历史快照来消除诊断。
-- IEEE9500 的当前 `PSA.DSS.LINE.GEOMETRY_INVALID` 包含非正导线载流量；完整官方入口在固定
-  原生版本中也达到1000次迭代且产生NaN，不能将其结果当作有效参考。
+- IEEE9500 的零导体额定电流准入已补齐，Normal/Emergency 额定值分别保留为无运行限额语义；
+  不能再把早期非正载流量诊断当作当前唯一阻塞。现仍有 Generator kVA 映射缺口；完整官方
+  入口在锁定原生版本的 Normal/Newton 严格设置下运行 1000 次仍不收敛，不能将其输出当有效参考。
 - DOCTechNote 的旧首诊断已被后续实现与发布覆盖：1_1、1_2、2_1 已按有界 Snapshot 合同发布，
-  2_2 未提升。2_1 保留原始省略端子的开关动作和 9 个 DOC 保护开断；只在被动矩阵 Snapshot
+  2_2 也已按单个永久相间故障与保护后重算合同发布。2_1 保留原始省略端子的开关动作和 9 个 DOC 保护开断；只在被动矩阵 Snapshot
   与未采样 `native_snapshot` 区域合同内接纳，Take/Save/自动能量采样等仍拒绝。
   当前边界见[DOC 2_1 证据](../rssbundle/doc_2_1_publication_evidence.md)，
   [旧逐入口证据](../rssbundle/remaining_ordered_parity_2026-12-09.json) 只代表当时首诊断。
 
+### `--study` 与 Snapshot 路由
+
+| 现象或诊断 | 排查与处理 |
+|---|---|
+| `TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED` | 源只有模型，未指定研究；完整模型可先用 `--dss-to-rss --study snapshot --check` |
+| 无 Solve 模型加 `--study execution` 仍报缺 Solve | execution 不追加求解；需要单步稳态研究时使用 snapshot |
+| `PSA.DSS.SNAPSHOT_EXECUTION.MODEL_REQUIRED` | 检查唯一 Circuit、原始无 Solve，以及最终单 epoch、Snapshot、Number=1；不能覆盖已有非 Snapshot 模式 |
+| 传入 `--study snapshot` 却仍生成年度执行计划 | 源已有研究命令，当前实现优先按源分类；该参数不是强制覆盖开关 |
+| `--study auto` 或 `--study yearly` 被拒绝 | 这两个值不存在；省略表示自动分类，年度方式由 DSS 命令或显式研究表定义 |
+| 运行已有 bundle 时 `--study` 报联用错误 | 它只用于 `--dss-to-rss` 转换；重新构建符合目标研究的包 |
+
+静态导入失败后转交执行计划不是忽略诊断；后者仍独立验证依赖、模型和状态语义。
+先查看最终错误族，避免用删除控制/计量声明来强制静态导入。完整规则与例子见
+[研究类型选择](dss_to_rss.md#study-selection)。
+
 ## 7. 求解和数值差异
+
+### 原始 API 与高精度独立参考
+
+发布状态须连同参考类型阅读。部分显式 Snapshot 使用 `psa/ci/refine_dss_reference.py`
+基于原生元件导纳及声明参数计算高精度独立参考，保持固定 `1e-3` 完整端口门槛；
+原始 OpenDSS API 的近零功率差异及原生算法不收敛证据另外保存。验收阈值未放宽不表示
+参考数据未变化，也不表示原始 API 比较已经全部通过。
+
+Celso 后续已按该口径发布；早期停止记录是历史证据。检查全部预期物理端口、绕组及控制
+终态的覆盖，不只比较节点电压。高精度参考和 Python 属于离线验收工具，不是运行 bundle
+的依赖。具体范围、原始限制和可重放证据以[发布清单](../rssbundle/README.md#结果)为准。
+
+### 原生 AOE 接口错误
+
+`SolverBackendUnavailable` 表示实际 AOE 模型需要的优化后端未编入。`aoe-strategy` 与
+`with_dsa_mumps` 不会自动启用 HiGHS；按模型需要补充 `eig-aoe/milp_highs-static` 或其他
+已实现后端，构建示例见[原生工作流参考](native_workflow_reference.md)。
+
+`aoe_workflow` 要求单行 spec、唯一非空 request_id、完整命令集合及有限数值；
+`ds_pf_batch` 还检查绑定重叠、索引、目标类型和逐请求收敛；`ds_aoe_snapshot` 检查配置、
+时钟、候选预算、真实物理反馈及提交约束。`batch_method` 使用 `normal|radial|newton`，
+不能直接填 CLI 值 `newton-raphson`。这些接口尚无受管 schema，不要套用 QSTS 策略包参数。
+输入与返回表详见[原生工作流参考](native_workflow_reference.md)。
 
 ### 混合研究 selector / 阶段错误
 

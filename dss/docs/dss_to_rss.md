@@ -67,6 +67,122 @@ tensoreval --dss-to-rss --check --study snapshot path/to/model.dss
 任何 `--study` 都会强行覆盖源生命周期。`execution` 可提升单 Snapshot 为执行计划，
 `study-sequence` 可提升符合续接合同且至少包含两个阶段的命令流；它们不跳过严格语义检查。
 
+<a id="study-selection"></a>
+
+### 1.1 研究类型选择：`--study`
+
+三个转换参数分别回答不同问题：`--study` 选择研究类型，`--solver` 选择求解方法，
+`--mode linked|bundle` 选择交付格式。它们都要求 `--dss-to-rss`，不能用来覆盖已有
+`.rss` 或 `.rssbundle` 的运行配置。`--study` 每次只接受一个值，没有 `auto` 取值；
+省略时按 DSS 命令流自动分类，只有模型而没有研究命令时返回
+`TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED`。
+
+| 取值 | 作用 | 输入前提与边界 |
+|---|---|---|
+| `snapshot` | 对完整声明模型请求单个稳态运行点 | 无 Solve 模型先试静态投影；静态导入失败后由单步 Snapshot 执行计划再次严格验证 |
+| `execution` | 使用执行计划合同 | 可将已有的普通单 Snapshot 提升为执行计划；本身不为无 Solve 模型追加求解命令 |
+| `fault-study` | 选择 FaultStudy 适配器 | 须满足 FaultStudy 生命周期和模型合同；参数本身不构造故障或补齐研究命令 |
+| `harmonic` | 选择谐波研究适配器 | 须满足 Harmonic/HarmonicT 的频率、设备和研究合同，不从基波模型猜测谐波配置 |
+| `study-sequence` | 显式提升有序多阶段研究 | 至少两个阶段，且所有阶段及状态续接均可导入；不能给纯模型自动生成阶段 |
+| `auto-add` | 选择 AutoAdd 适配器 | 须满足有界 AutoAdd 输入合同；不保证存在受管 DataFrame 投影 |
+| `relcalc` | 选择可靠性计算适配器 | 须满足 Snapshot 初始化、计量区域及辐射状可靠性合同；不自动补齐可靠性参数 |
+| `dynamic` | 选择 Dynamic 适配器 | 须有可导入的动态生命周期、固定正步长和连续时钟；不自动生成 timeline 或设备动态模型 |
+
+列出取值表示转换器可以选择相应适配器，不表示任意纯模型都能凭这个参数开展相应研究。
+其中 `snapshot` 有专门为无 Solve 完整模型追加一次求解请求的路径；其他研究仍须通过自己的
+导入检查。CLI 的 `newton-raphson` 是 `--solver` 的取值，不是 `--study` 的取值。
+
+### 1.2 源命令与显式参数的优先级
+
+当前编译器先分类源命令流，只有全部分类诊断均为 `STUDY_REQUIRED` 时，才用显式研究类型
+补充分类。已有研究不因传入另一个 `--study` 就改写，也不保证产生参数冲突错误。
+
+| DSS 内容 | 转换参数 | 当前行为 |
+|---|---|---|
+| 完整声明模型，无 Solve | 省略 `--study` | 报 `STUDY_REQUIRED` |
+| 完整声明模型，无 Solve | `--study snapshot` | 进入静态投影或调用方 Snapshot 执行计划 |
+| 完整声明模型，无 Solve | `--study execution` | 普通执行计划仍要求 Solve，不会自动补一次求解 |
+| 一个普通 Snapshot Solve | 省略 `--study` | 根据模型和命令选择静态或执行计划路径 |
+| 一个普通 Snapshot Solve | `--study execution` | 提升为执行计划；不改变 Snapshot 研究方式 |
+| 已有 Yearly Solve | `--study snapshot` | 保留源 Yearly 分类，不截取为 Snapshot |
+| 无 Solve，但已 Set mode=yearly/harmonic | `--study snapshot` | 两条 Snapshot 导入路径均不能覆盖该模式，拒绝转换 |
+| 至少两个符合续接合同的阶段 | `--study study-sequence` | 显式提升为有序研究；单阶段或不兼容组合拒绝 |
+
+多个 Snapshot、QSTS 及混合命令流按第 2 节分类。未支持的原生模式、无法解析的依赖和不兼容
+阶段不会因指定 `--study` 而被跳过。对已有研究，通常省略该参数即可；参数值与源命令不同
+时，应检查实际生成的 `dss2rss.study` 或 manifest 的 `study.kind`，不能仅根据命令行推断结果。
+
+### 1.3 调用方 Snapshot 的两条路径
+
+1. 对显式 `--study snapshot` 且无 Solve 的源，先执行静态能力导入。
+   成功则保留静态合同，投影为 20 张网络表和 `para`，调用 `ds_pf` 或固定算法门面。
+2. 静态能力导入失败时，设置 `caller_snapshot=true`，进入
+   `import_dss_snapshot_execution_plan`，由通用执行计划重新验证；静态失败不等于最终获准。
+3. 执行计划要求展开后恰好一个 `New Circuit`、原始无 Solve；在内存事件流末尾追加裸
+   `Solve`，来源标记为 `caller-snapshot-request.dss`。不改写 DSS 字节，不追加
+   `Set mode=snapshot`，不强制关闭控制。
+4. 最终必须恰好一个 epoch、模式为 Snapshot、`Number=1`。依赖、对象、参数、控制和
+   状态转换仍按执行计划合同校验；不满足条件则失败。
+
+该分流以静态导入是否成功为依据，不按案例名分流。含文件曲线、Monitor、EnergyMeter、
+开关控制或其他超出静态合同的声明时，执行计划可保留相应表；仅声明但未被设备引用的
+Spectrum 等内容不必然改变静态路由。已有 Solve 的 Snapshot 则由分类器决定路径，
+其求解事件来自原文件，不能与调用方追加求解事件混为一谈。
+
+一个 Snapshot 接受点内部仍可能经历多次潮流和控制迭代。普通负荷的 Daily/Yearly 曲线
+在 Snapshot 不展开为时序倍率；电容 FOLLOW 等控制信号按支持合同读取当前时刻。
+保留曲线、监测和计量定义不表示已执行年度研究、跨步能量积分或原作者的多 actor 编排。
+
+调用方执行计划投影使用 `project_dss_snapshot_execution_plan`，profile 为
+`dss_snapshot_execution`，复用 40 张位置输入及 `ds_execution_plan`。静态路径是 21 表合同。
+40 表表示投影器和受管门面的输入 ABI，不表示原始 bundle 必须直接保存 40 个 Parquet 文件。
+`main.rss` 可从包内 DSS 投影，宿主导入后用路径无关表运行 `managed.rss`；求解与数值验收仍是
+独立步骤。最近发布的 Newton/exact/tol=`1e-10` 是具体案例的冻结设置，不是 Snapshot 的统一默认值。
+
+### 1.4 常用命令组合
+
+无 Solve 的完整模型先求解检查，不写转换产物：
+
+```bash
+tensoreval --dss-to-rss --study snapshot --solver newton-raphson \
+  --check --source-root path/to/models path/to/models/Master.dss
+```
+
+生成并运行便携 Snapshot：
+
+```bash
+tensoreval --dss-to-rss --study snapshot --solver newton-raphson \
+  --mode bundle --source-root path/to/models \
+  --output /tmp/case.rssbundle path/to/models/Master.dss
+tensoreval --result-dir /tmp/case-results --output-format parquet /tmp/case.rssbundle
+```
+
+已有普通 Snapshot Solve，需要执行计划合同：
+
+```bash
+tensoreval --dss-to-rss --study execution --mode bundle \
+  --output /tmp/snapshot-plan.rssbundle path/to/Snapshot.dss
+```
+
+已有 Yearly、FaultStudy、Harmonic 或 Dynamic 研究命令时，优先省略 `--study`：
+
+```bash
+tensoreval --dss-to-rss --check path/to/Run.dss
+tensoreval --dss-to-rss --mode bundle --output /tmp/run.rssbundle path/to/Run.dss
+```
+
+符合有序续接合同的多阶段入口可显式提升：
+
+```bash
+tensoreval --dss-to-rss --study study-sequence --check path/to/MultiStudy.dss
+```
+
+以上路径为布局示例。依赖越出入口父目录时须设置包含真实依赖的 `--source-root`；
+目录不能代替缺失资产。linked 转换默认只生成脚本；`--check` 执行求解但不写产物，
+bundle 构建先自执行再发布。输出和错误处理见 [CLI 参考](tensoreval_cli_reference.md)。
+
+### 1.5 便携 bundle
+
 需要把 DSS 文件树、数据资产和外部输入一起交付时，生成便携 bundle：
 
 ```bash
@@ -139,7 +255,8 @@ V14 使用 35 张位置输入及 18 类结果；普通 V13 原生入口可返回
 `TENSOREVAL.DSS.TRANSLATE.MIXED_STUDY_UNSUPPORTED`。它不表示任意研究类型都可混合。
 只有模型定义、没有研究命令的入口不会由转换器猜测研究类型，必须使用合适的 `--study`。
 
-显式请求 Snapshot 不会改写官方 DSS，也不允许覆盖文件中已声明的非 Snapshot 研究。
+显式请求 Snapshot 不会改写官方 DSS。已有研究命令先按源分类；无 Solve 模型的调用方
+Snapshot 不覆盖已有非 Snapshot 模式，具体优先级与拒绝条件见[研究类型选择](#study-selection)。
 完整模型必须有唯一 Circuit 和可解析的依赖；没有 Circuit 的会话片段不能靠增加 --study 参数变为
 独立案例。两种来源都可在验收通过后发布，因此发布数量的增加不一定全部来自原 `unsupported` 清单；
 `converted`、`unsupported` 与 `not_standalone_entry` 的统计口径及本轮 12=1+11 来源见

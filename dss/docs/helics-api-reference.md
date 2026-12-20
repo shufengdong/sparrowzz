@@ -22,7 +22,7 @@ psa-helics-federate capabilities --json
 psa-helics-federate cosim validate --case CASE_DIR [--input NAME=FILE ...]
 ```
 
-`--input` 可重复；QSTS 同时校验覆盖文件及跨表关系。未覆盖的输入沿用冻结案例，不必逐一传入标为必需的表。
+`--input` 可重复；QSTS 同时校验覆盖文件及跨表关系，未覆盖的输入沿用冻结案例，不必逐一传入标为必需的表。RMS 案例当前只接受空输入集，非空 `--input` 会返回 `case_input_invalid`（应用 DataFrame 输入合同尚未实现）。
 
 [//]: # (cosim-project)
 ## cosim project
@@ -82,4 +82,4 @@ psa-helics-federate cosim contract --json
 [//]: # (exit-codes-and-errors)
 ## 退出码与错误
 
-成功退出码为 0；参数、合同、文件、运行或重放失败均非零。程序应使用稳定 `code`，不要依赖 `Display` 文本；完整列表见 `catalog/helics-errors.json`。
+成功退出码为 0；参数、合同、文件、运行或重放失败均非零。程序应使用稳定 `code`，不要依赖 `Display` 文本；常用稳定错误码见 `catalog/helics-errors.json`，协议边界等子码还以对应错误对象的 `code` 为准。

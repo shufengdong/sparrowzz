@@ -11,7 +11,9 @@
     "The arity field on frame_functions is the canonical script arity. The single-frame dispatcher validates only the minimum expression count described by frame_function_arity_contract; script generators must emit the canonical signature and must not add ignored expressions.",
     "DSA functions require a tensoreval installation that includes DSA support.",
     "New DSA scripts should use the complete network form instead of legacy compact arities.",
-    "rename/rename_columns 由整表求值器直接分派，顶层调用严格要求 old_columns、new_columns、frame 三个参数，不适用单表函数的最小表达式数量兼容规则。"
+    "rename/rename_columns 由整表求值器直接分派，顶层调用严格要求 old_columns、new_columns、frame 三个参数，不适用单表函数的最小表达式数量兼容规则。",
+    "本目录的 dsa_functions 与 study_facades 统计不覆盖全部整表分派扩展；import_df、collect_frames，以及 aoe-strategy 下的 aoe_workflow、ds_pf_batch、ds_aoe_snapshot 的直接调用合同见 native_workflow_reference.md。",
+    "上述 AOE 整表扩展与 TSA 入口尚未登记为受管研究门面；不能依据自然语言说明补造 schemaRef、参数卡或案例投影。"
   ],
   "frame_function_arity_contract": {
     "zero_expressions_before_frame": [

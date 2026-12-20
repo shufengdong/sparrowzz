@@ -88,7 +88,10 @@ OpenDSS 语言兼容。状态含义如下：
 需要执行语义的单个 Snapshot 及多个普通 `Solve` 则交给有序 execution plan；
 纯模型必须显式加 `--study snapshot`，先尝试静态投影；需要执行语义时，由严格调用方 Snapshot 计划复用 40 表执行；
 `VoltageBases`、`CalcV` 和已审计布局命令按相应合同处理。
-`tensoreval CASE.dss` 执行转换和计算；`--dss-to-rss` 生成产物但仍先做严格导入和求解检查。
+`tensoreval CASE.dss` 分类并计算；普通 linked `--dss-to-rss` 只做解析、分类和转换所需的
+严格导入，不执行求解。`--check` 求解但不写产物，bundle 在暂存目录自执行后发布。
+`--study` 不强制覆盖已有研究命令；无 Solve 模型的 `--study execution` 也不补求解，
+具体优先级见[研究类型选择](dss_to_rss.md#study-selection)。
 各生命周期的实际准入范围见[DSS到RSS转换](dss_to_rss.md)。
 
 当前发布数量与来源分类见[发布清单](../rssbundle/README.md)和
@@ -97,14 +100,15 @@ OpenDSS 语言兼容。状态含义如下：
 已发布入口均有各自的独立原生数值及搬移门禁。IEEE9500 的零导体额定值准入已补齐，
 当前仍有既有 Generator kVA 属性的映射缺口；原始脚本在锁定原生版本的 Normal/Newton 严格配置下
 均运行 1000 次仍未收敛。后者是参考后端阻塞，不能等同于新增设备模型需求。
-DOCTechNote 的 1_1、1_2、2_1、2_2 已按各自有界 Snapshot 合同发布；ExamplesMaster 的尾部
-BatchEdit 编排仍需独立处理。2_1 保留被动矩阵 Snapshot、本地 DOC Relay 保护后开断计量区域及
+DOCTechNote 的 1_1、1_2、2_1、2_2 已按各自有界 Snapshot 合同发布；ExamplesMaster 也已
+按原始单 Solve 与末尾 Relay 日志元数据发布，不能沿用早期编排诊断。
+2_1 保留被动矩阵 Snapshot、本地 DOC Relay 保护后开断计量区域及
 关闭能量采样的 `native_snapshot` 合同；2_2 另覆盖单个永久相间故障的保护后重算。
 这些验收不扩展为任意网状计量或动态保护，证据分别见
 [DOC 2_1](../rssbundle/doc_2_1_publication_evidence.md)和[DOC 2_2](../rssbundle/doc_2_2_publication_evidence.md)。
 
 无 Solve 的完整模型、公共定义和真正未支持的研究入口使用不同统计类别；
-最新 12 个发布中只有 Celso 1 个来自原未支持入口清单，另外 11 个来自模型入口。
+上一批 12 个发布中只有 Celso 1 个来自原未支持入口清单，另外 11 个来自模型入口。
 各类数量、迁移及其他阻塞原因以[发布清单](../rssbundle/README.md#结果)为准。
 
 同日新增唯一三相 PV 的 WATTVAR／VARMAX Snapshot：允许唯一成员省略 DERList，

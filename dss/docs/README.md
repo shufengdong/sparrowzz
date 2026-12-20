@@ -21,6 +21,11 @@
 11. [从 OpenDSS 迁移到 RSS](opendss_to_rss.md)：完整迁移流程和数值对照方法。
 12. [DSS 到 RSS 严格转换](dss_to_rss.md)：`tensoreval --dss-to-rss`、bundle、成功条件和不支持诊断。
 13. [PSA HELICS 应用 API](helics.md)：HELICS 3.7.1 与 QSTS 的 CLI、输入/结果 schema、PCC/曲线约束、用户确认与结果读取；机器目录为 `catalog/helics-manifest.json`。
+14. [原生 AOE 工作流与物理快照](native_workflow_reference.md)：本地表导入、多结果整理、
+    `aoe_workflow`、23 参数 `ds_pf_batch` 和两参数 `ds_aoe_snapshot` 的直接 RSS 调用合同。
+
+只有模型、没有 Solve 的 DSS 入口先读[研究类型选择](dss_to_rss.md#study-selection)：
+`--study` 选择研究，`--solver` 选择算法，`--mode` 选择交付格式；已有研究命令优先按源分类。
 
 通用 `ds_pf` / `ds_qsts` 默认 Normal，支持 Normal、辐射状和 Newton 选择。本文档描述直接引擎能力；
 机器目录已同步通用 QSTS、算法枚举与固定门面忽略声明；目录驱动 Agent/ZJUDSS 的 snapshot 加载边界见[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
@@ -28,6 +33,8 @@
 启用 `with_tsa` 的 `tensoreval --df` 还提供 `ts_import_case`、`ts_runpf`、`ts_runopf` 和
 `ts_time_series` 输电网入口，见[RSDss 函数参考](rsdss_function_reference.md)。它们使用
 TSA 表合同，不属于 DSA 的20张网络表门面；本目录的 DSA 受管机器目录尚未发布对应 TSA 门面。
+原生 AOE 工作流和物理快照入口也尚未登记为受管门面；33 个 DSA 函数及 20 个研究门面的
+目录校验不代表覆盖全部 feature 下的整表函数，不能用该计数推断这些直接入口不可用。
 
 机器可读合同的格式见 [`catalog/README.md`](catalog/README.md)。RSS 研究使用四个互补目录：
 
@@ -94,9 +101,15 @@ HELICS 的 Markdown 是生成文档，修改时还须同步
 
 ## 已验证案例
 
-截至2026-12-10，官方源树发布清单为214个 bundle、58个未支持独立入口及576个模型片段，
-全目录运行时投影审计为214启用、0禁用。最新十二例固定完整Newton和精确线路模型，均通过
-独立原生数值及改名搬移验证；详细数量、边界和哈希见[发布清单](../rssbundle/README.md)。
+截至 2026-12-20，官方转换报告的 848 条来源记录中，245 个已发布、54 个未支持入口、
+549 个模型或片段；发布 manifest 的投影均为 enabled。目录检查与既有运行时验收分别记账，
+本次文档更新不代表重新求解全部案例。
+上一批 12 个发布中，Celso 1 个来自原 unsupported，ADiakoptics 11 个来自原模型入口，
+由调用方明确请求单次 Snapshot。其高精度独立参考通过固定门槛不等于原始 OpenDSS API
+比较全部通过，也不扩展为年度或多 actor 等价。实时数量、参考口径及哈希见
+[发布清单](../rssbundle/README.md#结果)，根 RSS、策略和教学入口见[示例目录](example_entrypoints.md)。
+随后 DOC `ExamplesMaster.dss` 已按原始单 Solve 与末尾日志元数据合同发布，具体数值范围仍以
+其发布证据为准，不能沿用早期尾部 BatchEdit 阻塞结论。
 
 | 案例 | 分析 | 主要输出 | 验证 |
 |---|---|---|---|
@@ -146,14 +159,46 @@ tensoreval --result-dir /tmp/dynamic-results \
 通用 `ds_pf` 的 21 参数、`ds_qsts` 的 33/34 参数、Normal 默认值、固定门面的参数忽略及 execution/sequence 的算法选择
 见[DSA 函数参考](dsa_function_reference.md#3-静态潮流)。谐波整网案例应使用发布版二进制。
 
-2026-12-10已完成剩余60项官方入口复扫，发布保持212；6项值得优先验证已有运行时／调用环境方向，
+## 文档维护与生成边界
+
+手写指南、机器合同与生成索引分别维护。修改功能时先核对实际 CLI 和函数分派，再更新
+函数签名、输入/结果 schema、相关指南及案例；直接引擎可用与受管 catalog 可用须分别声明。
+发布计数取 `conversion_report.csv`，profile 分布取实际 manifest；历史日志中的数字不能
+覆盖当前清单。`converted` 是各自验收范围内的发布状态，不保证原始研究流程和原始 API
+比较全部等价。
+
+从 eig-rs 根目录运行以下不求解仿真的检查：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/docs/catalog/validate_catalog.py
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/docs/catalog/test_validate_catalog.py
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/tools/test_audit_example_entrypoints.py
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
+psa-helics-api-docs --layout helics --out sparrowzz/dss/docs --verify
+```
+
+`example_entrypoints.json/md` 必须用 `audit_example_entrypoints.py --write` 一起生成，保留
+`execution_evidence` 原身份；`--write` 不执行报告中的命令，不能刷新历史运行结论。
+HELICS 的 13 个受控文件由同版本、启用 `native-helics,qsts-mumps` 的
+`psa-helics-api-docs --layout helics --out sparrowzz/dss/docs` 生成，再执行 `--verify`。
+修改生成内容须同步 `psa-helics/src/app_contract/docs.rs` 模板或对应注册表，不能单改
+Markdown 或手算清单哈希。所有检查通过后，还需按功能变更选择相应 Rust/CLI 和独立数值测试；
+文档校验本身不重新执行全部 bundle 或启动 HELICS 联邦。
+
+## 历史复核记录
+
+本节保留当时的发布数量和停止原因，不作为当前状态；后续发布以[当前清单](../rssbundle/README.md#结果)为准。
+
+2026-12-10已完成剩余60项官方入口复扫，当时发布保持212；6项值得优先验证已有运行时／调用环境方向，
 其余按编排／模型、会话片段、缺资产和原生参考分类。逐项依据与后续顺序见[扫描报告](../rssbundle/remaining60_scan_20261210.md)。
 
-2026-12-10按扫描顺序接入RunVplot，当前213个bundle；本例补充官方同字节主文件别名，原归档仍缺该资产。
+2026-12-10按扫描顺序接入RunVplot，当时213个bundle；本例补充官方同字节主文件别名，原归档仍缺该资产。
 数值、控制与搬移范围见[发布证据](../rssbundle/runvplot_ckt5_publication_evidence.md)。60项扫描保留接入前历史口径。
 
-2026-12-10继续接入SeasonTarget基础Snapshot，当前214个bundle；保留全局季节设置，仅无StorageController／EnergyMeter单步Snapshot。
+2026-12-10继续接入SeasonTarget基础Snapshot，当时214个bundle；保留全局季节设置，仅无StorageController／EnergyMeter单步Snapshot。
 年度控制队列轨迹尚不等价，未发布；完整边界见[基础发布与年度停止](../rssbundle/season_base_publication_evidence.md)。
 
 2026-12-10继续复核Celso，原始模型的调用方Snapshot候选可执行，但近零线路端口PQ未过固定门禁，未新增bundle；
-当前仍214个发布入口。原生参考自身也有mVA级端口残差，停止依据见[Celso复核](../rssbundle/celso_recheck_evidence.md)。
+当时仍214个发布入口。原生参考自身也有mVA级端口残差，停止依据见[Celso复核](../rssbundle/celso_recheck_evidence.md)。
+后续 Celso 已按显式 Snapshot 和高精度独立参考发布，原始 API 差异与原生 Newton 不收敛边界
+继续保留，不能用早期停止记录覆盖当前发布状态。

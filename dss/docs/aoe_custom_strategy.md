@@ -30,6 +30,12 @@ PSA Rust API、示例和 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts`
 
 ## 当前可用入口
 
+本页主体描述 QSTS 控制注入及 PSA Rust API。当前整表分派器还提供
+`aoe_workflow(inputs,spec)`、23 参数 `ds_pf_batch` 和两参数 `ds_aoe_snapshot`，分别承担
+AOE 业务工作流、独立批量物理验证和候选反馈事务；完整输入输出见
+[原生工作流参考](native_workflow_reference.md)。它们同样要求 `aoe-strategy`，但不使用
+QSTS 第 34 个策略来源表，也没有对应的受管 catalog 门面。
+
 AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的七列模型 CSV 与
 点绑定 CSV，不修改原生 QSTS 输入表。
 

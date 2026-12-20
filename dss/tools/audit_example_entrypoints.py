@@ -232,7 +232,7 @@ def make_catalog(execution_evidence):
                 if item['path'] == record['path']:
                     item['execution_status'] = {'exit_code': record['exit_code'], 'passed': record['passed'],
                                                 'expected_failure': record.get('expected_failure', False),
-                                                'scope': '本轮实际CLI及输出；不是新增独立OpenDSS数值对标'}
+                                                'scope': '已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标'}
     paper_report = execution_evidence.get('paper_cases_current_tip', {})
     for item in strategies:
         current = paper_report.get('cases', {}).get(item['name'])
@@ -240,7 +240,7 @@ def make_catalog(execution_evidence):
             item['current_formal_validation'] = {'passed': current.get('passed'),
                                                   'binary_sha256': paper_report.get('binary_sha256'),
                                                   'report_path': paper_report.get('report_path')}
-            item['evidence_level'] = '本轮当前源码正式原生运行及独立OpenDSS验收，详见execution_evidence；前次证据另存'
+            item['evidence_level'] = '已登记正式原生运行及独立OpenDSS验收；原运行身份见execution_evidence，不代表本次重跑'
     return {'schema': 'dss.example-entrypoints/1',
             'scope': f"目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的{official['counts']['converted']} bundle",
             'evidence_levels': {'static': '本轮检查入口/显式依赖或声明的哈希；不证明数值',
@@ -255,32 +255,32 @@ def make_catalog(execution_evidence):
 def render(data):
     official = data['official_inventory']
     regression = data['execution_evidence'].get('current_tip_regression', {})
-    regression_text = ('本轮实际回归尚未登记。' if not regression else
-                       'MEMS本轮库' + str(regression['mems_library_passed']) + '项及dss_script ' + str(regression['dss_script_passed']) +
-                       '项通过，唯一跳过 `' + regression['filtered_test'] + '`，遵循不重复214个bundle的要求。')
+    regression_text = ('实际回归尚未登记。' if not regression else
+                       '已登记的历史回归：MEMS库' + str(regression['mems_library_passed']) + '项及dss_script ' + str(regression['dss_script_passed']) +
+                       '项通过，跳过 `' + regression['filtered_test'] + '`；不代表本次更新重新执行。')
     paper_names = [item['name'] for item in data['strategies'] if item.get('current_formal_validation', {}).get('passed')]
-    paper_text = ('本轮当前源码正式验收：' + '、'.join(paper_names) + '，详细报告见JSON。') if paper_names else '本轮当前源码正式验收尚未登记。'
+    paper_text = ('已登记的正式验收：' + '、'.join(paper_names) + '，原运行身份及报告见JSON。') if paper_names else '正式验收尚未登记。'
     lines = ['# 示例入口与证据目录', '', '本文件由 `dss/tools/audit_example_entrypoints.py --write` 生成，机器清单见 [example_entrypoints.json](example_entrypoints.json)。从 eig-rs 根目录执行：', '',
              '```bash', 'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check', '```', '',
-             f"工具不构建、不执行仿真。{official['counts']['converted']} 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。{official['counts']['unsupported']} 个未支持入口和 {official['counts']['not_standalone_entry']} 个片段仅分类，不自动运行或修复。", '',
+             f"工具不构建、不执行仿真。{official['counts']['converted']} 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。{official['counts']['unsupported']} 个未支持入口和 {official['counts']['not_standalone_entry']} 个模型或片段仅分类，不自动运行或修复。", '',
              '## 如何判断“独立运行”', '',
              '一个 tensoreval 进程须完成该案例的业务判断、求解、物理反馈和状态推进。Python 离线生成、身份冻结与独立验收分别登记；零 `dssprocess` 不能推导零 Python 业务宿主。真实 HELICS 实验单列协同集成，不能以单体潮流替代。', '',
-             '静态依赖检查、前次完整数值验收、本轮实际 CLI 运行及真实协同协议验收是不同证据。本次运行元数据在 JSON 的 `execution_evidence` 中登记；生成工具保留该登记，不据 `/tmp` 是否仍在而伪造新验收。', '',
+             '静态依赖检查、历史完整数值验收、已登记 CLI 运行及真实协同协议验收是不同证据。JSON 的 `execution_evidence` 保留原运行身份；重新生成目录不执行这些研究，不据 `/tmp` 是否仍在而伪造新验收。下文“已登记”均不表示本次按最新源码重新运行。', '',
              '## 官方发行清单（此前已检查）', '',
              '| 分类 | 数量 | 证据 |', '|---|---:|---|']
-    for key, title in [('converted', '已发布 bundle'), ('unsupported', '尚未支持独立入口'), ('not_standalone_entry', '非独立模型片段')]:
+    for key, title in [('converted', '已发布 bundle'), ('unsupported', '未支持入口'), ('not_standalone_entry', '模型或片段')]:
         lines.append('| ' + title + ' | ' + str(official['counts'][key]) + ' | [既有转换报告](../rssbundle/conversion_report.csv) |')
-    lines += ['', '独立入口分母为 ' + str(official['standalone_count']) + '。全部原始诊断/路径分类保存在 JSON，最新发布依据见 [rssbundle/README.md](../rssbundle/README.md)。', '', official['numerical_boundary'], '',
+    lines += ['', 'JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（' + str(official['standalone_count']) + '），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle/README.md](../rssbundle/README.md)。', '', official['numerical_boundary'], '',
               '## 根目录 RSS', '', '命令均从 eig-rs 根目录运行；运行前准备显式列出的资产和所需数值后端。', '',
               '| 入口 | 类型 | CLI | 证据/边界 |', '|---|---|---|---|']
     for item in data['root_rss']:
-        proof = '本轮实际CLI成功（独立数值证据另列）' if item.get('execution_status', {}).get('passed') else '本轮静态检查'
+        proof = '已登记CLI成功（原运行身份与独立数值证据另列）' if item.get('execution_status', {}).get('passed') else '本轮静态检查'
         lines.append('| [' + Path(item['path']).name + '](../' + Path(item['path']).name + ') | ' + item['kind'] + ' | `' + item['cli'] + '` | ' + proof + '；' + item['semantic_boundary'] + ' |')
     lines += ['', '原生 QSTS 的常规电气表默认仅导出末态。若要全部时步，在脚本参数表显式设置 `result_steps="all"`；这不是命令行全局开关，也不改变原时间轴或策略门槛。DSS 执行计划门面遵循其独立输出合同。', '',
               '## 七个当前策略案例', '', '| 案例 | 当前入口 | 证据 |', '|---|---|---|']
     for item in data['strategies']:
         target = 'model.csv' if item['name'] in CASE_NAMES[:2] else 'README.md'
-        proof = '本轮当前源码正式原生及独立OpenDSS验收' if item.get('current_formal_validation', {}).get('passed') else '前次完整数值验收；本轮检查入口'
+        proof = '已登记原生及独立OpenDSS验收，保留原运行身份' if item.get('current_formal_validation', {}).get('passed') else '前次完整数值验收；本轮检查入口'
         lines.append('| [' + item['name'] + '](../strategies/' + item['name'] + '/' + target + ') | `' + item['cli'] + '` | ' + proof + ' |')
     lines += ['', '低电压观察与开关分别复用根 RSS；其余由各自 `native/main.rss` 进入同进程 AOE/原生物理。IEEE123 双 AOE 的薄启动器仅冻结身份并注入 `inputs/spec`，无 Python 业务宿主。正式验收另需运行前身份与独立参考。' + paper_text + 'IEEE13和双AOE完整轨迹保留前次数值证据身份。具体范围与二进制 SHA-256 见 JSON。', '',
               '## HELICS 协同集成', '', '| 案例 | 原目标入口 | 单体替代 |', '|---|---|---|']
@@ -293,8 +293,8 @@ def render(data):
         lines.append('| `' + item['name'] + '` | ' + item['kind'] + ' | `' + ','.join(item['required_features']) + '` |')
     lines += ['', '## 正式教学快照与历史课件', '', data['notes']['availability'] + '。来源身份保留，原 ignored 文件不改写。', '',
               '[正式教学入口及命令](../examples/microgrid_snapshots/README.md)覆盖5个正例、1个预期拒绝和2个实际结果注入后处理；11个DSS输入共42,519字节，保留原始字节和Redirect相对路径。实际运行与原生输出登记在JSON，未将其登记为新OpenDSS独立数值对标。', '',
-              '当前完整日使用策略目录原生入口；课件第三版历史数值、教学复跑及单因素实验保持原身份。此次仅更新受控讲稿的当前操作说明，未重建 PPTX。', '',
-              '## 本轮实际验证记录', '',
+              '当前完整日使用策略目录原生入口；课件第三版历史数值、教学复跑及单因素实验保持原身份。重新生成此索引不重建 PPTX，也不重跑课件实验。', '',
+              '## 已登记的实际验证记录', '',
               'JSON 的 `execution_evidence` 分别登记根RSS、教学运行、PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试。' + regression_text + '根脚本和教学快照的CLI成功不扩张为新增OpenDSS逐点对标。', '',
               '## 更新目录', '', '```bash',
               'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --write',

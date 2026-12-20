@@ -137,9 +137,22 @@ bundle manifest schema v2 的 `projection` 包含 `source_function`、`profile`�
 结果卡使用 manifest 的 `results[].target` 写入 profile 声明的 selector；最终输出资源名使用
 `results[].binding`。宿主禁止把 `source.entry` 或 `source.root` 传给受管脚本。
 
-当前214个发布案例均为 `enabled`：181个 execution plan（137个辐射状路由、44个矩阵路由）、
-10个 dynamic、9个 static radial、7个 study sequence、5个 Newton static 和2个 fault；
-harmonic profile 当前没有发布案例。AutoAdd/RelCalc 的新 bundle
+截至 2026-12-20，245 个发布 manifest 的投影均为 `enabled`，按实际 profile 统计如下。
+该统计是发布输入身份和路由分布，不表示本次重新执行全部案例。
+
+| profile | 数量 | manifest 中的求解器分类 |
+|---|---:|---|
+| `dss_execution` | 183 | 137 个 radial、44 个 newton-raphson、2 个 normal |
+| `dss_snapshot_execution` | 28 | 25 个 newton-raphson、3 个 normal |
+| `dss_dynamic_plan_v1` | 7 | 由动态研究合同决定 |
+| `dss_dynamic_plan_v14` | 3 | 带 Snapshot/GFM 交接 |
+| `dss_study_sequence_v1` | 7 | 按各研究阶段决定 |
+| `dss_static_radial_v1` | 9 | radial |
+| `dss_static_newton_v1` | 6 | newton-raphson |
+| `dss_fault_study_v1` | 2 | 由短路研究合同决定 |
+
+`dss_harmonic_plan_v1` 当前没有独立发布案例；有序序列中的谐波阶段不另计为独立 bundle。
+AutoAdd/RelCalc 的新 bundle
 会发布 `disabled` profile 与 `TENSOREVAL.RSS.BUNDLE.PROJECTION_UNAVAILABLE`，不会生成近似研究。
 
 单 PV Watt-Var 原始无 Solve 模型通过显式 Snapshot 发布，沿用 `dss_static_newton_v1`；
@@ -151,6 +164,11 @@ harmonic profile 当前没有发布案例。AutoAdd/RelCalc 的新 bundle
 新profile只改变导入语义与身份，其他ABI及冻结参数合同与 `dss_execution` 相等；不能通过普通计划
 投影默默补研究。模式复位与真实Normal的边界见
 [Civanlar记录](../../rssbundle/civanlar_snapshot_publication_evidence.md)。
+
+调用方 Snapshot 要求原始无 Solve、唯一 Circuit，内存追加裸 Solve 后仍须满足单 epoch、
+Snapshot、Number=1。静态 21 表与执行计划 40 表的选择、源命令优先级及参数示例见
+[研究类型选择](../dss_to_rss.md#study-selection)。上一批 12 个入口中 11 个来自无研究命令的
+完整模型，1 个来自原 unsupported；不能把全部增长解释为未支持设备模型已实现。
 
 2026-12-09 新增的 CIM IEEE13、北美低压网 Master／SecPar 使用 `dss_execution`，同时冻结
 `solver=newton`、`algorithm=newton`、`line_model=exact`。路由数量按 manifest 统计，不能只凭
@@ -392,17 +410,20 @@ profile 的必需执行字段。消费者必须按版本 fail closed，不能把
 
 Model、Data、Struct 和 Result 合同都必须包含非空的解析后列集、合法 dtype、显式单位和 source。Struct 还必须能独立生成参数卡；Result 必须能在不读 Rust 源码的情况下生成 Arrow/Parquet schema。
 
-运行：
+从 eig-rs 根目录运行：
 
 ```bash
-python3 dss/docs/catalog/validate_catalog.py
-python3 dss/docs/catalog/test_validate_catalog.py
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/docs/catalog/validate_catalog.py
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/docs/catalog/test_validate_catalog.py
 ```
 
 校验器遍历 `study_facades.json` 的全部门面及传递 `base_schema` 引用，还扫描全部 rssbundle
-manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两个命令均通过且完整性诊断为零。2026-12-10 本轮验证为 33 个 DSA 函数、
-20个门面、212个 bundle、0个完整性诊断，98项 Python 测试通过；MEMS全目录运行时投影审计为
-`enabled=212, disabled=0`。该结果不表示运行服务已
+manifest、`managed.rss`、结果映射和文件哈希。目录发布要求两个命令均通过且完整性诊断为零。
+当前目录为 33 个 DSA 函数、20 个门面、245 个 bundle；既有校验测试为 99 项。
+校验器不执行全部仿真，也不覆盖未登记为 DSA 门面的直接整表扩展，如
+`aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot` 及 TSA 入口；这些接口的直接调用合同见
+[原生工作流参考](../native_workflow_reference.md)和[RSDss 参考](../rsdss_function_reference.md)。
+通过检查不表示运行服务已
 加载新目录；消费端须以匹配 binary 和资源树重启并发布新 snapshot，旧 snapshot 不热更新。
 
 ## 有序研究序列 v1
@@ -451,7 +472,11 @@ DataFrame 参数位置的 `<frame>_columns` 列名表兼容引用。`rename` 不
 引擎能力，当前这组 DSA 函数与受管门面目录没有登记对应 TSA 合同。直接脚本可以按
 [RSDss 函数参考](../rsdss_function_reference.md)调用，目录驱动产品不能据此自动推断支持。
 
-## 2026-12-09 ExpControl完整五段
+## 历史发布记录
+
+以下数字和停止边界描述当批发布时的状态，不覆盖上文当前统计及后续案例证据。
+
+### 2026-12-09 ExpControl完整五段
 
 原始 `Examples/ExpControl/Master.dss` 已发布，复用 `dss_execution`／40表 `ds_execution_plan`，冻结Newton／exact。
 五段各86400步，完整432000时点V/I/PQ、25最终节点及五段源／损耗通过固定1e-3原生门禁。
@@ -473,21 +498,21 @@ Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬�
 边界尚未开放；随后已验证的支持范围见下一条2_1记录。
 
 
-2026-12-10新增DOC `2_1.dss`，当前211个bundle；复用 `dss_execution`／40表与Newton／exact。
+2026-12-10新增DOC `2_1.dss`，当时211个bundle；复用 `dss_execution`／40表与Newton／exact。
 本例包含9个DOC开断和开断计量边界，未增加profile、参数位置或schema字段。
 计量策略仍只开放未采样单步Snapshot；开断边界仍保留，按原生规则分配另一侧区域。
 已验证的Line活动端子在执行投影下放，源原文与事件保留，未知上下文继续拒绝。
 证据见[2_1记录](../../rssbundle/doc_2_1_publication_evidence.md)。
 
-2026-12-10新增DOC `2_2.dss`，当前212个bundle；复用 `dss_execution`／40表与Newton／exact。
+2026-12-10新增DOC `2_2.dss`，当时212个bundle；复用 `dss_execution`／40表与Newton／exact。
 本例76保护器执行35个DOC／过流开断，单个永久同母线相间故障在隔离后电流为零；无新profile、参数位置或schema字段。
 原生、真实Parquet及独立改名搬移证据见[2_2记录](../../rssbundle/doc_2_2_publication_evidence.md)。
 
-2026-12-10新增RunVplot，当前213个bundle；复用dss_execution／40表及Newton／exact，未增加schema字段。
+2026-12-10新增RunVplot，当时213个bundle；复用dss_execution／40表及Newton／exact，未增加schema字段。
 本例显式补同目录官方主文件别名，不能据此声明任意缺失依赖自动补齐。详见[证据](../../rssbundle/runvplot_ckt5_publication_evidence.md)。
 
-2026-12-10新增SeasonTarget基础Snapshot，当前214个bundle；复用dss_execution／40表及Newton／exact。
+2026-12-10新增SeasonTarget基础Snapshot，当时214个bundle；复用dss_execution／40表及Newton／exact。
 没有新增季节控制schema或年度默认映射；与StorageController／EnergyMeter的季节组合保持拒绝。
 见[发布与停止证据](../../rssbundle/season_base_publication_evidence.md)。
 
-本轮最终目录门禁为214启用／0禁用、完整性零诊断；98项Python测试通过。年度失败探针不进入正式案例或数值通过清单。
+该批最终目录门禁为214启用／0禁用、完整性零诊断；当时98项Python测试通过。年度失败探针不进入正式案例或数值通过清单。

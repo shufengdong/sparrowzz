@@ -162,6 +162,15 @@ URL 形式仍只下载一个 source，不能解析远程目录中的相对 inclu
 具体位置必须按 `case_projections.json.projectorOutputs` 与目标 facade 映射，不按数量猜测
 资源角色。执行计划的 40 表中含自己的 `diagnostic` 位置；不能统一套用“删除最后诊断表”。
 
+`project_dss_execution_plan` 要求源中已有 Solve；`project_dss_snapshot_execution_plan` 专用于
+无 Solve、唯一 Circuit 的完整模型，追加调用方的裸 Solve 后校验单步 Snapshot。
+两者共用 40 表 ABI，但导入语义和 profile 身份不同，不能互换来绕过缺失研究命令。
+转换器如何选择静态或执行计划路径，见[研究类型选择](dss_to_rss.md#study-selection)。
+
+此外，`aoe-strategy` 下的 `aoe_workflow`、`ds_pf_batch` 和 `ds_aoe_snapshot` 由整表分派器
+直接注册，不在本页 33 个 DSA 名称和 20 个受管门面的统计内。签名、输入输出和数值边界见
+[原生工作流参考](native_workflow_reference.md)，不能从前缀推断已存在受管投影。
+
 ## 3. 静态潮流
 
 ### 推荐完整形式

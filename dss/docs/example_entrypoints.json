@@ -1,6 +1,6 @@
 {
   "schema": "dss.example-entrypoints/1",
-  "scope": "目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的218 bundle",
+  "scope": "目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的245 bundle",
   "evidence_levels": {
     "static": "本轮检查入口/显式依赖或声明的哈希；不证明数值",
     "previous_numeric": "已读取的前次实际完整验收；不能冒充本轮当前源码重跑",
@@ -12,14 +12,23 @@
     "source": "sparrowzz/dss/rssbundle/conversion_report.csv",
     "publication_evidence": "sparrowzz/dss/rssbundle/README.md",
     "counts": {
-      "converted": 218,
-      "unsupported": 56,
-      "not_standalone_entry": 574
+      "converted": 245,
+      "unsupported": 54,
+      "not_standalone_entry": 549
     },
-    "standalone_count": 274,
+    "standalone_count": 299,
     "numerical_boundary": "既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。",
     "entries": {
       "converted": [
+        {
+          "source_path": "EPRITestCircuits/ckt24/master_ckt24.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式单Snapshot；通用能力路由保留曲线/监测/计量定义；Newton/exact/tol=1e-8，完整电气终态通过原生YPrim+声明参数独立高精度1e-3；raw近零失败与采样/计量边界分账；原位/搬移/40表离线一致；非年度轨迹"
+        },
         {
           "source_path": "EPRITestCircuits/ckt24/Run_Ckt24.dss",
           "status": "converted",
@@ -28,6 +37,15 @@
           "diagnostic_count": "0",
           "source_root": "EPRITestCircuits/ckt24",
           "reason": "Strict Snapshot conversion, exact-line-model complex-voltage comparison on all 7522 native nodes, and moved-bundle self-execution passed; maximum normalized voltage error 0.0310352 is below the locked 0.05 large-secondary-network tolerance"
+        },
+        {
+          "source_path": "EPRITestCircuits/ckt5/Master_ckt5.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式单Snapshot；通用能力路由保留曲线/监测/计量定义；Newton/exact/tol=1e-8，完整电气终态通过原生YPrim+声明参数独立高精度1e-3；raw近零失败与采样/计量边界分账；原位/搬移/40表离线一致；非年度轨迹"
         },
         {
           "source_path": "EPRITestCircuits/ckt5/Run_ckt5.dss",
@@ -46,6 +64,15 @@
           "diagnostic_count": "0",
           "source_root": ".",
           "reason": "补充同目录官方Master_ckt5.dss的同字节Master.dss别名，入口字节保留；原归档仍缺该别名。Normal/Newton exact对标3437原生节点、电源/损耗、4电容及2计量定义；36额外节点为零，实际Parquet改名搬移一致。"
+        },
+        {
+          "source_path": "EPRITestCircuits/ckt7/Master_ckt7.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样完整Ckt7显式单Snapshot；Newton/exact/tol=1e-8；独立R/X/C高精度π参考完整2452节点/4456线路端口/776变压器端口及源/电容终态通过固定1e-3；原始API与YPrim精修失败独立保留；非年度轨迹"
         },
         {
           "source_path": "EPRITestCircuits/ckt7/RunDSS_ckt7.dss",
@@ -93,6 +120,123 @@
           "reason": "Two-epoch Snapshot/Newton conversion, Exact OpenDSS final-state comparison, relocation, and bundle self-execution passed"
         },
         {
+          "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/Master.DSS",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/Master_Interconnected.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式Snapshot；Newton/exact，tol=1e-8；4514节点及全线路/变压器/源/固定电容端口通过原生YPrim+声明参数独立高精度参考1e-3；raw API近零功率失败保留；原位/搬移/40表离线受管一致；非A-Diakoptics并行"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/Master.DSS",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/Master_Interconnected.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式Snapshot；Normal/current_injection/exact，公开tol=1e-8；2332节点、3830线路端口、1656变压器端口、源功率、损耗及三组电容终态通过1e-3；原位/搬移/40表离线受管逐字节一致；不代表A-Diakoptics并行"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/Master.DSS",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/Master_Interconnected.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_2/master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式Snapshot；Normal/current_injection/exact；1178节点、2090线路端口、452变压器物理端口、源功率、损耗及电容终态通过1e-3；原位/搬移/40表离线受管逐字节一致；不代表A-Diakoptics并行"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_3/master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式Snapshot；Normal/current_injection/exact；518节点、930线路端口、180变压器物理端口、源功率、损耗及电容终态通过1e-3；原位/搬移/40表离线受管逐字节一致；不代表A-Diakoptics并行"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Master.DSS",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Master_Interconnected.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
           "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_3/master.dss",
           "status": "converted",
           "primary_diagnostic": "",
@@ -102,6 +246,24 @@
           "reason": "原始分区模型由调用方显式Snapshot；Newton/exact；全部节点、线路端口和源V/I/PQ及损耗通过固定1e-3门禁；原位、搬移和40表离线受管输出字节一致；不代表并行A-Diakoptics"
         },
         {
+          "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/Master.DSS",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/Master_Interconnected.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
+        },
+        {
           "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/zone_2/master.dss",
           "status": "converted",
           "primary_diagnostic": "",
@@ -109,6 +271,15 @@
           "diagnostic_count": "0",
           "source_root": ".",
           "reason": "原始分区模型由调用方显式Snapshot；Newton/exact；全部节点、线路端口和源V/I/PQ及损耗通过固定1e-3门禁；原位、搬移和40表离线受管输出字节一致；不代表并行A-Diakoptics"
+        },
+        {
+          "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/zone_2/master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式Snapshot；Newton/exact，tol=1e-8；3440节点及全线路/变压器/源/固定电容端口通过原生YPrim+声明参数独立高精度参考1e-3；raw API近零功率失败保留；原位/搬移/40表离线受管一致；非A-Diakoptics并行"
         },
         {
           "source_path": "Examples/AutoTrans/Auto1bus.dss",
@@ -145,6 +316,15 @@
           "diagnostic_count": "0",
           "source_root": ".",
           "reason": "ExecutionPlan conversion with 46 statements and 8 epochs; moved bundle self-execution and locked OpenDSS voltage/fault-current/winding/loss comparison passed"
+        },
+        {
+          "source_path": "Examples/Celso_Example/DSSFiles/IEEE123Master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型由调用方显式单Snapshot；既有设备模型通用解析、分接头、量测补齐；Newton/exact/tol=1e-10；独立参考完整端口固定1e-3通过，原始API差异单独保留；40表离线仅需tensoreval"
         },
         {
           "source_path": "Examples/CIM/IEEE13_Assets.dss",
@@ -253,6 +433,15 @@
           "diagnostic_count": "0",
           "source_root": ".",
           "reason": "原样两阶段；76 Relay中35个DOC／过流开断、77计量器；故障母线规范绑定和单个永久相间故障的保护后重算通过Normal/Newton原生门禁，Newton/exact原位和改名搬移一致。"
+        },
+        {
+          "source_path": "Examples/DOCTechNote/ExamplesMaster.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原始单Solve与末尾Relay日志元数据；Newton/exact，完整原生及独立参考固定1e-3通过，原位/搬移/40表离线受管一致"
         },
         {
           "source_path": "Examples/ExpControl/Master.dss",
@@ -1662,6 +1851,24 @@
           "reason": "validated 18 DSS statements as ExecutionPlan with 1 solve epoch(s)"
         },
         {
+          "source_path": "IEEETestCases/123Bus/IEEE123Master.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样IEEE123声明模型显式单Snapshot；Newton/exact/tol=1e-8；独立声明π与Delta负荷参考通过278节点/526线端口/40变压器端口/源/电容及24绕组tap固定1e-3；原生API近零2项失败保留，非年度轨迹"
+        },
+        {
+          "source_path": "IEEETestCases/123Bus/IEEE123Switches.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样显式常开开关声明模型单Snapshot；Newton/exact/tol=1e-8；完整独立参考274节点/526线路端口/40变压器端口/源/固定电容及24tap通过1e-3；126线路526导体端子状态逐项核对，4开断；raw近零2项失败保留"
+        },
+        {
           "source_path": "IEEETestCases/123Bus/P174_Run_SolarRamp.DSS",
           "status": "converted",
           "primary_diagnostic": "",
@@ -1734,6 +1941,24 @@
           "reason": "validated 201 DSS statements as ExecutionPlan with 1 solve epoch(s)"
         },
         {
+          "source_path": "IEEETestCases/34Bus/ieee34Mod1.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式单Snapshot；Newton/exact/tol=1e-8；原生API与独立参考均通过95节点、全部线路/变压器/源/固定电容端口和24行tap固定1e-3；非年度或连续分布负荷模型"
+        },
+        {
+          "source_path": "IEEETestCases/34Bus/ieee34Mod2.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式单Snapshot；Newton/exact/tol=1e-8；原生API与独立参考均通过138节点、全部线路/变压器/源/固定电容端口和24行tap固定1e-3；非年度或连续分布负荷模型"
+        },
+        {
           "source_path": "IEEETestCases/34Bus/Run_IEEE34Mod1.dss",
           "status": "converted",
           "primary_diagnostic": "",
@@ -1786,6 +2011,15 @@
           "diagnostic_count": "0",
           "source_root": ".",
           "reason": "Two-study conversion and bundle self-execution passed"
+        },
+        {
+          "source_path": "IEEETestCases/4Bus-OYOD-UnBal/4bus-OYOD-UnBal.dss",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样开放Y-开放Delta声明模型Snapshot；通用全导体路由与冻结参数修复；Newton/exact/tol=1e-8；原生API及独立参考全部12节点/12线端口/8变压器端口/6源端口/4tap通过固定1e-3，不减公共电位"
         },
         {
           "source_path": "IEEETestCases/4Bus-YD-Bal/4Bus-YD-Bal.DSS",
@@ -1944,6 +2178,15 @@
           "diagnostic_count": "0",
           "source_root": ".",
           "reason": "完整1170节点及420变压器物理相端口原生门禁通过；显式Newton和精确线路模型；原位及改名搬移结果一致。"
+        },
+        {
+          "source_path": "IEEETestCases/NEVTestCase/NEVMASTER.DSS",
+          "status": "converted",
+          "primary_diagnostic": "",
+          "all_diagnostic_codes": "",
+          "diagnostic_count": "0",
+          "source_root": ".",
+          "reason": "原样声明模型显式 Snapshot；Newton/exact；378全导体节点、1076线路/电抗器端口、68变压器端口、6电源端口及24电容端口通过1e-3；损耗按同范围原生物理支路求和；原位/搬移/40表离线受管逐字节一致；不宣称Normal详细输出支持"
         },
         {
           "source_path": "IEEETestCases/NEVTestCase/Run_NEV.dss",
@@ -2110,15 +2353,6 @@
           "reason": "最新原样复核为事件／源文件顺序拒绝；仅规范路径副本进一步拒绝activeactor。固定原生后端报Actor不存在，首次3530节点Snapshot在100次迭代后未收敛；完整A-Diakoptics需专项编排，Model 3历史首诊断已过时。"
         },
         {
-          "source_path": "Examples/Celso_Example/DSSFiles/IEEE123Master.dss",
-          "status": "unsupported",
-          "primary_diagnostic": "PSA.DSS.EXECUTION.INCLUDE_LOAD_FAILED",
-          "all_diagnostic_codes": "PSA.DSS.EXECUTION.INCLUDE_LOAD_FAILED",
-          "diagnostic_count": "1",
-          "source_root": ".",
-          "reason": "补官方同字节线路定义别名并明确调用方Snapshot后，临时导入候选执行及281节点电压通过；完整526线路相端口PQ失败：Normal 2.927969e-3、Newton 1.566219e-3，近零功率绝对差约1–3mVA。原生61s端口KCL也有1.4213mVA残差，需数值稳定性及参考精度专项；小修候选已撤回，未发布。"
-        },
-        {
           "source_path": "Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS",
           "status": "unsupported",
           "primary_diagnostic": "PSA.DSS.EXECUTION.INCLUDE_LOAD_FAILED",
@@ -2126,15 +2360,6 @@
           "diagnostic_count": "1",
           "source_root": ".",
           "reason": "/private/tmp/dss-capability-audit-20261020/Distrib/Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS: 1: redirect ../../IEEETestCases/IEEELineCodes.DSS: READ.IO.OPEN: cannot open referenced file `Examples/IEEETestCases/IEEELineCodes.DSS`"
-        },
-        {
-          "source_path": "Examples/DOCTechNote/ExamplesMaster.dss",
-          "status": "unsupported",
-          "primary_diagnostic": "PSA.DSS.EXECUTION.ORDER_UNREPRESENTABLE",
-          "all_diagnostic_codes": "PSA.DSS.EXECUTION.ORDER_UNREPRESENTABLE",
-          "diagnostic_count": "774",
-          "source_root": ".",
-          "reason": "epoch-2038-source.dss: 1184: network mutation after execution has started cannot be represented by one immutable NetworkTables bundle"
         },
         {
           "source_path": "Examples/Dynamic_Expressions/Dynamic_KundurDynExp-steady-state-only.dss",
@@ -2553,15 +2778,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "EPRITestCircuits/ckt24/master_ckt24.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "EPRITestCircuits/ckt24",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "EPRITestCircuits/ckt24/Monitors_ckt24.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -2706,15 +2922,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "EPRITestCircuits/ckt5/Master_ckt5.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "EPRITestCircuits/ckt5",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "EPRITestCircuits/ckt5/Monitors_ckt5.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -2833,15 +3040,6 @@
         },
         {
           "source_path": "EPRITestCircuits/ckt7/Loadshapes_ckt7.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "EPRITestCircuits/ckt7",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "EPRITestCircuits/ckt7/Master_ckt7.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -3399,24 +3597,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/Master.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/ckt24/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/Master_Interconnected.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/ckt24/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/Monitor.DSS",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -3535,15 +3715,6 @@
         },
         {
           "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/LoadShape.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/ckt24/Torn_Circuit/zone_2/master.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -3858,24 +4029,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/Master.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/Master_Interconnected.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/Monitor.DSS",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -3994,15 +4147,6 @@
         },
         {
           "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/LoadShape.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/master.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -4272,24 +4416,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/Master.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/Master_Interconnected.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/Monitor.DSS",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -4389,15 +4515,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_2/master.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_2",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_2/Spectrum.DSS",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -4471,15 +4588,6 @@
         },
         {
           "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_3/LoadShape.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_3",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Torn_Circuit/zone_3/master.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -4740,24 +4848,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Master.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/Master_Interconnected.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/RegControl.DSS",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -4840,15 +4930,6 @@
         },
         {
           "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/LoadShape.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Torn_Circuit/zone_2/master.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -5074,24 +5155,6 @@
         },
         {
           "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/LoadShape.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/Master.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/IEEE_13_Bus/Torn_Circuit/Master_Interconnected.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -5659,15 +5722,6 @@
         },
         {
           "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/zone_2/LoadShape.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/zone_2",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/zone_2/master.dss",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -7035,30 +7089,12 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "IEEETestCases/123Bus/IEEE123Master.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": ".",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "IEEETestCases/123Bus/IEEE123Regulators.DSS",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "diagnostic_count": "1",
           "source_root": "IEEETestCases/123Bus",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "IEEETestCases/123Bus/IEEE123Switches.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": ".",
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
@@ -7098,24 +7134,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "IEEETestCases/34Bus/ieee34Mod1.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": ".",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "IEEETestCases/34Bus/ieee34Mod2.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": ".",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "IEEETestCases/34Bus/IEEELineCodes.DSS",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -7131,15 +7149,6 @@
           "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
           "diagnostic_count": "1",
           "source_root": ".",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
-          "source_path": "IEEETestCases/4Bus-OYOD-UnBal/4bus-OYOD-UnBal.dss",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "IEEETestCases/4Bus-OYOD-UnBal",
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
@@ -7566,15 +7575,6 @@
           "reason": "source: a model-only deck requires an explicit --study"
         },
         {
-          "source_path": "IEEETestCases/NEVTestCase/NEVMASTER.DSS",
-          "status": "not_standalone_entry",
-          "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "all_diagnostic_codes": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
-          "diagnostic_count": "1",
-          "source_root": "IEEETestCases/NEVTestCase",
-          "reason": "source: a model-only deck requires an explicit --study"
-        },
-        {
           "source_path": "IEEETestCases/NEVTestCase/Spectra.DSS",
           "status": "not_standalone_entry",
           "primary_diagnostic": "TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED",
@@ -7699,7 +7699,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -7732,7 +7732,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -7766,7 +7766,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -7804,7 +7804,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -7843,7 +7843,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -7877,7 +7877,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -7911,7 +7911,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -7945,7 +7945,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8040,7 +8040,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8074,7 +8074,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8108,7 +8108,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8143,7 +8143,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8177,7 +8177,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8211,7 +8211,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8245,7 +8245,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8280,7 +8280,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8314,7 +8314,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     },
     {
@@ -8348,7 +8348,7 @@
         "exit_code": 0,
         "passed": true,
         "expected_failure": false,
-        "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
       }
     }
   ],
@@ -8535,7 +8535,7 @@
         "模型/点表/原始场景及已维护的离线适配；完整输入闭包见各案例 README"
       ],
       "python_role": "只用于离线生成、运行前身份记录及独立验收；不参与运行期业务/物理闭环",
-      "evidence_level": "本轮当前源码正式原生运行及独立OpenDSS验收，详见execution_evidence；前次证据另存",
+      "evidence_level": "已登记正式原生运行及独立OpenDSS验收；原运行身份见execution_evidence，不代表本次重跑",
       "evidence": [
         "sparrowzz/dss/strategies/README.md",
         "psa/docs/PSA_IMPORT_AND_RELEASE.md"
@@ -8580,7 +8580,7 @@
         "模型/点表/原始场景及已维护的离线适配；完整输入闭包见各案例 README"
       ],
       "python_role": "只用于离线生成、运行前身份记录及独立验收；不参与运行期业务/物理闭环",
-      "evidence_level": "本轮当前源码正式原生运行及独立OpenDSS验收，详见execution_evidence；前次证据另存",
+      "evidence_level": "已登记正式原生运行及独立OpenDSS验收；原运行身份见execution_evidence，不代表本次重跑",
       "evidence": [
         "sparrowzz/dss/strategies/README.md",
         "psa/docs/PSA_IMPORT_AND_RELEASE.md"
@@ -8625,7 +8625,7 @@
         "模型/点表/原始场景及已维护的离线适配；完整输入闭包见各案例 README"
       ],
       "python_role": "只用于离线生成、运行前身份记录及独立验收；不参与运行期业务/物理闭环",
-      "evidence_level": "本轮当前源码正式原生运行及独立OpenDSS验收，详见execution_evidence；前次证据另存",
+      "evidence_level": "已登记正式原生运行及独立OpenDSS验收；原运行身份见execution_evidence，不代表本次重跑",
       "evidence": [
         "sparrowzz/dss/strategies/README.md",
         "psa/docs/PSA_IMPORT_AND_RELEASE.md"
@@ -8833,7 +8833,7 @@
           "exit_code": 0,
           "passed": true,
           "expected_failure": false,
-          "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+          "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
         }
       },
       {
@@ -8857,7 +8857,7 @@
           "exit_code": 0,
           "passed": true,
           "expected_failure": false,
-          "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+          "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
         }
       },
       {
@@ -8881,7 +8881,7 @@
           "exit_code": 1,
           "passed": true,
           "expected_failure": true,
-          "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+          "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
         }
       },
       {
@@ -8905,7 +8905,7 @@
           "exit_code": 0,
           "passed": true,
           "expected_failure": false,
-          "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+          "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
         }
       },
       {
@@ -8929,7 +8929,7 @@
           "exit_code": 0,
           "passed": true,
           "expected_failure": false,
-          "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+          "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
         }
       },
       {
@@ -8953,7 +8953,7 @@
           "exit_code": 0,
           "passed": true,
           "expected_failure": false,
-          "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+          "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
         }
       },
       {
@@ -8970,7 +8970,7 @@
           "exit_code": 0,
           "passed": true,
           "expected_failure": false,
-          "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+          "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
         }
       },
       {
@@ -8987,7 +8987,7 @@
           "exit_code": 0,
           "passed": true,
           "expected_failure": false,
-          "scope": "本轮实际CLI及输出；不是新增独立OpenDSS数值对标"
+          "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
         }
       }
     ],

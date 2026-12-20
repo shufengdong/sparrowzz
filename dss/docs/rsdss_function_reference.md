@@ -76,6 +76,19 @@ result = filter(
 
 ## 2. 整表函数
 
+本节的通用函数与 DSA、TSA、AOE 扩展分别注册。`import_df` 和 `collect_frames` 也可直接调用；
+它们以及 `aoe-strategy` 扩展的输入输出详见[原生工作流参考](native_workflow_reference.md)。
+
+| 函数 | 签名 | 返回 |
+|---|---|---|
+| `import_df` | `import_df(path)` | 从本地 CSV、Parquet 或单表 Excel 读取一张表，路径相对进程工作目录 |
+| `collect_frames` | `collect_frames(frame...)` | 按参数顺序返回表，不拼接、不求解 |
+| `aoe_workflow` | `aoe_workflow(inputs,spec)` | 固定三表：commands、audit、solvers；要求 `aoe-strategy` |
+| `ds_pf_batch` | `ds_pf_batch(20张网络表,snapshots,bindings,para)` | 固定八表；要求 `aoe-strategy`，共 23 参数 |
+| `ds_aoe_snapshot` | `ds_aoe_snapshot(inputs,spec)` | 固定六表：steps、passes、solvers、voltage、ports、initialization；要求 `aoe-strategy` |
+
+后三项尚未登记为 DSA 受管门面；直接调用能力不表示 Agent 参数卡已支持。
+
 ### `df`
 
 ```text

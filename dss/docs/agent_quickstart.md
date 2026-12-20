@@ -10,6 +10,10 @@
 `study_facades` 当前格式为 version 2，生成器必须检查版本并执行 `unless.anyEnabledRow`
 结果条件，不能静默读取旧 version 1 或忽略新版字段；参考语义见[机器目录说明](catalog/README.md#结果条件合同study_facades-version-2)。
 
+已有案例还直接调用 `import_df`、`collect_frames` 及 `aoe-strategy` 下的
+`aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot`，具体合同见[原生工作流参考](native_workflow_reference.md)。
+这些直接接口未登记为受管门面，目录驱动生成不能自行补造参数卡；独立 RSS 可按明确签名调用。
+
 本轮机器目录已登记通用 `ds_qsts` 并同步算法与 solver 参数卡；目录驱动 Agent/ZJUDSS
 仍必须核对实际加载的 snapshot。重启加载要求见[直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
 
@@ -63,6 +67,13 @@ execution plan 和 mixed sequence 的 `solver` 忽略 ASCII 大小写但不去�
 
 必须保留位置。空对象表也占据自己的槽位。当前 `import_dss` 使用静态导入 profile；
 `Solve`、运行时 `Set`、`Export` 等执行命令不能作为静态模型的一部分。
+
+收到只有模型声明的 DSS 时，不要删除控制、曲线、Monitor 或 EnergyMeter 来满足静态导入。
+应先用 `tensoreval --dss-to-rss --study snapshot --check MODEL.dss`：可静态表示的模型保留
+21 表路径，静态导入失败后由严格的调用方 Snapshot 执行计划再次验证，获准时使用 40 表合同。
+`--study execution` 不为无 Solve 模型追加求解；已有研究命令通常省略 `--study`。
+研究类型与求解器分别选择，不能把 `--study snapshot` 当成指定 Newton 或禁用控制。
+完整选择表、优先级和 bundle 命令见[研究类型选择](dss_to_rss.md#study-selection)。
 
 这里描述的是**独立 RSS 自行读取模型**的场景。若宿主改用
 `tensoreval --df --input NAME=FILE` 注入 DataFrame，脚本必须直接引用这些 `NAME`，禁止再次

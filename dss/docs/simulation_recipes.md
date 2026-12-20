@@ -4,6 +4,20 @@
 模型路径、研究表和结果选择。完整位置参数见 [DSA 函数参考](dsa_function_reference.md)，
 列契约见 [DataFrame schema 参考](dataframe_schema_reference.md)。
 
+如果输入是无 Solve 的完整 DSS 模型，先使用转换配方保留原始声明及控制：
+
+```bash
+tensoreval --dss-to-rss --study snapshot --check path/to/model.dss
+tensoreval --dss-to-rss --study snapshot --mode bundle \
+  --output /tmp/model.rssbundle path/to/model.dss
+tensoreval --result-dir /tmp/model-results --output-format parquet /tmp/model.rssbundle
+```
+
+已有研究命令通常省略 `--study`；完整规则见[研究类型选择](dss_to_rss.md#study-selection)。
+需要 AOE 规划、批量物理快照或接受后提交状态时，复用
+[原生工作流与快照案例](native_workflow_reference.md#5-可运行案例与证据)，不要用逐行独立
+潮流代替需要状态反馈的事务。
+
 ## 1. 固定辐射状静态潮流
 
 ```text

@@ -68,6 +68,10 @@ cargo build -p mems --release --no-default-features \
 `--solver` 是转换参数，不能直接加在运行已有 bundle 的命令上来覆盖算法。
 用 `tensoreval --help` 查看当前二进制实际提供的参数；feature 不同，可用参数和能力也可能不同。
 
+上述常规构建启用 AOE 接口，不保证包含模型所需的 MILP/NLP 优化后端。
+MILP 可额外启用 `eig-aoe/milp_highs-static`，Ipopt/MUMPS 可用 `eig-aoe/mumps-static`；
+与物理潮流 MUMPS 的区别及完整构建例子见[原生工作流参考](native_workflow_reference.md)。
+
 `--dir` 和 `--url` 当前不参与 RSDss 执行；本地脚本使用位置参数和 `#include`，远程脚本片段
 使用 `#include_url`。`--complex` 是普通 Tensor/VM 模式的兼容参数，当前不改变实数、复数或
 RSDss DataFrame 的执行路径。
@@ -89,10 +93,13 @@ RSDss DataFrame 的执行路径。
 | 故障定位 | `ds_fault_location` | 网络、量测和拓扑/线路假设 |
 | 网络暂态 V12/V13/V14 | `ds_network_dynamics`、`ds_dss_dynamic_plan` | 网络/timeline/事件/保护表及可选 Monitor、GFM 交接，或 DSS Dynamic 命令流 |
 | DSS 专项研究 | `ds_dss_auto_add`、`ds_dss_relcalc` | 有界 AutoAdd 或 RelCalc 生命周期 |
+| 原生 AOE 工作流、批量物理及候选事务 | `aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot` | 要求 `aoe-strategy`；直接 RSS 调用，尚未登记受管门面 |
 
 所有函数的参数数量、固定位置、默认结果和完整结果集合见
 [DSA 函数参考](dsa_function_reference.md)。DataFrame 的 `select/filter/join/aggregate/sort`、
 列表达式和脚本内数值 Prog 见 [RSDss 函数参考](rsdss_function_reference.md)。
+原生 AOE 三个入口及 `import_df/collect_frames` 的输入输出见
+[原生工作流参考](native_workflow_reference.md)。
 
 ## 2. 输入模式
 
@@ -279,7 +286,7 @@ tensoreval --dss-to-rss [选项] INPUT.dss
 | `--output PATH` | 缺省为同名 `.rss` 或 `.rssbundle` |
 | `--source-root DIR` | DSS 允许访问的依赖根；缺省为入口父目录 |
 | `--solver auto\|normal\|radial\|newton-raphson` | 生成脚本的算法选择；Normal 与 Newton 需要 Native 稀疏后端 |
-| `--study KIND` | 可选 `snapshot`、`execution`、`fault-study`、`harmonic`、`study-sequence`、`auto-add`、`relcalc`、`dynamic` |
+| `--study KIND` | 可选 `snapshot`、`execution`、`fault-study`、`harmonic`、`study-sequence`、`auto-add`、`relcalc`、`dynamic`；省略时按源命令分类，无 `auto` 取值 |
 | `--check` | 完成导入和求解校验，但不写输出 |
 | `--force` | 覆盖已有转换输出 |
 | `--locked-source-revision REVISION` | 仅允许 `--mode bundle`；发布 GFM `island_status` 或 V14 bundle 时提供锁定来源版本 |
@@ -322,6 +329,12 @@ Normal/Newton。无 `solver` 且 `algorithm=radial` 时走辐射状，其它按�
 可记录研究序列及阶段信息，CLI 仍执行清单中的入口并校验完整结果列表。详细诊断码、bundle
 清单和其他语义边界见 [DSS 到 RSS 严格转换](dss_to_rss.md)；本文的执行与导出行为以当前
 CLI 代码为准。
+
+`--study`、`--solver`、`--mode` 分别选择研究、求解方法、交付格式。已有命令流先分类，
+例如源中已有 Yearly Solve 时，`--study snapshot` 不会截取或改写为 Snapshot，也不保证
+报参数冲突。无 Solve 的完整模型应使用 `--study snapshot`；`--study execution` 不追加 Solve。
+八种取值的输入前提、源命令优先级、调用方 Snapshot 检查及完整命令组合集中见
+[研究类型选择](dss_to_rss.md#study-selection)。
 
 ## 5. 暂态仿真的三种入口
 

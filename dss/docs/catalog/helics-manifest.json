@@ -12,8 +12,8 @@
     },
     {
       "path": "helics-api-reference.md",
-      "byte_size": 2861,
-      "sha256": "c9812f2032c83d6400baab9930fb01fd24dbb47884e3942514977ffcd3b129b9"
+      "byte_size": 3072,
+      "sha256": "a3f01815f5d27dc120a6d6b0fa6f5c26ba43d85f62aaedc7d23c455191792164"
     },
     {
       "path": "helics-input-reference.md",
@@ -62,8 +62,8 @@
     },
     {
       "path": "catalog/helics-errors.json",
-      "byte_size": 4680,
-      "sha256": "136c3f12bef4d89e90ba96a118ce57e8fa3c91c33a88c8bc863e782d8fb4cd14"
+      "byte_size": 9535,
+      "sha256": "ad57287a9dbdc460af3e2b5923d01bc38ec611c49091cdcc1e7966f24162ac8d"
     },
     {
       "path": "catalog/helics-document_index.json",

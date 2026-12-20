@@ -105,10 +105,100 @@
       "description": "重放与记录的时间线或结果不一致。"
     },
     {
+      "code": "case_io",
+      "stage": "case",
+      "recoverable": false,
+      "description": "案例校验或运行中的其他文件系统错误。"
+    },
+    {
+      "code": "case_export_invalid",
+      "stage": "export",
+      "recoverable": false,
+      "description": "已验证资产目录、assets.toml、时间/角色或文件布局非法。"
+    },
+    {
+      "code": "case_export_gate_missing",
+      "stage": "export",
+      "recoverable": false,
+      "description": "声明的门禁报告缺失。"
+    },
+    {
+      "code": "case_export_gate_failed",
+      "stage": "export",
+      "recoverable": false,
+      "description": "门禁报告 passed=false。"
+    },
+    {
+      "code": "case_export_gate_mismatch",
+      "stage": "export",
+      "recoverable": false,
+      "description": "门禁身份、案例身份、输入覆盖、大小或哈希不匹配。"
+    },
+    {
+      "code": "case_export_external_redirect",
+      "stage": "export",
+      "recoverable": false,
+      "description": "DSS Redirect 指向资产根之外或非资产文件。"
+    },
+    {
+      "code": "case_export_not_publishable",
+      "stage": "export",
+      "recoverable": false,
+      "description": "资产 publication 不是 public，不能导出为发布案例。"
+    },
+    {
+      "code": "case_published_invalid",
+      "stage": "published",
+      "recoverable": false,
+      "description": "发布根、catalog 或案例 inventory 不一致。"
+    },
+    {
       "code": "qsts_boundary_invalid",
       "stage": "qsts",
       "recoverable": true,
       "description": "PCC 边界报文逐相、有限值或单位非法。"
+    },
+    {
+      "code": "qsts_boundary_unsupported",
+      "stage": "qsts",
+      "recoverable": false,
+      "description": "公开 PSA API 无法表达的边界形式。"
+    },
+    {
+      "code": "qsts_tables_invalid",
+      "stage": "qsts",
+      "recoverable": false,
+      "description": "QSTS 输入表缺少必需列或行。"
+    },
+    {
+      "code": "qsts_source_invalid",
+      "stage": "asset",
+      "recoverable": false,
+      "description": "只读来源树、bundle 清单或派生入口不符合合同。"
+    },
+    {
+      "code": "qsts_scenario_invalid",
+      "stage": "asset",
+      "recoverable": false,
+      "description": "场景配置或生成参数非法。"
+    },
+    {
+      "code": "qsts_asset_invalid",
+      "stage": "asset",
+      "recoverable": false,
+      "description": "资产文件、manifest 或 Parquet 内容非法。"
+    },
+    {
+      "code": "qsts_io",
+      "stage": "qsts",
+      "recoverable": false,
+      "description": "资产或结果读写 IO 失败。"
+    },
+    {
+      "code": "qsts_power_flow_failed",
+      "stage": "qsts",
+      "recoverable": true,
+      "description": "QSTS 快照潮流求解失败，底层 PSA 错误原样保留。"
     },
     {
       "code": "qsts_coupling_nonconverged",
@@ -139,6 +229,78 @@
       "stage": "run",
       "recoverable": true,
       "description": "broker 主动或意外失联。"
+    },
+    {
+      "code": "qsts_runner_cancelled",
+      "stage": "run",
+      "recoverable": true,
+      "description": "QSTS 运行被取消令牌或信号取消。"
+    },
+    {
+      "code": "qsts_runner_timeout",
+      "stage": "run",
+      "recoverable": true,
+      "description": "QSTS 运行超过运行期限。"
+    },
+    {
+      "code": "qsts_runner_invalid_timeout",
+      "stage": "run",
+      "recoverable": false,
+      "description": "QSTS 运行期限不是可表示的正有限秒数。"
+    },
+    {
+      "code": "qsts_runner_output_exists",
+      "stage": "run",
+      "recoverable": false,
+      "description": "QSTS 输出目录已包含 manifest.json。"
+    },
+    {
+      "code": "qsts_runner_broker_start",
+      "stage": "run",
+      "recoverable": true,
+      "description": "托管 broker 启动失败。"
+    },
+    {
+      "code": "qsts_runner_native_unavailable",
+      "stage": "run",
+      "recoverable": false,
+      "description": "当前构建未启用 native-helics，不能执行原生 QSTS 命令。"
+    },
+    {
+      "code": "qsts_runner_report_missing",
+      "stage": "run",
+      "recoverable": false,
+      "description": "协调器角色报告缺少 RoleReport。"
+    },
+    {
+      "code": "qsts_runner_report_incomplete",
+      "stage": "run",
+      "recoverable": false,
+      "description": "协调器接受 tick 数不等于期望 tick 数。"
+    },
+    {
+      "code": "qsts_runner_compare_failed",
+      "stage": "run",
+      "recoverable": true,
+      "description": "分区结果与 monolithic 参考比较超出容差。"
+    },
+    {
+      "code": "qsts_runner_replay_identity",
+      "stage": "replay",
+      "recoverable": false,
+      "description": "记录器报文主题、身份或 tick 与清单不一致。"
+    },
+    {
+      "code": "qsts_runner_replay_missing",
+      "stage": "replay",
+      "recoverable": false,
+      "description": "记录器时间线缺少某 tick 的 Accept、功率或 E_raw 报文。"
+    },
+    {
+      "code": "qsts_runner_replay_invalid",
+      "stage": "replay",
+      "recoverable": false,
+      "description": "记录器 NDJSON 行无法解析为受支持的记录。"
     },
     {
       "code": "app_contract_io",

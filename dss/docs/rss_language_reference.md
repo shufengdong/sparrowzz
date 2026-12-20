@@ -396,6 +396,12 @@ filter(all(), col(enabled), input)
 | `pivot` | 长表转宽表 |
 | `unpivot` | 宽表转长表 |
 | `import_df_url` | 从 URL 读取 DataFrame |
+| `import_df` | 从本地文件读取一张 DataFrame |
+| `collect_frames` | 按实参顺序返回多张表，保留各自 schema |
+
+`aoe-strategy` 还注册 `aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot`；其 arity 与结果数
+固定，完整合同见[原生工作流参考](native_workflow_reference.md)。不能把这些整表入口当成
+可在 `select` 内逐行执行的列表达式；多结果绑定必须覆盖实际返回的全部表。
 
 推荐显式写 `concat` 模式和所有输入表：
 

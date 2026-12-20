@@ -488,6 +488,20 @@ LoadShape 绑定，并请求逐母线逐相电压；测试将 36 行复电压与
 
 ## 10. 使用 tensoreval 运行和转换
 
+先区分完整声明模型与已有研究命令的脚本。只有模型、无 Solve 时显式请求 Snapshot：
+
+```bash
+tensoreval --dss-to-rss --study snapshot --check path/to/model.dss
+tensoreval --dss-to-rss --study snapshot --mode bundle \
+  --output /tmp/model.rssbundle path/to/model.dss
+```
+
+该路由先试静态投影，需要执行语义时通过严格单步执行计划保留控制、曲线和量测。
+缺失 Circuit、外部数据或此前会话上下文仍会失败。已有研究命令优先按源分类，
+`--study snapshot` 不能把年度命令流变成单次快照；`--study execution` 本身不补 Solve。
+研究、求解算法和交付格式分别由 `--study`、`--solver`、`--mode` 指定，完整规则见
+[研究类型选择](dss_to_rss.md#study-selection)。
+
 已有完整 OpenDSS 执行主文件时，可以先用严格转换器生成 RSS：
 
 ```bash

@@ -76,6 +76,12 @@ Data 资源整体提供。
 同名 alias 不建立 schema 等价关系。状态估计和故障定位的 `measurement`、短路/QSTS、恢复
 重构和网络动态的 `fault` 都必须按所选 facade 的 `schemaRef` 分别处理。
 
+`dss_snapshot_execution` 与 `dss_execution` 共用上述 40 表输入 schema；前者改变的是无 Solve
+模型的导入方式，不把 epoch 数据改成静态网络参数，也不创建新的 Snapshot 专用设备列。
+`aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot` 的直接 RSS 输入输出另见
+[原生工作流参考](native_workflow_reference.md)。这些入口尚未发布受管 schema，不能把其
+动态命令列、JSON 证据列或零列空表当作本目录已有的固定 QSTS/动态结果合同。
+
 ## 1. 完整网络的 20 张表
 
 完整网络参数必须按下列顺序传入。`import_dss` 和 `import_bmopf` 也按此顺序返回。
