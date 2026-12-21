@@ -78,6 +78,11 @@ PSA 既有交付标签仍为 1s；原生 Snapshot 自动 Monitor 样本为 0，�
 `SampleAll`，不声明自动采样或时间戳等价，也不新增动态模型或扩大动态监测合同。
 证据追加到同一[剩余入口机器证据](remaining_ordered_parity_2026-12-09.json)。
 
+同日维护将端子观测的内部身份字段命名并共用量测转换，保持求解和公开表合同不变。
+维护后的全库／导入测试、catalog 校验、完整模型 `1e-3` 对标与四种运行方式，
+另记在同一证据的 `post_publication_maintenance`；全目录 248 包运行的冻结构建与源码
+快照以原发布记录为准。
+
 2026-12-20 继续新增原样 `Examples/Manual/Example2.DSS`，显式 `--study execution` 请求一次 Snapshot，保留
 全局 `LoadModel=Admittance` 与全部 6 个永久初始故障；计数变为 **247 / 54 / 547**。
 全局导纳使用既有恒阻抗负荷方程，未增加设备模型。全部 42 节点、线路/变压器/源端口、

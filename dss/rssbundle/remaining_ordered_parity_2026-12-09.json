@@ -1507,6 +1507,189 @@
       "runtime_path": "/nonexistent",
       "published_records_sha256": "71f44843ba9847550b1928c9980b1006f5cc011253acd31345e9406d73345127",
       "published_runtime_verifier": "from pathlib import Path\nimport concurrent.futures,subprocess,os,json,time,re,hashlib,traceback\nR=Path('/home/dongshufeng/.codex/worktrees/a3aa/eig-rs'); W=Path(__file__).resolve().parent; B=W/'published-runtime-verified';B.mkdir(exist_ok=True)\nCLI=W/'tensoreval-final'; ROOT=R/'sparrowzz/dss/rssbundle'\nENV=os.environ.copy();ENV['PATH']='/nonexistent'\ndef one(pair):\n idx,p=pair; rel=str(p.parent.relative_to(ROOT)); m=json.loads(p.read_text()); d=B/f'{idx:03d}';d.mkdir(exist_ok=True);out=d/'results'\n rec={'index':idx,'bundle':rel,'kind':m['study']['kind'],'expected':m['study']['results'],'passed':False};start=time.monotonic()\n try:\n  with (d/'run.log').open('w') as log:\n   proc=subprocess.run([str(CLI),'--df','--output-format','parquet','--result-dir',str(out),str(p.parent)],env=ENV,stdout=log,stderr=subprocess.STDOUT,timeout=600)\n  rec['exit_code']=proc.returncode; text=(d/'run.log').read_text(errors='replace')\n  if proc.returncode:raise RuntimeError('执行失败: '+text[-2500:])\n  shapes={n:{'rows':int(a.replace('_','').replace(',','')),'columns':int(b.replace('_',''))} for n,a,b in re.findall(r'result ([^:\\n]+):\\s*shape: \\(([\\d_,]+), ([\\d_]+)\\)',text)}\n  assert set(shapes)==set(rec['expected']),(list(shapes),rec['expected'])\n  assert {f.stem for f in out.glob('*.parquet')}==set(rec['expected'])\n  for name,shape in shapes.items():\n   f=out/(name+'.parquet');size=f.stat().st_size\n   with f.open('rb') as h:\n    assert h.read(4)==b'PAR1';h.seek(-4,2);assert h.read(4)==b'PAR1'\n   shape['bytes']=size\n  primary=next((name for name in ['voltage','bus_phase','bus_voltage','fault','s0_bus_phase'] if name in shapes),None)\n  assert primary and shapes[primary]['rows']>0,(primary,shapes)\n  rec['outputs']=shapes\n  if 'island_status' in shapes:\n   audit=subprocess.run([str(CLI),'--audit-dss-results',str(out)],env=ENV,text=True,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=120)\n   (d/'audit.log').write_text(audit.stdout);rec['audit_exit_code']=audit.returncode\n   if audit.returncode:raise RuntimeError('结果审计失败: '+audit.stdout[-2500:])\n   rec['audit']=json.loads(audit.stdout)\n  rec['passed']=True\n except Exception as ex:\n  rec['error']=str(ex)\n rec['elapsed_s']=round(time.monotonic()-start,3);(d/'record.json').write_text(json.dumps(rec,ensure_ascii=False,indent=2)+'\\n');return rec\nstart=time.monotonic();records=[];items=list(enumerate(sorted(ROOT.rglob('manifest.json')),1))\nassert len(items)==248\nprint('开始执行248个已发布bundle；CLI子进程PATH为空；并发2',flush=True)\nwith concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:\n for rec in pool.map(one,items):\n  records.append(rec);print(f\"[{len(records)}/248] {'PASS' if rec['passed'] else 'FAIL'} {rec['bundle']} ({rec['elapsed_s']}s)\",flush=True)\n  if not rec['passed']:print(rec.get('error',''),flush=True)\n  summary={'count':len(records),'passed':sum(x['passed'] for x in records),'failed':sum(not x['passed'] for x in records),'elapsed_s':round(time.monotonic()-start,3),'binary_sha256':hashlib.sha256(CLI.read_bytes()).hexdigest(),'records':records}\n  (W/'published-runtime-verified-summary.json').write_text(json.dumps(summary,ensure_ascii=False,indent=2)+'\\n')\nprint('完成',summary['passed'],'通过',summary['failed'],'失败',summary['elapsed_s'],'秒',flush=True)\nraise SystemExit(bool(summary['failed']))\n"
+    },
+    "post_publication_maintenance": {
+      "publication_parent_commit": "d2a2b62e66ee41a90d4a3b8611a5d18126cf9aff",
+      "publication_child_commit": "99c901e5a68c74212325b9febd7a57ea453e0e2b",
+      "scope": "将稀疏端子观测的匿名元组改为私有命名结构、合并相同量测转换，补齐中文注释、时钟含义与长期文档链接；不改变求解公式、公开ABI、原始DSS或发布包资产。",
+      "evidence_policy": "上方cases/build/runtime与validation保留原发布验收快照；本节独立记录维护后验证，不把原54f601d1冻结构建或248包执行记录改写成新二进制的证据。",
+      "build": {
+        "sha256": "8fabc2839cbf18b30501b88705b2b6114184166822cf0980e7bc68998fdac8d9",
+        "source_revision": "d2a2b62e66ee41a90d4a3b8611a5d18126cf9aff",
+        "source_inputs": {
+          "psa/src/dsa/output/electrical_values.rs": "d2e12c84fb425e47625179954db2124e270e447f8a6f335f1055685f5d9197f7",
+          "psa/src/dsa/parse/dss_import/execution/model.rs": "ef5c80b8baa187c22c5ba80ff823fe33d2147c7e6de6c5a22a8344fc2094ded3",
+          "psa/src/dsa/pf/metering/electrical_view.rs": "8dc489ad0810f36e2bc70f5b9f886e625819cbaee34a89401e50f84603601283"
+        },
+        "command": [
+          "cargo",
+          "build",
+          "-p",
+          "mems",
+          "--release",
+          "--locked",
+          "--offline",
+          "--no-default-features",
+          "--features",
+          "tensoreval-cli,with_tsa,with_dsa,aoe-strategy,suitesparse-static",
+          "--bin",
+          "tensoreval",
+          "--target-dir",
+          "/home/dongshufeng/IdeaProjects/eig-rs/target",
+          "--config",
+          "profile.release.package.mems.opt-level=0",
+          "--config",
+          "profile.release.package.mems.codegen-units=64"
+        ]
+      },
+      "tests": {
+        "psa_library": 2921,
+        "dss_import": 574,
+        "catalog": 101,
+        "projected_bundles": 248,
+        "projection_disabled": 0
+      },
+      "native_parity": {
+        "passed": true,
+        "threshold": 0.001,
+        "steps": 1,
+        "row_counts": {
+          "voltage": 36,
+          "branch": 33,
+          "sources": 3,
+          "windings": 18,
+          "loads": 9,
+          "summary": 1,
+          "monitor": 41,
+          "faults": 1,
+          "regulators": 4,
+          "relays": 3,
+          "reclosers": 4,
+          "fuses": 2,
+          "capacitors": 0,
+          "conductor": 0
+        },
+        "counts": {
+          "node_V": 36,
+          "line_V": 48,
+          "line_I": 48,
+          "line_PQ": 48,
+          "transformer_V": 18,
+          "transformer_I": 18,
+          "transformer_PQ": 18,
+          "ground_I": 10,
+          "ground_V": 10,
+          "ground_PQ": 10,
+          "source_V": 3,
+          "source_I": 3,
+          "source_PQ": 3,
+          "source_ground_I": 3,
+          "source_ground_V": 3,
+          "source_ground_PQ": 3,
+          "fixed_cap_I": 9,
+          "fixed_cap_PQ": 9,
+          "winding_V": 18,
+          "winding_I": 18,
+          "tap": 18,
+          "device_PQ": 9,
+          "loss_PQ": 1,
+          "monitor_V": 19,
+          "monitor_I": 19,
+          "motor_variable": 22,
+          "motor_sample": 22,
+          "regulator_tap": 4,
+          "protection_state": 9,
+          "inactive_fault_status": 1
+        },
+        "max_normalized_errors": {
+          "node_V": 1.2747841792966523e-09,
+          "line_V": 1.2747841792966523e-09,
+          "line_I": 1.4338145471675487e-08,
+          "line_PQ": 1.3923570463594373e-08,
+          "transformer_V": 1.1749153772095629e-09,
+          "transformer_I": 1.4338721741570613e-08,
+          "transformer_PQ": 1.3784478858997603e-08,
+          "ground_I": 1.2419528928739334e-06,
+          "ground_V": 0,
+          "ground_PQ": 0,
+          "source_V": 3.374132912831866e-10,
+          "source_I": 1.02645659378189e-08,
+          "source_PQ": 1.0478321899507882e-08,
+          "source_ground_I": 1.02645659378189e-08,
+          "source_ground_V": 0,
+          "source_ground_PQ": 0,
+          "fixed_cap_I": 1.1749021777008537e-09,
+          "fixed_cap_PQ": 1.7591033164803036e-09,
+          "winding_V": 1.1749153772095629e-09,
+          "winding_I": 2.175681590632744e-06,
+          "tap": 0,
+          "device_PQ": 1.1528424451800873e-08,
+          "loss_PQ": 2.0333908114822677e-08,
+          "monitor_V": 1.1892125793308487e-07,
+          "monitor_I": 9.259792356876749e-08,
+          "motor_variable": 2.6882782277879124e-08,
+          "motor_sample": 5.714536824083612e-08,
+          "regulator_tap": 0
+        },
+        "failure_count": 0,
+        "failure_samples": [],
+        "snapshot_sampling_scope": {
+          "native_automatic_monitor_samples": 0,
+          "supplementary_native_sample_all": true,
+          "psa_time_label_s": 1,
+          "physical_time_s": 0,
+          "native_time_s": 0,
+          "native_automatic_sampling_or_timestamp_parity_claimed": false
+        }
+      },
+      "runtime": {
+        "binary_sha256": "8fabc2839cbf18b30501b88705b2b6114184166822cf0980e7bc68998fdac8d9",
+        "runtime_dependencies": [
+          "tensoreval"
+        ],
+        "runtime_path": "/nonexistent",
+        "frozen_input_count": 40,
+        "bundle_files_equal_publication": true,
+        "outputs_equal_publication": true,
+        "outputs_sha256": {
+          "original/voltage.parquet": "1d74c6327e4dc38e8614500f96f09101233c778fcb8b03b29a1ecde9ce437831",
+          "managed/result_voltage.parquet": "1d74c6327e4dc38e8614500f96f09101233c778fcb8b03b29a1ecde9ce437831",
+          "relocated/voltage.parquet": "1d74c6327e4dc38e8614500f96f09101233c778fcb8b03b29a1ecde9ce437831",
+          "offline-managed/result_voltage.parquet": "1d74c6327e4dc38e8614500f96f09101233c778fcb8b03b29a1ecde9ce437831"
+        },
+        "executions": [
+          {
+            "label": "project",
+            "exit_code": 0,
+            "elapsed_s": 0.05960914818570018,
+            "log_sha256": "a7742b7b0448a5aa0bab18d388dbbab342afd2a33f960f9824a9ae58c3b56c8f"
+          },
+          {
+            "label": "original",
+            "exit_code": 0,
+            "elapsed_s": 0.04721221886575222,
+            "log_sha256": "d10dc36acf0d8a78d36032e2f0d809345c9989df39951ceda205476ba624dc79"
+          },
+          {
+            "label": "managed",
+            "exit_code": 0,
+            "elapsed_s": 0.04815316689200699,
+            "log_sha256": "9e266d1c2267f79b83caa804c6a3398a9142c55498b4da95468949ec8eedc32d"
+          },
+          {
+            "label": "relocated",
+            "exit_code": 0,
+            "elapsed_s": 0.04122585477307439,
+            "log_sha256": "d10dc36acf0d8a78d36032e2f0d809345c9989df39951ceda205476ba624dc79"
+          },
+          {
+            "label": "offline-managed",
+            "exit_code": 0,
+            "elapsed_s": 0.014697516104206443,
+            "log_sha256": "9e266d1c2267f79b83caa804c6a3398a9142c55498b4da95468949ec8eedc32d"
+          }
+        ]
+      }
     }
   }
 }

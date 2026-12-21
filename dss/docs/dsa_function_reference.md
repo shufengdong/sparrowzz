@@ -342,12 +342,19 @@ voltage = ds_dss_execution_plan("run.dss", all_para);
 
 普通 Snapshot/QSTS 中，`Monitor mode=3` 可监测既有三相 `IndMach012` 的 terminal 1，输出
 22 个原生名称通道；通道通过 `channel/value/validity/origin` 长表交付，不改变表结构。
-电气状态取自已接受的端子量，普通稳态尚未动态初始化的机械/暂态量保持其初始含义；
-`Frequency` 与已解 `Slip` 含义不同，不将两者强制互相换算。未定义派生量标记
-`NaN/unmodeled`；这项能力不改变 Dynamic 的 `motor_state` 和 Monitor 准入范围。
+电气状态取自已接受的端子量，三种潮流算法共用下列通道含义：
+
+| 通道 | 普通 Snapshot/QSTS 的含义 |
+|---|---|
+| `Frequency` | 输入 Slip 设置的初始机械速度对应频率，不随已解 Slip 强制重算 |
+| `Slip` | 当前工作点的固定滑差或从已接受端子量观测的可变滑差 |
+| `Theta (deg)`、`E1`、`Pshaft`、`dSpeed (deg/sec)`、`dTheta (deg)` | 尚未动态初始化的机械／暂态量，保持原生初始零值 |
+| 转子电流、损耗、轴功率、功率因数、效率 | 从同一已接受工作点派生；未定义值标记 `NaN/unmodeled` |
+
+这项能力不改变 Dynamic 的 `motor_state` 和 Monitor 准入范围。
 Snapshot 的补充数值参考来自原生显式 `SampleAll`，不代表自动样本数或时间戳等价。
 原生 Snapshot 物理时钟不随时间步长推进；故障、保护和续算检查点使用物理时刻，
-既有结果行的交付标签独立保留，不能用标签提前触发定时事件。
+既有结果行的交付标签独立保留，不能用标签提前触发定时事件；连续 Solve 或失败后恢复时，交付区间同样不计入物理时间的推进或回滚。
 
 初始 `Open/Close` 后可继续声明无关对象和求解设置，只有实际 `Solve` 形成运行屏障。
 目标必须先声明；动作后再改写同一目标的布局、Like等非 enabled 定义仍返回

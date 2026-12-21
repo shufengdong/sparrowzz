@@ -397,7 +397,10 @@ CIM IEEE13 两阶段及北美低压网 Master／SecPar 均固定完整 Newton
 低压网每例覆盖1170个节点及420个变压器物理相端口。证据见
 [CIM 发布记录](rssbundle/cim_ieee13_publication_evidence.md)和
 [北美低压网发布记录](rssbundle/lv_north_american_publication_evidence.md)。
-当前全目录运行时投影审计为 248 启用、0 禁用；2026-12-20 Manual 原样 2400 步 Duty 完成全轨迹对标与 40 表隔离离线重放，发布数增为 247，另含 Manual 全局导纳的完整电气快照及补充量测验收。
+当前 248 个发布入口均启用运行时投影，实际执行复验为 248 通过、0 失败；
+完整范围和冻结构建见[发布清单](rssbundle/README.md)。
+2026-12-20 的两项 Manual 历史发布包含原样 2400 步 Duty，以及全局导纳 Snapshot 的
+完整电气量和补充监测验收；这些记录保留各自范围，不改写为新增研究模式的支持声明。
 此前十五个 GFM 案例的独立历史证据继续见
 [`gfm_fifteen_final_audit_completion.md`](rssbundle/gfm_fifteen_final_audit_completion.md)。
 
