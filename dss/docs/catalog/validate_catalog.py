@@ -2043,6 +2043,15 @@ def managed_call_matches(script, left, profile, inputs, solver):
     direct = f"{left} = {target}({', '.join(aliases)});"
     if direct in script:
         return True
+    if target == "ds_network_dynamics":
+        # 由已验证的结果绑定推导选择，不能漏掉Monitor或静默重排结果。
+        sources = re.findall(r"\bresult_([A-Za-z0-9_]+)\b", left)
+        if not sources or any(source not in profile["bundleResultMap"] for source in sources):
+            return False
+        selector = json.dumps(",".join(sources))
+        arguments = ", ".join("selected_para" if name == "para" else name for name in aliases)
+        call = f"{left} = {target}({arguments});"
+        return f"selected_para = with_columns(alias({selector}, result), para);\n{call}" in script
     sequence = target == "ds_study_sequence"
     matrix_route = sequence or target == "ds_execution_plan"
     if not matrix_route and target not in {"ds_pf", "ds_newton_raphson_pf"}:

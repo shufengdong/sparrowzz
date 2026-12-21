@@ -460,14 +460,26 @@ linked 结果选择器使用 `<index>.<result>`，例如
 `storage.port_model`。当前投影器会生成这两列；旧注入表可以省略，分别使用解析器默认值
 `snapshot_or_qsts` 和 `PQ`。
 
-`frames.current_source` 与 `sequence_inputs.current_source` 另发布可省略、可为 null 的
-String 列 `model`，缺列或 null 默认 `independent`；非 null 值严格接受 `independent` 和
-`voltage_controlled`，区分大小写且不去除首尾空白。执行计划及谐波快照通过 `base_schema`
-继承公共模型列，有序研究序列的封闭列集显式保留它；`i_angle` 的单位均为 rad。
-`voltage_controlled` 只覆盖一相或
-三相稳态受控电流，不提供孤岛相角参考；逐相电流、零电压和端口约束见
+`frames.current_source` 与 `sequence_inputs.current_source` 发布可省略、可为 null 的
+String 列 `model` 和 `rms_dynamics`。`model` 缺列或 null 默认 `independent`；非 null 值
+严格接受 `independent` 和 `voltage_controlled`，区分大小写且不去除首尾空白。
+`rms_dynamics` 缺列或 null 保持旧独立源/稳态行为；非 null 值为严格 JSON，仅允许与
+`voltage_controlled` 绑定，字段、单位、有限性和归一化约束见
 [电源输入合同](../dataframe_schema_reference.md#voltage_source-与-current_source)。
-动态和谐波研究仍须拒绝未实现的受控源模型，不能因该列已公开而退化为独立相量源。
+执行计划及谐波快照通过 `base_schema` 继承两列；有序研究序列的封闭列集显式保留两列，
+精确兼容旧表缺列，不放宽其他 schema；`i_angle` 的单位均为 rad。
+
+有界 RMS 动态采用真实一相端口或三相正序方向；HWPLL/HWPLL3 原始完整轨迹已通过固定 `1e-3` 门禁并发布。
+30 张输入表和 16 张结果表在原位、搬移、受管及隐藏 DSS 的离线运行中逐字节一致。
+HW 波形、保护断开、失电、孤岛、独立电流源混用、短路及谐波组合继续显式拒绝。
+`network_dynamic_v12_device_state` 仅在存在真实端口观测时可追加 `phase`、`vccs_states`、
+`v_re/v_im/i_re/i_im` 可选 List 列，基础列和封闭列策略不变；电流流入元件为正。
+VCCS 六状态依原生公开号输出，mode 3 的第五、第六通道唯一化为 `NA[5]`、`NA[6]`；
+Fault 的真实端口仅用于 terminal 1 mode 0，不复用 VCCS 状态。
+
+HELICS 输入注册表同步声明可选 `rms_dynamics`，QSTS 应用保留参数不代表开放动态执行。
+生成目录与哈希须使用启用 `native-helics,qsts-mumps` 的生成器统一更新；
+注册表变更本身不证明生成目录已刷新，也不构成原生轨迹对标证据。
 
 ## DataFrame 整表辅助能力
 

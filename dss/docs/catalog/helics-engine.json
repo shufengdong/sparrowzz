@@ -140,12 +140,18 @@
               "name": "model",
               "dtype": "string",
               "nullable": true,
-              "description": "可选电流源模型，缺列或 null 为 independent；严格接受 independent 或 voltage_controlled，后者只覆盖一相或三相稳态电压控制电流，不提供孤岛相角参考"
+              "description": "可选电流源模型，缺列或 null 为 independent；严格接受 independent 或 voltage_controlled，后者覆盖一相或三相电压控制电流，动态须显式提供 rms_dynamics，不提供孤岛相角参考"
+            },
+            {
+              "name": "rms_dynamics",
+              "dtype": "string",
+              "nullable": true,
+              "description": "可选 VoltageControlledRmsDynamics 严格 JSON；缺列或 null 不改变旧独立源/稳态行为，仅允许 voltage_controlled。必填 rated_current_a、base_voltage_v、sample_frequency_hz、max_current_pu、voltage_tau_s、current_tau_s、denominator、numerator；有限正基值/频率/时间常数，限流可为 0，非空等长有限系数且 denominator[0]=1；None 不序列化"
             }
           ],
           "allow_additional_columns": true,
           "mutation": "editable",
-          "description": "网络电流源表；旧微电网 ISource 使用 independent。voltage_controlled 的 i_magnitude 为每相安培值，电流方向跟随实际相电压，bus2、terminal_map2、spectrum 必须为空；零幅值始终注入 0，非零幅值遇到零电压时拒绝；动态和谐波模型未开放。模型覆盖仍须保留冻结模板的完整列集。"
+          "description": "网络电流源表；旧微电网 ISource 使用 independent。voltage_controlled 的 i_magnitude 为每相安培值，电流方向跟随实际相电压，bus2、terminal_map2、spectrum 必须为空；零幅值始终注入 0，非零幅值遇到零电压时拒绝；显式 rms_dynamics 保留有界 RMS 动态参数；HW 波形、保护断开/失电/孤岛/独立电流源混用、短路和谐波仍拒绝。模型覆盖仍须保留冻结模板的完整列集，HELICS QSTS 应用合同不因参数保留而开放动态执行。"
         },
         {
           "schema_id": "psa-helics.input.network_line/1",

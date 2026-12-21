@@ -188,13 +188,33 @@ terminal_map_from, terminal_map_to`。可选 `open` 给出开断状态，`i_max`
 `current_source.frequency_hz` 默认网络基频，`scan_type` 和 `spectrum` 用于谐波行为。
 
 `current_source.model` 是可选 String 列，严格接受 `independent` 和 `voltage_controlled`；
-缺列或为 null 时保留原有的 `independent` 独立相量源行为。`voltage_controlled` 只表示
-稳态电压控制电流源：端口必须为一相或三相，`i_magnitude` 已换算为每相安培值，
-`i_angle` 必须全为 0，`bus2`、`terminal_map2` 和 `spectrum` 必须为空。对于每相电压
-$V\ne 0$，网络注入为 $I=i_{\mathrm{magnitude}}V/|V|$；零幅值在任意电压下均注入 0，
-非零幅值遇到零电压时拒绝。该模型不提供孤岛相角参考，动态和谐波行为仍未开放。
-执行计划与谐波快照输入继承公共列合同，有序研究序列的独立列集也保留 `model`；
-保留模型列不表示对应研究支持受控源的动态或谐波计算。
+缺列或为 null 时保留原有的 `independent` 独立相量源行为。`voltage_controlled` 的
+稳态端口必须为一相或三相，`i_magnitude` 已换算为每相安培值，`i_angle` 必须全为 0，
+`bus2`、`terminal_map2` 和 `spectrum` 必须为空。对于每相电压 $V\ne 0$，
+网络注入为 $I=i_{\mathrm{magnitude}}V/|V|$；零幅值在任意电压下均注入 0，
+非零幅值遇到零电压时拒绝。该模型不提供孤岛相角参考。
+
+`current_source.rms_dynamics` 是可选、可为 null 的 String 列，仅允许与
+`model="voltage_controlled"` 绑定；缺列或 null 不改变旧独立源及稳态行为。
+非 null 值为 `VoltageControlledRmsDynamics` 的严格 JSON，必须包含以下字段且禁止未知字段：
+
+| JSON 字段 | 单位与约束 |
+|---|---|
+| `rated_current_a` | A；有限且严格为正 |
+| `base_voltage_v` | V；有限且严格为正 |
+| `sample_frequency_hz` | Hz；有限且严格为正 |
+| `max_current_pu` | 标幺；有限且非负，与 `rated_current_a` 的乘积也须有限 |
+| `voltage_tau_s`, `current_tau_s` | s；有限且严格为正 |
+| `denominator`, `numerator` | 有限数值数组，非空且等长；`denominator` 首项严格等于 1，不自动归一化 |
+
+Rust `CurrentSource.rms_dynamics` 为 `Option<VoltageControlledRmsDynamics>`，
+`None` 不序列化。有界 RMS 动态使用真实相端口：一相方向跟随本相电压，三相按正序电压方向
+生成平衡注入；六状态按原生顺序推进。HWPLL/HWPLL3 原始完整轨迹已通过固定 `1e-3` 门禁并发布；
+30 张输入表和 16 张结果表在原位、搬移、受管及隐藏 DSS 的离线运行中逐字节一致。
+HW 波形、保护断开、失电、孤岛、独立电流源混用、短路和谐波组合仍显式拒绝。
+执行计划与谐波快照通过公共 schema 继承两列；有序研究序列在封闭列集中显式保留
+`model` 和 `rms_dynamics`，同时兼容旧表缺少这两列，不放宽其他列约束。
+保留参数不表示对应研究已开放动态或谐波执行。
 
 ### `ibr`
 
@@ -719,7 +739,15 @@ V12 固定返回以下 15 种可选结果。逐采样电气表均以 `time_s,seq
 | `generator_state` | `time_s,sequence,generator,bus,phase,enabled,energized,voltage_re,voltage_im,current_re,current_im,current_mag,current_angle_deg,p_w,q_var,e1_mag_v,rotor_angle_deg,relative_speed_rad_s,speed_pu,shaft_power_w,electrical_power_w` |
 | `device_protection_connection` | `time_s,sequence,class,name,terminal,conductor,phase,owner_type,owner,owner_connected,effective_conductor_connected,aggregate_device_connected` |
 
-V13 保持上述 15 项名称、顺序和 schema 不变，并把 `monitor` 作为第 16 项增量结果。
+`device_state` 保留以上基础列；仅存在真实端口观测时追加可选 List 列
+`phase:list<str>`、`vccs_states:list<f64>` 和 `v_re/v_im/i_re/i_im:list<f64>`。
+各电气数组与 `phase` 对齐，电流采用流入元件的被动符号；没有该类观测的设备行可为 null。
+`class="VCCS"` 的 `vccs_states` 含原生六状态 `Vrms,Ipwr,Hout,Irms,NA,NA`；
+`class="Fault"` 的真实端口行不提供 VCCS 状态。VCCS 动态 Monitor 接纳 terminal 1 的
+mode 0/1/3，Fault 仅接纳 terminal 1 的 mode 0。VCCS mode 3 按原生公开号一到六输出，
+第五、第六个原生同名 `NA` 通道在长表中唯一化为 `NA[5]`、`NA[6]`，不删除或合并。
+
+V13 保持上述 15 项基础名称和顺序，并把 `monitor` 作为第 16 项增量结果。
 `monitor` 使用机器目录中的 `result_frames.qsts_monitor`：稳定键为
 `monitor,time,phase,channel`，包含 mode、element、terminal、复数电压/电流、P/Q、视在功率
 和损耗字段。原生 bundle 的 `manifest.study.results` 可声明完整 16 项；managed projection

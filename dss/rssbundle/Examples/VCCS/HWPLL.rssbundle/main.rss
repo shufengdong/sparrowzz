@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=dynamic
+// dss2rss.source-entry=dss/Examples/VCCS/HWPLL.dss
+// dss2rss.source-tree-sha256=479d1517faa68e676c90ccb0aa6a4a49872334e08844ba33e8160d180b86fe7b
+// dss2rss.psa-contract-version=0.1.0
+[bus_voltage, branch_current, source_flow, pvsystem_state, storage_state, motor_state, event, solver_trace, fault_state, protection_state, frt_state, control_state, device_state, generator_state, device_protection_connection, monitor] = ds_dss_dynamic_plan("dss/Examples/VCCS/HWPLL.dss", "__TENSOREVAL_RSS_BUNDLE_SOURCE_ROOT__", "bus_voltage,branch_current,source_flow,pvsystem_state,storage_state,motor_state,event,solver_trace,fault_state,protection_state,frt_state,control_state,device_state,generator_state,device_protection_connection,monitor");

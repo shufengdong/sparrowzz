@@ -407,7 +407,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
             self.read("study_facades.json"),
             self.read("dataframes.json"),
         )
-        self.assertEqual(count, 251)
+        self.assertEqual(count, 253)
 
     def sequence_manifest_and_profile(self):
         manifest_path = (
@@ -1178,6 +1178,19 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
 
 
 class UnifiedExecutionCatalogTests(unittest.TestCase):
+    def test_dynamic_managed_result_selection_matches_declared_bindings(self):
+        profile = {"targetFunction": "ds_network_dynamics", "bundleResultMap": {"bus_voltage": "bus_voltage", "monitor": "monitor"}}
+        inputs = [{"alias": "para"}]
+        left = "[result_bus_voltage, result_monitor]"
+        call = left + " = ds_network_dynamics(selected_para);"
+        valid = 'selected_para = with_columns(alias("bus_voltage,monitor", result), para);\n' + call
+        self.assertTrue(self.validator.managed_call_matches(valid, left, profile, inputs, None))
+        for selection in ["bus_voltage", "monitor,bus_voltage", "bus_voltage,unknown"]:
+            with self.subTest(selection=selection):
+                script = f'selected_para = with_columns(alias("{selection}", result), para);\n' + call
+                self.assertFalse(self.validator.managed_call_matches(script, left, profile, inputs, None))
+        self.assertFalse(self.validator.managed_call_matches(call, left, profile, inputs, None))
+
     @classmethod
     def setUpClass(cls):
         cls.validator = load_validator()

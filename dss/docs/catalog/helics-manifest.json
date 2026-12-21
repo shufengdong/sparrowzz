@@ -17,8 +17,8 @@
     },
     {
       "path": "helics-input-reference.md",
-      "byte_size": 11491,
-      "sha256": "7cda8f970488c5525eaa9ee3727864e8eee7c14c30c26ad56bce3e287225ff72"
+      "byte_size": 11951,
+      "sha256": "0046f85ebd4d416f2b265a4c5685d6931c54172b31caac22ef872f3f1595c155"
     },
     {
       "path": "helics-result-reference.md",
@@ -42,18 +42,18 @@
     },
     {
       "path": "catalog/helics-engine.json",
-      "byte_size": 31068,
-      "sha256": "e4bb0102f067f929e620c63941ae910518057dc4e62a838750cc8979029c9c72"
+      "byte_size": 31826,
+      "sha256": "c4efdbadd01fd2a842c8ede01cef6d92959872535318cef3b603caeef9aa51a4"
     },
     {
       "path": "catalog/helics-studies.json",
-      "byte_size": 29850,
-      "sha256": "e945be8814e5e3efcac4bf704efa92aa333e43dbdd1ccced6397dc40e2580589"
+      "byte_size": 30608,
+      "sha256": "9e01ef6a2450b7ae5508417d2c3ed33eab81824b067a6a4786ed7d649f1eae62"
     },
     {
       "path": "catalog/helics-inputs.json",
-      "byte_size": 19199,
-      "sha256": "07eea14d69dc2f36485eff6969134940628bc14e6c7429feae92d86632ed7346"
+      "byte_size": 19957,
+      "sha256": "3669f8dad1796954cdda45bae6a519be5b4a0796ae0ecacfef132bf272a93338"
     },
     {
       "path": "catalog/helics-results.json",
@@ -67,8 +67,8 @@
     },
     {
       "path": "catalog/helics-document_index.json",
-      "byte_size": 9967,
-      "sha256": "6ca6b72391bf4d409ee1c42671b8de0a1d432147cb7d3a381f1156faa1e1af26"
+      "byte_size": 10142,
+      "sha256": "c263510a95118f1ab3df2b1bfc52fc3b4102a814aca197b0486d00fbcb1b344b"
     }
   ],
   "sections": [
@@ -140,7 +140,7 @@
       "title": "input <network>_current_source",
       "file": "helics-input-reference.md",
       "anchor": "input-network-current-source",
-      "summary": "网络电流源表；旧微电网 ISource 使用 independent。voltage_controlled 的 i_magnitude 为每相安培值，电流方向跟随实际相电压，bus2、terminal_map2、spectrum 必须为空；零幅值始终注入 0，非零幅值遇到零电压时拒绝；动态和谐波模型未开放。模型覆盖仍须保留冻结模板的完整列集。"
+      "summary": "网络电流源表；旧微电网 ISource 使用 independent。voltage_controlled 的 i_magnitude 为每相安培值，电流方向跟随实际相电压，bus2、terminal_map2、spectrum 必须为空；零幅值始终注入 0，非零幅值遇到零电压时拒绝；显式 rms_dynamics 保留有界 RMS 动态参数；HW 波形、保护断开/失电/孤岛/独立电流源混用、短路和谐波仍拒绝。模型覆盖仍须保留冻结模板的完整列集，HELICS QSTS 应用合同不因参数保留而开放动态执行。"
     },
     {
       "id": "input.network.line",

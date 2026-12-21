@@ -49,7 +49,8 @@
 | bus | `string` | - | 否 | 接入母线 |
 | i_magnitude | `list<f64>` | A | 否 | 逐相电流幅值 |
 | i_angle | `list<f64>` | rad | 否 | 逐相网络注入相角，单位为弧度；voltage_controlled 必须全为 0 |
-| model | `string` | - | 是 | 可选电流源模型，缺列或 null 为 independent；严格接受 independent 或 voltage_controlled，后者只覆盖一相或三相稳态电压控制电流，不提供孤岛相角参考 |
+| model | `string` | - | 是 | 可选电流源模型，缺列或 null 为 independent；严格接受 independent 或 voltage_controlled，后者覆盖一相或三相电压控制电流，动态须显式提供 rms_dynamics，不提供孤岛相角参考 |
+| rms_dynamics | `string` | - | 是 | 可选 VoltageControlledRmsDynamics 严格 JSON；缺列或 null 不改变旧独立源/稳态行为，仅允许 voltage_controlled。必填 rated_current_a、base_voltage_v、sample_frequency_hz、max_current_pu、voltage_tau_s、current_tau_s、denominator、numerator；有限正基值/频率/时间常数，限流可为 0，非空等长有限系数且 denominator[0]=1；None 不序列化 |
 
 [//]: # (input-network-line)
 ### 输入 <network>_line

@@ -24,6 +24,11 @@
 14. [原生 AOE 工作流与物理快照](native_workflow_reference.md)：本地表导入、多结果整理、
     `aoe_workflow`、23 参数 `ds_pf_batch` 和两参数 `ds_aoe_snapshot` 的直接 RSS 调用合同。
 
+VCCS 的公共输入新增可选 String `rms_dynamics`，用于显式选择有界 RMS 动态；
+旧输入缺列行为不变，字段与限制见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。
+真实动态端口及六状态有增量输出合同，HWPLL/HWPLL3 原始完整轨迹已通过固定 `1e-3` 门禁并发布。
+HELICS 输入注册表与生成目录、哈希已用 `native-helics,qsts-mumps` 生成器统一刷新并校验。
+
 只有模型、没有 Solve 的 DSS 入口先读[研究类型选择](dss_to_rss.md#study-selection)：
 `--study` 选择研究，`--solver` 选择算法，`--mode` 选择交付格式；已有研究命令优先按源分类。
 

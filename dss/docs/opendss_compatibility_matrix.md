@@ -15,7 +15,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Circuit` / 隐式 `Vsource.source` | `voltage_source`, `para` | 直接/有界 | 基频和受支持的源参数会转换；不可表示的源阻抗或属性报错 |
 | `Vsource` | `voltage_source` | 有界 | 电压、相角、连接和已建模的源阻抗语义；不能假定与 OpenDSS 所有短路容量模型等价 |
 | `Isource` | `current_source` | 有界 | 支持幅值、相角、频率、scan type 和 spectrum 的已声明子集 |
-| `VCCS` | `current_source.model=voltage_controlled` | 有界 | 一相或三相稳态电流幅值由 `PRated`、`VRated`、`Ppct` 换算，各相电流跟随实际端电压方向；动态滤波声明只校验保留，动态和谐波执行仍拒绝，不提供孤岛相角参考 |
+| `VCCS` | `current_source.model=voltage_controlled` | 有界 | 稳态一相或三相额定换算及各相电压方向；可选 `rms_dynamics` 选择有界 RMS 动态，一相跟随本相、三相跟随正序，真实六状态与 Monitor 0/1/3；HWPLL/HWPLL3 原始完整轨迹固定 `1e-3` 通过并发布；HW 波形、保护断开/失电/孤岛/独立电流源混用、短路及谐波仍拒绝 |
 | `Bus` | `bus` | 直接 | 从设备连接生成端子和接地信息 |
 | `LineCode` | `linecode` | 直接/有界 | 相矩阵、单位和额定值；仅由开关引用的无单位纯序分量模型保留已解析线路快照；无法解析的几何/引用 fail-closed |
 | `Line` | `line` | 直接 | 显式线路、电缆参数和端子映射 |
@@ -39,7 +39,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Fuse` | QSTS `fuse` | 显式表/有界 | 曲线、额定电流、开断状态和 reset |
 | `Recloser` | QSTS `recloser` | 显式表/有界 | fast/delayed 曲线和 multi-shot 延续状态 |
 | `Relay` | QSTS `relay` | 显式表/有界 | Current、Voltage、ReversePower、46、47、Generic、DOC、Distance、TD21 按各自 schema 校验 |
-| `Monitor` | QSTS/harmonic/动态 V13 `monitor` | 显式表/有界 | 目标类型必须与 mode 匹配；DSS Transformer mode 0/1 保留物理回流导体，三相序分量/均值/残差排除回流，单相序分量开关保留第二导体；动态 V13 对 PVSystem/Storage terminal 1 的 mode 0/1/3 生成长表；基础动态 Monitor 仅映射已有结果，缓冲区动作/采样/修改仍拒绝；远端 `MonBus` 按 InvControl 受控子集 |
+| `Monitor` | QSTS/harmonic/动态 V13 `monitor` | 显式表/有界 | 目标类型必须与 mode 匹配；DSS Transformer mode 0/1 保留物理回流导体，三相序分量/均值/残差排除回流，单相序分量开关保留第二导体；动态 V13 对 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 生成长表，VCCS 两个原生 NA 按公开号区分为 NA[5]/NA[6]；Fault terminal 1 mode 0 读取真实故障端口；基础动态 Monitor 仅映射已有结果，缓冲区动作/采样/修改仍拒绝；远端 `MonBus` 按 InvControl 受控子集 |
 | `EnergyMeter` | QSTS `energy_meter` | 显式表/有界 | 区域、累计量和可靠性输出使用 PSA 的计量契约 |
 | `Fault` | `fault` | 显式表/有界 | 静态短路或带起止时间的 QSTS 故障；ExecutionStudy 支持接地故障及同母线不同非零节点的 `Phases=1` 相间故障 |
 
@@ -139,7 +139,7 @@ Civanlar显式调用方Snapshot已发布：普通线路SwtControl的Snapshot队�
 | 故障定位 | `ds_fault_location` | 显式表 | measurement 与候选表；当前拒绝非空 storage |
 | 电机网络动态 | `ds_motor_dynamics` | 显式表 | timeline/event/保护/spec；当前拒绝非空 storage |
 | 完整网络动态 V12/V13/V14 | `ds_network_dynamics` | 显式表/有界 | 29/30/35 参数；V13 追加 Monitor，V14 追加匹配的 Snapshot/GFM 交接；结果分别允许 15/16/18 项 |
-| Dynamic/Dynamics 命令流 | `ds_dss_dynamic_plan` → `ds_network_dynamics` | 直接/有界 | 固定正步长和连续时钟；V13 保留受支持的 DER Monitor；V14 仅接纳两 Snapshot、一次开关拓扑动作和一次三相 GFM owner 激活后的 Dynamic，当前交接消费端只接受 Storage owner；其他未映射生命周期、DynamicEq/DynOut、VCCS、用户 DLL 与 EMT 失败关闭 |
+| Dynamic/Dynamics 命令流 | `ds_dss_dynamic_plan` → `ds_network_dynamics` | 直接/有界 | 固定正步长和连续时钟；V13 保留受支持的 DER Monitor；V14 仅接纳两 Snapshot、一次开关拓扑动作和一次三相 GFM owner 激活后的 Dynamic，当前交接消费端只接受 Storage owner；VCCS 有界 RMS 动态已接入 HWPLL/HWPLL3 原始完整研究，真实端口、六状态及 Monitor 0/1/3 通过固定 `1e-3` 门禁；其他未映射生命周期、DynamicEq/DynOut、HW 波形、用户 DLL 与 EMT 失败关闭 |
 | 多个 `Solve` 连续命令流 | 路径导入 `ds_*_dss_plan` → DataFrame `ds_*_execution_plan` | 有界 | 保留 typed continuation state；结果按 epoch 合并并携带全局 trace；受管执行不读取路径 |
 | Snapshot/Direct/FaultStudy/Harmonic 混合研究 | `ds_dss_study_sequence` → `ds_study_sequence` | 有界 | 48 张路径无关投影表；仅 Snapshot→Direct/FaultStudy/Harmonic、FaultStudy→Harmonic 续接，阶段结果按索引选择；Daily/Yearly/Dynamic 等不能任意拼入 |
 
