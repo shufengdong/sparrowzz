@@ -460,6 +460,15 @@ linked 结果选择器使用 `<index>.<result>`，例如
 `storage.port_model`。当前投影器会生成这两列；旧注入表可以省略，分别使用解析器默认值
 `snapshot_or_qsts` 和 `PQ`。
 
+`frames.current_source` 与 `sequence_inputs.current_source` 另发布可省略、可为 null 的
+String 列 `model`，缺列或 null 默认 `independent`；非 null 值严格接受 `independent` 和
+`voltage_controlled`，区分大小写且不去除首尾空白。执行计划及谐波快照通过 `base_schema`
+继承公共模型列，有序研究序列的封闭列集显式保留它；`i_angle` 的单位均为 rad。
+`voltage_controlled` 只覆盖一相或
+三相稳态受控电流，不提供孤岛相角参考；逐相电流、零电压和端口约束见
+[电源输入合同](../dataframe_schema_reference.md#voltage_source-与-current_source)。
+动态和谐波研究仍须拒绝未实现的受控源模型，不能因该列已公开而退化为独立相量源。
+
 ## DataFrame 整表辅助能力
 
 `functions.json` 同步登记 `df(expr...)`、`rename/rename_columns(old,new,frame)` 及

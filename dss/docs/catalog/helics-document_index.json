@@ -70,7 +70,7 @@
       "title": "input <network>_current_source",
       "file": "helics-input-reference.md",
       "anchor": "input-network-current-source",
-      "summary": "网络电流源表；微电网 ISource 使用该表。"
+      "summary": "网络电流源表；旧微电网 ISource 使用 independent。voltage_controlled 的 i_magnitude 为每相安培值，电流方向跟随实际相电压，bus2、terminal_map2、spectrum 必须为空；零幅值始终注入 0，非零幅值遇到零电压时拒绝；动态和谐波模型未开放。模型覆盖仍须保留冻结模板的完整列集。"
     },
     {
       "id": "input.network.line",

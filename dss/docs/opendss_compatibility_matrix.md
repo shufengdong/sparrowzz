@@ -15,6 +15,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Circuit` / 隐式 `Vsource.source` | `voltage_source`, `para` | 直接/有界 | 基频和受支持的源参数会转换；不可表示的源阻抗或属性报错 |
 | `Vsource` | `voltage_source` | 有界 | 电压、相角、连接和已建模的源阻抗语义；不能假定与 OpenDSS 所有短路容量模型等价 |
 | `Isource` | `current_source` | 有界 | 支持幅值、相角、频率、scan type 和 spectrum 的已声明子集 |
+| `VCCS` | `current_source.model=voltage_controlled` | 有界 | 一相或三相稳态电流幅值由 `PRated`、`VRated`、`Ppct` 换算，各相电流跟随实际端电压方向；动态滤波声明只校验保留，动态和谐波执行仍拒绝，不提供孤岛相角参考 |
 | `Bus` | `bus` | 直接 | 从设备连接生成端子和接地信息 |
 | `LineCode` | `linecode` | 直接/有界 | 相矩阵、单位和额定值；仅由开关引用的无单位纯序分量模型保留已解析线路快照；无法解析的几何/引用 fail-closed |
 | `Line` | `line` | 直接 | 显式线路、电缆参数和端子映射 |

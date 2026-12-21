@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/VCCS/HWtest.dss
+// dss2rss.source-tree-sha256=de5a0516c83e76289e7a3c25628c4ba569f95baf83b4cc3791eeaf8f3d83ec2e
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Examples/VCCS/HWtest.dss", para);

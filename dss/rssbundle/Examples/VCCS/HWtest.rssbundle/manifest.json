@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "normal",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/VCCS/HWtest.dss",
+    "root": "dss",
+    "tree_sha256": "de5a0516c83e76289e7a3c25628c4ba569f95baf83b4cc3791eeaf8f3d83ec2e"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_execution",
+    "projector": "project_dss_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/VCCS/HW_Inverters.txt",
+      "role": "dss-source",
+      "sha256": "a1eda35585cab844a8bd6992842f4077402f2eab8339d9d14cf802cb1ceae5dc"
+    },
+    {
+      "path": "dss/Examples/VCCS/HWtest.dss",
+      "role": "dss-entry",
+      "sha256": "12f8627ec6d36fd539badac0e74daa86787bfa9183fa85da738b4be1c8b1f318"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "c715c8bdc0017bd76fb9546402f2fec3feda7591ee8931b48f483e49cdbcc3a6"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "7f80ac4a8ef98130ea742aa163185a3eb1fe4a2bf62886c40c6e6c483dbb0c61"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "e75242b656c94392b4cf93bc1e20b38c4ec5696ec3b5616381a0395cea4178e6",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
+    }
+  ]
+}

@@ -2359,6 +2359,7 @@
         "i_angle": "list<f64>"
       },
       "optional": {
+        "model": "str",
         "frequency_hz": "f64",
         "scan_type": "str",
         "spectrum": "str",
@@ -2367,8 +2368,16 @@
         "terminal_map2": "list<str>"
       },
       "defaults": {
+        "model": "independent",
         "frequency_hz": "network base_frequency_hz"
       },
+      "enums": {
+        "model": [
+          "independent",
+          "voltage_controlled"
+        ]
+      },
+      "description": "model 缺列或为 null 时保持旧的 independent 独立相量源。voltage_controlled 表示稳态电压控制电流源，仅接纳一相或三相；i_magnitude 为已换算的每相安培值，i_angle 必须全为 0，bus2、terminal_map2 和 spectrum 必须为空。每个非零相电压 V 下的注入为 I=i_magnitude*V/|V|；零幅值在任意电压下均注入 0，非零幅值遇到零电压时拒绝。该模型不提供孤岛相角参考；动态和谐波模型不在此合同内。",
       "contract": {
         "kind": "model",
         "rowCount": "zero_or_more",
@@ -2410,7 +2419,14 @@
             "dtype": "list<f64>",
             "required": true,
             "nullable": false,
-            "unit": "deg"
+            "unit": "rad"
+          },
+          {
+            "name": "model",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable"
           },
           {
             "name": "frequency_hz",
@@ -2468,7 +2484,17 @@
           "flat_list_to_matrix",
           "scalar_to_string_list"
         ],
-        "rules": [],
+        "rules": [
+          {
+            "type": "enum",
+            "field": "model",
+            "values": [
+              "independent",
+              "voltage_controlled"
+            ],
+            "caseInsensitive": false
+          }
+        ],
         "source": [
           "psa/src/dsa/parse/devices.rs"
         ],
@@ -35369,6 +35395,7 @@
         "terminal_map",
         "i_magnitude",
         "i_angle",
+        "model",
         "frequency_hz",
         "scan_type",
         "spectrum",
@@ -35378,6 +35405,16 @@
         "epoch_index",
         "study_index"
       ],
+      "defaults": {
+        "model": "independent"
+      },
+      "enums": {
+        "model": [
+          "independent",
+          "voltage_controlled"
+        ]
+      },
+      "description": "model 为可选 String 列，缺列或为 null 时使用 independent；其稳态 voltage_controlled 相端口约束与 frames.current_source 一致。有序研究保留显式模型选择，不得删除该列后将受控源当成独立相量源。",
       "contract": {
         "kind": "model",
         "rowCount": "zero_or_more",
@@ -35419,7 +35456,14 @@
             "dtype": "list<f64>",
             "required": true,
             "nullable": true,
-            "unit": "deg"
+            "unit": "rad"
+          },
+          {
+            "name": "model",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable"
           },
           {
             "name": "frequency_hz",
@@ -35482,7 +35526,17 @@
         "sortKeys": [],
         "columnAliases": {},
         "allowedConversions": [],
-        "rules": [],
+        "rules": [
+          {
+            "type": "enum",
+            "field": "model",
+            "values": [
+              "independent",
+              "voltage_controlled"
+            ],
+            "caseInsensitive": false
+          }
+        ],
         "source": [
           "psa/src/dsa/parse/dss_sequence_schema.rs"
         ],

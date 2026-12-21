@@ -17,8 +17,8 @@
     },
     {
       "path": "helics-input-reference.md",
-      "byte_size": 11206,
-      "sha256": "c3587963a3abfa36263ec0d9b76c087c804f589efafb8b539e065c1f3beb22f3"
+      "byte_size": 11491,
+      "sha256": "7cda8f970488c5525eaa9ee3727864e8eee7c14c30c26ad56bce3e287225ff72"
     },
     {
       "path": "helics-result-reference.md",
@@ -42,18 +42,18 @@
     },
     {
       "path": "catalog/helics-engine.json",
-      "byte_size": 30360,
-      "sha256": "233e317b0b3d9387d069f4e1fb90931f50cd9f8e9df132b12c84d0f0ef074ebc"
+      "byte_size": 31068,
+      "sha256": "e4bb0102f067f929e620c63941ae910518057dc4e62a838750cc8979029c9c72"
     },
     {
       "path": "catalog/helics-studies.json",
-      "byte_size": 29142,
-      "sha256": "07b69f905e98fc198d6387d9865b46b1a1f47f28bf9e6323c30b4cbef3deca48"
+      "byte_size": 29850,
+      "sha256": "e945be8814e5e3efcac4bf704efa92aa333e43dbdd1ccced6397dc40e2580589"
     },
     {
       "path": "catalog/helics-inputs.json",
-      "byte_size": 18491,
-      "sha256": "321591003c0b7207898b5110dc8baacdf2c3d2707ff07ff53e9edcfd5d1bf308"
+      "byte_size": 19199,
+      "sha256": "07eea14d69dc2f36485eff6969134940628bc14e6c7429feae92d86632ed7346"
     },
     {
       "path": "catalog/helics-results.json",
@@ -67,8 +67,8 @@
     },
     {
       "path": "catalog/helics-document_index.json",
-      "byte_size": 9667,
-      "sha256": "e32bee2edb860e3982406a767266df4c077aaf788dfc0ce2662097a604660282"
+      "byte_size": 9967,
+      "sha256": "6ca6b72391bf4d409ee1c42671b8de0a1d432147cb7d3a381f1156faa1e1af26"
     }
   ],
   "sections": [
@@ -140,7 +140,7 @@
       "title": "input <network>_current_source",
       "file": "helics-input-reference.md",
       "anchor": "input-network-current-source",
-      "summary": "网络电流源表；微电网 ISource 使用该表。"
+      "summary": "网络电流源表；旧微电网 ISource 使用 independent。voltage_controlled 的 i_magnitude 为每相安培值，电流方向跟随实际相电压，bus2、terminal_map2、spectrum 必须为空；零幅值始终注入 0，非零幅值遇到零电压时拒绝；动态和谐波模型未开放。模型覆盖仍须保留冻结模板的完整列集。"
     },
     {
       "id": "input.network.line",

@@ -80,12 +80,18 @@
               "dtype": "list<f64>",
               "unit": "rad",
               "nullable": false,
-              "description": "逐相电流相角"
+              "description": "逐相网络注入相角，单位为弧度；voltage_controlled 必须全为 0"
+            },
+            {
+              "name": "model",
+              "dtype": "string",
+              "nullable": true,
+              "description": "可选电流源模型，缺列或 null 为 independent；严格接受 independent 或 voltage_controlled，后者只覆盖一相或三相稳态电压控制电流，不提供孤岛相角参考"
             }
           ],
           "allow_additional_columns": true,
           "mutation": "editable",
-          "description": "网络电流源表；微电网 ISource 使用该表。"
+          "description": "网络电流源表；旧微电网 ISource 使用 independent。voltage_controlled 的 i_magnitude 为每相安培值，电流方向跟随实际相电压，bus2、terminal_map2、spectrum 必须为空；零幅值始终注入 0，非零幅值遇到零电压时拒绝；动态和谐波模型未开放。模型覆盖仍须保留冻结模板的完整列集。"
         },
         {
           "schema_id": "psa-helics.input.network_line/1",

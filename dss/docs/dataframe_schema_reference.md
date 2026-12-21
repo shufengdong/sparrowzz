@@ -183,9 +183,18 @@ terminal_map_from, terminal_map_to`。可选 `open` 给出开断状态，`i_max`
 ### `voltage_source` 与 `current_source`
 
 电压源使用逐端子的 `v_magnitude:list<f64>` 和 `v_angle:list<f64>`；电流源使用逐相的
-`i_magnitude:list<f64>` 和 `i_angle:list<f64>`。电压源还可用 `bus2/terminal_map2`
+`i_magnitude:list<f64>`（A）和 `i_angle:list<f64>`（rad）。电压源还可用 `bus2/terminal_map2`
 表达 Newton 双端口，并通过短路容量或序阻抗字段表示源阻抗。
 `current_source.frequency_hz` 默认网络基频，`scan_type` 和 `spectrum` 用于谐波行为。
+
+`current_source.model` 是可选 String 列，严格接受 `independent` 和 `voltage_controlled`；
+缺列或为 null 时保留原有的 `independent` 独立相量源行为。`voltage_controlled` 只表示
+稳态电压控制电流源：端口必须为一相或三相，`i_magnitude` 已换算为每相安培值，
+`i_angle` 必须全为 0，`bus2`、`terminal_map2` 和 `spectrum` 必须为空。对于每相电压
+$V\ne 0$，网络注入为 $I=i_{\mathrm{magnitude}}V/|V|$；零幅值在任意电压下均注入 0，
+非零幅值遇到零电压时拒绝。该模型不提供孤岛相角参考，动态和谐波行为仍未开放。
+执行计划与谐波快照输入继承公共列合同，有序研究序列的独立列集也保留 `model`；
+保留模型列不表示对应研究支持受控源的动态或谐波计算。
 
 ### `ibr`
 
