@@ -29,6 +29,50 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 
 状态表示报告中的处理结果和入口分类，不保证每条 `unsupported` 都已自含完整的 Circuit、Solve 或依赖。
 
+原生参考已确认不可用的来源在 `conversion_report.csv` 标注为
+`native_status=nonconvergent/crash`、`scan_policy=skip_native_reference`，原有 `status` 保持不变。
+目前固定 DSS C-API 0.14.5 后端下排除以下 5 条。叠加下述独立案例范围标记后，默认剩余
+扫描范围为 **56 / 600**，其中 `unsupported` 为 **43 / 54**。本机文件大小写、缺输入和报告命令兼容问题分别保留，
+可修复的问题不据此永久排除，其他 OpenDSS 版本的能力也不由这份记录推断。
+
+| 来源 | 原生参考状态 |
+|---|---|
+| `IEEETestCases/IEEE118Bus/master_file.dss` | 原始 Snapshot 不收敛 |
+| `IEEETestCases/ieee9500dss/ieee9500_base.dss` | Normal/Newton 诊断均不收敛 |
+| `Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master.DSS` | Normal/Newton 诊断均不收敛 |
+| `Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master_Interconnected.dss` | Normal/Newton 诊断均不收敛 |
+| `EPRITestCircuits/ckt5/Run_Master_ckt5.dss` | 当前原生后端崩溃，退出码 `-11` |
+
+另外 **539 条来源**已逐项记录独立案例扫描的排除原因，原 `status` 和历史诊断继续保留：
+
+| 来源类别 | 数量 | 排除原因 |
+|---|---:|---|
+| 设备、参数和曲线定义 | 460 | 只有对象声明或修改，没有 Circuit 或模型导入；仍作为主案例依赖 |
+| 坐标数据 | 29 | 仅包含母线坐标 |
+| 电压基准设置 | 16 | 对已有会话设置或计算基准 |
+| 会话属性修改／公共定义转引 | 10 | 各 5 条，不构成独立模型 |
+| 绘图、导出辅助脚本 | 6 | 依赖已有电路和计算结果 |
+| 空文件或全注释文件 | 7 | 没有可执行内容 |
+| 线路参数报告／仅电源子站片段 | 3 | 报告辅助 Circuit 2 条，Paulo 电源片段 1 条，不包装成独立潮流案例 |
+| 曲线教学／未实例化模板／求解会话片段 | 4 | 各 1、1、2 条；模板包含 `@loadshape_script_dss` 占位符，Paulo 求解片段依赖已有模型 |
+| 原生并行性能演示 | 1 | `PProcessing_scripting.dss` 的 actor、CPU／NUMA 和性能统计不作为电气案例兼容目标 |
+| 外部 UserModel／DLL ABI | 3 | Kersting 三个入口显式要求 `Model=6 Usermodel=IndMach012a`；不加载原生 DLL 或替换模型后声称原样支持 |
+
+前八类共 **535 条**使用 `scan_policy=skip_non_case`，后两类共 **4 条**使用
+`scan_policy=skip_native_runtime`，两者的 `native_status` 留空，不误标为原生求解失败。
+这些标记只影响独立案例选择，不删除文件、不屏蔽主案例的依赖，也不排除其他四线制网络。
+VCCS、VSConverter、WindGen、GIC、DynamicExp、年度储能控制和 PST 等真实能力缺口继续保留候选资格。
+
+后续在 eig-rs 根目录统一使用 `psa/ci/scan_rssbundle_candidates.py --scope remaining`，
+或调用其 `load_scan_entries(..., scope="remaining")`，自动在启动进程前跳过这些来源并在回执中
+保留 `excluded_entries`、跳过总数和按策略分类的计数。目前共排除 **544 条**，默认扫描剩余 **56 条**，
+包括 43 条 `unsupported` 和 13 条完整性仍待评估的模型／会话入口，不能将这 56 条直接视为待发 bundle。
+只有人工显式指定 `--retry-native-failures` 才重试此前 5 条原生失败来源；该选项不会恢复另外
+539 条范围排除项，此时扫描范围为 **61 条**（其中 `unsupported` 为 46 条），标记不会自动清除。
+逐项原因、源文件哈希和证据见[机器证据](remaining_ordered_parity_2026-12-09.json)的
+`native_reference_scan_exclusions` 和 `publication_scope_scan_exclusions`；历史扫描记录保留原来的范围，
+不作为后续扫描输入策略。
+
 上一批新增 12 个发布入口的来源如下，不能按 `56 - 12` 推算未支持研究入口的剩余数：
 
 | 统计类别 | 本轮前 | 本轮后 | 变化 |
