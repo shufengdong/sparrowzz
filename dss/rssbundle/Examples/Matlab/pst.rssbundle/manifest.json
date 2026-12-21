@@ -1,0 +1,67 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "normal",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/Matlab/pst.dss",
+    "root": "dss",
+    "tree_sha256": "d90049399449f06f0e6cf118fb80200134bf214f487d6c31c3ad85a86d310a49"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_snapshot_execution",
+    "projector": "project_dss_snapshot_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/Matlab/WindRmsV.csv",
+      "role": "data-asset",
+      "sha256": "b258a730a3d572b54d17c6fadf9787cc4f698378d6946cdd2da4bd31901a6f8e"
+    },
+    {
+      "path": "dss/Examples/Matlab/pst.dss",
+      "role": "dss-entry",
+      "sha256": "970dfa35389e2fdabfcf8cc2a7a91269c62d615c12aa7064f8ecd846dfac6040"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "e886c7a6c9c18befeff4e8927e00c2c31293444728fd0baa2461a0bc9ed9113a"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "7f80ac4a8ef98130ea742aa163185a3eb1fe4a2bf62886c40c6e6c483dbb0c61"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "e75242b656c94392b4cf93bc1e20b38c4ec5696ec3b5616381a0395cea4178e6",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
+    }
+  ]
+}
