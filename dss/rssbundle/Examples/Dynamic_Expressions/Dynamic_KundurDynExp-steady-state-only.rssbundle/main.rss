@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Examples/Dynamic_Expressions/Dynamic_KundurDynExp-steady-state-only.dss
+// dss2rss.source-tree-sha256=6395b69da9b82adf6d293c4a71fe66533852bc6d2e9e5cdcde1078d1e56912b8
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Examples/Dynamic_Expressions/Dynamic_KundurDynExp-steady-state-only.dss", para);

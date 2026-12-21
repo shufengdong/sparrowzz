@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "normal",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Examples/Dynamic_Expressions/Dynamic_KundurDynExp-steady-state-only.dss",
+    "root": "dss",
+    "tree_sha256": "6395b69da9b82adf6d293c4a71fe66533852bc6d2e9e5cdcde1078d1e56912b8"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_execution",
+    "projector": "project_dss_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Examples/Dynamic_Expressions/Dynamic_KundurDynExp-steady-state-only.dss",
+      "role": "dss-entry",
+      "sha256": "c5bdd5e87a931607ec10707b057c3865a2309de1f6e5a526989a07747cd30ec9"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "856ffd38e714c1e4abcdd53d8e7394a4672d9c19800e506753f0edc26fbb0424"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "7f80ac4a8ef98130ea742aa163185a3eb1fe4a2bf62886c40c6e6c483dbb0c61"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "e75242b656c94392b4cf93bc1e20b38c4ec5696ec3b5616381a0395cea4178e6",
+      "schema_sha256": "a17ba533b7a23e62dafadcfe130a985f93b85c1ec69d5a1f5e7957515ed2603e"
+    }
+  ]
+}
