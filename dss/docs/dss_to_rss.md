@@ -258,6 +258,10 @@ V14 使用 35 张位置输入及 18 类结果；普通 V13 原生入口可返回
 `result_steps="all"`，详见[执行计划结果选择](dsa_function_reference.md#dss-execution-plan)。
 它改变结果保留范围，不改变实际执行调度；bundle 默认交付的结果仍以 manifest 为准。
 
+普通执行路径可保留 IndMach012 的 terminal 1、mode 3 状态监测，复用现有电机模型和
+`monitor` 长表，不降低为普通负荷，也不增加设备模型。调用方 Snapshot 模型的监测值可以
+使用原生显式 `SampleAll` 做补充验收；自动采样及时间戳是否等价须按研究模式单独判断。
+
 LoadShape 新增位置语法支持数值变量和字面文件路径；文件来源、依赖闭包与便携搬移共用属性游标。
 位置文件参数的路径变量尚缺原 token 与赋值路径的联合来源，返回
 `PSA.DSS.LOADSHAPE.VARIABLE_FILE_SOURCE_UNSUPPORTED`；既有命名式单配置的文件变量绑定保持原合同，

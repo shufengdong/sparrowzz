@@ -22,9 +22,9 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 
 | `status` | 来源记录数 | 含义 |
 |---|---:|---|
-| `converted` | 247 | 已按各自参考口径验收并发布；最新加入两个 Manual 原样模型入口 |
+| `converted` | 248 | 已按各自参考口径验收并发布；最新加入感应电机完整模型 Snapshot |
 | `unsupported` | 54 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
-| `not_standalone_entry` | 547 | 无研究命令的模型、公共定义、模板或会话片段；其中完整模型可继续评估显式研究请求，不能把全部条目当作可发布案例 |
+| `not_standalone_entry` | 546 | 无研究命令的模型、公共定义、模板或会话片段；其中完整模型可继续评估显式研究请求，不能把全部条目当作可发布案例 |
 | 合计 | 848 | 与转换报告的来源条目集合一致；本次扫描无超时 |
 
 状态表示报告中的处理结果和入口分类，不保证每条 `unsupported` 都已自含完整的 Circuit、Solve 或依赖。
@@ -41,7 +41,7 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 后者保留原文件无 Solve 的声明，由调用方显式请求单次 Snapshot，不代表实现原作者的多 actor
 或年度运行流程。完整模型须有唯一 Circuit、依赖闭合且研究语义可表示；会话片段和参数定义不能靠补一次 Solve 凑数。
 
-247 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+248 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -50,22 +50,33 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。本轮完整 catalog 运行时投影审计为 `enabled=247, disabled=0`。
-247 个发布包另用最终 CLI 在 `PATH=/nonexistent` 下逐个实跑，**247 通过、0 失败**；
+原子发布前完成一次自执行。本轮完整 catalog 运行时投影审计为 `enabled=248, disabled=0`。
+248 个发布包另用最终 CLI 在 `PATH=/nonexistent` 下逐个实跑，**248 通过、0 失败**；
 16 份带 `island_status` 的结果同时通过语义审计。运行复验与独立数值对标是不同验证。
-本轮两例新增入口的详细量测重新按固定 `1e-3` 对标；原位、独立改名搬移、40 表受管和
+2026-12-20 两例新增入口的详细量测重新按固定 `1e-3` 对标；原位、独立改名搬移、40 表受管和
 隐藏 DSS 来源的默认电压输出逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 247 个发布入口；
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 248 个发布入口；
 其余 54 个 `unsupported` 条目保留研究入口的阻塞诊断。CSV 诊断列可能保留首次扫描的历史失败原因，
 后续复核发现的新阻塞见本节和相应证据；当前发布状态以 `status`、本节和实际 manifest 为准。
 
-本轮同时重扫剩余 **601 条来源**，没有超时。5 个带 Circuit 且 PSA 可解的未发布入口中，
+2026-12-20 同时重扫当时剩余 **601 条来源**，没有超时。5 个带 Circuit 且 PSA 可解的未发布入口中，
 两项 TnD 的原生 Normal/Newton 快照不收敛，另三项只是电源或线路参数报告片段。
 SeasonTarget 的全年诊断还发现 10 个原生缓存过渡小时点：储能已切空闲但仍交付旧放电功率；
 同一时钟额外重算后电流误差由约 `8.97e-3` 降至 `1.39e-8`。年度扩展未进入生产代码，
 案例保持未发布；不能把这类问题或缺数据统称为“缺新设备模型”。VCCS、VSConverter 与
 Generator Model=6 外部模型三类真实模型边界已由最终 CLI 再次确认。详细记录追加在
 [同一机器证据](remaining_ordered_parity_2026-12-09.json)的 `existing_model_frontier_20261220`。
+
+2026-12-21 新增原样 `Examples/InductionMachine/Master.DSS`，由调用方显式请求一次
+Snapshot，复用既有 IndMach012 模型，发布数变为 **248 / 54 / 546**，剩余 600 条来源。
+全部 36 节点、线路/变压器/电源端口、绕组、负荷/电机功率、固定电容 KCL 端口、
+损耗及补充 Monitor 数值通过固定 `1e-3`；22 个电机状态通道复用已接受的真实端子量。
+原位、搬移、受管、隐藏 DSS 来源的 40 表离线结果逐字节一致，运行仅需 tensoreval。
+
+本例物理时钟为原生初始 0s，ONtime=0.3s 的未来故障不激活，保护状态与原生一致。
+PSA 既有交付标签仍为 1s；原生 Snapshot 自动 Monitor 样本为 0，补充数值来自显式
+`SampleAll`，不声明自动采样或时间戳等价，也不新增动态模型或扩大动态监测合同。
+证据追加到同一[剩余入口机器证据](remaining_ordered_parity_2026-12-09.json)。
 
 2026-12-20 继续新增原样 `Examples/Manual/Example2.DSS`，显式 `--study execution` 请求一次 Snapshot，保留
 全局 `LoadModel=Admittance` 与全部 6 个永久初始故障；计数变为 **247 / 54 / 547**。
@@ -132,7 +143,7 @@ Newton/exact/tol=`1e-10`。完整独立参考按固定 `1e-3` 验收全部节点
 | 单纯定义文件 | LineCode、Load、Vsource 等公共定义 | 作为依赖或模型资源使用，不单独增加发布数量 |
 
 既往 Snapshot 验收不增加年度时序、ADiakoptics 多 actor 并行或原生时间戳等价声明；本次 Manual 仅声明已验收的 2400 步 Duty。
-当前为 247 个已发布、54 个未支持入口、547 个模型或片段；以下数量保留为历史记录。
+当前为 248 个已发布、54 个未支持入口、546 个模型或片段；以下数量保留为历史记录。
 
 2026-12-19 新增原样 `IEEETestCases/4Bus-OYOD-UnBal/4bus-OYOD-UnBal.dss` 声明模型
 的单次 Snapshot，冻结 Newton/exact/tol=`1e-8`。原始 API 与完整独立参考均通过固定 `1e-3`，

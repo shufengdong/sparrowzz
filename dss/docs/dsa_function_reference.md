@@ -340,6 +340,15 @@ voltage = ds_dss_execution_plan("run.dss", all_para);
 同时控制求解投影和结果累积，普通流式与权威缓存路径一致；不改变求解步数、控制时钟或
 求解器选择，也不把 Monitor、计量、事件、诊断及求解尝试的专属累积/审计合同改成末态表。
 
+普通 Snapshot/QSTS 中，`Monitor mode=3` 可监测既有三相 `IndMach012` 的 terminal 1，输出
+22 个原生名称通道；通道通过 `channel/value/validity/origin` 长表交付，不改变表结构。
+电气状态取自已接受的端子量，普通稳态尚未动态初始化的机械/暂态量保持其初始含义；
+`Frequency` 与已解 `Slip` 含义不同，不将两者强制互相换算。未定义派生量标记
+`NaN/unmodeled`；这项能力不改变 Dynamic 的 `motor_state` 和 Monitor 准入范围。
+Snapshot 的补充数值参考来自原生显式 `SampleAll`，不代表自动样本数或时间戳等价。
+原生 Snapshot 物理时钟不随时间步长推进；故障、保护和续算检查点使用物理时刻，
+既有结果行的交付标签独立保留，不能用标签提前触发定时事件。
+
 初始 `Open/Close` 后可继续声明无关对象和求解设置，只有实际 `Solve` 形成运行屏障。
 目标必须先声明；动作后再改写同一目标的布局、Like等非 enabled 定义仍返回
 `PSA.DSS.EXECUTION.STATE_REPLAY_ORDER_UNREPRESENTABLE`。执行计划按源位置处理启停与后写
