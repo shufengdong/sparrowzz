@@ -20,6 +20,21 @@ __pycache__/
 !/dss/notes/含构网型逆变器的配微协同仿真实验/
 !/dss/notes/含构网型逆变器的配微协同仿真实验/含构网型逆变器的配微协同仿真实验.pptx
 !/dss/notes/含构网型逆变器的配微协同仿真实验/speech.md
+!/dss/notes/含构网型逆变器的配微协同仿真实验/beamer/
+!/dss/notes/含构网型逆变器的配微协同仿真实验/beamer/main.tex
+!/dss/notes/含构网型逆变器的配微协同仿真实验/beamer/zju_beamer_pro.sty
+!/dss/notes/含构网型逆变器的配微协同仿真实验/beamer/figures/
+!/dss/notes/含构网型逆变器的配微协同仿真实验/beamer/figures/**
+!/dss/notes/含构网型逆变器的配微协同仿真实验/beamer/fonts/
+!/dss/notes/含构网型逆变器的配微协同仿真实验/beamer/fonts/**
+
+!/dss/notes/distribution_simulation_intro/
+!/dss/notes/distribution_simulation_intro/main.tex
+!/dss/notes/distribution_simulation_intro/zju_beamer_pro.sty
+!/dss/notes/distribution_simulation_intro/figures/
+!/dss/notes/distribution_simulation_intro/figures/*.png
+!/dss/notes/distribution_simulation_intro/fonts/
+!/dss/notes/distribution_simulation_intro/fonts/*.ttf
 
 !/dss/notes/templates/
 !/dss/notes/templates/**
