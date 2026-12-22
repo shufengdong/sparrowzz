@@ -11115,21 +11115,22 @@
     "schema": "psa.rssbundle-scan-inventory.v1",
     "catalog_counts": {
       "not_standalone_entry": 545,
-      "unsupported": 48,
-      "converted": 255
+      "unsupported": 47,
+      "converted": 256
     },
-    "remaining_entry_count": 593,
-    "excluded_count": 544,
+    "remaining_entry_count": 592,
+    "excluded_count": 573,
     "excluded_policy_counts": {
-      "skip_non_case": 535,
+      "skip_non_case": 560,
       "skip_native_reference": 5,
+      "skip_missing_inputs": 4,
       "skip_native_runtime": 4
     },
-    "default_remaining_scan_count": 49,
-    "default_unsupported_scan_count": 37,
-    "remaining_scan_count_with_native_retry": 54,
-    "unsupported_scan_count_with_native_retry": 40,
-    "scope": "当前目录派生计数；排除标记中的历史计数保持不变。"
+    "default_remaining_scan_count": 19,
+    "default_unsupported_scan_count": 19,
+    "remaining_scan_count_with_native_retry": 24,
+    "unsupported_scan_count_with_native_retry": 22,
+    "scope": "当前目录派生计数；排除标记中的历史计数不改写。"
   },
   "inert_dynamic_metadata_publication_20261221": {
     "source_path": "Examples/Dynamic_Expressions/Dynamic_KundurDynExp-steady-state-only.dss",
@@ -181905,6 +181906,1972 @@
           "translation_scope": null
         }
       ]
+    }
+  },
+  "incomplete_source_scan_exclusions_20261222": {
+    "schema": "psa.incomplete-source-scan-exclusions.v1",
+    "upstream_source_commit": "3b208397160213cae4a9e2d0a7d1aa3528ce26e1",
+    "scope": "逐项核实的25个非独立来源及4个缺必要输入来源，仅从独立bundle扫描移除；保留status、旧诊断、所有主案例依赖及历史发布证据。",
+    "policy_meanings": {
+      "skip_non_case": "无Circuit的定义/会话/数据或未实例化模板，不能独立执行。",
+      "skip_missing_inputs": "固定来源缺必要官方波形或父入口曲线；不是原生不收敛，不补默认值，不自动重试。"
+    },
+    "native_retry_reopens_these_entries": false,
+    "automatic_reopen": false,
+    "reopen_condition": "取得与固定来源一致的必要官方输入或完整父入口后，人工核实原样执行和数值门禁，再解除标记。",
+    "native_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4",
+    "audit_source_sha256": "6eef2716071adf1e8691d663f308d0aa810174ed412088c02f1a974c3d282b29",
+    "windoutput_source_tree_matches": [],
+    "catalog_status_counts_unchanged": {
+      "not_standalone_entry": 545,
+      "unsupported": 48,
+      "converted": 255
+    },
+    "category_counts": {
+      "session_execution": 9,
+      "missing_parent_curves": 2,
+      "bus_coordinates": 1,
+      "definition_redirects": 2,
+      "network_component": 3,
+      "object_definitions": 4,
+      "voltage_settings": 1,
+      "transformer_tutorial": 1,
+      "uninstantiated_template": 1,
+      "session_reconductoring": 1,
+      "season_settings": 1,
+      "missing_official_waveform": 2,
+      "uuid_mapping": 1
+    },
+    "policy_counts": {
+      "skip_non_case": 25,
+      "skip_missing_inputs": 4
+    },
+    "excluded_count": 29,
+    "inventory_after_marking": {
+      "schema": "psa.rssbundle-scan-inventory.v1",
+      "catalog_counts": {
+        "not_standalone_entry": 545,
+        "unsupported": 48,
+        "converted": 255
+      },
+      "remaining_entry_count": 593,
+      "excluded_count": 573,
+      "excluded_policy_counts": {
+        "skip_non_case": 560,
+        "skip_native_reference": 5,
+        "skip_missing_inputs": 4,
+        "skip_native_runtime": 4
+      },
+      "default_remaining_scan_count": 20,
+      "default_unsupported_scan_count": 20,
+      "remaining_scan_count_with_native_retry": 25,
+      "unsupported_scan_count_with_native_retry": 23,
+      "scope": "当前目录派生计数；原发布和初次排除时的历史计数保持原记录。"
+    },
+    "entries": [
+      {
+        "source_path": "EPRITestCircuits/ckt24/AnnualSimulation.dss",
+        "catalog_status": "unsupported",
+        "category": "session_execution",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅设置并执行已有电路的年度/周研究及需量报告，没有Circuit或模型导入；不能凭Solve构成独立案例。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "4d739df7ba3fcce1dc8617edaf0907f02dbdb84a236d2ceae6176a3560807031",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "set casename=ExampleCase",
+            "set mode=yearly number= 168",
+            "Set overloadreport=true",
+            "Set voltexcept=true",
+            "set demand=true"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this Set command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/EPRITestCircuits/ckt24/AnnualSimulation.dss\", line: 7]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "EPRITestCircuits/ckt7/Substation_ckt7.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "missing_parent_curves",
+        "scan_policy": "skip_missing_inputs",
+        "reason": "独立扫描排除：子站模型引用25609_A等Yearly曲线但本文件及其导入闭包未声明，原生报LoadShape不存在；缺父入口曲线上下文，不能以空曲线或删绑定发布。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "f4e399c950fac4217f6660a3168e7cc3d2e7147b9f01b7d5e60afff7b2bbd353",
+        "evidence": {
+          "local_circuit_declarations": 1,
+          "closure_circuit_sources": [
+            "EPRITestCircuits/ckt7/Substation_ckt7.dss"
+          ],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New Circuit.ckt7  pu=1.05 r1=2.314 x1=28.52 r0=0.0001 x0=0.0001 bus1=SourceBus basekv=115",
+            "New Transformer.Sub1 phases=3 windings=2 buses=(SourceBus,ckt7.1.2.3.0) conns=(delta,wye) kvs=(115, 12.47) kvas=(41700, 41700)",
+            "~ xhl=0.635 wdg=1 %r=0.0056 wdg=2 %r=0.0008",
+            "New Transformer.Sub2 phases=3 windings=2 buses=(SourceBus,ckt7.1.2.3.0) conns=(delta,wye) kvs=(115, 12.47) kvas=(41700, 41700)",
+            "~ xhl=0.635 wdg=1 %r=0.0056 wdg=2 %r=0.0008"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#401) Load.25609_a.Yearly: LoadShape object \"25609_A\" not found.\n[file: \"${UPSTREAM_SOURCE_ROOT}/EPRITestCircuits/ckt7/Substation_ckt7.dss\", line: 17]",
+          "native_circuit_count_after_redirect": 1,
+          "required_parent_curves": [
+            "25601_A",
+            "25601_B",
+            "25601_C",
+            "25603_A",
+            "25603_B",
+            "25603_C",
+            "25605_A",
+            "25605_B",
+            "25605_C",
+            "25609_A",
+            "25609_B",
+            "25609_C",
+            "25611_A",
+            "25611_B",
+            "25611_C",
+            "25613_A",
+            "25613_B",
+            "25613_C",
+            "25615_A",
+            "25615_B",
+            "25615_C",
+            "25617_A",
+            "25617_B",
+            "25617_C",
+            "25619_A",
+            "25619_B",
+            "25619_C",
+            "25621_A",
+            "25621_B",
+            "25621_C",
+            "25625_A",
+            "25625_B",
+            "25625_C",
+            "25627_A",
+            "25627_B",
+            "25627_C",
+            "25629_A",
+            "25629_B",
+            "25629_C"
+          ]
+        }
+      },
+      {
+        "source_path": "EPRITestCircuits/epri_dpv/J1/Substation.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "missing_parent_curves",
+        "scan_policy": "skip_missing_inputs",
+        "reason": "独立扫描排除：子站模型引用AggLoadProfile但本文件及其导入闭包未声明，原生报LoadShape不存在；缺父入口曲线上下文，不能以空曲线或删绑定发布。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "3f4c50989cd2e466ce0e930cd5555471ef801fa09fa619224e44281b01c6d938",
+        "evidence": {
+          "local_circuit_declarations": 1,
+          "closure_circuit_sources": [
+            "EPRITestCircuits/epri_dpv/J1/Substation.dss"
+          ],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New Circuit.J1  pu=0.97 r1=1.376 x1=14.257 r0=0.001 x0=8.203 bus1=S basekv=69",
+            "New Transformer.SubXfmr phases=3 windings=2 buses=(S,LS_Bus) conns=(wye,wye)",
+            "~ kvs=(68.8,13.09) kvas=(16000,16000) numtaps=16",
+            "~ xhl=11.63 wdg=1 %r=0.596 wdg=2 %r=0.596",
+            "~ ppm_antifloat=5"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#401) Load.aggregate_load.Yearly: LoadShape object \"AggLoadProfile\" not found.\n[file: \"${UPSTREAM_SOURCE_ROOT}/EPRITestCircuits/epri_dpv/J1/Substation.dss\", line: 12]",
+          "native_circuit_count_after_redirect": 1,
+          "required_parent_curves": [
+            "AggLoadProfile"
+          ]
+        }
+      },
+      {
+        "source_path": "EPRITestCircuits/epri_dpv/M1/Buscoords.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "bus_coordinates",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅母线坐标数据，不是DSS电路声明或研究入口；不能当DSS脚本独立执行。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "c84cdaef30bedabda44bcd55fc4b0a22dd1fd40c81757254b73d4272149be635",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "temp 15.9841854807 28.7947880897",
+            "0x0089B520 18.7572725582 4.20029132906",
+            "0x0089B6D8 28.7961635521 5.92764350728",
+            "0x0089B890 20.7793873907 6.21114483512",
+            "0x0089BA48 9.77308616475 19.0802762668"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/EPRITestCircuits/epri_dpv/M1/Buscoords.dss\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/ADiakoptics/ckt24/AnnualSimulation.dss",
+        "catalog_status": "unsupported",
+        "category": "session_execution",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅设置并执行已有电路的年度/周研究及需量报告，没有Circuit或模型导入；不能凭Solve构成独立案例。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "4d739df7ba3fcce1dc8617edaf0907f02dbdb84a236d2ceae6176a3560807031",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "set casename=ExampleCase",
+            "set mode=yearly number= 168",
+            "Set overloadreport=true",
+            "Set voltexcept=true",
+            "set demand=true"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this Set command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/ADiakoptics/ckt24/AnnualSimulation.dss\", line: 7]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/ADiakoptics/IEEE_13_Bus/IEEELineCodes.DSS",
+        "catalog_status": "unsupported",
+        "category": "definition_redirects",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅转引公共线路参数，引用目录还依赖父工程布局；即使恢复转引路径也不包含Circuit，作为主案例依赖保留。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "953bc5890998b2ee6321a6fedc997f406fcd51743a324929e127e277c14fa983",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "redirect ../../IEEETestCases/IEEELineCodes.DSS"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/IEEETestCases/IEEELineCodes.DSS\", line: 7]\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/ADiakoptics/IEEE_13_Bus/IEEELineCodes.DSS\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Distribution/Master.DSS",
+        "catalog_status": "not_standalone_entry",
+        "category": "network_component",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：该配电网子组件只汇集线路、变压器、曲线和监测定义，递归导入闭包也没有Circuit；须由上层TnD入口建立会话。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "1d14f2303a130449a16dd0ff72947eef038d8acd6a1baa32f04425ba6a05833f",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "Redirect WireData.DSS",
+            "Redirect LineGeometry.DSS",
+            "Redirect LineCode.DSS",
+            "Redirect LoadShape.DSS",
+            "Redirect GrowthShape.DSS"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/ADiakoptics/TnDSystem/Transmission/Distribution/LineGeometry.DSS\", line: 1]\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/ADiakoptics/TnDSystem/Transmission/Distribution/Master.DSS\", line: 12]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS",
+        "catalog_status": "unsupported",
+        "category": "definition_redirects",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅转引公共线路参数，引用目录还依赖父工程布局；即使恢复转引路径也不包含Circuit，作为主案例依赖保留。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "953bc5890998b2ee6321a6fedc997f406fcd51743a324929e127e277c14fa983",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "redirect ../../IEEETestCases/IEEELineCodes.DSS"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/IEEETestCases/IEEELineCodes.DSS\", line: 7]\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Celso_Example/DSSFiles/IEEELineCodes.DSS\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Celso_Example/DSSFiles/Loads.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "object_definitions",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅负荷和配套对象定义，未创建或导入Circuit；依赖父馈线网络，不独立发布。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "bda184ab4fb689654710b205d0233536edbd4cc66ecd3d4793ad2adccb5139e6",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New Load.S1a   Bus1=1.1    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0",
+            "New Load.S2b   Bus1=2.2    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=20.0  kvar=10.0",
+            "New Load.S4c   Bus1=4.3    Phases=1 Conn=Wye   Model=1 kV=2.4   kW=40.0  kvar=20.0",
+            "New Load.S5c   Bus1=5.3    Phases=1 Conn=Wye   Model=5 kV=2.4   kW=20.0  kvar=10.0",
+            "New Load.S6c   Bus1=6.3    Phases=1 Conn=Wye   Model=2 kV=2.4   kW=40.0  kvar=20.0"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Celso_Example/DSSFiles/Loads.dss\", line: 2]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/ExpControl/SolveAndExportMonitors.dss",
+        "catalog_status": "unsupported",
+        "category": "session_execution",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅执行已有ExpControl电路的Daily求解和Monitor导出，没有Circuit或对象定义。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "c18e3dea989c81077e065a393c72a7316848fde883654a8c0cdcfe396958a51c",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "solve mode=daily number=86400 stepsize=1s",
+            "export monitors pv1v",
+            "export monitors pv1pq",
+            "export monitors pv1st"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/ExpControl/SolveAndExportMonitors.dss\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/ExpControl/SystemPCC.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "network_component",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅PCC电源、光伏、曲线和量测配置，没有Circuit；需父ExpControl入口建立会话，不把New Vsource当作New Circuit。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "67b0d641b1da4963dd0cdd528eb5c00e339cc2169eff1ea7d313c44d42f55733",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New Loadshape.Vshape npts=1441 interval=0 hour=(file=Hours.csv) mult=(file=VshapeHi_dss.csv)",
+            "New Loadshape.Cloud npts=86401 sinterval=1 csvfile=pcloud.csv action=normalize",
+            "New Loadshape.Clear npts=86401 sinterval=1 csvfile=pclear.csv action=normalize",
+            "New XYcurve.vvIEEE102 npts=6 Yarray=[0.44,0.44,0,0,-0.44,-0.44] Xarray=[.5,0.94,1.00,1.04,1.10,1.5]",
+            "New XYcurve.vvIEEE100 npts=6 Yarray=[0.44,0.44,0,0,-0.44,-0.44] Xarray=[.5,0.92,0.98,1.02,1.08,1.5]"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/ExpControl/SystemPCC.dss\", line: 18]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/HarmonicsTMode/Default_Profile.DSS",
+        "catalog_status": "unsupported",
+        "category": "object_definitions",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅LoadShape曲线定义，无Circuit及电气网络；曲线文件可作为主案例依赖，不能独立求解。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "620ebe5ba049a2b70bc7b5128bc72d4b54a654bdf8831024ef155aea862be0cb",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New \"LoadShape.LoadP_1\" npts=8760 interval=1.000000 mult=(File=LoadShape1.CSV)"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#70401) CSV file \"LoadShape1.CSV\" could not be opened\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/HarmonicsTMode/Default_Profile.DSS\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/HarmonicsVariableLoad/Default_Profile.DSS",
+        "catalog_status": "unsupported",
+        "category": "object_definitions",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅LoadShape曲线定义，无Circuit及电气网络；曲线文件可作为主案例依赖，不能独立求解。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "620ebe5ba049a2b70bc7b5128bc72d4b54a654bdf8831024ef155aea862be0cb",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New \"LoadShape.LoadP_1\" npts=8760 interval=1.000000 mult=(File=LoadShape1.CSV)"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#70401) CSV file \"LoadShape1.CSV\" could not be opened\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/HarmonicsVariableLoad/Default_Profile.DSS\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Microgrid/GridFormingInverter/GFM_IEEE8500/CloudTransient.dss",
+        "catalog_status": "unsupported",
+        "category": "session_execution",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅向已有8500节点电路增加光伏爬坡与量测，引用父网络line.l99但未导入Circuit；不能独立重建原始场景。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "212c40f5e2ea80ebd9d1ac9dcbef002a1533ce1d9a58bc184f52601e8015e05e",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New Loadshape.Ramp 300  interval=(1 3600 /)  mult=(file=solarramp.csv)",
+            "New generator.solar bus1=450  kw=2000  kV=4.16  pf=1  duty=ramp  model=1",
+            "New monitor.M1  line.l99 1",
+            "set mode=duty",
+            "set stepsize=1s number=300"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#70401) CSV file \"solarramp.csv\" could not be opened\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Microgrid/GridFormingInverter/GFM_IEEE8500/CloudTransient.dss\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/NCIM/Xmission_System_Kundur2Area/Lines2.DSS",
+        "catalog_status": "not_standalone_entry",
+        "category": "network_component",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅Kundur两区域网络的线路段及LineCode，没有Circuit及完整电源/负荷；作为父网络组件保留。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "61f092f68c5663946f3221dd13bdcae7fa06085b31e359762a698893e4809e63",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "Var @Zbase=529",
+            "New linecode.default_line R1=(0.0001 @Zbase *)  X1=(0.001 @Zbase *)   R0=(0.0001 @Zbase *)  X0=(0.001 @Zbase *)",
+            "~ B1=(0.00175 @Zbase / 1e6 *)  B0= (0.00175 @Zbase / 1e6 *) Units = km",
+            "New line.5_6   Bus1=B5   Bus2=B6\tLength=25\tlinecode=default_line Units=km",
+            "New line.6_7   Bus1=B6   Bus2=B7\tLength=10\tlinecode=default_line Units=km"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/NCIM/Xmission_System_Kundur2Area/Lines2.DSS\", line: 5]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Paulo_Example/DSSFiles/tensao_base.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "voltage_settings",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：只为已有Paulo电路设置电压基准、坐标和EnergyMeter，未创建或导入Circuit。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "a8abe60060d60cbb9c4ca0dc022d7a22e4b7e13527d2368d12fdc847cb2a835c",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "Set Voltagebases=[115, 4.16, .48, .69]",
+            "CalcVoltageBases",
+            "BusCoords IEEE13Node_BusXY.csv",
+            "New energymeter.m1 line.650632 1"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this Set command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Paulo_Example/DSSFiles/tensao_base.dss\", line: 4]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Scripts/1-Phase Transformer.DSS",
+        "catalog_status": "unsupported",
+        "category": "transformer_tutorial",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：单相变压器接法教学片段，重复示例对象并直接求解已有会话，没有Circuit及供电网络；不能补电源凑成新案例。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "67fccae3f54befc1f47e606a0018bf76c2ab09358da869497c0d9546b1d57ddf",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New  Transformer.Example1-ph  phases=1  Windings=3",
+            "~ Xhl=2.04   Xht=2.04   Xlt=1.36  %noloadloss=.2",
+            "~ Buses=[bus1.1  bus2.1.0   Bus2.0.2]",
+            "~ kVs=[7.2  .12  .12]",
+            "~ kVAs=[25 25 25]"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Scripts/1-Phase Transformer.DSS\", line: 8]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Scripts/AnnualSimulation.dss",
+        "catalog_status": "unsupported",
+        "category": "session_execution",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅设置并执行已有电路的年度/周研究及需量报告，没有Circuit或模型导入；不能凭Solve构成独立案例。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "c10bfb4a90ddb1418699f7b13029b4e812533db9bb9080d8be51747ce3fa267a",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "set casename=ExampleCase",
+            "set mode=yearly number= 168",
+            "Set overloadreport=true",
+            "Set voltexcept=true",
+            "set demandinterval=true"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this Set command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Scripts/AnnualSimulation.dss\", line: 7]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Scripts/MultstepDG.DSS",
+        "catalog_status": "unsupported",
+        "category": "session_execution",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：先求解已有电路再依次停启五组DG，缺父电路和机组会话；转引停启脚本不构成模型入口。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "99b3026a3a395ba8338a973421016453071f4b3678e0152147fde4d9648bb065",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "DisableUnit1.DSS"
+            },
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "DisableUnit2.DSS"
+            },
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "DisableUnit3.DSS"
+            },
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "DisableUnit4.DSS"
+            },
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "DisableUnit5.DSS"
+            },
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "EnableUnit1.DSS"
+            },
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "EnableUnit2.DSS"
+            },
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "EnableUnit3.DSS"
+            },
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "EnableUnit4.DSS"
+            },
+            {
+              "referring_source": "Examples/Scripts/MultstepDG.DSS",
+              "reference": "EnableUnit5.DSS"
+            }
+          ],
+          "initial_statements": [
+            "Solve",
+            "Solve mode=duty stepsize=2s number=60",
+            "Redirect DisableUnit1.DSS",
+            "Redirect DisableUnit2.DSS",
+            "Redirect DisableUnit3.DSS"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Scripts/MultstepDG.DSS\", line: 12]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Scripts/OneWeekScript.dss",
+        "catalog_status": "unsupported",
+        "category": "session_execution",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：给已有线路配置计量后执行一周研究，缺Circuit和ln5710794-3线路；依赖父工程会话。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "1fb1095bb0a9ae02e402969b8e0812ca648b9ac5626863bcccb5a80efa6cd36b",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New energymeter.m1 Line.ln5710794-3 1",
+            "Solve",
+            "set casename=OneWeek",
+            "set mode=yearly number= 168",
+            "Set overloadreport=true"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Scripts/OneWeekScript.dss\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Scripts/PiecewiseAnnualScript.dss",
+        "catalog_status": "unsupported",
+        "category": "uninstantiated_template",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：分段年度教学模板包含字面占位符.....，没有Circuit和被切换电容的完整参数；未实例化模板不独立扫描。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "67560bd18be87f8f52d6c6cf3ad95d699da9ee417a88d07124f7863fcee80b92",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "new capacitor.c2 .....  type=time ON=10  OFF=22.25",
+            "set casename=Case1a",
+            "set mode=yearly   number= 3000",
+            "capacitor.c2.enabled=no",
+            "Set overloadreport=true"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Scripts/PiecewiseAnnualScript.dss\", line: 2]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/Scripts/ReconductorExample.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "session_reconductoring",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅对已有线路和EnergyMeter执行报告与换线命令，没有Circuit或目标线路；依赖既有会话。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "79afec3fa92ca5c1e2743f369197df015d9a7f62aa8f43b1b1754bf8d7778c04",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "Show Currents residual=yes Elements",
+            "plot circuit Losses Max=20 dots=y labels=n subs=y C1=$00FF0000",
+            "reconductor  465234oh  465226oh  linecode=oh_750_aac",
+            "reconductor  463235oh  464424oh linecode=oh_750_aac",
+            "Energymeter.totalized.action=z"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/Scripts/ReconductorExample.dss\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/StoCtrl_Current_PeakShave/Add_Issues.dss",
+        "catalog_status": "unsupported",
+        "category": "session_execution",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：先求解已有电路再修改既有线路载流量，未创建Circuit或所引用线路；是场景编辑片段。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "5b22c5864e28d8a437edce3d36435e9e40a5a5edb013e262e1c3880ad9434688",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "solve",
+            "wait",
+            "Line.157132.normamps=200",
+            "Line.157132.emergamps=333",
+            "Line.157168.normamps=1800"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/StoCtrl_Current_PeakShave/Add_Issues.dss\", line: 3]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "Examples/StoCtrl_SeasonTarget/Seasons.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "season_settings",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅季节评级曲线与全局Season设置，没有Circuit；依赖父模型，不能冒充年度研究入口。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "8c7d8086b3f76ca2a776032650c0c89a61a5193add2ae6730ad240ee79103442",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New XYCurve.seasonsrat npts=46 xarray=[0,2880,2881,7296,7297,8760,11640,11641,16056,16057,17520,20400,20401,24816,24817,26280,29160,29161,33576,33577,35040,37920,37921,42336,42337,43800,46680,46681,51096,51097,52560,55440,55441,59856,59857,61320,64200,64201,68616,68617,70080,72960,72961,77376,77377,78840] yarray=[1,1,0,0,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0,1,1,1,0,0,1,1]",
+            "set SeasonRating=true SeasonSignal=seasonsrat"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this Set command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/Examples/StoCtrl_SeasonTarget/Seasons.dss\", line: 2]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "IEEETestCases/123Bus/WindRamp.DSS",
+        "catalog_status": "unsupported",
+        "category": "missing_official_waveform",
+        "scan_policy": "skip_missing_inputs",
+        "reason": "独立扫描排除：完整IEEE123研究引用Windoutput.txt，固定发行树按不区分大小写搜索仍无此文件，原生报CSV无法打开；缺必要官方波形，不合成或替换输入。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "97f6a114cd1de9c2d5eda6701165f6835ccc2eb10e75531fb134b5395d9cebc2",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "Compile (IEEE123Master.dss)",
+            "RegControl.creg1a.maxtapchange=1  Delay=15",
+            "RegControl.creg2a.maxtapchange=1  Delay=30",
+            "RegControl.creg3a.maxtapchange=1  Delay=30",
+            "RegControl.creg4a.maxtapchange=1  Delay=30"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#70401) CSV file \"Windoutput.txt\" could not be opened\n[file: \"${UPSTREAM_SOURCE_ROOT}/IEEETestCases/123Bus/WindRamp.DSS\", line: 22]",
+          "native_circuit_count_after_redirect": 1,
+          "required_external_files": [
+            "Windoutput.txt"
+          ]
+        }
+      },
+      {
+        "source_path": "IEEETestCases/123Bus/WindRampRevRegTest.DSS",
+        "catalog_status": "unsupported",
+        "category": "missing_official_waveform",
+        "scan_policy": "skip_missing_inputs",
+        "reason": "独立扫描排除：完整IEEE123研究引用Windoutput.txt，固定发行树按不区分大小写搜索仍无此文件，原生报CSV无法打开；缺必要官方波形，不合成或替换输入。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "9f60ce759800669950671d1f6ad743f7c4d59c355977c10814078493a586669e",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "Compile (IEEE123Master.dss)",
+            "RegControl.creg1a.maxtapchange=1  Delay=15",
+            "RegControl.creg2a.maxtapchange=1  Delay=30",
+            "RegControl.creg3a.maxtapchange=1  Delay=30",
+            "RegControl.creg4a.maxtapchange=1  Delay=30"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#70401) CSV file \"Windoutput.txt\" could not be opened\n[file: \"${UPSTREAM_SOURCE_ROOT}/IEEETestCases/123Bus/WindRampRevRegTest.DSS\", line: 20]",
+          "native_circuit_count_after_redirect": 1,
+          "required_external_files": [
+            "Windoutput.txt"
+          ]
+        }
+      },
+      {
+        "source_path": "IEEETestCases/8500-Node/CloudTransient.dss",
+        "catalog_status": "unsupported",
+        "category": "session_execution",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅向已有8500节点电路增加光伏爬坡与量测，引用父网络line.l99但未导入Circuit；不能独立重建原始场景。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "212c40f5e2ea80ebd9d1ac9dcbef002a1533ce1d9a58bc184f52601e8015e05e",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "New Loadshape.Ramp 300  interval=(1 3600 /)  mult=(file=solarramp.csv)",
+            "New generator.solar bus1=450  kw=2000  kV=4.16  pf=1  duty=ramp  model=1",
+            "New monitor.M1  line.l99 1",
+            "set mode=duty",
+            "set stepsize=1s number=300"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#70401) CSV file \"solarramp.csv\" could not be opened\n[file: \"${UPSTREAM_SOURCE_ROOT}/IEEETestCases/8500-Node/CloudTransient.dss\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "IEEETestCases/ieee9500dss/ieee9500_uuid.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "uuid_mapping",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅对象标识与UUID映射，无Circuit及研究命令；作为模型辅助数据保留，不包装为独立案例。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "c8c09bc75f01cf894507c7884b30788689efe6771f924def6c436137c3ea65e2",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "Circuit.source\t98490024-C44C-4359-8F78-E2F621B31337",
+            "Wiredata.1/0_3w_cs\t967A9F4F-876D-41E7-8994-3E3D68EEDF5E",
+            "Wiredata.1/0_acsr\t7E666729-6212-4AD7-978F-AA25C44C7B6F",
+            "Wiredata.4_wpal\t314B19EF-3476-4B92-BD50-CA32679F657B",
+            "Wiredata.4_acsr\t93CAFBC0-411D-477E-B362-5F113450E608"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#301) You must create a new circuit object first: \"new circuit.mycktname\" to execute this command.\n[file: \"${UPSTREAM_SOURCE_ROOT}/IEEETestCases/ieee9500dss/ieee9500_uuid.dss\", line: 1]",
+          "native_circuit_count_after_redirect": 0
+        }
+      },
+      {
+        "source_path": "IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss",
+        "catalog_status": "not_standalone_entry",
+        "category": "object_definitions",
+        "scan_policy": "skip_non_case",
+        "reason": "独立扫描排除：仅DOC网络保护器及参数，引用父网络的开关线路；没有Circuit及被监测线路，作为主案例保护配置保留。 仅跳过独立入口扫描，原始文件和依赖导入保留；补齐官方输入或父工程后须人工复核解除，不自动重开。",
+        "source_sha256": "f9acbf2a6c368d67b8019bd9c9bc2281c52504064aeab288d8e75e063abbdf62",
+        "evidence": {
+          "local_circuit_declarations": 0,
+          "closure_circuit_sources": [],
+          "missing_script_references": [],
+          "initial_statements": [
+            "var @nwp_iset_ct_pu = 0.5",
+            "var @nwp_inst_ct_pu = 0.0015",
+            "var @nwp_time_delay = 150",
+            "new relay.13_sw monitoredobj=line.13_sw monitoredterm=1 type=doc doc_tiltanglelow=95 doc_tripsettinglow=(3500 @nwp_inst_ct_pu *) delay=0 shots=1 normal=close",
+            "new relay.14_sw monitoredobj=line.14_sw monitoredterm=1 type=doc doc_tiltanglelow=95 doc_tripsettinglow=(3500 @nwp_inst_ct_pu *) delay=0 shots=1 normal=close"
+          ],
+          "native_redirect_completed": false,
+          "native_error": "(#265) You Must Create a circuit first: \"new circuit.yourcktname\"\n[file: \"${UPSTREAM_SOURCE_ROOT}/IEEETestCases/LVTestCaseNorthAmerican/network_protectors.dss\", line: 7]",
+          "native_circuit_count_after_redirect": 0
+        }
+      }
+    ],
+    "post_mark_scan": {
+      "execution_date": "2026-12-22",
+      "scope": "使用统一扫描入口真实启动剩余20条转换；29个新增标记均在进程启动前被排除。",
+      "binary_sha256": "b0159110f554d25ef4307e0a998292ef31b710718cfdb2543010a007c7c3bf7a",
+      "scanner_sha256": "4c198a2171fe7e9dcea6840e95b9a1be4b5f3fe1e70b4a001ab5e78e8914201b",
+      "receipt_sha256": "4f65dd982e2837e04c963b8d9cc370e09cc7d7a571d5b9bbe5c440f08b3625f7",
+      "summary": {
+        "check_status_counts": {
+          "not_run": 20
+        },
+        "conversion_status_counts": {
+          "diagnostic_failure": 20
+        },
+        "entries_scanned": 20,
+        "entries_skipped": 573,
+        "exclusion_policy_counts": {
+          "skip_missing_inputs": 4,
+          "skip_native_reference": 5,
+          "skip_native_runtime": 4,
+          "skip_non_case": 560
+        },
+        "model_entries_scanned": 0,
+        "native_entries_skipped": 5,
+        "unsupported_entries_scanned": 20
+      },
+      "new_exclusions_not_launched": true,
+      "remaining_records": [
+        {
+          "source_path": "EPRITestCircuits/ckt5/Run_Master_ckt5-7proc-V2.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.LINECODE.RELIABILITY_RETAINED",
+            "PSA.DSS.SET.UNSUPPORTED",
+            "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "EPRITestCircuits/ckt5/Run_Master_ckt5-7proc.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.LINECODE.RELIABILITY_RETAINED",
+            "PSA.DSS.SET.UNSUPPORTED",
+            "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/ADiakoptics/ckt24/master_ckt24.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.ENERGY_METER.AUTO_ZONE_OWNERSHIP_UNREPRESENTABLE",
+            "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+            "READ.DSS.CONTROL_NOT_EXECUTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/ADiakoptics/EPRI_Ckt5-G/Master.DSS",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.LINECODE.RELIABILITY_RETAINED",
+            "PSA.DSS.SET.UNSUPPORTED",
+            "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/ADiakoptics/EPRI_Ckt7-G/Master_ckt7.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.SET.UNSUPPORTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/ADiakoptics/IEEE_123_Bus-G/Master.DSS",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED",
+            "PSA.DSS.REGCONTROL.EVENT_LOG_RETAINED",
+            "PSA.DSS.SET.UNSUPPORTED",
+            "PSA.DSS.TRANSFORMER.DEFAULT_METADATA_RETAINED",
+            "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+            "PSA.DSS.TRANSFORMER.PROPERTY_UNSUPPORTED",
+            "READ.DSS.CONTROL_NOT_EXECUTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/ADiakoptics/IEEE_13_Bus/IEEE13Nodeckt.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.EXECUTION.COMMAND_UNSUPPORTED",
+            "READ.DSS.CONTROL_NOT_EXECUTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Master.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.LINECODE.RELIABILITY_RETAINED",
+            "PSA.DSS.SET.UNSUPPORTED",
+            "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/ADiakoptics/TnDSystem/Transmission/Run_IEEE30.DSS",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.LINECODE.RELIABILITY_RETAINED",
+            "PSA.DSS.SET.UNSUPPORTED",
+            "PSA.DSS.TRANSFORMER.METADATA_RETAINED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/Dynamic_Expressions/Dynamic_KundurDynExp.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.DYNAMIC.MONITOR_REQUEST_UNSUPPORTED"
+          ]
+        },
+        {
+          "source_path": "Examples/GICExample/GIC_Example.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "TENSOREVAL.DSS.TRANSLATE.SET_UNSUPPORTED"
+          ]
+        },
+        {
+          "source_path": "Examples/IBRDynamics_Cases/GFL_IEEE123/Run_IEEE123Bus_GFLDaily_DynExp.DSS",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.PVSYSTEM.PROPERTY_UNSUPPORTED",
+            "PSA.DSS.STORAGE.PROPERTY_UNSUPPORTED"
+          ]
+        },
+        {
+          "source_path": "Examples/NCIM/Xmission_System_Kundur2Area/Master.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "TENSOREVAL.DSS.TRANSLATE.COMMAND_UNSUPPORTED",
+            "TENSOREVAL.DSS.TRANSLATE.SET_UNSUPPORTED"
+          ]
+        },
+        {
+          "source_path": "Examples/StoCtrl_SeasonTarget/Run_example.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.SEASON.SNAPSHOT_ONLY"
+          ]
+        },
+        {
+          "source_path": "Examples/UPFC_Test/UPFC_test_3.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.OBJECT.UNSUPPORTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY"
+          ]
+        },
+        {
+          "source_path": "Examples/VSConverter/vsc0test.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.OBJECT.UNSUPPORTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/VSConverter/vsc1test.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.OBJECT.UNSUPPORTED",
+            "PSA.DSS.REGCONTROL.EVENT_LOG_RETAINED",
+            "READ.DSS.CONTROL_NOT_EXECUTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/VSConverter/vsctest.dss",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.OBJECT.UNSUPPORTED",
+            "READ.DSS.CONTROL_NOT_EXECUTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/WindGenerator/WindGen_GFL_Dynamics/Run_IEEE123Bus_GFLDaily.DSS",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.DYNAMIC.ENERGY_METER_INERT",
+            "PSA.DSS.DYNAMIC.MONITOR_TARGET_UNSUPPORTED",
+            "PSA.DSS.OBJECT.UNSUPPORTED",
+            "READ.DSS.CONTROL_NOT_EXECUTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        },
+        {
+          "source_path": "Examples/WindGenerator/WindGen_QSTS/Run_IEEE123Bus_GFLDaily.DSS",
+          "conversion_status": "diagnostic_failure",
+          "diagnostics": [
+            "PSA.DSS.OBJECT.UNSUPPORTED",
+            "READ.DSS.CONTROL_NOT_EXECUTED",
+            "READ.DSS.RETAINED_SOURCE_ONLY",
+            "READINESS.SOURCE.DEFAULTED"
+          ]
+        }
+      ]
+    },
+    "validation": {
+      "scanner_tests_passed": 24,
+      "catalog_tests_passed": 102,
+      "catalog_projected_bundles": 255,
+      "scanner_tests_log_sha256": "4afb2008454c25554367911c6e400f2a6a78dd25b89dff0f3e02b3851a319005",
+      "catalog_tests_log_sha256": "221845179c5e734c3fd877d7d334799b8c50514eabc2a7bafbbe7c6112b09527",
+      "catalog_validation_log_sha256": "776e68b8004b07395d34bdeba4ae78715e6d132fa8599e6310f6d6b6f9163dd8",
+      "red_green_verified": true,
+      "source_classifications_and_old_diagnostics_unchanged": true,
+      "historical_evidence_unchanged": true
+    }
+  },
+  "dynamic_expression_generator_publication_20261223": {
+    "scope_zh": "原样Kundur完整初始化+5000步、故障1001拍投入/1087拍清除与Line端子1开断、全部7Monitor；高精度原生参考，采用已授权近零相角口径。不声明默认精度逐分量全通过、PV/Storage DynamicExp或EMT。",
+    "source_path": "Examples/Dynamic_Expressions/Dynamic_KundurDynExp.dss",
+    "source_sha256": "e32d26c0e107007218bd46959ecf81c590ab1de474b80cc052455aea2d3d73b5",
+    "bundle": "Examples/Dynamic_Expressions/Dynamic_KundurDynExp.rssbundle",
+    "authorization": {
+      "date": "2026-12-23",
+      "user_reply": "同意",
+      "scope_zh": "仅本例V0/V2双方幅值<=1e-3V、中性I4双方<=1e-3A时，以复数实部/虚部及幅值按原1e-3验收；既有I0/I2规则继续适用。原始相角失败完整保留，其他角度及P/Q不变。",
+      "voltage_magnitude_ceiling_v": 0.001,
+      "current_magnitude_ceiling_a": 0.001,
+      "fixed_component_threshold": 0.001,
+      "raw_angle_failures_retained": 24996
+    },
+    "build": {
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "mems",
+        "--release",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--features",
+        "tensoreval-cli,with_tsa,with_dsa,aoe-strategy,suitesparse-static",
+        "--bin",
+        "tensoreval",
+        "--target-dir",
+        "/home/dongshufeng/IdeaProjects/eig-rs/target",
+        "--config",
+        "profile.release.package.mems.opt-level=0",
+        "--config",
+        "profile.release.package.mems.codegen-units=64"
+      ],
+      "parent_revision": "bbe5760b2b933bb31cff248aefddfbe11f7eb62b",
+      "sha256": "f4aa8eaeca18536802f9bdbefa4d356b939b15a6a79ef3c752533a31b32d5e48",
+      "default_features": false,
+      "archive_file": "build-proof.json",
+      "binary_sha256": "f4aa8eaeca18536802f9bdbefa4d356b939b15a6a79ef3c752533a31b32d5e48",
+      "source_input_count": 570,
+      "receipt_sha256": "8a5be64c7566efd5a3107cb1db42be8500d2e76a4844cb5454af125cf5ccbee1"
+    },
+    "reference_artifact": {
+      "path": "dynamic_expression_generator_reference_2026-12-23.tar.gz",
+      "sha256": "89d3b0e7f2bfc44534dd63fcdfe0bb48f60eb7ab631225e462277b6dc75fa404",
+      "bytes": 22632576,
+      "scope_zh": "原生默认/严格完整轨迹与7Monitor、源码和双设备非线性fixture、严格拒绝及授权验收、负控制与四模式独立运行证据。审查快照中的未授权/未发布状态保留为历史，不代替本次授权。",
+      "files": {
+        "authorization-20261223.json": "3ad8f7bc4b279be442738c8454223f6ff55ff004cbaacf506a546e22986dc87a",
+        "authorize_gate.py": "eeb8930a23e753b925640d377054bbd1d5573271674bd0f67d6281c3276b9008",
+        "authorized-policy-tests.log": "37d8a0769d6c800296764c21f8e08feca52d770d400afabe65713604062cf749",
+        "bound-suite.log": "1d7c47da384333f27d6385e3fbc4ccc5f0c96f50286838a9b3c01f69194a447c",
+        "build-proof.json": "8a5be64c7566efd5a3107cb1db42be8500d2e76a4844cb5454af125cf5ccbee1",
+        "build_cli.py": "1c731c2ce86fb535d1e39f781e139bc1f6fb72fb197bf8543d396edee0f14075",
+        "catalog-final.log": "776e68b8004b07395d34bdeba4ae78715e6d132fa8599e6310f6d6b6f9163dd8",
+        "catalog-full-publication.log": "4f0dab96728416b857a244453a5f36d624353eab4bc43884a9209b5803875c19",
+        "catalog-publication-final.log": "38b2c872c2270b359e99b87dcd3fbc9925ba6da6b1d661c7c65508ac092c895c",
+        "catalog-tests-final.log": "21c7e48d0b1ec908feef784bbce1fa55f2c9a7acf76382fa7578754a78bd1ed8",
+        "catalog-tests-publication-final.log": "74c03fc16fde9a2dfeff03db0ec8f472a5a8dfed04e9e982a912b4b7f64faee3",
+        "cli-tests-green.log": "3efecb9a7b851e5ebbd984331f73385c6be1b8a5e06eed21fcc66bb60a7d0db7",
+        "comparator-authorized.json": "bb83a793483e785f3f335ba3ea59f6b5053e0d1be4c429debcdaf8dfee59a622",
+        "comparator-final-low-angle-statistics.json": "30c9a93073a0a898cf9174d6384c19cf51513aeae885cdb777dba78058cdf703",
+        "comparator-final-strict.json": "84c1192209d93f91ae87ee037a8b30a7c41b8eecdfbb73d140af70970b6799d2",
+        "comparator-low-angle-statistics.py": "0e19bc0bdcef2a02566eaa3c1f3f5fc840bfacc90149a212c01c549c4c97c2b5",
+        "compare.py": "11640a7fe99cbe2fd7e0d65649bcfd6804ca6aa7672df49a7afe0bb0129b9b9a",
+        "compare_authorized.py": "d1e2f65d0207ee413379ebb9bd7a176acf8e4bb222fc2ef324f5f2f5c39e234f",
+        "final-review-summary.json": "90fbdaae383dd41229b008b7038e312feadca67de94cff5024f3867f4edd5ffc",
+        "finalize_publication.py": "91dd7eca6c91f964f05f05256fa2e841d5d9d93153aa9d11b6cd031c6c0d8b86",
+        "full-psa-final.log": "3305d5fc03281af2c6beb5b7c297c27493cd855286c58e00e1b7d39af4eb4d20",
+        "mems-dynamic-final.log": "468ad792a211a2dcababd28c9725676c343d6494f8acf939d2a3389ea4f30233",
+        "native/59n-regression/59NRelayDemo.dss": "3a69cffab74854194d4869cf741f32892d0870f7bc90dfb43a249d8c401a219b",
+        "native/59n-regression/builtin-history-analysis.json": "4935c657730d4de97490d12c38fd643a6ef86b058e833e4906c8b464aefc52e2",
+        "native/59n-regression/generator-properties.json": "8e2b901b5d77d5d448f072485714971b0ef8e74b9d299e4d13355527254ac4bc",
+        "native/59n-regression/m1.mon": "dde5d9088443756ee11c385ec445e08d5ea44413ca6f7b958c617c8e9a33eb18",
+        "native/59n-regression/native-batch.json": "0e9c4519b02a4d0d06bad38bad3c23d347ea06776855955795ec511a4104d53a",
+        "native/59n-regression/native-probe.json": "354abb3c330a637321fc879576767965cae9cb9aabe983a6d030002666f42ad3",
+        "native/__pycache__/generate_micro_fixtures.cpython-314.pyc": "5cba53f9de8a7f2f9324640c4bf3e1e524e872b433c563fee24883544b6526ad",
+        "native/artifact_hashes.json": "b4ace34bbec6a246cb8232e3c5b5b21f72a2f7f4dffdf53aaff4566a444096c6",
+        "native/audit.json": "1d1323cdad7880b7c12a867bf1a9f6e6c528989ba525b8fb933414f0a759a858",
+        "native/audit_references.py": "d37a38d2c2d83a447fcbc1f29d2f7ac3b4069058e98791a764b5c2903e6656c7",
+        "native/batch-default/g1d.mon": "d7f0851982870989aa98aead4f9c29b0017901d7277540fee08b6ab8d95519fe",
+        "native/batch-default/g1d.npz": "d83e2dfecb7532d21bc8dd5ffa7b0951c4d7ba602172ed670e58176b7e8511da",
+        "native/batch-default/g1outd.mon": "bd8b9969899983daa71ae39646ef19f7221636fdfaf4fa22daa09b3bfbe632ae",
+        "native/batch-default/g1outd.npz": "7d65e73ef41a62376c32895fced583f3118b57c45e550ef144556086213ea631",
+        "native/batch-default/g1seqd.mon": "5f219cb2f0e3e7685d5a756a4c9dda242ba8ee72fee20fe1d0208dc4678f703a",
+        "native/batch-default/g1seqd.npz": "fc47099d405a765fff3a67d8c2f05870372697040b2927389060187e95bd773b",
+        "native/batch-default/g1seqvid.mon": "a00eab6777aad21f6f83921b335863817f5e5c9b3599d5b3923db877ff2c64dd",
+        "native/batch-default/g1seqvid.npz": "6575041ec78e8da76a906f1ac7e5af1b690e1b0cb941edfb079e7353f7cfd7ca",
+        "native/batch-default/g1vid.mon": "39ab8d486d171fb54e92497dcd61da33a9a0eefe31ed3a56ffb1a68ff2bd3911",
+        "native/batch-default/g1vid.npz": "cdc69f9411f1bdc12f6c76e9d8e27c75fac0d70f5b3bb7599a23588c1bc5d02f",
+        "native/batch-default/line1d.mon": "a735f1b5016cb8a5942e3639c88121d33ada9054f5ba6d347b2fa14fedf1457b",
+        "native/batch-default/line1d.npz": "1103741a4eaf3a931cbd2207256e386d635fb381cdbf43f2d6d4688036f963bf",
+        "native/batch-default/line2d.mon": "31c94830f9f3122e62df657667d437967ce5feddac8dc7fad86f95723e64c2b4",
+        "native/batch-default/line2d.npz": "e608f19873d90769a0c3779d9a27c1bf9cc9ddeb010a52773990a5fdc58c6613",
+        "native/batch-default/metadata.json": "bb21cfe2ed8b25b3ef0f9fbce905ea09d2be54083ca387c9a25238aa32039f86",
+        "native/batch-default/monitors.json": "d3a44e7fc2c2ae610a8a0a32fb5284c579c174673086465f1e9c98205484817c",
+        "native/batch_vs_point.json": "7bb0d355000bf5d1ef28d8305ad9265e263b416e6d3fa1e5a8e3ea59c0dfb0ed",
+        "native/case/Dynamic_KundurDynExp.dss": "e32d26c0e107007218bd46959ecf81c590ab1de474b80cc052455aea2d3d73b5",
+        "native/case/SimpleDemo_Mon_g1d_1.csv": "8818e8ef8efc06dc6862de28ed921c0c1e839db4c5a36be1712fbafea473ecda",
+        "native/case/SimpleDemo_Mon_g1outd_1.csv": "a3feb95f8d6655f6f9f9955e1a4a42302fa9ab58888d3abc8de74e784bf48822",
+        "native/case/SimpleDemo_Mon_g1seqd_1.csv": "752c650b074c3806ba84379502e432896a05fb4b67ef71c5df00d8f56bf52035",
+        "native/case/SimpleDemo_Mon_line1d_1.csv": "2adc7a64aa5859c3f7598cb32ebf32f339d4076e9e05cc5651651c7764a57cd6",
+        "native/case/SimpleDemo_Mon_line2d_1.csv": "2a22d45c76df2c95b644598c9aa4780cc19db5b69404ee5588db15d225576aa5",
+        "native/default_vs_tight.json": "0e84f4fbfe3a24b9385e0df62d7e4e63697e2bd994368144056a0befef8e4299",
+        "native/generate_micro_fixtures.py": "31cac2d65f76f2bca29d32a0e59e647e4a33a730f2c98464d9214e27287af35c",
+        "native/generate_reference.py": "96f15f5c00fc5d251bd22660807cf33c989f2b9ed7e8c7824a6508d075b42054",
+        "native/generated-root-exports/SimpleDemo_Mon_g1d_1.csv": "0e0cf578c973f0aed109874b5df1be8a7d534764329e9f5c4313f8c5af7ba2aa",
+        "native/generated-root-exports/SimpleDemo_Mon_g1outd_1.csv": "33b2bbc0bebd1c5d97198f0400e7cee4d34888871c60795f14c4925b3e19f794",
+        "native/generated-root-exports/SimpleDemo_Mon_g1seqd_1.csv": "0a9739a94221375566f6293f8096c3646e0c8da30302a99258d1c3051cb9678e",
+        "native/generated-root-exports/SimpleDemo_Mon_line1d_1.csv": "5c8fb425c18807bbde9851b70567cae47ecda7c27aa3216f15700303918ae5c8",
+        "native/generated-root-exports/SimpleDemo_Mon_line2d_1.csv": "e103d9f7147433b38a9979516187e89faed5b143ecf3f27c71e0a925a62b34cd",
+        "native/generated-root-exports/provenance.json": "a9aadace2dbde3c3c6666f4c359b786a8e7037c11345c3d9e73e10deb246ecc7",
+        "native/investigate_pvstorage.py": "22f92ce79345e6837914a946cb34529d89a012242e0c7dbbe7c58cc8e5afe213",
+        "native/micro/binding_collision.dss": "44b1868ce0836799aa6f6d28553527de916e9da0aa90da65698accf9ed144634",
+        "native/micro/binding_collision.json": "431fa6403ce3a06a33cc351751f8a1de15b7729bb46e4a09ed264b011cf2cc9f",
+        "native/micro/builtin_ode_substitution.dss": "ec15234bc9c25139f77072b9e1f0ded5b61e694abe2fbb0c9cf3e39904a4a2c8",
+        "native/micro/builtin_ode_substitution.json": "b82463bd76e08f4c7a470483c7803c0527c58138774c5b33eb09db0c5aec3d4c",
+        "native/micro/kundur_initial_first3.json": "0d4fbe8d9c1d70bd54383e6b43fdfc6b60d5faec1287554d15ae78016e7eccef",
+        "native/micro/manual_first_step.json": "1ad1dbe65c1daa794224fdfe76507a116b495541df7452c69c3c2cdb8ed41285",
+        "native/micro/shared_nonlinear.dss": "b07f013f8070649413d2c45b4f387b1eb017ca77991e97d3f5c0d69abe473148",
+        "native/micro/shared_nonlinear.json": "9b747993fe4a001dec3c6be4f4b947951b3b39cab98ff5fb1790f80c9b92331e",
+        "native/micro/without_nonlinear.dss": "10c25263c762e84c8d91b3523a137428e769bf240601e28c400b8f226f20a832",
+        "native/micro/without_nonlinear.json": "cf8ab9768c0cfc502b51205d54a2aa0c85cfcfe02248b154aa8cb27405c50851",
+        "native/micro/zero_damping.dss": "342f0c94bedf8157f058f9f4a79fca5b5ba9204cb8a3f78ac858d96193e9caac",
+        "native/micro/zero_damping.json": "06ab0835e5fe3d92b6e1ae9cb0b58b3acbb0b2061e0ff2f7d79a45ec34458ce6",
+        "native/point-default/g1d.mon": "d7f0851982870989aa98aead4f9c29b0017901d7277540fee08b6ab8d95519fe",
+        "native/point-default/g1d.npz": "d83e2dfecb7532d21bc8dd5ffa7b0951c4d7ba602172ed670e58176b7e8511da",
+        "native/point-default/g1outd.mon": "bd8b9969899983daa71ae39646ef19f7221636fdfaf4fa22daa09b3bfbe632ae",
+        "native/point-default/g1outd.npz": "7d65e73ef41a62376c32895fced583f3118b57c45e550ef144556086213ea631",
+        "native/point-default/g1seqd.mon": "5f219cb2f0e3e7685d5a756a4c9dda242ba8ee72fee20fe1d0208dc4678f703a",
+        "native/point-default/g1seqd.npz": "fc47099d405a765fff3a67d8c2f05870372697040b2927389060187e95bd773b",
+        "native/point-default/g1seqvid.mon": "a00eab6777aad21f6f83921b335863817f5e5c9b3599d5b3923db877ff2c64dd",
+        "native/point-default/g1seqvid.npz": "6575041ec78e8da76a906f1ac7e5af1b690e1b0cb941edfb079e7353f7cfd7ca",
+        "native/point-default/g1vid.mon": "39ab8d486d171fb54e92497dcd61da33a9a0eefe31ed3a56ffb1a68ff2bd3911",
+        "native/point-default/g1vid.npz": "cdc69f9411f1bdc12f6c76e9d8e27c75fac0d70f5b3bb7599a23588c1bc5d02f",
+        "native/point-default/initial.json": "625b56fe186342342dd5ea8ddf42e9f5591491d985b8046f789272e0abc48b0b",
+        "native/point-default/line1d.mon": "a735f1b5016cb8a5942e3639c88121d33ada9054f5ba6d347b2fa14fedf1457b",
+        "native/point-default/line1d.npz": "1103741a4eaf3a931cbd2207256e386d635fb381cdbf43f2d6d4688036f963bf",
+        "native/point-default/line2d.mon": "31c94830f9f3122e62df657667d437967ce5feddac8dc7fad86f95723e64c2b4",
+        "native/point-default/line2d.npz": "e608f19873d90769a0c3779d9a27c1bf9cc9ddeb010a52773990a5fdc58c6613",
+        "native/point-default/metadata.json": "3d44b003b60251be5a8e04005bac781bddaf47c9fa5765ed37d3dcd8d24a8ead",
+        "native/point-default/monitors.json": "d3a44e7fc2c2ae610a8a0a32fb5284c579c174673086465f1e9c98205484817c",
+        "native/point-default/states.jsonl": "3b51e112a9770e82edcb7af0f458e657b594237a677d8c738d54cda6c2e7ea0f",
+        "native/pvstorage-investigation/Distrib/Examples/IBRDynamics_Cases/GFL_IEEE123/Run_IEEE123Bus_GFLDaily.DSS": "038cd23ee23a5c60cfc9f0f722432fb31eab2feec0598116c0d2083be94181c0",
+        "native/pvstorage-investigation/Distrib/Examples/IBRDynamics_Cases/GFL_IEEE123/Run_IEEE123Bus_GFLDaily_DynExp.DSS": "c8ff42dd599614b894ff02f8b0f2279ac2863a6fda66052fbd57d3241c1ac304",
+        "native/pvstorage-investigation/Distrib/Examples/IBRDynamics_Cases/GFL_IEEE123/ieee123_Mon_pvmonitor_1.csv": "8ed82ecf97edcea4f80d691187730531a334aaee09d01728cf39e095859f5dbe",
+        "native/pvstorage-investigation/Distrib/Examples/IBRDynamics_Cases/GFL_IEEE123/ieee123_Mon_pvstatevars_1.csv": "c00d994ba54f3d261f1f59011ae6fcd92db5a77cb9bad6e784f86c2a33b91a2a",
+        "native/pvstorage-investigation/Distrib/Examples/IBRDynamics_Cases/GFL_IEEE123/ieee123_Mon_pvvi_1.csv": "e85117c5d5375c01626ade3fb8e0746219999a7ea66020a83fefe4ab1c864b1d",
+        "native/pvstorage-investigation/Distrib/Examples/IBRDynamics_Cases/GFL_IEEE123/ieee123_Mon_stomonitor_1.csv": "9bb931aa3ed5937349af2e64ef4ad09b7b814ae7f3f938911478bf09919f2b4d",
+        "native/pvstorage-investigation/Distrib/Examples/IBRDynamics_Cases/GFL_IEEE123/ieee123_Mon_stostatevars_1.csv": "da2d04e065c6302b058706e6b7cfbf8b3cc9524d4096c117f907d5b9875ba0f8",
+        "native/pvstorage-investigation/Distrib/Examples/IBRDynamics_Cases/GFL_IEEE123/ieee123_Mon_stovi_1.csv": "9a0d614f619fac5c89ca74cbc56bf7091342572942bfb4990fa4a65bc5057997",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/BusCoords.dat": "0b409c0e5d99f365c0140bf38280c1d64932032f1ecb8ef83ae54d4ed0d2716f",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/CircuitPlottingScripts.dss": "83556a2dc2ccadca3c2137c457434cd08bdf6c401487e5830c19c17351489430",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/IEEE123Loads.DSS": "fd28f52836205506a1980b52c5a7e12ca585aa626c52a6249502c1c3b2fc2255",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/IEEE123Master.dss": "c92a69d9b218b1b2646ec7911783826229309038e72f16b848304c0457c0a54d",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/IEEE123Regulators.DSS": "cd6ad77980dc018631ce39faab528afce40b0b9a50a6bc1c9ac8049ffb8207d7",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/IEEE123Switches.dss": "ac54965aed134faba191bc24fbd4c0e6538a16d6154b49c5f7bb4886acaa20b9",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/IEEELineCodes.DSS": "40ef533dfcb22738edb1125b1e15e4a1a5d41b2cca4a2f969f5d955c9784daeb",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/P174_Run_SolarRamp.DSS": "830fc39e5df3898a96ccff6467c7cc3cbc89c9dcf34df7826ed20c6319633c33",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/P174_Run_VoltageProfile.DSS": "88699d72204689ec035a8f82c4c697632bb9fb71949d24175d5286cd00048842",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/PV5sdata1.csv": "a5fd17e068b048d97a6d826e72b6c36645c73bc700b6cef1d1650ee0c2365d8f",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/PVShape.dss": "12fb209be619df89709877591ffdc630096836b0c12ad314c4e32de626ab26fb",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/PaperLoadShape.txt": "14bebe07160de6e5e66621e7034b3a3bfb0a711b928b4834be1bf9abf79ffbc6",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/RevRegTest.dss": "05eb5e12b76eac754a88963a674f2e0cb77cec14b2317a912a780fcfbc6c3246",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/Run_IEEE123Bus.DSS": "6904b558b707a2a5cc6bbb0402a768db06ab32237afaa38944cb25de1bd8d6ec",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/Run_YearlySim.dss": "7231261d7f13e119b18c03ebe217cdfae3864adc6b453bee858a8fcb796dbac7",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/SetDailyLoadShape.DSS": "1b1fed46cbea31a5aaf1d3bbdc414dc7f6797693dcebbf7666c184df6341587a",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/SolarRamp-Mack.DSS": "4964b77d1e0bf9e1c6a020f95b842f092b5e757ec22c9411a90a251209a99ec7",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/SolarRamp.DSS": "27c7bec86917d13db5df05554f16c36b7682f48adf16ece0159f18d016f00a36",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/SolarRamp.csv": "59da0ea251c694886715541bcafe6d96996a086de22f5e0b36cd7f403f1d802e",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/StorageRamp.CSV": "7d33b86cb9459821fbb6e03866812edc5261fa643f1d73e971f4c73a0679feca",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/WindRamp.DSS": "97f6a114cd1de9c2d5eda6701165f6835ccc2eb10e75531fb134b5395d9cebc2",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/123Bus/WindRampRevRegTest.DSS": "9f60ce759800669950671d1f6ad743f7c4d59c355977c10814078493a586669e",
+        "native/pvstorage-investigation/Distrib/IEEETestCases/IEEELineCodes.DSS": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3",
+        "native/pvstorage-investigation/assessment.json": "6f8b8f1c09c817bb8ff349c297b2eba7c68191554f081a7274cfecd752b3001e",
+        "native/pvstorage-investigation/mode3-stage-audit.json": "a4468e4ba08f312349f65f6f43e191260eb3f673e872a24c1e910ac0c8c89859",
+        "native/pvstorage-investigation/native-probe.json": "ba6e026d456d2db6554a571593889d2c8c47e984bf0de0e017950444071f7e24",
+        "native/source/CktElement.pas": "835d975a965c9326ebbcdff60b33293b106c44938c3203e945bff165be63e21e",
+        "native/source/DSSGlobals.pas": "802dd8652911d442c3f105442cae3d25d3b1ce7fe825205563ab3b7f4d796adb",
+        "native/source/DynEqPCE.pas": "64933c035f0763dbb9f649db789daa2f84f47f6c4076bccf8bcbe030a9f8bc76",
+        "native/source/DynamicExp.pas": "ec1344888db255ffc7726d44debac53ed490019df072c9346b07a211791cf91a",
+        "native/source/InvControl.pas": "999dad661d5624ba8c4355395351b0b6dc00b1af06fee3f5e12185ac1e6a1c36",
+        "native/source/InvDynamics.pas": "6eef793d3d9b4883aa41c41dd9b5463e136289f7afb1b60e9088dbf99282c06d",
+        "native/source/Monitor.pas": "0bd6f960945263281a0013013e30ad55b74f3fcc628b6ae137b7c369a7d87a88",
+        "native/source/PCElement.pas": "c87995cf1df772984aa806cf694c63c02aa4fb740772b71596fb0ddadacb2d1d",
+        "native/source/PVsystem.pas": "9d18b80aac48ca2e65090da0864c5eaece72ed0de96ab646fc6aa18f3fe23bf7",
+        "native/source/SolutionAlgs.pas": "127a1f24fdfc921512493831c633cbfac6317a4bce6872ef4074b45fdd33ad45",
+        "native/source/Storage.pas": "4d81562317dab1c4a25ffda616bab3fcd6c40df2d0fe0582c69c8681cacfa57a",
+        "native/source/expected.json": "a14399658b02524da845d53e3f3161721849f03d36a771ca23cbb1b1ed995d80",
+        "native/source/generator.pas": "25d231b7560a51bbcf34c3cb4ccf3734168341dadb62a3517b3df5bb045cebe7",
+        "native/source/manifest.json": "30cf78dfaaa889347dcfadcbd4831fdd722ea5bcb78068448a2b50a41530e0b5",
+        "native/tight/g1d.mon": "839a09d2023f23f4edf8948df4c51ffe94d64f876fa8055e4379c3bd59a045bf",
+        "native/tight/g1d.npz": "eaaa0a37c0f137dd15270671f00ed562b88e4349411ef2aaf0008ece7b989e0e",
+        "native/tight/g1outd.mon": "eb44365e23f51be4e82f52e4bb3d1b61413c9aa81ba6db11c26575a2d8e67fbc",
+        "native/tight/g1outd.npz": "a06e1d596ea55c509010ebd6bb912a21e9406fbd657bc470ba11414c40a2ed59",
+        "native/tight/g1seqd.mon": "1f5b8bbed8aabd15872b17670422d15e72076394288a9d088875a8cb4cd25c5b",
+        "native/tight/g1seqd.npz": "249514864b1f1c7b7ed63a72bf0564caf27ff206e05fa1ac8927966d54826070",
+        "native/tight/g1seqvid.mon": "cc536ea2d50353bddcab4602abeffc8320de1dd84bc89c2b55c56afa4840545e",
+        "native/tight/g1seqvid.npz": "dfb559c966906ca6c9ec77880ff4e84908ed1698638db985141a7ef3217bae23",
+        "native/tight/g1vid.mon": "07f99c8c1ef6aeb7185225dc2cd1b2c95aa3fb14fccdab25a549faab6f2612d8",
+        "native/tight/g1vid.npz": "078527f844f80fc1cef116874f6897a395af60661e98f0102960cbf0149979a6",
+        "native/tight/initial.json": "9ff2b5234d767d80a1e64ec1ade62b0bc8a429a1cfca3aa123fa2ecdee496c18",
+        "native/tight/line1d.mon": "bd18bfd5df4830a393888a01e3c378e350bd7d96cbad5e174819a694176cf146",
+        "native/tight/line1d.npz": "5229bcea9e968893810459cf6a32539fbb288ffeed1143671cc01bc950d6f519",
+        "native/tight/line2d.mon": "30054cca62ad2db9a4859d8f97f26e01b6bf1996465e4c110be8dc0804451a7a",
+        "native/tight/line2d.npz": "6abeab656431f589759f0cc11c26148ef852c615290c53de48bb0096eb516f86",
+        "native/tight/metadata.json": "03f5b6cb9050c1658ab6b90c94a21e0fc8cad21a2a1cd7eb7d068465ee57fe27",
+        "native/tight/monitors.json": "74fbee85092e0590125558db26778bfc18ed8344774fe03b70ce22425aac5a40",
+        "native/tight/states.jsonl": "1c61e3d322f0a3dcfc3dca36c762a0fdff8c9a531a9ce663255872ce674cddf6",
+        "negative-controls-attribution.json": "62ec554c29e8949f644ea138c3ab0c4acfe0439588bb6c776c5a8f976814a1b7",
+        "probe-1/Dynamic_KundurDynExp.rssbundle/dss/Examples/Dynamic_Expressions/Dynamic_KundurDynExp.dss": "e32d26c0e107007218bd46959ecf81c590ab1de474b80cc052455aea2d3d73b5",
+        "probe-1/Dynamic_KundurDynExp.rssbundle/inputs/para.csv": "804e0ee82134689db945693edacd5c00a26bbc1b8ea7b90434cf7313a8c7dc02",
+        "probe-1/Dynamic_KundurDynExp.rssbundle/main.rss": "a18c09e81b277f624fa32765690f947e38a5ae0acca686f883336330b440ebbf",
+        "probe-1/Dynamic_KundurDynExp.rssbundle/managed.rss": "17e28fb17cea1cd2e4aa173e6501d2606d7ecf0ddb30dda08f33ec69215331e5",
+        "probe-1/Dynamic_KundurDynExp.rssbundle/manifest.json": "058a23bfefb231d1421637de85ac9e88138d6302ca3402079bd302159c9ebb79",
+        "probe-1/portable/frames/bus.parquet": "bcbd9f827eb3239e2e291cf0cde5e679811f4696b2819bdb5301b5f7c127f863",
+        "probe-1/portable/frames/capacitor.parquet": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac",
+        "probe-1/portable/frames/control_profile.parquet": "fe1b832045b59d9e6a00825ea981b1470db914722db4a8a5c59419131f8a6f17",
+        "probe-1/portable/frames/current_source.parquet": "fff0674788363dc69692437fa0484ac777b11e219c863891ac0908f92c307953",
+        "probe-1/portable/frames/event_input.parquet": "b1340b72f34d16e8d59ea1a1f5ea30ed596c3ca113d58ac87db700bf5e62da13",
+        "probe-1/portable/frames/fault.parquet": "633e424b8c078debbc1524a717bf8cbc5c652667f59ab6a1562219357e9d96a1",
+        "probe-1/portable/frames/fuse.parquet": "ace35b65f45ae8b2ddf784e567056ae9d2c3156d7296c94020e5ed14d972179f",
+        "probe-1/portable/frames/generator.parquet": "0315fb1dd715909057999533d595e96471a179fe5394071902eb101d0663e8b3",
+        "probe-1/portable/frames/ibr.parquet": "f9cf457c7ceea6d2a4214cef0c46c14fc2885ad01944669476887f1d1527b59f",
+        "probe-1/portable/frames/import_diagnostic.parquet": "9ef59e8b4ab65d7be355621aefe491fba5ff30bd20b387959d7af38b1c54285c",
+        "probe-1/portable/frames/line.parquet": "2197ebf3cc28669c7d195f1c341a15c51cb3e124c52e34f1f3921956083faf66",
+        "probe-1/portable/frames/linecode.parquet": "424a373bfde123b6a5c834a01c6318e812dd70c600fec69276c072ad3c679045",
+        "probe-1/portable/frames/load.parquet": "fdfcc5a3996968cab445e6309da2775f2f6a18b2ce89f4ff1a547f8e92b90d55",
+        "probe-1/portable/frames/monitor_input.parquet": "4a5a4f5234cff77153680b974b548e18d624c5044cdd003d6b80d866c16199c1",
+        "probe-1/portable/frames/motor.parquet": "e062dc88ddd9cf8a16d6e0da13feecebd2e7d53a36df2797fa5a75188b44bfee",
+        "probe-1/portable/frames/para.parquet": "327eccef4b47ab4e22c3313ec47f702e0393d9116d2021590b0c856e854ca965",
+        "probe-1/portable/frames/reactor.parquet": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+        "probe-1/portable/frames/recloser.parquet": "ec4a651ae0774f758224783b23cb51c72f55c329a2de0529cf890dc3cb8a359a",
+        "probe-1/portable/frames/relay.parquet": "37f7f778b091178f9fd8a215db9f74a1bc700de896a4b81882a6cb76b935376e",
+        "probe-1/portable/frames/shunt.parquet": "7781312404c59b9cb01624591036243f9b198b7203e680270d54aa95ea108d09",
+        "probe-1/portable/frames/spec.parquet": "733ccee4f2da71f9c9b5261ac7891b5dc96cf6ef948b341fc40dd847ecc22e98",
+        "probe-1/portable/frames/spectrum.parquet": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3",
+        "probe-1/portable/frames/storage.parquet": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+        "probe-1/portable/frames/switch.parquet": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a",
+        "probe-1/portable/frames/tcc_curve.parquet": "3a0bd4774db31f3341007898e3d4e56fe84150226c77c2a163e53b2c402af95e",
+        "probe-1/portable/frames/timeline.parquet": "cf173fc91a02199a3d20a9f86f19a4c6f24f313d82f0b76cff206e3b1ea77792",
+        "probe-1/portable/frames/transformer.parquet": "1ccab83b5ccd45b04bea3d4582e84c60cd02c18451442dbb4bfbf68c0e97bdc5",
+        "probe-1/portable/frames/transformer_impedance.parquet": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+        "probe-1/portable/frames/transformer_winding.parquet": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec",
+        "probe-1/portable/frames/voltage_source.parquet": "fd54b84fb6d528b892e5c810c80a592ab4be483691f4321997d2de8566dbd225",
+        "probe-1/portable/frames/xy_curve.parquet": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+        "probe-1/portable/managed.rss": "17e28fb17cea1cd2e4aa173e6501d2606d7ecf0ddb30dda08f33ec69215331e5",
+        "probe-1/portable/project.rss": "b6bae2b9f1bfaa8726bbf82ae3cd7bc2fa86d6d79c3937355fbf7882d82de8c8",
+        "probe-1/precision.csv": "804e0ee82134689db945693edacd5c00a26bbc1b8ea7b90434cf7313a8c7dc02",
+        "probe-1/results/branch_current.parquet": "e517d3673e2ec1e5661829edb5dc19ec49b62d402c63001a33a8f300e6b5e761",
+        "probe-1/results/bus_voltage.parquet": "b7e18d9829f4005819e21c159d53c2be12963bc9186e3abaa28242fde09a0fc0",
+        "probe-1/results/control_state.parquet": "bf67f9d4a4d85051b3a05ae82ba2110db92b5053b25e8620e236f45f41febb5d",
+        "probe-1/results/device_protection_connection.parquet": "f6979b31bb94d35b2401712c90740d877fb8cb033a048d8ad2a1213c4e9d522b",
+        "probe-1/results/device_state.parquet": "0f32f32af7e48aba4052cff97f71bcdb85836c12e3ebf7fdbd609fb92bbc2828",
+        "probe-1/results/event.parquet": "3b51932b9a3fece434310aa82fa4e03b3d6df31eeddbf51d6ec44931a847d389",
+        "probe-1/results/fault_state.parquet": "f980df357847a398842969865182995e6fcaf5d549530075f58b23272fc32488",
+        "probe-1/results/frt_state.parquet": "5462d1156e7f28272b3c16473a11cebbd44ceac0137d8e6168d3213a3be68381",
+        "probe-1/results/generator_state.parquet": "7b87bf93a94348f3c00219d98d77551abe04b8ca5097761edf12441302f32df3",
+        "probe-1/results/monitor.parquet": "a1e66377bd6cd408315cf4835f9e328fcc956ecd50a845b83549136b37a8dea8",
+        "probe-1/results/motor_state.parquet": "e2e27033f75a98de3e2a529bf51ec8611ec9d5b2de7305596ded834e0b079a6d",
+        "probe-1/results/protection_state.parquet": "f3554b09d82059eeedbf756f1cfa1f14f789e562077f48b100f23fb7bfbeb50c",
+        "probe-1/results/pvsystem_state.parquet": "b713a13ebbf636a3e077ab8e5a99561904b311e3eef1e482988ec9e432fa0c91",
+        "probe-1/results/solver_trace.parquet": "005301a3a93199a3d2cd756c982b9339456d8cb5826bbab3cc76eff9162b93b9",
+        "probe-1/results/source_flow.parquet": "0fa0c2e4a6894a91a3acd2a553a6dd295e4c03158bf403102ff52f06abae7271",
+        "probe-1/results/storage_state.parquet": "d23ca3ce573cf47f4a5e29296e1fa7bce38c7af9567fbd4d1bd007fb712d29cc",
+        "probe-1/runtime-proof.json": "1c3de41ccbbf08917ae684764ac1b617cf5dfd050d94e3d26f9ef0833bff6c1b",
+        "probe-proof.json": "e03ab754a4361b3b5df2a69556c9a02abd07a87ebdb653e4c59c65f76109127b",
+        "probe.py": "cf89b068d582476f791bb25b130fdf5d9e18964df589317663dd8ab1805c294a",
+        "publication-final-checks.json": "3d243c99eb2051ed45a89c862e666fb9ab05d5c74c2c77119d4fac77d34d2a35",
+        "publication-matrix-tests.log": "5831eee5c3a4e93c3d008f74ad23078c5ba41c1405beecb037fc3496c8652450",
+        "publish.py": "19ebc31a561be2be0abfdb1cbcdac2547ec321987adcd8c2f110de6d2194da2e",
+        "published-new-run.log": "0cb7b5ad47dfdb166ff3b407f4353db34d37e54c77c640b09e5ce5f216713f57",
+        "published-runtime-current-summary.json": "00c8cd47cd79add26b0d4eebfc08843664fa19480877f44ee0b130b484f253f7",
+        "published-runtime-verified-summary.json": "05967c81ac7acbb9f8f42ce3c502415c172a3523460d84a74e695f6524c1322a",
+        "runtime-linked-libraries.log": "f923ed3a99bfb4f9053ecdce8b2efd024c8793e8119a7c5c671f84d8f3c4ac98",
+        "scanner-tests-final.log": "4e9ee4773c2c0b98380916ccb49c3ad69599610f47bbc569c8b9867ea33cbe31",
+        "scanner-tests-publication-final.log": "22f26518a6d063bc6559d2273f609d5879df7e38e7bc5f070672e69cef23b462",
+        "test_authorized_gate.py": "2263eae45d83c74789dceb8ce23758d74fa5b25cf90bac15458d8afa96bf7040",
+        "update_docs.py": "bcf7772c07520c953ae98b58b235bfa3269e74edb7e54e216714565b3de361c9",
+        "validation-receipt-20261223.json": "a7f1026fc6812038fb39480a643eeee7352179f2db1862052f6018a71da086a1",
+        "verify_all_published.py": "4ed4ea121eb1d510f13b92a7de0a6e085fb1914a70ed90042477df65060267a3",
+        "verify_runtime.py": "35d9c4adb45acd42781c82820942867a12a10c02b69d6d811c55ec03bc1e90c5"
+      }
+    },
+    "parity": {
+      "accepted": true,
+      "fixed_threshold": 0.001,
+      "scalar_comparisons": 1720242,
+      "failure_count": 0,
+      "max_normalized_error": 6.775253049297573e-05,
+      "event_timing_passed": true,
+      "negative_control_baseline_passed": true,
+      "negative_controls_all_rejected": true,
+      "negative_controls": {
+        "near_zero_plus_0_002": {
+          "correctly_rejected": true,
+          "failure_count": 1
+        },
+        "near_zero_neutral_current_plus_0_002": {
+          "correctly_rejected": true,
+          "failure_count": 1
+        },
+        "one_step_shift": {
+          "correctly_rejected": true,
+          "failure_count": 385330
+        },
+        "deleted_fault_first_sample": {
+          "correctly_rejected": true,
+          "failure_count": 300
+        },
+        "missing_open_line2_real_port": {
+          "correctly_rejected": true,
+          "failure_count": 11
+        }
+      },
+      "default_reference_bias_audit": {
+        "passed": false,
+        "failure_count": 2464,
+        "scope_zh": "独立保留默认原生参考偏差，不把默认轨迹声称为逐分量全部通过。"
+      },
+      "archive_file": "comparator-authorized.json",
+      "sha256": "bb83a793483e785f3f335ba3ea59f6b5053e0d1be4c429debcdaf8dfee59a622"
+    },
+    "strict_original_audit": {
+      "accepted": false,
+      "failure_count": 24996,
+      "physical_comparisons": 1560242,
+      "physical_failure_count": 0,
+      "angle_failures_by_monitor_channel": [
+        {
+          "identity": [
+            "g1seqvid",
+            "generator.g1",
+            1,
+            "0"
+          ],
+          "channel": "v_angle_deg",
+          "failure_count": 5000,
+          "max_normalized_error": 10.309946956300397,
+          "min_native_magnitude_on_failed_points": 2.3738508988374596e-12,
+          "max_native_magnitude_on_failed_points": 2.7991811180072546e-07,
+          "rule_zh": "只记录原始失败及对应幅值，近零序/中性角没有任何豁免或降级"
+        },
+        {
+          "identity": [
+            "g1seqvid",
+            "generator.g1",
+            1,
+            "0"
+          ],
+          "channel": "i_angle_deg",
+          "failure_count": 4998,
+          "max_normalized_error": 5.991517379649193,
+          "min_native_magnitude_on_failed_points": 2.8413523270320873e-11,
+          "max_native_magnitude_on_failed_points": 4.317141701903893e-06,
+          "rule_zh": "只记录原始失败及对应幅值，近零序/中性角没有任何豁免或降级"
+        },
+        {
+          "identity": [
+            "g1seqvid",
+            "generator.g1",
+            1,
+            "2"
+          ],
+          "channel": "v_angle_deg",
+          "failure_count": 5000,
+          "max_normalized_error": 11.446039574217048,
+          "min_native_magnitude_on_failed_points": 2.135981712683699e-12,
+          "max_native_magnitude_on_failed_points": 2.7991930551252153e-07,
+          "rule_zh": "只记录原始失败及对应幅值，近零序/中性角没有任何豁免或降级"
+        },
+        {
+          "identity": [
+            "g1seqvid",
+            "generator.g1",
+            1,
+            "2"
+          ],
+          "channel": "i_angle_deg",
+          "failure_count": 4999,
+          "max_normalized_error": 51.281842159279826,
+          "min_native_magnitude_on_failed_points": 4.718866616904016e-11,
+          "max_native_magnitude_on_failed_points": 4.3172026380489115e-06,
+          "rule_zh": "只记录原始失败及对应幅值，近零序/中性角没有任何豁免或降级"
+        },
+        {
+          "identity": [
+            "g1vid",
+            "generator.g1",
+            1,
+            "4"
+          ],
+          "channel": "i_angle_deg",
+          "failure_count": 4999,
+          "max_normalized_error": 2.264794636758677,
+          "min_native_magnitude_on_failed_points": 1.1326113658061132e-10,
+          "max_native_magnitude_on_failed_points": 1.2951421922480222e-05,
+          "rule_zh": "只记录原始失败及对应幅值，近零序/中性角没有任何豁免或降级"
+        }
+      ],
+      "archive_file": "comparator-final-strict.json",
+      "sha256": "84c1192209d93f91ae87ee037a8b30a7c41b8eecdfbb73d140af70970b6799d2"
+    },
+    "double_port_complex_audit": {
+      "passed": true,
+      "channels": [
+        {
+          "channel": "V0",
+          "unit": "V",
+          "angle_failed_samples": 5000,
+          "public_expected_max_magnitude": 2.7991811180072546e-07,
+          "public_actual_max_magnitude": 4.8450470643183584e-12,
+          "double_port_complex": {
+            "expected_max_abs_real": 1.3996168490848504e-07,
+            "expected_max_abs_imaginary": 2.424167178105563e-07,
+            "actual_max_abs_real": 3.183231456205249e-12,
+            "actual_max_abs_imaginary": 4.490630090003833e-12,
+            "expected_max_magnitude": 2.7991812031544263e-07,
+            "actual_max_magnitude": 4.8450470643183584e-12,
+            "real_component_error": {
+              "max_normalized_error": 1.3996168490848504e-07,
+              "max_absolute_error": 1.3996168490848504e-07,
+              "worst_normalized_step": 1,
+              "time_s": 0.001,
+              "actual_at_worst": 0.0,
+              "expected_at_worst": 1.3996168490848504e-07
+            },
+            "imaginary_component_error": {
+              "max_normalized_error": 2.4241853679995984e-07,
+              "max_absolute_error": 2.4241853679995984e-07,
+              "worst_normalized_step": 496,
+              "time_s": 0.496,
+              "actual_at_worst": -2.7284841053187847e-12,
+              "expected_at_worst": 2.424158083158545e-07
+            },
+            "magnitude_error": {
+              "max_normalized_error": 2.7991783202132274e-07,
+              "max_absolute_error": 2.7991783202132274e-07,
+              "worst_normalized_step": 4,
+              "time_s": 0.004,
+              "actual_at_worst": 0.0,
+              "expected_at_worst": 2.7991783202132274e-07
+            }
+          }
+        },
+        {
+          "channel": "V2",
+          "unit": "V",
+          "angle_failed_samples": 5000,
+          "public_expected_max_magnitude": 2.7991930551252153e-07,
+          "public_actual_max_magnitude": 6.1010759350204984e-12,
+          "double_port_complex": {
+            "expected_max_abs_real": 1.3996029224472295e-07,
+            "expected_max_abs_imaginary": 2.4241762730525807e-07,
+            "actual_max_abs_real": 5.4569682106375694e-12,
+            "actual_max_abs_imaginary": 5.4569682106375694e-12,
+            "expected_max_magnitude": 2.799191820495179e-07,
+            "actual_max_magnitude": 6.1010759350204984e-12,
+            "real_component_error": {
+              "max_normalized_error": 1.3995972381053434e-07,
+              "max_absolute_error": 1.3995972381053434e-07,
+              "worst_normalized_step": 261,
+              "time_s": 0.261,
+              "actual_at_worst": 3.410605131648481e-13,
+              "expected_at_worst": -1.3995938275002118e-07
+            },
+            "imaginary_component_error": {
+              "max_normalized_error": 2.4242126528406516e-07,
+              "max_absolute_error": 2.4242126528406516e-07,
+              "worst_normalized_step": 809,
+              "time_s": 0.809,
+              "actual_at_worst": -4.547473508864641e-12,
+              "expected_at_worst": 2.424167178105563e-07
+            },
+            "magnitude_error": {
+              "max_normalized_error": 2.799169636710019e-07,
+              "max_absolute_error": 2.799169636710019e-07,
+              "worst_normalized_step": 909,
+              "time_s": 0.909,
+              "actual_at_worst": 1.9057386696477137e-12,
+              "expected_at_worst": 2.7991886940967157e-07
+            }
+          }
+        },
+        {
+          "channel": "I0",
+          "unit": "A",
+          "angle_failed_samples": 4998,
+          "public_expected_max_magnitude": 4.317141701903893e-06,
+          "public_actual_max_magnitude": 6.769476045857444e-11,
+          "double_port_complex": {
+            "expected_max_abs_real": 3.739496605703607e-06,
+            "expected_max_abs_imaginary": 2.1577161533059552e-06,
+            "actual_max_abs_real": 5.820766091346741e-11,
+            "actual_max_abs_imaginary": 5.093170329928398e-11,
+            "expected_max_magnitude": 4.317141839594549e-06,
+            "actual_max_magnitude": 6.769476045857444e-11,
+            "real_component_error": {
+              "max_normalized_error": 3.7395002436824143e-06,
+              "max_absolute_error": 3.7395002436824143e-06,
+              "worst_normalized_step": 1,
+              "time_s": 0.001,
+              "actual_at_worst": -3.637978807091713e-12,
+              "expected_at_worst": 3.739496605703607e-06
+            },
+            "imaginary_component_error": {
+              "max_normalized_error": 2.157721610274166e-06,
+              "max_absolute_error": 2.157721610274166e-06,
+              "worst_normalized_step": 203,
+              "time_s": 0.203,
+              "actual_at_worst": 1.6370904631912708e-11,
+              "expected_at_worst": -2.157705239369534e-06
+            },
+            "magnitude_error": {
+              "max_normalized_error": 4.31713669471558e-06,
+              "max_absolute_error": 4.31713669471558e-06,
+              "worst_normalized_step": 1,
+              "time_s": 0.001,
+              "actual_at_worst": 5.1448789686149945e-12,
+              "expected_at_worst": 4.317141839594549e-06
+            }
+          }
+        },
+        {
+          "channel": "I2",
+          "unit": "A",
+          "angle_failed_samples": 4999,
+          "public_expected_max_magnitude": 4.3172026380489115e-06,
+          "public_actual_max_magnitude": 6.767031750401029e-11,
+          "double_port_complex": {
+            "expected_max_abs_real": 3.73806688003242e-06,
+            "expected_max_abs_imaginary": 2.1598825696855783e-06,
+            "actual_max_abs_real": 5.411493475548923e-11,
+            "actual_max_abs_imaginary": 5.4569682106375694e-11,
+            "expected_max_magnitude": 4.317202417587909e-06,
+            "actual_max_magnitude": 6.87616490592911e-11,
+            "real_component_error": {
+              "max_normalized_error": 3.73806688003242e-06,
+              "max_absolute_error": 3.73806688003242e-06,
+              "worst_normalized_step": 1,
+              "time_s": 0.001,
+              "actual_at_worst": 0.0,
+              "expected_at_worst": 3.73806688003242e-06
+            },
+            "imaginary_component_error": {
+              "max_normalized_error": 2.159895302611403e-06,
+              "max_absolute_error": 2.159895302611403e-06,
+              "worst_normalized_step": 1,
+              "time_s": 0.001,
+              "actual_at_worst": -1.2732925824820995e-11,
+              "expected_at_worst": 2.1598825696855783e-06
+            },
+            "magnitude_error": {
+              "max_normalized_error": 4.317189684662084e-06,
+              "max_absolute_error": 4.317189684662084e-06,
+              "worst_normalized_step": 1,
+              "time_s": 0.001,
+              "actual_at_worst": 1.2732925824820995e-11,
+              "expected_at_worst": 4.317202417587909e-06
+            }
+          }
+        },
+        {
+          "channel": "I4",
+          "unit": "A",
+          "angle_failed_samples": 4999,
+          "public_expected_max_magnitude": 1.2951421922480222e-05,
+          "public_actual_max_magnitude": 2.0502197445028827e-10,
+          "double_port_complex": {
+            "expected_max_abs_real": 1.121848242746637e-05,
+            "expected_max_abs_imaginary": 6.473143798757519e-06,
+            "actual_max_abs_real": 1.8189894035458565e-10,
+            "actual_max_abs_imaginary": 1.5643308870494366e-10,
+            "expected_max_magnitude": 1.2951421958374293e-05,
+            "actual_max_magnitude": 2.0502197445028827e-10,
+            "real_component_error": {
+              "max_normalized_error": 1.1218486065445177e-05,
+              "max_absolute_error": 1.1218486065445177e-05,
+              "worst_normalized_step": 1,
+              "time_s": 0.001,
+              "actual_at_worst": 3.637978807091713e-12,
+              "expected_at_worst": -1.121848242746637e-05
+            },
+            "imaginary_component_error": {
+              "max_normalized_error": 6.473173698395839e-06,
+              "max_absolute_error": 6.473173698395839e-06,
+              "worst_normalized_step": 203,
+              "time_s": 0.203,
+              "actual_at_worst": -5.093170329928398e-11,
+              "expected_at_worst": 6.47312276669254e-06
+            },
+            "magnitude_error": {
+              "max_normalized_error": 1.2951406958603408e-05,
+              "max_absolute_error": 1.2951406958603408e-05,
+              "worst_normalized_step": 1,
+              "time_s": 0.001,
+              "actual_at_worst": 1.4999770885397668e-11,
+              "expected_at_worst": 1.2951421958374293e-05
+            }
+          }
+        }
+      ],
+      "archive_file": "comparator-final-low-angle-statistics.json",
+      "sha256": "30c9a93073a0a898cf9174d6384c19cf51513aeae885cdb777dba78058cdf703"
+    },
+    "runtime": {
+      "scope": "仅原位/搬移/受管/离线功能与字节一致性，不替代原生数值门禁或授权发布",
+      "case": "Dynamic_KundurDynExp",
+      "binary_sha256": "f4aa8eaeca18536802f9bdbefa4d356b939b15a6a79ef3c752533a31b32d5e48",
+      "runtime_dependencies": [
+        "tensoreval"
+      ],
+      "runtime_path": "/nonexistent",
+      "frozen_input_count": 30,
+      "frozen_inputs_sha256": {
+        "bus": "bcbd9f827eb3239e2e291cf0cde5e679811f4696b2819bdb5301b5f7c127f863",
+        "line": "2197ebf3cc28669c7d195f1c341a15c51cb3e124c52e34f1f3921956083faf66",
+        "linecode": "424a373bfde123b6a5c834a01c6318e812dd70c600fec69276c072ad3c679045",
+        "load": "fdfcc5a3996968cab445e6309da2775f2f6a18b2ce89f4ff1a547f8e92b90d55",
+        "transformer": "1ccab83b5ccd45b04bea3d4582e84c60cd02c18451442dbb4bfbf68c0e97bdc5",
+        "voltage_source": "fd54b84fb6d528b892e5c810c80a592ab4be483691f4321997d2de8566dbd225",
+        "motor": "e062dc88ddd9cf8a16d6e0da13feecebd2e7d53a36df2797fa5a75188b44bfee",
+        "transformer_winding": "e30754c30f5d183bd62024a6bb583322ecf52d9de3db72fb979d3779e8b744ec",
+        "transformer_impedance": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+        "current_source": "fff0674788363dc69692437fa0484ac777b11e219c863891ac0908f92c307953",
+        "generator": "0315fb1dd715909057999533d595e96471a179fe5394071902eb101d0663e8b3",
+        "ibr": "f9cf457c7ceea6d2a4214cef0c46c14fc2885ad01944669476887f1d1527b59f",
+        "switch": "151a3403963988dd45775ec4c1dce0177afa045b2f3d65fc17ba75e7909bde0a",
+        "shunt": "7781312404c59b9cb01624591036243f9b198b7203e680270d54aa95ea108d09",
+        "capacitor": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac",
+        "reactor": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+        "spectrum": "d52cccb1467dd01bff5cd01b2c23db757ae43c9279d7b360e878f86665bd1bd3",
+        "control_profile": "fe1b832045b59d9e6a00825ea981b1470db914722db4a8a5c59419131f8a6f17",
+        "xy_curve": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+        "storage": "5e95ec456fbf2629be5f479dca44804a0827a1eb8c593433c21b658f80ff1c83",
+        "timeline": "cf173fc91a02199a3d20a9f86f19a4c6f24f313d82f0b76cff206e3b1ea77792",
+        "event_input": "b1340b72f34d16e8d59ea1a1f5ea30ed596c3ca113d58ac87db700bf5e62da13",
+        "tcc_curve": "3a0bd4774db31f3341007898e3d4e56fe84150226c77c2a163e53b2c402af95e",
+        "fuse": "ace35b65f45ae8b2ddf784e567056ae9d2c3156d7296c94020e5ed14d972179f",
+        "recloser": "ec4a651ae0774f758224783b23cb51c72f55c329a2de0529cf890dc3cb8a359a",
+        "relay": "37f7f778b091178f9fd8a215db9f74a1bc700de896a4b81882a6cb76b935376e",
+        "fault": "633e424b8c078debbc1524a717bf8cbc5c652667f59ab6a1562219357e9d96a1",
+        "spec": "733ccee4f2da71f9c9b5261ac7891b5dc96cf6ef948b341fc40dd847ecc22e98",
+        "para": "327eccef4b47ab4e22c3313ec47f702e0393d9116d2021590b0c856e854ca965",
+        "monitor_input": "4a5a4f5234cff77153680b974b548e18d624c5044cdd003d6b80d866c16199c1"
+      },
+      "dynamic_expression": {
+        "domain": "time",
+        "variables": [
+          "speed",
+          "mass",
+          "pshaft",
+          "pterm",
+          "damp",
+          "theta"
+        ],
+        "equations": [
+          {
+            "state": "speed",
+            "expression": "-1 mass / ( pterm damp speed * + pshaft - ) *"
+          },
+          {
+            "state": "theta",
+            "expression": "speed"
+          }
+        ],
+        "bindings": [
+          {
+            "variable": "speed",
+            "source": {
+              "kind": "constant",
+              "value": 0.0
+            }
+          },
+          {
+            "variable": "mass",
+            "source": {
+              "kind": "constant",
+              "value": 41221130.08921801
+            }
+          },
+          {
+            "variable": "pshaft",
+            "source": {
+              "kind": "initial",
+              "quantity": "p0"
+            }
+          },
+          {
+            "variable": "pterm",
+            "source": {
+              "kind": "input",
+              "quantity": "p"
+            }
+          },
+          {
+            "variable": "damp",
+            "source": {
+              "kind": "constant",
+              "value": 0.0
+            }
+          },
+          {
+            "variable": "theta",
+            "source": {
+              "kind": "initial",
+              "quantity": "edp"
+            }
+          }
+        ],
+        "outputs": [
+          "speed",
+          "theta"
+        ]
+      },
+      "solver_tolerance": 1e-12,
+      "complete_result_count": 16,
+      "outputs_sha256": {
+        "bus_voltage": "b7e18d9829f4005819e21c159d53c2be12963bc9186e3abaa28242fde09a0fc0",
+        "branch_current": "e517d3673e2ec1e5661829edb5dc19ec49b62d402c63001a33a8f300e6b5e761",
+        "source_flow": "0fa0c2e4a6894a91a3acd2a553a6dd295e4c03158bf403102ff52f06abae7271",
+        "pvsystem_state": "b713a13ebbf636a3e077ab8e5a99561904b311e3eef1e482988ec9e432fa0c91",
+        "storage_state": "d23ca3ce573cf47f4a5e29296e1fa7bce38c7af9567fbd4d1bd007fb712d29cc",
+        "motor_state": "e2e27033f75a98de3e2a529bf51ec8611ec9d5b2de7305596ded834e0b079a6d",
+        "event": "3b51932b9a3fece434310aa82fa4e03b3d6df31eeddbf51d6ec44931a847d389",
+        "solver_trace": "005301a3a93199a3d2cd756c982b9339456d8cb5826bbab3cc76eff9162b93b9",
+        "fault_state": "f980df357847a398842969865182995e6fcaf5d549530075f58b23272fc32488",
+        "protection_state": "f3554b09d82059eeedbf756f1cfa1f14f789e562077f48b100f23fb7bfbeb50c",
+        "frt_state": "5462d1156e7f28272b3c16473a11cebbd44ceac0137d8e6168d3213a3be68381",
+        "control_state": "bf67f9d4a4d85051b3a05ae82ba2110db92b5053b25e8620e236f45f41febb5d",
+        "device_state": "0f32f32af7e48aba4052cff97f71bcdb85836c12e3ebf7fdbd609fb92bbc2828",
+        "generator_state": "7b87bf93a94348f3c00219d98d77551abe04b8ca5097761edf12441302f32df3",
+        "device_protection_connection": "f6979b31bb94d35b2401712c90740d877fb8cb033a048d8ad2a1213c4e9d522b",
+        "monitor": "a1e66377bd6cd408315cf4835f9e328fcc956ecd50a845b83549136b37a8dea8"
+      },
+      "four_runtime_modes_all_results_byte_identical": true,
+      "source_files_hidden_for_offline_execution": true,
+      "files_sha256": {
+        "main.rss": "a18c09e81b277f624fa32765690f947e38a5ae0acca686f883336330b440ebbf",
+        "managed.rss": "17e28fb17cea1cd2e4aa173e6501d2606d7ecf0ddb30dda08f33ec69215331e5",
+        "manifest.json": "058a23bfefb231d1421637de85ac9e88138d6302ca3402079bd302159c9ebb79",
+        "inputs/para.csv": "804e0ee82134689db945693edacd5c00a26bbc1b8ea7b90434cf7313a8c7dc02",
+        "dss/Examples/Dynamic_Expressions/Dynamic_KundurDynExp.dss": "e32d26c0e107007218bd46959ecf81c590ab1de474b80cc052455aea2d3d73b5"
+      },
+      "executions": [
+        {
+          "name": "project",
+          "exit_code": 0,
+          "elapsed_s": 0.0319869271479547,
+          "log_sha256": "729ea056f7769bcce09d2f357b8d9074f492ddccb14259326970b0fe568e86a8"
+        },
+        {
+          "name": "original",
+          "exit_code": 0,
+          "elapsed_s": 2.368278688052669,
+          "log_sha256": "0cb7b5ad47dfdb166ff3b407f4353db34d37e54c77c640b09e5ce5f216713f57"
+        },
+        {
+          "name": "managed",
+          "exit_code": 0,
+          "elapsed_s": 2.468725555110723,
+          "log_sha256": "d2e800808f3c8be67047cf29f1e98173e4f32ee1f0192178308a26f430d61186"
+        },
+        {
+          "name": "relocated",
+          "exit_code": 0,
+          "elapsed_s": 2.367958321934566,
+          "log_sha256": "0cb7b5ad47dfdb166ff3b407f4353db34d37e54c77c640b09e5ce5f216713f57"
+        },
+        {
+          "name": "offline",
+          "exit_code": 0,
+          "elapsed_s": 2.3179295659065247,
+          "log_sha256": "d2e800808f3c8be67047cf29f1e98173e4f32ee1f0192178308a26f430d61186"
+        }
+      ]
+    },
+    "validation": {
+      "full-psa-final.log": {
+        "passed": 3587,
+        "sha256": "3305d5fc03281af2c6beb5b7c297c27493cd855286c58e00e1b7d39af4eb4d20"
+      },
+      "cli-tests-green.log": {
+        "passed": 171,
+        "sha256": "3efecb9a7b851e5ebbd984331f73385c6be1b8a5e06eed21fcc66bb60a7d0db7"
+      },
+      "mems-dynamic-final.log": {
+        "passed": 15,
+        "sha256": "468ad792a211a2dcababd28c9725676c343d6494f8acf939d2a3389ea4f30233"
+      },
+      "bound-suite.log": {
+        "passed": 391,
+        "sha256": "1d7c47da384333f27d6385e3fbc4ccc5f0c96f50286838a9b3c01f69194a447c"
+      }
+    },
+    "policy_boundary_tests_passed": 6,
+    "all_published_runtime": {
+      "count": 256,
+      "passed": 256,
+      "failed": 0,
+      "binary_sha256": "f4aa8eaeca18536802f9bdbefa4d356b939b15a6a79ef3c752533a31b32d5e48",
+      "scope": "同一最终冻结CLI实跑旧255包和新增正式发布位置；16项island_status语义审计。",
+      "old_bundle_summary": {
+        "count": 255,
+        "passed": 255,
+        "failed": 0,
+        "island_status_audits": 16,
+        "archive_file": "published-runtime-verified-summary.json",
+        "sha256": "05967c81ac7acbb9f8f42ce3c502415c172a3523460d84a74e695f6524c1322a"
+      },
+      "new_bundle_run": {
+        "index": 256,
+        "bundle": "Examples/Dynamic_Expressions/Dynamic_KundurDynExp.rssbundle",
+        "kind": "DynamicStudy",
+        "expected": [
+          "bus_voltage",
+          "branch_current",
+          "source_flow",
+          "pvsystem_state",
+          "storage_state",
+          "motor_state",
+          "event",
+          "solver_trace",
+          "fault_state",
+          "protection_state",
+          "frt_state",
+          "control_state",
+          "device_state",
+          "generator_state",
+          "device_protection_connection",
+          "monitor"
+        ],
+        "passed": true,
+        "exit_code": 0,
+        "elapsed_s": 2.1787581839598715,
+        "command": [
+          "/home/dongshufeng/IdeaProjects/eig-rs/target/psa-dynexp-20261222/tensoreval-final",
+          "--df",
+          "--output-format",
+          "parquet",
+          "--result-dir",
+          "/home/dongshufeng/IdeaProjects/eig-rs/target/psa-dynexp-20261222/published-new-results",
+          "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/rssbundle/Examples/Dynamic_Expressions/Dynamic_KundurDynExp.rssbundle"
+        ],
+        "runtime_path": "/nonexistent",
+        "outputs_sha256": {
+          "bus_voltage": "b7e18d9829f4005819e21c159d53c2be12963bc9186e3abaa28242fde09a0fc0",
+          "branch_current": "e517d3673e2ec1e5661829edb5dc19ec49b62d402c63001a33a8f300e6b5e761",
+          "source_flow": "0fa0c2e4a6894a91a3acd2a553a6dd295e4c03158bf403102ff52f06abae7271",
+          "pvsystem_state": "b713a13ebbf636a3e077ab8e5a99561904b311e3eef1e482988ec9e432fa0c91",
+          "storage_state": "d23ca3ce573cf47f4a5e29296e1fa7bce38c7af9567fbd4d1bd007fb712d29cc",
+          "motor_state": "e2e27033f75a98de3e2a529bf51ec8611ec9d5b2de7305596ded834e0b079a6d",
+          "event": "3b51932b9a3fece434310aa82fa4e03b3d6df31eeddbf51d6ec44931a847d389",
+          "solver_trace": "005301a3a93199a3d2cd756c982b9339456d8cb5826bbab3cc76eff9162b93b9",
+          "fault_state": "f980df357847a398842969865182995e6fcaf5d549530075f58b23272fc32488",
+          "protection_state": "f3554b09d82059eeedbf756f1cfa1f14f789e562077f48b100f23fb7bfbeb50c",
+          "frt_state": "5462d1156e7f28272b3c16473a11cebbd44ceac0137d8e6168d3213a3be68381",
+          "control_state": "bf67f9d4a4d85051b3a05ae82ba2110db92b5053b25e8620e236f45f41febb5d",
+          "device_state": "0f32f32af7e48aba4052cff97f71bcdb85836c12e3ebf7fdbd609fb92bbc2828",
+          "generator_state": "7b87bf93a94348f3c00219d98d77551abe04b8ca5097761edf12441302f32df3",
+          "device_protection_connection": "f6979b31bb94d35b2401712c90740d877fb8cb033a048d8ad2a1213c4e9d522b",
+          "monitor": "a1e66377bd6cd408315cf4835f9e328fcc956ecd50a845b83549136b37a8dea8"
+        },
+        "log_sha256": "0cb7b5ad47dfdb166ff3b407f4353db34d37e54c77c640b09e5ce5f216713f57"
+      }
+    },
+    "scan_inventory_after_publication": {
+      "schema": "psa.rssbundle-scan-inventory.v1",
+      "catalog_counts": {
+        "not_standalone_entry": 545,
+        "unsupported": 47,
+        "converted": 256
+      },
+      "remaining_entry_count": 592,
+      "excluded_count": 573,
+      "excluded_policy_counts": {
+        "skip_non_case": 560,
+        "skip_native_reference": 5,
+        "skip_missing_inputs": 4,
+        "skip_native_runtime": 4
+      },
+      "default_remaining_scan_count": 19,
+      "default_unsupported_scan_count": 19,
+      "remaining_scan_count_with_native_retry": 24,
+      "unsupported_scan_count_with_native_retry": 22,
+      "scope": "当前目录派生计数；排除标记中的历史计数不改写。"
+    },
+    "publication_checks": {
+      "passed": true,
+      "compatibility_and_reference_manifest_tests_passed": 64,
+      "catalog_tests_passed": 102,
+      "publication_catalog_tests_passed": 7,
+      "scanner_tests_passed": 24,
+      "authorized_boundary_tests_passed": 6,
+      "catalog_completeness": "256 projected bundles; zero completeness diagnostics",
+      "logs": {
+        "publication-matrix-tests.log": {
+          "passed": 64,
+          "archive_file": "publication-matrix-tests.log",
+          "sha256": "5831eee5c3a4e93c3d008f74ad23078c5ba41c1405beecb037fc3496c8652450"
+        },
+        "catalog-full-publication.log": {
+          "passed": 102,
+          "archive_file": "catalog-full-publication.log",
+          "sha256": "4f0dab96728416b857a244453a5f36d624353eab4bc43884a9209b5803875c19"
+        },
+        "catalog-tests-publication-final.log": {
+          "passed": 7,
+          "archive_file": "catalog-tests-publication-final.log",
+          "sha256": "74c03fc16fde9a2dfeff03db0ec8f472a5a8dfed04e9e982a912b4b7f64faee3"
+        },
+        "scanner-tests-publication-final.log": {
+          "passed": 24,
+          "archive_file": "scanner-tests-publication-final.log",
+          "sha256": "22f26518a6d063bc6559d2273f609d5879df7e38e7bc5f070672e69cef23b462"
+        },
+        "authorized-policy-tests.log": {
+          "passed": 6,
+          "archive_file": "authorized-policy-tests.log",
+          "sha256": "37d8a0769d6c800296764c21f8e08feca52d770d400afabe65713604062cf749"
+        }
+      }
     }
   }
 }

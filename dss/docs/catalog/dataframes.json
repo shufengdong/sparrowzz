@@ -2577,12 +2577,18 @@
         "open_dss_v_max_pu": "f64",
         "open_dss_status_fixed": "bool",
         "open_dss_q_fixed": "bool",
-        "open_dss_balanced": "bool"
+        "open_dss_balanced": "bool",
+        "dynamic_model": "str",
+        "dynamic_expression": "str"
       },
       "enums": {
         "execution_mode": [
           "CONSTANT_PQ",
           "CONSTANT_PV"
+        ],
+        "dynamic_model": [
+          "OPEN_DSS_BUILTIN_SYNCHRONOUS",
+          "OPEN_DSS_EXPRESSION_SYNCHRONOUS"
         ]
       },
       "contract": {
@@ -2928,6 +2934,21 @@
             "required": false,
             "nullable": true,
             "unit": "not_applicable"
+          },
+          {
+            "name": "dynamic_model",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "dynamic_expression",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的String；非null值是严格DynamicExpressionSpec JSON，顶层恰含domain、variables、equations、bindings、outputs，不接纳未知字段。domain仅time；variables为1至256个唯一标识符并决定槽位顺序，原变量及d前缀导数通道名也须唯一，首期拒绝x与dx等通道冲突声明；equations为1至256项{state,expression}，每个state已声明且仅有一个微分式；expression只接纳有限实数、已声明变量与+、-、*、/的标量RPN，每式最多4096词元、工作预算16384，保留原运算顺序。bindings为每个变量恰好一项{variable,source}；source严格为{kind:constant,value:有限f64}、{kind:initial,quantity:p0|q0|edp}或{kind:input,quantity:p|q|vmag|vang|imag|iang|s}。outputs恰含两个不同且有微分式的变量，依次映射速度偏差rad/s和转角rad；其他微分式仅保留导数，不自动积分。非null程序必须与dynamic_model=OPEN_DSS_EXPRESSION_SYNCHRONOUS成对存在；内置模型标签保持OPEN_DSS_BUILTIN_SYNCHRONOUS。DSS变量和绑定标签转小写，数值RPN使用赋值当时的Var环境；直接表入口变量名区分大小写。Initial量分别为初始化注入W、var、内部电势角rad；Input量使用阶段注入W、var、端口V/A/rad及视在功率VA，初始化为0并在首次积分阶段刷新。除零、非有限中间值、预算超限或非法JSON均返回错误；不加载user/shaft DLL。"
           }
         ],
         "stableKeys": [
@@ -2943,12 +2964,36 @@
           "flat_list_to_matrix",
           "scalar_to_string_list"
         ],
-        "rules": [],
+        "rules": [
+          {
+            "type": "enum",
+            "field": "dynamic_model",
+            "values": [
+              "OPEN_DSS_BUILTIN_SYNCHRONOUS",
+              "OPEN_DSS_EXPRESSION_SYNCHRONOUS"
+            ],
+            "caseInsensitive": true,
+            "whenPresent": true
+          },
+          {
+            "type": "conditional_required",
+            "fields": [
+              "dynamic_expression"
+            ],
+            "when": {
+              "field": "dynamic_model",
+              "equals": "OPEN_DSS_EXPRESSION_SYNCHRONOUS",
+              "caseInsensitive": true
+            }
+          }
+        ],
         "source": [
-          "psa/src/dsa/parse/devices.rs"
+          "psa/src/dsa/parse/devices.rs",
+          "psa/src/dsa/dynamics/expression.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "动态表达式按独立设备保存绑定、变量和预测历史；普通内置动态模型及旧单次Snapshot惰性元数据导入不额外物化dynamic_expression。可选、可为null的String；非null值是严格DynamicExpressionSpec JSON，顶层恰含domain、variables、equations、bindings、outputs，不接纳未知字段。domain仅time；variables为1至256个唯一标识符并决定槽位顺序，原变量及d前缀导数通道名也须唯一，首期拒绝x与dx等通道冲突声明；equations为1至256项{state,expression}，每个state已声明且仅有一个微分式；expression只接纳有限实数、已声明变量与+、-、*、/的标量RPN，每式最多4096词元、工作预算16384，保留原运算顺序。bindings为每个变量恰好一项{variable,source}；source严格为{kind:constant,value:有限f64}、{kind:initial,quantity:p0|q0|edp}或{kind:input,quantity:p|q|vmag|vang|imag|iang|s}。outputs恰含两个不同且有微分式的变量，依次映射速度偏差rad/s和转角rad；其他微分式仅保留导数，不自动积分。非null程序必须与dynamic_model=OPEN_DSS_EXPRESSION_SYNCHRONOUS成对存在；内置模型标签保持OPEN_DSS_BUILTIN_SYNCHRONOUS。DSS变量和绑定标签转小写，数值RPN使用赋值当时的Var环境；直接表入口变量名区分大小写。Initial量分别为初始化注入W、var、内部电势角rad；Input量使用阶段注入W、var、端口V/A/rad及视在功率VA，初始化为0并在首次积分阶段刷新。除零、非有限中间值、预算超限或非法JSON均返回错误；不加载user/shaft DLL。"
     },
     "ibr": {
       "required": {
@@ -5694,7 +5739,8 @@
         "tol": "f64",
         "line_model": "str",
         "result": "str",
-        "algorithm": "str"
+        "algorithm": "str",
+        "max_network_iterations": "u32_semantics"
       },
       "constraints": [
         "zero rows selects analysis defaults unless an analysis requires one row",
@@ -5703,7 +5749,8 @@
         "max_iter and max_control_iter are positive integers when present",
         "tol is finite and positive when present",
         "result requires exactly one row and is a comma-separated list without empty, unknown or duplicate names",
-        "algorithm 接受 normal/current_injection/radial/newton，忽略首尾空白和 ASCII 大小写；固定 PF/QSTS 门面忽略该字段，通用 PF/QSTS 省略时默认 Normal。"
+        "algorithm 接受 normal/current_injection/radial/newton，忽略首尾空白和 ASCII 大小写；固定 PF/QSTS 门面忽略该字段，通用 PF/QSTS 省略时默认 Normal。",
+        "DSS动态spec构造专用的显式调用方预算，不是普通PF新增消费字段。仅dss_dynamic_execution_spec_with_params及调用它的DSS动态入口/公开投影器读取：非null max_network_iterations优先，缺列或null才回退max_iter；有效值为1至u32::MAX的有限整数，只提高默认40轮，源码MaxIterations可继续提高；未提供时不把PF默认max_iter=100隐式传入。非法非空值原样进入spec并由受检动态入口拒绝，不静默默认或回退别名。直接ds_network_dynamics依旧读取显式spec.max_network_iterations，para中同名字段或max_iter不直接替代spec。"
       ],
       "row_count": "0_or_1",
       "schema_source": "psa/src/dsa/parse/params.rs",
@@ -5778,7 +5825,40 @@
               "enabledWhen": {
                 "state": "always"
               }
-            }
+            },
+            "description": "普通PF迭代预算；在DSS动态spec构造时还可作为显式max_network_iterations的低优先级别名，其他动态表入口不自动转换。"
+          },
+          {
+            "name": "max_network_iterations",
+            "dtype": "u32_semantics",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "omitted"
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "bounded",
+                "minimum": 0,
+                "maximum": 4294967295,
+                "minimumInclusive": false,
+                "maximumInclusive": true
+              },
+              "enum": {
+                "state": "not_applicable"
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            },
+            "description": "DSS动态spec构造专用的显式调用方预算，不是普通PF新增消费字段。仅dss_dynamic_execution_spec_with_params及调用它的DSS动态入口/公开投影器读取：非null max_network_iterations优先，缺列或null才回退max_iter；有效值为1至u32::MAX的有限整数，只提高默认40轮，源码MaxIterations可继续提高；未提供时不把PF默认max_iter=100隐式传入。非法非空值原样进入spec并由受检动态入口拒绝，不静默默认或回退别名。直接ds_network_dynamics依旧读取显式spec.max_network_iterations，para中同名字段或max_iter不直接替代spec。"
           },
           {
             "name": "max_control_iter",
@@ -5955,7 +6035,8 @@
               "base_frequency_hz",
               "max_iter",
               "max_control_iter",
-              "tol"
+              "tol",
+              "max_network_iterations"
             ],
             "whenPresent": true
           },
@@ -5968,10 +6049,12 @@
         ],
         "source": [
           "psa/src/dsa/parse/params.rs",
-          "mems/src/ml/expr_df/frame_ops.rs"
+          "mems/src/ml/expr_df/frame_ops.rs",
+          "psa/src/dsa/parse/dss_import/execution/params.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "DSS动态spec构造专用的显式调用方预算，不是普通PF新增消费字段。仅dss_dynamic_execution_spec_with_params及调用它的DSS动态入口/公开投影器读取：非null max_network_iterations优先，缺列或null才回退max_iter；有效值为1至u32::MAX的有限整数，只提高默认40轮，源码MaxIterations可继续提高；未提供时不把PF默认max_iter=100隐式传入。非法非空值原样进入spec并由受检动态入口拒绝，不静默默认或回退别名。直接ds_network_dynamics依旧读取显式spec.max_network_iterations，para中同名字段或max_iter不直接替代spec。"
     },
     "solution": {
       "required": {
@@ -14140,7 +14223,8 @@
               "enabledWhen": {
                 "state": "always"
               }
-            }
+            },
+            "description": "直接动态表入口的显式网络耦合迭代预算，缺省40。DSS构造器的仅提高、字段优先级及源码raises规则在构造阶段处理；不是PF para自动生效。"
           },
           {
             "name": "voltage_tolerance",
@@ -14326,10 +14410,12 @@
         ],
         "source": [
           "psa/src/dsa/dynamics/dataframe.rs",
-          "psa/src/dsa/dynamics/types.rs"
+          "psa/src/dsa/dynamics/types.rs",
+          "psa/src/dsa/parse/dss_import/execution/params.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "直接ds_network_dynamics从本显式spec读取网络耦合预算；DSS入口可通过dss_dynamic_execution_spec_with_params把调用方para构造成spec。DSS动态spec构造专用的显式调用方预算，不是普通PF新增消费字段。仅dss_dynamic_execution_spec_with_params及调用它的DSS动态入口/公开投影器读取：非null max_network_iterations优先，缺列或null才回退max_iter；有效值为1至u32::MAX的有限整数，只提高默认40轮，源码MaxIterations可继续提高；未提供时不把PF默认max_iter=100隐式传入。非法非空值原样进入spec并由受检动态入口拒绝，不静默默认或回退别名。直接ds_network_dynamics依旧读取显式spec.max_network_iterations，para中同名字段或max_iter不直接替代spec。"
     },
     "harmonic_para": {
       "context": [
@@ -20279,10 +20365,12 @@
         "allowedConversions": [],
         "rules": [],
         "source": [
-          "psa/src/dsa/dynamics/study_output.rs"
+          "psa/src/dsa/dynamics/study_output.rs",
+          "psa/src/dsa/dynamics/terminal_regularization.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "Exact模型下已物化且存在开导体的Line使用真实外部端电压；两端全部已表示导体节点各含一次原生EPSILON=1e-12实数接地导纳电流，包括全导体布局中的浮置中性导体。Ground端无未知节点、电压及该接地项电流贡献为0；物理中性回流不因此清零。矩阵盖章和端流投影一致，不增加结果字段，不豁免微小P/Q或放宽比较门槛。"
     },
     "network_dynamic_v12_source_flow": {
       "result_name": "source_flow",
@@ -22261,7 +22349,9 @@
         "relative_speed_rad_s",
         "speed_pu",
         "shaft_power_w",
-        "electrical_power_w"
+        "electrical_power_w",
+        "dynamic_variable_names",
+        "dynamic_variable_values"
       ],
       "contract": {
         "kind": "result",
@@ -22417,6 +22507,22 @@
             "required": true,
             "nullable": false,
             "unit": "W"
+          },
+          {
+            "name": "dynamic_variable_names",
+            "dtype": "list<str>",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "仅自定义表达式输出时追加，与值列成对出现；按声明变量顺序交错为v1,dv1,v2,dv2等，导数名称为d加变量原名；纯内置模型保持旧列集。"
+          },
+          {
+            "name": "dynamic_variable_values",
+            "dtype": "list<f64>",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "已接受快照的原变量及导数，长度与名称列相同且所有值有限；每设备/时间/sequence的相行一致；Generator Monitor mode3只读该快照而不重新求值。"
           }
         ],
         "stableKeys": [
@@ -22433,12 +22539,36 @@
         ],
         "columnAliases": {},
         "allowedConversions": [],
-        "rules": [],
+        "rules": [
+          {
+            "type": "paired_presence",
+            "fields": [
+              "dynamic_variable_names",
+              "dynamic_variable_values"
+            ]
+          },
+          {
+            "type": "equal_length",
+            "fields": [
+              "dynamic_variable_names",
+              "dynamic_variable_values"
+            ],
+            "whenPresent": true
+          },
+          {
+            "type": "finite",
+            "fields": [
+              "dynamic_variable_values"
+            ],
+            "whenPresent": true
+          }
+        ],
         "source": [
           "psa/src/dsa/dynamics/study_output.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "原generator_state基础列与逐相行保持；仅有自定义表达式设备时追加可选ListString名称和ListFloat64值两列，其他设备行可为null；mode3按v,dv交错顺序发布原变量及导数，不增加发布案例或验收结论。"
     },
     "network_dynamic_v12_device_protection_connection": {
       "result_name": "device_protection_connection",
@@ -35714,6 +35844,7 @@
         "dispatch_order",
         "open_dss_pv_factor",
         "dynamic_model",
+        "dynamic_expression",
         "dynamic_s_rating_va",
         "dynamic_xdp_pu",
         "dynamic_xdpp_pu",
@@ -36090,6 +36221,14 @@
             "unit": "not_applicable"
           },
           {
+            "name": "dynamic_expression",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的String；非null值是严格DynamicExpressionSpec JSON，顶层恰含domain、variables、equations、bindings、outputs，不接纳未知字段。domain仅time；variables为1至256个唯一标识符并决定槽位顺序，原变量及d前缀导数通道名也须唯一，首期拒绝x与dx等通道冲突声明；equations为1至256项{state,expression}，每个state已声明且仅有一个微分式；expression只接纳有限实数、已声明变量与+、-、*、/的标量RPN，每式最多4096词元、工作预算16384，保留原运算顺序。bindings为每个变量恰好一项{variable,source}；source严格为{kind:constant,value:有限f64}、{kind:initial,quantity:p0|q0|edp}或{kind:input,quantity:p|q|vmag|vang|imag|iang|s}。outputs恰含两个不同且有微分式的变量，依次映射速度偏差rad/s和转角rad；其他微分式仅保留导数，不自动积分。非null程序必须与dynamic_model=OPEN_DSS_EXPRESSION_SYNCHRONOUS成对存在；内置模型标签保持OPEN_DSS_BUILTIN_SYNCHRONOUS。DSS变量和绑定标签转小写，数值RPN使用赋值当时的Var环境；直接表入口变量名区分大小写。Initial量分别为初始化注入W、var、内部电势角rad；Input量使用阶段注入W、var、端口V/A/rad及视在功率VA，初始化为0并在首次积分阶段刷新。除零、非有限中间值、预算超限或非法JSON均返回错误；不加载user/shaft DLL。"
+          },
+          {
             "name": "dynamic_s_rating_va",
             "dtype": "f64",
             "required": true,
@@ -36157,12 +36296,24 @@
         "sortKeys": [],
         "columnAliases": {},
         "allowedConversions": [],
-        "rules": [],
+        "rules": [
+          {
+            "type": "enum",
+            "field": "dynamic_model",
+            "values": [
+              "OPEN_DSS_BUILTIN_SYNCHRONOUS",
+              "OPEN_DSS_EXPRESSION_SYNCHRONOUS"
+            ],
+            "caseInsensitive": true,
+            "whenPresent": true
+          }
+        ],
         "source": [
           "psa/src/dsa/parse/dss_sequence_schema.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "固定序列v1在原generator表位置保留可选dynamic_expression String，接纳旧缺列；列存在性元数据不得丢弃非null程序；不增加表或改变表位置。"
     },
     "ibr": {
       "columns": [

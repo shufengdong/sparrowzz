@@ -22,8 +22,8 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 
 | `status` | 来源记录数 | 含义 |
 |---|---:|---|
-| `converted` | 255 | 已按各自参考口径验收并发布；最新加入原样 VCCS 波形动态研究 |
-| `unsupported` | 48 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
+| `converted` | 256 | 已按各自参考口径验收并发布；最新加入原样 Generator DynamicExp 动态研究 |
+| `unsupported` | 47 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
 | `not_standalone_entry` | 545 | 无研究命令的模型、公共定义、模板或会话片段；其中完整模型可继续评估显式研究请求，不能把全部条目当作可发布案例 |
 | 合计 | 848 | 与转换报告的来源条目集合一致；本次扫描无超时 |
 
@@ -32,8 +32,8 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 原生参考已确认不可用的来源在 `conversion_report.csv` 标注为
 `native_status=nonconvergent/crash`、`scan_policy=skip_native_reference`，原有 `status` 保持不变。
 目前固定 DSS C-API 0.14.5 后端下排除以下 5 条。叠加下述独立案例范围标记后，默认剩余
-扫描范围为 **49 / 593**，其中 `unsupported` 为 **37 / 48**。本机文件大小写、缺输入和报告命令兼容问题分别保留，
-可修复的问题不据此永久排除，其他 OpenDSS 版本的能力也不由这份记录推断。
+扫描范围为 **19 / 592**，其中 `unsupported` 为 **19 / 47**。缺必要输入单独按下文标记，
+不与原生不收敛混淆；其他 OpenDSS 版本的能力也不由这份记录推断。
 
 | 来源 | 原生参考状态 |
 |---|---|
@@ -43,7 +43,7 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 | `Examples/ADiakoptics/TnDSystem/Transmission/Torn_Circuit/Master_Interconnected.dss` | Normal/Newton 诊断均不收敛 |
 | `EPRITestCircuits/ckt5/Run_Master_ckt5.dss` | 当前原生后端崩溃，退出码 `-11` |
 
-另外 **539 条来源**已逐项记录独立案例扫描的排除原因，原 `status` 和历史诊断继续保留：
+首批另有 **539 条来源**已逐项记录独立案例扫描的排除原因，原 `status` 和历史诊断继续保留：
 
 | 来源类别 | 数量 | 排除原因 |
 |---|---:|---|
@@ -58,22 +58,67 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 | 原生并行性能演示 | 1 | `PProcessing_scripting.dss` 的 actor、CPU／NUMA 和性能统计不作为电气案例兼容目标 |
 | 外部 UserModel／DLL ABI | 3 | Kersting 三个入口显式要求 `Model=6 Usermodel=IndMach012a`；不加载原生 DLL 或替换模型后声称原样支持 |
 
-前八类共 **535 条**使用 `scan_policy=skip_non_case`，后两类共 **4 条**使用
+上述首批前八类共 **535 条**使用 `scan_policy=skip_non_case`，后两类共 **4 条**使用
 `scan_policy=skip_native_runtime`，两者的 `native_status` 留空，不误标为原生求解失败。
 这些标记只影响独立案例选择，不删除文件、不屏蔽主案例的依赖，也不排除其他四线制网络。
-VSConverter、WindGen、GIC、DynamicExp 和年度储能控制等真实能力缺口继续保留候选资格；HWDyn 已按下述波形动态合同发布。
+VSConverter、WindGen、GIC、PVSystem/Storage DynamicExp 和年度储能控制等未发布来源继续保留候选资格；HWDyn 及有界 Generator DynamicExp 已按下述合同发布。
+
+2026-12-22 继续逐项核验后，新增 **29 条**不参与独立扫描的来源：
+
+| 新增排除类别 | 数量 | 依据 |
+|---|---:|---|
+| 无完整电路的会话／运行／修改脚本 | 11 | 需要已有 Circuit、线路或机组会话；不补电路凑数 |
+| 无 Circuit 的定义、转引、坐标及辅助数据 | 12 | 递归导入闭包没有 Circuit；仍作为主案例依赖或辅助数据保留 |
+| 教学片段／未实例化模板 | 2 | 无供电电路，且包含重复教学对象或字面占位符 |
+| 缺父入口曲线的子站模型 | 2 | ckt7 缺 `25609_A` 等 Yearly 曲线，J1 缺 `AggLoadProfile`；原生导入报曲线不存在 |
+| 缺官方风电波形的完整入口 | 2 | 两个 WindRamp 都引用固定发行树中不存在的 `Windoutput.txt`；原生报 CSV 无法打开 |
+
+其中前 **25 条**标记 `skip_non_case`，后 **4 条**标记 `skip_missing_inputs`，`native_status` 均留空。
+缺必要输入不等同于后端不收敛，也不等同于缺设备模型；不合成曲线、不删除声明凑成可运行输入。
+这 29 条不会因原生重试选项或求解器改进自动恢复；取得匹配的官方输入或完整父入口后，
+须人工核实原样执行和数值门禁再解除标记。所有原始文件、主案例依赖、旧诊断及 `status` 保留。
+当前四类排除计数为：`skip_non_case=560`、`skip_missing_inputs=4`、
+`skip_native_runtime=4`、`skip_native_reference=5`。
+2026-12-22 发布前，统一扫描入口已实际复扫当时剩余 20 条，29 条新增标记均在启动进程前排除；
+24 项扫描器回归和 102 项目录回归通过，255 个既有 bundle 的投影目录校验无缺口。
 
 后续在 eig-rs 根目录统一使用 `psa/ci/scan_rssbundle_candidates.py --scope remaining`，
 或调用其 `load_scan_entries(..., scope="remaining")`，自动在启动进程前跳过这些来源并在回执中
-保留 `excluded_entries`、跳过总数和按策略分类的计数。目前共排除 **544 条**，默认扫描剩余 **49 条**，
-包括 37 条 `unsupported` 和 12 条完整性仍待评估的模型／会话入口，不能将这 49 条直接视为待发 bundle。
+保留 `excluded_entries`、跳过总数和按策略分类的计数。目前共排除 **573 条**，默认扫描剩余 **19 条**，
+均为 `unsupported`；来源分类和已发布数量不因排除标记改变。
 只有人工显式指定 `--retry-native-failures` 才重试此前 5 条原生失败来源；该选项不会恢复另外
-539 条范围排除项，此时扫描范围为 **54 条**（其中 `unsupported` 为 40 条），标记不会自动清除。
+568 条范围／输入排除项，此时扫描范围为 **24 条**（其中 `unsupported` 为 22 条），标记不会自动清除。
 逐项原因、源文件哈希和证据见[机器证据](remaining_ordered_parity_2026-12-09.json)的
-`native_reference_scan_exclusions` 和 `publication_scope_scan_exclusions`；历史扫描记录保留原来的范围，
+`native_reference_scan_exclusions`、`publication_scope_scan_exclusions` 和
+`incomplete_source_scan_exclusions_20261222`；历史扫描记录保留原来的范围，
 不作为后续扫描输入策略。
 
 当前扫描计数见同一机器证据的 `scan_inventory`；排除标记部分保留创建时的历史计数，后续发布不改写这些快照。
+
+<a id="generator-dynamic-expression-publication"></a>
+
+2026-12-23 发布原样 [Dynamic_KundurDynExp](Examples/Dynamic_Expressions/Dynamic_KundurDynExp.rssbundle)：
+保留 Snapshot 初值、完整 5000 步／1ms 时间网格、全部 7 个 Monitor，以及第1001拍故障投入、
+第1087拍故障清除和线路首端三相开断。生产能力复用 `eig-expr` 受限求值、固定变量槽位和
+每台设备独立的两阶段状态，不识别案例名或写死微分公式。冻结 `tol=1e-12,max_iter=1000`，
+迭代预算经通用 DSS 动态 `spec` 构造器传递，原始 DSS 字节不变。
+
+**1,720,242 项授权口径检查全部通过**，最大归一化误差 `6.7752530493e-5`，固定逐分量
+门槛仍为 `1e-3`。用户明确授权本例：V0/V2 两侧幅值均≤`1e-3 V`，I0/I2 及中性 I4
+两侧幅值均≤`1e-3 A` 时，以复数实部／虚部及幅值验收；其他角度和全部 P/Q 门槛不变。
+原始严格门禁的 **24,996 项近零相角失败**完整保留，默认精度原生参考的偏差也单独保留，
+不声称默认精度轨迹逐分量全部通过。1,560,242 项非角度物理量零失败；双精度真实端口
+复算的近零序量及中性电流另外核验，不以公开幅角还原值冒充原生双精度序端口。
+五项真实候选损坏负控制及六项授权范围边界检查通过。
+
+30 张冻结输入与16张完整结果在原位、改名搬移、受管和隐藏 DSS 的离线运行中逐字节一致。
+同一最终冻结 CLI 实跑旧255包及新增正式目录，合计 **256通过、0失败**，16份孤岛语义审计通过。
+运行只需 `tensoreval`；Python/OpenDSS 用于开发期独立验收。PSA 3587项、表达式391项、
+MEMS动态15项和CLI171项回归通过。PVSystem/Storage 的逐相电流、PI调制器及单DynOut适配
+仍未实现，不因本例通过而声称支持；也不声明完整 DynamicExp 或 EMT。
+完整原生轨迹、严格失败及授权验收、双设备非线性参考、构建身份和独立运行证据见
+[`dynamic_expression_generator_reference_2026-12-23.tar.gz`](dynamic_expression_generator_reference_2026-12-23.tar.gz)，
+机器记录为[同一证据文件](remaining_ordered_parity_2026-12-09.json)的 `dynamic_expression_generator_publication_20261223`。
 
 <a id="vccs-waveform-publication"></a>
 
@@ -172,20 +217,18 @@ Normal、Newton 与辐射状采用同一本构；40 表投影、序列兼容、�
 实施前使用 Kundur 冻结 CLI 复扫 55 条的历史记录保留在 `remaining_capability_frontier_20261221`；
 PST 发布后以本次最终 CLI 重扫全部 54 条，继续跳过 544 条既有排除项：5 条转换成功均为已有会话片段，
 没有依赖闭合且可继续发布的完整入口，也没有超时。复扫记录见 `pst_snapshot_publication_20261221.post_publication_frontier`。
-以下为 HWDyn 发布后的 49 条当前分类；此前 DG 保护的 50 条、RMS 的 51 条、稳态 53 条及 PST 54 条复扫保留为历史证据。
+以下为核实并排除 29 条非独立／缺输入来源后的 20 条当前分类；HWDyn 发布时的 49 条、此前 DG 保护的 50 条、RMS 的 51 条、稳态 53 条及 PST 54 条复扫均保留为历史证据。
 
 | 剩余候选的主要阻塞 | 数量 | 处理边界 |
 |---|---:|---|
-| 会话、定义或依赖不闭合的入口 | 27 | 包括两个缺少父入口曲线声明的子站文件；不能补写 Circuit 或曲线凑数 |
 | Actor／A-Diakoptics 编排 | 9 | 不以基础网络的单次 Snapshot 替代原始并行研究 |
 | 新设备模型 | 7 | GICLine/GICTransformer、VSConverter、WindGen、UPFC/UPFCControl |
 | 自定义动态方程执行 | 2 | 稳态元数据保留不等于动态解释、积分和量测支持 |
-| IEEE123 WindRamp 外部输入缺失 | 2 | 固定发行树没有 `Windoutput.txt`，不能自行替换波形 |
 | NCIM 原生后端合同 | 1 | 固定后端读回 Normal，并拒绝 `export deltaF`，没有原样 NCIM 参考 |
 | SeasonTarget 年度控制与参考 | 1 | 共同队列和原生旧电流缓存问题，保留原有未发布证据 |
 
-HWDyn 发布并整理通用实现与现有文档后，同一最终 CLI 已实际复扫上述 49 条，继续跳过
-544 条既有排除项：5 条转换成功均为已有会话片段，没有新的完整 Circuit 入口直接通过，
+HWDyn 发布并整理通用实现与现有文档后，同一最终 CLI 当时实际复扫 49 条，跳过
+当时的 544 条排除项：5 条转换成功均为已有会话片段，没有新的完整 Circuit 入口直接通过，
 没有超时。逐项分类及实际回执见 `vccs_waveform_dynamic_publication_20261222.post_publication_frontier`；
 不能把剩余项全部归为缺新设备模型。
 
