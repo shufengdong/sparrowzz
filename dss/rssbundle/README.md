@@ -22,8 +22,8 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 
 | `status` | 来源记录数 | 含义 |
 |---|---:|---|
-| `converted` | 253 | 已按各自参考口径验收并发布；最新加入原样VCCS RMS动态研究 |
-| `unsupported` | 50 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
+| `converted` | 254 | 已按各自参考口径验收并发布；最新加入原样VCCS设备保护动态研究 |
+| `unsupported` | 49 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
 | `not_standalone_entry` | 545 | 无研究命令的模型、公共定义、模板或会话片段；其中完整模型可继续评估显式研究请求，不能把全部条目当作可发布案例 |
 | 合计 | 848 | 与转换报告的来源条目集合一致；本次扫描无超时 |
 
@@ -32,7 +32,7 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 原生参考已确认不可用的来源在 `conversion_report.csv` 标注为
 `native_status=nonconvergent/crash`、`scan_policy=skip_native_reference`，原有 `status` 保持不变。
 目前固定 DSS C-API 0.14.5 后端下排除以下 5 条。叠加下述独立案例范围标记后，默认剩余
-扫描范围为 **51 / 595**，其中 `unsupported` 为 **39 / 50**。本机文件大小写、缺输入和报告命令兼容问题分别保留，
+扫描范围为 **50 / 594**，其中 `unsupported` 为 **38 / 49**。本机文件大小写、缺输入和报告命令兼容问题分别保留，
 可修复的问题不据此永久排除，其他 OpenDSS 版本的能力也不由这份记录推断。
 
 | 来源 | 原生参考状态 |
@@ -61,19 +61,39 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 前八类共 **535 条**使用 `scan_policy=skip_non_case`，后两类共 **4 条**使用
 `scan_policy=skip_native_runtime`，两者的 `native_status` 留空，不误标为原生求解失败。
 这些标记只影响独立案例选择，不删除文件、不屏蔽主案例的依赖，也不排除其他四线制网络。
-VCCS 波形/设备保护组合、VSConverter、WindGen、GIC、DynamicExp 和年度储能控制等真实能力缺口继续保留候选资格。
+VCCS HWDyn 波形、VSConverter、WindGen、GIC、DynamicExp 和年度储能控制等真实能力缺口继续保留候选资格。
 
 后续在 eig-rs 根目录统一使用 `psa/ci/scan_rssbundle_candidates.py --scope remaining`，
 或调用其 `load_scan_entries(..., scope="remaining")`，自动在启动进程前跳过这些来源并在回执中
-保留 `excluded_entries`、跳过总数和按策略分类的计数。目前共排除 **544 条**，默认扫描剩余 **51 条**，
-包括 39 条 `unsupported` 和 12 条完整性仍待评估的模型／会话入口，不能将这 51 条直接视为待发 bundle。
+保留 `excluded_entries`、跳过总数和按策略分类的计数。目前共排除 **544 条**，默认扫描剩余 **50 条**，
+包括 38 条 `unsupported` 和 12 条完整性仍待评估的模型／会话入口，不能将这 50 条直接视为待发 bundle。
 只有人工显式指定 `--retry-native-failures` 才重试此前 5 条原生失败来源；该选项不会恢复另外
-539 条范围排除项，此时扫描范围为 **56 条**（其中 `unsupported` 为 42 条），标记不会自动清除。
+539 条范围排除项，此时扫描范围为 **55 条**（其中 `unsupported` 为 41 条），标记不会自动清除。
 逐项原因、源文件哈希和证据见[机器证据](remaining_ordered_parity_2026-12-09.json)的
 `native_reference_scan_exclusions` 和 `publication_scope_scan_exclusions`；历史扫描记录保留原来的范围，
 不作为后续扫描输入策略。
 
 当前扫描计数见同一机器证据的 `scan_inventory`；排除标记部分保留创建时的历史计数，后续发布不改写这些快照。
+
+<a id="vccs-protection-publication"></a>
+
+2026-12-22 原样 `Examples/VCCS/DG_Prot_Fdr.dss` 的完整 9600 步动态研究通过高精度原生验收，
+保留整端单次 Voltage Relay、实际故障和全部 12 个 Monitor，不替换 VCCS 或删除保护。
+7,307,391 项正式检查零失败，最大归一化误差 `4.219980826e-6`；故障首次投入第2001拍（0.2001s），
+Relay首次开断第3662拍（0.3662s），同拍真实端流及六状态归零。
+[正式发布包](Examples/VCCS/DG_Prot_Fdr.rssbundle)已在发布目录实跑，16张输出与候选逐字节相等；
+同一冻结CLI的既有253包与新增1包合计 **254通过、0失败**，当前计数为 **254 / 49 / 545**。
+
+用户明确授权：仅当两侧 I0/I2 幅值均不超过 `1e-3 A` 时，以复数实部/虚部和幅值按原 `1e-3` 门槛验收，
+保留原始相角和全部输出；原角度判据的5750项失败存入审计。其他角度、功率和近零Q门槛不放宽。
+原生默认精度参考的975项失败另存，正式门禁采用 tight 参考，不宣称默认精度全部通过。
+
+30张输入表及16张结果在原位、改名搬移、受管和隐藏DSS离线运行逐字节相等，业务执行仅需tensoreval。
+通用修复包含DSS几何默认Deri（公开typed仍为FullCarson）、无Snapshot的CalcV SERIESONLY种子、
+f64逐拍累加时钟、同拍保护清零及实际中性端反浮置接地投影；正式动态线路继续使用Exact。
+完整原生、逐点角度/sequence和历史失败证据见
+[`vccs_protection_reference_2026-12-22.tar.gz`](vccs_protection_reference_2026-12-22.tar.gz)，
+机器发布记录为[同一证据文件](remaining_ordered_parity_2026-12-09.json)的 `vccs_protection_dynamic_publication_20261222`。
 
 <!-- VCCS RMS 发布记录开始 -->
 2026-12-21 新增通用 VCCS RMS 动态模型，完整重放原始 Snapshot→Dynamic、临时故障及全部 Monitor 0/1/3：
@@ -130,14 +150,14 @@ Normal、Newton 与辐射状采用同一本构；40 表投影、序列兼容、�
 实施前使用 Kundur 冻结 CLI 复扫 55 条的历史记录保留在 `remaining_capability_frontier_20261221`；
 PST 发布后以本次最终 CLI 重扫全部 54 条，继续跳过 544 条既有排除项：5 条转换成功均为已有会话片段，
 没有依赖闭合且可继续发布的完整入口，也没有超时。复扫记录见 `pst_snapshot_publication_20261221.post_publication_frontier`。
-以下为本轮 RMS 动态发布后的 51 条当前分类；上述53条稳态及54条PST复扫保留为历史证据。
+以下为DG设备保护发布后的50条当前分类；此前RMS的51条、稳态53条及PST54条复扫保留为历史证据。
 
 | 剩余候选的主要阻塞 | 数量 | 处理边界 |
 |---|---:|---|
 | 会话、定义或依赖不闭合的入口 | 27 | 包括两个缺少父入口曲线声明的子站文件；不能补写 Circuit 或曲线凑数 |
 | Actor／A-Diakoptics 编排 | 9 | 不以基础网络的单次 Snapshot 替代原始并行研究 |
 | 新设备模型 | 7 | GICLine/GICTransformer、VSConverter、WindGen、UPFC/UPFCControl |
-| VCCS 波形与设备保护 | 2 | RMS动态已接入；HWDyn波形及DG_Prot_Fdr设备保护/监测组合仍需单独验证 |
+| VCCS 波形 | 1 | 仅剩HWDyn，需独立波形模型；DG_Prot_Fdr的RMS设备保护/监测组合已通过完整验收并发布 |
 | 自定义动态方程执行 | 2 | 稳态元数据保留不等于动态解释、积分和量测支持 |
 | IEEE123 WindRamp 外部输入缺失 | 2 | 固定发行树没有 `Windoutput.txt`，不能自行替换波形 |
 | NCIM 原生后端合同 | 1 | 固定后端读回 Normal，并拒绝 `export deltaF`，没有原样 NCIM 参考 |
@@ -163,7 +183,7 @@ PST 发布后以本次最终 CLI 重扫全部 54 条，继续跳过 544 条既�
 后者保留原文件无 Solve 的声明，由调用方显式请求单次 Snapshot，不代表实现原作者的多 actor
 或年度运行流程。完整模型须有唯一 Circuit、依赖闭合且研究语义可表示；会话片段和参数定义不能靠补一次 Solve 凑数。
 
-253 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
+254 个成功入口按官方发行树的相对路径保存在本目录；普通 execution-plan bundle 统一由
 `ds_dss_execution_plan` 导入、profile `dss_execution` 投影并由 `ds_execution_plan` 执行。
 求解选择冻结在 `inputs/para.parquet`；Normal 使用 `solver=newton` 与 `algorithm=current_injection`，
 辐射状与 Newton 保留各自显式参数，调用方只有提供新的 `para` 才会覆盖；`source` 字符串自动识别本地路径、文件 URI 和 HTTPS。Radial 不提供的结果会以
@@ -172,13 +192,13 @@ PST 发布后以本次最终 CLI 重扫全部 54 条，继续跳过 544 条既�
 单 study `.rssbundle` 使用 schema v2，`Run_NEV`
 及本批 YYD、IEEE123/IEEE37 FaultStudy、FreqScan、两个 HarmonicT 有序多 study bundle 使用
 schema v3；两者都包含 manifest、原始复放 `main.rss`、路径无关的 `managed.rss`、DSS 导入来源和数据资产，并在
-原子发布前完成一次自执行。本次完整 catalog 运行时投影审计为 `enabled=253, disabled=0`。
-253 个发布包使用最终冻结 CLI 在 `PATH=/nonexistent` 下逐个实跑，**253 通过、0 失败**；
+原子发布前完成一次自执行。本次完整 catalog 运行时投影审计为 `enabled=254, disabled=0`。
+同一最终冻结 CLI 在 `PATH=/nonexistent` 下完成既有253包及新增DG发布目录包实跑，合计 **254 通过、0 失败**；
 16 份带 `island_status` 的结果同时通过语义审计。运行复验与独立数值对标是不同验证。
 2026-12-20 两例新增入口的详细量测重新按固定 `1e-3` 对标；原位、独立改名搬移、40 表受管和
 隐藏 DSS 来源的默认电压输出逐字节一致。已经位于 `sparrowzz/dss/models` 的
-静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 253 个发布入口；
-其余 50 个 `unsupported` 条目保留研究入口的阻塞诊断。CSV 诊断列可能保留首次扫描的历史失败原因，
+静态化案例不计入这些官方原始入口。`conversion_report.csv` 的 `status` 已同步当前 254 个发布入口；
+其余 49 个 `unsupported` 条目保留研究入口的阻塞诊断。CSV 诊断列可能保留首次扫描的历史失败原因，
 后续复核发现的新阻塞见本节和相应证据；当前发布状态以 `status`、本节和实际 manifest 为准。
 
 2026-12-20 同时重扫当时剩余 **601 条来源**，没有超时。5 个带 Circuit 且 PSA 可解的未发布入口中，

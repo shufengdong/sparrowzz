@@ -364,13 +364,18 @@ V14 `gfm_state` 使用 `time_s` 和 owner 身份，`island_status` 使用 `epoch
 Distance/TD21 只接纳完整三相端口和整端动作的有界子集。逐导体端口、DynamicEq/DynOut、
 VCCS 波形及未验证的保护/失电/孤岛组合、用户 DLL、EMT 或未映射 Monitor 不会退化运行，而会返回稳定诊断。
 RMS VCCS 应检查严格 JSON `rms_dynamics`、正电流基值、单相标签或三相 `1,2,3` 顺序，以及外部参考电源连通性。
+DG_Prot_Fdr 的高精度原生正式门禁覆盖完整 9600 步、7,307,391 项，零失败，最大归一化误差 `4.219980826e-6`。
+用户明确授权：仅当两侧 I0/I2 幅值均不超过 `1e-3 A`，以复数实部/虚部及幅值按原 `1e-3` 门槛验收；
+原始相角的 5750 项失败仍留审计。其他角度、功率和近零 Q 门槛不放宽。
+原生默认精度参考的 975 项失败另行保留，不能宣称默认精度全部通过；证据见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
 
 ### V13 Monitor 或 V14 初始化交接失败
 
 `ds_network_dynamics` 接受 29/30/35 参数。29 参数不能请求 `monitor`，30 参数的末尾是
 `monitor`，35 参数再追加五张 Snapshot/GFM 交接表；不能把它们插到 `para` 之前。
 动态 Monitor 对 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 及 Fault terminal 1 的 mode 0
-生成单独长表；mode adders、residual、action、显式采样及运行期修改等未表示的缓冲区生命周期继续拒绝。
+生成单独长表；VCCS 与普通 Line/Transformer 的 VI mode 16/32/48 和 residual 也可物化。
+AutoTrans/Switch 的新增组合、action、显式采样及运行期修改等未表示的缓冲区生命周期继续拒绝。
 新生成的 V13 受管入口须保留完整 16 表，并通过 `para.result` 显式选择全部结果；不能只按默认值返回电压。
 
 V14 必须提供完整、身份匹配的 Snapshot 前序和交接，不能拿空表绕过校验。DSS 有界 GFM

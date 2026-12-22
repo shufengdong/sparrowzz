@@ -323,10 +323,13 @@ dynamic_para = with_columns(
 
 V13 `monitor` 接纳 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 及 Fault terminal 1 的 mode 0，列类型与
 [动态 schema](dataframe_schema_reference.md#网络动态-v12v13-输入与结果) 一致；
-Monitor action、显式采样、指定缓冲区导出和运行期定义修改仍拒绝。基础 Line/Transformer
-等 Monitor 仅投影到相应电气/设备/求解结果，不承诺原生缓冲区。`monitor` 输出使用
+VCCS 和普通 Line/Transformer 的 VI mode 0/16/32/48 及 residual 也可物化为同一长表；
+Transformer 中性回流与相残差分别输出。AutoTrans/Switch 的新增组合、Monitor action、显式采样、
+指定缓冲区导出和运行期定义修改仍拒绝；不承诺原生缓冲区。`monitor` 输出使用
 `time`（秒）与表计/设备/端子/相/通道键，没有 `sequence`；它在外部时点（排除初始点）
 选同刻最小 `sequence` 的已接纳设备状态，不能替代完整动作边界轨迹。
+DG_Prot_Fdr 的完整验收同时检查实际故障首次投入第 2001 拍（0.2001s）、Voltage Relay 首次开断第 3662 拍（0.3662s），
+以及开断同拍零电流和六状态归零；不能以空事件日志或最终电压代替这些动作证据。
 
 V14 使用 35 参数，在上述 30 项之后追加
 `handoff_bus_phase,handoff_storage_state,handoff_control_state,prelude_island_status,dynamic_handoff`。

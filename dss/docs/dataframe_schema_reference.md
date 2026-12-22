@@ -749,8 +749,18 @@ Fault 端口由 Rust 的 `NetworkDynamicStudySpecV3.collect_fault_ports` 或 V13
 terminal 1 mode 0 Monitor 请求，与 VCCS 无关。
 `class="VCCS"` 的 `vccs_states` 含原生六状态 `Vrms,Ipwr,Hout,Irms,NA,NA`；
 `class="Fault"` 的真实端口行不提供 VCCS 状态。VCCS 动态 Monitor 接纳 terminal 1 的
-mode 0/1/3，Fault 仅接纳 terminal 1 的 mode 0。VCCS mode 3 按原生公开号一到六输出，
+mode 0/1/3，以及 VI mode 16/32/48 和 residual；普通 Line/Transformer 的对应 VI 模式也可物化。
+新增 VI 物化限 `vipolar=true`，residual 限 mode 0/32；PVSystem/Storage/Fault 的动态 residual 仍拒绝。
+Line 两端须为规范一相或三相映射，含独立中性节点的新增物化、AutoTrans/Switch 的新增组合仍拒绝。
+Transformer 第四导体与相残差 N 分别保留。
+原样 DG_Prot_Fdr 的 12 个 Monitor 已完整验收；仅该次授权的近零 I0/I2 比较策略改变验收表示，
+原始幅值、相角和复数通道均保留，不修改本表 schema 或运行输出，详见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
+会被活动保护或拓扑动作开断的串联端口尚无持续快照，新物化请求求解前拒绝；旧 Line32 无残差继续诊断，
+禁用保护不影响观测准入。不能从开断后的缺失行推断电流为零。Fault 仅接纳 terminal 1 的 mode 0。VCCS mode 3 按原生公开号一到六输出，
 第五、第六个原生同名 `NA` 通道在长表中唯一化为 `NA[5]`、`NA[6]`，不删除或合并。
+
+`fault_state.current_a` 在故障未活动且从未测量时为物理零；活动但尚未测量时仍可为 null。
+已有测量保留临时清除当刻的真实历史，不通过启用额外 Fault 端口来填补该字段。
 
 V13 保持上述 15 项基础名称和顺序，并把 `monitor` 作为第 16 项增量结果。
 `monitor` 使用机器目录中的 `result_frames.qsts_monitor`：稳定键为

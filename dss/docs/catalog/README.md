@@ -475,7 +475,9 @@ String 列 `model` 和 `rms_dynamics`。`model` 缺列或 null 默认 `independe
 
 有界 RMS 动态采用真实一相端口或三相正序方向；HWPLL/HWPLL3 原始完整轨迹已通过固定 `1e-3` 门禁并发布。
 30 张输入表和 16 张结果表在原位、搬移、受管及隐藏 DSS 的离线运行中逐字节一致。
-HW 波形、保护断开、失电、孤岛、独立电流源混用、短路及谐波组合继续显式拒绝。
+三相整端单次 Voltage Relay 及 VI mode 16/32/48/residual 已由原样 DG_Prot_Fdr 的完整 9600 步验收覆盖，
+其近零序电流策略和默认/高精度原生边界见[发布记录](../../rssbundle/README.md#vccs-protection-publication)。
+HW 波形、其他未验证保护、失电、孤岛、独立电流源混用、短路及谐波组合继续显式拒绝。
 `network_dynamic_v12_device_state` 仅在存在真实端口观测时可追加 `phase`、`vccs_states`、
 `v_re/v_im/i_re/i_im` 可选 List 列，基础列和封闭列策略不变；电流流入元件为正。
 VCCS 六状态依原生公开号输出，mode 3 的第五、第六通道唯一化为 `NA[5]`、`NA[6]`；

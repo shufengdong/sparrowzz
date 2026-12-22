@@ -437,7 +437,10 @@ Dynamic `Solve` 必须使用同一步长且时钟连续。`MaxIterations`、`Max
 `Tolerance` 进入 PSA 求解参数；省略 `para` 时固定使用 `line_model=exact`。运行期对象修改、
 Open/Close/Enable/Disable、未映射 `Set`、DynamicEq/DynOut、VCCS 波形及未验证的保护/失电/孤岛组合、
 用户 DLL 和 EMT 内容会以稳定诊断失败，不能被静默忽略。显式 RMS VCCS 支持真实一相或规范三相端口、
-六状态及 terminal 1 的 mode 0/1/3；参数及范围见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。
+六状态及 terminal 1 的 mode 0/1/3/16/32/48 和 VI residual；三相整端单次 Voltage Relay 可断开。
+原样 DG_Prot_Fdr 已完成 9600 步全轨迹验收；无 Snapshot 时以 CalcV 的 SERIESONLY 网络冻结初值和首预测阶段电压，
+正式动态仍用 Exact；有 Snapshot 时保持收敛交接。保护在预测求解后动作，同拍校正积分清除六状态。
+显式 `para.tol` 进入动态网络耦合，源显式 `Tolerance` 仍优先；参数及范围见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。
 
 路径入口与受管门面的权威映射位于
 [`catalog/case_projections.json`](catalog/case_projections.json)。bundle manifest schema v2

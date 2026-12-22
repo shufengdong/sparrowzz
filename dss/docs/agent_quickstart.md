@@ -209,7 +209,10 @@ V13 在这 29 项之后追加第 30 个 `monitor` 表；V14 再按顺序追加
 `handoff_bus_phase,handoff_storage_state,handoff_control_state,prelude_island_status,dynamic_handoff`，
 共 35 项。V14 交接必须由受支持的 Snapshot/GFM 前序生成且身份匹配，不能用随意空表占位。
 V13 的 `monitor` 对 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 及 Fault terminal 1 的 mode 0 生成长表，
+VCCS 和普通 Line/Transformer 还接纳 VI mode 16/32/48 及 residual；
 不能据此假定存在完整 OpenDSS Monitor 缓冲区生命周期。
+原样 `Examples/VCCS/DG_Prot_Fdr.dss` 已完成 9600 步、12 个 Monitor 和真实整端 Voltage Relay 动作的完整验收，
+范围及近零序电流比较策略见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
 
 V12 的 15 张基础暂态结果使用 `time_s,sequence`；内部故障、保护、控制和 FRT 边界可能在外部
 时间轴之间插入行。同一时间的动作前后状态靠 `sequence` 区分。验收至少同时检查
