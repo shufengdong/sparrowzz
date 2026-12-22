@@ -293,8 +293,11 @@ Snapshot 不覆盖已有非 Snapshot 模式，具体优先级与拒绝条件见[
 Dynamic 转换把 `h/step/stepsize`、`number`、`hour`、`sec/seconds` 降为严格等间隔 timeline，
 基础路径输出 V12 的 15 张长表；V13 增加 `monitor`，有界 V14 再增加 `gfm_state` 和
 `island_status`。多个 Dynamic `Solve` 可累计，但步长不能改变、时钟不能回拨；
-运行期对象修改、未映射命令和设置、DynamicEq/DynOut、VCCS、用户 DLL 或 EMT 内容会
-fail closed。该适配器表示 PSA 已覆盖的 RMS/phasor 子集，不表示兼容 OpenDSS 全部暂态扩展。
+有界 VCCS 使用显式 RMS 参数、一相本相或三相正序方向及真实六状态，已接入原始 HWPLL/HWPLL3；
+VCCS 波形、保护/失电/孤岛等组合、运行期对象修改、未映射命令和设置、DynamicEq/DynOut、
+用户 DLL 或 EMT 内容仍 fail closed。该适配器表示 PSA 已覆盖的 RMS/phasor 子集，
+不表示兼容 OpenDSS 全部暂态扩展。新生成的受管入口与原生入口保留相同版本的完整结果集，
+在参数表冻结结果选择；不能省略 Monitor 或按默认选择只交付一表。
 `Tolerance` 同时约束基础潮流与动态网络耦合，省略时采用 OpenDSS 缺省值 `1e-4`。
 `MaxIterations` 约束基础潮流迭代；对算法不同的 PSA 动态网络耦合迭代，它只能提高、不能降低
 默认的 40 次预算。`MaxControlIter` 约束基础潮流控制迭代。
@@ -306,7 +309,7 @@ Dynamic 后普通控制按 `ControlMode=Time` 的延时队列继续运行。结�
 Monitor 当前只接受不改变计算的有界观察器：mode 0 的 Line/Transformer 投影到
 `bus_voltage`/`branch_current`，mode 3 的 IndMach012 投影到 `motor_state`，mode 5 的 Vsource
 投影到 V12 时间轴和 `solver_trace` 可表示的求解状态子集，mode 32 的 Line/Fault 投影到电气量、
-故障、保护和事件表。V13 还保留 terminal=1 的 PVSystem/Storage mode 0/1/3 定义，并产生
+故障、保护和事件表。V13 还保留 terminal=1 的 PVSystem/Storage/VCCS mode 0/1/3 及 Fault mode 0 定义，并产生
 `monitor` 长表。转换不会另行生成 OpenDSS 原生 Monitor 缓冲区；相应投影以
 `PSA.DSS.DYNAMIC.MONITOR_PROJECTED` 警告说明，采样、保存缓冲区或运行期修改仍有拒绝边界。
 IndMach012 的 Daily/Yearly/Duty LoadShape 会完整解析、校验引用并保留在 motor 输入中，但当前

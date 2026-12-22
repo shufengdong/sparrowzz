@@ -384,12 +384,14 @@ DSS 动态入口必须满足：
 - Fault、TCC_Curve、Fuse、Recloser 和受支持 Relay 按有界合同导入；无曲线 Voltage Relay 作为
   永不拾取的保护对象保留；
 - 基础只读 Monitor 接受 mode 0 的 Line/Transformer、mode 3 的 IndMach012、mode 5 的
-  Vsource，以及 mode 32 的 Line/Fault，投影到 V12 结果表；V13 还保留 PVSystem/Storage
-  的 mode 0/1/3 定义，要求 terminal=1，并生成 `monitor` 长表。Monitor action、采样命令和
+  Vsource，以及 mode 32 的 Line/Fault，投影到 V12 结果表；V13 还保留 PVSystem/Storage/VCCS
+  的 mode 0/1/3 及 Fault mode 0 定义，要求 terminal=1，并生成 `monitor` 长表。Monitor action、采样命令和
   运行期定义修改等未表示的缓冲区生命周期仍失败；
 - IndMach012 的 Daily/Yearly/Duty 曲线会完整校验并保留，但原生动态运行时不采样；其他设备的
   Dynamic 曲线消费者仍失败关闭；
-- 运行期对象修改、未映射 `Set`、Open/Close/Enable/Disable、DynamicEq/DynOut、VCCS、用户 DLL、
+- VCCS 仅接纳显式 RMS 参数的一相或规范三相模型，保留真实端口及六状态；波形、保护断开、
+  失电、孤岛及独立电流源混用仍拒绝，详见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)；
+- 运行期对象修改、未映射 `Set`、Open/Close/Enable/Disable、DynamicEq/DynOut、用户 DLL、
   EMT、逐导体保护动作和未覆盖对象失败关闭。
 
 Distance/TD21 当前只覆盖完整三相端口、整端动作的已验证子集。对象和属性的详细边界见

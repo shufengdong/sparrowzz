@@ -321,12 +321,12 @@ dynamic_para = with_columns(
 `event,fault_state,protection_state,device_protection_connection`；DER 和电机响应加入
 `pvsystem_state,storage_state,motor_state,generator_state,frt_state,device_state`。
 
-V13 `monitor` 只接纳 PVSystem/Storage terminal 1 的 mode 0/1/3，列类型与
+V13 `monitor` 接纳 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 及 Fault terminal 1 的 mode 0，列类型与
 [动态 schema](dataframe_schema_reference.md#网络动态-v12v13-输入与结果) 一致；
 Monitor action、显式采样、指定缓冲区导出和运行期定义修改仍拒绝。基础 Line/Transformer
 等 Monitor 仅投影到相应电气/设备/求解结果，不承诺原生缓冲区。`monitor` 输出使用
 `time`（秒）与表计/设备/端子/相/通道键，没有 `sequence`；它在外部时点（排除初始点）
-选同刻最小 `sequence` 的三相设备状态，不能替代完整动作边界轨迹。
+选同刻最小 `sequence` 的已接纳设备状态，不能替代完整动作边界轨迹。
 
 V14 使用 35 参数，在上述 30 项之后追加
 `handoff_bus_phase,handoff_storage_state,handoff_control_state,prelude_island_status,dynamic_handoff`。

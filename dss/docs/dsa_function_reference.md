@@ -427,16 +427,17 @@ fault_result = ds_dss_fault_study("run.dss", "fault_result");
 `ds_dss_dynamic_plan(path, para_or_results)` 读取本地入口；三参数形式
 `ds_dss_dynamic_plan(path, source_root, para_or_results)` 为 bundle 限定依赖根。第一个参数必须是
 本地字符串路径；最后一个参数必须是结果字符串或具名 DataFrame。直接运行
-`tensoreval run.dss` 时，自动分类为 Dynamic 后，无 PV/Storage Monitor 定义时请求 V12 的
-15 张表，有该类 Monitor 时请求 V13 的 16 张表，有界 GFM Snapshot 交接路径请求 V14 的
+`tensoreval run.dss` 时，自动分类为 Dynamic 后，无可物化的动态 Monitor 定义时请求 V12 的
+15 张表，有 PVSystem/Storage/VCCS mode 0/1/3 或 Fault mode 0 定义时请求 V13 的 16 张表，有界 GFM Snapshot 交接路径请求 V14 的
 18 张表。在 RSS 中调用函数时只返回结果字符串或 `para.result` 指定的表，缺省为
 `bus_voltage`；普通路径可显式选择 `monitor`，即使它为固定 schema 的零行表。命令行模式、落盘文件和退出码见
 [tensoreval 命令行参考](tensoreval_cli_reference.md)。它把继承的
 `h/step/stepsize`、`number`、`hour` 和 `sec/seconds` 降为一条严格等间隔 timeline，多个
 Dynamic `Solve` 必须使用同一步长且时钟连续。`MaxIterations`、`MaxControlIter` 和
 `Tolerance` 进入 PSA 求解参数；省略 `para` 时固定使用 `line_model=exact`。运行期对象修改、
-Open/Close/Enable/Disable、未映射 `Set`、DynamicEq/DynOut、VCCS、用户 DLL 和 EMT 内容会
-以稳定诊断失败，不能被静默忽略。
+Open/Close/Enable/Disable、未映射 `Set`、DynamicEq/DynOut、VCCS 波形及未验证的保护/失电/孤岛组合、
+用户 DLL 和 EMT 内容会以稳定诊断失败，不能被静默忽略。显式 RMS VCCS 支持真实一相或规范三相端口、
+六状态及 terminal 1 的 mode 0/1/3；参数及范围见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。
 
 路径入口与受管门面的权威映射位于
 [`catalog/case_projections.json`](catalog/case_projections.json)。bundle manifest schema v2
@@ -687,7 +688,7 @@ V13 固定 30 个参数，在 V12 的 29 个位置末尾追加 `monitor` model �
 `bus_voltage`。V13 前 15 项与 V12 完全同序，统一采用 PSA V12 的
 `time_s,sequence,...` 长表契约。内部事件边界可能在外部 timeline 之间产生额外时点；同刻多行
 用 `sequence` 确定动作前后顺序；第 16 项 `monitor` 使用 `result_frames.qsts_monitor`。
-managed bundle 可以有序选择 V12 的前 15 项，Monitor 是增量能力。
+新生成的 V13 managed bundle 与原生入口一样保留完整 16 项；既有有序选择 V12 前 15 项的历史包继续兼容。
 
 V14 使用同一个函数名，在 V13 的 30 个位置末尾追加完整的五表交接组：
 

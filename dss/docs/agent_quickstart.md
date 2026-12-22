@@ -208,7 +208,7 @@ strategy = select(
 V13 在这 29 项之后追加第 30 个 `monitor` 表；V14 再按顺序追加
 `handoff_bus_phase,handoff_storage_state,handoff_control_state,prelude_island_status,dynamic_handoff`，
 共 35 项。V14 交接必须由受支持的 Snapshot/GFM 前序生成且身份匹配，不能用随意空表占位。
-V13 的 `monitor` 仅对 PVSystem/Storage terminal 1 的 mode 0/1/3 生成长表，
+V13 的 `monitor` 对 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 及 Fault terminal 1 的 mode 0 生成长表，
 不能据此假定存在完整 OpenDSS Monitor 缓冲区生命周期。
 
 V12 的 15 张基础暂态结果使用 `time_s,sequence`；内部故障、保护、控制和 FRT 边界可能在外部
@@ -217,7 +217,7 @@ V12 的 15 张基础暂态结果使用 `time_s,sequence`；内部故障、保护
 不能只看最终母线电压。
 
 V13 `monitor` 沿用 QSTS Monitor 的 `time` 和表计/设备/端子/相/通道键，不带 `sequence`；
-它只在外部时点（排除初始点）投影同刻最小 `sequence` 的设备状态，目标须有可投影的三相动态状态。V14 `gfm_state` 使用
+它只在外部时点（排除初始点）投影同刻最小 `sequence` 的设备状态，目标须有与实际端口相数对应的可投影动态状态。V14 `gfm_state` 使用
 `time_s` 和 owner 身份，`island_status` 使用 `epoch,step,island`，扩展表按各自 schema 连接。
 
 已有 DSS Dynamic 入口时优先运行已验证 bundle：

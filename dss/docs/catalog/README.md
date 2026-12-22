@@ -52,10 +52,14 @@ zjudss 集成约定为重启时读取并发布新的不可变资源快照，新�
 `manifest.study.results` 是原生 bundle 结果全集，`manifest.projection.results` 是 managed
 门面实际选择的有序子集。启用 profile 的 selector 固定使用
 `profile.resultMap(manifest.projection.results)`；不得从原生全集为 managed 调用生成未绑定结果。
-Dynamic V13 因此可以发布 16 项原生结果（末尾含 `monitor`），同时 managed projection 继续
-选择 V12 的 15 项。统一 `ds_network_dynamics` 的当前规范门面为 V14：35 参数、18 类结果；
+新生成的 Dynamic bundle 在原生与受管入口使用同一版本的完整结果：V12 为 15 项，
+V13 为 16 项（末尾含 `monitor`），V14 为 18 项。受管脚本通过
+`selected_para = with_columns(alias("结果名列表", result), para)` 冻结与结果绑定一致的选择，
+不能依赖只返回一张表的默认值。既有 V13 原生 16 项、受管仅选 V12 的 15 项的历史包继续兼容，
+但新包不会再省略 Monitor。统一 `ds_network_dynamics` 的当前规范门面为 V14：35 参数、18 类结果；
 运行时继续兼容 V12 的 29 参数/15 类结果和 V13 的 30 参数/16 类结果。V14 在 `monitor`
-之后追加五张 Snapshot/GFM 交接表，`dss_dynamic_plan_v14` 投影发布对应完整位置合同。
+之后追加 `gfm_state`、`island_status` 两张结果；五张 Snapshot/GFM 交接表属于新增输入，
+`dss_dynamic_plan_v14` 投影发布对应完整位置合同。
 它不把 V13 `monitor` 的 `time` 键或 V14 岛状态的 `epoch/step` 键改成 V12 的时间键。
 
 每个启用 profile 的 `projectorOutputs` 是 projector 返回 DataFrame 的完整有序合同，位置从 1

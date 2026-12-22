@@ -361,15 +361,17 @@ V14 `gfm_state` 使用 `time_s` 和 owner 身份，`island_status` 使用 `epoch
 4. `device_protection_connection` 的 terminal/conductor/phase、owner 连接和聚合连接；
 5. `solver_trace.converged` 以及残差是否在动作前后都有效。
 
-Distance/TD21 只接纳完整三相端口和整端动作的有界子集。逐导体端口、DynamicEq/DynOut、VCCS、
-用户 DLL、EMT 或未映射 Monitor 不会退化运行，而会返回稳定诊断。
+Distance/TD21 只接纳完整三相端口和整端动作的有界子集。逐导体端口、DynamicEq/DynOut、
+VCCS 波形及未验证的保护/失电/孤岛组合、用户 DLL、EMT 或未映射 Monitor 不会退化运行，而会返回稳定诊断。
+RMS VCCS 应检查严格 JSON `rms_dynamics`、正电流基值、单相标签或三相 `1,2,3` 顺序，以及外部参考电源连通性。
 
 ### V13 Monitor 或 V14 初始化交接失败
 
 `ds_network_dynamics` 接受 29/30/35 参数。29 参数不能请求 `monitor`，30 参数的末尾是
 `monitor`，35 参数再追加五张 Snapshot/GFM 交接表；不能把它们插到 `para` 之前。
-动态 Monitor 仅对 PVSystem/Storage terminal 1 的 mode 0/1/3 生成单独长表，mode adders、
-residual、action、显式采样及运行期修改等未表示的缓冲区生命周期继续拒绝。
+动态 Monitor 对 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 及 Fault terminal 1 的 mode 0
+生成单独长表；mode adders、residual、action、显式采样及运行期修改等未表示的缓冲区生命周期继续拒绝。
+新生成的 V13 受管入口须保留完整 16 表，并通过 `para.result` 显式选择全部结果；不能只按默认值返回电压。
 
 V14 必须提供完整、身份匹配的 Snapshot 前序和交接，不能拿空表绕过校验。DSS 有界 GFM
 生命周期要求恰好两次 Snapshot、其间一次已声明开关 Line terminal 1 动作、之后一次三相

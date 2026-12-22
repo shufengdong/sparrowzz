@@ -94165,5 +94165,154 @@
       "published_runtime_identity_unchanged": true,
       "published_runtime_count": 253
     }
+  },
+  "vccs_rms_maintenance_20261222": {
+    "scope": "仅整理已有VCCS实现和既有文档；合并重复相电压读取，使用Option::clone_from复用候选缓冲，测试移至文件末尾，补充中文参数/阶段/端口说明；未增加模型、案例特判、公开接口或结果列。",
+    "parent_revision": "09fa3135777c4a1a2f52e241e0cca760640b177e",
+    "sparrowzz_parent_revision": "ae4a90d07061e53e319459222418453bba6ed116",
+    "build": {
+      "command": [
+        "cargo",
+        "build",
+        "-p",
+        "mems",
+        "--release",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--features",
+        "tensoreval-cli,with_tsa,with_dsa,aoe-strategy,suitesparse-static",
+        "--bin",
+        "tensoreval",
+        "--target-dir",
+        "/home/dongshufeng/IdeaProjects/eig-rs/target",
+        "--config",
+        "profile.release.package.mems.opt-level=0",
+        "--config",
+        "profile.release.package.mems.codegen-units=64"
+      ],
+      "sha256": "941e89075b06addbcd942f8a9c95acdfcc72475c9d0a4d183e0e286424ba6205",
+      "default_features": false,
+      "source_base": "vccs_rms_dynamic_publication_20261221.build.source_inputs_sha256",
+      "source_deltas_sha256": {
+        "psa/src/dsa/devices/current_source.rs": {
+          "before": "8aaadca39647480ad6a1dfc9b188abb3268a7894f3fb7156efa04ee9939e1941",
+          "after": "858dfc6440044d93520ab9419e7aad195db012d55d2467f02639057550052c7f"
+        },
+        "psa/src/dsa/dynamics/engine.rs": {
+          "before": "421c17adb75148771416e949f950ab6b2aef4540c834c3c5862df37ed12dbfa7",
+          "after": "063b05f5db092db9ea7e68e26730e9f97302678596ad5402339e487f2deb295b"
+        },
+        "psa/src/dsa/dynamics/open_dss_vccs.rs": {
+          "before": "cad4f3f59181adc2416431b127f2a9c11397ff4e681c3afac0a9633dc5754adf",
+          "after": "39fe4229a2a91144640bd138bf7bfa2af9d87999661223ee2509cd569387620f"
+        },
+        "psa/src/dsa/dynamics/study_output.rs": {
+          "before": "c63a8223bcabd4133efe1acf8747d23a024f278ee761174ab7c2cd8c937567da",
+          "after": "47ce2410414d223aff1aaec76a0e3cd683f82fa52dcb67e548effa8b79162c78"
+        },
+        "psa/src/dsa/dynamics/vccs_runtime.rs": {
+          "before": "5e68717eed771de9d536088970741c651ad97a1c46e6f5bff9c2f910a6668d26",
+          "after": "0348e294723d818a95db8ecd1d567460b44f7940826198745d0ef7a690c2c44e"
+        }
+      },
+      "all_other_source_inputs_unchanged": true
+    },
+    "validation": {
+      "features": [
+        "dsa",
+        "suitesparse-static"
+      ],
+      "psa_library_passed": 2772,
+      "dss_import_passed": 574,
+      "current_driven_passed": 9,
+      "snapshot_initialization_passed": 5,
+      "fault_ports_passed": 2,
+      "steady_vccs_passed": 9,
+      "rms_public_interface_passed": 1,
+      "psa_total_passed": 3372,
+      "catalog_passed": 102,
+      "projected_bundles_enabled": 253,
+      "projected_bundles_disabled": 0,
+      "logs": {
+        "psa-tests.log": {
+          "sha256": "cc9dffb05c56703d3724c762a113602150cb13612f7d4c639603a62638381e73",
+          "tail": "out; finished in 30.23s\n\n     Running tests/dss_vccs.rs (target/release/build/psa/b41069579ed732df/out/dss_vccs-b41069579ed732df)\n\nrunning 9 tests\ntest vccs_curve_references_cannot_be_repaired_by_later_declarations_or_overwrites ... ok\ntest vccs_dynamic_requests_do_not_fall_back_to_the_static_law ... ok\ntest vccs_does_not_admit_unchecked_curve_metadata ... ok\ntest vccs_static_filter_coefficients_are_not_interpolation_abscissas ... ok\ntest vccs_model_column_with_the_wrong_dtype_cannot_become_independent ... ok\ntest vccs_snapshot_keeps_inert_rms_declarations_outside_the_dynamic_subset ... ok\ntest vccs_cannot_supply_an_independent_island_reference ... ok\ntest vccs_monitors_preserve_controlled_currents_and_device_identity ... ok\ntest vccs_snapshot_currents_follow_each_actual_terminal_voltage ... ok\n\ntest result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n     Running tests/dss_vccs_dynamic.rs (target/release/build/psa/96083ca5cf4b9207/out/dss_vccs_dynamic-96083ca5cf4b9207)\n\nrunning 1 test\ntest vccs_rms_dynamic_keeps_model_parameters_and_monitors ... ok\n\ntest result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s\n\n"
+        },
+        "catalog-tests.log": {
+          "sha256": "964a45cbfb843724a5a5f2f179ba5850815a02be5a6ac2b108950a1b94c408b4",
+          "tail": "......................................................................................................\n----------------------------------------------------------------------\nRan 102 tests in 2.394s\n\nOK\n"
+        },
+        "cli-build.log": {
+          "sha256": "3e03430ae5663cb6dac57d0937140ef0df9e16acaf992db533a57c21286f5d04",
+          "tail": "|\n407 | pub fn translate_dss_file(path: impl AsRef<Path>, solver: DssRssSolver) -> Result<DssRssTranslation, DssRssTranslationError> {\n    |        ^^^^^^^^^^^^^^^^^^\n\nwarning: function `calculate_dss_file` is never used\n   --> mems/src/bin/dss2rss.rs:424:8\n    |\n424 | pub fn calculate_dss_file(path: impl AsRef<Path>, solver: DssRssSolver) -> Result<DssRssTranslation, DssRssTranslationError> {\n    |        ^^^^^^^^^^^^^^^^^^\n\nwarning: function `translate_dss_file_auto` is never used\n   --> mems/src/bin/dss2rss.rs:440:8\n    |\n440 | pub fn translate_dss_file_auto(path: impl AsRef<Path>) -> Result<DssRssTranslation, DssRssTranslationError> {\n    |        ^^^^^^^^^^^^^^^^^^^^^^^\n\nwarning: function `study_result_names` is never used\n  --> mems/src/bin/dss2rss/emit.rs:42:15\n   |\n42 | pub(super) fn study_result_names(kind: DssRssStudyKind) -> &'static [&'static str] {\n   |               ^^^^^^^^^^^^^^^^^^\n\nwarning: function `emit_linked_rss` is never used\n  --> mems/src/bin/dss2rss/emit.rs:74:15\n   |\n74 | pub(super) fn emit_linked_rss(\n   |               ^^^^^^^^^^^^^^^\n\nwarning: `mems` (bin \"tensoreval\") generated 7 warnings\n    Finished `release` profile [optimized] target(s) in 1m 27s\n"
+        },
+        "runtime.log": {
+          "sha256": "c5365e9ef4f72a051f5148ff26af091ae254ae37b006ee6fa5d4fcf29099f1b8",
+          "tail": "HWPLL 完整原始动态及全部16表与已验收轨迹逐字节一致\nHWPLL3 完整原始动态及全部16表与已验收轨迹逐字节一致\n"
+        }
+      }
+    },
+    "runtime_regression": {
+      "binary_sha256": "941e89075b06addbcd942f8a9c95acdfcc72475c9d0a4d183e0e286424ba6205",
+      "runtime_path": "/nonexistent",
+      "source_parent": "09fa3135777c4a1a2f52e241e0cca760640b177e",
+      "source_verified_before_execution": true,
+      "cases": [
+        {
+          "case": "HWPLL",
+          "dynamic_steps": 2500,
+          "result_count": 16,
+          "unchanged_published_assets": true,
+          "all_result_hashes_equal_accepted_trajectory": true,
+          "outputs_sha256": {
+            "fault_state": "e0e08e6ece691f1222cc9201464733e186e7aefdaa09b88ae473b2aae8d70f85",
+            "monitor": "ca18da719ffde819b78e2446e13099094c5409f27321bb793e981ced5e110144",
+            "event": "ae4d59cd59e7000ed4aa2dad7a75ff3159f598f3711a89e07fdea9122165e8f6",
+            "generator_state": "dbc5f0631673f8c78b8812c92aff60a3a7b6e862041e0d2ae9b4ef5448a4999e",
+            "frt_state": "5462d1156e7f28272b3c16473a11cebbd44ceac0137d8e6168d3213a3be68381",
+            "motor_state": "e2e27033f75a98de3e2a529bf51ec8611ec9d5b2de7305596ded834e0b079a6d",
+            "device_protection_connection": "f6979b31bb94d35b2401712c90740d877fb8cb033a048d8ad2a1213c4e9d522b",
+            "protection_state": "f3554b09d82059eeedbf756f1cfa1f14f789e562077f48b100f23fb7bfbeb50c",
+            "pvsystem_state": "b713a13ebbf636a3e077ab8e5a99561904b311e3eef1e482988ec9e432fa0c91",
+            "storage_state": "d23ca3ce573cf47f4a5e29296e1fa7bce38c7af9567fbd4d1bd007fb712d29cc",
+            "control_state": "bf67f9d4a4d85051b3a05ae82ba2110db92b5053b25e8620e236f45f41febb5d",
+            "device_state": "7f0dc4e528d24c6a47d9fa3c35660b6457f0e1435ac6bf113b58280048dc618f",
+            "bus_voltage": "3f173e853b65ae650c2d6f2d7885b6b7cb996c9bd21fe9a0ad1d34e916a211b5",
+            "source_flow": "da7006f105cc8111f5575bf5fcdbd0238cec44940568d898fd83830ae243edbb",
+            "branch_current": "5dac6703a3b7770df8d034fa5f4c2cbc7188ba300d70bf1827eec7370a5bb23f",
+            "solver_trace": "1f9056161405eee6227d4cb316350253c92bfca60502ea6838264851d2d4786e"
+          }
+        },
+        {
+          "case": "HWPLL3",
+          "dynamic_steps": 250,
+          "result_count": 16,
+          "unchanged_published_assets": true,
+          "all_result_hashes_equal_accepted_trajectory": true,
+          "outputs_sha256": {
+            "fault_state": "f00278cab75f26c5c63e84ea5f9441c1082601b98948a2765a27757cf52f7642",
+            "monitor": "3896ae72a02a880beb1b5bd0d8c3a797e23419b409e637fa47ddfd505402a41f",
+            "event": "6258a060b7b5c43253900f5c00a2eb23b01a28d993667d31e6c006dede15cfff",
+            "generator_state": "dbc5f0631673f8c78b8812c92aff60a3a7b6e862041e0d2ae9b4ef5448a4999e",
+            "frt_state": "5462d1156e7f28272b3c16473a11cebbd44ceac0137d8e6168d3213a3be68381",
+            "motor_state": "e2e27033f75a98de3e2a529bf51ec8611ec9d5b2de7305596ded834e0b079a6d",
+            "device_protection_connection": "f6979b31bb94d35b2401712c90740d877fb8cb033a048d8ad2a1213c4e9d522b",
+            "protection_state": "f3554b09d82059eeedbf756f1cfa1f14f789e562077f48b100f23fb7bfbeb50c",
+            "pvsystem_state": "b713a13ebbf636a3e077ab8e5a99561904b311e3eef1e482988ec9e432fa0c91",
+            "storage_state": "d23ca3ce573cf47f4a5e29296e1fa7bce38c7af9567fbd4d1bd007fb712d29cc",
+            "control_state": "bf67f9d4a4d85051b3a05ae82ba2110db92b5053b25e8620e236f45f41febb5d",
+            "device_state": "f2908c8d7c4b2ef92633cfb2aa6c542b4b90a7f672b8f14f023dba53b66627a0",
+            "bus_voltage": "4b1d96ac721f44ee608d0e97bb3a042bb108646aa924950ca147fc1a0293155a",
+            "source_flow": "193d84c4bc9d277176583dfb6a0d3257e5466217c8d3f705a19a0a4abfa71c93",
+            "branch_current": "5dac6703a3b7770df8d034fa5f4c2cbc7188ba300d70bf1827eec7370a5bb23f",
+            "solver_trace": "bd2d0649f464366e97ee4a83fa1fb570cae91c1e6854c85eed782a45f09b6d81"
+          }
+        }
+      ],
+      "scope": "整理后完整轨迹的无变化回归，不冒充重新运行原生参考或全部253包。"
+    },
+    "documents": "在既有PSA RMS合同集中模型分层、基值、阶段顺序和符号说明；README引用同一长期合同。同步DataFrame、投影、CLI、函数参考、入门、配方与排错说明；V13新包完整16表，既有15表包兼容；V14五张交接表是输入，追加结果仅gfm_state和island_status。",
+    "acceptance_scope": "本轮在PATH=/nonexistent下重跑HWPLL的2500步和HWPLL3的250步，并对全部16表比较原验收字节；保留先前全253包运行和原生数值门禁的原始身份，不宣称本轮重跑全部253包或重生成原生参考。"
   }
 }
