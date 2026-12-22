@@ -213,10 +213,38 @@ Rust `CurrentSource.rms_dynamics` 为 `Option<VoltageControlledRmsDynamics>`，
 `i_magnitude[0]`（含 Ppct），限流以不含 Ppct 的 `rated_current_a` 为基准；三相参数已经是每相量。
 六状态按原生顺序推进。HWPLL/HWPLL3 原始完整轨迹已通过固定 `1e-3` 门禁并发布；
 30 张输入表和 16 张结果表在原位、搬移、受管及隐藏 DSS 的离线运行中逐字节一致。
-HW 波形、保护断开、失电、孤岛、独立电流源混用、短路和谐波组合仍显式拒绝。
-执行计划与谐波快照通过公共 schema 继承两列；有序研究序列在封闭列集中显式保留
-`model` 和 `rms_dynamics`，同时兼容旧表缺少这两列，不放宽其他列约束。
-保留参数不表示对应研究已开放动态或谐波执行。
+RMS 三相整端单次 Voltage Relay 的保护断开能力已由 DG_Prot_Fdr 验收；失电、孤岛、
+独立电流源混用、短路和谐波组合仍显式拒绝，历史发布边界见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
+
+`current_source.waveform_dynamics` 是可选、可为 null 的 String 列，仅允许绑定
+`model="voltage_controlled"`，与 `rms_dynamics` 互斥。非 null 值为公共
+`VoltageControlledWaveformDynamics` 的严格 JSON，以下字段均必需且禁止未知字段：
+
+| JSON 字段 | 单位与约束 |
+|---|---|
+| `base_voltage_v` | V；有限且严格为正，每相额定相电压 |
+| `sample_frequency_hz` | Hz；有限且严格为正，内部波形采样频率 |
+| `input_x`, `input_y` | 输入 PWL；有限、非空、等长，`input_x` 严格递增 |
+| `output_x`, `output_y` | 输出 PWL；有限、非空、等长，`output_x` 严格递增，反查所需的 `output_y` 严格递增或严格递减；单点保留原生常量语义 |
+| `denominator`, `numerator` | 有限、非空、等长的 IIR 系数；`denominator` 首项严格为 1，不自动归一化 |
+
+Rust `CurrentSource.waveform_dynamics` 为 `Option<VoltageControlledWaveformDynamics>`，
+`None` 不序列化；两个动态字段都为空时保持旧稳态行为，旧 serde 与 RMS-only 列序不变。
+窗口为内部采样频率与设备基频之比的截断整数；窗口和每阶段样本数均不超过 `1e6`，
+滤波器长度不超过窗口，系数与样本运算预算不超过 `1e8`，每步至少一次内部采样。
+两阶段内部采样与插值经 PWL、IIR 和平方 RMS 窗口得到 `Irms`，以 `Irms*BaseCurr`
+按实际端电压角驱动相量网络；`Iwave` 不直接注入，内部波形采样不表示 EMT。
+原生 PWL 近点 `1e-5` 是数学语义，不是原生验收容差。
+
+当前波形路径仅接纳单个设备、相标签 1/2/3 的单相端口、正运行电流基值及强外部参考，
+不与 Independent 电流源混用。DSS bp1/bp2 同引用涉及原生共享游标，当前显式拒绝；
+typed 独立数组可以同值。多个波形设备、三相波形、波形保护、失电、孤岛、短路和谐波组合未开放。
+原样 HWDyn 的正式发布状态以 [rssbundle 记录](../rssbundle/README.md)为准，不能由新增字段推定数值门禁通过。
+
+执行计划与谐波快照通过公共 schema 保留可选参数；有序研究序列在封闭列集中显式保留
+`model`、`rms_dynamics` 和 `waveform_dynamics`，同时兼容旧表缺列，不放宽其他列约束。
+40 表离线入口、30 张动态输入的位置及 `ds_network_dynamics` 的 29/30/35 参数合同不变。
+保留参数不表示对应研究已开放动态、短路或谐波执行。
 
 ### `ibr`
 
@@ -747,7 +775,10 @@ V12 固定返回以下 15 种可选结果。逐采样电气表均以 `time_s,seq
 没有该类观测的设备行可为 null。`vccs_states` 列仅在存在实际 VCCS 状态时追加；
 Fault 端口由 Rust 的 `NetworkDynamicStudySpecV3.collect_fault_ports` 或 V13/V14 中启用的
 terminal 1 mode 0 Monitor 请求，与 VCCS 无关。
-`class="VCCS"` 的 `vccs_states` 含原生六状态 `Vrms,Ipwr,Hout,Irms,NA,NA`；
+`class="VCCS"` 的 `vccs_states` 按模型保留原生六状态：RMS 为
+`Vrms,Ipwr,Hout,Irms,NA,NA`，波形为 `Vwave,Iwave,Irms,Ipeak,BP1out,Hout`。
+仅在存在波形模型时追加可选 String 列 `vccs_model`，VCCS 行取 `rms` 或 `waveform`，
+无该类状态的设备行可为 null；RMS-only 不追加此列，也不改变既有列序。
 `class="Fault"` 的真实端口行不提供 VCCS 状态。VCCS 动态 Monitor 接纳 terminal 1 的
 mode 0/1/3，以及 VI mode 16/32/48 和 residual；普通 Line/Transformer 的对应 VI 模式也可物化。
 新增 VI 物化限 `vipolar=true`，residual 限 mode 0/32；PVSystem/Storage/Fault 的动态 residual 仍拒绝。
@@ -757,7 +788,8 @@ Transformer 第四导体与相残差 N 分别保留。
 原始幅值、相角和复数通道均保留，不修改本表 schema 或运行输出，详见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
 会被活动保护或拓扑动作开断的串联端口尚无持续快照，新物化请求求解前拒绝；旧 Line32 无残差继续诊断，
 禁用保护不影响观测准入。不能从开断后的缺失行推断电流为零。Fault 仅接纳 terminal 1 的 mode 0。VCCS mode 3 按原生公开号一到六输出，
-第五、第六个原生同名 `NA` 通道在长表中唯一化为 `NA[5]`、`NA[6]`，不删除或合并。
+RMS 第五、第六个原生同名 `NA` 通道在长表中唯一化为 `NA[5]`、`NA[6]`，不删除或合并；
+波形通道使用上述六个真实状态名称。Monitor 0/1/3 和既有 VI 投影共用真实相端口。
 
 `fault_state.current_a` 在故障未活动且从未测量时为物理零；活动但尚未测量时仍可为 null。
 已有测量保留临时清除当刻的真实历史，不通过启用额外 Fault 端口来填补该字段。

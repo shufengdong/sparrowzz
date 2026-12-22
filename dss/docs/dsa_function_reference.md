@@ -435,12 +435,27 @@ fault_result = ds_dss_fault_study("run.dss", "fault_result");
 `h/step/stepsize`、`number`、`hour` 和 `sec/seconds` 降为一条严格等间隔 timeline，多个
 Dynamic `Solve` 必须使用同一步长且时钟连续。`MaxIterations`、`MaxControlIter` 和
 `Tolerance` 进入 PSA 求解参数；省略 `para` 时固定使用 `line_model=exact`。运行期对象修改、
-Open/Close/Enable/Disable、未映射 `Set`、DynamicEq/DynOut、VCCS 波形及未验证的保护/失电/孤岛组合、
+Open/Close/Enable/Disable、未映射 `Set`、DynamicEq/DynOut、未验证的 VCCS 保护/失电/孤岛组合、
 用户 DLL 和 EMT 内容会以稳定诊断失败，不能被静默忽略。显式 RMS VCCS 支持真实一相或规范三相端口、
 六状态及 terminal 1 的 mode 0/1/3/16/32/48 和 VI residual；三相整端单次 Voltage Relay 可断开。
 原样 DG_Prot_Fdr 已完成 9600 步全轨迹验收；无 Snapshot 时以 CalcV 的 SERIESONLY 网络冻结初值和首预测阶段电压，
 正式动态仍用 Exact；有 Snapshot 时保持收敛交接。保护在预测求解后动作，同拍校正积分清除六状态。
-显式 `para.tol` 进入动态网络耦合，源显式 `Tolerance` 仍优先；参数及范围见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。
+显式 `para.tol` 进入动态网络耦合，源显式 `Tolerance` 仍优先。
+
+显式 `waveform_dynamics` 与 `rms_dynamics` 互斥，通过严格 JSON 的公共
+`VoltageControlledWaveformDynamics` 选择两条 PWL、IIR 和截断窗口平方 RMS 波形模型。
+当前只接纳单个波形设备、相标签 1/2/3 的单相端口和强外部参考，不混用 Independent；
+DSS bp1/bp2 同引用的共享游标、多波形设备、三相波形、波形保护、失电/孤岛/短路/谐波组合显式拒绝，
+typed 独立数组允许同值。内部两阶段采样与插值以 `Irms*BaseCurr` 跟随实际端电压角注入相量网络，
+不直接注入 `Iwave`，也不表示 EMT。真实端口继续供 Monitor 0/1/3 及既有 VI 投影使用。
+`device_state.vccs_states` 的波形六项为 `Vwave,Iwave,Irms,Ipeak,BP1out,Hout`；
+仅出现波形模型时追加可选 `vccs_model`（`rms`/`waveform`），RMS-only 的列集和列序不变。
+两个动态字段为空时保留旧稳态和 serde；40 表入口、30 张动态输入位置及 29/30/35 参数不变。
+原样 HWDyn 保留 Snapshot 后 125 步、`0.002 s`、内部 `10000 Hz` 和 4 个 Monitor，
+Fault 的正 `OnTime=0.1 s` 首次投入采样为 `t=0.10000000000000007 s`；
+18,974 项固定 `1e-3` 全轨迹检查通过，最大归一化误差 `7.0263270667e-8`，默认原生参考也通过。
+30 输入/16 结果四模式逐字节一致，原样案例已发布，见 [rssbundle 记录](../rssbundle/README.md#vccs-waveform-publication)。
+参数、资源限制及范围见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。
 
 路径入口与受管门面的权威映射位于
 [`catalog/case_projections.json`](catalog/case_projections.json)。bundle manifest schema v2

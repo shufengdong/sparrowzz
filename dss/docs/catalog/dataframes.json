@@ -2361,6 +2361,7 @@
       "optional": {
         "model": "str",
         "rms_dynamics": "str",
+        "waveform_dynamics": "str",
         "frequency_hz": "f64",
         "scan_type": "str",
         "spectrum": "str",
@@ -2378,7 +2379,7 @@
           "voltage_controlled"
         ]
       },
-      "description": "model 缺列或为 null 时保持旧的 independent 独立相量源。voltage_controlled 表示稳态电压控制电流源，仅接纳一相或三相；i_magnitude 为已换算的每相安培值，i_angle 必须全为 0，bus2、terminal_map2 和 spectrum 必须为空。每个非零相电压 V 下的注入为 I=i_magnitude*V/|V|；零幅值在任意电压下均注入 0，非零幅值遇到零电压时拒绝。该模型不提供孤岛相角参考； rms_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledRmsDynamics 的严格 JSON，不接纳未知字段，必须包含 rated_current_a、base_voltage_v、sample_frequency_hz、max_current_pu、voltage_tau_s、current_tau_s、denominator、numerator。额定电流、电压、采样频率和两个时间常数均须有限且严格为正；max_current_pu 有限且非负，其与额定电流的乘积须有限；系数均有限，数组非空且等长，denominator[0] 必须严格等于 1，不自动归一化。只允许 model=voltage_controlled 绑定；省略或 null 不改变旧独立源与稳态本构。 有界 RMS 动态按本相或三相正序电压方向注入，独立轨迹门禁完成前不代表 HWPLL 完整发布；HW 波形、保护断开、失电、孤岛、独立电流源混用、短路和谐波仍拒绝。",
+      "description": "model 缺列或为 null 时保持旧的 independent 独立相量源。voltage_controlled 表示稳态电压控制电流源，仅接纳一相或三相；i_magnitude 为已换算的每相安培值，i_angle 必须全为 0，bus2、terminal_map2 和 spectrum 必须为空。每个非零相电压 V 下的注入为 I=i_magnitude*V/|V|；零幅值在任意电压下均注入 0，非零幅值遇到零电压时拒绝。该模型不提供孤岛相角参考； rms_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledRmsDynamics 的严格 JSON，不接纳未知字段，必须包含 rated_current_a、base_voltage_v、sample_frequency_hz、max_current_pu、voltage_tau_s、current_tau_s、denominator、numerator。额定电流、电压、采样频率和两个时间常数均须有限且严格为正；max_current_pu 有限且非负，其与额定电流的乘积须有限；系数均有限，数组非空且等长，denominator[0] 必须严格等于 1，不自动归一化。只允许 model=voltage_controlled 绑定；省略或 null 不改变旧独立源与稳态本构。 RMS 动态按本相或三相正序电压方向注入，波形动态输出原生六状态；动态模型的端口、保护和外部电源边界分别校验，均不开放失电、孤岛、独立电流源混用、短路或谐波。 waveform_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledWaveformDynamics 的严格 JSON，不接纳未知字段，必须包含 base_voltage_v、sample_frequency_hz、input_x、input_y、output_x、output_y、denominator、numerator。电压基值和采样频率须有限且严格为正；两组 PWL 数组均非空、有限、等长且横坐标严格递增，output_y 须严格递增或递减，单点曲线保留常量语义，input_y 不要求单调；IIR 系数非空、有限、等长且 denominator[0] 严格等于 1。仅允许 model=voltage_controlled，且与 rms_dynamics 互斥；缺列或 null 不改变旧稳态/RMS 输入和序列化。动态执行暂限单个波形设备、单相真实端口和强外部电源，不接纳独立电流源混用、波形保护、失电和孤岛；频率、窗口与内部采样步数另由运行时校验。",
       "contract": {
         "kind": "model",
         "rowCount": "zero_or_more",
@@ -2436,6 +2437,14 @@
             "nullable": true,
             "unit": "not_applicable",
             "description": "rms_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledRmsDynamics 的严格 JSON，不接纳未知字段，必须包含 rated_current_a、base_voltage_v、sample_frequency_hz、max_current_pu、voltage_tau_s、current_tau_s、denominator、numerator。额定电流、电压、采样频率和两个时间常数均须有限且严格为正；max_current_pu 有限且非负，其与额定电流的乘积须有限；系数均有限，数组非空且等长，denominator[0] 必须严格等于 1，不自动归一化。只允许 model=voltage_controlled 绑定；省略或 null 不改变旧独立源与稳态本构。"
+          },
+          {
+            "name": "waveform_dynamics",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "waveform_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledWaveformDynamics 的严格 JSON，不接纳未知字段，必须包含 base_voltage_v、sample_frequency_hz、input_x、input_y、output_x、output_y、denominator、numerator。电压基值和采样频率须有限且严格为正；两组 PWL 数组均非空、有限、等长且横坐标严格递增，output_y 须严格递增或递减，单点曲线保留常量语义，input_y 不要求单调；IIR 系数非空、有限、等长且 denominator[0] 严格等于 1。仅允许 model=voltage_controlled，且与 rms_dynamics 互斥；缺列或 null 不改变旧稳态/RMS 输入和序列化。动态执行暂限单个波形设备、单相真实端口和强外部电源，不接纳独立电流源混用、波形保护、失电和孤岛；频率、窗口与内部采样步数另由运行时校验。"
           },
           {
             "name": "frequency_hz",
@@ -2502,6 +2511,13 @@
               "voltage_controlled"
             ],
             "caseInsensitive": false
+          },
+          {
+            "type": "mutually_exclusive",
+            "fields": [
+              "rms_dynamics",
+              "waveform_dynamics"
+            ]
           }
         ],
         "source": [
@@ -22009,6 +22025,7 @@
         "protection_required_phase_count",
         "phase",
         "vccs_states",
+        "vccs_model",
         "v_re",
         "v_im",
         "i_re",
@@ -22149,6 +22166,14 @@
             "unit": "pu"
           },
           {
+            "name": "vccs_model",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "仅结果中出现波形 VCCS 时增加该列；VCCS 行为 rms 或 waveform，其他设备行为 null。缺列保留旧 RMS 六状态含义和旧列集。"
+          },
+          {
             "name": "v_re",
             "dtype": "list<f64>",
             "required": false,
@@ -22191,13 +22216,23 @@
         ],
         "columnAliases": {},
         "allowedConversions": [],
-        "rules": [],
+        "rules": [
+          {
+            "type": "enum",
+            "field": "vccs_model",
+            "values": [
+              "rms",
+              "waveform"
+            ],
+            "caseInsensitive": false
+          }
+        ],
         "source": [
           "psa/src/dsa/dynamics/study_output.rs"
         ],
         "shape": "uniform"
       },
-      "description": "固定基础列保留；仅采集到真实端口观测时追加 phase、vccs_states、v_re/v_im/i_re/i_im 可选 List 列，其他设备行可为 null。class=VCCS 时 phase 为一相或三相，vccs_states 按原生公开号包含六个有限值 Vrms、Ipwr、Hout、Irms、NA、NA；class=Fault 端口行不提供 VCCS 状态。端口电流采用流入元件的被动符号。动态 Monitor VCCS mode 0/1/3 和 Fault terminal 1 mode 0 读取真实端口；VCCS 长表第五、第六通道按公开号唯一化为 NA[5]、NA[6]。"
+      "description": "固定基础列保留；仅采集到真实端口观测时追加 phase、vccs_states、v_re/v_im/i_re/i_im 可选 List 列，其他设备行可为 null。仅结果中出现波形 VCCS 时增加可选 String 列 vccs_model，VCCS 行显式标记 rms 或 waveform；只有 RMS 时保持旧列集，缺列沿用 RMS 含义。class=VCCS 时 phase 为一相或三相，波形动态仅接纳单相；vccs_states 为六个有限值，RMS 按公开号为 Vrms、Ipwr、Hout、Irms、NA、NA，waveform 为 Vwave、Iwave、Irms、Ipeak、BP1out、Hout；class=Fault 端口行不提供 VCCS 状态或模型身份。端口电流采用流入元件的被动符号。动态 Monitor VCCS mode 0/1/3 和 Fault terminal 1 mode 0 读取真实端口；VCCS mode 3 按模型身份解释六状态，RMS 第五、第六通道仍为 NA[5]、NA[6]。"
     },
     "network_dynamic_v12_generator_state": {
       "result_name": "generator_state",
@@ -35455,6 +35490,7 @@
         "i_angle",
         "model",
         "rms_dynamics",
+        "waveform_dynamics",
         "frequency_hz",
         "scan_type",
         "spectrum",
@@ -35473,7 +35509,7 @@
           "voltage_controlled"
         ]
       },
-      "description": "model 为可选 String 列，缺列或为 null 时使用 independent；其稳态 voltage_controlled 相端口约束与 frames.current_source 一致。有序研究保留显式模型选择，不得删除该列后将受控源当成独立相量源。 rms_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledRmsDynamics 的严格 JSON，不接纳未知字段，必须包含 rated_current_a、base_voltage_v、sample_frequency_hz、max_current_pu、voltage_tau_s、current_tau_s、denominator、numerator。额定电流、电压、采样频率和两个时间常数均须有限且严格为正；max_current_pu 有限且非负，其与额定电流的乘积须有限；系数均有限，数组非空且等长，denominator[0] 必须严格等于 1，不自动归一化。只允许 model=voltage_controlled 绑定；省略或 null 不改变旧独立源与稳态本构。 有界 RMS 动态按本相或三相正序电压方向注入，独立轨迹门禁完成前不代表 HWPLL 完整发布；HW 波形、保护断开、失电、孤岛、独立电流源混用、短路和谐波仍拒绝。",
+      "description": "model 为可选 String 列，缺列或为 null 时使用 independent；其稳态 voltage_controlled 相端口约束与 frames.current_source 一致。有序研究保留显式模型选择，不得删除该列后将受控源当成独立相量源。 rms_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledRmsDynamics 的严格 JSON，不接纳未知字段，必须包含 rated_current_a、base_voltage_v、sample_frequency_hz、max_current_pu、voltage_tau_s、current_tau_s、denominator、numerator。额定电流、电压、采样频率和两个时间常数均须有限且严格为正；max_current_pu 有限且非负，其与额定电流的乘积须有限；系数均有限，数组非空且等长，denominator[0] 必须严格等于 1，不自动归一化。只允许 model=voltage_controlled 绑定；省略或 null 不改变旧独立源与稳态本构。 RMS 动态按本相或三相正序电压方向注入，波形动态输出原生六状态；动态模型的端口、保护和外部电源边界分别校验，均不开放失电、孤岛、独立电流源混用、短路或谐波。 waveform_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledWaveformDynamics 的严格 JSON，不接纳未知字段，必须包含 base_voltage_v、sample_frequency_hz、input_x、input_y、output_x、output_y、denominator、numerator。电压基值和采样频率须有限且严格为正；两组 PWL 数组均非空、有限、等长且横坐标严格递增，output_y 须严格递增或递减，单点曲线保留常量语义，input_y 不要求单调；IIR 系数非空、有限、等长且 denominator[0] 严格等于 1。仅允许 model=voltage_controlled，且与 rms_dynamics 互斥；缺列或 null 不改变旧稳态/RMS 输入和序列化。动态执行暂限单个波形设备、单相真实端口和强外部电源，不接纳独立电流源混用、波形保护、失电和孤岛；频率、窗口与内部采样步数另由运行时校验。",
       "contract": {
         "kind": "model",
         "rowCount": "zero_or_more",
@@ -35531,6 +35567,14 @@
             "nullable": true,
             "unit": "not_applicable",
             "description": "rms_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledRmsDynamics 的严格 JSON，不接纳未知字段，必须包含 rated_current_a、base_voltage_v、sample_frequency_hz、max_current_pu、voltage_tau_s、current_tau_s、denominator、numerator。额定电流、电压、采样频率和两个时间常数均须有限且严格为正；max_current_pu 有限且非负，其与额定电流的乘积须有限；系数均有限，数组非空且等长，denominator[0] 必须严格等于 1，不自动归一化。只允许 model=voltage_controlled 绑定；省略或 null 不改变旧独立源与稳态本构。"
+          },
+          {
+            "name": "waveform_dynamics",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "waveform_dynamics 为可省略、可为 null 的 String 列；非 null 值为 VoltageControlledWaveformDynamics 的严格 JSON，不接纳未知字段，必须包含 base_voltage_v、sample_frequency_hz、input_x、input_y、output_x、output_y、denominator、numerator。电压基值和采样频率须有限且严格为正；两组 PWL 数组均非空、有限、等长且横坐标严格递增，output_y 须严格递增或递减，单点曲线保留常量语义，input_y 不要求单调；IIR 系数非空、有限、等长且 denominator[0] 严格等于 1。仅允许 model=voltage_controlled，且与 rms_dynamics 互斥；缺列或 null 不改变旧稳态/RMS 输入和序列化。动态执行暂限单个波形设备、单相真实端口和强外部电源，不接纳独立电流源混用、波形保护、失电和孤岛；频率、窗口与内部采样步数另由运行时校验。"
           },
           {
             "name": "frequency_hz",
@@ -35602,6 +35646,13 @@
               "voltage_controlled"
             ],
             "caseInsensitive": false
+          },
+          {
+            "type": "mutually_exclusive",
+            "fields": [
+              "rms_dynamics",
+              "waveform_dynamics"
+            ]
           }
         ],
         "source": [

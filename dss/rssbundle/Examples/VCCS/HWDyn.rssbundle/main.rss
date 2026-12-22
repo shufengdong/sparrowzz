@@ -1,0 +1,8 @@
+selected_dynamic_para = with_columns(alias("bus_voltage,branch_current,source_flow,pvsystem_state,storage_state,motor_state,event,solver_trace,fault_state,protection_state,frt_state,control_state,device_state,generator_state,device_protection_connection,monitor", result), para);
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=dynamic
+// dss2rss.source-entry=dss/Examples/VCCS/HWDyn.dss
+// dss2rss.source-tree-sha256=83d2e90d3608255f1315bdb3b7693881539e5b9d1cd2648bb5a2ce16343930af
+// dss2rss.psa-contract-version=0.1.0
+[bus_voltage, branch_current, source_flow, pvsystem_state, storage_state, motor_state, event, solver_trace, fault_state, protection_state, frt_state, control_state, device_state, generator_state, device_protection_connection, monitor] = ds_dss_dynamic_plan("dss/Examples/VCCS/HWDyn.dss", "__TENSOREVAL_RSS_BUNDLE_SOURCE_ROOT__", selected_dynamic_para);

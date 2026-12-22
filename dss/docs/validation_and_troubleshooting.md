@@ -341,7 +341,9 @@ debug 下 CIGRE-LV 整网谐波可能需要约 30 分钟，不应据此判断死
 
 DSS Dynamic 的时钟按秒字段逐拍累加并按小时进位，连续多个 `Solve` 共用累计时钟。
 对标时使用实际输出时间与序号，不用 `start + tick * step` 重建保护到期时刻；
-含 RMS VCCS 的设备集对声明式 Fault 的正 `OnTime`，在实际采样时间严格越过后投入；零 `OnTime` 初始投入。
+含 RMS 或波形 VCCS 的设备集对声明式 Fault 的正 `OnTime`，在实际采样时间严格越过后投入；零 `OnTime` 初始投入。
+原样 HWDyn 在 Snapshot 后运行 125 步、步长 `0.002 s`、内部采样 `10000 Hz`，保留 4 个 Monitor；
+`OnTime=0.1 s` 的首次投入采样为 `t=0.10000000000000007 s`，不能按理想十进制边界提前投入。
 
 ### 同一时刻出现重复结果
 
@@ -366,15 +368,38 @@ V14 `gfm_state` 使用 `time_s` 和 owner 身份，`island_status` 使用 `epoch
 5. `solver_trace.converged` 以及残差是否在动作前后都有效。
 
 Distance/TD21 只接纳完整三相端口和整端动作的有界子集。逐导体端口、DynamicEq/DynOut、
-VCCS 波形及未验证的保护/失电/孤岛组合、用户 DLL、EMT 或未映射 Monitor 不会退化运行，而会返回稳定诊断。
+未验证的 VCCS 保护/失电/孤岛组合、用户 DLL、EMT 或未映射 Monitor 不会退化运行，而会返回稳定诊断。
 RMS VCCS 应检查严格 JSON `rms_dynamics`、正电流基值、单相标签或三相 `1,2,3` 顺序，以及外部参考电源连通性。
 无前置 Snapshot 时，首预测阶段使用 CalcV 串联冷种子；有 Snapshot 时使用已收敛的交接电压，
-对标时应保留原始求解顺序。VCCS 的单次 Voltage Relay 读取真实相对地电压，动作后在同拍检查
+对标时应保留原始求解顺序。RMS VCCS 的三相整端单次 Voltage Relay 读取真实相对地电压，动作后在同拍检查
 实际端流、连接状态与六个动态状态；滤波后的 `Vrms` 用于设备动态状态观测。
 DG_Prot_Fdr 的高精度原生正式门禁覆盖完整 9600 步、7,307,391 项，零失败，最大归一化误差 `4.219980826e-6`。
 用户明确授权：仅当两侧 I0/I2 幅值均不超过 `1e-3 A`，以复数实部/虚部及幅值按原 `1e-3` 门槛验收；
 原始相角的 5750 项失败仍留审计。其他角度、功率和近零 Q 门槛不放宽。
 原生默认精度参考的 975 项失败另行保留，不能宣称默认精度全部通过；证据见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
+
+### VCCS 波形参数或状态失败
+
+检查 `current_source.waveform_dynamics` 是否为严格 JSON、绑定 `model="voltage_controlled"`，
+并与 `rms_dynamics` 互斥。`base_voltage_v`、`sample_frequency_hz` 必须有限且为正；
+`input_x/input_y`、`output_x/output_y` 必须分别非空等长且有限，两组横坐标严格递增，
+用于 bp2 初始化反查的 `output_y` 严格递增或严格递减。单点保留原生常量语义；
+`denominator/numerator` 非空等长且有限，分母首项严格为 1。
+
+运行时窗口为内部采样频率除以设备基频的截断整数；窗口与每阶段样本均不得超过 `1e6`，
+滤波器长度不得超过窗口，系数与样本运算预算不得超过 `1e8`，每步至少一次内部采样。
+原生 PWL 顺序扫描中的近点 `1e-5` 是数学语义，不能用它放宽数值验收门槛。
+检查设备是否为单个波形 VCCS、单相标签 1/2/3，且具有强外部参考与正运行电流基值；
+Independent 混用、DSS bp1/bp2 同引用的共享游标、多波形设备、三相波形、波形保护、
+失电/孤岛/短路/谐波组合均未开放。typed 独立数组允许数值相同。
+
+波形六状态依次为 `Vwave,Iwave,Irms,Ipeak,BP1out,Hout`；
+仅出现波形时，`device_state` 增加可选 `vccs_model`（`rms`/`waveform`）区分六项数组，RMS-only 不增列。
+Monitor 0/1/3 与既有 VI 投影使用真实端口；网络注入使用 `Irms*BaseCurr` 和实际端电压角，
+不直接注入 `Iwave`。内部波形采样仍驱动相量网络，不表示 EMT。
+两个动态字段均为空时旧稳态、RMS 列序及 serde 不变；40 表入口、30 张动态输入位置及 29/30/35 参数不变。
+HWDyn 完整 125 步的 18,974 项固定 `1e-3` 检查已通过，默认原生参考也通过；
+正式参考、负控制与离线运行证据见 [rssbundle 发布记录](../rssbundle/README.md#vccs-waveform-publication)及其原生归档。
 
 ### V13 Monitor 或 V14 初始化交接失败
 
