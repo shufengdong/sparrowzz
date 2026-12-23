@@ -428,19 +428,27 @@ fault_result = ds_dss_fault_study("run.dss", "fault_result");
 `ds_dss_dynamic_plan(path, source_root, para_or_results)` 为 bundle 限定依赖根。第一个参数必须是
 本地字符串路径；最后一个参数必须是结果字符串或具名 DataFrame。直接运行
 `tensoreval run.dss` 时，自动分类为 Dynamic 后，无可物化的动态 Monitor 定义时请求 V12 的
-15 张表，有 PVSystem/Storage/VCCS mode 0/1/3 或 Fault mode 0 定义时请求 V13 的 16 张表，有界 GFM Snapshot 交接路径请求 V14 的
+15张表，存在符合准入要求且可物化的动态Monitor定义时请求V13的16张表，有界GFM Snapshot交接路径请求V14的
 18 张表。在 RSS 中调用函数时只返回结果字符串或 `para.result` 指定的表，缺省为
 `bus_voltage`；普通路径可显式选择 `monitor`，即使它为固定 schema 的零行表。命令行模式、落盘文件和退出码见
 [tensoreval 命令行参考](tensoreval_cli_reference.md)。它把继承的
 `h/step/stepsize`、`number`、`hour` 和 `sec/seconds` 降为一条严格等间隔 timeline，多个
 Dynamic `Solve` 必须使用同一步长且时钟连续。`MaxIterations`、`MaxControlIter` 和
-`Tolerance` 进入 PSA 求解参数；省略 `para` 时固定使用 `line_model=exact`。运行期对象修改、
-Open/Close/Enable/Disable、未映射 `Set`、DynamicEq/DynOut、未验证的 VCCS 保护/失电/孤岛组合、
-用户 DLL 和 EMT 内容会以稳定诊断失败，不能被静默忽略。显式 RMS VCCS 支持真实一相或规范三相端口、
+`Tolerance` 进入 PSA 求解参数；省略 `para` 时固定使用 `line_model=exact`。运行期有界 `New Fault`
+及该身份的 `enabled` 编辑或 Enable/Disable，以及只有单个目标参数的 Line/Switch Open/Close，
+在 Solve 屏障后下放为下一实际动态样本的事件。故障启停只引用此前运行期创建的身份；DSS的
+Open/Close不接纳额外端子／导体参数，Line表示第一端全部导体，Switch表示整开关拓扑动作。
+未映射设置、其他对象编辑／启停、未验证的VCCS保护/失电/孤岛、用户DLL和EMT仍以稳定诊断拒绝。Generator Model=1的
+Time域四则标量 `DynamicEq/DynOut` 已接纳，要求唯一显式绑定及速度偏差／转角两个有序输出；
+其他设备的自定义方程仍拒绝。Generator电气Monitor mode 0/1/16/17使用真实接受态；绑定自定义程序时才支持mode 3，仅读取变量和导数，
+不重新执行方程。字段、单位和范围见[Generator表达式合同](../../../psa/docs/opendss_electromechanical_transient.md#generator-dynamic-expression)。
+显式 RMS VCCS 支持真实一相或规范三相端口、
 六状态及 terminal 1 的 mode 0/1/3/16/32/48 和 VI residual；三相整端单次 Voltage Relay 可断开。
 原样 DG_Prot_Fdr 已完成 9600 步全轨迹验收；无 Snapshot 时以 CalcV 的 SERIESONLY 网络冻结初值和首预测阶段电压，
 正式动态仍用 Exact；有 Snapshot 时保持收敛交接。保护在预测求解后动作，同拍校正积分清除六状态。
-显式 `para.tol` 进入动态网络耦合，源显式 `Tolerance` 仍优先。
+显式 `para.tol` 进入动态网络耦合，源显式 `Tolerance` 仍优先。DSS动态入口及投影器优先读取
+非 null 的 `para.max_network_iterations`，缺列或 null 时再读 `para.max_iter`，正整数预算只能提高默认40轮；
+源码仍可进一步提高。直接 `ds_network_dynamics` 使用显式 `spec`，不能只改普通 `para.max_iter`。
 
 显式 `waveform_dynamics` 与 `rms_dynamics` 互斥，通过严格 JSON 的公共
 `VoltageControlledWaveformDynamics` 选择两条 PWL、IIR 和截断窗口平方 RMS 波形模型。

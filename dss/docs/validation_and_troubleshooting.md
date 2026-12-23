@@ -367,8 +367,12 @@ V14 `gfm_state` 使用 `time_s` 和 owner 身份，`island_status` 使用 `epoch
 4. `device_protection_connection` 的 terminal/conductor/phase、owner 连接和聚合连接；
 5. `solver_trace.converged` 以及残差是否在动作前后都有效。
 
-Distance/TD21 只接纳完整三相端口和整端动作的有界子集。逐导体端口、DynamicEq/DynOut、
-未验证的 VCCS 保护/失电/孤岛组合、用户 DLL、EMT 或未映射 Monitor 不会退化运行，而会返回稳定诊断。
+Distance/TD21只接纳完整三相端口和整端动作的有界子集。逐导体保护、未验证的VCCS保护/失电/孤岛、
+用户DLL、EMT及未映射Monitor不会退化运行。Generator的有界Time域DynamicEq/DynOut已接纳，
+出错时检查声明顺序、变量唯一绑定、两个DynOut顺序及原始RPN；PVSystem/Storage自定义方程仍拒绝。
+表达式Monitor mode 3必须读取接受态变量／导数，不能拿重新求值结果或最终端流幅值替代。
+严格精度下遇到初始化／耦合不收敛，应先核实显式数值预算进入`spec.max_network_iterations`，
+不能把预算耗尽的残差直接判为浮点精度下限。配置方法见[动态CLI输入要求](tensoreval_cli_reference.md#6-dss-dynamicdynamics-输入要求)。
 RMS VCCS 应检查严格 JSON `rms_dynamics`、正电流基值、单相标签或三相 `1,2,3` 顺序，以及外部参考电源连通性。
 无前置 Snapshot 时，首预测阶段使用 CalcV 串联冷种子；有 Snapshot 时使用已收敛的交接电压，
 对标时应保留原始求解顺序。RMS VCCS 的三相整端单次 Voltage Relay 读取真实相对地电压，动作后在同拍检查

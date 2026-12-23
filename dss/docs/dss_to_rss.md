@@ -295,13 +295,20 @@ Dynamic 转换把 `h/step/stepsize`、`number`、`hour`、`sec/seconds` 降为�
 `island_status`。多个 Dynamic `Solve` 可累计，但步长不能改变、时钟不能回拨；
 实际时点按原生秒字段逐拍累加并按小时进位，保持多次 Solve 之间的浮点时钟历史；
 有界 VCCS 使用显式 RMS 参数、一相本相或三相正序方向及真实六状态，已接入原始 HWPLL/HWPLL3 和 DG_Prot_Fdr；
-VCCS 三相整端单次 Voltage Relay 可执行实际断开；其他未验证保护、波形、失电/孤岛等组合、运行期对象修改、未映射命令和设置、DynamicEq/DynOut、
-用户 DLL 或 EMT 内容仍 fail closed。该适配器表示 PSA 已覆盖的 RMS/phasor 子集，
+VCCS三相整端单次Voltage Relay可执行实际断开；波形模型只接纳已验证的单设备、单相、强外部参考。
+Generator有界Time域DynamicEq/DynOut保留原始方程和唯一显式绑定，两个输出按速度偏差／转角顺序解释，
+mode 3保留接受态变量／导数；PVSystem/Storage自定义方程仍拒绝。
+运行期有界New Fault及该身份的enabled编辑／Enable/Disable、只指定一个目标的Line/Switch Open/Close，
+下放为下一实际动态样本的事件。故障启停只引用此前运行期创建的身份；Open/Close不接受额外端子／导体，
+Line表示第一端全部导体，Switch表示整开关拓扑动作。其他未映射修改／启停、未验证保护/失电/孤岛、
+用户DLL和EMT仍fail closed。该适配器表示 PSA 已覆盖的 RMS/phasor 子集，
 不表示兼容 OpenDSS 全部暂态扩展。新生成的受管入口与原生入口保留相同版本的完整结果集，
 在参数表冻结结果选择；不能省略 Monitor 或按默认选择只交付一表。
 `Tolerance` 同时约束基础潮流与动态网络耦合，省略时采用 OpenDSS 缺省值 `1e-4`。
-动态 bundle 可绑定单行 `para.tol`；`project_dss_dynamic_plan(path, para)` 同步生成该精度的 `spec` 和 `para`，
-单参数投影器和既有 30 表 ABI 保持兼容。源中的显式 `Tolerance` 仍优先。
+动态bundle可绑定单行`para.tol`及正整数`max_iter`／`max_network_iterations`；
+`project_dss_dynamic_plan(path, para)`同步生成精度与动态预算的`spec`，专用预算优先于`max_iter`，只能提高默认40轮。
+单参数投影器和既有30表ABI保持兼容；源中的显式`Tolerance`仍优先，源码预算仍可继续提高。
+配置与边界见[动态CLI输入要求](tensoreval_cli_reference.md#6-dss-dynamicdynamics-输入要求)。
 无 Snapshot 的 VCCS 从 CalcV SERIESONLY 解冻结初值和首预测阶段电压；动态 Exact 模型不改变，
 不会补一次 Snapshot。DG 的完整数值、四模式离线和验收策略见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
 `MaxIterations` 约束基础潮流迭代；对算法不同的 PSA 动态网络耦合迭代，它只能提高、不能降低

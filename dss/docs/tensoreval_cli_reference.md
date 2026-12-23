@@ -377,24 +377,49 @@ DSS 动态入口必须满足：
   但不能在中途改变步长；
 - `MaxControlIter` 映射到 PSA 潮流控制参数；`Tolerance` 同时映射到潮流参数与动态网络耦合
   容差，省略时 native Dynamic 门面使用 OpenDSS 默认值 `1e-4`。`MaxIterations` 映射到基础
-  潮流参数；对算法不同的 PSA 动态网络迭代，它只能提高、不能降低默认的 40 次预算；
+  潮流参数；对算法不同的 PSA 动态网络迭代，它只能提高、不能降低默认的 40 次预算。调用方
+  可显式提供 `para.max_network_iterations`，缺列或 null 时再读 `para.max_iter`；预算须为有限正整数；
 - 前置 Snapshot 使用 DSS `Vsource` 的实际 `pu`/电压幅值收敛 STATIC RegControl/CapControl，
   再从最终 tap/step 初始化 t=0 动态设备；进入 Dynamic 后普通控制按 Time 延时队列继续运行；
 - `ControlMode=Time` 和零时钟 `Time=(0,0)` 可导入；其他控制模式或非零时钟重置失败；
 - Fault、TCC_Curve、Fuse、Recloser 和受支持 Relay 按有界合同导入；无曲线 Voltage Relay 作为
   永不拾取的保护对象保留；
-- 基础只读 Monitor 接受 mode 0 的 Line/Transformer、mode 3 的 IndMach012、mode 5 的
-  Vsource，以及 mode 32 的 Line/Fault，投影到 V12 结果表；V13 还保留 PVSystem/Storage/VCCS
-  的 mode 0/1/3 及 Fault mode 0 定义，要求 terminal=1，并生成 `monitor` 长表。Monitor action、采样命令和
-  运行期定义修改等未表示的缓冲区生命周期仍失败；
+- 只读观察按能力使用 V12 表投影或 V13 `monitor` 长表。PVSystem/Storage/VCCS 的
+  mode 0/1/3 和 Fault mode 0 可保留声明式定义；Generator的电气模式为 terminal=1 的
+  mode 0/1/16/17，绑定自定义程序时才支持mode 3读取变量及导数的接受快照。规范Line mode 0及Line/Transformer已验证
+  adders可物化，旧受控或未适配 Line mode 0 仍保留保守观察诊断，不能伪造端流。
+  Monitor action、显式采样及运行期修改等未表示的缓冲区生命周期继续拒绝；
 - IndMach012 的 Daily/Yearly/Duty 曲线会完整校验并保留，但原生动态运行时不采样；其他设备的
   Dynamic 曲线消费者仍失败关闭；
-- VCCS 仅接纳显式 RMS 参数的一相或规范三相模型，保留真实端口及六状态；波形、未验证保护、
-  失电、孤岛及独立电流源混用仍拒绝；保护仅开放三相整端单次 Voltage Relay，
+- VCCS 的显式 RMS 参数支持一相或规范三相模型，保留真实端口及六状态；显式波形模型
+  仅限已验证的单设备、单相、强外部参考，与 RMS 模型互斥。未验证保护、失电、孤岛
+  及 Independent 混用仍拒绝；RMS 保护仅开放三相整端单次 Voltage Relay，
   VI 另支持 mode 16/32/48 和 residual，详见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)；
   原样 DG_Prot_Fdr 已完成 9600 步、12 个 Monitor 的完整验收，30 张输入与16张结果在原位、改名搬移、受管及隐藏 DSS 离线运行逐字节相等；
-- 运行期对象修改、未映射 `Set`、Open/Close/Enable/Disable、DynamicEq/DynOut、用户 DLL、
-  EMT、逐导体保护动作和未覆盖对象失败关闭。
+- Generator Model=1 可使用有界 Time 域 `DynamicEq/DynOut`：四则标量 RPN、唯一显式绑定，
+  两个有序输出依次表示速度偏差和转角；PVSystem/Storage 自定义方程、其他域及用户 DLL 仍拒绝。
+  [原样 Kundur 发布记录](../rssbundle/README.md#generator-dynamic-expression-publication)说明5000步、7个Monitor的验收范围；
+- 运行期有界 `New Fault` 及该身份后续的 `enabled` 编辑或 Enable/Disable，在 Solve 屏障后
+  下放为下一实际样本的故障事件；启停不能引用此前未由运行期 `New Fault` 创建的身份；
+- 运行期 `Open/Close` 只接纳单个 Line/Switch 目标，不接受额外端子／导体参数。
+  Line 下放为第一端全部导体动作，Switch 保留整开关拓扑动作。其他未映射设置、对象编辑和启停、
+  逐导体保护及 EMT 继续失败关闭；上述限制属于 DSS 命令适配，不替代类型化事件 API 的独立合同。
+
+需要显式收紧数值精度和提高预算时，可用单行 CSV 冻结动态 bundle 的参数，例如 `numeric.csv`：
+
+```csv
+tol,max_iter
+1e-12,1000
+```
+
+```text
+tensoreval --dss-to-rss --mode bundle --input para=numeric.csv --output CASE.rssbundle CASE.dss
+```
+
+此入口只允许 `tol`、`max_iter`、`max_network_iterations`，结果集合仍由生成器冻结。
+源中的显式 `Tolerance` 优先；源码 `MaxIterations` 仍可提高动态预算。
+`project_dss_dynamic_plan(path, para)` 把这些设置写入受管 `spec`；直接使用
+`ds_network_dynamics` 时仍须通过显式 `spec.max_network_iterations` 配置动态网络预算。
 
 Distance/TD21 当前只覆盖完整三相端口、整端动作的已验证子集。对象和属性的详细边界见
 [OpenDSS 兼容矩阵](opendss_compatibility_matrix.md)。
