@@ -184268,5 +184268,115 @@
         "sha256": "942f833b0b76d4b8c0a3ea0dd38b6f55cf9715202a696e59d0c44d5859a626ce"
       }
     }
+  },
+  "windgen_support_deferred_20261223": {
+    "scope_zh": "用户决定暂缓WindGen模型与两个完整研究入口；本条为支持决定与已核验现状，不是模型实现或数值验收。",
+    "date": "2026-12-23",
+    "decision": "deferred",
+    "model_implemented": false,
+    "bundle_published": false,
+    "qualified_native_reference_available": false,
+    "cases": [
+      {
+        "source_path": "Examples/WindGenerator/WindGen_QSTS/Run_IEEE123Bus_GFLDaily.DSS",
+        "source_sha256": "19adea6810c91d59475768a73ddf400814b089c9fc54f4abcd4f88218b0f87ca",
+        "catalog_status": "unsupported",
+        "project_support": "deferred",
+        "original_compile_completed_with_capi_0145": false,
+        "valid_native_reference": false
+      },
+      {
+        "source_path": "Examples/WindGenerator/WindGen_GFL_Dynamics/Run_IEEE123Bus_GFLDaily.DSS",
+        "source_sha256": "7ca73a89a841948114c68dc32f354715efbf0a691027ccccc3432f3dda07b263",
+        "catalog_status": "unsupported",
+        "project_support": "deferred",
+        "original_compile_completed_with_capi_0145": false,
+        "valid_native_reference": false
+      }
+    ],
+    "current_capi": {
+      "version": "0.14.5",
+      "engine_version": "DSS C-API Library version 0.14.5 revision 87d85c2622c8281b92255335bc7c09b11191b21d based on OpenDSS SVN 3723 [FPC 3.2.2] (64-bit build) MVMULT INCREMENTAL_Y CONTEXT_API PM 20240329033721; License Status: Open \nDSS-Python version: 0.15.7\nOpenDSSDirect.py version: 0.9.4",
+      "windgen_class_registered": false,
+      "original_case_compile_completed": [
+        false,
+        false
+      ],
+      "error_code": 263,
+      "error_zh": "New Command: Object Type \"WindGen\" not found；报错后的部分电网收敛不能视为WindGen研究成功。",
+      "role_zh": "开发期原生数值参考工具；正式bundle运行仍仅需tensoreval。"
+    },
+    "other_oracles": [
+      {
+        "name": "EPRI OpenDSS-C",
+        "commit": "7943ceb1615300a9b0fde6d64691acf75774e966",
+        "qualified": false,
+        "finding_zh": "仅有39项Generator式旧属性，缺vwind/Lamda/PLoss/VV_Curve/QMode/SimMechFlg等目标语义；没有完整案例结果。"
+      },
+      {
+        "name": "官方Linux OpenDSSCmd",
+        "version": "1.7.7",
+        "release_date": "2023-09-20",
+        "installer_sha256": "bc85267d0976c3484836c80e632f8e5530fc90f24c7160100968de668f852f5c",
+        "qualified": false,
+        "finding_zh": "与DSS C-API使用独立产品版本号；发行早于完整WindGen引入。安装包未提取出可运行引擎，未实际执行两例，不以发行说明代替实际验证。"
+      },
+      {
+        "name": "官方Pascal Linux CMD构建探针",
+        "svn_revision": 4176,
+        "fpc_version": "3.2.2",
+        "qualified": false,
+        "source_modified": false,
+        "first_build_failure": "DSSGlobals.pas(75,6) Fatal: Can't find unit System.Generics.Collections used by DSSGlobals",
+        "source_export_complete": false,
+        "finding_zh": "工具链仅解包于开发目录；原样构建未完成，未进入链接/求解/监视器/重复性验收。源码存在Linux入口及完整WindGen，不能据此认定不能在Linux运行。"
+      }
+    ],
+    "official_model_history": {
+      "first_fully_operational_revision": 3726,
+      "date": "2024-03-29",
+      "windgen_current_fix_revision": 4018,
+      "windgen_current_fix_date": "2025-03-21"
+    },
+    "reference_links": [
+      "https://github.com/dss-extensions/dss_capi/blob/master/docs/known_differences.md",
+      "https://sourceforge.net/projects/electricdss/files/OpenDSSCmd/",
+      "https://sourceforge.net/p/electricdss/code/3726/",
+      "https://svn.code.sf.net/p/electricdss/code/trunk/Version8/Source/PCElements/WindGen.pas",
+      "https://opendss.epri.com/OpenDSSFPCBuild.html"
+    ],
+    "resume_requirements_zh": [
+      "固定实际包含目标WindGen参数和方程的原生引擎版本，完成来源与二进制指纹。",
+      "完成Linux构建和依赖核验，或取得经验证的对应可运行引擎；不修改参考物理算法。",
+      "原样跑通Snapshot+24Daily/4Monitor及Snapshot+2270Dynamics/3Monitor，确认各步收敛、物理量有限、完整通道和重复性。",
+      "冻结独立参考并核对网络基底后，才重新评估PSA模型、严格导入、对标与bundle接入。"
+    ],
+    "boundaries_zh": [
+      "未新增PSA模型、生产feature、门面或bundle；已发布257个包及全部历史证据不变。",
+      "两个来源保留unsupported；本次仅更新原因，不新增扫描策略或原生失败标记。",
+      "两个WindRamp因缺Windoutput.txt保留skip_missing_inputs，与本次参考后端问题分开。",
+      "本任务原生构建/下载进程已停止，未改参考源码或项目生产代码。"
+    ],
+    "scan_inventory_unchanged": {
+      "schema": "psa.rssbundle-scan-inventory.v1",
+      "catalog_counts": {
+        "not_standalone_entry": 545,
+        "unsupported": 46,
+        "converted": 257
+      },
+      "remaining_entry_count": 591,
+      "excluded_count": 573,
+      "excluded_policy_counts": {
+        "skip_non_case": 560,
+        "skip_native_reference": 5,
+        "skip_missing_inputs": 4,
+        "skip_native_runtime": 4
+      },
+      "default_remaining_scan_count": 18,
+      "default_unsupported_scan_count": 18,
+      "remaining_scan_count_with_native_retry": 23,
+      "unsupported_scan_count_with_native_retry": 21,
+      "scope": "当前目录派生计数；排除标记和既有发布记录的历史计数不改写。"
+    }
   }
 }

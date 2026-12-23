@@ -377,6 +377,8 @@ DataFrame，便于查看和修改每张输入表。
 其中列出 257 个已发布入口、尚未支持文件的原因和各自的独立数值验收范围。官方
 `Examples/FreqScan/Run_Scan.dss` 已转换为可搬移 bundle，完整重放 188 个非整数频点并以
 564 行 Monitor 数据与 OpenDSS 逐点比较。
+WindGen模型及两个完整研究入口当前暂不支持：独立原生参考尚未建立，原因、版本核验现状及恢复条件
+见[WindGen暂缓说明](rssbundle/README.md#windgen-deferred)。该决定不改变既有257个bundle，运行仍只需`tensoreval`。
 此前一批候选的定向分析见
 [`rssbundle/capability_coverage_audit.md`](rssbundle/capability_coverage_audit.md)：IEEE34 的两个入口、
 三个 IEEE123 入口和 IEEE37 已补齐 `LoadShape.default`、RegControl `Like` 有序回放、`Mode=F`

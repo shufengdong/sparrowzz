@@ -61,7 +61,7 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 上述首批前八类共 **535 条**使用 `scan_policy=skip_non_case`，后两类共 **4 条**使用
 `scan_policy=skip_native_runtime`，两者的 `native_status` 留空，不误标为原生求解失败。
 这些标记只影响独立案例选择，不删除文件、不屏蔽主案例的依赖，也不排除其他四线制网络。
-VSConverter、WindGen、GIC 和年度储能控制等未发布来源继续保留候选资格；HWDyn、有界 Generator 及三相 PVSystem/Storage DynamicExp 已按下述合同发布。
+VSConverter、GIC 和年度储能控制等未发布来源继续保留候选资格；WindGen 按[暂缓支持决定](#windgen-deferred)处理，当前不作为模型或 bundle 接入目标。HWDyn、有界 Generator 及三相 PVSystem/Storage DynamicExp 已按下述合同发布。
 
 2026-12-22 继续逐项核验后，新增 **29 条**不参与独立扫描的来源：
 
@@ -94,6 +94,41 @@ VSConverter、WindGen、GIC 和年度储能控制等未发布来源继续保留�
 不作为后续扫描输入策略。
 
 当前扫描计数见同一机器证据的 `scan_inventory`；排除标记部分保留创建时的历史计数，后续发布不改写这些快照。
+
+<a id="windgen-deferred"></a>
+
+### WindGen 模型与 bundle 暂缓支持（2026-12-23）
+
+本项目目前**不支持 WindGen 模型，不接入或发布以下两个 bundle**。用户决定在取得可信、可复现的
+独立原生结果之前暂缓；本次没有新增设备实现、功能开关或已发布包。两个来源继续为 `unsupported`。
+
+| 来源目录（入口均为 `Run_IEEE123Bus_GFLDaily.DSS`） | 原始研究要求 | 当前状态 |
+|---|---|---|
+| `Examples/WindGenerator/WindGen_QSTS` | Snapshot、24步Daily及4个Monitor | 暂缓，未取得完整原生参考 |
+| `Examples/WindGenerator/WindGen_GFL_Dynamics` | Snapshot、200/70/2000段共2270步动态、故障及3个Monitor | 暂缓，未取得完整原生参考 |
+
+已核实的参考工具链现状如下。DSS C-API 与 OpenDSSCmd 是不同产品，其版本号不能按大小比较，
+也不是把库从 `0.14.5` 升级为 `1.7.7` 的关系。
+
+| 工具或源码 | 核验结果 |
+|---|---|
+| DSS-Extensions DSS C-API `0.14.5`，当前开发期对标库 | 实际设备类列表没有WindGen；两个原始入口均报`Object Type "WindGen" not found`，没有完成编译。报错后的局部电网`Converged=true`不构成WindGen结果 |
+| EPRI OpenDSS-C，提交`7943ceb1615300a9b0fde6d64691acf75774e966` | WindGen仍为旧属性实现，缺少`vwind/Lamda/PLoss/VV_Curve/QMode/SimMechFlg`等本例必要语义，不作为参考引擎 |
+| 官方Linux OpenDSSCmd `1.7.7`，2023-09-20发布 | 未取得可运行引擎或案例结果；该发行早于完整WindGen的引入，不能仅凭发行说明宣称本例可运行 |
+| 官方Pascal SVN `r4176`的Linux CMD构建探针 | 用户目录FPC `3.2.2`可执行，但原样编译在`DSSGlobals.pas(75,6)`因缺少`System.Generics.Collections`单元退出；源码获取亦未完成，未进入链接、案例求解或重复性验收 |
+
+官方SVN日志在[r3726（2024-03-29）](https://sourceforge.net/p/electricdss/code/3726/)记录了完整WindGen的引入。
+[官方WindGen文档](https://opendss.epri.com/WindGen.html)和[官方FPC构建说明](https://opendss.epri.com/OpenDSSFPCBuild.html)
+均表明存在对应模型及跨平台构建路径。因此，当前结论是**本项目尚未建立合格原生参考并暂缓支持**，
+不是OpenDSS没有WindGen，也不是已经证明它不能在Linux运行。当前没有这两例完整的数值、
+Monitor或重复运行证据；不拿源码分析、替换成PV/Generator或只运行报错前的电网代替对标。
+
+恢复评估前，须固定真正包含目标WindGen参数与方程的引擎版本，完成构建及依赖核验，
+原样跑通上述完整研究、确认各步收敛和有限输出、全部Monitor通道及重复性，再冻结参考后设计PSA模型。
+本轮只更新暂缓说明，不新增扫描策略或把缺少参考误标成原生不收敛/崩溃。
+两个WindRamp仍因缺官方`Windoutput.txt`保留原有`skip_missing_inputs`，与此决定分开记录。
+已发布计数仍为 **257 / 46 / 545**；扫描范围和573条排除标记不变。
+机器摘要见`remaining_ordered_parity_2026-12-09.json`的`windgen_support_deferred_20261223`。
 
 <a id="inverter-dynamic-expression-publication"></a>
 
@@ -243,7 +278,9 @@ Normal、Newton 与辐射状采用同一本构；40 表投影、序列兼容、�
 实施前使用 Kundur 冻结 CLI 复扫 55 条的历史记录保留在 `remaining_capability_frontier_20261221`；
 PST 发布后以本次最终 CLI 重扫全部 54 条，继续跳过 544 条既有排除项：5 条转换成功均为已有会话片段，
 没有依赖闭合且可继续发布的完整入口，也没有超时。复扫记录见 `pst_snapshot_publication_20261221.post_publication_frontier`。
-以下为核实并排除 29 条非独立／缺输入来源后的 20 条当前分类；HWDyn 发布时的 49 条、此前 DG 保护的 50 条、RMS 的 51 条、稳态 53 条及 PST 54 条复扫均保留为历史证据。
+以下保留核实并排除29条非独立／缺输入来源后、两批DynamicExp发布前的20条历史分类；
+当前扫描范围以`scan_inventory`为准，WindGen另按上文暂缓，不将历史数量当作当前实施清单。
+HWDyn发布时的49条、此前DG保护的50条、RMS的51条、稳态53条及PST54条复扫也保留为历史证据。
 
 | 剩余候选的主要阻塞 | 数量 | 处理边界 |
 |---|---:|---|
