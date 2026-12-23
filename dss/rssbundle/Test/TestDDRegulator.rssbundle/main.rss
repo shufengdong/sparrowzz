@@ -1,0 +1,9 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=static_power_flow
+// dss2rss.source-entry=dss/TestDDRegulator.dss
+// dss2rss.source-tree-sha256=4b2f4fbe240e24a6f1ba0a976cdec3a1176f4a9a669178fe2adac9f18f1e11a3
+// dss2rss.psa-contract-version=0.1.0
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, snapshot_model_para] = project_dss_static_model("dss/TestDDRegulator.dss");
+result_para = with_columns(alias(exact, line_model), alias(bus_phase, result), para);
+voltage = ds_pf(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, result_para);

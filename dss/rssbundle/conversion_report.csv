@@ -848,3 +848,6 @@ IEEETestCases/ShortCircuitCases/ieee34Mod2_SC_Case_II.dss,converted,,,0,.,FaultS
 IEEETestCases/ShortCircuitCases/ieee37_SC_Currents.dss,converted,,,0,.,175-scenario FaultStudy promoted to schema-v3 Snapshot-to-FaultStudy sequence; numerical and linked/managed/relocated execution passed,,
 IEEETestCases/ShortCircuitCases/IEEELineCodes.DSS,not_standalone_entry,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED,1,.,独立案例扫描排除：仅转引公共线路参数定义，不创建 Circuit 或执行研究；仍作为依赖导入。 原有诊断：source: a model-only deck requires an explicit --study,,skip_non_case
 Test/PVSystemTest-Duty.dss,converted,,,0,Test,补充官方SVN r4174原样完整两次Snapshot和288拍Duty；官方EPRI C++10.1.0.1严格参考，保留CAPI半点差异，18238项固定1e-3零失败；40表搬移和离线验证通过，业务仅需tensoreval,,
+Test/LoadTest.DSS,converted,,,0,Test,补充官方SVN r4174；原完整模型未声明Solve；调用方显式Snapshot，六类负荷、全部节点与端口固定1e-3验收，15结果四模式；无需新增生产模型；原生EPRI C++10.1.0.1，业务仅需tensoreval,,
+Test/TestDDRegulator.dss,converted,,,0,Test,补充官方SVN r4174；原样唯一Solve；逐绕组容量和DSS首侧阻抗基准无损保存，全17节点及7设备40端口固定1e-3验收，15结果四模式；原生EPRI C++10.1.0.1，业务仅需tensoreval,,
+Test/ODRegTest.dss,converted,,,0,Test,补充官方SVN r4174；原样完整Snapshot与RegControl；同序双Delta腿anti-float及物理线圈观测，完整原始端口固定1e-3验收，40输入35结果搬移离线验证；原生EPRI C++10.1.0.1，业务仅需tensoreval,,

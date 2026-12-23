@@ -11116,7 +11116,7 @@
     "catalog_counts": {
       "not_standalone_entry": 545,
       "unsupported": 46,
-      "converted": 258
+      "converted": 261
     },
     "remaining_entry_count": 591,
     "excluded_count": 581,
@@ -185206,6 +185206,35 @@
         "verify_all_published.py": "4ed4ea121eb1d510f13b92a7de0a6e085fb1914a70ed90042477df65060267a3",
         "verify_duty_runtime.py": "73b7baa2bab39957306ea9d302f96debf75fbc55e8b7d3551babb3af57405d1d"
       }
+    }
+  },
+  "official_four_candidates_20261223": {
+    "source_revision": "official SVN r4174",
+    "groups": 4,
+    "source_files": 5,
+    "published_sources": [
+      "Test/LoadTest.DSS",
+      "Test/TestDDRegulator.dss",
+      "Test/ODRegTest.dss"
+    ],
+    "candidate_pv_pair_published": false,
+    "original_848_unchanged": true,
+    "old_258_bundle_files_unchanged": true,
+    "archive": "official_four_candidates_reference_2026-12-23.tar.gz",
+    "binary_sha256": "49bf6064d3ee1c810ed45da253b755f4c5ce4bfe16787fcac3a7c5dddc695feb",
+    "limits_zh": "PV Ppriority/Qpriority未发布：完整控制及监测语义尚未闭合；五个物理运行点通道已验证，探索控制修改已撤回，原生失败及未建模状态证据保留。全261包通过运行及适用结果审计，不代表全部旧包重新进行了原生数值对标。",
+    "archive_sha256": "3d1c29a48d512b7f1c2022be10f8a23531d719ab29c4e8f57effd629bbae8480",
+    "archive_bytes": 2125008,
+    "validation": {
+      "psa_passed": 4791,
+      "psa_failed": 0,
+      "psa_existing_ignored": 2,
+      "cli_passed": 171,
+      "cli_failed": 0,
+      "catalog_passed": 102,
+      "catalog_failed": 0,
+      "published_runtime_passed": 261,
+      "published_runtime_failed": 0
     }
   }
 }

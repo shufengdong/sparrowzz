@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Test/ODRegTest.dss
+// dss2rss.source-tree-sha256=12a825e830d9cac6d22c9c3be3ef41bd1a472822abb3b75df6590edd86ac438a
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Test/ODRegTest.dss", para);

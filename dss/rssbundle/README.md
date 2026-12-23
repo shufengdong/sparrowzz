@@ -14,22 +14,23 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 - 扫描根：`Version8/Distrib`。
 - 单文件检查超时：30 秒；本次没有超时。
 - 对依赖越过案例目录的入口，使用整个 `Version8/Distrib` 作为 `--source-root` 重试。
-- 补充来源：官方 SVN `r4174` 的 `trunk/Test/PVSystemTest-Duty.dss`，已直接核对固定修订的原文字节。
-  这是原扫描根之外新增的一个来源，不表示重新扫描全部 `trunk/Test` 或培训目录。
+- 补充来源：官方 SVN `r4174` 的 `trunk/Test`，包括 `PVSystemTest-Duty.dss`、`LoadTest.DSS`、
+  `TestDDRegulator.dss` 与 `ODRegTest.dss`，已核对固定修订的原文字节。
+  这是原扫描根之外的四个来源，不表示重新扫描全部 `trunk/Test` 或培训目录。
 
 ## 结果
 
-以下统计以 `conversion_report.csv` 的 849 条 DSS 来源记录为分母，三种 `status` 互斥；
-其中 848 条来自原发行树，1 条为上述补充来源。来源记录数不是仍待发布的 bundle 数。
+以下统计以 `conversion_report.csv` 的 852 条 DSS 来源记录为分母，三种 `status` 互斥；
+其中 848 条来自原发行树，4 条为上述补充来源。来源记录数不是仍待发布的 bundle 数。
 本节与机器证据的 `scan_inventory` 表示当前清单；后续带日期的发布、排除和复扫记录保留当时计数，
 不会随新发布回写为当前值。字段及扫描策略含义见[逐文件结果](#逐文件结果)。
 
 | `status` | 来源记录数 | 含义 |
 |---|---:|---|
-| `converted` | 258 | 已按各自参考口径验收并发布；最新加入官方光伏完整 Duty 研究 |
+| `converted` | 261 | 已按各自参考口径验收并发布；最新加入三个官方模型与调压入口 |
 | `unsupported` | 46 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
 | `not_standalone_entry` | 545 | 无研究命令的模型、公共定义、模板或会话片段；其中完整模型可继续评估显式研究请求，不能把全部条目当作可发布案例 |
-| 合计 | 849 | 与转换报告的来源条目集合一致；原发行树 848 条加补充来源 1 条 |
+| 合计 | 852 | 与转换报告的来源条目集合一致；原发行树 848 条加补充来源 4 条 |
 
 状态表示报告中的处理结果和入口分类，不保证每条 `unsupported` 都已自含完整的 Circuit、Solve 或依赖。
 
@@ -171,6 +172,34 @@ Monitor或重复运行证据；不拿源码分析、替换成PV/Generator或只�
 两个WindRamp仍因缺官方`Windoutput.txt`保留原有`skip_missing_inputs`，与此决定分开记录。
 作出暂缓决定时的分类计数为 **257 / 46 / 545**；当前计数见上文，最初决定保留为历史快照。
 
+<a id="official-four-candidates"></a>
+### 官方模型与调压补充案例（2026-12-23）
+
+本轮四组候选中，发布以下三组，均保留官方 SVN `r4174` 原样模型：
+
+| 入口 | 验收范围 | 严格参考最大归一化误差 |
+|---|---|---:|
+| [LoadTest](Test/LoadTest.rssbundle) | 原模型无 Solve，调用方明确请求单次 Snapshot；六类负荷、2 节点、8 元件及全部 16 端子位置 | `1.79872412e-07` |
+| [TestDDRegulator](Test/TestDDRegulator.rssbundle) | 原样唯一 Solve；17 节点、7 元件及全部 40 端子位置，逐绕组容量往返及线圈量单独验收 | `5.80944023e-05` |
+| [ODRegTest](Test/ODRegTest.rssbundle) | 原样研究及两个 RegControl；15 节点、12 元件、44 端子位置和 10 条物理绕组观测 | `1.11918698e-06` |
+
+全部比较使用 `abs(actual-reference)/max(abs(reference),1) <= 1e-3`，近零不豁免，线路显式 `exact`。
+参考为独立官方 EPRI C++ `10.1.0.1`；OD 严格口径采用双方收敛的 `tol=1e-9`，
+原生 `1e-12` 不收敛及开发过程的失败收据单独保留，不混拼参考。负控逐项破坏实际数值、身份和行集合。
+LoadTest 无需生产代码修改；其余修复均位于共享的参数转换、Delta 外部激励和端口观测层。
+旧绕组兼容列保留，新增可空 `coil_*` 列明确物理线圈量，不以线圈功率代替端口损耗。
+原位、改名搬移、受管表格输入及隐藏 DSS 后的离线运行均通过；业务仅需 `tensoreval`。
+同一最终 CLI 在空 `PATH` 下实际复验全部 **261** 包及适用的结果审计，261 通过、0 失败。
+
+第四组培训 PV `Ppriority/Qpriority` **未发布**：直交流顺序与五个运行点量测已修复，
+完整控制仍需命名 XYCurve 的共享身份/游标及采样、动作目标的生命周期。
+探索控制分支回归了既有正确三步原生参考，已整体暂缓，未改旧 golden 或降低门槛。
+原生 Mode 3 的 12 个内部量仍明确未建模，5 个功能位也不宣称原生操作状态等价。
+
+新来源在原 848 条之外追加，当前 **261 / 46 / 545，共 852 条**，默认剩余仍为 10 条。
+原 258 个包和原清单行保持字节，失败、中间结果及未发布 PV 的原生证据见
+[official_four_candidates_reference_2026-12-23.tar.gz](official_four_candidates_reference_2026-12-23.tar.gz)；机器记录为 `official_four_candidates_20261223`。
+
 <a id="pv-duty-publication"></a>
 ### 官方光伏 Duty 补充案例（2026-12-23）
 
@@ -197,7 +226,7 @@ bundle 默认输出完整研究的最终电压；补充验证通过公共接口�
 既有包未修改，新增来源后的目录、历史发布审计及扫描策略回归也通过。
 原生参考、生成器、门禁、完整结果及运行证据集中在
 [`pv_duty_reference_2026-12-23.tar.gz`](pv_duty_reference_2026-12-23.tar.gz)，机器记录为
-`pv_duty_publication_20261223`。本例发布只追加一行，之前的范围标记另记，既有 257 个包保持原字节；当前共 **258 / 46 / 545**，
+`pv_duty_publication_20261223`。本例发布只追加一行，之前的范围标记另记，既有 257 个包保持原字节；当次共 **258 / 46 / 545**，
 排除 581 条，默认候选 10 条，显式原生重试 15 条（其中 `unsupported` 13 条）。
 机器摘要见`remaining_ordered_parity_2026-12-09.json`的`windgen_support_deferred_20261223`及`project_scope_scan_exclusions_20261223`。
 
@@ -2390,7 +2419,7 @@ OpenDSS 的 V/I/P/Q/loss/control 数值比较、被省略副作用的 manifest �
 
 ## 逐文件结果
 
-[`conversion_report.csv`](conversion_report.csv) 包含原发行树 848 条与补充官方 Test 来源 1 条，
+[`conversion_report.csv`](conversion_report.csv) 包含原发行树 848 条与补充官方 Test 来源 4 条，
 三类状态的当前计数见[结果](#结果)。带扫描标记的现行报告为九列；历史七列发布快照继续保留：
 
 - `source_path`：相对于该来源修订根的规范 POSIX 路径；原发行树相对于 `Version8/Distrib`，
