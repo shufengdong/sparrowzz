@@ -1,0 +1,641 @@
+% -*- coding: utf-8 -*-
+% ============================================================
+%  main.tex —— 配电网仿真项目（TensorEval）功能介绍
+%  主题：网络建模 — 控制 — 仿真计算 — 结果反馈 — 优化控制策略 闭环全过程
+%  编译：在本目录执行  latexmk -xelatex main.tex  （XeLaTeX，编译两遍）
+%  样式：复用 dss/notes/templates/beamer/zju；本目录 fonts/ 与 figures/
+%        为指向共享模板的目录联接，zju_beamer_pro.sty 为未修改的本地副本。
+% ============================================================
+\PassOptionsToPackage{quiet}{fontspec}
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage{zju_beamer_pro}
+\graphicspath{{./figures/}}
+
+% ---------------- 首页信息 ----------------
+\title{配电网仿真项目功能介绍}
+\subtitle{TensorEval · 网络建模—控制—仿真计算—结果反馈—优化控制策略 闭环}
+\author{SparrowZZ 项目组}
+\institute{配电网与微网协同仿真}
+\date{\today}
+\renewcommand{\zjuthanksinfo}{SparrowZZ 配电网仿真项目 · \today}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ============================ 目录 ============================
+\begin{frame}{目录}{CONTENTS}
+  \vspace{2mm}
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt}%
+    \tableofcontents[sections={1-4}]
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt}%
+    \tableofcontents[sections={5-8}]
+  \end{minipage}
+\end{frame}
+
+% ============================================================
+%   01 项目概述与闭环总览
+% ============================================================
+\section{项目概述与闭环总览}
+
+\begin{frame}{项目定位}{PROJECT OVERVIEW}
+  \begin{minipage}[t]{0.56\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{统一 Rust 运行时}
+      {\small\texttt{tensoreval} 把配电网物理仿真、AOE 自定义控制策略与优化求解放在
+      \hl{同一个 Rust 进程}中，统一组织电气求解、时序推进、自定义策略与优化求解。}
+    \end{zjubox}
+    \vspace{0.5mm}
+    \begin{zjubox}{green}{核心用途：闭环验证}
+      {\small 支持“\hl{量测 — 策略决策／优化 — 设备动作 — 物理反馈}”闭环，
+      光伏调压、储能调度、多策略协调、故障恢复可在同一网络下编写、替换、比较。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.40\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{purple}{对外唯一工具}
+      {\footnotesize
+      \begin{denseitem}
+        \item \texttt{tensoreval --df FILE.rss}：执行 RSDss DataFrame 图
+        \item \texttt{tensoreval FILE.dss}：直接执行受支持的 DSS 研究
+        \item \texttt{tensoreval FILE.rssbundle}：校验并执行便携 bundle
+        \item \texttt{tensoreval --dss-to-rss FILE.dss}：严格转换
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{0.5mm}
+  \begin{center}
+    \zjustatwidth=2.75cm
+    \statcard[blue]{254}{已发布 bundle}\hfill
+    \statcard[orange]{848}{官方来源记录}\hfill
+    \statcard[green]{7 个}{策略案例}\hfill
+    \statcard[purple]{3.7.1}{HELICS 联邦}
+  \end{center}
+  \begin{takeaway}
+    控制、优化与物理计算同进程运行，运行期无需 Python 业务循环或外部 OpenDSS 进程。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{闭环全过程总览}{CLOSED-LOOP PIPELINE}
+  \vspace{1mm}
+  \begin{center}
+  \begin{tikzpicture}[
+    node distance=0.45cm and 0.25cm,
+    stage/.style={rounded corners=2mm, fill=zjublue!9, draw=zjublue!45,
+      text width=2.35cm, align=center, minimum height=1.25cm,
+      font=\small\bfseries, inner sep=1.2mm},
+    stagem/.style={stage, fill=zjusky!13, draw=zjusky!60},
+    arr/.style={-{Stealth[length=2.2mm]}, thick, color=zjublue!70},
+    fb/.style={-{Stealth[length=2.4mm]}, very thick, color=zjusky!85, dashed},
+  ]
+    \node[stage] (model) {网络建模\\{\footnotesize 20 张网络表 / schema 合同}};
+    \node[stage, right=of model] (ctrl) {控\quad 制\\{\footnotesize AOE 策略 / 设备设点}};
+    \node[stage, right=of ctrl] (sim) {仿真计算\\{\footnotesize PF / QSTS / 暂态}};
+    \node[stage, right=of sim] (out) {结果反馈\\{\footnotesize DataFrame / 量测}};
+    \node[stagem, below=1.05cm of out] (opt) {优化控制策略\\{\footnotesize MILP / NLP / 纠偏}};
+    \draw[arr] (model) -- (ctrl);
+    \draw[arr] (ctrl) -- (sim);
+    \draw[arr] (sim) -- (out);
+    \draw[arr] (out) -- (opt);
+    \draw[fb] (opt.west) -| (ctrl.south)
+      node[pos=0.28, below, font=\footnotesize\color{zjusky!85!black}, sloped]
+      {决策回注 → 下一时步设备动作};
+  \end{tikzpicture}
+  \end{center}
+  \vspace{0.5mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{gray}{五个阶段的产物}
+      {\footnotesize
+      \begin{denseitem}
+        \item \textbf{建模}：网络表 + 参数 + 场景冻结
+        \item \textbf{控制}：策略包 / 点绑定 / 命令队列
+        \item \textbf{计算}：PSA 原生电气求解 + 后端
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{gray}{反馈与优化}
+      {\footnotesize
+      \begin{denseitem}
+        \item \textbf{反馈}：量测 / 结果投影 / 审计
+        \item \textbf{优化}：MILP·NLP·SOLVE 求解动作
+        \item \textbf{闭环}：未接受试算不推进已提交状态
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    从建模仿真到策略优化形成完整闭环，控制效果可追溯到输入、模型与每一次动作。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   02 网络建模
+% ============================================================
+\section{网络建模}
+
+\begin{frame}{网络建模：类型化 DataFrame 合同}{NETWORK MODELING}
+  \begin{minipage}[t]{0.56\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{20 张网络表 + 1 张参数表}
+      {\small\texttt{import\_dss} 把 OpenDSS 模型导入为类型化 DataFrame：
+      \hl{bus / line / linecode / load / transformer / voltage\_source /
+      generator / ibr / switch / shunt / reactor / spectrum /
+      control\_profile / xy\_curve / motor} 等 20 张网络表，外加参数表。}
+    \end{zjubox}
+    \vspace{1mm}
+    \begin{zjubox}{green}{schema 合同}
+      {\small 每张表的列、类型、单位与结果选择由接口合同固定
+      （\texttt{dataframes.json} / \texttt{study\_facades.json}），
+      列名不能按 OpenDSS 属性名或 PSA 内部结构推测。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.40\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{purple}{模型来源}
+      {\footnotesize
+      \begin{denseitem}
+        \item OpenDSS \texttt{.dss} 模型
+        \item BMOPF JSON 网络
+        \item 类型化 CSV / Parquet 表
+        \item \texttt{--dss-to-rss} 严格转换为 RSS 或 \texttt{.rssbundle}
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    同一份受支持的 DSS 模型可同时用于独立参考与 PSA 仿真，模型复用、多种分析组合。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{建模：配微拆分与便携冻结}{PARTITIONING \& PORTABILITY}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{配网—微网拆分}
+      {\small HELICS 协同案例把网络资产按角色切分为
+      \hl{\texttt{dn}（配电网）}与\hl{\texttt{mg1/mg2/mg3}（微网）}
+      子目录，各自包含完整的 20 张网络表 Parquet；
+      PCC 处交换功率与电压，边界由 \texttt{scenario.json} 声明。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{便携 bundle 冻结}
+      {\small 受支持的 DSS 研究可将模型、脚本、参数与数据资产冻结为
+      \hl{\texttt{.rssbundle}}，在含相应功能与数值后端的 tensoreval 中搬移运行；
+      案例目录只读，结果只写入 \texttt{--result-dir}。}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{gray}{配微资产结构（HELICS IEEE34）}
+    {\footnotesize
+    \texttt{assets/variants/one\_mg/} $\rightarrow$ \texttt{monolithic/}（一体化对照）
+    \;与\; \texttt{partition/\{dn, mg1\}}（联邦拆分），共享
+    \texttt{manifest.json}、\texttt{scenario.json}、\texttt{source-lock.json}，
+    哈希在启动求解前校验，版本不匹配直接失败。}
+  \end{zjubox}
+  \begin{takeaway}
+    建模阶段即明确网络拓扑、角色边界与身份哈希，为后续控制、求解与复现提供确定输入。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   03 控制
+% ============================================================
+\section{控制}
+
+\begin{frame}{控制：AOE 自定义控制策略}{AOE CONTROL STRATEGY}
+  \begin{minipage}[t]{0.50\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{策略的表达}
+      {\small 策略由 AOE 模型描述\hl{事件条件、表达式、求解动作与局部状态}；
+      网络求解、量测与设备绑定由仿真环境提供，二者独立配置。
+      输入是独立的模型 CSV 与点绑定 CSV，不修改原生 QSTS 输入表。}
+    \end{zjubox}
+    \vspace{1mm}
+    \begin{zjubox}{green}{接入方式}
+      {\small\texttt{ds\_qsts} / \texttt{ds\_radial\_qsts} /
+      \texttt{ds\_newton\_raphson\_qsts} 的可选第 \hl{34 个}
+      \texttt{strategy} DataFrame 加载策略包：
+      \texttt{strategy\_dir}（本地）或 \texttt{strategy\_url}（远程，哈希失败关闭），
+      支持 \texttt{strategy\_id} 多来源。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{purple}{运行模式与执行队列}
+      {\footnotesize
+      \begin{denseitem}
+        \item 模式：\badge[zjublue]{TIME} \badge[zjubluelight]{STATIC} \badge[zjusky]{EVENT}
+        \item 命令生命周期：挂起 → 到期执行 → 设备回读 → 重求解
+        \item 延时队列：开关 30\,s、IEEE13 光伏无功 20\,s
+        \item 多来源所有权与跨策略写冲突校验
+        \item 命令审计：\texttt{strategy\_audit} 逐扫描记录
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    策略逻辑与电气模型解耦，量测采样、事件判断、优化求解、设点与延时动作均由运行时统一管理。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{控制：只读咨询与写控制示例}{CONTROL EXAMPLES}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{只读咨询：低压观察}
+      {\small\texttt{aoe\_low\_voltage\_cap\_qsts.rss}：
+      230\,V 单相两母线 TIME QSTS，动作类型 \texttt{NONE}。
+      每步采样系统状态、事件求值并输出侧车，\hl{不修改设备}，
+      验证“策略包加载 → 量测采样 → 事件/表达式 → 审计”完整只读链路。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{写控制：开关投切}
+      {\small\texttt{aoe\_switch\_control\_qsts.rss}：
+      电压 > 228.5\,V 触发 \texttt{switch\_state} 命令，
+      \hl{30\,s 延时挂起}，到期断开并联辅助支路 \texttt{sw1}，
+      Newton 法重求解，电压降至 224.65\,V 后不再动作。}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjutimeline}
+    \titem{gray}{30 s}{事件触发}{电压 228.94\,V > 阈值，命令延时挂起 command\_count=1}
+    \titem{silver}{60 s}{命令执行}{sw1 断开，重求解电压 224.65\,V，事件转为 false}
+    \titem{gold}{90–120 s}{稳定保持}{电压保持 224.65\,V，无新动作，审计累计全部扫描}
+  \end{zjutimeline}
+  \begin{takeaway}
+    从只读量测到设备写控制的完整链路已打通，命令效果可由后续物理反馈直接检验。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   04 仿真计算
+% ============================================================
+\section{仿真计算}
+
+\begin{frame}[fragile]{仿真计算：算法与研究类型}{SIMULATION COMPUTE}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{求解算法}
+      {\small
+      \begin{denseitem}
+        \item \hl{Normal}（\texttt{current\_injection}，默认）
+        \item \hl{辐射状}前推回代（\texttt{line\_model=exact}）
+        \item \hl{Newton–Raphson}（含并联路径，需 MUMPS/MKL 后端）
+      \end{denseitem}
+      数值后端按构建选择（MUMPS / MKL / Ipopt / HiGHS）。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{已公开研究入口}
+      {\footnotesize
+      \begin{denseitem}
+        \item 静态潮流 \texttt{ds\_pf}（21 参数）
+        \item 时序 QSTS \texttt{ds\_qsts}（33/34 参数）
+        \item 谐波 / 单相接地短路
+        \item 状态估计 / 故障定位 / 恢复重构
+        \item 有界 RMS/phasor 暂态 V12/V13/V14
+        \item 蒙特卡洛 / 保护与 Distance Relay
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{0.5mm}
+  \begin{zjucode}{bash}{运行潮流 / QSTS / 暂态 bundle}
+tensoreval --df sparrowzz/dss/ieee13_power_flow.rss          # 静态潮流
+tensoreval --df sparrowzz/dss/4bus_daily_qsts.rss             # 三时点 Daily QSTS
+tensoreval --result-dir /tmp/dyn rssbundle/DistanceRelayTest.rssbundle
+  \end{zjucode}
+  \begin{takeaway}
+    潮流、QSTS、短路、谐波、暂态、状态估计等入口可与 DataFrame 自由组合，组织场景与基线对比。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{仿真计算：HELICS 联邦协同}{HELICS CO-SIMULATION}
+  \begin{minipage}[t]{0.50\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{多角色联邦}
+      {\small\texttt{psa-helics-federate} 在本机创建 HELICS broker，启动独立的
+      \hl{求解、协调、记录}角色；配网（DN）与微网（MG）分角色通过 PCC
+      交换功率与电压，QSTS 角色采用\hl{协作式强制迭代}收敛，
+      非单进程单体仿真。}
+    \end{zjubox}
+    \vspace{1mm}
+    \begin{zjubox}{green}{发布案例}
+      {\footnotesize
+      \begin{denseitem}
+        \item \texttt{ieee34\_one\_microgrid}：IEEE34 + 1 微网，61 tick × 60\,s
+        \item \texttt{ieee34\_three\_microgrids}：IEEE34 + 3 微网
+        \item 协议 \texttt{psa-helics-parquet-v1}，HELICS 3.7.1
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{purple}{运行与对照}
+      {\footnotesize
+      \begin{denseitem}
+        \item \texttt{cosim validate / run / replay}
+        \item \texttt{comparison.json} 对照 monolithic Exact Newton
+        \item \texttt{recorder/messages.ndjson} 消息重放
+        \item 启动前校验 manifest 哈希与能力，失败关闭
+        \item 结果：\texttt{report/*.parquet} + 运行报告
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    HELICS 联邦验收时间协调、强制迭代、消息重放与角色失联合同，一体化 tensoreval 仅作电气 baseline。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   05 结果反馈
+% ============================================================
+\section{结果反馈}
+
+\begin{frame}{结果反馈：具名 DataFrame 与落盘}{RESULT FEEDBACK}
+  \begin{minipage}[t]{0.50\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{结果表}
+      {\small 具名 DataFrame 沿脚本最深依赖层返回，常用：
+      \hl{\texttt{bus\_phase}}（母线×相复电压）、\texttt{branch\_flow}、
+      \texttt{source\_flow}、\texttt{load\_state}、\texttt{summary}，
+      以及策略侧车 \texttt{strategy\_summary / strategy\_step / strategy\_audit}。}
+    \end{zjubox}
+    \vspace{1mm}
+    \begin{zjubox}{green}{完整落盘}
+      {\small\texttt{--result-dir DIR --output-format csv|parquet} 将每张具名
+      DataFrame 完整落盘；含 List 嵌套列的表（如短路 \texttt{fault\_result}）
+      必须用 Parquet，CSV 会明确拒绝。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{purple}{结果投影与导出控制}
+      {\footnotesize
+      \begin{denseitem}
+        \item 投影流 projected stream + 统计
+        \item \texttt{result\_steps="all"} 导出全部时步
+        \item 暂态 V12/V13/V14 最多 15/16/18 项结果
+        \item 同一 \texttt{time\_s} 可多 \texttt{sequence}，不按时间去重
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    结果以类型化 DataFrame 显式流动，可直接进入下游变换、优化或持久化，无需 CSV/pickle 中转。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{结果反馈：审计与可复现}{AUDIT \& REPRODUCIBILITY}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{过程审计}
+      {\small 策略扫描、命令生命周期（挂起/执行/回读）、求解记录与
+      \hl{端口绑定审计 \texttt{port\_audit}} 按请求输出，
+      把控制效果追溯到输入、模型及每一次动作；
+      \hl{未接受的试算不推进已提交状态}。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{可复现运行}
+      {\small 运行前冻结完整案例、核心源码与可执行文件及哈希
+      （\texttt{\_inputs/}）；\texttt{run-report}、\texttt{comparison}、
+      \texttt{replay} 与身份摘要让实验可搬移、可重放、可独立验收。}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{gray}{独立验收边界}
+    {\footnotesize CLI 运行成功与独立 OpenDSS 复相量门禁是两类证据：回归测试逐节点、逐相、逐时点或逐谐波
+    与 OpenDSS 基准比较，最大允许相对误差 \texttt{1e-3}；\texttt{numerical\_parity=false} 的 GFM 近似
+    按各自有界合同说明，不宣称完整数值等价。}
+  \end{zjubox}
+  \begin{takeaway}
+    类型化输入、结果与过程审计共同保证实验可信、可追溯、可复现。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   06 优化控制策略
+% ============================================================
+\section{优化控制策略}
+
+\begin{frame}{优化控制策略：求解动作与入口}{OPTIMIZATION ENTRYPOINTS}
+  \begin{minipage}[t]{0.50\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{AOE 求解动作}
+      {\small 策略可执行真实优化并把结果通过显式设点用于设备控制：
+      \badge[zjublue]{MILP} \badge[zjubluelight]{SIMPLE\_MILP}
+      \badge[zjusky]{SOLVE} \badge[zjuindigo]{NLSOLVE}
+      \badge[zjusteel]{NLP}，
+      后端分别为 HiGHS（MILP）与 Ipopt（NLP），失败或超时\hl{整轮回滚}。}
+    \end{zjubox}
+    \vspace{1mm}
+    \begin{zjubox}{green}{三个原生入口}
+      {\footnotesize
+      \begin{denseitem}
+        \item \texttt{ds\_qsts + strategy}：时序闭环控制
+        \item \texttt{ds\_aoe\_snapshot(inputs, spec)}：候选试算 → 物理反馈 → 接受提交
+        \item \texttt{aoe\_workflow} + \texttt{ds\_pf\_batch}：业务工作流 + 批量物理快照
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{purple}{闭环安全校验}
+      {\footnotesize 每个候选都须满足真实模式/开合回读、关键母线逐个带电、
+      PCC 逐相不反送、储能逐相 P/Q 容量与 SOC 边界；
+      优化器返回 optimal \hl{不能替代}通用表达式对 96 段功率平衡、
+      充放电互斥、SOC 递推与终值的独立校验。}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    优化决策与物理验证在同一进程内紧耦合，候选命令先经真实物理试算，通过才提交推进。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{优化控制策略：七个案例}{SEVEN STRATEGY CASES}
+  \vspace{0.5mm}
+  \begin{center}
+  \small
+  \begin{tabular}{l l l}
+    \toprule
+    \textbf{案例} & \textbf{入口} & \textbf{控制效果 / 规模} \\
+    \midrule
+    低电压观察 & 只读 QSTS & \texttt{NONE} 观察，验证量测—事件链路 \\
+    开关控制 & QSTS 写设备 & 30\,s 延时断开并联支路，调压 228.9→224.7\,V \\
+    IEEE13 光伏电压控制 & 原生 QSTS & 三相无功控制 + 20\,s 点表延时 \\
+    IEEE123 双 AOE 微网 & \texttt{ds\_aoe\_snapshot} & 12 场景×2 策略，34,560 次能量提交 \\
+    IEEE123 故障恢复 & AOE + 原生物理 & 恢复价值 631.0 → 860.7 \\
+    DECC 分布式调度 & \texttt{aoe\_workflow} & 并网 28 / 离网 19 轮，96 个物理快照 \\
+    IEEE33 随机协调 & \texttt{aoe\_workflow} & 成本 ↓6.47\%，再调度偏差成本 ↓52.25\% \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.5mm}
+  \begin{zjubox}{gray}{统一特征}
+    {\footnotesize 七个案例当前入口均可由 tensoreval 独立运行；后三例通过同一进程
+    \texttt{aoe\_workflow} 执行 AOE，再用 \texttt{ds\_pf\_batch} 把真实命令绑定到原生网络，
+    无桥接子进程或 Python 业务/物理循环；逐快照独立对标 OpenDSS。}
+  \end{zjubox}
+  \begin{takeaway}
+    从入门调压到恢复、调度与随机协调，闭环优化策略已形成可复现的案例矩阵。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   07 配微协同仿真案例
+% ============================================================
+\section{配微协同仿真案例}
+
+\begin{frame}{案例一：IEEE123 光储微网双 AOE}{MICROGRID DUAL-AOE}
+  \begin{minipage}[t]{0.50\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{电气模型}
+      {\footnotesize
+      \begin{denseitem}
+        \item 完整 IEEE123 馈线，4.16\,kV
+        \item \texttt{sw5} 在 97—197 间定义微网边界
+        \item PV 800\,kW/800\,kVA、储能 800\,kW/800\,kVA/6000\,kWh @0.48\,kV
+        \item 光储经 1\,MVA 变压器接入 108 / 101
+        \item 24\,h，10:00—16:00 \hl{离网}；物理步 1\,min
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.46\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{双 AOE 控制模型}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{并网} \texttt{grid.csv}：MILP(HiGHS) 求 96 段日前计划，按逐相 PCC 量测纠偏，每相不反送
+        \item \hl{离网} \texttt{island.csv}：协调光储与分级负荷，A 相先切、B 相后切、保 C 相，按裕度与 300\,s 保持逐组恢复
+        \item 日前求解仅初始化触发，分钟重试不重新求解
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{0.5mm}
+  \begin{center}
+    \zjustatwidth=3.0cm
+    \statcard[blue]{12×2}{场景×策略}\hfill
+    \statcard[orange]{34,560}{唯一能量提交}\hfill
+    \statcard[green]{43,815}{真实物理试算}\hfill
+    \statcard[purple]{9.8M}{母线相电压样本}
+  \end{center}
+  \begin{takeaway}
+    一次 \texttt{tensoreval} 进程经 \texttt{ds\_aoe\_snapshot} 完成初始化、提案、分钟物理反馈与唯一能量提交。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{案例一：闭环五阶段在微网中的落地}{CLOSED LOOP IN ACTION}
+  \vspace{0.5mm}
+  \begin{center}
+  \small
+  \begin{tabular}{l l p{6.6cm}}
+    \toprule
+    \textbf{阶段} & \textbf{本案例的具体产物} & \textbf{说明} \\
+    \midrule
+    网络建模 & \texttt{IEEE123Master.dss} + 光储模板 & \texttt{sw5} 划分 DN/MG，134 个实际母线 \\
+    控\quad 制 & \texttt{aoes/grid.csv}、\texttt{aoes/island.csv} & 双 SyncAoe，CSV 门控使物理命令权限按模式互斥 \\
+    仿真计算 & 每分钟原生快照（Newton + MUMPS） & GFL/GFM 储能、PV 20\% 门槛，逐相端口回算 \\
+    结果反馈 & \texttt{voltage/ports/passes/solvers} 表 & 逐母线相电压、候选字段绑定审计、真实求解记录 \\
+    优化控制 & 日前 MILP 96 段 + 分钟纠偏 & 接受后 SOC 只提交一次，失败整轮回滚 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.6mm}
+  \begin{zjubox}{gray}{独立验收}
+    {\footnotesize 以本次重新构建的原示例为独立物理基准，对 12×2 轨迹逐分钟核对全部母线相电压、
+    逐相 P/Q、SOC 与离散状态；另行复算每轮真实端口候选能量、日前数学与双 AOE 阶段，
+    优化器状态 optimal 不替代安全校验。}
+  \end{zjubox}
+  \begin{takeaway}
+    微网案例把闭环五个阶段的产物全部落到可审计的类型化表与冻结身份上。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{案例二：HELICS IEEE34 配微联邦}{DISTRIBUTION–MICROGRID FEDERATION}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{联邦结构}
+      {\small IEEE34 配电网 + 1 / 3 个 ISource 微电网，
+      共 \hl{61 个 tick × 60\,s} QSTS；
+      \texttt{dn} 与 \texttt{mg*} 角色各自持有 20 张网络表，
+      在 PCC 处通过 HELICS 消息交换功率与电压。}
+    \end{zjubox}
+    \vspace{1mm}
+    \begin{zjubox}{green}{时间协调}
+      {\small 协作式强制迭代：每个 tick 内 DN 与 MG 反复交换边界量直到收敛，
+      再推进时钟；\texttt{recorder} 记录全部消息用于 \hl{replay} 重放，
+      验证联邦时间协调与角色失联合同。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{purple}{对照与验收}
+      {\footnotesize
+      \begin{denseitem}
+        \item \texttt{monolithic} 一体化 Exact Newton 作 baseline
+        \item \texttt{comparison.json} 逐点对照联邦与一体化
+        \item 只读 / 重定位 / 篡改检查通过
+        \item \texttt{cosim run} 与 \texttt{replay} 一致
+        \item \texttt{env -i} 干净环境下 validate/run/replay 通过
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    HELICS 案例展示配网与多微网在分布式联邦中的闭环协同，时间协调与消息可重放独立于单体求解。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   08 总结
+% ============================================================
+\section{总结}
+
+\begin{frame}{总结与展望}{SUMMARY}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{能力闭环}
+      {\small
+      \begin{denseitem}
+        \item \hl{网络建模}：20 表类型化合同 + 配微拆分 + 便携冻结
+        \item \hl{控制}：AOE 策略与电气解耦，量测—事件—命令全链路
+        \item \hl{仿真计算}：PF/QSTS/谐波/短路/暂态 + HELICS 联邦
+        \item \hl{结果反馈}：具名 DataFrame、投影、审计、可复现
+        \item \hl{优化控制}：MILP/NLP 候选试算 → 物理反馈 → 接受提交
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{核心优势}
+      {\small
+      \begin{denseitem}
+        \item 控制、优化与物理计算\hl{同进程}运行
+        \item 类型化输入/结果/过程，\hl{可追溯可审计}
+        \item bundle 冻结 + 哈希校验，\hl{可搬移可复现}
+        \item 独立 OpenDSS 数值验收，边界明确
+        \item 配微协同：双 AOE 微网 + HELICS 联邦
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{takeaway}
+    以 \texttt{tensoreval} 为统一入口，项目已贯通“建模—控制—计算—反馈—优化”的配电网仿真闭环，并在配微协同场景中得到实证。
+  \end{takeaway}
+\end{frame}
+
+% ============================ 致谢 ============================
+\begin{frame}[plain]
+  \zjuthanks
+\end{frame}
+
+\end{document}

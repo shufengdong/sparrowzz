@@ -1,0 +1,1161 @@
+﻿% -*- coding: utf-8 -*-
+% ============================================================
+%  main.tex —— 含构网型逆变器的配微协同仿真实验介绍
+%  编译：latexmk -xelatex main.tex（需 XeLaTeX，编译两遍以更新页码/目录）
+% ============================================================
+\PassOptionsToPackage{quiet}{fontspec}
+\PassOptionsToPackage{dvipsnames}{xcolor}
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage{zju_beamer_pro}
+\graphicspath{{./figures/}}
+
+% ---------------- 首页信息 ----------------
+\title{含构网型逆变器的配微协同仿真实验}
+\subtitle{模型 · 控制 · 计算 · 结果 的完整闭环}
+\author{课程课件\\[1mm]{\footnotesize 浙江大学 · 电气工程相关课程}}
+\institute{ZJUDSS 配电网仿真平台}
+\date{\today}
+\renewcommand{\zjuthanksinfo}{含构网型逆变器的配微协同仿真实验 · \today}
+
+\begin{document}
+
+% ============================ 封面 ============================
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% ============================ 目录 ============================
+\begin{frame}{目录}{CONTENTS}
+  \vspace{2mm}
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt}%
+    \tableofcontents[sections={1-4}]
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt}%
+    \tableofcontents[sections={5-8}]
+  \end{minipage}
+\end{frame}
+
+% ============================================================
+%   01 课程目标与实验主线
+% ============================================================
+\section{课程目标与实验主线}
+
+\begin{frame}{学完以后，能够独立做什么}{LEARNING OUTCOMES}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{学完之后能独立做的三件事}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{复现}：从模型、策略、场景出发，独立核对结果
+        \item \hl{解释}：沿「计划 → 请求 → 实际 → 状态」追踪差异原因
+        \item \hl{修改}：只改一个条件，同口径比较改动前后
+      \end{denseitem}}
+    \end{zjubox}
+    \begin{zjubox}{orange}{命令跑完不等于实验通过}
+      {\footnotesize 看到命令退出码为零，还要检查：
+      \begin{denseitem}
+        \item 物理约束（逐相反送、容量越限、电压偏差）
+        \item 时序环节（候选试算 vs 最终接受）
+        \item 电量核对（SOC 积分、辅耗、充放电效率）
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{四类结果指标}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{安全}：逐相 PCC 反送、储能容量越限
+        \item \hl{供电}：分组未供电量、关键母线带电
+        \item \hl{运行}：动作次数、SOC 轨迹
+        \item \hl{经济}：购电费、期末电量校正费
+      \end{denseitem}}
+    \end{zjubox}
+    \begin{zjubox}{gray}{不回避不利结果}
+      {\footnotesize v3 九个常规组合中 5 个改善、4 个退化。
+      \textbf{不能以合计收益替代逐场景解释。}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    程序退出码为零只是第一步。真正要确认的是：物理约束有没有违反、时序环节有没有偏差、电量对不对得上。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{七章内容，一条实验主线}{EXPERIMENT ROADMAP}
+  \vspace{1mm}
+  \begin{zjutimeline}
+    \titem{gray}{第 1 章}{案例与工具}{认识微网、RSS、AOE、tensoreval}
+    \titem{silver}{第 2 章}{三相电气模型}{母线/端子/相别、变压器接线、光伏储能}
+    \titem{sky}{第 3 章}{构网设备}{GFL/GFM 稳态端口、能力限制与求解}
+    \titem{sky}{第 4 章}{时序推进}{四阶段闭环、一分钟多试算、SOC 积分}
+    \titem{gold}{第 5 章}{优化控制}{日前 MILP + 分钟 AOE 反馈纠偏}
+    \titem{gold}{第 6 章}{递进实验}{正常日、云遮、压力日、预测误差、单因素修改}
+    \titem{steel}{第 7 章}{总结与复现}{完整交付清单、让别人能重跑你的实验}
+  \end{zjutimeline}
+  \begin{takeaway}
+    七章讲的其实是一件事：\hl{计划如何转化为控制命令作用于物理网络，又如何被实际潮流反馈修正}。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   02 案例、概念与工具
+% ============================================================
+\section{案例、概念与工具}
+
+\begin{frame}{同一个微网的三个研究问题}{THREE QUESTIONS}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.31\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{并网经济调度}
+      {\footnotesize
+      \begin{denseitem}
+        \item 利用分时电价 + 光伏
+        \item 限制每相单独反送
+        \item 三相合计为正仍可能单相反送
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{离网分级供电}
+      {\footnotesize
+      \begin{denseitem}
+        \item 储能转为构网角色（GFM）
+        \item 普通 → 重要 → 关键 三级负荷
+        \item 构网能力决定是否切负荷
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{跨时段能量管理}
+      {\footnotesize
+      \begin{denseitem}
+        \item SOC 初值 60\%、下限 20\%
+        \item 充放电效率各 90\%
+        \item 期末还需满足能量约束
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{gray}{两种策略的共同起点}
+    {\small 规则策略与优化策略跑在 \textbf{同一网络、同一场景、同一安全标准、同一初始 SOC}，
+    电量统计口径也完全一致。只有控制策略不同，比较才有意义。}
+  \end{zjubox}
+  \begin{takeaway}
+    判断策略时，费用、未供电、动作次数和物理约束必须放在一起看。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}[t]{完整 IEEE123 馈线与微网边界}{CASE TOPOLOGY}
+  \vspace{-1mm}
+  \begin{zjubox}{blue}{拓扑定位}
+    {\footnotesize
+    \begin{denseitem}
+      \item 沿主馈线找到 \hl{母线 97}，经 \hl{sw5} 进入 197 侧
+      \item 断开 sw5 即定义离网区；派生网络共 \hl{134 母线、136 两端元件}
+    \end{denseitem}}
+  \end{zjubox}
+  \vspace{0.3mm}
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{微网内部（绿色部分）}
+      {\footnotesize
+      \begin{denseitem}
+        \item 储能 \hl{TSto1}：101 ↔ StoBus，0.48 kV / 800 kW / 6000 kWh
+        \item 光伏 \hl{TPV1}：108 ↔ PVBus，0.48 kV / 800 kW
+        \item 两台 1 MVA 变压器接入 4.16 kV
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.48\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{分级负荷}
+      {\footnotesize
+      \begin{denseitem}
+        \item \badge[zjublue]{普通 A 相}：109/111–114，基准 140 kW
+        \item \badge[zjublue]{重要 B 相}：106/107，基准 80 kW
+        \item \badge[zjublue]{关键 C 相}：102–104，基准 100 kW
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\par
+  \vspace{0.5mm}
+  {\footnotesize\centering
+  \hl{微网内部的实际接线}，决定了负荷投切开关 L107 切掉的是 109、111–114 这些具体母线，而非策略里标的"普通负荷"这种模糊说法。\par}
+\end{frame}
+
+\begin{frame}{RSS 语言与 AOE 策略表达}{CONCEPTS}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{RSS：脚本语言}
+      {\footnotesize RSS 是我们创造的脚本语言，用于：
+      \begin{denseitem}
+        \item 声明参数表（如 solver=newton, line\_model=exact）
+        \item 绑定模型输入（DSS 网络、场景数据）
+        \item 调用计算函数（潮流、能量积分）
+        \item 解构多结果并选择输出
+      \end{denseitem}
+      示例：\texttt{gfl.rss}、\texttt{gfm.rss} 声明两类电气快照。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{AOE：控制策略表达}
+      {\footnotesize AOE（Action-Oriented Engine）是控制策略的结构化表达：
+      \begin{denseitem}
+        \item 用 CSV 描述 \hl{事件 → 条件 → 动作}
+        \item 覆盖模式切换、功率设点、负荷投切、求解触发
+        \item 策略 CSV 交给 \hl{AOE 运行引擎} 逐条解读执行
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{green}{表达与执行的关系}
+    {\small RSS \textbf{描述计算任务}，AOE \textbf{描述控制逻辑}，
+    tensoreval \textbf{执行两者}。策略文件（.csv）定义逻辑，运行引擎按定义执行。
+    \hl{策略 ≠ 引擎}，二者需要区分。}
+  \end{zjubox}
+  \begin{takeaway}
+    RSS 告诉计算机"算什么、怎么输出"；AOE 告诉控制器"何时读条件、发什么命令"。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{ZJUDSS 系统与 tensoreval 工具}{TOOLS}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{三层架构}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{ZJUDSS}：完整平台，管着工具、界面、AI Agent、模型与实验管理
+        \item \hl{tensoreval}：核心计算内核，自带 AOE 运行引擎，可由 ZJUDSS 调用或命令行独立运行
+        \item \hl{AOE 运行引擎}：嵌在 tensoreval 里，负责逐条解读 AOE CSV
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{当前运行入口}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{教学快照}：\texttt{dss/examples/microgrid\_snapshots/} 下的 \texttt{gfl.rss}、\texttt{gfm.rss}
+        \item \hl{完整日仿真}：策略目录 \texttt{native/main.rss}，由 tensoreval 统一执行
+        \item 从 eig-rs 根目录运行，用同一 tensoreval 完成双 AOE 及物理反馈
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \zjustatwidth=3.6cm
+  \begin{center}
+    \statcard[blue]{ZJUDSS}{系统层}\hfill
+    \statcard[orange]{tensoreval}{工具层}\hfill
+    \statcard[green]{AOE 引擎}{执行层}
+  \end{center}
+  \begin{takeaway}
+    ZJUDSS 管 tensoreval，tensoreval 里跑 AOE。别把三层混成一层，概念边界要清楚。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{时间尺度决定能够回答的问题}{TIME SCALES}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.31\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{15 分钟计划层}
+      {\footnotesize
+      \begin{denseitem}
+        \item 一天 96 段
+        \item 日前预测光伏/负荷/电价
+        \item MILP 求经济计划
+        \item \faIcon{exclamation-triangle} 不等于实际每分钟功率
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{1 分钟运行层}
+      {\footnotesize
+      \begin{denseitem}
+        \item 一天 1440 个接受工作点
+        \item 真实场景下执行控制
+        \item 累计能量、费用、SOC
+        \item 逐相安全反馈纠偏
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{同分钟试算层}
+      {\footnotesize
+      \begin{denseitem}
+        \item 保持时刻与已提交状态不变
+        \item 按实际电气反馈纠偏
+        \item 直到接受或失败
+        \item \faIcon{info-circle} 不推进仿真时钟
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{steel}{模型范围声明}
+    {\small 本案例使用 \hl{构网稳态近似}：两个相邻快照之间的连线 \textbf{不代表暂态波形}，
+    不能据此计算频率最低点、惯性响应或同步并网冲击。模型范围应随实验记录一起保存。}
+  \end{zjubox}
+  \begin{takeaway}
+    缩短外部步长 ≠ 稳态模型变成电磁暂态模型。模型类型由内部方程决定，不是步长决定。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   03 三相电气模型
+% ============================================================
+\section{三相电气模型}
+
+\begin{frame}{母线、端子和相别怎样关联}{BUS \& TERMINALS}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{基本概念}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{母线编号}：只是连接位置（如 101、108）
+        \item \hl{端子 1/2/3}：对应物理 A/B/C 相导体
+        \item \hl{端子 0}：通常用于中性点或接地约定
+      \end{denseitem}}
+    \end{zjubox}
+    \begin{zjubox}{orange}{不平衡网络必须保留}
+      {\footnotesize IEEE123 中存在单相和两相分支，
+      \textbf{不能把每个母线都补成平衡三相}。
+      本案例两种快照各输出 \hl{284 个母线相电压}。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{关联主键（防错关键）}
+      {\footnotesize
+      \begin{denseitem}
+        \item 电压：用 \hl{时间 + 母线 + 相别} 关联
+        \item 功率：用 \hl{设备 + 端口方向} 关联
+        \item \faIcon{times-circle} \textbf{别拿 CSV 行号当相序}！
+      \end{denseitem}
+      行号在排序或导入后会变，物理关联键不会变。}
+    \end{zjubox}
+    \begin{zjubox}{gray}{失电识别}
+      {\footnotesize 全时序结果保留失电母线的 0 值。
+      评价 \hl{带电电压} 与评价 \hl{供电状态} 需分别统计。}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    先检查每行相别、单位和对象，再比较幅值。排序不同不会改变物理关联键。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{变压器两侧的"每相功率"不同}{TRANSFORMER SIDES}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{接线差异}
+      {\footnotesize
+      \begin{denseitem}
+        \item 低压侧（0.48 kV）：Delta 接线
+        \item 三条功率支路是 \hl{线间支路}（AB、BC、CA）
+        \item 高压侧（4.16 kV）：Y 接地
+        \item PCC 三相功率对应 \hl{对地导体}
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{不能直接逐项相减}
+      {\footnotesize
+      \begin{denseitem}
+        \item 同为 300 kW 光伏：低压三条支路各 100 kW
+        \item \faIcon{times-circle} \textbf{不推出} 高压侧每个导体各注入 100 kW
+        \item 实际跑出来的高压侧值：约 132.08 / 98.99 / 68.48 kW
+        \item 变压器接线 + 不平衡负荷 + 线路损耗共同决定
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{green}{边界约束的正确检查方式}
+    {\small 不反送看 \hl{sw5 的 97→197 逐相实际功率}，
+    不能由低压 PV 与负荷名义量推算。Delta 支路和 PCC 导体是 \textbf{两种物理分量}。}
+  \end{zjubox}
+  \begin{takeaway}
+    把三个低压支路功率直接当作 PCC 的 A/B/C 注入，会误判逐相反送约束。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{总购电为正，A 相仍然反送}{CRITICAL EXAMPLE}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{GFL 静态点反例}
+      {\footnotesize 光伏 300 kW、储能空闲、负荷额定值：
+      \begin{itemize}
+        \item A 相：−20.861 kW（\hl{反送！}）
+        \item B 相：+3.978 kW
+        \item C 相：+40.255 kW
+        \item \textbf{三相合计}：+23.371 kW（仍在购电）
+      \end{itemize}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{结论}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{总量掩盖违规}：合计购电为正，但 A 相已反送
+        \item 控制必须对 \textbf{每相} 读取真实 PCC 功率
+        \item 筛选边界：\texttt{element=Sw5, bus\_from=97, bus\_to=197, phase\_from=A}
+        \item CSV 中 p\_from 单位为 W，展示 kW 时需除 1000
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{gray}{两个层次的含义}
+    {\small 此处是 GFL 静态反例，用来说明 \hl{逐相验收必要性}。
+    它不是全天控制失败率，也不代表全部构网时序点都完成了严格数值等价验证。}
+  \end{zjubox}
+  \begin{takeaway}
+    逐相约束和总功率约束会给出完全不同的判断。做安全验收不能只看总量。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   04 构网设备与求解
+% ============================================================
+\section{构网设备与求解}
+
+\begin{frame}{GFL 与 GFM：给定量与待求量}{GFL \& GFM}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{GFL（Grid-Following，并网跟网）}
+      {\footnotesize
+      \begin{denseitem}
+        \item 上级电网提供 \hl{电压/相角参考}
+        \item 储能根据外部请求 \hl{充放电}
+        \item 给定量：有功/无功指令
+        \item 待求量：实际输出、网络潮流
+      \end{denseitem}
+      \faIcon{check-circle} 重点核对 sw5 逐相 PCC、储能实际容量、SOC 及关键母线供电。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{GFM（Grid-Forming，离网构网）}
+      {\footnotesize
+      \begin{denseitem}
+        \item 储能内部电势建立 \hl{电压参考}
+        \item 承担残差功率平衡（负荷 + 光伏 + 损耗）
+        \item 给定量：内部电势 E（参考）
+        \item 待求量：实际 P/Q、网络电压
+      \end{denseitem}
+      \faIcon{exclamation-triangle} 实际 P/Q 由负荷、光伏和网络共同决定，\textbf{不能强令等于日前计划}。}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{gray}{模型范围声明}
+    {\small 这里是 \hl{准稳态构网近似}，可分析工作点与运行约束；
+    不输出频率和同步暂态结论。切换前后的两点不能解释为连续暂态波形。}
+  \end{zjubox}
+  \begin{takeaway}
+    不能同时把储能当成理想电压参考，又独立强制一个与网络平衡矛盾的有功等式。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}[t]{构网稳态端口的电气作用}{GFM PORT MODEL}
+  \vspace{-1mm}
+  \begin{zjubox}{blue}{简化理解}
+    {\footnotesize 把构网端口理解为 \hl{内部电势 $\mathbf{E}$ 通过 $\mathbf{Z}_{\text{ref}}$ 接到网络}：
+    \vspace{0.3mm}
+    \begin{equation*}
+      \mathbf{I} = \mathbf{Y}_{\text{ref}} (\mathbf{E} - \mathbf{V})
+      \quad\Rightarrow\quad
+      \mathbf{S} = \mathbf{V} \cdot \mathbf{I}^{*}
+    \end{equation*}
+    \(\mathbf{V}\) 是实际端子电压，\(\mathbf{S}\) 是复功率。
+    电压、电流按 \hl{端子组织的多导体向量}，导纳保留相间耦合。}
+  \end{zjubox}
+  \vspace{0.3mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{关键要点}
+      {\footnotesize
+      \begin{denseitem}
+        \item sw5 打开后提供 \hl{离网电压参考}
+        \item 实际 P/Q 随负荷、光伏、损耗共同求解
+        \item 求得 P/Q 后再 \hl{检查视在容量}
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{能力验收}
+      {\footnotesize
+      \begin{denseitem}
+        \item 800 kVA 三相均分：单相上限 ≈ 266.667 kVA
+        \item v3 最大实测：\hl{242.677 kVA}（低于上限）
+        \item 请求值限制 ≠ 外层真实工作点验收
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{-0.5mm}
+  {\footnotesize 保持 E 不变而改变负荷，实际 P/Q 仍会改变——V 由整个网络共同求解。}
+\end{frame}
+
+\begin{frame}[t]{逐相容量验收：三相总量不够}{PER-PHASE CAPACITY}
+  \vspace{-1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{为什么看三相总量不够}
+      {\footnotesize 在不平衡网络中，
+      某一相可能 \hl{先到能力边界}。
+      即使三相视在功率总和没超过 800 kVA，
+      也不能省略每相检查。
+      \vspace{0.3mm}
+      \textbf{容量公式}：\;
+      \(S_{\text{phase}} = \sqrt{P^2 + Q^2}\)
+      \faIcon{times-circle} \textbf{不能}用整机有功除以 3 替代。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{v3 批次验收结果}
+      {\footnotesize
+      \begin{denseitem}
+        \item 24 条轨迹、\hl{34560 个接受分钟}
+        \item 最大实测单相视在功率：\hl{242.677 kVA}
+        \item 单相上限：800/3 ≈ \hl{266.667 kVA}
+        \item \faIcon{check-circle} 全部通过
+        \item \faIcon{info-circle} 容量通过 ≠ SOC 通过 ≠ 供电通过
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{0.3mm}
+  {\footnotesize \textbf{手算练习}：P=240、Q=130 时，\(S = \sqrt{240^2 + 130^2} \approx 272.95\) kVA → \textbf{超出上限！}
+  外层仍要检查真实求解结果。}
+\end{frame}
+
+% ============================================================
+%   05 时序与状态推进
+% ============================================================
+\section{时序与状态推进}
+
+\begin{frame}{一分钟内，仿真怎样闭环}{FOUR-PHASE CLOSED LOOP}
+  \vspace{1mm}
+  \begin{zjubox}{blue}{四阶段通用驱动}
+    {\small 第三版由通用驱动执行四阶段。\textbf{初始化只做一次}，之后每个物理分钟循环：}
+    \vspace{0.6mm}
+    \begin{zjutimeline}
+      \titem{gray}{Phase 0}{Initialize}{优化策略初始化一次 MILP 并生成计划；规则策略跳过}
+      \titem{silver}{Phase 1}{Propose}{两个 AOE 模型都扫描；模式条件判定谁下达 6 个物理动作指令}
+      \titem{sky}{Phase 2}{Feedback}{读取真实 PCC、容量、SOC、供电；step\_decision: 0=重试 / 1=接受 / −1=终止}
+      \titem{gold}{Phase 3}{Commit}{独立硬验收通过后提交；SOC 只积分一次}
+    \end{zjutimeline}
+  \end{zjubox}
+  \vspace{0.6mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{关键约束}
+      {\footnotesize
+      \begin{denseitem}
+        \item 重试保持 \hl{同一个分钟时刻}和 SOC 起点
+        \item 求解器运行 30 ms \faIcon{times-circle} \textbf{不推进}仿真时间
+        \item 两个模型各 Commit 扫描 \faIcon{times-circle} \textbf{不等于}两次能量积分
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{v3 实际数据}
+      {\footnotesize
+      \begin{denseitem}
+        \item 24 条轨迹
+        \item \hl{34560} 个接受工作点
+        \item \hl{43815} 次候选潮流
+        \item 每条恰 1440 次能量提交
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    同一分钟可以多次提案和候选潮流。\textbf{接受前仿真时刻与 SOC 不变}，硬验收通过后才提交。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}[t]{08:30：14 次试算，只接受一次}{REAL EXAMPLE}
+  \vspace{-1mm}
+  \begin{zjubox}{blue}{真实试探记录（第三版）}
+    {\scriptsize
+    \begin{tabular}{lcccc}
+      \toprule
+      \textbf{轮次} & \textbf{储能 (kW)} & \textbf{最低相 PCC} & \textbf{结论} & \textbf{SOC} \\
+      \midrule
+      原始  & −152.40  & ---     & PV 331.8 kW & 60.419\% \\
+      第 0  & −152.40  & −0.200  & \textcolor{zjuindigo}{反送重试} & 不变 \\
+      第 12 & −152.40  & −0.200  & \textcolor{zjuindigo}{反送重试} & 不变 \\
+      第 13 & −152.40  & −0.200  & \textcolor{zjuindigo}{反送重试} & 不变 \\
+      \midrule
+      \textbf{第 14} & \textbf{−153.68} & \textbf{+0.219} & \hl{接受！} & \textbf{60.456\%} \\
+      \bottomrule
+    \end{tabular}}
+  \end{zjubox}
+  \vspace{0.3mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{发生了什么}
+      {\footnotesize
+      \begin{denseitem}
+        \item 前 13 轮：最低相反送约 0.2 kW
+        \item 累计反馈逐轮收紧，储能充电需求微增
+        \item 第 14 轮：最低相购电 +0.22 kW，通过
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{重要边界}
+      {\footnotesize
+      \begin{denseitem}
+        \item 拒绝轮由 \hl{反馈差量反算}，非独立潮流
+        \item 第 0—13 轮 \textbf{不进入} SOC 积分
+        \item 这是反馈验证，\faIcon{times-circle} 非全局最优证明
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{-0.5mm}
+  {\footnotesize \textbf{要点}：一分钟可多次试算，但 SOC 只提交一次，失败候选不污染电量统计。}
+\end{frame}
+
+\begin{frame}[t]{SOC 更新：先统一端口与单位}{SOC INTEGRATION}
+  \vspace{-1mm}
+  \begin{zjubox}{blue}{积分公式（每个接受区间只执行一次）}
+    {\footnotesize
+    \begin{equation*}
+      P_{\text{net}} = P_{\text{terminal}} + 8\,\text{kW},\quad
+      P_{\text{DC}} = \begin{cases}
+        P_{\text{net}}/\eta_{\text{disch}} & \text{放电} \\
+        P_{\text{net}}\cdot\eta_{\text{chg}} & \text{充电}
+      \end{cases}
+    \end{equation*}
+    \(\Delta E = P_{\text{DC}} \times \frac{1}{60}\,\text{h},\quad
+    \Delta\text{SOC} = \Delta E / 6000\,\text{kWh}\)，
+    其中 \(\eta_{\text{disch}} = \eta_{\text{chg}} = 0.9\)，负号表示充电方向。}
+  \end{zjubox}
+  \vspace{0.3mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{三个小算例}
+      {\scriptsize
+      \begin{tabular}{lcc}
+        \toprule
+        \textbf{端口} & \textbf{电池侧} & \textbf{SOC 变化} \\
+        \midrule
+        −8 kW  & 净能量 0 & 不变 \\
+        +82 kW & −1.667 kWh & −0.0278\% \\
+        −108 kW & +1.5 kWh & +0.025\% \\
+        \bottomrule
+      \end{tabular}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{常见陷阱}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{零端口有功 ≠ SOC 不变}：辅耗 8 kW 需补偿
+        \item \hl{候选隔离}：候选 SOC 只用于验收，接受后才写回
+        \item \hl{用实际端口}，不用计划值
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{-0.5mm}
+  {\footnotesize \textbf{要点}：电量更新必须用实际整机端口有功，候选重试不能重复积分 SOC。}
+\end{frame}
+
+\begin{frame}{模式交接：连接、职责与状态联动}{MODE TRANSITION}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{并网 → 离网（10:00）}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{sw5 打开}（物理断开联络线）
+        \item 储能 \hl{GFL → GFM}（提供电压参考）
+        \item PCC 边界功率应为 \hl{0}
+        \item 储能实际功率由 \hl{岛内平衡}决定
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{离网 → 并网（16:00）}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{sw5 闭合}（重新连入上级电网）
+        \item 储能 \hl{GFM → GFL}（恢复跟网）
+        \item 边界重新出现 \hl{逐相购电}与安全纠偏
+        \item 恢复并网 Commit 扫描离网模型 \hl{清理历史}
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{green}{必须同时检查的三类东西}
+    {\small
+    \begin{denseitem}
+      \item \hl{物理连接}：sw5 的实际状态（不是策略意图）
+      \item \hl{设备模式}：储能实际 GFL/GFM 状态（不是请求标志）
+      \item \hl{连续状态}：SOC 从上一接受状态继承，\faIcon{times-circle} 不能重置到 60\%
+    \end{denseitem}
+    \faIcon{times-circle} 只改一个控制器标签，而没有真正断开联络线，\textbf{不能算离网实验}。}
+  \end{zjubox}
+  \begin{takeaway}
+    切换点前后的相邻稳态点 \textbf{不代表}同步冲击或切换暂态波形。那些需要 EMT 模型单独求解。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   06 优化与 AOE 控制
+% ============================================================
+\section{优化与 AOE 控制}
+
+\begin{frame}{日前 MILP：96 段、1152 个变量}{DAY-AHEAD OPTIMIZATION}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{每段变量（12 个）}
+      {\footnotesize
+      \begin{denseitem}
+        \item 三相功率 9 个：充电 $c$、放电 $d$、购电 $g$ 各三相
+        \item 其余 3 个：光伏利用功率 $pv$、SOC 状态 $soc$、充放电互斥二进制 $mode$
+        \item 全天：\hl{96 × 12 = 1152 个变量}
+        \item 其中 1056 个连续、96 个二进制
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{961 行约束}
+      {\footnotesize
+      \begin{denseitem}
+        \item 每段 10 行：充放电互斥 2、三相平衡 3、并网等分 4、SOC 递推 1
+        \item 全天 96 段共 960 行 + 期末 SOC 约束 1 行
+        \item \hl{680 个参数}：预测、电价、初值、设备边界
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{gray}{计划模型的近似假设}
+    {\small 三相平衡使用 \hl{光伏三相等分}和 \hl{每相 0.5 kW 固定损耗}。
+    这些是 \textbf{近似}，不是交流潮流方程。变压器相间分配、实际电压和设备投切仍会导致计划与执行不同。
+    日前不可行应明确失败，不能默默删除需求。}
+  \end{zjubox}
+  \begin{takeaway}
+    MILP 报告可行后，真实网络中可能仍不可行。逐分钟的 Newtown 潮流验收是最后把关。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{双 AOE 策略：并网经济与离网保供}{TWO AOE STRATEGIES}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{并网模型 70001（grid.csv）}
+      {\footnotesize
+      \begin{denseitem}
+        \item 初始化：求日前 MILP 经济计划
+        \item 并网分钟：按 \hl{实际 PCC + 容量 + SOC} 纠偏
+        \item 输出 \hl{6 个物理动作指令} + 只读 \hl{计划 trace}
+        \item \faIcon{info-circle} 离网期间仍输出 trace（供审计）
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{离网模型 70002（island.csv）}
+      {\footnotesize
+      \begin{denseitem}
+        \item 储能 GFM 平衡，协调光储能力
+        \item 不足时：\hl{切普通 → 切重要}
+        \item 恢复时：\hl{先恢复重要 → 再恢复普通}
+        \item 关键 C 相不主动切除，逐母线验收
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{1mm}
+  \begin{zjubox}{green}{互斥命令权限的实现}
+    {\small
+    \begin{denseitem}
+      \item 两个模型 \textbf{每个阶段都扫描}（Initialize、Propose、Feedback、Commit）
+      \item 不是运行器硬编码按 10 点/16 点切换模型
+      \item 场景提供 \hl{grid\_available}，CSV 条件决定谁有权下达物理动作指令
+      \item 设备适配器检查 \hl{实际 PCC、储能模式和供电}，不只是看请求标志
+    \end{denseitem}}
+  \end{zjubox}
+  \begin{takeaway}
+    物理动作指令的权限由 \textbf{CSV 条件判定}，不是运行器按时间段选模型。这就是 AOE 的结构化表达优势。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}[t]{并网反馈：从实际潮流到接受或重试}{FEEDBACK SEQUENCE}
+  \vspace{-1mm}
+  \begin{zjubox}{blue}{实际执行顺序（并网 Feedback 分支）}
+    {\scriptsize
+    \begin{enumerate}
+      \item \hl{有效性先验收}：收敛、模式、开关、关键供电 $\rightarrow$ 失败直接中止
+      \item \hl{逐相反送纠偏}：最低相 PCC $< 0.05$ kW 时累计反送反馈，储能充电微增 $\rightarrow$ 重试
+      \item \hl{容量检查}：储能逐相视在功率超限 $\rightarrow$ 光储请求各乘 0.9 $\rightarrow$ 重试
+      \item \hl{SOC 越界修正}：候选 SOC 越界 $\rightarrow$ 储能请求按 10 kW 纠偏 $\rightarrow$ 重试
+      \item \hl{提出接受}：step\_decision = 1，设备适配器独立硬验收
+    \end{enumerate}}
+  \end{zjubox}
+  \vspace{0.3mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{三个数值不要混用}
+      {\footnotesize
+      \begin{denseitem}
+        \item 0.05 kW：AOE 反馈门槛
+        \item 0.5 kW：纠偏公式裕度
+        \item 1 kW：日前购电预测约束
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{关键参数}
+      {\footnotesize
+      \begin{denseitem}
+        \item 同一分钟 \hl{最多 20 次}尝试
+        \item 每次重试 \hl{重新做实际潮流}
+        \item 已提交 SOC \faIcon{times-circle} \textbf{保持不变}
+        \item 08:30：\hl{14 次候选后 PCC = 0.219 kW} → 接受
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{-0.5mm}
+  {\footnotesize \textbf{要点}：累计反送反馈每次增加"最低相 PCC − 0.5 kW"，不是独立保存的候选全量潮流。}
+\end{frame}
+
+% ============================================================
+%   07 递进实验与结果
+% ============================================================
+\section{递进实验与结果}
+
+\begin{frame}{E0：正常日基线复现}{BASELINE CASE}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{场景设置}
+      {\footnotesize
+      \begin{denseitem}
+        \item 正常负荷 + 分时电价
+        \item 10:00—16:00 离网
+        \item 1440 个接受分钟，\textbf{全日无切负荷}
+      \end{denseitem}}
+    \end{zjubox}
+    \begin{zjubox}{orange}{关键时刻（优化策略）}
+      {\footnotesize
+      \begin{denseitem}
+        \item 10:00 离网：PV ≈ 570 kW，储能 ≈ −267 kW（充电）
+        \item 12:00 离网中间：PV ≈ 671 kW，储能 ≈ −352 kW（吸收余光）
+        \item 16:00 恢复并网：PV ≈ 227 kW，储能 ≈ −78 kW
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{经济对比（两策略）}
+      {\footnotesize
+      \begin{tabular}{lcc}
+        \toprule
+        & \textbf{优化} & \textbf{规则} \\
+        \midrule
+        原始购电费 & 1586 元 & 2067 元 \\
+        直接改善 & \multicolumn{2}{c}{\hl{−23.25\%}} \\
+        期末 SOC & 60.00\% & 78.58\% \\
+        \midrule
+        期末电量校正费 & \textbf{1586 元} & 1695 元 \\
+        校正后改善 & \multicolumn{2}{c}{\hl{−6.42\%}} \\
+        \bottomrule
+      \end{tabular}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    原始购电费下降 23.25\%，但期末电量校正后仅改善 6.42\%——不能忽略期末 SOC 差异。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{E2：经济改善必须保留反例}{CONTROVERSIAL RESULT}
+  \vspace{1mm}
+  \begin{zjubox}{blue}{九个常规组合的整体数据}
+    {\footnotesize 3 种电价（TOU / Flat / Shifted）× 3 种负荷（Normal / High / Shifted\_Unbalanced）}
+    \vspace{0.6mm}
+  \zjustatwidth=3.5cm
+  \begin{center}
+    \statcard[blue]{2.38\%}{合计校正费改善}\hfill
+    \statcard[orange]{5 / 9}{改善场景}\hfill
+    \statcard[indigo]{4 / 9}{退化场景}
+  \end{center}
+  \end{zjubox}
+  \vspace{0.6mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{平价正常日反例}
+      {\footnotesize 原始购电费优化组较低，但：
+      \begin{denseitem}
+        \item 优化期末 SOC ≈ 62.83\%
+        \item 规则期末 SOC ≈ 71.44\%
+        \item \hl{期末电量校正后，优化反而高约 6.22\%}
+        \item 不能把多存的电当成"没有价值的损失"
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{有意义的规律}
+      {\footnotesize
+      \begin{denseitem}
+        \item \hl{分时电价后移 3 小时}的三个组合：全部改善
+        \item \hl{全天平价}的三个组合：全部退化
+        \item 优化和规则共用安全逻辑，规则不是"无控制基线"
+        \item \faIcon{times-circle} 不代表年度收益率
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    五个改善 + 四个退化 → 合计 2.38\%。\textbf{不能只公布合计，必须同时展示退化反例。}
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{E3：云遮时看实际输出}{CLOUD COVER}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{扰动设置}
+      {\footnotesize
+      \begin{denseitem}
+        \item 12:00—13:00 可用光伏降至原来的 \hl{2\%}
+        \item \faIcon{times-circle} \textbf{不倒填}进日前预测
+        \item 12:00 可用量 ≈ 13.42 kW
+        \item \faIcon{times-circle} \textbf{实际输出为 0}！
+      \end{denseitem}
+      原因：原生 PV 投入门槛 20\% × 800 kVA = 160 kW，\hl{可用量低于门槛时实际开路}。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{储能响应}
+      {\footnotesize
+      \begin{tabular}{lcc}
+        \toprule
+        \textbf{时刻} & \textbf{PV (kW)} & \textbf{储能 (kW)} \\
+        \midrule
+        11:59（遮前） & ≈ 700 & \hl{+355（充电）} \\
+        12:00（遮后） & \hl{≈ 13} & \hl{−316（放电！）} \\
+        13:00（恢复） & ≈ 704 & +387（充电） \\
+        \bottomrule
+      \end{tabular}
+      SOC ≈ 68.58\% → 62.60\%，\textbf{全部负荷供电}。}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{0.6mm}
+  \begin{zjubox}{green}{经济结果}
+    {\small
+    \begin{tabular}{lcc}
+      \toprule
+      & \textbf{优化} & \textbf{规则} \\
+      \midrule
+      校正费用 & 1766.74 元 & 1743.66 元 \\
+      & \multicolumn{2}{c}{\hlo{优化反而高 1.32\%}} \\
+      \bottomrule
+    \end{tabular}
+    \faIcon{info-circle} \textbf{保供成功 ≠ 经济优势}。两个结论需要分别下。}
+  \end{zjubox}
+  \begin{takeaway}
+    可用光伏 13.42 kW 实际输出 0——因为原生器件投切门槛，不是策略限发，也不是失电。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{E4：负荷突增、切除与逐组恢复}{LOAD SURGE}
+  \vspace{1mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{blue}{压力输入}
+      {\footnotesize
+      \begin{denseitem}
+        \item 11:00—13:00：普通需求 ×7 + 光伏降至 10\%
+        \item 12:00—12:30：重要组再 ×12
+        \item 这些扰动 \faIcon{times-circle} \textbf{未进入}日前预测
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{实际切复事件（4 次动作）}
+      {\footnotesize
+      \begin{tabular}{lcl}
+        \toprule
+        \textbf{时间} & \textbf{动作} & \textbf{组} \\
+        \midrule
+        11:00 & 切除 & 普通 \\
+        12:00 & 切除 & 重要 \\
+        12:34 & 恢复 & 重要 \\
+        13:04 & 恢复 & 普通 \\
+        \bottomrule
+      \end{tabular}}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{0.6mm}
+  \begin{minipage}[t]{0.31\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{sky}{未供电量}
+      {\footnotesize
+      \begin{denseitem}
+        \item 普通组：\hl{1939 kWh}
+        \item 重要组：\hl{477 kWh}
+        \item 关键组：\hl{0 kWh}
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{gold}{费用对比}
+      {\footnotesize
+      \begin{denseitem}
+        \item 优化：1816 元
+        \item 规则：1793 元
+        \item 优化高 1.29\%
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.31\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{purple}{关键组验收}
+      {\footnotesize \textbf{102、103、104}逐母线检查，
+      不能只看"关键组总未供电 = 0"一个汇总量。}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    规则和优化共用安全逻辑，切复次数和未供电完全一致——费用差异来自能量管理，不是保供策略。
+  \end{takeaway}
+\end{frame}
+
+\begin{frame}{E6：保持门槛 300→180 秒的真实对照}{SINGLE-FACTOR MODIFICATION}
+  \vspace{1mm}
+  \begin{zjubox}{blue}{实验设计（单因素修改）}
+    {\small
+    \begin{denseitem}
+      \item \hl{唯一修改}：\texttt{aoes/island.csv} 中 \texttt{candidate\_restore >= 300} 改为 \texttt{>= 180}
+      \item \hl{固定条件}：最短离网时长 300 s、恢复裕度 40 kW、同一预测/实际场景、初始 SOC、安全约束
+      \item \hl{场景}：island\_load\_surge、optimized 策略、完整 1440 分钟
+    \end{denseitem}}
+  \end{zjubox}
+  \vspace{0.6mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{恢复时间对比}
+      {\footnotesize
+      \begin{tabular}{lcc}
+        \toprule
+        & \textbf{基准（300 s）} & \textbf{修改（180 s）} \\
+        \midrule
+        重要恢复 & 12:34 & \hl{12:32} \\
+        普通恢复 & 13:04 & \hl{13:02} \\
+        \bottomrule
+      \end{tabular}
+      两组各 \textbf{提前 2 分钟}恢复。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{完整结果}
+      {\footnotesize
+      \begin{denseitem}
+        \item 合计少失供：\hl{7.195 kWh}（\faIcon{check-circle} 改善）
+        \item 购电费增加：\hl{2.34 元}（\faIcon{times-circle} 代价）
+        \item 动作次数：4 次（不变）
+        \item 关键未供电：0（不变）
+        \item 期末 SOC：相同（60.0001\%）
+        \item 独立验收：全部通过
+      \end{denseitem}}
+    \end{zjubox}
+  \end{minipage}
+  \begin{takeaway}
+    更早恢复同时有 \hl{供电收益}和 \hl{购电代价}。参数修改的效果必须同时报告收益和代价。
+  \end{takeaway}
+\end{frame}
+
+% ============================================================
+%   08 总结与学习路径
+% ============================================================
+\section{总结与学习路径}
+
+\begin{frame}[t]{计划、控制、网络与证据闭环}{CONCLUSION}
+  \vspace{-1mm}
+  \begin{zjubox}{blue}{最重要的连接}
+    {\footnotesize
+    \begin{denseitem}
+      \item \hl{AOE 结构化表达}控制策略；tensoreval 包含运行引擎，负责逐条解读执行
+      \item \hl{实际网络约束}（三相不平衡、电压等级、设备能力）决定工作点
+      \item \hl{状态逐次推进}：接受后提交 SOC/费用/历史；候选重试不推进时钟与能量
+    \end{denseitem}}
+  \end{zjubox}
+  \vspace{0.3mm}
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{orange}{会使用工具}
+      {\footnotesize ZJUDSS 是系统，tensoreval 是计算内核；
+      RSS 脚本 + AOE 策略表达组织实验。}
+    \end{zjubox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.475\textwidth}
+    \vspace{0pt}%
+    \begin{zjubox}{green}{会解释结果}
+      {\footnotesize 区分：\hl{计划 vs 实际}、\hl{总量 vs 逐相}、
+      \hl{指令 vs 应用}、\hl{稳态 vs 暂态}。}
+    \end{zjubox}
+  \end{minipage}
+  \vspace{0.3mm}
+  \begin{zjubox}{gray}{会研究（单因素 + 同口径 + 完整证据）}
+    {\footnotesize
+    \begin{denseitem}
+      \item \hl{只改一个条件}：E6 修改恢复门槛就是范本
+      \item \hl{同口径对照}：网络、场景、初始 SOC、安全约束保持不变
+      \item \hl{完整证据}：收益、退化、失败都要报告，附 SHA、命令、输出目录
+    \end{denseitem}}
+  \end{zjubox}
+\end{frame}
+
+\begin{frame}{把一次修改写成可复核实验}{REPRODUCIBLE RESEARCH}
+  \vspace{1mm}
+  \begin{zjubox}{blue}{完整记录的六要素}
+    {\small
+    \begin{denseenum}
+      \item \hl{问题与假设}：一句话说明要回答什么问题，写明预期影响及可能代价
+      \item \hl{对照与固定条件}：列基线、唯一修改项，以及网络/场景/初始 SOC/判据中保持不变的部分
+      \item \hl{版本与操作}：保存工具版本标识、输入 SHA-256、工作目录、完整命令、日志与独立输出路径
+      \item \hl{约束与指标}：先报告成功与失败、逐相安全和供电，再比较动作、电量、费用及期末电量
+      \item \hl{解释与反例}：展示支持假设的样本，也展示退化或失败；解释模型与控制的作用链
+      \item \hl{可复核附件}：提供原始结果、分析脚本、SVG 图源和验收记录
+    \end{denseenum}}
+  \end{zjubox}
+  \vspace{0.6mm}
+  \begin{zjubox}{orange}{本课回顾：输入 → AOE → 电气 → 验收 → 状态}
+    {\small \texttt{场景 JSON + 策略 CSV} $\rightarrow$ \texttt{AOE 提案（6 物理动作指令）} $\rightarrow$
+    \texttt{Newton 潮流（实际 P/Q/V）} $\rightarrow$ \texttt{PCC/容量/SOC/供电 硬验收} $\rightarrow$
+    \texttt{Commit：SOC/费用/历史 提交}}
+  \end{zjubox}
+  \begin{takeaway}
+    工具版本和输入标识缺失时，即使图很好看，也难以复核。完整交付比好看的曲线更重要。
+  \end{takeaway}
+\end{frame}
+
+% ============================ 致谢 ============================
+\begin{frame}[plain]
+  \zjuthanks
+\end{frame}
+
+\end{document}
