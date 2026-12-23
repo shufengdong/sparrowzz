@@ -374,7 +374,7 @@ DataFrame，便于查看和修改每张输入表。
 逐时点或逐谐波与 OpenDSS 复电压基准比较，最大允许相对误差为 `1e-3`。
 
 官方 OpenDSS 发行文件的便携转换结果集中在 [`rssbundle`](rssbundle/README.md)，
-其中列出 256 个已发布入口、尚未支持文件的原因和各自的独立数值验收范围。官方
+其中列出 257 个已发布入口、尚未支持文件的原因和各自的独立数值验收范围。官方
 `Examples/FreqScan/Run_Scan.dss` 已转换为可搬移 bundle，完整重放 188 个非整数频点并以
 564 行 Monitor 数据与 OpenDSS 逐点比较。
 此前一批候选的定向分析见
@@ -405,7 +405,10 @@ YYD 已按有序多研究合同发布；InductionMachine 的 `Run.dss` 也已按
 1720242项授权口径检查零失败。仅按用户授权处理近零V0/V2及I0/I2/中性I4相角，
 保留24996项原始角度失败和默认原生精度偏差审计；其他角度及P/Q不放宽。
 运行只需tensoreval，详见[表达式发布记录](rssbundle/README.md#generator-dynamic-expression-publication)。
-PVSystem/Storage DynamicExp尚需独立逐相电流与PI调制器适配，不退回内置方程。
+原样 IEEE123 GFL Daily DynExp 现已独立验收并发布：完整470步、6个Monitor，PVSystem/Storage
+逐相电流、PI调制器及单DynOut表达式，含Daily与Snapshot运行点交接。2,155,220项检查按原`1e-3`门槛
+零失败，无近零量豁免；原始API精度误差与独立70位无源参考分别保留，运行仍只需tensoreval。
+详见[逆变器表达式发布记录](rssbundle/README.md#inverter-dynamic-expression-publication)。
 
 <!-- VCCS RMS 总览 -->
 2026-12-21新增HWPLL、HWPLL3原样RMS动态入口；完整时间点、真实端口、六状态与监测通道均通过固定`1e-3`，30表/16结果的四种运行方式一致，仅需tensoreval。

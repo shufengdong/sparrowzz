@@ -22,8 +22,8 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 
 | `status` | 来源记录数 | 含义 |
 |---|---:|---|
-| `converted` | 256 | 已按各自参考口径验收并发布；最新加入原样 Generator DynamicExp 动态研究 |
-| `unsupported` | 47 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
+| `converted` | 257 | 已按各自参考口径验收并发布；最新加入原样 PVSystem/Storage DynamicExp 动态研究 |
+| `unsupported` | 46 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
 | `not_standalone_entry` | 545 | 无研究命令的模型、公共定义、模板或会话片段；其中完整模型可继续评估显式研究请求，不能把全部条目当作可发布案例 |
 | 合计 | 848 | 与转换报告的来源条目集合一致；本次扫描无超时 |
 
@@ -32,7 +32,7 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 原生参考已确认不可用的来源在 `conversion_report.csv` 标注为
 `native_status=nonconvergent/crash`、`scan_policy=skip_native_reference`，原有 `status` 保持不变。
 目前固定 DSS C-API 0.14.5 后端下排除以下 5 条。叠加下述独立案例范围标记后，默认剩余
-扫描范围为 **19 / 592**，其中 `unsupported` 为 **19 / 47**。缺必要输入单独按下文标记，
+扫描范围为 **18 / 591**，其中 `unsupported` 为 **18 / 46**。缺必要输入单独按下文标记，
 不与原生不收敛混淆；其他 OpenDSS 版本的能力也不由这份记录推断。
 
 | 来源 | 原生参考状态 |
@@ -61,7 +61,7 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 上述首批前八类共 **535 条**使用 `scan_policy=skip_non_case`，后两类共 **4 条**使用
 `scan_policy=skip_native_runtime`，两者的 `native_status` 留空，不误标为原生求解失败。
 这些标记只影响独立案例选择，不删除文件、不屏蔽主案例的依赖，也不排除其他四线制网络。
-VSConverter、WindGen、GIC、PVSystem/Storage DynamicExp 和年度储能控制等未发布来源继续保留候选资格；HWDyn 及有界 Generator DynamicExp 已按下述合同发布。
+VSConverter、WindGen、GIC 和年度储能控制等未发布来源继续保留候选资格；HWDyn、有界 Generator 及三相 PVSystem/Storage DynamicExp 已按下述合同发布。
 
 2026-12-22 继续逐项核验后，新增 **29 条**不参与独立扫描的来源：
 
@@ -84,16 +84,42 @@ VSConverter、WindGen、GIC、PVSystem/Storage DynamicExp 和年度储能控制�
 
 后续在 eig-rs 根目录统一使用 `psa/ci/scan_rssbundle_candidates.py --scope remaining`，
 或调用其 `load_scan_entries(..., scope="remaining")`，自动在启动进程前跳过这些来源并在回执中
-保留 `excluded_entries`、跳过总数和按策略分类的计数。目前共排除 **573 条**，默认扫描剩余 **19 条**，
+保留 `excluded_entries`、跳过总数和按策略分类的计数。目前共排除 **573 条**，默认扫描剩余 **18 条**，
 均为 `unsupported`；来源分类和已发布数量不因排除标记改变。
 只有人工显式指定 `--retry-native-failures` 才重试此前 5 条原生失败来源；该选项不会恢复另外
-568 条范围／输入排除项，此时扫描范围为 **24 条**（其中 `unsupported` 为 22 条），标记不会自动清除。
+568 条范围／输入排除项，此时扫描范围为 **23 条**（其中 `unsupported` 为 21 条），标记不会自动清除。
 逐项原因、源文件哈希和证据见[机器证据](remaining_ordered_parity_2026-12-09.json)的
 `native_reference_scan_exclusions`、`publication_scope_scan_exclusions` 和
 `incomplete_source_scan_exclusions_20261222`；历史扫描记录保留原来的范围，
 不作为后续扫描输入策略。
 
 当前扫描计数见同一机器证据的 `scan_inventory`；排除标记部分保留创建时的历史计数，后续发布不改写这些快照。
+
+<a id="inverter-dynamic-expression-publication"></a>
+
+2026-12-23 新增原样 [IEEE123 GFL Daily DynExp](Examples/IBRDynamics_Cases/GFL_IEEE123/Run_IEEE123Bus_GFLDaily_DynExp.rssbundle)：
+保留 Snapshot、hour=10、1ms 步长和 200/70/200 段共470步，以及全部6个Monitor；故障首个受影响
+时点为第201/271拍。通用能力为规范三相 PVSystem/Storage 的 Time 域单 DynOut 电流表达式、
+逐相历史和 PI 调制器顺序、储能量/SOC边界、固定 Daily STEP 光伏驱动及 Snapshot 运行点交接。
+代码不识别案例名或固定公式，30表输入和旧内置标签保持兼容；范围见[逆变器表达式合同](../../../psa/docs/opendss_electromechanical_transient.md#inverter-dynamic-expression)。
+
+**2,155,220 项固定逐分量检查全部通过**，最大归一化误差 `0.000511358821648`；
+门槛仍为 `abs(actual-reference)/max(abs(reference),1)<=1e-3`，相角采用周期差，没有新增近零相角或功率豁免。
+对纯无源尾区，由独立原生 YPrim 与边界电压进行70位 Dirichlet 精修，覆盖6个最大互不重叠区域的
+全部471帧，内部母线/端口/聚合同时更新；负荷、逆变器、故障、控制及未知模型均排除。
+原生 API 的微小端流消减误差单独保留，本轮候选对原始 API 为 1350 项失败；
+默认与严格原生参考相差 9101 项，也完整保留。冻结同一参考和规则时，修复前实现仍有
+36项失败，通用 MNA/KCL 端流恢复后零失败；未以改参考单独放行。17项候选损坏负控制和10类精修排除负控制通过。
+
+30输入、16结果在原位、搬移、全表受管和隐藏DSS离线四种方式逐字节一致，业务运行只需 `tensoreval`。
+同一最终CLI实跑旧256包与新增正式目录，合计 **257通过、0失败**，16项孤岛语义审计通过。
+PSA 4762项、表达式391项、
+MEMS动态16项及CLI171项回归通过；
+102项目录与24项扫描器回归通过。另修复预物化单端后的整线开合，区分整线退出与两个原生端子分别Open的EPS语义。
+完整原始/精修参考、迁移重采脚本、冻结哈希、旧实现拒绝、构建及回归证据见
+[`dynamic_expression_inverter_reference_2026-12-23.tar.gz`](dynamic_expression_inverter_reference_2026-12-23.tar.gz)，
+机器记录为 `dynamic_expression_inverter_publication_20261223`。当前 **257 / 46 / 545**，默认剩余18条，
+显式原生重试23条（unsupported21条）；573条排除及历史发布快照不变。不声明完整DynamicExp、多输出逆变器或EMT。
 
 <a id="generator-dynamic-expression-publication"></a>
 
@@ -114,8 +140,8 @@ VSConverter、WindGen、GIC、PVSystem/Storage DynamicExp 和年度储能控制�
 30 张冻结输入与16张完整结果在原位、改名搬移、受管和隐藏 DSS 的离线运行中逐字节一致。
 同一最终冻结 CLI 实跑旧255包及新增正式目录，合计 **256通过、0失败**，16份孤岛语义审计通过。
 运行只需 `tensoreval`；Python/OpenDSS 用于开发期独立验收。PSA 3587项、表达式391项、
-MEMS动态15项和CLI171项回归通过。PVSystem/Storage 的逐相电流、PI调制器及单DynOut适配
-仍未实现，不因本例通过而声称支持；也不声明完整 DynamicExp 或 EMT。
+MEMS动态15项和CLI171项回归通过。该批次仅验收 Generator；PVSystem/Storage 的逐相电流、
+PI调制器及单DynOut适配另见本轮独立发布记录，不声明完整 DynamicExp 或 EMT。
 完整原生轨迹、严格失败及授权验收、双设备非线性参考、构建身份和独立运行证据见
 [`dynamic_expression_generator_reference_2026-12-23.tar.gz`](dynamic_expression_generator_reference_2026-12-23.tar.gz)，
 机器记录为[同一证据文件](remaining_ordered_parity_2026-12-09.json)的 `dynamic_expression_generator_publication_20261223`。

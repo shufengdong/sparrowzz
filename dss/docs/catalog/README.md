@@ -543,3 +543,9 @@ Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬�
 见[发布与停止证据](../../rssbundle/season_base_publication_evidence.md)。
 
 该批最终目录门禁为214启用／0禁用、完整性零诊断；当时98项Python测试通过。年度失败探针不进入正式案例或数值通过清单。
+
+逆变器动态表达式继续使用原30表输入与16表结果。`frames.ibr/storage` 的可选 `dynamic_expression`
+采用严格JSON String，分别配对PV/Storage表达式标签；`ibr.dynamic_panel_profile` 保存固定Daily STEP，
+`load/storage.dynamic_snapshot_operating_point` 分离Snapshot初值与动态命令。固定序列v1的对应表保留这些
+可选列并兼容旧缺列。PV/Storage结果与Generator一样，仅有表达式设备时追加成对可选
+`dynamic_variable_names/values`，内置行可为null；mode3读取接受快照。精确字段与约束以`dataframes.json`为准。

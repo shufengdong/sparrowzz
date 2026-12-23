@@ -716,7 +716,8 @@
         "enabled": "bool",
         "open_dss_status": "str",
         "cvr_watts": "f64",
-        "cvr_vars": "f64"
+        "cvr_vars": "f64",
+        "dynamic_snapshot_operating_point": "str"
       },
       "defaults": {
         "model": "constant_power"
@@ -938,6 +939,14 @@
             "required": false,
             "nullable": true,
             "unit": "not_applicable"
+          },
+          {
+            "name": "dynamic_snapshot_operating_point",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格JSON String，恰含有限逐分支p_nom、q_nom，两列表长度等于端口分支数，单位W/var。仅控制Snapshot初始负荷和首帧输出；表中p_nom/q_nom仍为动态运行点，第一拍切换；旧缺列保持原行为。不得以固定Daily倍率倒算。"
           }
         ],
         "stableKeys": [
@@ -3064,7 +3073,9 @@
         "gfm_locked_source_revision": "str",
         "gfm_retained_native_fields": "list<str>",
         "gfm_i_max": "list<f64>",
-        "gfm_amp_limit_gain": "f64"
+        "gfm_amp_limit_gain": "f64",
+        "dynamic_expression": "str",
+        "dynamic_panel_profile": "str"
       },
       "enums": {
         "topology": [
@@ -3556,6 +3567,22 @@
             "required": false,
             "nullable": true,
             "unit": "not_applicable"
+          },
+          {
+            "name": "dynamic_expression",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格DynamicExpressionSpec JSON String，顶层恰含domain、variables、equations、bindings、outputs；复用Generator的变量/受限标量RPN及资源上限，但逆变器仅Time域、规范三相GFL和一个有微分式的DynOut。bindings每变量恰一项，只接纳有限constant或input quantity=imag|kvdc|mod|vmag，不接纳initial；最多一个mod。每相求导前种入本相电流及旧导数，imag不覆盖该槽，mod按原属性顺序推进PI；不改写表达式系数或退回内置ODE。按设备类别和名称隔离，预测/校正及回滚保存共享变量与逐相积分历史。PV必须与OPEN_DSS_PV_GFL_EXPRESSION成对；Storage必须与OPEN_DSS_STORAGE_GFL_EXPRESSION成对，且以Discharging初始化，不支持Charging/初始Idling、效率曲线、单相、GFM、DLL。普通Snapshot不执行表达式。"
+          },
+          {
+            "name": "dynamic_panel_profile",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格JSON String：base_panel_power_w、time_s、p_multiplier、period_s、interpolation、open_dss_fixed_interval、open_dss_solution_time；仅规范PV/GFL/PQ。固定间隔非UseActual的原生Daily STEP曲线，以绝对时钟的ties-even间隔编号采样后循环；Snapshot使用真实静态电流，预测/校正更新未按交流容量剪裁的Panel功率及限流。非固定曲线、温度时序、P-TCurve/效率曲线组合拒绝。"
           }
         ],
         "stableKeys": [
@@ -5228,7 +5255,9 @@
         "gfm_locked_source_revision": "str",
         "gfm_retained_native_fields": "list<str>",
         "gfm_i_max": "list<f64>",
-        "gfm_amp_limit_gain": "f64"
+        "gfm_amp_limit_gain": "f64",
+        "dynamic_expression": "str",
+        "dynamic_snapshot_operating_point": "str"
       },
       "note": "RSDss import_dss currently returns this frame empty",
       "contract": {
@@ -5623,6 +5652,22 @@
             "required": false,
             "nullable": true,
             "unit": "not_applicable"
+          },
+          {
+            "name": "dynamic_expression",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格DynamicExpressionSpec JSON String，顶层恰含domain、variables、equations、bindings、outputs；复用Generator的变量/受限标量RPN及资源上限，但逆变器仅Time域、规范三相GFL和一个有微分式的DynOut。bindings每变量恰一项，只接纳有限constant或input quantity=imag|kvdc|mod|vmag，不接纳initial；最多一个mod。每相求导前种入本相电流及旧导数，imag不覆盖该槽，mod按原属性顺序推进PI；不改写表达式系数或退回内置ODE。按设备类别和名称隔离，预测/校正及回滚保存共享变量与逐相积分历史。PV必须与OPEN_DSS_PV_GFL_EXPRESSION成对；Storage必须与OPEN_DSS_STORAGE_GFL_EXPRESSION成对，且以Discharging初始化，不支持Charging/初始Idling、效率曲线、单相、GFM、DLL。普通Snapshot不执行表达式。"
+          },
+          {
+            "name": "dynamic_snapshot_operating_point",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格JSON String，恰含dispatch_state=idling|charging|discharging和有限逐分支p_nom、q_nom，长度与端口相等且功率符号匹配状态。只覆盖Snapshot初始化状态/功率，最终动态命令和表达式仍保留。DSS来源仅接纳可证明的状态修改前缀，要求%cutin/%cutout为零并排除主动控制/触发器/SOC边界；不证明切换状态则拒绝。"
           }
         ],
         "stableKeys": [
@@ -20528,7 +20573,9 @@
         "q_var",
         "modulation",
         "control_error",
-        "safe_mode"
+        "safe_mode",
+        "dynamic_variable_names",
+        "dynamic_variable_values"
       ],
       "contract": {
         "kind": "result",
@@ -20635,6 +20682,22 @@
             "required": true,
             "nullable": false,
             "unit": "not_applicable"
+          },
+          {
+            "name": "dynamic_variable_names",
+            "dtype": "list<str>",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "仅自定义表达式输出时追加，与值列成对出现；按声明变量顺序交错为v1,dv1,v2,dv2等，导数名称为d加变量原名；纯内置模型保持旧列集。"
+          },
+          {
+            "name": "dynamic_variable_values",
+            "dtype": "list<f64>",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "已接受快照的原变量及导数，长度与名称列相同且所有值有限；每设备/时间/sequence的相行一致；PVSystem/Storage Monitor mode3只读该快照而不重新求值。"
           }
         ],
         "stableKeys": [
@@ -20651,12 +20714,36 @@
         ],
         "columnAliases": {},
         "allowedConversions": [],
-        "rules": [],
+        "rules": [
+          {
+            "type": "paired_presence",
+            "fields": [
+              "dynamic_variable_names",
+              "dynamic_variable_values"
+            ]
+          },
+          {
+            "type": "equal_length",
+            "fields": [
+              "dynamic_variable_names",
+              "dynamic_variable_values"
+            ],
+            "whenPresent": true
+          },
+          {
+            "type": "finite",
+            "fields": [
+              "dynamic_variable_values"
+            ],
+            "whenPresent": true
+          }
+        ],
         "source": [
           "psa/src/dsa/dynamics/study_output.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "仅含表达式设备时追加成对可选变量/导数列表；内置模型保持旧列集，混合设备的内置行可为null。每设备同一time/sequence的相行一致；mode3只读取接受快照。"
     },
     "network_dynamic_v12_storage_state": {
       "result_name": "storage_state",
@@ -20681,7 +20768,9 @@
         "command_state",
         "safe_mode",
         "stored_kwh",
-        "soc_pu"
+        "soc_pu",
+        "dynamic_variable_names",
+        "dynamic_variable_values"
       ],
       "contract": {
         "kind": "result",
@@ -20809,6 +20898,22 @@
             "required": true,
             "nullable": false,
             "unit": "pu"
+          },
+          {
+            "name": "dynamic_variable_names",
+            "dtype": "list<str>",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "仅自定义表达式输出时追加，与值列成对出现；按声明变量顺序交错为v1,dv1,v2,dv2等，导数名称为d加变量原名；纯内置模型保持旧列集。"
+          },
+          {
+            "name": "dynamic_variable_values",
+            "dtype": "list<f64>",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "已接受快照的原变量及导数，长度与名称列相同且所有值有限；每设备/时间/sequence的相行一致；PVSystem/Storage Monitor mode3只读该快照而不重新求值。"
           }
         ],
         "stableKeys": [
@@ -20825,12 +20930,36 @@
         ],
         "columnAliases": {},
         "allowedConversions": [],
-        "rules": [],
+        "rules": [
+          {
+            "type": "paired_presence",
+            "fields": [
+              "dynamic_variable_names",
+              "dynamic_variable_values"
+            ]
+          },
+          {
+            "type": "equal_length",
+            "fields": [
+              "dynamic_variable_names",
+              "dynamic_variable_values"
+            ],
+            "whenPresent": true
+          },
+          {
+            "type": "finite",
+            "fields": [
+              "dynamic_variable_values"
+            ],
+            "whenPresent": true
+          }
+        ],
         "source": [
           "psa/src/dsa/dynamics/study_output.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "仅含表达式设备时追加成对可选变量/导数列表；内置模型保持旧列集，混合设备的内置行可为null。每设备同一time/sequence的相行一致；mode3只读取接受快照。"
     },
     "network_dynamic_v12_motor_state": {
       "result_name": "motor_state",
@@ -34033,6 +34162,7 @@
         "configuration",
         "p_nom",
         "q_nom",
+        "dynamic_snapshot_operating_point",
         "model",
         "v_nom",
         "alpha_z",
@@ -34109,6 +34239,14 @@
             "required": true,
             "nullable": true,
             "unit": "var"
+          },
+          {
+            "name": "dynamic_snapshot_operating_point",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格JSON String，恰含有限逐分支p_nom、q_nom，两列表长度等于端口分支数，单位W/var。仅控制Snapshot初始负荷和首帧输出；表中p_nom/q_nom仍为动态运行点，第一拍切换；旧缺列保持原行为。不得以固定Daily倍率倒算。"
           },
           {
             "name": "model",
@@ -34302,7 +34440,8 @@
           "psa/src/dsa/parse/dss_sequence_schema.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "固定序列v1保留该表位置；新增动态元数据均为可选String，旧缺列可读，非null字段不得在投影中丢失。"
     },
     "transformer": {
       "columns": [
@@ -36385,7 +36524,9 @@
         "open_dss_balanced",
         "open_dss_single_phase_delta",
         "dynamic_model",
+        "dynamic_expression",
         "dynamic_control_mode",
+        "dynamic_panel_profile",
         "kvdc_kv",
         "kp",
         "pi_tol_pct",
@@ -36880,11 +37021,27 @@
             "unit": "not_applicable"
           },
           {
+            "name": "dynamic_expression",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格DynamicExpressionSpec JSON String，顶层恰含domain、variables、equations、bindings、outputs；复用Generator的变量/受限标量RPN及资源上限，但逆变器仅Time域、规范三相GFL和一个有微分式的DynOut。bindings每变量恰一项，只接纳有限constant或input quantity=imag|kvdc|mod|vmag，不接纳initial；最多一个mod。每相求导前种入本相电流及旧导数，imag不覆盖该槽，mod按原属性顺序推进PI；不改写表达式系数或退回内置ODE。按设备类别和名称隔离，预测/校正及回滚保存共享变量与逐相积分历史。PV必须与OPEN_DSS_PV_GFL_EXPRESSION成对；Storage必须与OPEN_DSS_STORAGE_GFL_EXPRESSION成对，且以Discharging初始化，不支持Charging/初始Idling、效率曲线、单相、GFM、DLL。普通Snapshot不执行表达式。"
+          },
+          {
             "name": "dynamic_control_mode",
             "dtype": "str",
             "required": true,
             "nullable": true,
             "unit": "not_applicable"
+          },
+          {
+            "name": "dynamic_panel_profile",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格JSON String：base_panel_power_w、time_s、p_multiplier、period_s、interpolation、open_dss_fixed_interval、open_dss_solution_time；仅规范PV/GFL/PQ。固定间隔非UseActual的原生Daily STEP曲线，以绝对时钟的ties-even间隔编号采样后循环；Snapshot使用真实静态电流，预测/校正更新未按交流容量剪裁的Panel功率及限流。非固定曲线、温度时序、P-TCurve/效率曲线组合拒绝。"
           },
           {
             "name": "kvdc_kv",
@@ -36952,7 +37109,8 @@
           "psa/src/dsa/parse/dss_sequence_schema.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "固定序列v1保留该表位置；新增动态元数据均为可选String，旧缺列可读，非null字段不得在投影中丢失。"
     },
     "switch": {
       "columns": [
@@ -38542,6 +38700,8 @@
         "gfm_i_max",
         "gfm_amp_limit_gain",
         "dynamic_model",
+        "dynamic_expression",
+        "dynamic_snapshot_operating_point",
         "dynamic_control_mode",
         "kvdc_kv",
         "kp",
@@ -38958,6 +39118,22 @@
             "unit": "not_applicable"
           },
           {
+            "name": "dynamic_expression",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格DynamicExpressionSpec JSON String，顶层恰含domain、variables、equations、bindings、outputs；复用Generator的变量/受限标量RPN及资源上限，但逆变器仅Time域、规范三相GFL和一个有微分式的DynOut。bindings每变量恰一项，只接纳有限constant或input quantity=imag|kvdc|mod|vmag，不接纳initial；最多一个mod。每相求导前种入本相电流及旧导数，imag不覆盖该槽，mod按原属性顺序推进PI；不改写表达式系数或退回内置ODE。按设备类别和名称隔离，预测/校正及回滚保存共享变量与逐相积分历史。PV必须与OPEN_DSS_PV_GFL_EXPRESSION成对；Storage必须与OPEN_DSS_STORAGE_GFL_EXPRESSION成对，且以Discharging初始化，不支持Charging/初始Idling、效率曲线、单相、GFM、DLL。普通Snapshot不执行表达式。"
+          },
+          {
+            "name": "dynamic_snapshot_operating_point",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选、可为null的严格JSON String，恰含dispatch_state=idling|charging|discharging和有限逐分支p_nom、q_nom，长度与端口相等且功率符号匹配状态。只覆盖Snapshot初始化状态/功率，最终动态命令和表达式仍保留。DSS来源仅接纳可证明的状态修改前缀，要求%cutin/%cutout为零并排除主动控制/触发器/SOC边界；不证明切换状态则拒绝。"
+          },
+          {
             "name": "dynamic_control_mode",
             "dtype": "str",
             "required": true,
@@ -39016,7 +39192,8 @@
           "psa/src/dsa/parse/dss_sequence_schema.rs"
         ],
         "shape": "uniform"
-      }
+      },
+      "description": "固定序列v1保留该表位置；新增动态元数据均为可选String，旧缺列可读，非null字段不得在投影中丢失。"
     },
     "solution": {
       "columns": [
