@@ -21,6 +21,8 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 
 以下统计以 `conversion_report.csv` 的 849 条 DSS 来源记录为分母，三种 `status` 互斥；
 其中 848 条来自原发行树，1 条为上述补充来源。来源记录数不是仍待发布的 bundle 数。
+本节与机器证据的 `scan_inventory` 表示当前清单；后续带日期的发布、排除和复扫记录保留当时计数，
+不会随新发布回写为当前值。字段及扫描策略含义见[逐文件结果](#逐文件结果)。
 
 | `status` | 来源记录数 | 含义 |
 |---|---:|---|
@@ -187,6 +189,7 @@ DSS C-API `0.14.5`／FPC 在第 102、126、150、174、198、222 拍的半间�
 其完整参考单独保留，不能声明本例同时符合两种后端或混拼其结果。同一门禁下，官方默认精度有
 183 项残差失败，CAPI 默认参考有 465 项失败，均单列保留；本例验收只对应上述官方严格参考，
 不把收紧精度写成修改设备参数。培训目录的光伏优先级候选仍有既有效率／Volt-Var 兼容差异，未发布。
+半间隔差异属于曲线取样合同，不得通过放宽功率门槛或混合两套参考消除。
 
 bundle 默认输出完整研究的最终电压；补充验证通过公共接口检查全部时步、35 项结果和 40 张输入表。
 原位、改名搬移、受管及隐藏 DSS 来源后的离线运行一致，业务运行仅需 `tensoreval`，不依赖 Python 或原生引擎。
@@ -221,7 +224,7 @@ MEMS动态16项及CLI171项回归通过；
 102项目录与24项扫描器回归通过。另修复预物化单端后的整线开合，区分整线退出与两个原生端子分别Open的EPS语义。
 完整原始/精修参考、迁移重采脚本、冻结哈希、旧实现拒绝、构建及回归证据见
 [`dynamic_expression_inverter_reference_2026-12-23.tar.gz`](dynamic_expression_inverter_reference_2026-12-23.tar.gz)，
-机器记录为 `dynamic_expression_inverter_publication_20261223`。当前 **257 / 46 / 545**，默认剩余18条，
+机器记录为 `dynamic_expression_inverter_publication_20261223`。该批次结束时为 **257 / 46 / 545**，默认剩余18条，
 显式原生重试23条（unsupported21条）；573条排除及历史发布快照不变。不声明完整DynamicExp、多输出逆变器或EMT。
 
 <a id="generator-dynamic-expression-publication"></a>
@@ -2316,6 +2319,9 @@ catalog 当前为 190 `converted`、80 `unsupported`、578 `not_standalone_entry
 
 ## 改造路线和状态
 
+本节及下节的路线、状态和诊断分布保留 ExpControl 发布阶段的历史口径，不是当前待办清单。
+当前发布和扫描统计见[结果](#结果)，现行准入与拒绝边界以生产代码、可执行测试及各批次证据为准。
+
 1. **已完成：所有带 `Solve` 的入口交给 PSA execution plan。** 单次 Snapshot、Snapshot 初始化后
    继续 Daily/Duty 均由同一有序执行合同处理；`StaticPowerFlow` 只用于显式指定的纯模型 Snapshot。
 2. **首轮已完成：求解设置由 PSA 统一解释。** `EarthModel`、`Algorithm`、
@@ -2384,17 +2390,32 @@ OpenDSS 的 V/I/P/Q/loss/control 数值比较、被省略副作用的 manifest �
 
 ## 逐文件结果
 
-[`conversion_report.csv`](conversion_report.csv) 包含官方树中 848 个 `.dss` 文件的分类结果；
-ExpControl 提升后的当前状态为 208 个 `converted`、64 个 `unsupported` 和
-576 个 `not_standalone_entry`：
+[`conversion_report.csv`](conversion_report.csv) 包含原发行树 848 条与补充官方 Test 来源 1 条，
+三类状态的当前计数见[结果](#结果)。带扫描标记的现行报告为九列；历史七列发布快照继续保留：
 
-- `source_path`：相对于官方 `Version8/Distrib` 的路径；
+- `source_path`：相对于该来源修订根的规范 POSIX 路径；原发行树相对于 `Version8/Distrib`，
+  补充官方 Test 来源相对于对应 SVN `trunk`。两种来源不能共用同一上游提交身份；
 - `status`：独立入口使用 `converted` 或 `unsupported`，模型片段和公共依赖使用
-  `not_standalone_entry`；当前没有超时记录；
+  `not_standalone_entry`；扫描失败、排除标记和参考后端状态不改写此分类；
 - `primary_diagnostic`：阻止转换的首个稳定诊断码；
 - `all_diagnostic_codes` 和 `diagnostic_count`：该文件返回的诊断集合及数量；
-- `source_root`：检查使用的依赖根，`.` 表示整个 `Version8/Distrib`；
-- `reason`：包含源位置或对象名的首个具体原因。
+- `source_root`：报告登记的依赖范围；`.` 对原发行树表示整个 `Version8/Distrib`。
+  补充来源结合其修订说明与冻结转换命令解释，不能直接拼接到原发行树；
+- `reason`：具体失败、排除或发布依据；
+- `native_status`：仅 `skip_native_reference` 填 `nonconvergent` 或 `crash`，其他策略留空；
+- `scan_policy`：独立候选扫描的排除依据，见下表。已发布来源不能携带排除标记。
+
+| `scan_policy` | 排除依据 | `--retry-native-failures` 是否恢复扫描 |
+|---|---|---|
+| 空 | 无额外排除标记；是否参与由 `status` 和 `scope` 决定 | 按所选 `scope` 正常参与 |
+| `skip_native_reference` | 固定参考后端不收敛或崩溃 | 是；保留标记和失败记录 |
+| `skip_non_case` | 不是独立案例，如定义、模板或会话片段 | 否 |
+| `skip_native_runtime` | 不属于当前原生运行合同，如外部 DLL ABI 或并行性能演示 | 否 |
+| `skip_missing_inputs` | 缺少匹配的官方曲线、波形或父入口输入 | 否 |
+| `skip_project_scope` | 按明确的项目范围决定暂缓或不接入 | 否 |
+
+非原生失败项须在支持范围、来源或必要输入发生变化后人工核实解除，不能靠更换求解器或原生重试自动恢复。
+这些标记只筛选独立扫描，不屏蔽主案例导入依赖；扫描器从目录读取通用策略，不按案例名分派。
 
 报告保留每个文件的首要失败原因；同一文件的全部诊断码保存在
 `all_diagnostic_codes`。需要修复某个入口时，应对该文件重新运行命令以取得完整诊断：
