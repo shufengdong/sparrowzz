@@ -1,0 +1,7 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=execution_plan
+// dss2rss.source-entry=dss/Test/PVSystemTest-Duty.dss
+// dss2rss.source-tree-sha256=d8bee9aac0e29db5ffcf734f06c8648e60d7923df4a5e1e9a18fabfeafe2666f
+// dss2rss.psa-contract-version=0.1.0
+voltage = ds_dss_execution_plan("dss/Test/PVSystemTest-Duty.dss", para);

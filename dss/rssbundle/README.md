@@ -14,25 +14,27 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 - 扫描根：`Version8/Distrib`。
 - 单文件检查超时：30 秒；本次没有超时。
 - 对依赖越过案例目录的入口，使用整个 `Version8/Distrib` 作为 `--source-root` 重试。
+- 补充来源：官方 SVN `r4174` 的 `trunk/Test/PVSystemTest-Duty.dss`，已直接核对固定修订的原文字节。
+  这是原扫描根之外新增的一个来源，不表示重新扫描全部 `trunk/Test` 或培训目录。
 
 ## 结果
 
-以下统计以 `conversion_report.csv` 的 848 条 DSS 来源记录为分母，三种 `status` 互斥；
-848 是来源记录数，不是可独立运行或仍待发布的 bundle 数。
+以下统计以 `conversion_report.csv` 的 849 条 DSS 来源记录为分母，三种 `status` 互斥；
+其中 848 条来自原发行树，1 条为上述补充来源。来源记录数不是仍待发布的 bundle 数。
 
 | `status` | 来源记录数 | 含义 |
 |---|---:|---|
-| `converted` | 257 | 已按各自参考口径验收并发布；最新加入原样 PVSystem/Storage DynamicExp 动态研究 |
+| `converted` | 258 | 已按各自参考口径验收并发布；最新加入官方光伏完整 Duty 研究 |
 | `unsupported` | 46 | 报告中仍未通过验收的入口，可能存在解析、编排、依赖、原生参考或设备能力阻塞 |
 | `not_standalone_entry` | 545 | 无研究命令的模型、公共定义、模板或会话片段；其中完整模型可继续评估显式研究请求，不能把全部条目当作可发布案例 |
-| 合计 | 848 | 与转换报告的来源条目集合一致；本次扫描无超时 |
+| 合计 | 849 | 与转换报告的来源条目集合一致；原发行树 848 条加补充来源 1 条 |
 
 状态表示报告中的处理结果和入口分类，不保证每条 `unsupported` 都已自含完整的 Circuit、Solve 或依赖。
 
 原生参考已确认不可用的来源在 `conversion_report.csv` 标注为
 `native_status=nonconvergent/crash`、`scan_policy=skip_native_reference`，原有 `status` 保持不变。
 目前固定 DSS C-API 0.14.5 后端下排除以下 5 条。叠加下述独立案例范围标记后，默认剩余
-扫描范围为 **18 / 591**，其中 `unsupported` 为 **18 / 46**。缺必要输入单独按下文标记，
+扫描范围为 **10 / 591**，其中 `unsupported` 为 **10 / 46**。缺必要输入单独按下文标记，
 不与原生不收敛混淆；其他 OpenDSS 版本的能力也不由这份记录推断。
 
 | 来源 | 原生参考状态 |
@@ -61,7 +63,7 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 上述首批前八类共 **535 条**使用 `scan_policy=skip_non_case`，后两类共 **4 条**使用
 `scan_policy=skip_native_runtime`，两者的 `native_status` 留空，不误标为原生求解失败。
 这些标记只影响独立案例选择，不删除文件、不屏蔽主案例的依赖，也不排除其他四线制网络。
-VSConverter、GIC 和年度储能控制等未发布来源继续保留候选资格；WindGen 按[暂缓支持决定](#windgen-deferred)处理，当前不作为模型或 bundle 接入目标。HWDyn、有界 Generator 及三相 PVSystem/Storage DynamicExp 已按下述合同发布。
+GIC、VSConverter、UPFC 按[项目支持范围决定](#project-scope-exclusions)排除；WindGen 沿用[暂缓支持决定](#windgen-deferred)，同样不参与当前自动扫描。年度储能控制等其他未发布来源仍按各自合同评估。HWDyn、有界 Generator 及三相 PVSystem/Storage DynamicExp 已按下述合同发布。
 
 2026-12-22 继续逐项核验后，新增 **29 条**不参与独立扫描的来源：
 
@@ -77,23 +79,60 @@ VSConverter、GIC 和年度储能控制等未发布来源继续保留候选资�
 缺必要输入不等同于后端不收敛，也不等同于缺设备模型；不合成曲线、不删除声明凑成可运行输入。
 这 29 条不会因原生重试选项或求解器改进自动恢复；取得匹配的官方输入或完整父入口后，
 须人工核实原样执行和数值门禁再解除标记。所有原始文件、主案例依赖、旧诊断及 `status` 保留。
-当前四类排除计数为：`skip_non_case=560`、`skip_missing_inputs=4`、
-`skip_native_runtime=4`、`skip_native_reference=5`。
+当前五类排除计数为：`skip_non_case=560`、`skip_missing_inputs=4`、
+`skip_native_runtime=4`、`skip_native_reference=5`、`skip_project_scope=8`。
 2026-12-22 发布前，统一扫描入口已实际复扫当时剩余 20 条，29 条新增标记均在启动进程前排除；
 24 项扫描器回归和 102 项目录回归通过，255 个既有 bundle 的投影目录校验无缺口。
 
 后续在 eig-rs 根目录统一使用 `psa/ci/scan_rssbundle_candidates.py --scope remaining`，
 或调用其 `load_scan_entries(..., scope="remaining")`，自动在启动进程前跳过这些来源并在回执中
-保留 `excluded_entries`、跳过总数和按策略分类的计数。目前共排除 **573 条**，默认扫描剩余 **18 条**，
+保留 `excluded_entries`、跳过总数和按策略分类的计数。目前共排除 **581 条**，默认扫描剩余 **10 条**，
 均为 `unsupported`；来源分类和已发布数量不因排除标记改变。
 只有人工显式指定 `--retry-native-failures` 才重试此前 5 条原生失败来源；该选项不会恢复另外
-568 条范围／输入排除项，此时扫描范围为 **23 条**（其中 `unsupported` 为 21 条），标记不会自动清除。
+576 条范围／输入排除项，此时扫描范围为 **15 条**（其中 `unsupported` 为 13 条），标记不会自动清除。
 逐项原因、源文件哈希和证据见[机器证据](remaining_ordered_parity_2026-12-09.json)的
 `native_reference_scan_exclusions`、`publication_scope_scan_exclusions` 和
-`incomplete_source_scan_exclusions_20261222`；历史扫描记录保留原来的范围，
+`incomplete_source_scan_exclusions_20261222`、`project_scope_scan_exclusions_20261223`和`ncim_support_deferred_20261223`；历史扫描记录保留原来的范围，
 不作为后续扫描输入策略。
 
 当前扫描计数见同一机器证据的 `scan_inventory`；排除标记部分保留创建时的历史计数，后续发布不改写这些快照。
+
+<a id="project-scope-exclusions"></a>
+
+### 项目支持范围排除（2026-12-23）
+
+按用户决定，**GIC、VSConverter、UPFC 及对应研究不作为本项目接入目标**，停止相关模型探索、
+实现和 bundle 发布；WindGen 沿用既有暂缓决定。以下 7 个未发布来源统一标记
+`scan_policy=skip_project_scope`，默认扫描和 `--retry-native-failures` 均跳过。
+
+| 类别 | 入口 | 决定依据 |
+|---|---|---|
+| GIC | `Examples/GICExample/GIC_Example.dss` | 地磁感应准直流研究与当前配电网、微网及能源管理主线关联较弱，按产品范围不接入；原样来源已有可重复原生解 |
+| VSConverter | `Examples/VSConverter/{vsc0test,vsc1test,vsctest}.dss` | 按用户决定不接入该换流器模型及相关研究 |
+| UPFC | `Examples/UPFC_Test/UPFC_test_3.dss` | 按用户决定不接入 UPFC/UPFCControl 及相关研究 |
+| WindGen | `Examples/WindGenerator/{WindGen_QSTS,WindGen_GFL_Dynamics}/Run_IEEE123Bus_GFLDaily.DSS` | 沿用暂缓决定；仍未建立合格独立原生参考 |
+
+这些是明确的支持范围决定，`status=unsupported`、原有诊断及原始文件保留，`native_status` 留空。
+不把完整案例标为非独立片段，也不借范围决定推断原生是否收敛。扫描器读取通用策略标记，
+不根据元件名或目录名写死跳过逻辑；标记不影响主案例读取其依赖文件。
+已发布的 `Examples/VSConverter/SG2012.rssbundle` 是不含该换流器的基础网络，继续保留。
+恢复相应接入须用户明确调整支持范围并人工解除标记；WindGen 还须满足下述原生参考前提。
+该范围决定只调整扫描标记，作出决定时的来源分类计数为 **257 / 46 / 545**；后续发布见当前统计。
+
+<a id="ncim-deferred"></a>
+
+### NCIM 算法与案例暂缓（2026-12-23）
+
+按用户决定，暂不接入 NCIM 算法及 `Examples/NCIM/Xmission_System_Kundur2Area/Master.dss`。
+该入口保留 `unsupported` 和原始诊断，新增 `skip_project_scope`，默认扫描及原生失败重试均跳过。
+与上文七项合计，当前项目范围排除为 8 条；恢复须用户明确调整支持范围并人工解除标记。
+
+本轮已取得较新官方 Linux EPRI C++ `10.1.0.1` 引擎的原样完整参考：实际读回 NCIM，
+33 节点、20 元件、8 次迭代收敛，两次独立进程结果一致，全部端口 KCL 最大残差约
+`3.45e-11 A`。这仅说明原生参考现已可用；PSA 没有通过该入口的数值验收。
+现有 PSA Newton 已采用矩形坐标电流方程，独立 NCIM 合同还需处理停止判据、迭代、电源边界
+和 PV 约束。本次不为新增一个包继续扩展算法体系，未完成的内核、参数、导入及 CLI 草稿均已撤回，
+未提交、未发布；保留原生证据供以后评估。机器摘要见 `ncim_support_deferred_20261223`。
 
 <a id="windgen-deferred"></a>
 
@@ -125,10 +164,39 @@ Monitor或重复运行证据；不拿源码分析、替换成PV/Generator或只�
 
 恢复评估前，须固定真正包含目标WindGen参数与方程的引擎版本，完成构建及依赖核验，
 原样跑通上述完整研究、确认各步收敛和有限输出、全部Monitor通道及重复性，再冻结参考后设计PSA模型。
-本轮只更新暂缓说明，不新增扫描策略或把缺少参考误标成原生不收敛/崩溃。
+最初的暂缓说明没有改变扫描策略；后续[项目支持范围决定](#project-scope-exclusions)将这两个入口
+标为 `skip_project_scope`，不把缺少参考误标成原生不收敛/崩溃。
 两个WindRamp仍因缺官方`Windoutput.txt`保留原有`skip_missing_inputs`，与此决定分开记录。
-已发布计数仍为 **257 / 46 / 545**；扫描范围和573条排除标记不变。
-机器摘要见`remaining_ordered_parity_2026-12-09.json`的`windgen_support_deferred_20261223`。
+作出暂缓决定时的分类计数为 **257 / 46 / 545**；当前计数见上文，最初决定保留为历史快照。
+
+<a id="pv-duty-publication"></a>
+### 官方光伏 Duty 补充案例（2026-12-23）
+
+新增 [PVSystemTest-Duty](Test/PVSystemTest-Duty.rssbundle)，原样保留两次 Snapshot 与
+288 个 5 秒 Duty 时步、日照／温度／效率曲线和两个 Monitor，不增加设备模型或求解算法。
+来源为[官方 SVN r4174 原文](https://svn.code.sf.net/p/electricdss/code/!svn/bc/4174/trunk/Test/PVSystemTest-Duty.dss)，
+SHA-256 为 `462e1e2004ecdf04fd310c1663ca9dfbdda9f7d761561efd17e591da782f8cde`。
+
+本例以官方 Linux EPRI C++ `10.1.0.1` 为独立参考，默认精度与严格精度分别完整运行，
+每份原样整段研究与逐步驱动的全部 Monitor／末态 7,663 个数值完全一致，290 次求解全部收敛。
+数值门禁使用双方 `tol=1e-12`、精确线路模型，参考保持原有 15 次迭代预算；原始源文件不改。
+18,238 项节点复电压、端子复电流、P/Q、线路／网络损耗和 Monitor 检查按固定 `1e-3` 全部通过，
+最大归一化误差约 `1.04e-7`，没有近零量豁免，并验证数值及身份损坏均被拒绝。
+
+DSS C-API `0.14.5`／FPC 在第 102、126、150、174、198、222 拍的半间隔取样与官方 C++ 不同；
+其完整参考单独保留，不能声明本例同时符合两种后端或混拼其结果。同一门禁下，官方默认精度有
+183 项残差失败，CAPI 默认参考有 465 项失败，均单列保留；本例验收只对应上述官方严格参考，
+不把收紧精度写成修改设备参数。培训目录的光伏优先级候选仍有既有效率／Volt-Var 兼容差异，未发布。
+
+bundle 默认输出完整研究的最终电压；补充验证通过公共接口检查全部时步、35 项结果和 40 张输入表。
+原位、改名搬移、受管及隐藏 DSS 来源后的离线运行一致，业务运行仅需 `tensoreval`，不依赖 Python 或原生引擎。
+同一冻结 CLI 在 `PATH=/nonexistent` 下实跑全部 258 个已发布包，258 通过、0 失败；
+既有包未修改，新增来源后的目录、历史发布审计及扫描策略回归也通过。
+原生参考、生成器、门禁、完整结果及运行证据集中在
+[`pv_duty_reference_2026-12-23.tar.gz`](pv_duty_reference_2026-12-23.tar.gz)，机器记录为
+`pv_duty_publication_20261223`。本例发布只追加一行，之前的范围标记另记，既有 257 个包保持原字节；当前共 **258 / 46 / 545**，
+排除 581 条，默认候选 10 条，显式原生重试 15 条（其中 `unsupported` 13 条）。
+机器摘要见`remaining_ordered_parity_2026-12-09.json`的`windgen_support_deferred_20261223`及`project_scope_scan_exclusions_20261223`。
 
 <a id="inverter-dynamic-expression-publication"></a>
 
@@ -279,15 +347,15 @@ Normal、Newton 与辐射状采用同一本构；40 表投影、序列兼容、�
 PST 发布后以本次最终 CLI 重扫全部 54 条，继续跳过 544 条既有排除项：5 条转换成功均为已有会话片段，
 没有依赖闭合且可继续发布的完整入口，也没有超时。复扫记录见 `pst_snapshot_publication_20261221.post_publication_frontier`。
 以下保留核实并排除29条非独立／缺输入来源后、两批DynamicExp发布前的20条历史分类；
-当前扫描范围以`scan_inventory`为准，WindGen另按上文暂缓，不将历史数量当作当前实施清单。
+当前扫描范围以`scan_inventory`为准，GIC、VSConverter、UPFC和WindGen另按上文排除，不将历史数量当作当前实施清单。
 HWDyn发布时的49条、此前DG保护的50条、RMS的51条、稳态53条及PST54条复扫也保留为历史证据。
 
 | 剩余候选的主要阻塞 | 数量 | 处理边界 |
 |---|---:|---|
 | Actor／A-Diakoptics 编排 | 9 | 不以基础网络的单次 Snapshot 替代原始并行研究 |
-| 新设备模型 | 7 | GICLine/GICTransformer、VSConverter、WindGen、UPFC/UPFCControl |
+| 新设备模型（现已排除） | 7 | GICLine/GICTransformer、VSConverter、WindGen、UPFC/UPFCControl；当前不作为接入目标 |
 | 自定义动态方程执行 | 2 | 稳态元数据保留不等于动态解释、积分和量测支持 |
-| NCIM 原生后端合同 | 1 | 固定后端读回 Normal，并拒绝 `export deltaF`，没有原样 NCIM 参考 |
+| NCIM（现已暂缓） | 1 | 旧固定后端不支持；新官方Linux引擎已有原样参考，按用户决定暂不扩展算法合同 |
 | SeasonTarget 年度控制与参考 | 1 | 共同队列和原生旧电流缓存问题，保留原有未发布证据 |
 
 HWDyn 发布并整理通用实现与现有文档后，同一最终 CLI 当时实际复扫 49 条，跳过

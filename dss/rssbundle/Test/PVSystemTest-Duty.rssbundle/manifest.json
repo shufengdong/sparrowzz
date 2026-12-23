@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "execution_plan",
+    "compatibility": "opendss-native",
+    "solver": "normal",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Test/PVSystemTest-Duty.dss",
+    "root": "dss",
+    "tree_sha256": "d8bee9aac0e29db5ffcf734f06c8648e60d7923df4a5e1e9a18fabfeafe2666f"
+  },
+  "projection": {
+    "source_function": "ds_dss_execution_plan",
+    "profile": "dss_execution",
+    "projector": "project_dss_execution_plan",
+    "target_function": "ds_execution_plan",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/Test/PVSystemTest-Duty.dss",
+      "role": "dss-entry",
+      "sha256": "462e1e2004ecdf04fd310c1663ca9dfbdda9f7d761561efd17e591da782f8cde"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "9310288200fa610bf91dd259ed1a68a02d9d0457f0bf968c0649b33d18a83de9"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "3f363e6b1732ac2897d7821183cdd923cedbf71a3d073550ca08b626d9169b67"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.parquet",
+      "format": "parquet",
+      "sha256": "c3f4ccbd7d0c7061b263f9d351174bee3c474577e945960a002946b12e8fd0ea",
+      "schema_sha256": "7a921ce7990a8abe19f21995bb79d56a77c83cfd296091b6a706eefa37c4cfd0"
+    }
+  ]
+}
