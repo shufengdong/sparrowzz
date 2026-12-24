@@ -7854,7 +7854,7 @@
       ],
       "dependencies": [
         {
-          "path": "psa/tests/bmopf/4bus_dy.json",
+          "path": "sparrowzz/dss/bmopf/4bus_dy.json",
           "exists": true
         }
       ],
@@ -7888,7 +7888,7 @@
       ],
       "dependencies": [
         {
-          "path": "psa/tests/bmopf/ieee13.json",
+          "path": "sparrowzz/dss/bmopf/ieee13.json",
           "exists": true
         }
       ],
@@ -7922,7 +7922,7 @@
       ],
       "dependencies": [
         {
-          "path": "psa/tests/bmopf/ieee34.json",
+          "path": "sparrowzz/dss/bmopf/ieee34.json",
           "exists": true
         }
       ],

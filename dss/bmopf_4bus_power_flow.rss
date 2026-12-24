@@ -1,6 +1,6 @@
 // 4Bus-DY-Bal BMOPF JSON 辐射状配电网潮流示例。
 // import_bmopf 按固定顺序返回网络对象表和默认计算参数。
-[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, para] = import_bmopf("psa/tests/bmopf/4bus_dy.json");
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, para] = import_bmopf("sparrowzz/dss/bmopf/4bus_dy.json");
 
 // 使用精确线路模型，并返回按母线和相展开的电压结果。
 pf_para = with_columns(

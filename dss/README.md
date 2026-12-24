@@ -161,9 +161,9 @@ V13 追加受支持的 DER Monitor，V14 追加有界 Snapshot/GFM 交接，具�
 | `ieee13_power_flow.rss` | `models/ieee13_static/IEEE13Nodeckt.dss` |
 | `ieee34_power_flow.rss` | `models/ieee34_static/ieee34Mod1.dss` |
 | `ieee123_power_flow.rss` | `models/ieee123_static/IEEE123Master.dss` |
-| `bmopf_4bus_power_flow.rss` | `psa/tests/bmopf/4bus_dy.json` |
-| `bmopf_ieee13_power_flow.rss` | `psa/tests/bmopf/ieee13.json` |
-| `bmopf_ieee34_power_flow.rss` | `psa/tests/bmopf/ieee34.json` |
+| `bmopf_4bus_power_flow.rss` | `sparrowzz/dss/bmopf/4bus_dy.json` |
+| `bmopf_ieee13_power_flow.rss` | `sparrowzz/dss/bmopf/ieee13.json` |
+| `bmopf_ieee34_power_flow.rss` | `sparrowzz/dss/bmopf/ieee34.json` |
 
 ```bash
 tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
