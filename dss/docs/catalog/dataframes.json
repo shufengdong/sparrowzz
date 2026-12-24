@@ -3935,7 +3935,8 @@
         "monitored_terminal": "u32",
         "monitored_phase": "str",
         "monitored_phase_count": "u32",
-        "monitored_phase_to": "str"
+        "monitored_phase_to": "str",
+        "monitored_element": "str"
       },
       "contract": {
         "kind": "model",
@@ -4175,6 +4176,14 @@
             "required": false,
             "nullable": true,
             "unit": "not_applicable"
+          },
+          {
+            "name": "monitored_element",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "完整元件类及名称；CURRENT/KVAR/POWERFACTOR按此身份和端子量测，并联元件不按母线对混合。省略时仅接纳无歧义的旧母线对。"
           }
         ],
         "stableKeys": [
@@ -13922,7 +13931,8 @@
         "voltage_tolerance": "f64",
         "relaxation": "f64",
         "max_same_time_action_rounds": "u64",
-        "initial_snapshot_solve": "bool"
+        "initial_snapshot_solve": "bool",
+        "execution_contract": "str"
       },
       "enums": {
         "mechanical_load": [
@@ -13931,6 +13941,10 @@
           "speed_dependent_torque",
           "torque",
           "power_law"
+        ],
+        "execution_contract": [
+          "exact_boundaries",
+          "opendss_sampled_predictor_corrector"
         ]
       },
       "contract": {
@@ -14462,6 +14476,40 @@
                 "state": "always"
               }
             }
+          },
+          {
+            "name": "execution_contract",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "card": {
+              "default": {
+                "state": "value",
+                "value": "exact_boundaries"
+              },
+              "unit": {
+                "state": "not_applicable"
+              },
+              "range": {
+                "state": "not_applicable"
+              },
+              "enum": {
+                "state": "values",
+                "values": [
+                  "exact_boundaries",
+                  "opendss_sampled_predictor_corrector"
+                ],
+                "caseInsensitive": true
+              },
+              "visibleWhen": {
+                "state": "always"
+              },
+              "enabledWhen": {
+                "state": "always"
+              }
+            },
+            "description": "网络动态研究的事件与保护时钟合同。通用表入口缺省精确事件边界；DSS Dynamic来源显式下放原生采样预测/校正合同。选择不依赖VCCS数量，原生合同不接纳显式FaultOn/FaultOff。"
           }
         ],
         "stableKeys": [],
@@ -37545,6 +37593,7 @@
         "v_max",
         "v_bus",
         "monitored_bus",
+        "monitored_element",
         "monitored_bus_from",
         "monitored_bus_to",
         "monitored_terminal",
@@ -37746,6 +37795,13 @@
           },
           {
             "name": "monitored_bus",
+            "dtype": "str",
+            "required": true,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "monitored_element",
             "dtype": "str",
             "required": true,
             "nullable": true,
