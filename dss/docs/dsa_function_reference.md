@@ -273,6 +273,14 @@ execution_trace
 
 逐时步结果自动追加 `time`、`load_multiplier` 和 `generation_multiplier` 三列。
 
+`transformer_winding_flow` 的旧 `v_re/v_im/i_re/i_im` 保留各路径的兼容坐标，
+明确的物理线圈电压和电流由 `coil_v_re/coil_v_im/coil_i_re/coil_i_im` 给出，单位 V/A。
+四个新列均为可空 Float64，目前 AutoTrans 返回 null；不能以旧列填补未知线圈量。
+端子监测与损耗读取实际端口量，Monitor mode 8/10 优先取线圈量并保留既有兼容回退。
+完整坐标合同见 [PSA 绕组观测说明](../../../psa/docs/PSA_IMPORT_AND_RELEASE.md#transformer-observation-contract)，
+机器 schema 见 [`dataframes.json`](catalog/dataframes.json) 的 `result_frames.transformer_winding_flow`；
+QSTS 与 execution 结果通过继承添加元数据，不另行定义线圈列。
+
 潮流表、`summary` 以及七张 typed state 表都是逐时步结果。typed state 表直接对应 PSA
 当前的 `TimeSeriesStepResult`：
 
