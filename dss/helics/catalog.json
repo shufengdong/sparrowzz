@@ -2,7 +2,7 @@
   "cases": [
     {
       "case_id": "ieee34_one_microgrid",
-      "manifest_sha256": "6f942ce9d6f0f0b8fa9b965faf1e604403b188423a1ca610ed4e711981e761df",
+      "manifest_sha256": "747faa065099076363f2ecd782eea606b16e1a02cbdfc06ab545ec9be7953317",
       "platforms": [
         "linux-x86_64"
       ],
@@ -16,7 +16,7 @@
     },
     {
       "case_id": "ieee34_three_microgrids",
-      "manifest_sha256": "c8c3e79fa8eacc4496fafe1665a1113cf80b8f9717ffbf45d6730a36df219cf5",
+      "manifest_sha256": "18e929ef7c3789bcb8d18c2badeeca47f155523c9960eb9572f47f81cf2025f3",
       "platforms": [
         "linux-x86_64"
       ],

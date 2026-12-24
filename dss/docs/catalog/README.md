@@ -35,7 +35,7 @@ QSTS 在上述构建中可用；一微网案例仅投影 `mg1`，曲线须覆盖
 所有文件、哈希与索引须一并更新，保留其他引擎目录；校验命令为：
 
 ```bash
-psa-helics-api-docs --layout helics --out sparrowzz/dss/docs --verify
+tensoreval-helics api-docs --layout helics --out sparrowzz/dss/docs --verify
 ```
 
 文档按需读取的入口和实际应用流程见 [HELICS 文档](../helics.md)。

@@ -3,11 +3,11 @@
   "engine_contract": "psa-helics-parquet-v1",
   "files": [
     {
-      "byte_size": 539,
+      "byte_size": 533,
       "path": "README.md",
       "purpose": "data",
       "schema": null,
-      "sha256": "e9784e3c164cc1d598c7329234dea7f634c7bcf1d62d80ada55064e48853db2c"
+      "sha256": "ceac2b22f84f98f740f92fa26825db5f41a8e34ec65137a73110f1eb9ae1652c"
     },
     {
       "byte_size": 153875,

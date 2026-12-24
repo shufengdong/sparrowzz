@@ -143,9 +143,9 @@ def helics_entries():
             elif not target.is_file() or digest(target) != item['sha256']:
                 errors.append('资产缺失或哈希不符：' + item['path'])
         rows.append({'path': relative(directory), 'kind': '真实 HELICS 协同集成实验',
-                     'cli': 'psa-helics-federate cosim run --case ' + case['case_id'] + ' --result-dir /tmp/NEW_RESULT_DIR',
+                     'cli': 'tensoreval-helics cosim run --case ' + case['case_id'] + ' --result-dir /tmp/NEW_RESULT_DIR',
                      'tensoreval_monolithic_equivalent': False,
-                     'runtime_dependencies': ['psa-helics-federate', 'HELICS 3.7.1 与发行依赖', '本机 broker 与独立 federate 角色进程', 'Parquet 案例资产'],
+                     'runtime_dependencies': ['tensoreval-helics', 'HELICS 3.7.1 与发行依赖', '本机 broker 与独立 federate 角色进程', 'Parquet 案例资产'],
                      'evidence_level': '本轮资产/catalog哈希闭包；既有发布validate/run/replay记录，本轮未重新运行联邦',
                      'semantic_boundary': '单体 Exact Newton 只作电气 baseline，不能替代联邦时间/迭代、消息重放、角色失联和回收验收',
                      'evidence': ['sparrowzz/dss/helics/README.md', 'psa-helics/src/case/runner.rs', 'psa-helics/src/qsts/runner.rs'],

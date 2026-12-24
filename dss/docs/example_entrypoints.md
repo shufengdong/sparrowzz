@@ -6,7 +6,7 @@
 python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 ```
 
-工具不构建、不执行仿真。245 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。54 个未支持入口和 549 个模型或片段仅分类，不自动运行或修复。
+工具不构建、不执行仿真。261 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。46 个未支持入口和 545 个模型或片段仅分类，不自动运行或修复。
 
 ## 如何判断“独立运行”
 
@@ -18,11 +18,11 @@ python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 
 | 分类 | 数量 | 证据 |
 |---|---:|---|
-| 已发布 bundle | 245 | [既有转换报告](../rssbundle/conversion_report.csv) |
-| 未支持入口 | 54 | [既有转换报告](../rssbundle/conversion_report.csv) |
-| 模型或片段 | 549 | [既有转换报告](../rssbundle/conversion_report.csv) |
+| 已发布 bundle | 261 | [既有转换报告](../rssbundle/conversion_report.csv) |
+| 未支持入口 | 46 | [既有转换报告](../rssbundle/conversion_report.csv) |
+| 模型或片段 | 545 | [既有转换报告](../rssbundle/conversion_report.csv) |
 
-JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（299），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle/README.md](../rssbundle/README.md)。
+JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（307），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle/README.md](../rssbundle/README.md)。
 
 既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。
 
@@ -71,8 +71,8 @@ JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和�
 
 | 案例 | 原目标入口 | 单体替代 |
 |---|---|---|
-| [ieee34_one_microgrid](../helics/README.md) | `psa-helics-federate cosim run --case ieee34_one_microgrid --result-dir /tmp/NEW_RESULT_DIR` | 不等价；保留 broker/federates |
-| [ieee34_three_microgrids](../helics/README.md) | `psa-helics-federate cosim run --case ieee34_three_microgrids --result-dir /tmp/NEW_RESULT_DIR` | 不等价；保留 broker/federates |
+| [ieee34_one_microgrid](../helics/README.md) | `tensoreval-helics cosim run --case ieee34_one_microgrid --result-dir /tmp/NEW_RESULT_DIR` | 不等价；保留 broker/federates |
+| [ieee34_three_microgrids](../helics/README.md) | `tensoreval-helics cosim run --case ieee34_three_microgrids --result-dir /tmp/NEW_RESULT_DIR` | 不等价；保留 broker/federates |
 
 本轮检查案例文件闭包及 catalog 哈希；既有发布 validate/run/replay 是前次协议证据。本轮未重新启动联邦。
 

@@ -179,13 +179,13 @@ PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/docs/catalog/validate_catalog.py
 PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/docs/catalog/test_validate_catalog.py
 PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/tools/test_audit_example_entrypoints.py
 PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
-psa-helics-api-docs --layout helics --out sparrowzz/dss/docs --verify
+tensoreval-helics api-docs --layout helics --out sparrowzz/dss/docs --verify
 ```
 
 `example_entrypoints.json/md` 必须用 `audit_example_entrypoints.py --write` 一起生成，保留
 `execution_evidence` 原身份；`--write` 不执行报告中的命令，不能刷新历史运行结论。
 HELICS 的 13 个受控文件由同版本、启用 `native-helics,qsts-mumps` 的
-`psa-helics-api-docs --layout helics --out sparrowzz/dss/docs` 生成，再执行 `--verify`。
+`tensoreval-helics api-docs --layout helics --out sparrowzz/dss/docs` 生成，再执行 `--verify`。
 修改生成内容须同步 `psa-helics/src/app_contract/docs.rs` 模板或对应注册表，不能单改
 Markdown 或手算清单哈希。所有检查通过后，还需按功能变更选择相应 Rust/CLI 和独立数值测试；
 文档校验本身不重新执行全部 bundle 或启动 HELICS 联邦。

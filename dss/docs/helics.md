@@ -27,6 +27,6 @@ HELICS 布局共生成 7 份 Markdown；修改说明时同步本仓库 `psa-heli
 更新文档时先生成暂存副本，再校验并同步以下清单登记的文件；保留同目录其他引擎的文档。
 
 ```bash
-psa-helics-api-docs --layout helics --out STAGING_DOCS
-psa-helics-api-docs --layout helics --out STAGING_DOCS --verify
+tensoreval-helics api-docs --layout helics --out STAGING_DOCS
+tensoreval-helics api-docs --layout helics --out STAGING_DOCS --verify
 ```

@@ -8,7 +8,7 @@
 输出引擎、案例 schema、角色与能力。
 
 ```bash
-psa-helics-federate capabilities --json
+tensoreval-helics capabilities --json
 ```
 
 [//]: # (cosim-validate)
@@ -19,7 +19,7 @@ psa-helics-federate capabilities --json
 校验案例文件闭包、能力、角色与 QSTS 时间合同，不启动联邦。
 
 ```bash
-psa-helics-federate cosim validate --case CASE_DIR [--input NAME=FILE ...]
+tensoreval-helics cosim validate --case CASE_DIR [--input NAME=FILE ...]
 ```
 
 `--input` 可重复；QSTS 同时校验覆盖文件及跨表关系，未覆盖的输入沿用冻结案例，不必逐一传入标为必需的表。RMS 案例当前只接受空输入集，非空 `--input` 会返回 `case_input_invalid`（应用 DataFrame 输入合同尚未实现）。
@@ -32,7 +32,7 @@ psa-helics-federate cosim validate --case CASE_DIR [--input NAME=FILE ...]
 把案例投影为每网络可编辑的命名 DataFrame。
 
 ```bash
-psa-helics-federate cosim project --case CASE_DIR \
+tensoreval-helics cosim project --case CASE_DIR \
   --result-dir DATA_DIR --report-dir REPORT_DIR --output-format parquet
 ```
 
@@ -46,7 +46,7 @@ psa-helics-federate cosim project --case CASE_DIR \
 启动内置角色运行案例并发布结果。
 
 ```bash
-psa-helics-federate cosim run --case CASE_DIR [--input NAME=FILE ...] \
+tensoreval-helics cosim run --case CASE_DIR [--input NAME=FILE ...] \
   --result-dir DATA_DIR --report-dir REPORT_DIR --output-format parquet \
   [--startup-timeout-s 60] [--run-timeout-s 600]
 ```
@@ -63,10 +63,10 @@ psa-helics-federate cosim run --case CASE_DIR [--input NAME=FILE ...] \
 按冻结输入与记录时间线重放并核对结果。
 
 ```bash
-psa-helics-federate cosim replay --run-dir RUN_DIR
+tensoreval-helics cosim replay --run-dir RUN_DIR
 ```
 
-应用模式的 `RUN_DIR` 应为原运行的 `--report-dir`；原始运行模式则为原 `--result-dir`。该目录必须保留 `run-report.json` 及其引用的冻结案例；重放要求案例和可执行文件哈希与原运行一致，结果写入 `replay/` 和 `replay-report.json`。
+应用模式的 `RUN_DIR` 应为原运行的 `--report-dir`；原始运行模式则为原 `--result-dir`。该目录必须保留 `run-report.json` 及其引用的冻结案例；重放要求案例 manifest 与原运行一致，不比较可执行文件或二进制版本的 SHA-256；结果写入 `replay/` 和 `replay-report.json`。
 
 [//]: # (cosim-contract)
 ## cosim contract
@@ -76,7 +76,7 @@ psa-helics-federate cosim replay --run-dir RUN_DIR
 输出与当前程序相同注册表生成的机器输入/结果合同。
 
 ```bash
-psa-helics-federate cosim contract --json
+tensoreval-helics cosim contract --json
 ```
 
 [//]: # (exit-codes-and-errors)

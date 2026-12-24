@@ -18,7 +18,7 @@
 
 ```bash
 cargo build -p psa-helics --release --no-default-features \
-  --features native-helics,qsts-mumps --bin psa-helics-federate --bin psa-helics-api-docs
+  --features native-helics,qsts-mumps --bin tensoreval-helics
 ```
 
 QSTS 运行器自动选择 broker 主端口并检查两个相邻端口，最多尝试 100 个候选。启动或连接失败时读取本次报告和角色日志，不把失败运行记成成功。
