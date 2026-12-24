@@ -13430,16 +13430,16 @@
       }
     },
     "dynamic_handoff_storage_state": {
-      "description": "最终成功 Snapshot 检查点的唯一 GFM Storage 状态。",
+      "description": "最终成功 Snapshot 检查点的逐物理 GFM Storage 状态，按所有者身份匹配，行序不参与关联。",
       "contract": {
         "kind": "data",
-        "rowCount": "one",
+        "rowCount": "one_or_more",
         "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
         "columns": [
           { "name": "owner_class", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "owner_name", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "soc", "dtype": "f64", "required": true, "nullable": false, "unit": "pu" },
-          { "name": "energy", "dtype": "f64", "required": true, "nullable": false, "unit": "kWh" },
+          { "name": "energy", "dtype": "f64", "required": true, "nullable": false, "unit": "J" },
           { "name": "dispatch_state", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "previous_p", "dtype": "f64", "required": true, "nullable": false, "unit": "W" },
           { "name": "previous_q", "dtype": "f64", "required": true, "nullable": false, "unit": "var" }
@@ -13454,7 +13454,7 @@
       }
     },
     "dynamic_handoff_control_state": {
-      "description": "最终成功 Snapshot 检查点的开关、调压器和电容器状态。",
+      "description": "最终成功 Snapshot 检查点的线路端子、开关、调压器和电容器状态；revision 2 完整列出每条物理线路的两个端子。",
       "contract": {
         "kind": "data",
         "rowCount": "zero_or_more",
@@ -13508,10 +13508,10 @@
       }
     },
     "dynamic_handoff": {
-      "description": "Snapshot 到 Dynamic 的一行 V14 检查点和来源证书。",
+      "description": "Snapshot 到 Dynamic 的逐所有者 V14 检查点和来源证书；新交接统一使用 revision=2，兼容已发布单所有者 revision=1；revision 2 完整列出线路两端状态，共享检查点字段必须逐行相同。",
       "contract": {
         "kind": "data",
-        "rowCount": "one",
+        "rowCount": "one_or_more",
         "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
         "columns": [
           { "name": "revision", "dtype": "u32", "required": true, "nullable": false, "unit": "not_applicable" },
@@ -13532,8 +13532,8 @@
           { "name": "control_state_rows", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "island_status_rows", "dtype": "u64", "required": true, "nullable": false, "unit": "not_applicable" }
         ],
-        "stableKeys": ["revision"],
-        "sortKeys": ["revision"],
+        "stableKeys": ["owner_class", "owner_name"],
+        "sortKeys": ["owner_class", "owner_name"],
         "columnAliases": {},
         "allowedConversions": [],
         "rules": [],
