@@ -3048,6 +3048,8 @@
         "temperature_reference": "f64",
         "temperature_coefficient": "f64",
         "temperature_factor": "f64",
+        "pv_pt_curve": "str",
+        "pv_eff_curve": "str",
         "pv_pt_curve_x": "list<f64>",
         "pv_pt_curve_y": "list<f64>",
         "pv_eff_curve_x": "list<f64>",
@@ -3378,6 +3380,22 @@
             "required": false,
             "nullable": true,
             "unit": "not_applicable"
+          },
+          {
+            "name": "pv_pt_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "PVSystem 的 P-TCurve 原始命名对象身份；与 pv_pt_curve_x/y 一起保留，不能以相同数值数组推断共享关系。缺列或 null 沿用旧无状态插值。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "pv_eff_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "PVSystem 的 EffCurve 原始命名对象身份；与 pv_eff_curve_x/y 一起保留，供同名消费者共享接受点曲线游标。缺列或 null 沿用旧无状态插值。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
           },
           {
             "name": "pv_pt_curve_x",
@@ -4604,6 +4622,11 @@
         "frequency_deviation_pu": "f64",
         "pf": "f64",
         "voltage_reference": "str",
+        "volt_var_curve": "str",
+        "volt_watt_curve": "str",
+        "volt_watt_charge_curve": "str",
+        "watt_pf_curve": "str",
+        "watt_var_curve": "str",
         "volt_var_breakpoints": "list<f64>",
         "volt_var_q_limits": "list<f64>",
         "volt_var_q_unit": "str",
@@ -4739,6 +4762,46 @@
             "required": false,
             "nullable": true,
             "unit": "V"
+          },
+          {
+            "name": "volt_var_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 VVC_Curve1 原始命名对象身份，与 Volt-Var 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "volt_watt_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 VoltWatt_Curve 原始命名对象身份，与 Volt-Watt 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "volt_watt_charge_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 VoltWattCH_Curve 原始命名对象身份，与充电侧 Volt-Watt 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "watt_pf_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 WattPF_Curve 原始命名对象身份，与 Watt-PF 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "watt_var_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 WattVar_Curve 原始命名对象身份，与 Watt-Var 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
           },
           {
             "name": "volt_var_breakpoints",
@@ -36543,6 +36606,8 @@
         "temperature_reference",
         "temperature_coefficient",
         "temperature_factor",
+        "pv_pt_curve",
+        "pv_eff_curve",
         "pv_pt_curve_x",
         "pv_pt_curve_y",
         "pv_eff_curve_x",
@@ -36930,6 +36995,22 @@
             "required": true,
             "nullable": true,
             "unit": "not_applicable"
+          },
+          {
+            "name": "pv_pt_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "PVSystem 的 P-TCurve 原始命名对象身份；与 pv_pt_curve_x/y 一起保留，不能以相同数值数组推断共享关系。缺列或 null 沿用旧无状态插值。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "pv_eff_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "PVSystem 的 EffCurve 原始命名对象身份；与 pv_eff_curve_x/y 一起保留，供同名消费者共享接受点曲线游标。缺列或 null 沿用旧无状态插值。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
           },
           {
             "name": "pv_pt_curve_x",
@@ -38065,6 +38146,11 @@
         "frequency_deviation_pu",
         "pf",
         "voltage_reference",
+        "volt_var_curve",
+        "volt_watt_curve",
+        "volt_watt_charge_curve",
+        "watt_pf_curve",
+        "watt_var_curve",
         "volt_var_breakpoints",
         "volt_var_q_limits",
         "volt_var_q_unit",
@@ -38182,6 +38268,46 @@
             "required": true,
             "nullable": true,
             "unit": "V"
+          },
+          {
+            "name": "volt_var_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 VVC_Curve1 原始命名对象身份，与 Volt-Var 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "volt_watt_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 VoltWatt_Curve 原始命名对象身份，与 Volt-Watt 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "volt_watt_charge_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 VoltWattCH_Curve 原始命名对象身份，与充电侧 Volt-Watt 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "watt_pf_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 WattPF_Curve 原始命名对象身份，与 Watt-PF 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
+          },
+          {
+            "name": "watt_var_curve",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "InvControl 的 WattVar_Curve 原始命名对象身份，与 Watt-Var 数组共同保留。 同名对象按名称共享游标；候选采样与取消不提交动作历史，旧表缺列保持兼容。"
           },
           {
             "name": "volt_var_breakpoints",
