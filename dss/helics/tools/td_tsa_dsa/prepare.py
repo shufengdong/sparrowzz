@@ -9,7 +9,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
-from importlib.metadata import version
+from importlib.metadata import distribution, version
 
 import numpy as np
 
@@ -85,6 +85,10 @@ def main():
         (out / name).write_text(json.dumps(value, indent=2, allow_nan=False) + "\n")
     for name in ("LICENSE", "NOTICE"):
         shutil.copyfile(official / name, out / ("official-" + name))
+    pypower = distribution("pypower")
+    license_dir = pypower.locate_file(f"pypower-{pypower.version}.dist-info/licenses")
+    for name in ("LICENSE", "AUTHORS"):
+        shutil.copyfile(license_dir / name, out / ("PYPOWER-" + name))
     print(json.dumps(dict(prepared=str(out), ticks=args.ticks, case_source=data["source_sha256"])))
 
 

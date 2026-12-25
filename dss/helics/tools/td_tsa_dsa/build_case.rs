@@ -37,7 +37,14 @@ pub fn build_case(prepared:PathBuf, assets:PathBuf, source:PathBuf, package:Path
     let mut provenance:serde_json::Value=serde_json::from_slice(&fs::read(args.prepared.join("provenance.json"))?)?;
     provenance["feeder_source"]=serde_json::to_value(&legacy.manifest)?;
     for (name,relative) in [("official_license","official-LICENSE"),("official_notice","official-NOTICE")] {provenance[name]=fs::read_to_string(args.prepared.join(relative))?.into();}
+    let mut notices = Vec::new();
+    for name in ["official-LICENSE", "official-NOTICE", "PYPOWER-LICENSE", "PYPOWER-AUTHORS"] {
+        notices.push((name, fs::read(args.prepared.join(name))?));
+    }
+    notices.push(("OpenDSS-License.txt", fs::read(args.assets.join("License.txt"))?));
     let digest=write_td_case(&args.out,&case,&scenario,&models,&SessionOptions::default(),&args.package,&prepared,provenance)?;
-    for name in ["official-LICENSE","official-NOTICE"] {fs::copy(args.prepared.join(name),args.out.join(name))?;}
+    for (name, bytes) in notices {
+        fs::write(args.out.join(name), bytes)?;
+    }
     println!("{}",serde_json::json!({"case":args.out,"case_digest":digest,"ticks":scenario.transmission.grid.tick_count()}));Ok(())
 }
