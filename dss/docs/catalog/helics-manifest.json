@@ -12,23 +12,23 @@
     },
     {
       "path": "helics-api-reference.md",
-      "byte_size": 3102,
-      "sha256": "13ff62a3bc2861638f03d7ca5cf3c7035bd25786071bee5ff4c96fe030dc5732"
+      "byte_size": 3216,
+      "sha256": "e42cbbb6a0f2652eb9ceca199ee8e2dc45efd3b44886ccf6ee1adf7c5ac6fc0d"
     },
     {
       "path": "helics-input-reference.md",
-      "byte_size": 12600,
-      "sha256": "2235d68fea2b7cc7b19290d3bca44de8fabb667c299388768bc7ae53e141ea2c"
+      "byte_size": 84032,
+      "sha256": "148191879e7af3d52f9de7aeaf058783353af47d0c019da96fdbf65ebdd48caa"
     },
     {
       "path": "helics-result-reference.md",
-      "byte_size": 4201,
-      "sha256": "f95d1157c52194f98937f17dda71edbafd7eedfd44277b49200f74f5d7d7f959"
+      "byte_size": 29678,
+      "sha256": "d6a562413e9c7a414af62433324bea00bf6796017fc98f10e6fa83d61b5e8f62"
     },
     {
       "path": "helics-workflows.md",
-      "byte_size": 1935,
-      "sha256": "3bd34f164be53414c96435af7f7329279309e327b7c7a6bd74006d8924a725e9"
+      "byte_size": 2046,
+      "sha256": "fd5cc5e8daf1995ded71a23dbe187ff6da630b64312261914836a0da009b4c74"
     },
     {
       "path": "helics-examples.md",
@@ -37,28 +37,28 @@
     },
     {
       "path": "helics-compatibility.md",
-      "byte_size": 2175,
-      "sha256": "7d0302776444756df2cd70950bdce91741256a35cdee1736519bf3772109395b"
+      "byte_size": 2179,
+      "sha256": "42e614286354a916ef8b6ac82d8b5526849993efb2e5f68008760888869dd831"
     },
     {
       "path": "catalog/helics-engine.json",
-      "byte_size": 32694,
-      "sha256": "b7fbf4c27e073c99b418589bdfd8ac9891f6998a72cba623be63d96fba3a7862"
+      "byte_size": 291819,
+      "sha256": "bc7a37f3c953c6711749e55fd25cf7d0187c43afc667c4a69e2959b624bbf3ba"
     },
     {
       "path": "catalog/helics-studies.json",
-      "byte_size": 31476,
-      "sha256": "efa1591802e09d219f8aedc3cf6ab910d254d2a0ab6baae3e0ae96d70e487a96"
+      "byte_size": 290601,
+      "sha256": "de6b85d40a1dd6ba261c9af3c71c851f7c84aba9d2fd254c10a62e64247999f7"
     },
     {
       "path": "catalog/helics-inputs.json",
-      "byte_size": 20825,
-      "sha256": "e73deef501e656b47e15ab890734bfa4505016f908cfddb5051f74db18f792f0"
+      "byte_size": 213131,
+      "sha256": "b4435033b225b992a601775cfbaefc6b82bde6e8d52c6985958b9276f83e139c"
     },
     {
       "path": "catalog/helics-results.json",
-      "byte_size": 10380,
-      "sha256": "57d747a5360caefe5701b812496ced4bd1e8d8c234c870315e48301119253be3"
+      "byte_size": 77190,
+      "sha256": "820008180ec029c2bd45ea945610c81ee461595faad17662cabab21a3d804d3f"
     },
     {
       "path": "catalog/helics-errors.json",
@@ -67,8 +67,8 @@
     },
     {
       "path": "catalog/helics-document_index.json",
-      "byte_size": 10142,
-      "sha256": "c263510a95118f1ab3df2b1bfc52fc3b4102a814aca197b0486d00fbcb1b344b"
+      "byte_size": 24935,
+      "sha256": "09b0a06db46c188bed9849f0ebc941fc86dbd18a1ad693ccd4e393419843a07d"
     }
   ],
   "sections": [
@@ -234,6 +234,251 @@
       "summary": "QSTS 时间网格；`(tick_count-1)*step_s` 必须等于 `end_s`。"
     },
     {
+      "id": "input.rms.network.bus",
+      "title": "input <network>_bus",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-bus",
+      "summary": "兼容 tensoreval 的 bus 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.line",
+      "title": "input <network>_line",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-line",
+      "summary": "兼容 tensoreval 的 line 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.linecode",
+      "title": "input <network>_linecode",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-linecode",
+      "summary": "兼容 tensoreval 的 linecode 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.load",
+      "title": "input <network>_load",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-load",
+      "summary": "兼容 tensoreval 的 load 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.transformer",
+      "title": "input <network>_transformer",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-transformer",
+      "summary": "兼容 tensoreval 的 transformer 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.voltage.source",
+      "title": "input <network>_voltage_source",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-voltage-source",
+      "summary": "兼容 tensoreval 的 voltage_source 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.motor",
+      "title": "input <network>_motor",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-motor",
+      "summary": "兼容 tensoreval 的 motor 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.transformer.winding",
+      "title": "input <network>_transformer_winding",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-transformer-winding",
+      "summary": "兼容 tensoreval 的 transformer_winding 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.transformer.impedance",
+      "title": "input <network>_transformer_impedance",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-transformer-impedance",
+      "summary": "兼容 tensoreval 的 transformer_impedance 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.current.source",
+      "title": "input <network>_current_source",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-current-source",
+      "summary": "兼容 tensoreval 的 current_source 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.generator",
+      "title": "input <network>_generator",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-generator",
+      "summary": "兼容 tensoreval 的 generator 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.ibr",
+      "title": "input <network>_ibr",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-ibr",
+      "summary": "兼容 tensoreval 的 ibr 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.switch",
+      "title": "input <network>_switch",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-switch",
+      "summary": "兼容 tensoreval 的 switch 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.shunt",
+      "title": "input <network>_shunt",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-shunt",
+      "summary": "兼容 tensoreval 的 shunt 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.capacitor",
+      "title": "input <network>_capacitor",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-capacitor",
+      "summary": "兼容 tensoreval 的 capacitor 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.reactor",
+      "title": "input <network>_reactor",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-reactor",
+      "summary": "兼容 tensoreval 的 reactor 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.spectrum",
+      "title": "input <network>_spectrum",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-spectrum",
+      "summary": "兼容 tensoreval 的 spectrum 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.control.profile",
+      "title": "input <network>_control_profile",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-control-profile",
+      "summary": "兼容 tensoreval 的 control_profile 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.xy.curve",
+      "title": "input <network>_xy_curve",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-xy-curve",
+      "summary": "兼容 tensoreval 的 xy_curve 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.storage",
+      "title": "input <network>_storage",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-storage",
+      "summary": "兼容 tensoreval 的 storage 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.tcc.curve",
+      "title": "input <network>_tcc_curve",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-tcc-curve",
+      "summary": "兼容 tensoreval 的 tcc_curve 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.fuse",
+      "title": "input <network>_fuse",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-fuse",
+      "summary": "兼容 tensoreval 的 fuse 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.recloser",
+      "title": "input <network>_recloser",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-recloser",
+      "summary": "兼容 tensoreval 的 recloser 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.relay",
+      "title": "input <network>_relay",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-relay",
+      "summary": "兼容 tensoreval 的 relay 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.fault",
+      "title": "input <network>_fault",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-fault",
+      "summary": "兼容 tensoreval 的 fault 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.monitor",
+      "title": "input <network>_monitor",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-monitor",
+      "summary": "沿用 tensoreval Monitor schema；当前 Prepared 结果尚无 Monitor 投影，仅接受空表"
+    },
+    {
+      "id": "input.rms.network.timeline",
+      "title": "input <network>_timeline",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-timeline",
+      "summary": "兼容 tensoreval 的 timeline 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.event",
+      "title": "input <network>_event",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-event",
+      "summary": "兼容 tensoreval 的类型化事件列；非空条件列必须被当前动作消费，逐导体事件和中点故障尚不支持。"
+    },
+    {
+      "id": "input.rms.network.spec",
+      "title": "input <network>_spec",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-spec",
+      "summary": "兼容 tensoreval 的 spec 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.para",
+      "title": "input <network>_para",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-para",
+      "summary": "兼容 tensoreval 的 para 输入；HELICS 固定网格和来源约束另行校验"
+    },
+    {
+      "id": "input.rms.network.load.scale",
+      "title": "input <network>_load_scale",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-load-scale",
+      "summary": "额外负荷倍率曲线；与 timeline.load_scale 和外部负荷通道互斥"
+    },
+    {
+      "id": "input.rms.study.result.selection",
+      "title": "input study.result_selection",
+      "file": "helics-input-reference.md",
+      "anchor": "input-study-result-selection",
+      "summary": "RMS 应用结果选择；以冻结 para.result 为准，默认投影选择全部已注册结果。"
+    },
+    {
+      "id": "input.rms.study.roles",
+      "title": "input study.roles",
+      "file": "helics-input-reference.md",
+      "anchor": "input-study-roles",
+      "summary": "由服务端物化的角色绑定；用户不能注入任意命令。"
+    },
+    {
+      "id": "input.rms.study.time",
+      "title": "input study.time",
+      "file": "helics-input-reference.md",
+      "anchor": "input-study-time",
+      "summary": "RMS 固定时间网格；time_s 完整覆盖 0 至 end_s，并与 step_s 一致。"
+    },
+    {
+      "id": "input.rms.network.federate",
+      "title": "input <network>_federate",
+      "file": "helics-input-reference.md",
+      "anchor": "input-network-federate",
+      "summary": "HELICS 固定时间网格、同时间迭代、输入绑定和原有通道选择；仅接受与案例相同的值"
+    },
+    {
       "id": "result.bus-voltage",
       "title": "result bus_voltage",
       "file": "helics-result-reference.md",
@@ -269,6 +514,125 @@
       "summary": "单行运行摘要；成功运行至少一行。"
     },
     {
+      "id": "result.rms.bus-voltage",
+      "title": "result bus_voltage",
+      "file": "helics-result-reference.md",
+      "anchor": "result-bus-voltage",
+      "summary": "已接受 RMS bus_voltage；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.branch-current",
+      "title": "result branch_current",
+      "file": "helics-result-reference.md",
+      "anchor": "result-branch-current",
+      "summary": "已接受 RMS branch_current；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.source-flow",
+      "title": "result source_flow",
+      "file": "helics-result-reference.md",
+      "anchor": "result-source-flow",
+      "summary": "已接受 RMS source_flow；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.pvsystem-state",
+      "title": "result pvsystem_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-pvsystem-state",
+      "summary": "已接受 RMS pvsystem_state；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.storage-state",
+      "title": "result storage_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-storage-state",
+      "summary": "已接受 RMS storage_state；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.motor-state",
+      "title": "result motor_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-motor-state",
+      "summary": "已接受 RMS motor_state；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.event",
+      "title": "result event",
+      "file": "helics-result-reference.md",
+      "anchor": "result-event",
+      "summary": "已接受 RMS event；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.solver-trace",
+      "title": "result solver_trace",
+      "file": "helics-result-reference.md",
+      "anchor": "result-solver-trace",
+      "summary": "已接受 RMS solver_trace；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.fault-state",
+      "title": "result fault_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-fault-state",
+      "summary": "已接受 RMS fault_state；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.protection-state",
+      "title": "result protection_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-protection-state",
+      "summary": "已接受 RMS protection_state；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.frt-state",
+      "title": "result frt_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-frt-state",
+      "summary": "已接受 RMS frt_state；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.control-state",
+      "title": "result control_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-control-state",
+      "summary": "已接受 RMS control_state；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.device-state",
+      "title": "result device_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-device-state",
+      "summary": "已接受 RMS device_state；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.generator-state",
+      "title": "result generator_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-generator-state",
+      "summary": "已接受 RMS generator_state；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.device-protection-connection",
+      "title": "result device_protection_connection",
+      "file": "helics-result-reference.md",
+      "anchor": "result-device-protection-connection",
+      "summary": "已接受 RMS device_protection_connection；保留原生时间、sequence 和设备维度"
+    },
+    {
+      "id": "result.rms.switch-state",
+      "title": "result switch_state",
+      "file": "helics-result-reference.md",
+      "anchor": "result-switch-state",
+      "summary": "已接受 RMS 导体开断与带电状态"
+    },
+    {
+      "id": "result.rms.summary",
+      "title": "result summary",
+      "file": "helics-result-reference.md",
+      "anchor": "result-summary",
+      "summary": "RMS 运行的真实接受与试算计数"
+    },
+    {
       "id": "workflow.select-template",
       "title": "选择模板",
       "file": "helics-workflows.md",
@@ -280,7 +644,7 @@
       "title": "编辑输入",
       "file": "helics-workflows.md",
       "anchor": "edit-inputs",
-      "summary": "按网络选择模型版本、绑定曲线、编辑 PCC 和结果选择；每次保存产生 revision 与血缘。公共命名输入遵守 `mutation`：时间/PCC/角色保持模板值，事件目前只支持空覆盖。"
+      "summary": "按网络选择模型版本、绑定曲线和编辑结果选择；QSTS 还可配置 PCC，每次保存产生 revision 与血缘。公共命名输入遵守 `mutation`：时间/PCC/角色保持模板值；QSTS 事件仅支持空覆盖，RMS 事件按动作条件字段校验并绑定 PSA 目标，执行范围以当前合同为准。"
     },
     {
       "id": "workflow.confirm",

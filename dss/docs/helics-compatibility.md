@@ -12,7 +12,7 @@
 
 运行能力由目标程序的 `capabilities --json` 确认，输入/结果语义由同一程序的 `cosim contract --json` 确认。QSTS 需要 `native-helics,qsts-mumps` 和 HELICS 3.7.1；其他研究按机器目录的真实可用状态处理。
 
-本 crate 默认 features 为空。`qsts-mumps` 提供 QSTS 模型与 Parquet 支持，真实联邦运行和应用结果导出还需要 `native-helics`；发布的应用合同按两者同时启用声明 QSTS 可用。`capabilities` 中的 `rms` 表示底层 RMS 能力，RMS 应用 Parquet 研究仍为计划项；`td-tsa` 是独立功能，不等同于公共 QSTS 应用合同。
+本 crate 默认 features 为空。RMS 应用启用 `native-helics,parquet-io`；`parquet-io` 提供通用表读写，不要求 MUMPS。`qsts-mumps` 依赖 Parquet I/O 并提供 QSTS 模型与求解；QSTS 应用仍需同时启用 `native-helics`。`capabilities.rms` 表示底层动态能力，应用可用性还应核对 study.status 与 parquet 能力；`td-tsa` 为独立功能。
 
 构建应用程序及文档生成器时使用一致 features，并把 `HELICS_ROOT` 指向包含头文件与共享库的 HELICS 安装前缀；QSTS 同时需要可用的 MUMPS 依赖。以下命令从仓库根运行：
 

@@ -22,7 +22,7 @@ tensoreval-helics capabilities --json
 tensoreval-helics cosim validate --case CASE_DIR [--input NAME=FILE ...]
 ```
 
-`--input` 可重复；QSTS 同时校验覆盖文件及跨表关系，未覆盖的输入沿用冻结案例，不必逐一传入标为必需的表。RMS 案例当前只接受空输入集，非空 `--input` 会返回 `case_input_invalid`（应用 DataFrame 输入合同尚未实现）。
+`--input` 可重复；QSTS 同时校验覆盖文件及跨表关系，未覆盖的输入沿用冻结案例，不必逐一传入标为必需的表。RMS 复用 tensoreval 的网络与 timeline/event/spec/para 输入；单 solver 接受无前缀表名，多 solver 使用网络前缀。模型和动态侧表通过同一 PSA profile 准入与初始化；结构只读与互斥约束见各输入合同。
 
 [//]: # (cosim-project)
 ## cosim project

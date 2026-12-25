@@ -359,8 +359,2086 @@
     },
     {
       "study_id": "rms",
-      "status": "planned",
-      "results": []
+      "status": "available",
+      "results": [
+        {
+          "schema_id": "psa-helics.result.rms.bus_voltage/1",
+          "dataset": "bus_voltage",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 bus 字段"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 phase 字段"
+            },
+            {
+              "name": "v_re",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 v_re 字段"
+            },
+            {
+              "name": "v_im",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 v_im 字段"
+            },
+            {
+              "name": "v_mag",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 v_mag 字段"
+            },
+            {
+              "name": "v_angle_deg",
+              "dtype": "f64",
+              "unit": "deg",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 v_angle_deg 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "bus",
+            "phase"
+          ],
+          "min_rows": 1,
+          "description": "已接受 RMS bus_voltage；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.branch_current/1",
+          "dataset": "branch_current",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "element",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 element 字段"
+            },
+            {
+              "name": "kind",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 kind 字段"
+            },
+            {
+              "name": "terminal",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 terminal 字段"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 bus 字段"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 phase 字段"
+            },
+            {
+              "name": "i_re",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 i_re 字段"
+            },
+            {
+              "name": "i_im",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 i_im 字段"
+            },
+            {
+              "name": "i_mag",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 i_mag 字段"
+            },
+            {
+              "name": "i_angle_deg",
+              "dtype": "f64",
+              "unit": "deg",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 i_angle_deg 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "element",
+            "terminal",
+            "phase"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS branch_current；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.source_flow/1",
+          "dataset": "source_flow",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "source",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 source 字段"
+            },
+            {
+              "name": "terminal",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 terminal 字段"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 bus 字段"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 phase 字段"
+            },
+            {
+              "name": "v_re",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 v_re 字段"
+            },
+            {
+              "name": "v_im",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 v_im 字段"
+            },
+            {
+              "name": "i_re",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 i_re 字段"
+            },
+            {
+              "name": "i_im",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 i_im 字段"
+            },
+            {
+              "name": "p_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 p_w 字段"
+            },
+            {
+              "name": "q_var",
+              "dtype": "f64",
+              "unit": "var",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 q_var 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "source",
+            "terminal",
+            "phase"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS source_flow；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.pvsystem_state/1",
+          "dataset": "pvsystem_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "pvsystem",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 pvsystem 字段"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 bus 字段"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 phase 字段"
+            },
+            {
+              "name": "voltage_re",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_re 字段"
+            },
+            {
+              "name": "voltage_im",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_im 字段"
+            },
+            {
+              "name": "current_re",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_re 字段"
+            },
+            {
+              "name": "current_im",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_im 字段"
+            },
+            {
+              "name": "p_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 p_w 字段"
+            },
+            {
+              "name": "q_var",
+              "dtype": "f64",
+              "unit": "var",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 q_var 字段"
+            },
+            {
+              "name": "modulation",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 modulation 字段"
+            },
+            {
+              "name": "control_error",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 control_error 字段"
+            },
+            {
+              "name": "safe_mode",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 safe_mode 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "pvsystem",
+            "phase"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS pvsystem_state；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.storage_state/1",
+          "dataset": "storage_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "storage",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 storage 字段"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 bus 字段"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 phase 字段"
+            },
+            {
+              "name": "voltage_re",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_re 字段"
+            },
+            {
+              "name": "voltage_im",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_im 字段"
+            },
+            {
+              "name": "current_re",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_re 字段"
+            },
+            {
+              "name": "current_im",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_im 字段"
+            },
+            {
+              "name": "p_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 p_w 字段"
+            },
+            {
+              "name": "q_var",
+              "dtype": "f64",
+              "unit": "var",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 q_var 字段"
+            },
+            {
+              "name": "modulation",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 modulation 字段"
+            },
+            {
+              "name": "control_error",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 control_error 字段"
+            },
+            {
+              "name": "command_state",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 command_state 字段"
+            },
+            {
+              "name": "safe_mode",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 safe_mode 字段"
+            },
+            {
+              "name": "stored_kwh",
+              "dtype": "f64",
+              "unit": "kWh",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 stored_kwh 字段"
+            },
+            {
+              "name": "soc_pu",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 soc_pu 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "storage",
+            "phase"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS storage_state；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.motor_state/1",
+          "dataset": "motor_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "motor",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 motor 字段"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 phase 字段"
+            },
+            {
+              "name": "voltage_re",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_re 字段"
+            },
+            {
+              "name": "voltage_im",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_im 字段"
+            },
+            {
+              "name": "current_re",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_re 字段"
+            },
+            {
+              "name": "current_im",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_im 字段"
+            },
+            {
+              "name": "current_mag",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_mag 字段"
+            },
+            {
+              "name": "current_angle_deg",
+              "dtype": "f64",
+              "unit": "deg",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_angle_deg 字段"
+            },
+            {
+              "name": "slip",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 slip 字段"
+            },
+            {
+              "name": "speed_pu",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 speed_pu 字段"
+            },
+            {
+              "name": "relative_speed_rad_s",
+              "dtype": "f64",
+              "unit": "rad/s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 relative_speed_rad_s 字段"
+            },
+            {
+              "name": "rotor_angle_deg",
+              "dtype": "f64",
+              "unit": "deg",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 rotor_angle_deg 字段"
+            },
+            {
+              "name": "p_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 p_w 字段"
+            },
+            {
+              "name": "q_var",
+              "dtype": "f64",
+              "unit": "var",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 q_var 字段"
+            },
+            {
+              "name": "electromagnetic_torque_nm",
+              "dtype": "f64",
+              "unit": "N*m",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 electromagnetic_torque_nm 字段"
+            },
+            {
+              "name": "shaft_power_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 shaft_power_w 字段"
+            },
+            {
+              "name": "stalled",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 stalled 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "motor",
+            "phase"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS motor_state；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.event/1",
+          "dataset": "event",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "event_id",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 event_id 字段"
+            },
+            {
+              "name": "kind",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 kind 字段"
+            },
+            {
+              "name": "target",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 target 字段"
+            },
+            {
+              "name": "action",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 action 字段"
+            },
+            {
+              "name": "applied",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 applied 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "source",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 source 字段"
+            },
+            {
+              "name": "reason",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 reason 字段"
+            },
+            {
+              "name": "row_id",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "PSA 原生接受段内事件行号，区分同刻同 sequence 的多条动作"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "tick",
+            "row_id"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS event；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.solver_trace/1",
+          "dataset": "solver_trace",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "predictor_iterations",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 predictor_iterations 字段"
+            },
+            {
+              "name": "corrector_iterations",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 corrector_iterations 字段"
+            },
+            {
+              "name": "voltage_residual",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_residual 字段"
+            },
+            {
+              "name": "current_residual",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_residual 字段"
+            },
+            {
+              "name": "kcl_residual",
+              "dtype": "f64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 kcl_residual 字段"
+            },
+            {
+              "name": "converged",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 converged 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS solver_trace；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.fault_state/1",
+          "dataset": "fault_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 name 字段"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 bus 字段"
+            },
+            {
+              "name": "kind",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 kind 字段"
+            },
+            {
+              "name": "enabled",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 enabled 字段"
+            },
+            {
+              "name": "active",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 active 字段"
+            },
+            {
+              "name": "cleared",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 cleared 字段"
+            },
+            {
+              "name": "current_a",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_a 字段"
+            },
+            {
+              "name": "transition_reason",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 transition_reason 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "name"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS fault_state；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.protection_state/1",
+          "dataset": "protection_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 name 字段"
+            },
+            {
+              "name": "device_type",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 device_type 字段"
+            },
+            {
+              "name": "monitored_obj",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 monitored_obj 字段"
+            },
+            {
+              "name": "monitored_term",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 monitored_term 字段"
+            },
+            {
+              "name": "channel",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 channel 字段"
+            },
+            {
+              "name": "current_a",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 current_a 字段"
+            },
+            {
+              "name": "pickup",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 pickup 字段"
+            },
+            {
+              "name": "timer_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 timer_s 字段"
+            },
+            {
+              "name": "operation",
+              "dtype": "u32",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 operation 字段"
+            },
+            {
+              "name": "state",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 state 字段"
+            },
+            {
+              "name": "pending_action",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 pending_action 字段"
+            },
+            {
+              "name": "next_due_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 next_due_s 字段"
+            },
+            {
+              "name": "relay_type",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 relay_type 字段"
+            },
+            {
+              "name": "measurement_kind",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 measurement_kind 字段"
+            },
+            {
+              "name": "min_voltage_pu",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 min_voltage_pu 字段"
+            },
+            {
+              "name": "max_voltage_pu",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 max_voltage_pu 字段"
+            },
+            {
+              "name": "trip_source",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 trip_source 字段"
+            },
+            {
+              "name": "locked_out",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 locked_out 字段"
+            },
+            {
+              "name": "doc_control_power_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 doc_control_power_w 字段"
+            },
+            {
+              "name": "doc_current_a",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 doc_current_a 字段"
+            },
+            {
+              "name": "doc_current_angle_deg",
+              "dtype": "f64",
+              "unit": "deg",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 doc_current_angle_deg 字段"
+            },
+            {
+              "name": "directional_blocked",
+              "dtype": "bool",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 directional_blocked 字段"
+            },
+            {
+              "name": "doc_region",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 doc_region 字段"
+            },
+            {
+              "name": "negative_sequence_current_a",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 negative_sequence_current_a 字段"
+            },
+            {
+              "name": "negative_sequence_voltage_v",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 negative_sequence_voltage_v 字段"
+            },
+            {
+              "name": "reverse_power_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 reverse_power_w 字段"
+            },
+            {
+              "name": "monitored_conductor",
+              "dtype": "u32",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 monitored_conductor 字段"
+            },
+            {
+              "name": "pickup_phase",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 pickup_phase 字段"
+            },
+            {
+              "name": "switched_obj",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 switched_obj 字段"
+            },
+            {
+              "name": "switched_term",
+              "dtype": "u32",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 switched_term 字段"
+            },
+            {
+              "name": "switched_conductor",
+              "dtype": "u32",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 switched_conductor 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "name",
+            "channel"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS protection_state；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.frt_state/1",
+          "dataset": "frt_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 name 字段"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 bus 字段"
+            },
+            {
+              "name": "voltage_pu",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_pu 字段"
+            },
+            {
+              "name": "frequency_hz",
+              "dtype": "f64",
+              "unit": "Hz",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 frequency_hz 字段"
+            },
+            {
+              "name": "voltage_zone",
+              "dtype": "string",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_zone 字段"
+            },
+            {
+              "name": "frequency_zone",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 frequency_zone 字段"
+            },
+            {
+              "name": "violation_time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 violation_time_s 字段"
+            },
+            {
+              "name": "connection_state",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 connection_state 字段"
+            },
+            {
+              "name": "recovery_fraction",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 recovery_fraction 字段"
+            },
+            {
+              "name": "p_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 p_w 字段"
+            },
+            {
+              "name": "q_var",
+              "dtype": "f64",
+              "unit": "var",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 q_var 字段"
+            },
+            {
+              "name": "stored_kwh",
+              "dtype": "f64",
+              "unit": "kWh",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 stored_kwh 字段"
+            },
+            {
+              "name": "min_voltage_pu",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 min_voltage_pu 字段"
+            },
+            {
+              "name": "max_voltage_pu",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 max_voltage_pu 字段"
+            },
+            {
+              "name": "governing_voltage_side",
+              "dtype": "string",
+              "unit": "V",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 governing_voltage_side 字段"
+            },
+            {
+              "name": "operating_mode",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 operating_mode 字段"
+            },
+            {
+              "name": "zone_response",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 zone_response 字段"
+            },
+            {
+              "name": "policy",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 policy 字段"
+            },
+            {
+              "name": "connection_kind",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 connection_kind 字段"
+            },
+            {
+              "name": "measurement_phase_from",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 measurement_phase_from 字段"
+            },
+            {
+              "name": "measurement_phase_to",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 measurement_phase_to 字段"
+            },
+            {
+              "name": "device_voltage_pu",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 device_voltage_pu 字段"
+            },
+            {
+              "name": "port_available",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 port_available 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "name"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS frt_state；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.control_state/1",
+          "dataset": "control_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 name 字段"
+            },
+            {
+              "name": "control_type",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 control_type 字段"
+            },
+            {
+              "name": "monitored_obj",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 monitored_obj 字段"
+            },
+            {
+              "name": "monitored_term",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 monitored_term 字段"
+            },
+            {
+              "name": "controlled_obj",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 controlled_obj 字段"
+            },
+            {
+              "name": "mode",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 mode 字段"
+            },
+            {
+              "name": "measurement_kind",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 measurement_kind 字段"
+            },
+            {
+              "name": "measurement_value",
+              "dtype": "f64",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 measurement_value 字段"
+            },
+            {
+              "name": "setpoint_value",
+              "dtype": "f64",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 setpoint_value 字段"
+            },
+            {
+              "name": "deadband_value",
+              "dtype": "f64",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 deadband_value 字段"
+            },
+            {
+              "name": "state",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 state 字段"
+            },
+            {
+              "name": "pending_action",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 pending_action 字段"
+            },
+            {
+              "name": "next_due_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 next_due_s 字段"
+            },
+            {
+              "name": "source_ordinal",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 source_ordinal 字段"
+            },
+            {
+              "name": "tap_position",
+              "dtype": "i32",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 tap_position 字段"
+            },
+            {
+              "name": "tap_ratio",
+              "dtype": "f64",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 tap_ratio 字段"
+            },
+            {
+              "name": "regulator_direction",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 regulator_direction 字段"
+            },
+            {
+              "name": "capacitor_step",
+              "dtype": "u32",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 capacitor_step 字段"
+            },
+            {
+              "name": "capacitor_steps",
+              "dtype": "u32",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 capacitor_steps 字段"
+            },
+            {
+              "name": "last_open_s",
+              "dtype": "f64",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 last_open_s 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "name"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS control_state；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.device_state/1",
+          "dataset": "device_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "class",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 class 字段"
+            },
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 name 字段"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 bus 字段"
+            },
+            {
+              "name": "enabled",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 enabled 字段"
+            },
+            {
+              "name": "p_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 p_w 字段"
+            },
+            {
+              "name": "q_var",
+              "dtype": "f64",
+              "unit": "var",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 q_var 字段"
+            },
+            {
+              "name": "protection_connected",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 protection_connected 字段"
+            },
+            {
+              "name": "protection_owner",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 protection_owner 字段"
+            },
+            {
+              "name": "frt_connected",
+              "dtype": "bool",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 frt_connected 字段"
+            },
+            {
+              "name": "effective_connected",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 effective_connected 字段"
+            },
+            {
+              "name": "disconnect_reason",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 disconnect_reason 字段"
+            },
+            {
+              "name": "protection_owner_count",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 protection_owner_count 字段"
+            },
+            {
+              "name": "protection_connected_phase_count",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 protection_connected_phase_count 字段"
+            },
+            {
+              "name": "protection_required_phase_count",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 protection_required_phase_count 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "class",
+            "name"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS device_state；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.generator_state/1",
+          "dataset": "generator_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "generator",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 generator 字段"
+            },
+            {
+              "name": "bus",
+              "dtype": "string",
+              "nullable": true,
+              "description": "沿用 tensoreval 的 bus 字段"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 phase 字段"
+            },
+            {
+              "name": "enabled",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 enabled 字段"
+            },
+            {
+              "name": "energized",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 energized 字段"
+            },
+            {
+              "name": "voltage_re",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_re 字段"
+            },
+            {
+              "name": "voltage_im",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 voltage_im 字段"
+            },
+            {
+              "name": "current_re",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_re 字段"
+            },
+            {
+              "name": "current_im",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_im 字段"
+            },
+            {
+              "name": "current_mag",
+              "dtype": "f64",
+              "unit": "A",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_mag 字段"
+            },
+            {
+              "name": "current_angle_deg",
+              "dtype": "f64",
+              "unit": "deg",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 current_angle_deg 字段"
+            },
+            {
+              "name": "p_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 p_w 字段"
+            },
+            {
+              "name": "q_var",
+              "dtype": "f64",
+              "unit": "var",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 q_var 字段"
+            },
+            {
+              "name": "e1_mag_v",
+              "dtype": "f64",
+              "unit": "V",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 e1_mag_v 字段"
+            },
+            {
+              "name": "rotor_angle_deg",
+              "dtype": "f64",
+              "unit": "deg",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 rotor_angle_deg 字段"
+            },
+            {
+              "name": "relative_speed_rad_s",
+              "dtype": "f64",
+              "unit": "rad/s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 relative_speed_rad_s 字段"
+            },
+            {
+              "name": "speed_pu",
+              "dtype": "f64",
+              "unit": "pu",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 speed_pu 字段"
+            },
+            {
+              "name": "shaft_power_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 shaft_power_w 字段"
+            },
+            {
+              "name": "electrical_power_w",
+              "dtype": "f64",
+              "unit": "W",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 electrical_power_w 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "generator",
+            "phase"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS generator_state；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.device_protection_connection/1",
+          "dataset": "device_protection_connection",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "unit": "s",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 time_s 字段"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 sequence 字段"
+            },
+            {
+              "name": "class",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 class 字段"
+            },
+            {
+              "name": "name",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 name 字段"
+            },
+            {
+              "name": "terminal",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 terminal 字段"
+            },
+            {
+              "name": "conductor",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 conductor 字段"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 phase 字段"
+            },
+            {
+              "name": "owner_type",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 owner_type 字段"
+            },
+            {
+              "name": "owner",
+              "dtype": "string",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 owner 字段"
+            },
+            {
+              "name": "owner_connected",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 owner_connected 字段"
+            },
+            {
+              "name": "effective_conductor_connected",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 effective_conductor_connected 字段"
+            },
+            {
+              "name": "aggregate_device_connected",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "沿用 tensoreval 的 aggregate_device_connected 字段"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "class",
+            "name",
+            "terminal",
+            "conductor",
+            "owner_type",
+            "owner"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS device_protection_connection；保留原生时间、sequence 和设备维度"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.switch_state/1",
+          "dataset": "switch_state",
+          "columns": [
+            {
+              "name": "federate_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "联邦成员身份"
+            },
+            {
+              "name": "tick",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "接受该结果段的物理 tick"
+            },
+            {
+              "name": "time_s",
+              "dtype": "f64",
+              "nullable": false,
+              "description": "开断状态的time_s"
+            },
+            {
+              "name": "sequence",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "PSA Prepared 动态结果的sequence"
+            },
+            {
+              "name": "element",
+              "dtype": "string",
+              "nullable": false,
+              "description": "开断状态的element"
+            },
+            {
+              "name": "terminal",
+              "dtype": "u32",
+              "nullable": false,
+              "description": "开断状态的terminal"
+            },
+            {
+              "name": "phase",
+              "dtype": "string",
+              "nullable": false,
+              "description": "开断状态的phase"
+            },
+            {
+              "name": "closed",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "开断状态的closed"
+            },
+            {
+              "name": "energized",
+              "dtype": "bool",
+              "nullable": false,
+              "description": "开断状态的energized"
+            }
+          ],
+          "primary_key": [
+            "federate_id",
+            "time_s",
+            "sequence",
+            "element",
+            "terminal",
+            "phase"
+          ],
+          "min_rows": 0,
+          "description": "已接受 RMS 导体开断与带电状态"
+        },
+        {
+          "schema_id": "psa-helics.result.rms.summary/1",
+          "dataset": "summary",
+          "columns": [
+            {
+              "name": "run_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "运行摘要的run_id"
+            },
+            {
+              "name": "case_id",
+              "dtype": "string",
+              "nullable": false,
+              "description": "运行摘要的case_id"
+            },
+            {
+              "name": "study",
+              "dtype": "string",
+              "nullable": false,
+              "description": "运行摘要的study"
+            },
+            {
+              "name": "status",
+              "dtype": "string",
+              "nullable": false,
+              "description": "运行摘要的status"
+            },
+            {
+              "name": "last_accepted_tick",
+              "dtype": "i64",
+              "nullable": false,
+              "description": "运行摘要的last_accepted_tick"
+            },
+            {
+              "name": "accepted_ticks",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "运行摘要的accepted_ticks"
+            },
+            {
+              "name": "tick_count",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "运行摘要的tick_count"
+            },
+            {
+              "name": "role_count",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "运行摘要的role_count"
+            },
+            {
+              "name": "trials",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "运行摘要的trials"
+            },
+            {
+              "name": "retrials",
+              "dtype": "u64",
+              "nullable": false,
+              "description": "运行摘要的retrials"
+            }
+          ],
+          "primary_key": [
+            "run_id"
+          ],
+          "min_rows": 1,
+          "description": "RMS 运行的真实接受与试算计数"
+        }
+      ]
     }
   ]
 }
