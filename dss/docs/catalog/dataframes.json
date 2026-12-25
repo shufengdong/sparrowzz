@@ -4680,6 +4680,7 @@
         "exp_vreg": "f64",
         "exp_slope": "f64",
         "exp_vreg_tau": "f64",
+        "open_dss_expcontrol_static": "bool",
         "exp_q_bias": "f64",
         "exp_vreg_min": "f64",
         "exp_vreg_max": "f64",
@@ -5116,6 +5117,13 @@
           {
             "name": "exp_vreg_tau",
             "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "open_dss_expcontrol_static",
+            "dtype": "bool",
             "required": false,
             "nullable": true,
             "unit": "not_applicable"
@@ -38251,6 +38259,7 @@
         "exp_vreg",
         "exp_slope",
         "exp_vreg_tau",
+        "open_dss_expcontrol_static",
         "exp_q_bias",
         "exp_vreg_min",
         "exp_vreg_max",
@@ -38669,6 +38678,13 @@
           {
             "name": "exp_vreg_tau",
             "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "not_applicable"
+          },
+          {
+            "name": "open_dss_expcontrol_static",
+            "dtype": "bool",
             "required": true,
             "nullable": true,
             "unit": "not_applicable"
