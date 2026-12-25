@@ -1,0 +1,29 @@
+[federate]
+name = "ev-grid"
+core = "zmq"
+broker = "tcp://127.0.0.1:23406"
+time_mode = "fixed"
+time_step_s = 0.01
+end_time_s = 10.0
+iterative = false
+max_iterations = 50
+abs_tol = 1e-9
+rel_tol = 1e-6
+grant_timeout_s = 30.0
+
+[study]
+source = "feeder.dss"
+source_scale = [1.0, 0.0]
+result_tables = ["bus_voltage", "branch_current", "source_flow", "device_state", "event"]
+fault_ids = ["external_fault"]
+
+[inputs]
+source_scale = "ev-controller/source_scale"
+required = true
+
+[[commands]]
+producer = "ev-model"
+target = "ev-model/commands"
+
+[outputs]
+report_dir = "run-output"

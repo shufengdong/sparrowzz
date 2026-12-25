@@ -1,0 +1,4 @@
+ev_id,load_id,arrival_tick,departure_tick,rated_power_w,battery_kwh,initial_soc,target_soc
+ev1,ev1,100,1000,7200,1.0,0.20,0.30
+ev2,ev2,200,800,7200,1.0,0.20,0.30
+ev3,ev3,400,900,7200,1.0,0.20,0.30

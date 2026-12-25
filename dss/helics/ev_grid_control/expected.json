@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "time_step_s": 0.01,
+  "grid_ticks": 1000,
+  "unmanaged": {
+    "ev1_on": [100, 1000],
+    "ev2_on": [200, 800],
+    "ev3_on": [400, 900],
+    "energy_kwh": {"ev1": 0.018, "ev2": 0.012, "ev3": 0.010},
+    "peak_w": 21600
+  },
+  "managed": {
+    "ev1_on": [[100, 1000]],
+    "ev2_on": [[200, 300], [600, 800]],
+    "ev3_on": [[800, 900]],
+    "energy_kwh": {"ev1": 0.018, "ev2": 0.006, "ev3": 0.002},
+    "peak_w_max": 14400
+  },
+  "voltage_dip": {
+    "source_scale": 0.85,
+    "grid_ticks": [500, 519],
+    "pause_latency_max_ticks": 3,
+    "recovery_latency_max_ticks": 3
+  }
+}

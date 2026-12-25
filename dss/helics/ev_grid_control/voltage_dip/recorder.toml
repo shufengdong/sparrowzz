@@ -1,0 +1,30 @@
+[federate]
+time_step_s = 0.01
+end_time_s = 10.0
+broker = "tcp://127.0.0.1:23404"
+
+[recorder]
+subscribe = [
+  "ev-grid/meta/tick",
+  "ev-grid/device/load/base/enabled",
+  "ev-controller/permit",
+  "ev-controller/source_scale",
+  "ev-model/state",
+  "ev-model/commands",
+  "ev-grid/bus/evbus/1/v_mag",
+  "ev-grid/bus/evbus/2/v_mag",
+  "ev-grid/bus/evbus/3/v_mag",
+  "ev-grid/bus/basebus/1/v_mag",
+  "ev-grid/bus/basebus/2/v_mag",
+  "ev-grid/bus/basebus/3/v_mag",
+  "ev-grid/branch/l1/1/1/i_mag",
+  "ev-grid/branch/l2/1/1/i_mag",
+  "ev-grid/source/source/1/1/p_w",
+  "ev-grid/source/source/1/1/q_var",
+  "ev-grid/device/load/ev1/p_w",
+  "ev-grid/device/load/ev1/enabled",
+  "ev-grid/device/load/ev2/p_w",
+  "ev-grid/device/load/ev2/enabled",
+  "ev-grid/device/load/ev3/p_w",
+  "ev-grid/device/load/ev3/enabled"
+]

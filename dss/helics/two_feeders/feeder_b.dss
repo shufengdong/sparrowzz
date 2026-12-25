@@ -1,0 +1,25 @@
+Clear
+Set DefaultBaseFrequency=50
+
+! Small three-bus fixture for psa-helics study/mapping tests.
+New Circuit.psa_helics phases=3 bus1=source.1.2.3 basekv=12.47 pu=1.0 angle=0
+
+New Line.L1 phases=3 bus1=source.1.2.3 bus2=b1.1.2.3 length=1 units=km r1=.01 x1=.02 r0=.03 x0=.06 c1=0 c0=0
+
+
+New Load.load1 bus1=b1.1.2.3.0 phases=3 conn=wye model=1 kv=12.47 kw=100 kvar=30 vminpu=0 vmaxpu=100
+
+New PVSystem.bat1 phases=3 bus1=b1.1.2.3.0 conn=wye kv=12.47 kva=800 Pmpp=800 irradiance=1
+~ %cutin=0 %cutout=0 vminpu=0.9 vmaxpu=1.1 %r=50 %x=50 kvdc=0.7 kp=0.01 pitol=0.1 safevoltage=0 controlmode=GFL
+
+New Storage.pv1 phases=3 bus1=b1.1.2.3.0 conn=wye kv=12.47 kva=100
+~ kwrated=100 kwhrated=400 %stored=80 %reserve=20 state=DISCHARGING %discharge=40 %charge=100
+~ kvar=0 %effcharge=90 %effdischarge=92 %idlingkw=0 model=1
+~ %r=50 %x=50 kvdc=0.7 kp=0.01 pitol=0.1 safevoltage=0 controlmode=GFL
+
+New Relay.r1 monitoredobj=Line.L1 monitoredterm=1 switchedobj=Line.L1 switchedterm=1
+~ type=current phasetrip=1000000000 groundtrip=1000000000 shots=1 delay=0 breakertime=0
+~ normal=closed state=closed enabled=yes
+
+Set VoltageBases=[12.47]
+CalcVoltageBases

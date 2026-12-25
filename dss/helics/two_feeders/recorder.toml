@@ -1,0 +1,20 @@
+[federate]
+time_step_s = 0.005
+end_time_s = 0.5
+broker = "tcp://127.0.0.1:23404"
+
+[recorder]
+subscribe = [
+  "two-feeder-a/meta/tick",
+  "two-feeder-a/bus/b1/1/v_mag",
+  "two-feeder-a/branch/L1/1/1/i_mag",
+  "two-feeder-a/device/pvsystem/pv1/1/p_w",
+  "two-feeder-a/device/pvsystem/pv1/1/q_var",
+  "two-feeder-b/meta/tick",
+  "two-feeder-b/bus/b1/1/v_mag",
+  "two-feeder-b/branch/L1/1/1/i_mag",
+  "two-feeder-b/device/pvsystem/bat1/1/p_w",
+  "two-feeder-b/device/pvsystem/bat1/1/q_var",
+  "two-controller/source_scale_a",
+  "two-controller/source_scale_b"
+]

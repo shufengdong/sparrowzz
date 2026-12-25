@@ -1,0 +1,12 @@
+[federate]
+time_step_s = 0.005
+end_time_s = 0.5
+same_time = true
+
+[[timeline]]
+key = "two-controller/source_scale_a"
+points = [{tick = 0, value = [1.0, 0.0]}, {tick = 1, value = [0.98, 0.0]}]
+
+[[timeline]]
+key = "two-controller/source_scale_b"
+points = [{tick = 0, value = [1.0, 0.0]}, {tick = 1, value = [1.02, 0.0]}]

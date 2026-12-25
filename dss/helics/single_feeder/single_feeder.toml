@@ -1,0 +1,38 @@
+[federate]
+name = "psa-feeder-a"
+core = "zmq"
+broker = "tcp://127.0.0.1:23404"
+time_mode = { fixed_substeps = 2 }
+time_step_s = 0.01
+end_time_s = 1.0
+iterative = false
+max_iterations = 50
+abs_tol = 1e-9
+rel_tol = 1e-6
+
+[study]
+# 示例与集成测试共用的小型三相馈线。
+source = "feeder.dss"
+source_scale = [1.0, 0.0]
+result_tables = [
+  "bus_voltage",
+  "branch_current",
+  "pvsystem_state",
+  "storage_state",
+  "protection_state",
+  "frt_state",
+  "fault_state",
+]
+fault_ids = ["external_fault"]
+
+[inputs]
+source_scale = "controller/source_scale"
+load_scale = "controller/load_scale"
+required = false
+
+[[commands]]
+producer = "controller-a"
+target = "controller/commands"
+
+[outputs]
+report_dir = "run-output"

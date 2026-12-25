@@ -1,0 +1,27 @@
+case_id = "two_feeders"
+study = "rms"
+engine_contract = "psa-helics-parquet-v1"
+
+[time]
+step_s = 0.005
+end_s = 0.5
+
+[[roles]]
+role = "psa_rms_solver"
+federate_id = "two-feeder-a"
+config = "feeder_a.toml"
+
+[[roles]]
+role = "psa_rms_solver"
+federate_id = "two-feeder-b"
+config = "feeder_b.toml"
+
+[[roles]]
+role = "data_control"
+federate_id = "two-controller"
+config = "control.toml"
+
+[[roles]]
+role = "recorder"
+federate_id = "recorder"
+config = "recorder.toml"

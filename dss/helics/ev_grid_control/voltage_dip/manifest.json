@@ -1,0 +1,57 @@
+{
+  "schema_id": "psa-helics.case",
+  "schema_version": 1,
+  "case_id": "ev_grid_control_voltage_dip",
+  "study": "rms",
+  "engine_contract": "psa-helics-parquet-v1",
+  "required_capabilities": [
+    "rms",
+    "native_helics"
+  ],
+  "platforms": [],
+  "files": [
+    {
+      "path": "README.md",
+      "purpose": "data",
+      "byte_size": 1793,
+      "sha256": "fff6620df99bdcd79d7a3d866145db717ebd01e4a3c98dd8f7e8f336b452c3e0"
+    },
+    {
+      "path": "case.toml",
+      "purpose": "case_config",
+      "byte_size": 459,
+      "sha256": "961aa5cf6ae03d945a284cfd9202de9c594a499d866c7c67b700fa859d9f16d0",
+      "schema": "psa-helics.case/1"
+    },
+    {
+      "path": "control.toml",
+      "purpose": "config",
+      "byte_size": 969,
+      "sha256": "ebd7983ecd72bb4d40d410b4e7084796d7b063c9255ec94b84c11c7baecc5e90"
+    },
+    {
+      "path": "feeder.dss",
+      "purpose": "model",
+      "byte_size": 1551,
+      "sha256": "ffe065b1da3347a373e634cc49849ec702f4b52531981f5ac458b36d96070c01"
+    },
+    {
+      "path": "grid.toml",
+      "purpose": "config",
+      "byte_size": 572,
+      "sha256": "1b1ca4ccb01da651f95907aa65eacd284484c105692668e39983e84fe4ec8a29"
+    },
+    {
+      "path": "provenance.json",
+      "purpose": "provenance",
+      "byte_size": 207,
+      "sha256": "df624960aabc73689e5d7700d50d54917629cceccdeab4572c5df70970041e19"
+    },
+    {
+      "path": "recorder.toml",
+      "purpose": "config",
+      "byte_size": 810,
+      "sha256": "97b2bdf566422c5fecd1749b6180608437a4597544a687288dcd4193a2998151"
+    }
+  ]
+}

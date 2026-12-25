@@ -1,0 +1,15 @@
+[federate]
+time_step_s = 0.01
+end_time_s = 1.0
+broker = "tcp://127.0.0.1:23404"
+
+[recorder]
+subscribe = [
+  "psa-feeder-a/meta/tick",
+  "psa-feeder-a/bus/b1/1/v_mag",
+  "psa-feeder-a/branch/L1/1/1/i_mag",
+  "psa-feeder-a/device/pvsystem/pv1/1/p_w",
+  "psa-feeder-a/device/storage/bat1/1/p_w",
+  "controller/source_scale",
+  "controller/load_scale"
+]

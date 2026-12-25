@@ -1,0 +1,31 @@
+Clear
+Set DefaultBaseFrequency=60
+
+! Caldera 风格合成配电网：source -> basebus -> evbus，480 V 线电压。
+New Circuit.ev_grid phases=3 bus1=source.1.2.3 basekv=0.48 pu=1 angle=0 MVAsc3=2000 MVAsc1=2100 X1R1=10 X0R0=10
+
+New Line.l1 phases=3 bus1=source.1.2.3 bus2=basebus.1.2.3 length=1 units=none
+~ r1=0.003 x1=0.006 r0=0.009 x0=0.018 c1=0 c0=0
+New Line.l2 phases=3 bus1=basebus.1.2.3 bus2=evbus.1.2.3 length=1 units=none
+~ r1=0.003 x1=0.006 r0=0.009 x0=0.018 c1=0 c0=0
+
+New Load.base phases=3 bus1=basebus.1.2.3.0 conn=wye model=1 kv=0.48 kw=20 kvar=5
+~ vminpu=0 vmaxpu=100 enabled=yes
+
+New Load.ev1 phases=3 bus1=evbus.1.2.3.0 conn=wye model=1 kv=0.48 kw=7.2 kvar=0
+~ vminpu=0 vmaxpu=100 enabled=no
+New Load.ev2 phases=3 bus1=evbus.1.2.3.0 conn=wye model=1 kv=0.48 kw=7.2 kvar=0
+~ vminpu=0 vmaxpu=100 enabled=no
+New Load.ev3 phases=3 bus1=evbus.1.2.3.0 conn=wye model=1 kv=0.48 kw=7.2 kvar=0
+~ vminpu=0 vmaxpu=100 enabled=no
+
+! 仅用于复用已接纳的 GFL 动态锚点；1 kW 不作为 EV 电源。
+! PSA 的 PV GFL 锚点在该强源 480 V 网络上于 h=0.01 约 0.3~0.5 s 后预测/校正不收敛；
+! 用同一 GFL 控制参数的 IDLING Storage 锚点保留动态准入，且不注入 EV 功率。
+New Storage.anchor phases=3 bus1=source.1.2.3 conn=delta kv=0.48 kva=1
+~ kwrated=1 kwhrated=100 %stored=50 %reserve=20 state=IDLING %discharge=0 %charge=100
+~ kvar=0 %effcharge=90 %effdischarge=92 %idlingkw=0 model=1
+~ %r=50 %x=50 kvdc=0.6 kp=0.006 pitol=1 safevoltage=80 controlmode=GFL
+
+Set VoltageBases=[0.48]
+CalcVoltageBases
