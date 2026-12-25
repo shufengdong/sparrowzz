@@ -1,0 +1,161 @@
+{
+  "schema_id": "psa-helics.examples",
+  "schema_version": 1,
+  "support_files": [
+    "ev_grid_control/charge_events.csv",
+    "ev_grid_control/expected.json"
+  ],
+  "support_dirs": [
+    "distribution_microgrids",
+    "tools"
+  ],
+  "examples": [
+    {
+      "id": "single_feeder",
+      "case_dir": "single_feeder",
+      "runner": "cosim",
+      "required_features": [
+        "native-helics"
+      ],
+      "checks": {
+        "last_tick": 100,
+        "processes": 3
+      }
+    },
+    {
+      "id": "two_feeders",
+      "case_dir": "two_feeders",
+      "runner": "cosim",
+      "required_features": [
+        "native-helics"
+      ],
+      "checks": {
+        "last_tick": 100,
+        "processes": 4
+      }
+    },
+    {
+      "id": "ev_unmanaged",
+      "case_dir": "ev_grid_control/unmanaged",
+      "runner": "cosim",
+      "required_features": [
+        "native-helics"
+      ],
+      "checks": {
+        "last_tick": 1000,
+        "processes": 4,
+        "peak_w": 21600.0,
+        "voltage_dip": false,
+        "energy_kwh": [
+          0.018,
+          0.012,
+          0.01
+        ]
+      }
+    },
+    {
+      "id": "ev_managed",
+      "case_dir": "ev_grid_control/managed",
+      "runner": "cosim",
+      "required_features": [
+        "native-helics"
+      ],
+      "checks": {
+        "last_tick": 1000,
+        "processes": 4,
+        "peak_w": 14400.0,
+        "voltage_dip": false,
+        "energy_kwh": [
+          0.018,
+          0.006,
+          0.002
+        ]
+      }
+    },
+    {
+      "id": "ev_voltage_dip",
+      "case_dir": "ev_grid_control/voltage_dip",
+      "runner": "cosim",
+      "required_features": [
+        "native-helics"
+      ],
+      "checks": {
+        "last_tick": 1000,
+        "processes": 4,
+        "peak_w": 14400.0,
+        "voltage_dip": true
+      }
+    },
+    {
+      "id": "ieee34_one_microgrid",
+      "case_dir": "ieee34_one_microgrid",
+      "runner": "cosim",
+      "required_features": [
+        "native-helics",
+        "qsts-mumps"
+      ],
+      "checks": {
+        "last_tick": 60,
+        "processes": 4
+      }
+    },
+    {
+      "id": "ieee34_three_microgrids",
+      "case_dir": "ieee34_three_microgrids",
+      "runner": "cosim",
+      "required_features": [
+        "native-helics",
+        "qsts-mumps"
+      ],
+      "checks": {
+        "last_tick": 60,
+        "processes": 6
+      }
+    },
+    {
+      "id": "td_tsa_dsa",
+      "case_dir": "td_tsa_dsa",
+      "runner": "td",
+      "required_features": [
+        "native-helics",
+        "qsts-mumps",
+        "td-tsa"
+      ],
+      "checks": {
+        "ticks": 288,
+        "pf_count": 288,
+        "opf_count": 96,
+        "processes": 2,
+        "endpoint_s": 86400.0,
+        "last_sample_s": 86100.0
+      }
+    },
+    {
+      "id": "transmission_distribution_microgrid",
+      "case_dir": "transmission_distribution_microgrid",
+      "runner": "hierarchical",
+      "required_features": [
+        "native-helics",
+        "qsts-mumps",
+        "td-tsa"
+      ],
+      "checks": {
+        "ticks": 61,
+        "pf_count": 61,
+        "processes": 3,
+        "endpoint_s": 3660.0,
+        "change_ticks": [
+          15,
+          45
+        ],
+        "last_sample_s": 3600.0
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "id": "td_pypower",
+      "reason": "运行时由 Python/PYPOWER 求解主网，按用户要求保留在 psa-helics/examples/td_pypower。"
+    }
+  ]
+}
