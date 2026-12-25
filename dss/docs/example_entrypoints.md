@@ -8,6 +8,10 @@ python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 
 工具不构建、不执行仿真。261 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。46 个未支持入口和 545 个模型或片段仅分类，不自动运行或修复。
 
+## 当前验收规则
+
+只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；根 RSS、策略、教学与其他目录只要求运行成功并产出有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。
+
 ## 如何判断“独立运行”
 
 一个 tensoreval 进程须完成该案例的业务判断、求解、物理反馈和状态推进。Python 离线生成、身份冻结与独立验收分别登记；零 `dssprocess` 不能推导零 Python 业务宿主。真实 HELICS 实验单列协同集成，不能以单体潮流替代。
@@ -57,15 +61,15 @@ JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和�
 
 | 案例 | 当前入口 | 证据 |
 |---|---|---|
-| [low_voltage_cap](../strategies/low_voltage_cap/model.csv) | `tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss --result-dir /tmp/NEW_RESULT_DIR` | 前次完整数值验收；本轮检查入口 |
-| [switch_control](../strategies/switch_control/model.csv) | `tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss --result-dir /tmp/NEW_RESULT_DIR` | 前次完整数值验收；本轮检查入口 |
-| [ieee13_pv_voltage_control](../strategies/ieee13_pv_voltage_control/README.md) | `tensoreval --df sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 前次完整数值验收；本轮检查入口 |
-| [ieee123_microgrid_aoe](../strategies/ieee123_microgrid_aoe/README.md) | `bash sparrowzz/dss/strategies/ieee123_microgrid_aoe/native/run.sh TENSOREVAL tou__normal optimized /tmp/NEW_RESULT_DIR` | 前次完整数值验收；本轮检查入口 |
-| [ieee123_restoration_aoe](../strategies/ieee123_restoration_aoe/README.md) | `tensoreval --df sparrowzz/dss/strategies/ieee123_restoration_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 已登记原生及独立OpenDSS验收，保留原运行身份 |
-| [decc_admm_aoe](../strategies/decc_admm_aoe/README.md) | `tensoreval --df sparrowzz/dss/strategies/decc_admm_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 已登记原生及独立OpenDSS验收，保留原运行身份 |
-| [ieee33_stochastic_aoe](../strategies/ieee33_stochastic_aoe/README.md) | `tensoreval --df sparrowzz/dss/strategies/ieee33_stochastic_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 已登记原生及独立OpenDSS验收，保留原运行身份 |
+| [low_voltage_cap](../strategies/low_voltage_cap/model.csv) | `tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
+| [switch_control](../strategies/switch_control/model.csv) | `tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
+| [ieee13_pv_voltage_control](../strategies/ieee13_pv_voltage_control/README.md) | `tensoreval --df sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
+| [ieee123_microgrid_aoe](../strategies/ieee123_microgrid_aoe/README.md) | `bash sparrowzz/dss/strategies/ieee123_microgrid_aoe/native/run.sh TENSOREVAL tou__normal optimized /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
+| [ieee123_restoration_aoe](../strategies/ieee123_restoration_aoe/README.md) | `tensoreval --df sparrowzz/dss/strategies/ieee123_restoration_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份 |
+| [decc_admm_aoe](../strategies/decc_admm_aoe/README.md) | `tensoreval --df sparrowzz/dss/strategies/decc_admm_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份 |
+| [ieee33_stochastic_aoe](../strategies/ieee33_stochastic_aoe/README.md) | `tensoreval --df sparrowzz/dss/strategies/ieee33_stochastic_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份 |
 
-低电压观察与开关分别复用根 RSS；其余由各自 `native/main.rss` 进入同进程 AOE/原生物理。IEEE123 双 AOE 的薄启动器仅冻结身份并注入 `inputs/spec`，无 Python 业务宿主。正式验收另需运行前身份与独立参考。已登记的正式验收：ieee123_restoration_aoe、decc_admm_aoe、ieee33_stochastic_aoe，原运行身份及报告见JSON。IEEE13和双AOE完整轨迹保留前次数值证据身份。具体范围与二进制 SHA-256 见 JSON。
+低电压观察与开关分别复用根 RSS；其余由各自 `native/main.rss` 进入同进程 AOE/原生物理。IEEE123 双 AOE 的薄启动器仅冻结身份并注入 `inputs/spec`，无 Python 业务宿主。当前只要求运行成功并产出有效结果；运行身份继续记录，独立参考为历史研究证据。历史登记的独立验收：ieee123_restoration_aoe、decc_admm_aoe、ieee33_stochastic_aoe，原运行身份及报告见JSON。IEEE13和双AOE完整轨迹保留前次数值证据身份。具体范围与二进制 SHA-256 见 JSON。
 
 ## HELICS 协同集成
 

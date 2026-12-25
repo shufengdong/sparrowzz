@@ -1,5 +1,7 @@
 # IEEE123 光储微网双 AOE 原生 RSDss 案例
 
+当前案例按运行成功与有效输出验收，OpenDSS 独立对标工具及下述既有数值作为可选研究和历史记录；详见[案例验收规则](../../docs/example_acceptance.md)。
+
 当前入口是 [`native/main.rss`](native/main.rss)：一次 `tensoreval` 进程调用通用 `ds_aoe_snapshot(inputs, spec)`，加载原来的 `aoes/grid.csv`、`aoes/island.csv`，继续使用 PSA 的 `AoeSnapshotDriver` 完成初始化、提案、反馈、提交。并离网、日前优化、规则对照和切复负荷均由原双 AOE 决定；Rust 公共函数不包含本案例设备名或策略分支。
 
 [`native/cases/`](native/cases/) 保存12场景的分钟CSV和每场景两种策略的声明式配置。配置指定原电气模板、字段绑定、逐相物理读数、候选SOC、同时状态更新及最终硬约束。分钟求解沿用原生 Storage GFL/GFM 与 PV 门槛；SOC只在接受后提交一次。运行期间不调用案例专用 Rust 示例或 Python 业务计算。

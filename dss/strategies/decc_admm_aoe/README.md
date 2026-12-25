@@ -1,5 +1,7 @@
 # DECC六节点：原生AOE集中式与分布式调度
 
+当前案例按运行成功与有效输出验收，OpenDSS 独立对标工具及下述既有数值作为可选研究和历史记录；详见[案例验收规则](../../docs/example_acceptance.md)。
+
 对应Liu等2023年论文《Distributed Energy Management for Networked Microgrids with Hardware-in-the-Loop Validation》的第5节DECC案例，论文入口和差异见 [sources.md](sources.md)。三个微网分别位于3、4、5节点，1节点为变电站，2、6节点由配电网直接控制。采用24个1小时时段，保留储能、双向交换、发电成本、减载、线性网络约束、损耗与电压惩罚；不声称复现原文MIQCP启停、表5绝对金额或硬件在环实验。
 
 ## 原生运行

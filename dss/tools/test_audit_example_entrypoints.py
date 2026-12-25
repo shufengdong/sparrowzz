@@ -11,6 +11,12 @@ spec = importlib.util.spec_from_file_location('audit_example_entrypoints', MODUL
 audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 class AuditContract(unittest.TestCase):
+    def test_only_bundle_inventory_requires_opendss_parity(self):
+        self.assertEqual(audit.official_inventory()['acceptance'], 'opendss_fixed_reference')
+        for entry in audit.root_entries() + audit.strategy_entries() + audit.teaching_entries()['entries']:
+            self.assertEqual(entry['acceptance'], 'runtime')
+        for entry in audit.helics_entries():
+            self.assertEqual(entry['acceptance'], 'runtime_protocol')
     def test_rss_dependency_rejects_missing_source(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory); source=root/'case.rss'

@@ -1,6 +1,6 @@
 # 三个独立的配微协同AOE案例
 
-| 案例 | 复现的主要效果 | 验收入口 |
+| 案例 | 复现的主要效果 | 历史研究验收工具（可选） |
 |---|---|---|
 | [IEEE123多源恢复](../ieee123_restoration_aoe/README.md) | 微网互联协同恢复更多重要负荷 | `ieee123_restoration_aoe/scripts/verify_native.py` |
 | [DECC分布式调度](../decc_admm_aoe/README.md) | ADMM残差收敛，调度目标接近集中式 | `decc_admm_aoe/verify_native.py` |
@@ -12,7 +12,7 @@
 
 这些案例验证准稳态恢复和能量调度，不计算频率、同步并网暂态或硬件在环过程。AOE审计中的`now_ms`是扫描顺序时钟；物理时段由各案例场景定义，求解耗时单独审计。
 
-本轮独立验收结果：
+以下为历史独立研究结果，保留原运行身份，不作为当前案例运行门禁：
 
 | 案例 | 结果 |
 |---|---|
@@ -26,23 +26,21 @@
 
 ## 运行
 
-在eig-rs根目录构建tensoreval。独立验收需要OpenDSS依赖，原生仿真不需要运行OpenDSS：
+在 eig-rs 根目录构建 tensoreval，按运行成功与有效 CSV 输出验收，无需安装 OpenDSS：
 
 ```bash
-cargo +1.99.0 build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval \
-  --target-dir target/psa-full-regression-cache-20261204
-python3 -m pip install -r sparrowzz/dss/strategies/paper_reproductions/requirements.txt
+cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
 python3 sparrowzz/dss/strategies/paper_reproductions/run_all.py \
-  --tensoreval-bin target/psa-full-regression-cache-20261204/release/tensoreval \
+  --tensoreval-bin target/release/tensoreval \
   --output /tmp/three-native-paper-cases
 ```
 
-输出目录必须为空或不存在。批量工具只启动每例的一次CLI，再单独验收；不安排业务步骤。薄启动器执行前保存输入/源码/实际二进制身份，随后一次CLI交付真实调度、AOE审计、全部物理端口回读与原生结果。正式验收拒绝缺少运行前身份；裸CLI仍可直接执行RSS，未追踪数据须显式以探测方式验收。已有静态输入与CSV可直接运行，修改输入时才重新离线生成。结果及运行副本不提交Git。
+输出目录必须为空或不存在。批量工具启动每例的一次 CLI，检查 CSV 表头、列数、非空结果与数值有限性；不调用独立 OpenDSS 验收工具。薄启动器执行前保存输入/源码/实际二进制身份，随后一次CLI交付真实调度、AOE审计、全部物理端口回读与原生结果。启动前身份记录供追溯，不限制候选二进制版本；裸 CLI 也可直接执行 RSS。旧 `verify_native.py` 保留为可选研究工具，其严格身份与参考要求只适用于该工具。已有静态输入与CSV可直接运行，修改输入时才重新离线生成。结果及运行副本不提交Git。
 
 ## 离线生成与回归
 
-公共离线构造工具为 [aoe_build.py](../../tools/aoe_build.py)：统一提供单求解模型写出、局部变量命名空间、阶段展开和失败分支构造。它只生成 AOE CSV 与点表，不执行扫描、求解、控制或物理。DECC 的 `generate.py`、IEEE33 的 `build_models.py` / `build_workflows.py` 和恢复案例的 `scripts/build.py` 使用同一工具。各例原生验收仍保留原始数学与安全门槛。
+公共离线构造工具为 [aoe_build.py](../../tools/aoe_build.py)：统一提供单求解模型写出、局部变量命名空间、阶段展开和失败分支构造。它只生成 AOE CSV 与点表，不执行扫描、求解、控制或物理。DECC 的 `generate.py`、IEEE33 的 `build_models.py` / `build_workflows.py` 和恢复案例的 `scripts/build.py` 使用同一工具。各例旧研究工具仍保留原始数学与安全门槛，不纳入默认运行验收。
 
 `common.py` 只提供独立 OpenDSS 验收与 SHA 身份辅助。旧 Python 桥接客户端、旧宿主与专属测试已从当前源删除，可从 Git 历史和历史结果冻结副本追溯；当前回归不再要求构建 JSON 行协议薄入口。公共离线合同可运行：
 

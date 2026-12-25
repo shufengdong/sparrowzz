@@ -1,5 +1,7 @@
 # tensoreval RSS 文档索引
 
+[案例验收规则](example_acceptance.md)：仅 `rssbundle/` 固定 OpenDSS 数值基准；其他案例检查运行与有效输出，候选引擎不绑定版本。
+
 本目录描述 `tensoreval --dataframe` 执行的 RustScriptSimulation（RSS）脚本、
 `with_dsa` 提供的配电系统分析函数，以及独立 PSA HELICS 引擎的应用合同。文档以当前仓库生产代码为准，目标是让用户和
 代码智能体能够从仿真需求生成可运行、可检查的 `.rss` 脚本。

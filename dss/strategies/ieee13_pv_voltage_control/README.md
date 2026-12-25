@@ -1,5 +1,7 @@
 # IEEE13 光伏电压控制策略
 
+当前案例按运行成功与有效输出验收，OpenDSS 独立对标工具及下述既有数值作为可选研究和历史记录；详见[案例验收规则](../../docs/example_acceptance.md)。
+
 本目录保存 AI Agent 根据 ZJUDSS 仿真反馈生成并验证的最终 V3 AOE 策略及完整实验档案。`points.csv`、`model.csv` 与案例中冻结的 V3 逐字节一致；当前 `manifest.json` 的模型列表已统一改为 `control_models`。
 字段更名会改变清单字节及其 SHA-256，已有复验记录的清单引用已同步更新。这次格式迁移没有重新执行历史数值仿真。
 

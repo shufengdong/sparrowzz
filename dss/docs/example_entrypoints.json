@@ -1,5 +1,13 @@
 {
   "schema": "dss.example-entrypoints/1",
+  "acceptance_policy": {
+    "opendss_parity_scope": "sparrowzz/dss/rssbundle",
+    "other_examples": "runtime",
+    "helics_examples": "runtime_protocol",
+    "reference": "固定输入、OpenDSS参考数据、比较量及容差；不随候选引擎版本更新",
+    "candidate_binary_identity": "record_only",
+    "documentation": "sparrowzz/dss/docs/example_acceptance.md"
+  },
   "scope": "目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的261 bundle",
   "evidence_levels": {
     "static": "本轮检查入口/显式依赖或声明的哈希；不证明数值",
@@ -8,6 +16,8 @@
     "integration": "真实broker/federates协议验收，单体潮流不等价"
   },
   "official_inventory": {
+    "acceptance": "opendss_fixed_reference",
+    "candidate_binary_identity": "record_only",
     "evidence_level": "此前已检查；本轮仅复用既有报告，不读 bundle manifest、不重复哈希/投影/仿真",
     "source": "sparrowzz/dss/rssbundle/conversion_report.csv",
     "publication_evidence": "sparrowzz/dss/rssbundle/README.md",
@@ -9402,6 +9412,7 @@
   "root_rss": [
     {
       "path": "sparrowzz/dss/4bus_daily_qsts.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_qsts",
         "import_dss"
@@ -9436,6 +9447,7 @@
     },
     {
       "path": "sparrowzz/dss/4bus_dy_run.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_dss_execution_plan"
       ],
@@ -9469,6 +9481,7 @@
     },
     {
       "path": "sparrowzz/dss/IEEE13Nodeckt_harmonic_run.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_dss_harmonic_plan"
       ],
@@ -9503,6 +9516,7 @@
     },
     {
       "path": "sparrowzz/dss/aoe_low_voltage_cap_qsts.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_qsts",
         "import_dss"
@@ -9541,6 +9555,7 @@
     },
     {
       "path": "sparrowzz/dss/aoe_switch_control_qsts.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_newton_raphson_qsts",
         "import_dss"
@@ -9580,6 +9595,7 @@
     },
     {
       "path": "sparrowzz/dss/bmopf_4bus_power_flow.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_pf",
         "import_bmopf"
@@ -9614,6 +9630,7 @@
     },
     {
       "path": "sparrowzz/dss/bmopf_ieee13_power_flow.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_pf",
         "import_bmopf"
@@ -9648,6 +9665,7 @@
     },
     {
       "path": "sparrowzz/dss/bmopf_ieee34_power_flow.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_pf",
         "import_bmopf"
@@ -9682,6 +9700,7 @@
     },
     {
       "path": "sparrowzz/dss/case14_4bus_master_slave_pf.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_pf",
         "import_dss"
@@ -9777,6 +9796,7 @@
     },
     {
       "path": "sparrowzz/dss/ieee123_power_flow.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_pf",
         "import_dss"
@@ -9811,6 +9831,7 @@
     },
     {
       "path": "sparrowzz/dss/ieee13_daily_qsts.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_qsts",
         "import_dss"
@@ -9845,6 +9866,7 @@
     },
     {
       "path": "sparrowzz/dss/ieee13_harmonic.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_harmonic_study",
         "import_dss"
@@ -9880,6 +9902,7 @@
     },
     {
       "path": "sparrowzz/dss/ieee13_power_flow.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_pf",
         "import_dss"
@@ -9914,6 +9937,7 @@
     },
     {
       "path": "sparrowzz/dss/ieee13_short_circuit.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_fault_study",
         "import_dss"
@@ -9948,6 +9972,7 @@
     },
     {
       "path": "sparrowzz/dss/ieee34Mod1_harmonic_run.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_dss_harmonic_plan"
       ],
@@ -9982,6 +10007,7 @@
     },
     {
       "path": "sparrowzz/dss/ieee34_harmonic.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_harmonic_study",
         "import_dss"
@@ -10017,6 +10043,7 @@
     },
     {
       "path": "sparrowzz/dss/ieee34_power_flow.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_pf",
         "import_dss"
@@ -10051,6 +10078,7 @@
     },
     {
       "path": "sparrowzz/dss/ieee34_short_circuit.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_fault_study",
         "import_dss"
@@ -10087,6 +10115,7 @@
   "strategies": [
     {
       "path": "sparrowzz/dss/aoe_low_voltage_cap_qsts.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_qsts",
         "import_dss"
@@ -10118,10 +10147,11 @@
       ],
       "previous_binary_sha256": "3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e",
       "previous_scope": "同一二进制七例；IEEE123双AOE 12场景×2策略完整日、IEEE13 120步、三论文案例独立OpenDSS验收、低电压/开关原RSS",
-      "formal_verification": "正式验收另要求启动前身份记录和独立参考；裸 CLI 仿真完成与正式验收通过分别判断"
+      "formal_verification": "当前验收要求运行成功并产出有效结果；独立参考仅保留历史研究记录"
     },
     {
       "path": "sparrowzz/dss/aoe_switch_control_qsts.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_newton_raphson_qsts",
         "import_dss"
@@ -10153,10 +10183,11 @@
       ],
       "previous_binary_sha256": "3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e",
       "previous_scope": "同一二进制七例；IEEE123双AOE 12场景×2策略完整日、IEEE13 120步、三论文案例独立OpenDSS验收、低电压/开关原RSS",
-      "formal_verification": "正式验收另要求启动前身份记录和独立参考；裸 CLI 仿真完成与正式验收通过分别判断"
+      "formal_verification": "当前验收要求运行成功并产出有效结果；独立参考仅保留历史研究记录"
     },
     {
       "path": "sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_radial_qsts",
         "import_bmopf",
@@ -10193,10 +10224,11 @@
       ],
       "previous_binary_sha256": "3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e",
       "previous_scope": "同一二进制七例；IEEE123双AOE 12场景×2策略完整日、IEEE13 120步、三论文案例独立OpenDSS验收、低电压/开关原RSS",
-      "formal_verification": "正式验收另要求启动前身份记录和独立参考；裸 CLI 仿真完成与正式验收通过分别判断"
+      "formal_verification": "当前验收要求运行成功并产出有效结果；独立参考仅保留历史研究记录"
     },
     {
       "path": "sparrowzz/dss/strategies/ieee123_microgrid_aoe/native/main.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_aoe_snapshot"
       ],
@@ -10218,10 +10250,11 @@
       ],
       "previous_binary_sha256": "3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e",
       "previous_scope": "同一二进制七例；IEEE123双AOE 12场景×2策略完整日、IEEE13 120步、三论文案例独立OpenDSS验收、低电压/开关原RSS",
-      "formal_verification": "正式验收另要求启动前身份记录和独立参考；裸 CLI 仿真完成与正式验收通过分别判断"
+      "formal_verification": "当前验收要求运行成功并产出有效结果；独立参考仅保留历史研究记录"
     },
     {
       "path": "sparrowzz/dss/strategies/ieee123_restoration_aoe/native/main.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_pf_batch",
         "import_df",
@@ -10274,7 +10307,7 @@
       ],
       "previous_binary_sha256": "3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e",
       "previous_scope": "同一二进制七例；IEEE123双AOE 12场景×2策略完整日、IEEE13 120步、三论文案例独立OpenDSS验收、低电压/开关原RSS",
-      "formal_verification": "正式验收另要求启动前身份记录和独立参考；裸 CLI 仿真完成与正式验收通过分别判断",
+      "formal_verification": "当前验收要求运行成功并产出有效结果；独立参考仅保留历史研究记录",
       "current_formal_validation": {
         "passed": true,
         "binary_sha256": "3f56366625b8421fa9ce173dbb65badf2c03ee1924b050c7c40bd45b44ffb4a2",
@@ -10283,6 +10316,7 @@
     },
     {
       "path": "sparrowzz/dss/strategies/decc_admm_aoe/native/main.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_pf_batch",
         "import_df",
@@ -10319,7 +10353,7 @@
       ],
       "previous_binary_sha256": "3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e",
       "previous_scope": "同一二进制七例；IEEE123双AOE 12场景×2策略完整日、IEEE13 120步、三论文案例独立OpenDSS验收、低电压/开关原RSS",
-      "formal_verification": "正式验收另要求启动前身份记录和独立参考；裸 CLI 仿真完成与正式验收通过分别判断",
+      "formal_verification": "当前验收要求运行成功并产出有效结果；独立参考仅保留历史研究记录",
       "current_formal_validation": {
         "passed": true,
         "binary_sha256": "3f56366625b8421fa9ce173dbb65badf2c03ee1924b050c7c40bd45b44ffb4a2",
@@ -10328,6 +10362,7 @@
     },
     {
       "path": "sparrowzz/dss/strategies/ieee33_stochastic_aoe/native/main.rss",
+      "acceptance": "runtime",
       "functions": [
         "ds_pf_batch",
         "import_df",
@@ -10364,7 +10399,7 @@
       ],
       "previous_binary_sha256": "3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e",
       "previous_scope": "同一二进制七例；IEEE123双AOE 12场景×2策略完整日、IEEE13 120步、三论文案例独立OpenDSS验收、低电压/开关原RSS",
-      "formal_verification": "正式验收另要求启动前身份记录和独立参考；裸 CLI 仿真完成与正式验收通过分别判断",
+      "formal_verification": "当前验收要求运行成功并产出有效结果；独立参考仅保留历史研究记录",
       "current_formal_validation": {
         "passed": true,
         "binary_sha256": "3f56366625b8421fa9ce173dbb65badf2c03ee1924b050c7c40bd45b44ffb4a2",
@@ -10375,6 +10410,7 @@
   "helics_integration": [
     {
       "path": "sparrowzz/dss/helics/ieee34_one_microgrid",
+      "acceptance": "runtime_protocol",
       "kind": "真实 HELICS 协同集成实验",
       "cli": "tensoreval-helics cosim run --case ieee34_one_microgrid --result-dir /tmp/NEW_RESULT_DIR",
       "tensoreval_monolithic_equivalent": false,
@@ -10395,6 +10431,7 @@
     },
     {
       "path": "sparrowzz/dss/helics/ieee34_three_microgrids",
+      "acceptance": "runtime_protocol",
       "kind": "真实 HELICS 协同集成实验",
       "cli": "tensoreval-helics cosim run --case ieee34_three_microgrids --result-dir /tmp/NEW_RESULT_DIR",
       "tensoreval_monolithic_equivalent": false,
@@ -10586,6 +10623,7 @@
     "entries": [
       {
         "path": "sparrowzz/dss/examples/microgrid_snapshots/gfl.rss",
+        "acceptance": "runtime",
         "functions": [
           "ds_dss_execution_plan"
         ],
@@ -10610,6 +10648,7 @@
       },
       {
         "path": "sparrowzz/dss/examples/microgrid_snapshots/gfm.rss",
+        "acceptance": "runtime",
         "functions": [
           "ds_dss_execution_plan"
         ],
@@ -10634,6 +10673,7 @@
       },
       {
         "path": "sparrowzz/dss/examples/microgrid_snapshots/invalid-result.rss",
+        "acceptance": "runtime",
         "functions": [
           "ds_dss_execution_plan"
         ],
@@ -10658,6 +10698,7 @@
       },
       {
         "path": "sparrowzz/dss/examples/microgrid_snapshots/minimal.rss",
+        "acceptance": "runtime",
         "functions": [
           "ds_dss_execution_plan"
         ],
@@ -10682,6 +10723,7 @@
       },
       {
         "path": "sparrowzz/dss/examples/microgrid_snapshots/pv100.rss",
+        "acceptance": "runtime",
         "functions": [
           "ds_dss_execution_plan"
         ],
@@ -10706,6 +10748,7 @@
       },
       {
         "path": "sparrowzz/dss/examples/microgrid_snapshots/pv300.rss",
+        "acceptance": "runtime",
         "functions": [
           "ds_dss_execution_plan"
         ],
@@ -10730,6 +10773,7 @@
       },
       {
         "path": "sparrowzz/dss/examples/microgrid_snapshots/read-pv.rss",
+        "acceptance": "runtime",
         "functions": [],
         "dependencies": [],
         "errors": [],
@@ -10747,6 +10791,7 @@
       },
       {
         "path": "sparrowzz/dss/examples/microgrid_snapshots/read-results.rss",
+        "acceptance": "runtime",
         "functions": [],
         "dependencies": [],
         "errors": [],

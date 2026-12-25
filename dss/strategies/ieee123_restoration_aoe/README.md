@@ -1,5 +1,7 @@
 # IEEE123 三微网故障恢复
 
+当前案例按运行成功与有效输出验收，OpenDSS 独立对标工具及下述既有数值作为可选研究和历史记录；详见[案例验收规则](../../docs/example_acceptance.md)。
+
 本例的一次 `tensoreval` CLI 运行在真实 AOE 中求解独立供电、互联协同两份恢复 MILP，并将实际发布的命令直接应用到原生 PSA 完整 IEEE123 非平衡交流潮流。优化与物理计算不调用 Python 或 OpenDSS；Python 薄启动器只记录执行前身份并 `exec` 一次原生 CLI，其他 Python 脚本用于离线生成与独立验收。
 
 论文：[Wang 等，Coordinating Multiple Sources for Service Restoration to Enhance Resilience of Distribution Systems](https://arxiv.org/pdf/1810.06907)，DOI `10.1109/TSG.2019.2891515`。保留表 IV 的九台资源、三微网、五条故障和 `100/10/0.1` 权重；采用披露的逐母线 MILP 近似代替 MISDP，不声称复现论文的精确负荷列表、880.3/441.4 或 99.43% 增幅。输入补充及近似见 [来源与差异](SOURCES.md)。

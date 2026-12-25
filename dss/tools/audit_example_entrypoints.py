@@ -63,7 +63,8 @@ def audit_rss(path, root=REPOSITORY):
                 errors.append('缺少策略目录：' + relative(dep, root))
     visit(path)
     text = path.read_text() if path.is_file() else ''
-    return {'path': relative(path, root), 'functions': sorted(set(re.findall(r'\b((?:ds_|import_|project_dss)[\w]+)\s*\(', text))),
+    return {'path': relative(path, root), 'acceptance': 'runtime',
+            'functions': sorted(set(re.findall(r'\b((?:ds_|import_|project_dss)[\w]+)\s*\(', text))),
             'dependencies': [{'path': key, 'exists': value} for key, value in sorted(dependencies.items())],
             'errors': sorted(set(errors))}
 
@@ -74,7 +75,9 @@ def official_inventory():
         rows = list(csv.DictReader(stream))
     groups = {key: [row for row in rows if row['status'] == key]
               for key in ['converted', 'unsupported', 'not_standalone_entry']}
-    return {'evidence_level': '此前已检查；本轮仅复用既有报告，不读 bundle manifest、不重复哈希/投影/仿真',
+    return {'acceptance': 'opendss_fixed_reference',
+            'candidate_binary_identity': 'record_only',
+            'evidence_level': '此前已检查；本轮仅复用既有报告，不读 bundle manifest、不重复哈希/投影/仿真',
             'source': 'sparrowzz/dss/rssbundle/conversion_report.csv',
             'publication_evidence': 'sparrowzz/dss/rssbundle/README.md',
             'counts': {key: len(value) for key, value in groups.items()},
@@ -122,7 +125,7 @@ def strategy_entries():
                               'psa/docs/PSA_IMPORT_AND_RELEASE.md'],
                     previous_binary_sha256='3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e',
                     previous_scope='同一二进制七例；IEEE123双AOE 12场景×2策略完整日、IEEE13 120步、三论文案例独立OpenDSS验收、低电压/开关原RSS',
-                    formal_verification='正式验收另要求启动前身份记录和独立参考；裸 CLI 仿真完成与正式验收通过分别判断')
+                    formal_verification='当前验收要求运行成功并产出有效结果；独立参考仅保留历史研究记录')
         rows.append(item)
     return rows
 
@@ -142,7 +145,7 @@ def helics_entries():
                 errors.append('资产路径越界：' + item['path'])
             elif not target.is_file() or digest(target) != item['sha256']:
                 errors.append('资产缺失或哈希不符：' + item['path'])
-        rows.append({'path': relative(directory), 'kind': '真实 HELICS 协同集成实验',
+        rows.append({'path': relative(directory), 'acceptance': 'runtime_protocol', 'kind': '真实 HELICS 协同集成实验',
                      'cli': 'tensoreval-helics cosim run --case ' + case['case_id'] + ' --result-dir /tmp/NEW_RESULT_DIR',
                      'tensoreval_monolithic_equivalent': False,
                      'runtime_dependencies': ['tensoreval-helics', 'HELICS 3.7.1 与发行依赖', '本机 broker 与独立 federate 角色进程', 'Parquet 案例资产'],
@@ -242,6 +245,11 @@ def make_catalog(execution_evidence):
                                                   'report_path': paper_report.get('report_path')}
             item['evidence_level'] = '已登记正式原生运行及独立OpenDSS验收；原运行身份见execution_evidence，不代表本次重跑'
     return {'schema': 'dss.example-entrypoints/1',
+            'acceptance_policy': {'opendss_parity_scope': 'sparrowzz/dss/rssbundle',
+                                  'other_examples': 'runtime', 'helics_examples': 'runtime_protocol',
+                                  'reference': '固定输入、OpenDSS参考数据、比较量及容差；不随候选引擎版本更新',
+                                  'candidate_binary_identity': 'record_only',
+                                  'documentation': 'sparrowzz/dss/docs/example_acceptance.md'},
             'scope': f"目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的{official['counts']['converted']} bundle",
             'evidence_levels': {'static': '本轮检查入口/显式依赖或声明的哈希；不证明数值',
                                 'previous_numeric': '已读取的前次实际完整验收；不能冒充本轮当前源码重跑',
@@ -259,10 +267,12 @@ def render(data):
                        '已登记的历史回归：MEMS库' + str(regression['mems_library_passed']) + '项及dss_script ' + str(regression['dss_script_passed']) +
                        '项通过，跳过 `' + regression['filtered_test'] + '`；不代表本次更新重新执行。')
     paper_names = [item['name'] for item in data['strategies'] if item.get('current_formal_validation', {}).get('passed')]
-    paper_text = ('已登记的正式验收：' + '、'.join(paper_names) + '，原运行身份及报告见JSON。') if paper_names else '正式验收尚未登记。'
+    paper_text = ('历史登记的独立验收：' + '、'.join(paper_names) + '，原运行身份及报告见JSON。') if paper_names else '历史独立验收尚未登记。'
     lines = ['# 示例入口与证据目录', '', '本文件由 `dss/tools/audit_example_entrypoints.py --write` 生成，机器清单见 [example_entrypoints.json](example_entrypoints.json)。从 eig-rs 根目录执行：', '',
              '```bash', 'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check', '```', '',
              f"工具不构建、不执行仿真。{official['counts']['converted']} 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。{official['counts']['unsupported']} 个未支持入口和 {official['counts']['not_standalone_entry']} 个模型或片段仅分类，不自动运行或修复。", '',
+             '## 当前验收规则', '',
+             '只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；根 RSS、策略、教学与其他目录只要求运行成功并产出有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。', '',
              '## 如何判断“独立运行”', '',
              '一个 tensoreval 进程须完成该案例的业务判断、求解、物理反馈和状态推进。Python 离线生成、身份冻结与独立验收分别登记；零 `dssprocess` 不能推导零 Python 业务宿主。真实 HELICS 实验单列协同集成，不能以单体潮流替代。', '',
              '静态依赖检查、历史完整数值验收、已登记 CLI 运行及真实协同协议验收是不同证据。JSON 的 `execution_evidence` 保留原运行身份；重新生成目录不执行这些研究，不据 `/tmp` 是否仍在而伪造新验收。下文“已登记”均不表示本次按最新源码重新运行。', '',
@@ -280,9 +290,9 @@ def render(data):
               '## 七个当前策略案例', '', '| 案例 | 当前入口 | 证据 |', '|---|---|---|']
     for item in data['strategies']:
         target = 'model.csv' if item['name'] in CASE_NAMES[:2] else 'README.md'
-        proof = '已登记原生及独立OpenDSS验收，保留原运行身份' if item.get('current_formal_validation', {}).get('passed') else '前次完整数值验收；本轮检查入口'
+        proof = '当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份' if item.get('current_formal_validation', {}).get('passed') else '当前验收仅要求运行与有效输出；本轮检查入口'
         lines.append('| [' + item['name'] + '](../strategies/' + item['name'] + '/' + target + ') | `' + item['cli'] + '` | ' + proof + ' |')
-    lines += ['', '低电压观察与开关分别复用根 RSS；其余由各自 `native/main.rss` 进入同进程 AOE/原生物理。IEEE123 双 AOE 的薄启动器仅冻结身份并注入 `inputs/spec`，无 Python 业务宿主。正式验收另需运行前身份与独立参考。' + paper_text + 'IEEE13和双AOE完整轨迹保留前次数值证据身份。具体范围与二进制 SHA-256 见 JSON。', '',
+    lines += ['', '低电压观察与开关分别复用根 RSS；其余由各自 `native/main.rss` 进入同进程 AOE/原生物理。IEEE123 双 AOE 的薄启动器仅冻结身份并注入 `inputs/spec`，无 Python 业务宿主。当前只要求运行成功并产出有效结果；运行身份继续记录，独立参考为历史研究证据。' + paper_text + 'IEEE13和双AOE完整轨迹保留前次数值证据身份。具体范围与二进制 SHA-256 见 JSON。', '',
               '## HELICS 协同集成', '', '| 案例 | 原目标入口 | 单体替代 |', '|---|---|---|']
     for item in data['helics_integration']:
         lines.append('| [' + Path(item['path']).name + '](../helics/README.md) | `' + item['cli'] + '` | 不等价；保留 broker/federates |')

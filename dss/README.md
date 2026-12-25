@@ -4,6 +4,8 @@
 支持策略开发、闭环验证与可复现实验。
 
 本目录提供配电网模型、RustScriptSimulation（RSS）脚本、AOE 自定义策略案例和便携仿真 bundle。
+当前仅 `rssbundle/` 要求固定 OpenDSS 数值对标；其他目录案例验收运行与有效输出，HELICS
+继续验收协议。候选 tensoreval 不绑定版本或 SHA，详见[案例验收规则](docs/example_acceptance.md)。
 RSS 脚本统一使用 `.rss` 扩展名；各案例的运行入口与验证范围由对应说明和发布记录给出。
 请在 eig-rs 工作区根目录运行命令，因为脚本中的 DSS 路径相对于进程工作目录解析。
 

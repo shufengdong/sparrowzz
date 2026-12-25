@@ -1,5 +1,9 @@
 # OpenDSS 官方发行文件转换清单
 
+当前数值门禁固定 OpenDSS 参考结果、输入及容差，适用于任意版本的候选 `tensoreval`；
+历史构建 SHA 仅用于追溯。默认 Snapshot 重放直接读取冻结参考，重采须显式指定
+`--rebuild-reference`。规则、命令及近似研究边界见[案例验收规则](../docs/example_acceptance.md)。
+
 本目录记录 `tensoreval` 对 OpenDSS 官方公开发行树的严格 DSS→RSS bundle 扫描与发布结果，
 同时区分原有研究入口、调用方明确指定研究的完整模型入口，以及公共定义和会话片段。
 扫描不会删除命令、补写设备参数或放宽诊断；只有适用的转换、数值验收、生成脚本验证和

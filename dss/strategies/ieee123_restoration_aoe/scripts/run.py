@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REPOSITORY = ROOT.parents[3]
-DEFAULT_BIN = REPOSITORY / 'target/psa-full-regression-cache-20261204/release/tensoreval'
+DEFAULT_BIN = REPOSITORY / 'target/release/tensoreval'
 IDENTITY_SCHEMA = 'ieee123-restoration-native-execution-v1'
 
 
