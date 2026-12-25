@@ -141,6 +141,9 @@
     "solver": "newton"
   },
   "files": {
+    "OpenDSS-License.txt": "7fbe4ad7641917130a3e86e027e8a2bff37e2d1919b73791260bb2d2cbdaab71",
+    "PYPOWER-AUTHORS": "d3037ce403bc7a96957b34a1260e370c093f10f687af470fa486aed85eb92aba",
+    "PYPOWER-LICENSE": "dcdf1e6718da5da49dbc0dd8be6d459b3c2741cc29e4ab7593d33d7b7ccc828b",
     "dn/bus.parquet": "5364a8394c70366a8b9eb97a7f40f7c6f2091a085830d3b382335efff6f95f21",
     "dn/capacitor.parquet": "62e4021d589cdd579a91e15fd702e5308dd33d09b1235f4d493150e18cf940ac",
     "dn/control_profile.parquet": "5a306334ff26a0461eb2ad6e3f70ea9c0bc74d90c77e00f428ce1668178aa98e",
@@ -290,9 +293,9 @@
     "solver": "newton"
   },
   "package_digest": "d4340c1117ae8726da4f9a9c8d1936b5c94fb0db18728e829a81250df9a47778",
-  "pf_tol_pu": 1e-7,
+  "pf_tol_pu": 1e-07,
   "phase_b_extra": null,
-  "power_tol": 1e-6,
+  "power_tol": 1e-06,
   "proxy_bus": "dn/pcc_mg1",
   "proxy_load": "dn/pcc_load_mg1",
   "relaxation": 0.5,
@@ -306,5 +309,5 @@
     1.0954440677224746,
     0.15551467008001219
   ],
-  "voltage_tol_pu": 1e-7
+  "voltage_tol_pu": 1e-07
 }
