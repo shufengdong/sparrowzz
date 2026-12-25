@@ -1,0 +1,190 @@
+{
+  "schema": "psa.td.audit/1",
+  "run_id": "td-4-1796457932315462290-0",
+  "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+  "package_digest": "a22d73930609ee4d883b13ca857f92814f39632ef410ecfaf162381b90c0db4b",
+  "source_lock": {
+    "parent_digest": null,
+    "source_sha256": "2df6519a4adf5423a05ff433e6cfa88212ba2fcdfa59b0b961ce07ec0ab4cdae"
+  },
+  "build_identity": {
+    "kind": "current_process_binary_sha256",
+    "sha256": "7dfc364fa5337cdf48a0b853f17862afbf3d89e02a914f44d4167281d25e3cb7",
+    "target_arch": "x86_64",
+    "target_os": "linux",
+    "unavailable_reason": null
+  },
+  "environment": {
+    "pypower": "5.1.21",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "python": "3.14.4",
+  "pypower_compatibility": "empty-inequality-vector-v1",
+  "official": {
+    "passed": true,
+    "checks": {
+      "voltage_correlation": true,
+      "voltage_range": true,
+      "load_relative_rmse": true
+    },
+    "voltage": {
+      "correlation": 0.9986687425678812,
+      "relative_rmse": 0.005874594927140872,
+      "max_absolute_error": 0.009428391208266662,
+      "range_difference": 0.00539658769823248
+    },
+    "load": {
+      "correlation": 0.9972490136282021,
+      "relative_rmse": 0.0343752076259003,
+      "max_absolute_error": 4.2450721767069695,
+      "range_difference": 3.474814649879484
+    },
+    "official_commit": "160409d079d5a95bc08d37e7eef76d4748f8e9a8",
+    "limitations": [
+      "曲线逐点原样比较，不移动首行；官方负荷 CSV 首行存在原脚本视图覆盖现象。",
+      "官方归档使用在线调节器及 ZIP 负荷；本例使用固定控制的 IEEE123、逐设备曲线和精确线路模型。",
+      "OPF 求解器分别为 IPOPT 与 PYPOWER PIPS；独立优化比较目标和原约束可行性，不要求同一最优点。"
+    ]
+  },
+  "local_vs_helics": {
+    "passed": true,
+    "ticks": 288,
+    "max_numerical_difference": 0.0,
+    "feeder_frame_byte_identity": true
+  },
+  "run_summaries": {
+    "run": {
+      "run_id": "td-4-1796457932315462290-0",
+      "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+      "complete": true,
+      "ticks": 288,
+      "pf_count": 288,
+      "opf_count": 96,
+      "elapsed_s": 52.901174727
+    },
+    "compare": {
+      "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+      "complete": true,
+      "elapsed_s": 58.970441385,
+      "endpoint_s": 86400.0,
+      "opf_count": 96,
+      "pf_count": 288,
+      "power_messages": 288,
+      "run_id": "td-414473-1796457937039318341-0",
+      "ticks": 288,
+      "timing": {
+        "federation_s": 37.952830147,
+        "feeders": {
+          "feeder-0": {
+            "preparation_s": 0.016309054,
+            "projection_s": 0.0,
+            "protocol_s": 19.508855873999998,
+            "solve_s": 13.983575733000006,
+            "writing_s": 4.4134341129999966
+          }
+        },
+        "master": {
+          "preparation_s": 0.029004591,
+          "projection_s": 3.2605536679999996,
+          "protocol_s": 20.70897070499999,
+          "solve_s": 9.490826921000004,
+          "writing_s": 4.434843632
+        },
+        "preparation_s": 0.111724475,
+        "verification_s": 0.9102786139999957,
+        "writing_s": 19.995584580000003
+      },
+      "voltage_messages": 288
+    }
+  },
+  "passed": true,
+  "independent": {
+    "passed": true,
+    "pf_count": 288,
+    "opf_count": 96,
+    "maxima": {
+      "vm_pu": 1.9984014443252818e-15,
+      "va_deg": 1.0018652574217413e-12,
+      "complex_voltage_pu": 1.8126324738138796e-14,
+      "branch_flow_mva": 2.162181544917985e-11,
+      "branch_loss_mva": 7.844391802791506e-12,
+      "gen_bus_total_mva": 2.3362645151792094e-11,
+      "pf_physical_residual_pu": 9.79579347415438e-09,
+      "power_mapping_mva": 2.1316282072803006e-14,
+      "opf_objective_error": 5.621477612294257e-06,
+      "opf_physical_residual_pu": 4.474642878449231e-11
+    },
+    "independent_seconds": {
+      "pf": 1.1614435949759354,
+      "opf": 40.62061901701054
+    }
+  },
+  "verification": {
+    "schema_contracts": {
+      "local": {
+        "passed": true,
+        "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+        "run_id": "td-4-1796457932315462290-0",
+        "rows": {
+          "ts_bus": 45312,
+          "ts_gen": 20736,
+          "ts_branch": 71424,
+          "ds_bus_phase": 80928,
+          "ds_branch_flow": 80064,
+          "pcc_exchange": 864,
+          "step_summary": 288,
+          "metadata": 1
+        }
+      },
+      "helics": {
+        "passed": true,
+        "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+        "run_id": "td-414473-1796457937039318341-0",
+        "rows": {
+          "ts_bus": 45312,
+          "ts_gen": 20736,
+          "ts_branch": 71424,
+          "ds_bus_phase": 80928,
+          "ds_branch_flow": 80064,
+          "pcc_exchange": 864,
+          "step_summary": 288,
+          "metadata": 1
+        }
+      }
+    },
+    "performance_note": "同进程、联邦与编译并发运行；墙钟仅记录本次端到端交付，不作为独占性能基准。",
+    "mems_full_day": {
+      "passed": true,
+      "pf_count": 288,
+      "opf_count": 96,
+      "table_rows": [
+        45312,
+        20736,
+        71424,
+        80928,
+        80064,
+        864,
+        288,
+        1
+      ],
+      "elapsed_s": 9.898,
+      "comparison": "逐 tick 三相PCC功率与母线118 PF电压对照最终同进程结果"
+    },
+    "tools": {
+      "pyarrow": "26.0.1",
+      "jsonschema": "4.26.0",
+      "OpenDSSDirect.py": "0.9.4",
+      "helics": "3.6.1"
+    },
+    "opendss_fixed_snapshots": {
+      "passed": true,
+      "cases": 4,
+      "max_phase_pq_error_va": 0.005070321378298104,
+      "max_complex_voltage_error_v": 2.7469777017055994e-05
+    },
+    "regression": "regression-summary.json",
+    "rust": "rustc 1.96.0 (ac68faa20 2026-05-25)"
+  }
+}

@@ -1,0 +1,3 @@
+-r ../td_pypower/requirements.txt
+pyarrow==26.0.1
+jsonschema==4.26.0

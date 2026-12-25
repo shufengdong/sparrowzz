@@ -1,0 +1,14 @@
+[
+  {
+    "pcc_id": "feeder123",
+    "network_id": "feeder123",
+    "transmission_bus": 118,
+    "distribution_bus": "feeder123/td_pcc",
+    "distribution_base_kv": 138.0,
+    "load_scale": 15.0,
+    "zb_r_ohm": 0.1,
+    "zb_x_ohm": 0.1,
+    "initial_vm_scale": 1.043,
+    "initial_va_deg": 0.0
+  }
+]

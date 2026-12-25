@@ -1,0 +1,12 @@
+// PSA 数值 ABI：只校验参数、转发原算法并展开输出，不复制潮流数学逻辑。
+fn psa_pf_v1(case_baseMVA, case_bus, case_gen, case_branch, options) {
+    if length(options)!=2 { error(`PF options requires tolerance and iteration limit`); }
+    tolerance=get(options,0); max_iterations=get(options,1);
+    if tolerance<=0 || tolerance/tolerance!=1 { error(`PF tolerance must be positive and finite`); }
+    if max_iterations<0 || max_iterations!=floor(max_iterations) || is_inf(max_iterations) {
+        error(`PF iteration limit must be a nonnegative finite integer`);
+    }
+    [V,result_bus,result_gen,result_branch,success,iterations]=runpf_case_with_options(
+        case_baseMVA,case_bus,case_gen,case_branch,tolerance,max_iterations);
+    return (result_bus,result_gen,result_branch,success,iterations);
+}

@@ -7,8 +7,8 @@
   "files": [
     {
       "path": "helics.md",
-      "byte_size": 1578,
-      "sha256": "e7a4998b8495d3a3f6c956f813025259eb0d016a09580a31d15638ac1d5bc787"
+      "byte_size": 1646,
+      "sha256": "71b8000a9e8800487a2855912c167eb08d9e8e61326e5881fb7405c1b03d0d61"
     },
     {
       "path": "helics-api-reference.md",
@@ -32,8 +32,8 @@
     },
     {
       "path": "helics-examples.md",
-      "byte_size": 1526,
-      "sha256": "34688be60a87c1bcbce08fa2d5ab2642b7b723335f455149fac76672f8cf06c9"
+      "byte_size": 2435,
+      "sha256": "076ed7c35424191bc1c0e87219cc196dc6858ad78eecee47c46da778045f1f7d"
     },
     {
       "path": "helics-compatibility.md",
@@ -42,8 +42,8 @@
     },
     {
       "path": "catalog/helics-engine.json",
-      "byte_size": 291819,
-      "sha256": "bc7a37f3c953c6711749e55fd25cf7d0187c43afc667c4a69e2959b624bbf3ba"
+      "byte_size": 291853,
+      "sha256": "6803ab527bbacbc2acc4e9088ee24a3156656007dcc1bf638c4e8bacde7dbeb2"
     },
     {
       "path": "catalog/helics-studies.json",
@@ -67,8 +67,8 @@
     },
     {
       "path": "catalog/helics-document_index.json",
-      "byte_size": 24935,
-      "sha256": "09b0a06db46c188bed9849f0ebc941fc86dbd18a1ad693ccd4e393419843a07d"
+      "byte_size": 25170,
+      "sha256": "8ab82de4c07ae488da425e20357c4a77a2c1332d91f101917122f273404d3450"
     }
   ],
   "sections": [
@@ -680,6 +680,13 @@
       "file": "helics-examples.md",
       "anchor": "qsts-published-cases",
       "summary": "使用发行包运行已发布 IEEE34 一/三微电网 QSTS 案例。"
+    },
+    {
+      "id": "examples.native",
+      "title": "Native Cases",
+      "file": "helics-examples.md",
+      "anchor": "native-cases",
+      "summary": "九个自包含原生变体的单工具入口与 PYPOWER 排除范围。"
     },
     {
       "id": "compatibility.version",

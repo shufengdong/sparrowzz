@@ -1,0 +1,15 @@
+// PSA 九值数值 ABI：优化结构体只在 VM 内部使用。
+fn psa_opf_v1(case_baseMVA,case_bus,case_gen,case_branch,case_gencost,settings) {
+    if length(settings)!=3 {error(`OPF settings requires optimality tolerance, constraint tolerance and iteration limit`);}
+    optimality_tolerance=get(settings,0);constraint_tolerance=get(settings,1);limit=get(settings,2);
+    if optimality_tolerance<=0 || optimality_tolerance/optimality_tolerance!=1 || constraint_tolerance<=0 || constraint_tolerance/constraint_tolerance!=1 || limit<0 || limit!=floor(limit) || is_inf(limit) {
+        error(`Invalid OPF tolerance or iteration limit`);
+    }
+    options=optimoptions(`fmincon`,`MaxIterations`,limit,`OptimalityTolerance`,optimality_tolerance,
+        `ConstraintTolerance`,constraint_tolerance,`bound_relax_factor`,0,`acceptable_iter`,0,`mu_strategy`,`adaptive`);
+    result=runopf_case(case_baseMVA,case_bus,case_gen,case_branch,case_gencost,options);
+    output=getfield(result,`output`);
+    return (getfield(result,`bus`),getfield(result,`gen`),getfield(result,`branch`),getfield(result,`f`),
+        getfield(result,`success`),getfield(result,`exitflag`),getfield(output,`backend_status_code`),
+        getfield(output,`iterations`),getfield(output,`constraint_violation`));
+}

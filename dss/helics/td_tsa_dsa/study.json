@@ -1,0 +1,13 @@
+{
+  "grid": {
+    "start_ns": 0,
+    "step_ns": 300000000000,
+    "ticks": 288
+  },
+  "mode": {
+    "PeriodicOpf": {
+      "stride_ticks": 3
+    }
+  },
+  "coupling_mode": "lagged_explicit"
+}

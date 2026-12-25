@@ -11,6 +11,8 @@
     "rms",
     "native_helics",
     "qsts",
+    "td_tsa",
+    "hierarchical",
     "parquet"
   ],
   "output_formats": [

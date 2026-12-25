@@ -1,0 +1,119 @@
+# Q2 QSTS 资产派生场景。
+#
+# 来源路径相对于 sparrowzz/dss/rssbundle；所有派生结果只写入 --out。
+# 固定参数与模型派生合同见 psa-helics/docs/distribution_microgrids.md §1；
+# 任何数值变更必须先更新该文档与 provenance，再重新生成资产。
+schema_version = 1
+name = "ieee34_three_microgrids"
+generator_version = "psa-helics-qsts-assets/0.1.0"
+tick_count = 61
+step_s = 60.0
+
+[source]
+distribution_bundle = "IEEETestCases/34Bus/Run_IEEE34Mod2.rssbundle"
+# 模型定义入口；不使用含两次 Compile/Solve 的 Run 脚本。
+distribution_model_entry = "dss/dss/IEEETestCases/34Bus/ieee34Mod2.dss"
+microgrid_bundle = "Examples/Microgrid/ISource/Master.rssbundle"
+microgrid_model_entry = "dss/dss/Examples/Microgrid/ISource/Master.DSS"
+
+# 第 5.1 节确定性场景表：IEEE34 原负荷倍率。
+[[distribution_load_segments]]
+start = 0
+end = 14
+factor = 1.00
+[[distribution_load_segments]]
+start = 15
+end = 44
+factor = 1.10
+[[distribution_load_segments]]
+start = 45
+end = 60
+factor = 1.00
+
+[[microgrids]]
+id = "mg1"
+capacity_factor = 0.020
+pcc_bus = "824"
+pcc_low_bus = "pcc_mg1"
+interface_zb_r = 0.01
+interface_zb_x = 0.03
+
+[[microgrids.load_segments]]
+start = 0
+end = 14
+factor = 1.00
+[[microgrids.load_segments]]
+start = 15
+end = 44
+factor = 1.20
+[[microgrids.load_segments]]
+start = 45
+end = 60
+factor = 1.00
+
+[[microgrids.current_segments]]
+start = 0
+end = 60
+factor = 0.20
+
+[[microgrids]]
+id = "mg2"
+capacity_factor = 0.025
+pcc_bus = "834"
+pcc_low_bus = "pcc_mg2"
+interface_zb_r = 0.01
+interface_zb_x = 0.03
+
+[[microgrids.load_segments]]
+start = 0
+end = 60
+factor = 0.90
+
+[[microgrids.current_segments]]
+start = 0
+end = 29
+factor = 0.20
+[[microgrids.current_segments]]
+start = 30
+end = 44
+factor = 8.00
+[[microgrids.current_segments]]
+start = 45
+end = 60
+factor = 0.50
+
+[[microgrids]]
+id = "mg3"
+capacity_factor = 0.030
+pcc_bus = "848"
+pcc_low_bus = "pcc_mg3"
+interface_zb_r = 0.01
+interface_zb_x = 0.03
+
+[[microgrids.load_segments]]
+start = 0
+end = 60
+factor = 1.10
+
+[[microgrids.current_segments]]
+start = 0
+end = 60
+factor = 0.20
+
+# 第 5.1 节额外动作：45..60 只把 mg3 的独立单相 Wye B 相负荷 P/Q 再乘 1.20。
+[microgrids.phase_b_extra]
+start = 45
+end = 60
+factor = 1.20
+
+[distribution_regulator_taps]
+reg1a = 1.075
+reg1b = 1.03125
+reg1c = 1.03125
+reg2a = 1.08125
+reg2b = 1.06875
+reg2c = 1.075
+
+[variants]
+one_mg = ["mg1"]
+three_mg = ["mg1", "mg2", "mg3"]
