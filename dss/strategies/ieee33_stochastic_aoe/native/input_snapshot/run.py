@@ -23,7 +23,7 @@ def sha256(path):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser()
-    parser.add_argument('--tensoreval-bin',type=Path,default=REPOSITORY/'target/psa-full-regression-cache-20261204/release/tensoreval')
+    parser.add_argument('--tensoreval-bin',type=Path,default=REPOSITORY/'target/release/tensoreval')
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--split',choices=['development','validation'],default='validation')
     args=parser.parse_args()
