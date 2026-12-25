@@ -22,6 +22,10 @@ cargo build -p mems --release --no-default-features \
 当前它们未登记为 `study_facades.json` 受管门面；不能仅凭直接调用可用就生成受管参数卡或
 rssbundle profile。本文不扩展现有机器目录版本，也不把 CLI 静态检查记作独立数值验收。
 
+同一完整 RSS 可以由 `tensoreval-hil --df` 执行。增加 `--hil-config` 后，指定研究中的同步 AOE 在 PLCC 运行，
+工作流和快照函数仍返回原有命令、扫描与真实求解器结果，后处理无需改成 HIL 专用格式。
+控制器和通信信息可保留在独立配置文件中，见 [HIL 使用说明](hil.md)。
+
 ## 1. 本地输入与多结果整理
 
 ```text

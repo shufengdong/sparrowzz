@@ -56,6 +56,10 @@ IEEE13 改造馈线，675 接入 3 MW 光伏，逆变器容量 3.6 MVA，原始�
 
 ## 当前原生入口
 
+同一完整研究可通过 `tensoreval-hil --df --hil-config psa-hil/examples/rss_controller/ieee13.toml sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss`
+在外部 PLCC 执行 AOE；物理求解与后处理继续沿用原 RSS。独立 HIL 配置只描述控制器与通信，
+命令、后端和真实运行记录见 [HIL 使用说明](../../docs/hil.md)及 [完整 RSS 控制器案例](../../../../psa-hil/examples/rss_controller/README.md)。
+
 当前入口为 [`native/main.rss`](native/main.rss)，从 eig-rs 根目录由 `tensoreval` 直接执行。网络来自原 Rust 案例的 `psa/tests/bmopf/ieee13.json`，离线只将源幅值乘以 1.025，并新增同参数的 675 三相通用 GFL 光伏。`native/load_shape.csv` 逐项投影原 `validation_final.json`；V3 模型、点表与 20 s 命令延时保持原样。运行使用精确线路模型、`DUTY` / `TIME`、10 s 外部步长、120 步，并通过 `result_steps="all"` 导出全部时步。
 
 ```bash

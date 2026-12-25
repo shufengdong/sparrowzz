@@ -1,3 +1,4 @@
+// 本脚本可由 tensoreval 或 tensoreval-hil --df 完整执行；外部同步控制只补充 --hil-config，不改写研究和后处理。
 // 原 BMOPF IEEE13 网络只按离线场景升高源幅值并接入同参数光伏。
 [bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, imported_ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, para] = import_bmopf("sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/network.json");
 

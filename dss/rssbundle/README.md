@@ -2381,12 +2381,12 @@ catalog 当前为 190 `converted`、80 `unsupported`、578 `not_standalone_entry
 
 | 位置 | 修改职责 |
 |---|---|
-| `mems/src/bin/dss2rss/classify.rs` | 归一化 `snap`；取消单 Snapshot 静态化和可表达 continuation 的预拒绝；分类只选择 PSA adapter，不重复验证对象语义。 |
-| `mems/src/bin/dss2rss.rs` | 原生 `Solve` 绕过 `snapshot_set`；移除基于 message 的安全白名单；未删改纯模型保留原始 Source。 |
-| `mems/src/bin/dss2rss/compiler.rs` | 所有原生 `Solve` 优先调用 `import_dss_execution_plan`；把 DSS 求解预算传入生成 RSS 的 `para`；保留 PSA Error 原样诊断。 |
+| `mems/src/dss2rss/classify.rs` | 归一化 `snap`；取消单 Snapshot 静态化和可表达 continuation 的预拒绝；分类只选择 PSA adapter，不重复验证对象语义。 |
+| `mems/src/dss2rss.rs` | 原生 `Solve` 绕过 `snapshot_set`；移除基于 message 的安全白名单；未删改纯模型保留原始 Source。 |
+| `mems/src/dss2rss/compiler.rs` | 所有原生 `Solve` 优先调用 `import_dss_execution_plan`；把 DSS 求解预算传入生成 RSS 的 `para`；保留 PSA Error 原样诊断。 |
 | `mems/src/bin/tensoreval.rs` | 增加并记录 `--study`；帮助文本、错误提示、check 和 bundle 模式使用同一枚举。 |
 | `psa/src/dsa/parse/dss_import.rs` | 统一区分网络全局设置、求解参数和研究调度；`execution_epoch_source` 保留 referrer directory；需要时增加稳定的诊断 disposition。 |
-| `mems/src/bin/dss2rss/bundle.rs` | 在 calculation 模式的 manifest 中记录被省略的非电气命令及源位置，bundle 复跑时校验同一清单。 |
+| `mems/src/dss2rss/bundle.rs` | 在 calculation 模式的 manifest 中记录被省略的非电气命令及源位置，bundle 复跑时校验同一清单。 |
 
 后续回归门禁应直接使用上述已识别官方入口，并把验证分成三层：转换和 bundle 自执行、PSA 与
 OpenDSS 的 V/I/P/Q/loss/control 数值比较、被省略副作用的 manifest 精确比较。每修复一个首要阻断都要

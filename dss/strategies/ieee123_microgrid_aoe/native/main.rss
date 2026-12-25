@@ -1,2 +1,3 @@
+// 本脚本可由 tensoreval 或 tensoreval-hil --df 完整执行；外部同步控制只补充 --hil-config，不改写研究和后处理。
 // 输入、配置和输出路径由薄启动脚本注入；控制与候选事务只执行这一个通用函数。
 [steps, passes, solvers, voltage, ports, initialization] = ds_aoe_snapshot(inputs, spec);

@@ -3,7 +3,7 @@
 [案例验收规则](example_acceptance.md)：仅 `rssbundle/` 固定 OpenDSS 数值基准；其他案例检查运行与有效输出，候选引擎不绑定版本。
 
 本目录描述 `tensoreval --dataframe` 执行的 RustScriptSimulation（RSS）脚本、
-`with_dsa` 提供的配电系统分析函数，以及独立 PSA HELICS 引擎的应用合同。文档以当前仓库生产代码为准，目标是让用户和
+`with_dsa` 提供的配电系统分析函数，以及 `tensoreval-helics` 和 `tensoreval-hil` 的应用合同。文档以当前仓库生产代码为准，目标是让用户和
 代码智能体能够从仿真需求生成可运行、可检查的 `.rss` 脚本。
 
 ## 推荐阅读顺序
@@ -25,6 +25,7 @@
 13. [PSA HELICS 应用 API](helics.md)：HELICS 3.7.1 与 QSTS 的 CLI、输入/结果 schema、PCC/曲线约束、用户确认与结果读取；机器目录为 `catalog/helics-manifest.json`。
 14. [原生 AOE 工作流与物理快照](native_workflow_reference.md)：本地表导入、多结果整理、
     `aoe_workflow`、23 参数 `ds_pf_batch` 和两参数 `ds_aoe_snapshot` 的直接 RSS 调用合同。
+15. [tensoreval-hil 使用说明](hil.md)：完整 RSS/DSS/bundle 共用执行、必要的独立控制器配置及 IEEE13/IEEE123 外部同步案例。
 
 VCCS 的公共输入新增可选 String `rms_dynamics`，用于显式选择有界 RMS 动态；
 旧输入缺列行为不变，字段与限制见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。

@@ -28,6 +28,10 @@ PSA Rust API、示例和 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts`
 当前验证边界与历史审核结论见[实现约束、调度事务与安全边界](../../../psa/docs/aoe_custom_strategy.md#aoe-implementation-contracts)，
 前期快照见[验收记录](../../../psa/docs/aoe_custom_strategy_acceptance.md)。
 
+完整 RSS 中的同步策略也可通过 `tensoreval-hil --df --hil-config hil.toml` 委派给外部 PLCC，
+保留原物理算法、点绑定、设备延时、检查点和真实执行结果。配置按研究输出名与模型 ID 分配控制器，
+必要的独立通信配置不强制转成 RSS 表，见 [HIL 使用说明](hil.md)。
+
 ## 当前可用入口
 
 本页主体描述 QSTS 控制注入及 PSA Rust API。当前整表分派器还提供

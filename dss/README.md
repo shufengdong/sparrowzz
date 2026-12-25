@@ -69,7 +69,18 @@ DSS 导入不会自动加载策略。性能数据按各自模型、算法、后�
 
 ## tensoreval 功能入口
 
-对外工具只有 `tensoreval`，按输入类型选择功能：
+按运行方式选择命令行工具：
+
+| 工具 | 用途 | 输入入口 |
+|---|---|---|
+| `tensoreval` | 单进程网络分析与 AOE 策略仿真 | RSS、DSS 或 `.rssbundle` |
+| `tensoreval-helics` | HELICS 联合仿真 | 角色与案例配置，见 [HELICS 文档](docs/helics.md) |
+| `tensoreval-hil` | 保护策略场景、实时循环与外部 PLCC 闭环 | 完整 RSS、DSS、rssbundle；必要时补充 `hil.toml`，见 [HIL 使用说明](docs/hil.md) |
+
+`tensoreval-hil` 是 eig-rs 中 `psa-hil` crate 的可执行文件名，与 tensoreval 共用完整执行库。
+同一脚本保留模型、求解、AOE 与后处理；`--hil-config` 只补充外部控制器和通信分配，不重复声明物理研究。
+
+`tensoreval` 按输入类型选择功能：
 
 | 输入与参数 | 功能 | 主要输出 |
 |---|---|---|

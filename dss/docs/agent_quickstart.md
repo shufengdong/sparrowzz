@@ -19,6 +19,11 @@
 
 ## 1. 先把需求归入分析类型
 
+先确定运行入口：单进程 RSS 分析使用 `tensoreval`；外部 PLCC/IEC104 闭环、保护策略场景或实时循环
+使用 [`tensoreval-hil`](hil.md)；HELICS 联合仿真使用 [`tensoreval-helics`](helics.md)。
+HIL 可直接运行同一完整 `.rss` 或 `.rssbundle`；有必要时用 `--hil-config` 提供独立控制器/通信配置，不把物理参数重复写入 HIL 配置。
+下表用于选择 `tensoreval` 的 RSS 函数。
+
 | 用户目标 | 首选函数 | 选择条件 |
 |---|---|---|
 | 单电源、连通、无环配电网静态潮流 | `ds_radial_pf` | 前推回代，无稀疏后端要求 |

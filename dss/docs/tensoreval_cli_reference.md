@@ -1,6 +1,8 @@
 # tensoreval 命令行使用与暂态仿真参考
 
-本文描述发布给用户的唯一命令行工具 `tensoreval`。命令格式统一写为：
+本文描述单进程仿真工具 `tensoreval`。外部 PLCC 闭环、保护策略场景及实时循环使用
+[`tensoreval-hil`](hil.md)，HELICS 联合仿真使用 [`tensoreval-helics`](helics.md)。
+`tensoreval` 命令格式统一写为：
 
 ```text
 tensoreval [参数] 输入
@@ -588,7 +590,7 @@ tensoreval --audit-dss-results /tmp/gfm-results > /tmp/gfm-audit.json
 本页按以下代码核对；实际使用时也应确认二进制来自对应源码版本：
 
 - [CLI 参数、模式分派、结果写出及审计](../../../mems/src/bin/tensoreval.rs)
-- [转换参数与 linked/bundle/check 分支](../../../mems/src/bin/dss2rss.rs)
-- [研究分类](../../../mems/src/bin/dss2rss/classify.rs)与[转换执行选项](../../../mems/src/bin/dss2rss/compiler.rs)
-- [bundle 校验、自执行及结果合同](../../../mems/src/bin/dss2rss/bundle.rs)与[生成脚本的结果选择](../../../mems/src/bin/dss2rss/emit.rs)
+- [转换参数与 linked/bundle/check 分支](../../../mems/src/dss2rss.rs)
+- [研究分类](../../../mems/src/dss2rss/classify.rs)与[转换执行选项](../../../mems/src/dss2rss/compiler.rs)
+- [bundle 校验、自执行及结果合同](../../../mems/src/dss2rss/bundle.rs)与[生成脚本的结果选择](../../../mems/src/dss2rss/emit.rs)
 - [DataFrame 最大依赖层输出](../../../mems/src/ml/expr_df.rs)、[输入文件读取](../../../mems/src/ml/query/input.rs)与[局部 include 展开](../../../mems/src/ml/parse/includes.rs)
