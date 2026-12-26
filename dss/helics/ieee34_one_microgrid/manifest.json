@@ -10,18 +10,18 @@
       "sha256": "ceac2b22f84f98f740f92fa26825db5f41a8e34ec65137a73110f1eb9ae1652c"
     },
     {
-      "byte_size": 153875,
+      "byte_size": 158597,
       "path": "assets/manifest.json",
       "purpose": "data",
       "schema": null,
-      "sha256": "b88ec36d84f2e37f05d08a5ada9984ec42aeb5abcc87790e0dc9809cc6803252"
+      "sha256": "983d244a178f9860314b75b03a87f3e23d894195d060c14df4cc3e952d9df4e6"
     },
     {
-      "byte_size": 7403,
+      "byte_size": 11619,
       "path": "assets/scenario.json",
       "purpose": "data",
       "schema": null,
-      "sha256": "8bca8aae8a49e29bc589d865f60b5f52fba51c63d3fbea9c8376729816853402"
+      "sha256": "1a82e5c0e890536606de3ce6289e2a57dbbc3a81d6edd07908df522931240dee"
     },
     {
       "byte_size": 4909,
@@ -1135,6 +1135,13 @@
       "purpose": "provenance",
       "schema": null,
       "sha256": "4aa90391e8d2cd2d3ae2183f021b51506409239e924016a403076a63766ddd50"
+    },
+    {
+      "path": "reference/monolithic-pcc.json",
+      "purpose": "baseline",
+      "schema": null,
+      "sha256": "4f0481bb989ebadb9fbe059673a359e8fc475cc4c672189e6c853d472c757a6d",
+      "byte_size": 40742
     }
   ],
   "platforms": [

@@ -42,13 +42,13 @@
     },
     {
       "path": "catalog/helics-engine.json",
-      "byte_size": 291853,
-      "sha256": "6803ab527bbacbc2acc4e9088ee24a3156656007dcc1bf638c4e8bacde7dbeb2"
+      "byte_size": 291846,
+      "sha256": "55a2585a1883a0307d9f03721d431a8b5b8152547aafe35d2fd029a6510d61b1"
     },
     {
       "path": "catalog/helics-studies.json",
-      "byte_size": 290601,
-      "sha256": "de6b85d40a1dd6ba261c9af3c71c851f7c84aba9d2fd254c10a62e64247999f7"
+      "byte_size": 290594,
+      "sha256": "1595e2d189e695cef31940c4cc81f09adaa20e20bad5e8f68f8603fc6dc450a5"
     },
     {
       "path": "catalog/helics-inputs.json",
@@ -62,8 +62,8 @@
     },
     {
       "path": "catalog/helics-errors.json",
-      "byte_size": 9535,
-      "sha256": "ad57287a9dbdc460af3e2b5923d01bc38ec611c49091cdcc1e7966f24162ac8d"
+      "byte_size": 9732,
+      "sha256": "fcb4391409cb73d78674655ae3dd55e83f39e803c329e150758e5239e6ebcf60"
     },
     {
       "path": "catalog/helics-document_index.json",

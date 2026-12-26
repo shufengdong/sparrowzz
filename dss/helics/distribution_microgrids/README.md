@@ -7,4 +7,10 @@ tensoreval-helics cosim run --case /data/ieee34_one_microgrid --result-dir /data
 tensoreval-helics cosim run --case /data/ieee34_three_microgrids --result-dir /data/runs/three
 ```
 
-本目录的 `scenario.toml` 仅供开发侧从 RSS bundle 重建资产，正常运行不读取原始 bundle 或源码。开发命令为 `tensoreval-helics qsts build-assets --scenario scenario.toml --sparrowzz-dir /path/to/sparrowzz --out /data/new-assets`。
+本目录的 `scenario.toml` 仅供开发侧从 RSS bundle 重建资产，正常运行不读取原始 bundle 或源码。重建由资源开发适配负责，在仓库根执行下列显式开发入口；详细职责和迁移工具见[开发工具说明](../tools/distribution_microgrids/README.md)。
+
+```bash
+QSTS_ASSETS_OUT=/data/new-assets cargo test -p psa-helics --release --no-default-features \
+  --features qsts-mumps --test prepare_examples \
+  prepare_distribution_microgrid_assets -- --ignored --exact --nocapture
+```

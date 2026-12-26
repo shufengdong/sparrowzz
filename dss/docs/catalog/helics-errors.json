@@ -207,6 +207,12 @@
       "description": "固定点或最终核验不收敛，tick 不接受。"
     },
     {
+      "code": "qsts_transport_error",
+      "stage": "qsts",
+      "recoverable": true,
+      "description": "原生通信、授时中断或传输接口失败，保留底层错误。"
+    },
+    {
       "code": "qsts_protocol_error",
       "stage": "qsts",
       "recoverable": true,
