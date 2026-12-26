@@ -7,7 +7,7 @@ tensoreval-helics capabilities --json
 tensoreval-helics qsts td-run --case /data/td_tsa_dsa --output /data/runs/td --deadline-s 600
 ```
 
-工具需要 `native-helics,qsts-mumps,td-tsa`；发行包携带所需运行库。整个目录可移动、改名并只读挂载；输出必须在目录外且尚不存在。工具自动创建 broker 和主网／馈线角色。
+工具需要 `native-helics,mumps`；发行包携带所需运行库。整个目录可移动、改名并只读挂载；输出必须在目录外且尚不存在。工具自动创建 broker 和主网／馈线角色。
 
 每 300 秒显式交换一次，共 288 PF、96 OPF；最后样本为 86100 秒，联邦终点为 86400 秒。馈线先使用本拍边界求功率，再由 TSA 覆盖母线 118 的接口负荷并求下一拍电压，不进行同拍固定点。初始电压、15 倍接口缩放及原始曲线均在输入内。`case.json` 锁定设备表、日程、模型与算法摘要。
 

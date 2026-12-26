@@ -8,7 +8,7 @@ tensoreval-helics qsts hierarchical-run \
   --output /data/runs/tdm --deadline-s 600
 ```
 
-需要 `native-helics,qsts-mumps,td-tsa`。目录可移动或改名、可只读挂载，输出位于案例外且须尚不存在。工具自动创建 broker，分别启动主网、配网和微网三个 HELICS 进程，运行期不访问 Python、Cargo 或源码。
+需要 `native-helics,mumps`。目录可移动或改名、可只读挂载，输出位于案例外且须尚不存在。工具自动创建 broker，分别启动主网、配网和微网三个 HELICS 进程，运行期不访问 Python、Cargo 或源码。
 
 原案例有 61 个 60 秒样本，最后样本 3600 秒，授时终点 3660 秒。主配使用跨步显式边界，配微在同一步内迭代并独立核验最终边界；微网电流注入在第 15、45 拍改变。`case.json` 显式声明模型、母线/PCC、基准电压、变比/相角、初始边界、曲线和容差，运行器不内置这些案例常量。
 

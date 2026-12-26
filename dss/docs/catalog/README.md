@@ -19,7 +19,7 @@
 ## PSA HELICS 独立合同
 
 HELICS 的协议为 `psa-helics-parquet-v1`，案例目录为 `dss/helics/catalog.json`。应用文档从
-当前启用 `native-helics,qsts-mumps` 的类型注册表生成，文件均使用 `helics-` 前缀：
+当前启用 `native-helics,mumps` 的类型注册表生成，文件均使用 `helics-` 前缀：
 
 - [`helics-manifest.json`](helics-manifest.json)：13 个文件的哈希、字节数与章节索引；
 - [`helics-document_index.json`](helics-document_index.json)：按稳定 section ID、文件和锚点检索；
@@ -484,7 +484,7 @@ VCCS 六状态依原生公开号输出，mode 3 的第五、第六通道唯一�
 Fault 的真实端口仅用于 terminal 1 mode 0，不复用 VCCS 状态。
 
 HELICS 输入注册表同步声明可选 `rms_dynamics`，QSTS 应用保留参数不代表开放动态执行。
-生成目录与哈希须使用启用 `native-helics,qsts-mumps` 的生成器统一更新；
+生成目录与哈希须使用启用 `native-helics,mumps` 的生成器统一更新；
 注册表变更本身不证明生成目录已刷新，也不构成原生轨迹对标证据。
 
 ## DataFrame 整表辅助能力

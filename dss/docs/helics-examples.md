@@ -41,4 +41,4 @@ tensoreval-helics qsts td-run --case /data/helics/td_tsa_dsa --output /data/runs
 tensoreval-helics qsts hierarchical-run --case /data/helics/transmission_distribution_microgrid --output /data/runs/tdm --deadline-s 600
 ```
 
-工具自动启动 broker 与所有原生角色。主配／主配微需要 `native-helics,qsts-mumps,td-tsa`；案例内含模型和算法包，运行无需 Python、Cargo、RSS bundle 或源码。资源可移动和只读挂载，输出必须在案例外。运行时需要 Python/PYPOWER 的 `td_pypower` 按约定保留在 eig-rs 的 examples 中。
+工具自动启动 broker 与所有原生角色。主配／主配微需要原生 HELICS 及 MUMPS 或 MKL 数值后端；案例内含模型和算法包，运行无需 Python、Cargo、RSS bundle 或源码。资源可移动和只读挂载，输出必须在案例外。运行时需要 Python/PYPOWER 的 `td_pypower` 按约定保留在 eig-rs 的 examples 中。

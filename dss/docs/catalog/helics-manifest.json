@@ -7,8 +7,8 @@
   "files": [
     {
       "path": "helics.md",
-      "byte_size": 1646,
-      "sha256": "71b8000a9e8800487a2855912c167eb08d9e8e61326e5881fb7405c1b03d0d61"
+      "byte_size": 1618,
+      "sha256": "54b953d521563a078ef2481327dcadee944b905e360754f46786ed57bcb23991"
     },
     {
       "path": "helics-api-reference.md",
@@ -32,13 +32,13 @@
     },
     {
       "path": "helics-examples.md",
-      "byte_size": 2435,
-      "sha256": "076ed7c35424191bc1c0e87219cc196dc6858ad78eecee47c46da778045f1f7d"
+      "byte_size": 2445,
+      "sha256": "c5cec2c64a16d374cede7084b26f306b8943d7cf6c5f2b864ccbca0318b1ccc6"
     },
     {
       "path": "helics-compatibility.md",
-      "byte_size": 2179,
-      "sha256": "42e614286354a916ef8b6ac82d8b5526849993efb2e5f68008760888869dd831"
+      "byte_size": 2097,
+      "sha256": "44191fc6f39f723577a0352fa795d3558abbd3fc0539b363cc8ab914ca9a9079"
     },
     {
       "path": "catalog/helics-engine.json",

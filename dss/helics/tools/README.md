@@ -14,14 +14,14 @@
 export EIG_RS_ROOT="$PWD"
 python3 sparrowzz/dss/helics/tools/td_tsa_dsa/prepare.py \
   --official /data/official --out /data/td-prepared
-cargo run -p psa-helics --release --no-default-features --features qsts-mumps \
+cargo run -p psa-helics --release --no-default-features --features mumps \
   --example build_td_ieee123 -- --prepared /data/td-prepared/feeder-prepared --out /data/td-assets
 TD_PREPARED=/data/td-prepared TD_ASSETS=/data/td-assets \
 TD_SOURCE="$PWD/sparrowzz/rspower" TD_PACKAGE=/data/td-package TD_EXPORT=/data/td-case \
-  cargo test -p psa-helics --release --no-default-features --features qsts-mumps,td-tsa \
+  cargo test -p psa-helics --release --no-default-features --features mumps \
   --test prepare_examples export_td_case -- --ignored --nocapture
 TDM_TRANSMISSION=/data/td-prepared/transmission.json TDM_EXPORT=/data/tdm-case \
-  cargo test -p psa-helics --release --no-default-features --features qsts-mumps,td-tsa \
+  cargo test -p psa-helics --release --no-default-features --features mumps \
   --test tdm export_hierarchical_case -- --ignored --nocapture
 ```
 

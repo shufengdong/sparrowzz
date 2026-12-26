@@ -30,7 +30,7 @@
 VCCS 的公共输入新增可选 String `rms_dynamics`，用于显式选择有界 RMS 动态；
 旧输入缺列行为不变，字段与限制见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。
 真实动态端口及六状态有增量输出合同，HWPLL/HWPLL3 原始完整轨迹已通过固定 `1e-3` 门禁并发布。
-HELICS 输入注册表与生成目录、哈希已用 `native-helics,qsts-mumps` 生成器统一刷新并校验。
+HELICS 输入注册表与生成目录、哈希已用 `native-helics,mumps` 生成器统一刷新并校验。
 
 只有模型、没有 Solve 的 DSS 入口先读[研究类型选择](dss_to_rss.md#study-selection)：
 `--study` 选择研究，`--solver` 选择算法，`--mode` 选择交付格式；已有研究命令优先按源分类。
@@ -58,7 +58,7 @@ TSA 表合同，不属于 DSA 的20张网络表门面；本目录的 DSA 受管�
 
 HELICS 使用独立的 [`catalog/helics-manifest.json`](catalog/helics-manifest.json)、
 [`catalog/helics-engine.json`](catalog/helics-engine.json) 与输入/结果目录，协议为 `psa-helics-parquet-v1`。
-文档由启用 `native-helics,qsts-mumps` 的生成器导出，并与目标程序的 `cosim contract --json` 对齐；
+文档由启用 `native-helics,mumps` 的生成器导出，并与目标程序的 `cosim contract --json` 对齐；
 案例位于 `../helics`，当前支持 IEEE34 一微网和三微网 QSTS。按需章节索引为
 [`catalog/helics-document_index.json`](catalog/helics-document_index.json)。
 
@@ -187,7 +187,7 @@ tensoreval-helics api-docs --layout helics --out sparrowzz/dss/docs --verify
 
 `example_entrypoints.json/md` 必须用 `audit_example_entrypoints.py --write` 一起生成，保留
 `execution_evidence` 原身份；`--write` 不执行报告中的命令，不能刷新历史运行结论。
-HELICS 的 13 个受控文件由同版本、启用 `native-helics,qsts-mumps` 的
+HELICS 的 13 个受控文件由同版本、启用 `native-helics,mumps` 的
 `tensoreval-helics api-docs --layout helics --out sparrowzz/dss/docs` 生成，再执行 `--verify`。
 修改生成内容须同步 `psa-helics/src/app_contract/docs.rs` 模板或对应注册表，不能单改
 Markdown 或手算清单哈希。所有检查通过后，还需按功能变更选择相应 Rust/CLI 和独立数值测试；

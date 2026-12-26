@@ -20,7 +20,11 @@
       "checks": {
         "last_tick": 100,
         "processes": 3
-      }
+      },
+      "required_capabilities": [
+        "native_helics",
+        "rms"
+      ]
     },
     {
       "id": "two_feeders",
@@ -32,7 +36,11 @@
       "checks": {
         "last_tick": 100,
         "processes": 4
-      }
+      },
+      "required_capabilities": [
+        "native_helics",
+        "rms"
+      ]
     },
     {
       "id": "ev_unmanaged",
@@ -51,7 +59,11 @@
           0.012,
           0.01
         ]
-      }
+      },
+      "required_capabilities": [
+        "native_helics",
+        "rms"
+      ]
     },
     {
       "id": "ev_managed",
@@ -70,7 +82,11 @@
           0.006,
           0.002
         ]
-      }
+      },
+      "required_capabilities": [
+        "native_helics",
+        "rms"
+      ]
     },
     {
       "id": "ev_voltage_dip",
@@ -84,42 +100,50 @@
         "processes": 4,
         "peak_w": 14400.0,
         "voltage_dip": true
-      }
+      },
+      "required_capabilities": [
+        "native_helics",
+        "rms"
+      ]
     },
     {
       "id": "ieee34_one_microgrid",
       "case_dir": "ieee34_one_microgrid",
       "runner": "cosim",
       "required_features": [
-        "native-helics",
-        "qsts-mumps"
+        "native-helics"
       ],
       "checks": {
         "last_tick": 60,
         "processes": 4
-      }
+      },
+      "required_capabilities": [
+        "native_helics",
+        "qsts"
+      ]
     },
     {
       "id": "ieee34_three_microgrids",
       "case_dir": "ieee34_three_microgrids",
       "runner": "cosim",
       "required_features": [
-        "native-helics",
-        "qsts-mumps"
+        "native-helics"
       ],
       "checks": {
         "last_tick": 60,
         "processes": 6
-      }
+      },
+      "required_capabilities": [
+        "native_helics",
+        "qsts"
+      ]
     },
     {
       "id": "td_tsa_dsa",
       "case_dir": "td_tsa_dsa",
       "runner": "td",
       "required_features": [
-        "native-helics",
-        "qsts-mumps",
-        "td-tsa"
+        "native-helics"
       ],
       "checks": {
         "ticks": 288,
@@ -128,16 +152,19 @@
         "processes": 2,
         "endpoint_s": 86400.0,
         "last_sample_s": 86100.0
-      }
+      },
+      "required_capabilities": [
+        "native_helics",
+        "qsts",
+        "td_tsa"
+      ]
     },
     {
       "id": "transmission_distribution_microgrid",
       "case_dir": "transmission_distribution_microgrid",
       "runner": "hierarchical",
       "required_features": [
-        "native-helics",
-        "qsts-mumps",
-        "td-tsa"
+        "native-helics"
       ],
       "checks": {
         "ticks": 61,
@@ -149,7 +176,12 @@
           45
         ],
         "last_sample_s": 3600.0
-      }
+      },
+      "required_capabilities": [
+        "hierarchical",
+        "native_helics",
+        "qsts"
+      ]
     }
   ],
   "excluded": [

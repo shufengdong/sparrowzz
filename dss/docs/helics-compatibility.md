@@ -10,15 +10,15 @@
 
 任意一项不匹配必须在启动求解前失败。tensoreval 的 `tensoreval-parquet-v3` 是独立协议，不得与 `psa-helics-parquet-v1` 混用或静默切换求解器。
 
-运行能力由目标程序的 `capabilities --json` 确认，输入/结果语义由同一程序的 `cosim contract --json` 确认。QSTS 需要 `native-helics,qsts-mumps` 和 HELICS 3.7.1；其他研究按机器目录的真实可用状态处理。
+运行能力由目标程序的 `capabilities --json` 确认，输入/结果语义由同一程序的 `cosim contract --json` 确认。QSTS 需要 HELICS 3.7.1 和 MUMPS 或 MKL 数值后端；其他研究按机器目录的真实可用状态处理。
 
-本 crate 默认 features 为空。RMS 应用启用 `native-helics,parquet-io`；`parquet-io` 提供通用表读写，不要求 MUMPS。`qsts-mumps` 依赖 Parquet I/O 并提供 QSTS 模型与求解；QSTS 应用仍需同时启用 `native-helics`。`capabilities.rms` 表示底层动态能力，应用可用性还应核对 study.status 与 parquet 能力；`td-tsa` 为独立功能。
+本 crate 默认连接原生 HELICS，始终包含 TSA、DSA、主配耦合、Parquet 和 RSS 准备。构建时选择 `mumps` 或 `intel-mkl`（静态简写），也可选择对应动态后端；研究类型与角色由案例配置决定。离线库测试用 `--no-default-features` 关闭 HELICS 链接。
 
 构建应用程序及文档生成器时使用一致 features，并把 `HELICS_ROOT` 指向包含头文件与共享库的 HELICS 安装前缀；QSTS 同时需要可用的 MUMPS 依赖。以下命令从仓库根运行：
 
 ```bash
 cargo build -p psa-helics --release --no-default-features \
-  --features native-helics,qsts-mumps --bin tensoreval-helics
+  --features native-helics,mumps --bin tensoreval-helics
 ```
 
 QSTS 运行器自动选择 broker 主端口并检查两个相邻端口，最多尝试 100 个候选。启动或连接失败时读取本次报告和角色日志，不把失败运行记成成功。
