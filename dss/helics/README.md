@@ -24,10 +24,14 @@ tensoreval-helics qsts td-run --case /data/helics/td_tsa_dsa --output /data/runs
 tensoreval-helics qsts hierarchical-run --case /data/helics/transmission_distribution_microgrid --output /data/runs/tdm --deadline-s 600
 ```
 
+通用 QSTS 也可使用 `qsts run --assets DIR --variant NAME --output-dir OUT`，或 `qsts run --model-config FILE --variant NAME --output-dir OUT`。单变体可省略 `--variant`，多变体必须显式选择；名称及微网数量由清单决定。仅准备模型时使用 `qsts prepare --model-config FILE --out NEWDIR [--cache-dir DIR]`，不会启动联邦。
+
 所有案例可整体移动或改名、只读挂载；每次使用案例外的新输出目录。每个案例 README 给出步长、终点、报告和数值含义。`cosim` 还支持 `validate` 与 `replay`。
 
 基础 RMS 需要 `native-helics`；QSTS 另需 数值求解后端；主配和主配微另需 主配研究能力。完整发行默认组合为 `native-helics,mumps`，HELICS 版本为 3.7.1，当前验收平台为 Linux x86_64。
 
 `td_pypower` 运行时使用 Python/PYPOWER 求解主网，按约定保留在 eig-rs 的 `psa-helics/examples/td_pypower`，不纳入本次迁移。原生 TSA 案例仅开发准备／独立参考可能使用 PYPOWER，正常运行消费已随附资产。
+
+生产运行保存联邦结果、全部 PCC／时点的反送电证据和通用逐负荷曲线记录；一体化参考对照与故障注入由开发测试／CI 显式执行，维持原验收门槛。资产与模型配置使用第 2 版，层级 `case.json` 使用第 2 版；RMS、`cosim` 外层案例和 TD 共同案例仍为第 1 版。
 
 API 与表合同见 [应用 API](../docs/helics.md)，完整运行清单见 [examples.json](examples.json)。真实隔离验收由 eig-rs 的 `psa-helics/ci/accept-clean-env.sh` 执行：只挂工具、运行库、本次只读案例和输出，隐藏源码、Python、Cargo及其他案例。`env -i` 仅为环境预检，不替代文件系统隔离。

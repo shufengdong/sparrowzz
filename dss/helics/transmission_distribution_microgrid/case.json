@@ -138,7 +138,8 @@
       1.0
     ],
     "pcc_id": "td_pcc",
-    "solver": "newton"
+    "solver": "newton",
+    "load_profiles": {}
   },
   "files": {
     "OpenDSS-License.txt": "7fbe4ad7641917130a3e86e027e8a2bff37e2d1919b73791260bb2d2cbdaab71",
@@ -290,16 +291,16 @@
       1.0
     ],
     "pcc_id": "dm_pcc",
-    "solver": "newton"
+    "solver": "newton",
+    "load_profiles": {}
   },
   "package_digest": "d4340c1117ae8726da4f9a9c8d1936b5c94fb0db18728e829a81250df9a47778",
   "pf_tol_pu": 1e-07,
-  "phase_b_extra": null,
   "power_tol": 1e-06,
   "proxy_bus": "dn/pcc_mg1",
   "proxy_load": "dn/pcc_load_mg1",
   "relaxation": 0.5,
-  "schema_version": 1,
+  "schema_version": 2,
   "step_s": 60.0,
   "tick_count": 61,
   "transmission_bus": 118,

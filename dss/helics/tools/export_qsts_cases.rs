@@ -14,9 +14,11 @@ use psa_helics::case::{
     RoleKind, StudyKind, VerifiedAssets, current_platform, export_case_to_root, write_catalog,
 };
 use psa_helics::qsts::assets::load_assets;
+#[path = "distribution_microgrids/build_assets.rs"]
+pub(crate) mod builder;
 fn build_assets(source: &Path, out: &Path) -> Result<psa_helics::qsts::assets::AssetManifest, psa_helics::qsts::QstsError> {
     let recipe = Path::new(env!("CARGO_MANIFEST_DIR")).join("../sparrowzz/dss/helics/distribution_microgrids/scenario.toml");
-    psa_helics::qsts::assets::build_assets(source, out, &recipe)
+    builder::build_assets(source, out, &recipe)
 }
 
 const CASES: [(&str, &str); 2] = [
