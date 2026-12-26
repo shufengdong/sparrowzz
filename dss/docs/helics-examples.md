@@ -30,3 +30,15 @@ tensoreval-helics cosim run --case "$CASE_DIR" \
   --input scenario.distribution_load_multiplier=/data/inputs/distribution.parquet \
   --result-dir /data/runs/edited --report-dir /data/runs/edited-report --output-format parquet
 ```
+[//]: # (native-cases)
+## 全部原生案例
+
+`dss/helics/examples.json` 登记九个变体。基础馈线、双馈线、EV 的 unmanaged/managed/voltage_dip 和上述两个 QSTS 案例使用 `cosim run`。
+
+```bash
+tensoreval-helics cosim run --case /data/helics/ev_grid_control/managed --result-dir /data/runs/ev
+tensoreval-helics qsts td-run --case /data/helics/td_tsa_dsa --output /data/runs/td --deadline-s 600
+tensoreval-helics qsts hierarchical-run --case /data/helics/transmission_distribution_microgrid --output /data/runs/tdm --deadline-s 600
+```
+
+工具自动启动 broker 与所有原生角色。主配／主配微需要 `native-helics,qsts-mumps,td-tsa`；案例内含模型和算法包，运行无需 Python、Cargo、RSS bundle 或源码。资源可移动和只读挂载，输出必须在案例外。运行时需要 Python/PYPOWER 的 `td_pypower` 按约定保留在 eig-rs 的 examples 中。

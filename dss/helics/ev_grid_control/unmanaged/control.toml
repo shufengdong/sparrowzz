@@ -1,0 +1,45 @@
+[federate]
+time_step_s = 0.01
+end_time_s = 10.0
+drain_ticks = 3
+
+[[timeline]]
+key = "ev-controller/source_scale"
+points = [{tick = 0, value = [1.0, 0.0]}]
+
+[charging]
+grid = "ev-grid"
+controller = "ev-controller"
+model = "ev-model"
+bus = "evbus"
+line_voltage_v = 480.0
+
+[[charging.events]]
+ev_id = "ev1"
+load_id = "ev1"
+arrival_tick = 100
+departure_tick = 1000
+rated_power_w = 7200.0
+battery_kwh = 1.0
+initial_soc = 0.2
+target_soc = 0.3
+
+[[charging.events]]
+ev_id = "ev2"
+load_id = "ev2"
+arrival_tick = 200
+departure_tick = 800
+rated_power_w = 7200.0
+battery_kwh = 1.0
+initial_soc = 0.2
+target_soc = 0.3
+
+[[charging.events]]
+ev_id = "ev3"
+load_id = "ev3"
+arrival_tick = 400
+departure_tick = 900
+rated_power_w = 7200.0
+battery_kwh = 1.0
+initial_soc = 0.2
+target_soc = 0.3

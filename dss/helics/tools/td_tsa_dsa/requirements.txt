@@ -1,0 +1,7 @@
+pypower==5.1.21
+numpy==2.5.5
+scipy==1.18.1
+OpenDSSDirect.py==0.9.4
+matplotlib==3.11.2
+pyarrow==26.0.1
+jsonschema==4.26.0

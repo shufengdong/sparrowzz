@@ -1,0 +1,27 @@
+# 双馈线示例 B：母线/线路/负荷与 A 同名，Storage 名 pv1、PVSystem 名 bat1。
+
+[federate]
+name = "two-feeder-b"
+core = "zmq"
+broker = "tcp://127.0.0.1:23404"
+time_mode = "fixed"
+time_step_s = 0.005
+end_time_s = 0.5
+iterative = true
+max_iterations = 50
+abs_tol = 1e-9
+rel_tol = 1e-6
+grant_timeout_s = 30.0
+
+[study]
+source = "feeder_b.dss"
+source_scale = [1.0, 0.0]
+result_tables = ["bus_voltage", "branch_current", "pvsystem_state", "storage_state", "device_state", "protection_state", "fault_state", "event"]
+fault_ids = ["external_fault"]
+
+[inputs]
+source_scale = "two-controller/source_scale_b"
+required = true
+
+[outputs]
+report_dir = "run-output"

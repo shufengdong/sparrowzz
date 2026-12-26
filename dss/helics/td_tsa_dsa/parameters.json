@@ -1,0 +1,19 @@
+{
+  "options": {
+    "pf": {
+      "tolerance": 1e-8,
+      "max_iterations": 100
+    },
+    "opf": {
+      "optimality_tolerance": 1e-9,
+      "constraint_tolerance": 1e-9,
+      "max_iterations": 300
+    },
+    "initial": "PreviousAccepted",
+    "reject_pf_limit_violations": false
+  },
+  "capabilities": {
+    "opf": true,
+    "gc_object_budget_bytes": 268435456
+  }
+}

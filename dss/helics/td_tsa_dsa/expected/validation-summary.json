@@ -1,0 +1,208 @@
+{
+  "schema": "psa.td.audit/1",
+  "run_id": "td-433607-1796459582259171832-0",
+  "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+  "package_digest": "a22d73930609ee4d883b13ca857f92814f39632ef410ecfaf162381b90c0db4b",
+  "source_lock": {
+    "parent_digest": null,
+    "source_sha256": "2df6519a4adf5423a05ff433e6cfa88212ba2fcdfa59b0b961ce07ec0ab4cdae"
+  },
+  "build_identity": {
+    "kind": "current_process_binary_sha256",
+    "sha256": "8654a9f8255b9cd10af035276b5be1fc8f7b21700ca4247542efff68ce2919cb",
+    "target_arch": "x86_64",
+    "target_os": "linux",
+    "unavailable_reason": null
+  },
+  "environment": {
+    "pypower": "5.1.21",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "matplotlib": "3.11.2"
+  },
+  "python": "3.14.4",
+  "pypower_compatibility": "empty-inequality-vector-v1",
+  "official": {
+    "passed": true,
+    "checks": {
+      "voltage_correlation": true,
+      "voltage_range": true,
+      "load_relative_rmse": true
+    },
+    "voltage": {
+      "correlation": 0.9986687425678812,
+      "relative_rmse": 0.005874594927140872,
+      "max_absolute_error": 0.009428391208266662,
+      "range_difference": 0.00539658769823248
+    },
+    "load": {
+      "correlation": 0.9972490136282021,
+      "relative_rmse": 0.0343752076259003,
+      "max_absolute_error": 4.2450721767069695,
+      "range_difference": 3.474814649879484
+    },
+    "official_commit": "160409d079d5a95bc08d37e7eef76d4748f8e9a8",
+    "limitations": [
+      "曲线逐点原样比较，不移动首行；官方负荷 CSV 首行存在原脚本视图覆盖现象。",
+      "官方归档使用在线调节器及 ZIP 负荷；本例使用固定控制的 IEEE123、逐设备曲线和精确线路模型。",
+      "OPF 求解器分别为 IPOPT 与 PYPOWER PIPS；独立优化比较目标和原约束可行性，不要求同一最优点。"
+    ]
+  },
+  "local_vs_helics": {
+    "passed": true,
+    "ticks": 288,
+    "max_numerical_difference": 0.0,
+    "feeder_frame_byte_identity": true
+  },
+  "run_summaries": {
+    "run": {
+      "run_id": "td-433607-1796459582259171832-0",
+      "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+      "complete": true,
+      "ticks": 288,
+      "pf_count": 288,
+      "opf_count": 96,
+      "elapsed_s": 27.784785089
+    },
+    "compare": {
+      "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+      "complete": true,
+      "elapsed_s": 46.408589661,
+      "endpoint_s": 86400.0,
+      "opf_count": 96,
+      "pf_count": 288,
+      "power_messages": 288,
+      "run_id": "td-433782-1796459610099317858-0",
+      "ticks": 288,
+      "timing": {
+        "federation_s": 21.977482482,
+        "feeders": {
+          "feeder-0": {
+            "preparation_s": 0.014776308,
+            "projection_s": 0.0,
+            "protocol_s": 11.198382185,
+            "solve_s": 8.945801719000002,
+            "writing_s": 1.7953483300000002
+          }
+        },
+        "master": {
+          "preparation_s": 0.027482265,
+          "projection_s": 2.203449490000002,
+          "protocol_s": 12.308923509000003,
+          "solve_s": 5.878375780000001,
+          "writing_s": 1.536156467999997
+        },
+        "preparation_s": 0.100155339,
+        "verification_s": 0.9328770049999946,
+        "writing_s": 23.398070885000003
+      },
+      "voltage_messages": 288
+    }
+  },
+  "passed": true,
+  "independent": {
+    "passed": true,
+    "pf_count": 288,
+    "opf_count": 96,
+    "maxima": {
+      "vm_pu": 1.9984014443252818e-15,
+      "va_deg": 1.0018652574217413e-12,
+      "complex_voltage_pu": 1.8126324738138796e-14,
+      "branch_flow_mva": 2.162181544917985e-11,
+      "branch_loss_mva": 7.844391802791506e-12,
+      "gen_bus_total_mva": 2.3362645151792094e-11,
+      "pf_physical_residual_pu": 9.79579347415438e-09,
+      "power_mapping_mva": 2.1316282072803006e-14,
+      "opf_objective_error": 5.621477612294257e-06,
+      "opf_physical_residual_pu": 4.474642878449231e-11
+    },
+    "independent_seconds": {
+      "pf": 0.9973926629900234,
+      "opf": 35.830431177997525
+    }
+  },
+  "scope": "主配协同作为TSA／DSA应用；没有MEMS或PSA专用DataFrame求解门面。",
+  "verification": {
+    "schema_contracts": {
+      "local": {
+        "passed": true,
+        "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+        "run_id": "td-433607-1796459582259171832-0",
+        "rows": {
+          "ts_bus": 45312,
+          "ts_gen": 20736,
+          "ts_branch": 71424,
+          "ds_bus_phase": 80928,
+          "ds_branch_flow": 80064,
+          "pcc_exchange": 864,
+          "step_summary": 288,
+          "metadata": 1
+        }
+      },
+      "helics": {
+        "passed": true,
+        "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+        "run_id": "td-433782-1796459610099317858-0",
+        "rows": {
+          "ts_bus": 45312,
+          "ts_gen": 20736,
+          "ts_branch": 71424,
+          "ds_bus_phase": 80928,
+          "ds_branch_flow": 80064,
+          "pcc_exchange": 864,
+          "step_summary": 288,
+          "metadata": 1
+        }
+      }
+    },
+    "application_test": {
+      "path": "psa-helics/tests/td_local.rs",
+      "name": "local_runner_ieee118_123_day_completes_288_pf_and_96_opf",
+      "passed": true,
+      "pf_count": 288,
+      "opf_count": 96
+    },
+    "regression": "regression-summary.json",
+    "historical_facade_snapshot": "archive/with-td-facade/README.md",
+    "performance_note": "墙钟记录本次端到端应用运行，非独占性能基准。",
+    "tsa_feature_consolidation": {
+      "features": [
+        "td-tsa",
+        "qsts-mumps",
+        "native-helics"
+      ],
+      "run_id": "td-448401-1796460500922364733-0",
+      "build_identity": {
+        "kind": "current_process_binary_sha256",
+        "sha256": "226ef8e275eff231f8f69f2c7351995f4645f4b43c53fdb347c9e87042e589ac",
+        "target_arch": "x86_64",
+        "target_os": "linux",
+        "unavailable_reason": null
+      },
+      "pf_count": 288,
+      "opf_count": 96,
+      "comparison_with_audited_application": {
+        "passed": true,
+        "ticks": 288,
+        "max_numerical_difference": 0.0,
+        "feeder_frame_byte_identity": true
+      },
+      "note": "本次仅使用 td-tsa 提供 PF／OPF；复核全部逐步原生记录及馈线结果摘要与既有独立审计运行一致，原始审计身份保持不变。",
+      "schema_contracts": {
+        "passed": true,
+        "case_digest": "0fde8075cb2719aa7a4470753ad7f361a4b062620a58b76eba3c62cf347409ef",
+        "run_id": "td-448401-1796460500922364733-0",
+        "rows": {
+          "ts_bus": 45312,
+          "ts_gen": 20736,
+          "ts_branch": 71424,
+          "ds_bus_phase": 80928,
+          "ds_branch_flow": 80064,
+          "pcc_exchange": 864,
+          "step_summary": 288,
+          "metadata": 1
+        }
+      }
+    }
+  }
+}

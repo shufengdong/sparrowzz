@@ -1,0 +1,69 @@
+{
+  "schema_id": "psa-helics.case",
+  "schema_version": 1,
+  "case_id": "two_feeders",
+  "study": "rms",
+  "engine_contract": "psa-helics-parquet-v1",
+  "required_capabilities": [
+    "rms",
+    "native_helics"
+  ],
+  "platforms": [],
+  "files": [
+    {
+      "path": "README.md",
+      "purpose": "data",
+      "byte_size": 1351,
+      "sha256": "968ffbfc71d7477ef429ceabcb240ef61110fd82fa44aa1e603a1182f551c65e"
+    },
+    {
+      "path": "case.toml",
+      "purpose": "case_config",
+      "byte_size": 460,
+      "sha256": "87752ca19cd9852871025b014adc5437100f9b135334744462b817366f7ff17d",
+      "schema": "psa-helics.case/1"
+    },
+    {
+      "path": "control.toml",
+      "purpose": "config",
+      "byte_size": 319,
+      "sha256": "779bc2f021807a7cb3fc7af47feb28c68ca27eb612a580dcf718e59b1bad54e9"
+    },
+    {
+      "path": "feeder.dss",
+      "purpose": "model",
+      "byte_size": 1143,
+      "sha256": "67d79d0adbe9f32c27ce69400f90fa94ed9555cc31ac184d17ac216bbcbe53b9"
+    },
+    {
+      "path": "feeder_a.toml",
+      "purpose": "config",
+      "byte_size": 676,
+      "sha256": "34edef9decfb3b2d871f58201863066d086775db40aaab9d548e0e4d8160057f"
+    },
+    {
+      "path": "feeder_b.dss",
+      "purpose": "model",
+      "byte_size": 1143,
+      "sha256": "648275a71dbe1df14bcdd6fe524608bf83e713242123b429fafb285ac08d5a92"
+    },
+    {
+      "path": "feeder_b.toml",
+      "purpose": "config",
+      "byte_size": 668,
+      "sha256": "d5ea459f18bba58c9dd98b67dabd29f3916548d87690acf1a8ef4189bdcd5a6b"
+    },
+    {
+      "path": "provenance.json",
+      "purpose": "provenance",
+      "byte_size": 207,
+      "sha256": "df624960aabc73689e5d7700d50d54917629cceccdeab4572c5df70970041e19"
+    },
+    {
+      "path": "recorder.toml",
+      "purpose": "config",
+      "byte_size": 558,
+      "sha256": "5724b6deb553b59618f5ee9b7a1d5088b4ac26b2e147186aedb991e87a0ddd21"
+    }
+  ]
+}

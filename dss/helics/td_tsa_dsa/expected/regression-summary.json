@@ -1,0 +1,262 @@
+{
+  "description": "主配应用及 TSA 默认包含 NLP 的定向回归；历史门面相关检查不计入现行功能。",
+  "checks": {
+    "remove-td-facade-green": {
+      "groups": [
+        {
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 4,
+      "failed": 0
+    },
+    "td-application-core-regression": {
+      "groups": [
+        {
+          "passed": 11,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 57,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 85,
+      "failed": 0
+    },
+    "td-application-regression": {
+      "groups": [
+        {
+          "passed": 10,
+          "failed": 0,
+          "ignored": 2
+        },
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 1
+        },
+        {
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 21,
+      "failed": 0
+    },
+    "td-application-full-day": {
+      "groups": [
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 1,
+      "failed": 0
+    },
+    "td-application-python-tests": {
+      "groups": [
+        {
+          "passed": 10,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 10,
+      "failed": 0
+    },
+    "td-application-visibility-regression": {
+      "groups": [
+        {
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 57,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 60,
+      "failed": 0
+    },
+    "tsa-default-opf-final": {
+      "groups": [
+        {
+          "passed": 19,
+          "failed": 0,
+          "ignored": 4
+        },
+        {
+          "passed": 58,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 77,
+      "failed": 0
+    },
+    "mems-default-opf-final": {
+      "groups": [
+        {
+          "passed": 5,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 5,
+      "failed": 0
+    },
+    "td-base-tsa-opf-final": {
+      "groups": [
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 1
+        },
+        {
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "passed": 6,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 11,
+      "failed": 0
+    },
+    "td-base-tsa-opf-day": {
+      "groups": [
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 1,
+      "failed": 0
+    },
+    "tsa-nlp-no-backend-green": {
+      "groups": [
+        {
+          "passed": 13,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 13,
+      "failed": 0
+    },
+    "tsa-nlp-root-verification": {
+      "groups": [
+        {
+          "passed": 13,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 13,
+      "failed": 0
+    },
+    "tsa-nlp-with-backend-regression": {
+      "groups": [
+        {
+          "passed": 58,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 58,
+      "failed": 0
+    },
+    "tsa-nlp-mems-no-backend": {
+      "groups": [
+        {
+          "passed": 3,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 3,
+      "failed": 0
+    },
+    "tsa-nlp-eig-aoe-no-backend": {
+      "groups": [
+        {
+          "passed": 4,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 4,
+      "failed": 0
+    },
+    "tsa-nlp-eig-aoe-suitesparse-green": {
+      "groups": [
+        {
+          "passed": 1,
+          "failed": 0,
+          "ignored": 0
+        }
+      ],
+      "passed": 1,
+      "failed": 0
+    }
+  },
+  "cli": {
+    "build": true,
+    "features": [
+      "tensoreval-cli",
+      "with_tsa",
+      "with_dsa",
+      "aoe-strategy",
+      "with_tsa_mumps"
+    ],
+    "no_default_features": true,
+    "verification": {
+      "parquet_import_and_time_series": true,
+      "failure_nonzero_without_prefix": true,
+      "csv_list_diagnostic": true,
+      "opf_dual_tolerance_and_budget_diagnostic": true
+    },
+    "build_log": "tsa-default-opf-cli-build-final.log"
+  },
+  "uncommitted": true,
+  "backend_scope": "实际执行无后端、MUMPS static 和 SuiteSparse Newton；MUMPS dynamic、Intel MKL 两模式仅复核依赖闭包与源码条件。",
+  "source_snapshot_note": "source-files.sha256.json 记录验收时工作区源码与依赖快照；独立依赖版本升级保留在工作区，未纳入本功能提交，该清单不是 Git 提交树摘要。"
+}

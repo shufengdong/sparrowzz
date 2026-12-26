@@ -1,0 +1,122 @@
+{
+  "local": {
+    "root": "/tmp/tsa-dsa-td-local-application",
+    "files": [
+      {
+        "path": "metadata.json",
+        "bytes": 2864460,
+        "sha256": "332916b7b576710f0568a7c2526644211a94d0cef939d9ae9bcb43a0316000cd"
+      },
+      {
+        "path": "run-summary.json",
+        "bytes": 237,
+        "sha256": "76ecd2fc5e22f34261b1f6095653b21223e4605777417ac96e779049b43b96b3"
+      },
+      {
+        "path": "steps.jsonl",
+        "bytes": 50112,
+        "sha256": "4525ff80ce4964d13b2eeb1a9416d04d3bf04825ee979f8bd97d8b95621cd018"
+      },
+      {
+        "path": "ts_bus.parquet",
+        "bytes": 3922196,
+        "sha256": "29151427a73191ea756ce1e3961fa409971292751e8938d5b384ed2cf6bc5b00"
+      },
+      {
+        "path": "ts_gen.parquet",
+        "bytes": 3726939,
+        "sha256": "35911a22fd7305a485d64ffb4b92a875c53716a7149995c2b6bf0effc987ceab"
+      },
+      {
+        "path": "ts_branch.parquet",
+        "bytes": 5770585,
+        "sha256": "c99945880fe6e711daaf88c75d644542f8e3f9e40445e8221dcd01dd311bcf50"
+      },
+      {
+        "path": "ds_bus_phase.parquet",
+        "bytes": 3364438,
+        "sha256": "af3f2e99e3b29db02627cad3276fa9bb3995f0234f55f4dbba34729f64cd61f5"
+      },
+      {
+        "path": "ds_branch_flow.parquet",
+        "bytes": 12840338,
+        "sha256": "d5424c7cfb0b35736f091dbebf39638c63c94e1ea1d0d2433535c71b11db98a8"
+      },
+      {
+        "path": "pcc_exchange.parquet",
+        "bytes": 1842181,
+        "sha256": "c918cf9e2e1e5b8986a1a7e99e34174a91a30caabfd97b3b5a45e89d145f2edd"
+      },
+      {
+        "path": "step_summary.parquet",
+        "bytes": 1781814,
+        "sha256": "e4e0836e88e33052c83542eaf73b8b909bbb5908644244e65cc09648f4fd51ea"
+      },
+      {
+        "path": "metadata.parquet",
+        "bytes": 494545,
+        "sha256": "9c6c82a845cc9ccbe5028d94dd1d3bb26bdf316f5d3c2bbeb1a470092f9ee47a"
+      }
+    ]
+  },
+  "helics": {
+    "root": "/tmp/tsa-dsa-td-helics-application",
+    "files": [
+      {
+        "path": "metadata.json",
+        "bytes": 2864460,
+        "sha256": "f66141da77879824e30e67e867a040c13316caccf515e69777239add0396ec10"
+      },
+      {
+        "path": "run-summary.json",
+        "bytes": 726,
+        "sha256": "72f2f4785cf6340ebd7d629aba09eabe8b5853e4a05fe82c214e80e46612c4c8"
+      },
+      {
+        "path": "steps.jsonl",
+        "bytes": 50112,
+        "sha256": "44efa7292ce94cb2d80692453378ad1d0b82fee88d3fbb5cfcb584a466c1f55f"
+      },
+      {
+        "path": "ts_bus.parquet",
+        "bytes": 3922196,
+        "sha256": "2f713375bd7417ce9253d075f5d1cb27b4ced11b9034a9cb1e3e2f9d60fffe52"
+      },
+      {
+        "path": "ts_gen.parquet",
+        "bytes": 3726939,
+        "sha256": "b7e742335538d0024b4a9b110197d8a20920858f6bcafbc469fe1f6516469d76"
+      },
+      {
+        "path": "ts_branch.parquet",
+        "bytes": 5770585,
+        "sha256": "baa62c4cdb81bf134c09ebd2e1c0f972dbfa2bb2641abcd7da9af909f7b7adb4"
+      },
+      {
+        "path": "ds_bus_phase.parquet",
+        "bytes": 3364438,
+        "sha256": "e948b88072b52df143e5c144ea08571dd0079b28cfb9c28edd961e3f0915afbe"
+      },
+      {
+        "path": "ds_branch_flow.parquet",
+        "bytes": 12840338,
+        "sha256": "931ae74259358e4516f0a5866e06670521d9dd85f9e07c1774005a7072333d10"
+      },
+      {
+        "path": "pcc_exchange.parquet",
+        "bytes": 1842181,
+        "sha256": "06e83e66b355f9ab1dd272f9ec268ef0de72f136d211434cf410c72347bea272"
+      },
+      {
+        "path": "step_summary.parquet",
+        "bytes": 1781814,
+        "sha256": "7dbf238eb7e5d4d9d367244b3bd7d5b8907ef7f23d6f8306cc1c35073b3c98da"
+      },
+      {
+        "path": "metadata.parquet",
+        "bytes": 494548,
+        "sha256": "780f7ba4b9f649d99de2c2f5085b328cb509603fcba8b15d8cd8c976f548109d"
+      }
+    ]
+  }
+}

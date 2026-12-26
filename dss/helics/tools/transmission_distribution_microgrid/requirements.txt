@@ -1,0 +1,2 @@
+pypower==5.1.21
+matplotlib>=3.8

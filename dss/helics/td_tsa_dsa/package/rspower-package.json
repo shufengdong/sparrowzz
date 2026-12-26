@@ -1,0 +1,216 @@
+{
+  "schema_version": 1,
+  "abi_version": 1,
+  "kind": "pf_opf",
+  "version": "psa-abi-1",
+  "sources": [
+    "entry.txt"
+  ],
+  "files": [
+    {
+      "path": "adapters/psa_opf_v1.txt",
+      "sha256": "26597f97e2b859a983dd4ad6a886ec75730e12a559d67546f39e4f9c14ab4d30",
+      "bytes": 1286
+    },
+    {
+      "path": "adapters/psa_pf_v1.txt",
+      "sha256": "0789e24e0630217b452912afc4aa68461d66a24371f5811ca1169784ecf7b6c5",
+      "bytes": 835
+    },
+    {
+      "path": "entry.txt",
+      "sha256": "a7a854fd9c8a27883b967d73909f55c66445d0defacf643f22c6c72a9283ec7a",
+      "bytes": 1324
+    },
+    {
+      "path": "lib/bustypes.txt",
+      "sha256": "301db1f02593d376079f77cde556549d001e2b0fb78a70a478f97548d0c2b56f",
+      "bytes": 1521
+    },
+    {
+      "path": "lib/d2Abr_dV2.txt",
+      "sha256": "9f41dc9a546943f020894077330379e96d71ccba15409c6df6057b6ae467091d",
+      "bytes": 685
+    },
+    {
+      "path": "lib/d2Ibr_dV2.txt",
+      "sha256": "1c81d4d70e434a16896b7ce7677baf47d222a935c92ea66714e5dbdf6ffc67ff",
+      "bytes": 583
+    },
+    {
+      "path": "lib/d2Sbr_dV2.txt",
+      "sha256": "ffbb76e66bc54644aa434ae28a8aa1d60e409201c7dfce41cdee295fbe0cd359",
+      "bytes": 989
+    },
+    {
+      "path": "lib/d2Sbus_dV2.txt",
+      "sha256": "dc229998de62eefd49742bc099a947da565285ee60b878ba11c7c0f139b2a6ef",
+      "bytes": 1120
+    },
+    {
+      "path": "lib/dAbr_dV.txt",
+      "sha256": "f1eb18d654dda4c1d0ca134b32cbb86600f8c5c9c7da9b6bb38e0ed2aeb8fafe",
+      "bytes": 1038
+    },
+    {
+      "path": "lib/dIbr_dV.txt",
+      "sha256": "7301e08d4d9a46001006e46a5e1132c6384eee7e72c0325c12db11d96bc58f6a",
+      "bytes": 1187
+    },
+    {
+      "path": "lib/dSbr_dV.txt",
+      "sha256": "1dc174857828b86f5e0f5c7f01b5ada67df51662cd533b9b8d150d0a31ffb98d",
+      "bytes": 7669
+    },
+    {
+      "path": "lib/dSbus_dV.txt",
+      "sha256": "b9bf08a9dda02174c6f004ad1457bfd1e52dce17e0d300167a64d0592a69794c",
+      "bytes": 5057
+    },
+    {
+      "path": "lib/ext2int.txt",
+      "sha256": "d44687d30f8f66d48538996d26401942795889778d05f0e39a8cf4c84d314915",
+      "bytes": 1654
+    },
+    {
+      "path": "lib/idx_brch.txt",
+      "sha256": "7ced2d66b84c5dfd00c71602e12c860fa245e09a65bf72345617ccfe26e0a069",
+      "bytes": 4632
+    },
+    {
+      "path": "lib/idx_bus.txt",
+      "sha256": "e03b49bdf738f38a2e03099205598935af63321b96950bc29425373bb898d0fa",
+      "bytes": 3688
+    },
+    {
+      "path": "lib/idx_cost.txt",
+      "sha256": "24b3929e38106a90f419af966254708c5c1477c0cb489c1ecd6613c2bc73dbb9",
+      "bytes": 3237
+    },
+    {
+      "path": "lib/idx_gen.txt",
+      "sha256": "21472248000f8b3d5163af02860401f66f3f3a38e4d7dfa8a17045bb87e003fe",
+      "bytes": 2076
+    },
+    {
+      "path": "lib/int2ext.txt",
+      "sha256": "c2d8871d852d87c1b59b2ed9aea3d8b9c6291f83323a89e8cfd3c38cd00d55db",
+      "bytes": 1696
+    },
+    {
+      "path": "lib/makeSbus.txt",
+      "sha256": "7d73ddb405e77d0f13f61aaa6f00ef332b149a0892adcefcb52efb4e7148993d",
+      "bytes": 1993
+    },
+    {
+      "path": "lib/makeYbus.txt",
+      "sha256": "1e8128c2f20ae97be4cda6dbe6a9660bc139af24b365e035a7bba0bc3e446b5b",
+      "bytes": 2316
+    },
+    {
+      "path": "lib/make_sdzip.txt",
+      "sha256": "36e7126e930c6799d591d8d0f3be1b7d3134c4e56456718a1d4b67c6da7e5ab4",
+      "bytes": 1153
+    },
+    {
+      "path": "lib/newtonpf.txt",
+      "sha256": "30c5d918995a58318d8d9f6982ada34335d6a1c39e4ad9d10cc9ec2351c38363",
+      "bytes": 3862
+    },
+    {
+      "path": "lib/nlpopf_solver.txt",
+      "sha256": "884f60f5c3c4bacb384469f91a87fe4dcf7e3000d8a0226ca12071782a4ac062",
+      "bytes": 4785
+    },
+    {
+      "path": "lib/opf.txt",
+      "sha256": "1dfc6940872c140943d64d2d5b67dca32d73089d2e036982b93c5e96527749a9",
+      "bytes": 209
+    },
+    {
+      "path": "lib/opf_branch_flow_fcn.txt",
+      "sha256": "15b775f42041d3d4cfb32e369675f11df7babced6d2006242886c11386a27a7c",
+      "bytes": 3003
+    },
+    {
+      "path": "lib/opf_branch_flow_hess.txt",
+      "sha256": "bc91c7e700789a6de27ae1c1341d7dea6e0766d8bf2dae868d5a9eeaf9904964",
+      "bytes": 2034
+    },
+    {
+      "path": "lib/opf_execute.txt",
+      "sha256": "f4e9da3950d7cac5c4d128c3b595efdd70254d3af642a0ee88bf79171898a2c7",
+      "bytes": 4546
+    },
+    {
+      "path": "lib/opf_gen_cost_fcn.txt",
+      "sha256": "2c6a81e549d2fa16a082f9a7f7d104ec3ae30bcff9ca58d27f9d8aac124d66d8",
+      "bytes": 861
+    },
+    {
+      "path": "lib/opf_power_balance_fcn.txt",
+      "sha256": "2fa0d0be99b4b149468ce707acd88acaca84fe7fc29363fe1e32d6c173ffbe28",
+      "bytes": 1720
+    },
+    {
+      "path": "lib/opf_power_balance_hess.txt",
+      "sha256": "ad9f8db079b222720ab74df2316927966a5981d88b4daf96cee8e8d750873e9e",
+      "bytes": 966
+    },
+    {
+      "path": "lib/opf_setup.txt",
+      "sha256": "50bc84c73338df29c6a2553fe42d56726f8aed5288787d9dd26b050a09a0f338",
+      "bytes": 11373
+    },
+    {
+      "path": "lib/pfsoln.txt",
+      "sha256": "5b43c173e6815b3c1315099bb3623ccec90b107bebcc4b7274bdff8401b6f84e",
+      "bytes": 8184
+    },
+    {
+      "path": "lib/polycost.txt",
+      "sha256": "b346682fa3d9f7221e1f0e1d099b643cd53a7c0c468c38fb3114745eba8f4030",
+      "bytes": 1447
+    },
+    {
+      "path": "lib/runopf.txt",
+      "sha256": "0a1b0352804a06bf2771998ba20f794ccd8993ff510f85b634ac654b641463b1",
+      "bytes": 568
+    },
+    {
+      "path": "lib/runpf.txt",
+      "sha256": "51ccb65f9f5521e747a1496fc51a940eca97157bf18960ea554935f95117f313",
+      "bytes": 2827
+    },
+    {
+      "path": "lib/total_load.txt",
+      "sha256": "c66755b966b0bc1f25e2d4e8ee1d1760db99e1d2832f7e22428e7cfbf39414ce",
+      "bytes": 8217
+    },
+    {
+      "path": "lib/totcost.txt",
+      "sha256": "f75b62c8f08777e40d75096e851fbabc22d5293b76731ad36b6b5b089685dc8d",
+      "bytes": 1751
+    },
+    {
+      "path": "provenance/opf_bench_common.txt",
+      "sha256": "9eaff2d111b70c34c321ae6c6a3d3a51e4b67ac47a6c66fd2e9117539aa47ba7",
+      "bytes": 1181
+    },
+    {
+      "path": "provenance/pf_bench_common.txt",
+      "sha256": "d377e264d7fe7a3005a45028c1ec6c0a6ba2098e7e5ff2c1feccf8661bf490d4",
+      "bytes": 488
+    }
+  ],
+  "exports": {
+    "opf": "psa_opf_v1",
+    "pf": "psa_pf_v1"
+  },
+  "provenance": {
+    "notices": "原始源码及其中版权和许可声明逐字保留；清单文件锁定实际字节，不代替源码授权。",
+    "source_commit": "fe2359c51201d56ff87b098bc5a0ad1752dfc082",
+    "source_dirty": "",
+    "upstream": "sparrowzz/rspower"
+  }
+}

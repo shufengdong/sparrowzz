@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "run_id": "tdm-483445-1796463636467707941",
+  "case_digest": "7a916188a92e8e7efc2334e6e17376fec4ee2eb1e2e986ca71e9f7ad2b748bfa",
+  "executable_sha256": "8896b257af80ae176829b594e56f153e8b2d60412f72d766323f4c8d80b92f69",
+  "ticks": 61,
+  "pf_count": 61,
+  "solve_time_range_s": [
+    0.0,
+    3600.0
+  ],
+  "end_time_s": 3660.0,
+  "roles": [
+    {
+      "role": "transmission",
+      "pid": 483455,
+      "ticks": 61,
+      "solve_count": 61,
+      "end_time_s": 3660.0,
+      "run_id": "tdm-483445-1796463636467707941",
+      "case_digest": "7a916188a92e8e7efc2334e6e17376fec4ee2eb1e2e986ca71e9f7ad2b748bfa",
+      "complete": true,
+      "failure": null
+    },
+    {
+      "role": "distribution",
+      "pid": 483456,
+      "ticks": 61,
+      "solve_count": 268,
+      "end_time_s": 3660.0,
+      "run_id": "tdm-483445-1796463636467707941",
+      "case_digest": "7a916188a92e8e7efc2334e6e17376fec4ee2eb1e2e986ca71e9f7ad2b748bfa",
+      "complete": true,
+      "failure": null
+    },
+    {
+      "role": "microgrid",
+      "pid": 483457,
+      "ticks": 61,
+      "solve_count": 268,
+      "end_time_s": 3660.0,
+      "run_id": "tdm-483445-1796463636467707941",
+      "case_digest": "7a916188a92e8e7efc2334e6e17376fec4ee2eb1e2e986ca71e9f7ad2b748bfa",
+      "complete": true,
+      "failure": null
+    }
+  ],
+  "elapsed_s": 7.128631649,
+  "failure": null
+}

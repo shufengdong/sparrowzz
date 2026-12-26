@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "scope": "三个独立HELICS进程的最小主配微贯通验证；不包含独立参考求解器对标或性能基准。",
+  "run_id": "tdm-483445-1796463636467707941",
+  "case_digest": "7a916188a92e8e7efc2334e6e17376fec4ee2eb1e2e986ca71e9f7ad2b748bfa",
+  "rows": {
+    "ts_bus": 7198,
+    "ds_bus_phase": 9150,
+    "mg_bus_phase": 2318,
+    "pcc_exchange": 366,
+    "step_summary": 61
+  },
+  "maxima": {
+    "pf_residual_pu": 1.3762641426495747e-09,
+    "voltage_residual_pu": 8.772709842208254e-08,
+    "power_residual": 1.4573736768880217e-07,
+    "verification_voltage_pu": 9.20114250779091e-10,
+    "verification_power": 1.4410073311178573e-07
+  },
+  "roles": [
+    {
+      "role": "transmission",
+      "pid": 483455,
+      "ticks": 61,
+      "solve_count": 61,
+      "end_time_s": 3660.0,
+      "run_id": "tdm-483445-1796463636467707941",
+      "case_digest": "7a916188a92e8e7efc2334e6e17376fec4ee2eb1e2e986ca71e9f7ad2b748bfa",
+      "complete": true,
+      "failure": null
+    },
+    {
+      "role": "distribution",
+      "pid": 483456,
+      "ticks": 61,
+      "solve_count": 268,
+      "end_time_s": 3660.0,
+      "run_id": "tdm-483445-1796463636467707941",
+      "case_digest": "7a916188a92e8e7efc2334e6e17376fec4ee2eb1e2e986ca71e9f7ad2b748bfa",
+      "complete": true,
+      "failure": null
+    },
+    {
+      "role": "microgrid",
+      "pid": 483457,
+      "ticks": 61,
+      "solve_count": 268,
+      "end_time_s": 3660.0,
+      "run_id": "tdm-483445-1796463636467707941",
+      "case_digest": "7a916188a92e8e7efc2334e6e17376fec4ee2eb1e2e986ca71e9f7ad2b748bfa",
+      "complete": true,
+      "failure": null
+    }
+  ],
+  "checks": {
+    "protocol_and_case_tests": 3,
+    "legacy_coupling_tests": 5,
+    "legacy_td_local_tests": 1,
+    "explicit_native_test": 1,
+    "deadline_cleanup": {
+      "passed": true,
+      "complete": false,
+      "exited_roles": [
+        483367,
+        483368,
+        483366
+      ],
+      "diagnostic": "QSTS 报文无效（tdm_failed）：三角色运行超过整体期限"
+    }
+  },
+  "runtime": {
+    "helics": "3.7.1",
+    "backend": "MUMPS static",
+    "python_plot": "matplotlib",
+    "tick_count": 61,
+    "step_s": 60,
+    "end_time_s": 3660
+  },
+  "limits": [
+    "当前微网适配固定采用one_mg的mg1/650母线及0.01+j0.03 Ω接口；替换其它微网资产须同步适配。",
+    "墙钟耗时仅为本次端到端运行记录，不是性能基准。"
+  ]
+}

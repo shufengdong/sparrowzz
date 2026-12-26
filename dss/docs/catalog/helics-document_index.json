@@ -612,6 +612,13 @@
       "summary": "使用发行包运行已发布 IEEE34 一/三微电网 QSTS 案例。"
     },
     {
+      "id": "examples.native",
+      "title": "Native Cases",
+      "file": "helics-examples.md",
+      "anchor": "native-cases",
+      "summary": "九个自包含原生变体的单工具入口与 PYPOWER 排除范围。"
+    },
+    {
       "id": "compatibility.version",
       "title": "版本与运行边界",
       "file": "helics-compatibility.md",
