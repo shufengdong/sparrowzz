@@ -1,0 +1,7 @@
+{
+  "plant_file": "plant/study.json",
+  "constants_file": "scenarios/shifted__high/constants.json",
+  "initialization_guards_file": null,
+  "policy_optimized": 0,
+  "expected_initialization_solvers": 0
+}

@@ -1,0 +1,16 @@
+device_kind,device,duty
+LOAD,611,case_load
+LOAD,634a,case_load
+LOAD,634b,case_load
+LOAD,634c,case_load
+LOAD,645,case_load
+LOAD,646,case_load
+LOAD,652,case_load
+LOAD,670a,case_load
+LOAD,670b,case_load
+LOAD,670c,case_load
+LOAD,671,case_load
+LOAD,675a,case_load
+LOAD,675b,case_load
+LOAD,675c,case_load
+LOAD,692,case_load

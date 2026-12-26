@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "description": "原策略运行资源的冻结分发副本；运行不读取本来源记录。",
+  "files": {
+    "assets/ieee13/manifest.json": {
+      "source": "strategies/ieee13_pv_voltage_control/manifest.json",
+      "sha256": "c5b6604b8e81bf11ee6a682c157bed2c6621af4803a7cf29e4cca8daf296eaea"
+    },
+    "assets/ieee13/model.csv": {
+      "source": "strategies/ieee13_pv_voltage_control/model.csv",
+      "sha256": "e98339e0dfc31c99e9a7f9f5918adc03871ebbbb899e14863edf78a07b192a41"
+    },
+    "assets/ieee13/points.csv": {
+      "source": "strategies/ieee13_pv_voltage_control/points.csv",
+      "sha256": "673665b4f7862a4975de33e3cc10a449cc1a20564d07126977bc955b816d917a"
+    },
+    "assets/ieee13/native/network.json": {
+      "source": "strategies/ieee13_pv_voltage_control/native/network.json",
+      "sha256": "2ba4e48e6eda7d26bedc7b4c95a1908ebea0166535fd2183791233d1b9ce71b6"
+    },
+    "assets/ieee13/native/load_shape.csv": {
+      "source": "strategies/ieee13_pv_voltage_control/native/load_shape.csv",
+      "sha256": "c4907f23969c816665a9f7bb92b8521f9dafb56044fb93f56acce7195839d96b"
+    },
+    "assets/ieee123/IEEELineCodes.DSS": {
+      "source": "strategies/ieee123_microgrid_aoe/IEEELineCodes.DSS",
+      "sha256": "71bc16ef9c6084b9e3bab74fbdf967080b79624683465e1483b787ff160f58b3"
+    },
+    "assets/ieee123/points.json": {
+      "source": "strategies/ieee123_microgrid_aoe/points.json",
+      "sha256": "ea3a3c5e6b8d9d84ec391561183a745db8647a25ea354a7ab426e6611758158a"
+    },
+    "assets/ieee123/native/main.rss": {
+      "source": "strategies/ieee123_microgrid_aoe/native/main.rss",
+      "sha256": "642005ea7a349e352236a2473c8f6d0190a469dc0caf8f65a3dbe62de0233877"
+    },
+    "assets/ieee123/native/cases/tou__normal/inputs.csv": {
+      "source": "strategies/ieee123_microgrid_aoe/native/cases/tou__normal/inputs.csv",
+      "sha256": "d8aa9e44d1ee17686226248284f87d589861fd11139fcc0d8fad608b9e8ca163"
+    },
+    "assets/ieee123/native/cases/tou__normal/optimized.json": {
+      "source": "strategies/ieee123_microgrid_aoe/native/cases/tou__normal/optimized.json",
+      "sha256": "87daa9c54bbb448d9aef3f06f0a5c11de77d8d232bc98b6f51dfaf8746092bb3"
+    },
+    "assets/ieee123/aoes/island.csv": {
+      "source": "strategies/ieee123_microgrid_aoe/aoes/island.csv",
+      "sha256": "d154eedfed0c36d7995da89930de40689d3642715264405d7ac1213112f21eb0"
+    },
+    "assets/ieee123/aoes/grid.csv": {
+      "source": "strategies/ieee123_microgrid_aoe/aoes/grid.csv",
+      "sha256": "cd8ca7810e0bf9f2957bef9bb4249a9f569e08901b9b59a0a3a2426356055b85"
+    },
+    "assets/ieee123/templates/gfm.dss": {
+      "source": "strategies/ieee123_microgrid_aoe/templates/gfm.dss",
+      "sha256": "436d18a73393fcbbbe9e109851c8540d707778ec1bfcb15695bd270f87ba4bce"
+    },
+    "assets/ieee123/templates/gfl.dss": {
+      "source": "strategies/ieee123_microgrid_aoe/templates/gfl.dss",
+      "sha256": "a2b0423340fac1e4c098033936278b97b7c48e2933581c76ac170037316eb31a"
+    },
+    "assets/ieee123/source/IEEELineCodes.DSS": {
+      "source": "strategies/ieee123_microgrid_aoe/source/IEEELineCodes.DSS",
+      "sha256": "40ef533dfcb22738edb1125b1e15e4a1a5d41b2cca4a2f969f5d955c9784daeb"
+    },
+    "assets/ieee123/source/BusCoords.dat": {
+      "source": "strategies/ieee123_microgrid_aoe/source/BusCoords.dat",
+      "sha256": "0b409c0e5d99f365c0140bf38280c1d64932032f1ecb8ef83ae54d4ed0d2716f"
+    },
+    "assets/ieee123/source/IEEE123Loads.DSS": {
+      "source": "strategies/ieee123_microgrid_aoe/source/IEEE123Loads.DSS",
+      "sha256": "fd28f52836205506a1980b52c5a7e12ca585aa626c52a6249502c1c3b2fc2255"
+    },
+    "assets/ieee123/source/IEEE123Regulators.DSS": {
+      "source": "strategies/ieee123_microgrid_aoe/source/IEEE123Regulators.DSS",
+      "sha256": "cd6ad77980dc018631ce39faab528afce40b0b9a50a6bc1c9ac8049ffb8207d7"
+    },
+    "assets/ieee123/source/IEEE123Master.dss": {
+      "source": "strategies/ieee123_microgrid_aoe/source/IEEE123Master.dss",
+      "sha256": "c92a69d9b218b1b2646ec7911783826229309038e72f16b848304c0457c0a54d"
+    },
+    "assets/ieee123/source/PVShape.dss": {
+      "source": "strategies/ieee123_microgrid_aoe/source/PVShape.dss",
+      "sha256": "12fb209be619df89709877591ffdc630096836b0c12ad314c4e32de626ab26fb"
+    }
+  }
+}

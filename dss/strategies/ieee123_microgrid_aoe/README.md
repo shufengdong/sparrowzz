@@ -12,9 +12,10 @@
 
 ## 构建与运行
 
-同一完整研究可通过 `tensoreval-hil --df --hil-config psa-hil/examples/rss_controller/ieee123.toml psa-hil/examples/rss_controller/ieee123.rss`
-在外部 PLCC 执行 AOE；物理求解与后处理继续沿用原 RSS。独立 HIL 配置只描述控制器与通信，
-命令、后端和真实运行记录见 [HIL 使用说明](../../docs/hil.md)及 [完整 RSS 控制器案例](../../../../psa-hil/examples/rss_controller/README.md)。
+独立 HIL 案例已包含全部运行资源。在 `dss/hil/rss_controller` 目录执行
+`tensoreval-hil --df --hil-config ieee123.toml ieee123.rss`，即可在外部 PLCC 执行 AOE；
+物理求解与后处理继续沿用原 RSS。独立 HIL 配置只描述控制器与通信，
+命令、后端和真实运行记录见 [HIL 使用说明](../../docs/hil.md)及 [完整 RSS 控制器案例](../../hil/rss_controller/README.md)。
 
 以下命令从 eig-rs 根目录执行。MUMPS用于不平衡完整网络的 Newton 求解：
 

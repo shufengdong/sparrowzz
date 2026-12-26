@@ -1,0 +1,7 @@
+{
+  "plant_file": "plant/study.json",
+  "constants_file": "scenarios/tou__shifted_unbalanced/constants.json",
+  "initialization_guards_file": "plant/initialization_guards.json",
+  "policy_optimized": 1,
+  "expected_initialization_solvers": 1
+}

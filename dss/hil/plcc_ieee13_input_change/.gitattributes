@@ -1,0 +1,4 @@
+# 冻结输入保持原始字节，禁止检出或提交时转换换行。
+* -text
+# 原始CSV采用CRLF，差异检查将其识别为合法行结束。
+*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

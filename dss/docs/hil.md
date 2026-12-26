@@ -17,19 +17,17 @@ DSS/bundle 独占位置输入；bundle 固定输入、摘要校验和重定位�
 `--dss-to-rss`、`--audit-dss-results` 等工具命令继续由普通 `tensoreval` 提供；
 完整脚本参数范围及库调用线程约束见 [输入合同](../../../psa-hil/docs/tensoreval-input.md)。
 
-以下命令从 eig-rs 根目录执行：
+案例统一位于 [`hil/`](../hil/README.md)，包含运行所需的文件，可整体复制运行。
+以下命令先进入完整 RSS 案例目录：
 
 ```bash
-# 同一原生脚本直接运行。
-tensoreval-hil --df sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss \
-  --result-dir /tmp/ieee13-local
+cd sparrowzz/dss/hil/rss_controller
 
-# 必要时补充独立 HIL 配置，原脚本继续负责物理研究与后处理。
-tensoreval-hil --df --hil-config psa-hil/examples/rss_controller/ieee13.toml \
-  sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss \
-  --result-dir /tmp/ieee13-remote
+# 本地原生执行。
+tensoreval-hil --df ieee13.rss --result-dir /tmp/ieee13-local
 
-# 在另一终端启动外部同步控制器。
+# 外部同步执行；在另一终端运行对应 PLCC 命令。
+tensoreval-hil --df --hil-config ieee13.toml ieee13.rss --result-dir /tmp/ieee13-remote
 plcc --sync-peer 127.0.0.1:24040 --bee-id plcc-pv-675
 ```
 
@@ -38,7 +36,9 @@ plcc --sync-peer 127.0.0.1:24040 --bee-id plcc-pv-675
 脚本后处理消费原生结果表。未委派模型继续本地执行，写入所有权仍统一校验。
 没有 AOE 生命周期的研究可正常本地运行，不能通过配置凭空插入另一套控制逻辑。
 
-## 构建与案例
+## 二进制能力与开发构建
+
+用户准备好相应二进制后即可运行，不需要本地构建。IEC104 案例还要求 PLCC 包含内置 MQTT，见 [案例总览](../hil/README.md)。
 
 ```bash
 cargo build -p psa-hil --release --no-default-features \
@@ -55,11 +55,11 @@ cargo build -p plcc --release --no-default-features \
 
 | 完整研究 | 原生入口与 HIL 配置 | 验证范围 |
 |---|---|---|
-| [IEEE13 光伏调压](../strategies/ieee13_pv_voltage_control/README.md) | 原 `native/main.rss` + `psa-hil/examples/rss_controller/ieee13.toml` | 120 步；辐射状、Normal、Newton 本地/远端对比及独立 PLCC 进程闭环 |
-| [IEEE123 双 AOE 微网](../strategies/ieee123_microgrid_aoe/README.md) | `psa-hil/examples/rss_controller/ieee123.rss` + `ieee123.toml`，引用原 CSV/声明式配置/主脚本 | KLU 后端完整 1440 步快照、真实优化记录和已提交状态对比 |
+| [IEEE13 光伏调压](../strategies/ieee13_pv_voltage_control/README.md) | `hil/rss_controller/ieee13.rss` + `ieee13.toml`，含闭合运行资源 | 120 步；辐射状、Normal、Newton 本地/远端对比及独立 PLCC 进程闭环 |
+| [IEEE123 双 AOE 微网](../strategies/ieee123_microgrid_aoe/README.md) | `hil/rss_controller/ieee123.rss` + `ieee123.toml`，含原 CSV/声明式配置/主脚本的冻结副本 | KLU 后端完整 1440 步快照、真实优化记录和已提交状态对比 |
 
 配置字段、协议边界与验证条件见 [完整输入合同](../../../psa-hil/docs/tensoreval-input.md)，
-两个案例的启动命令见 [共享脚本案例](../../../psa-hil/examples/rss_controller/README.md)。
+两个案例的启动命令见 [共享脚本案例](../hil/rss_controller/README.md)。
 
 ## 其他运行入口
 

@@ -1,0 +1,4 @@
+// 闭合案例目录中的原始资源；双 AOE、物理事务和后处理仍使用完整原生入口。
+inputs = import_df("assets/ieee123/native/cases/tou__normal/inputs.csv");
+spec = df(alias("assets/ieee123/native/cases/tou__normal/optimized.json", config_json));
+#include assets/ieee123/native/main.rss

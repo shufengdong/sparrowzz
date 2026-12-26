@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "input_change_snapshot_v1",
+  "base_source": {
+    "schema_version": 1,
+    "source_dir": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee13_pv_voltage_control",
+    "repository_commit": "342bfca3a8d640cce8705d63d3b01b4bf9d8c059",
+    "source_dirty": false,
+    "files": {
+      "manifest.json": "c5b6604b8e81bf11ee6a682c157bed2c6621af4803a7cf29e4cca8daf296eaea",
+      "model.csv": "e98339e0dfc31c99e9a7f9f5918adc03871ebbbb899e14863edf78a07b192a41",
+      "points.csv": "673665b4f7862a4975de33e3cc10a449cc1a20564d07126977bc955b816d917a",
+      "native/network.json": "2ba4e48e6eda7d26bedc7b4c95a1908ebea0166535fd2183791233d1b9ce71b6",
+      "native/load_shape.csv": "c4907f23969c816665a9f7bb92b8521f9dafb56044fb93f56acce7195839d96b",
+      "native/main.rss": "3204229c6c5d55f8ede32ba44b2c216d20f646ad02036a4944d652ea936d5dd7",
+      "native/input_manifest.json": "45decdfa60ad010536487d621599b6e47691eb7594a3506bbc435879b4f2f2cf"
+    }
+  },
+  "case_base_commit": "d8f4d1de3b05848147ec1a3f1b41bdb5f123f8dc",
+  "model_id": 81003,
+  "trigger_inputs": [
+    "v_a",
+    "v_b",
+    "v_c",
+    "q_actual"
+  ],
+  "snapshot_variables": [
+    "sampled",
+    "last_v_a",
+    "last_v_b",
+    "last_v_c",
+    "last_q_actual"
+  ],
+  "start_condition": "((sampled>0)||((v_a>0)&&(v_b>0)&&(v_c>0)))&&((sampled==0)||(v_a!=last_v_a)||(v_b!=last_v_b)||(v_c!=last_v_c)||(q_actual!=last_q_actual))",
+  "command_expression_unchanged": true,
+  "note": "局部快照与原q_set在同一SET_POINTS动作求值，沿用控制队列入队成功语义；不代表协议完成或设备动作。首次需三相电压为正，已采样后零值变化仍触发。",
+  "point_layout": {
+    "physical_points": "physical_points.csv",
+    "controller_points": "controllers.point_files",
+    "binding": "原生通道按控制器点号关联原生测点，再按别名关联物理映射"
+  },
+  "runtime_inputs": {
+    "kind": "standalone_qsts_v1",
+    "study_file": "native/study.json",
+    "reference_only": true,
+    "removed_centralized_files": [
+      "native/main.rss",
+      "native/input_manifest.json"
+    ]
+  }
+}

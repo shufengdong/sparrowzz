@@ -1,0 +1,12 @@
+# 双 AOE 使用原声明式模型与完整日输入，配置不复制物理参数。
+schema_version = 1
+channel_listen = "127.0.0.1:25040"
+startup_timeout_ms = 30000
+# 初始化包含日前优化，为单次真实扫描保留足够等待时间。
+request_timeout_ms = 150000
+
+[[controllers]]
+# 双模型共用一条连接，状态及扫描记录分别保存。
+bee_id = "plcc-ieee123"
+aoe_ids = [70001, 70002]
+research = "steps"

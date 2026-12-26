@@ -1,0 +1,12 @@
+# 只分配控制器和研究，网络、曲线和策略直接使用原完整 RSS。
+schema_version = 1
+channel_listen = "127.0.0.1:24040"
+startup_timeout_ms = 30000
+request_timeout_ms = 5000
+
+[[controllers]]
+# 与 PLCC --bee-id 一致；模型和测点仍从原研究读取。
+bee_id = "plcc-pv-675"
+aoe_ids = [81003]
+# 研究语句左侧任一输出变量名，不能绑定到后续的普通表处理语句。
+research = "native_summary"

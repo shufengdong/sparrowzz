@@ -210,3 +210,5 @@ Markdown 或手算清单哈希。所有检查通过后，还需按功能变更�
 当时仍214个发布入口。原生参考自身也有mVA级端口残差，停止依据见[Celso复核](../rssbundle/celso_recheck_evidence.md)。
 后续 Celso 已按显式 Snapshot 和高精度独立参考发布，原始 API 差异与原生 Newton 不收敛边界
 继续保留，不能用早期停止记录覆盖当前发布状态。
+
+可独立运行的 HIL 案例与两个二进制的启动命令见 [HIL 案例目录](../hil/README.md)。

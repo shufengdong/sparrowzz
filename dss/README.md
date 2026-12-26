@@ -520,3 +520,5 @@ tensoreval --df sparrowzz/dss/ieee13_harmonic.rss
 ```bash
 target/release/tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
 ```
+
+HIL 运行案例统一位于 [`hil/`](hil/README.md)，包含全部运行文件，使用 `tensoreval-hil` 与必要的 `plcc` 即可运行，无需 Rust example 或 Python 生成步骤。

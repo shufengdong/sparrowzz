@@ -1,0 +1,3656 @@
+{
+  "schema": "ieee123_case_adapter_v2",
+  "description": "四阶段案例测点；phase为0初始化、1提案、2反馈、3提交。全部业务状态归AOE；trace_plan_battery_kw由并网模型始终导出、只供审计不应用设备。step_decision为-1终止、0重试、1接受。",
+  "points": [
+    {
+      "id": 300001,
+      "alias": "phase",
+      "discrete": false
+    },
+    {
+      "id": 300002,
+      "alias": "time_s",
+      "discrete": false
+    },
+    {
+      "id": 300003,
+      "alias": "dt_s",
+      "discrete": false
+    },
+    {
+      "id": 300004,
+      "alias": "step_end_s",
+      "discrete": false
+    },
+    {
+      "id": 300005,
+      "alias": "study_end_s",
+      "discrete": false
+    },
+    {
+      "id": 300006,
+      "alias": "attempt",
+      "discrete": false
+    },
+    {
+      "id": 300007,
+      "alias": "policy_optimized",
+      "discrete": true
+    },
+    {
+      "id": 300008,
+      "alias": "grid_available",
+      "discrete": true
+    },
+    {
+      "id": 300009,
+      "alias": "soc",
+      "discrete": false
+    },
+    {
+      "id": 300010,
+      "alias": "normal_on",
+      "discrete": true
+    },
+    {
+      "id": 300011,
+      "alias": "important_on",
+      "discrete": true
+    },
+    {
+      "id": 300012,
+      "alias": "grid_connected",
+      "discrete": true
+    },
+    {
+      "id": 300013,
+      "alias": "storage_gfm",
+      "discrete": true
+    },
+    {
+      "id": 300014,
+      "alias": "load_a_kw",
+      "discrete": false
+    },
+    {
+      "id": 300015,
+      "alias": "load_b_kw",
+      "discrete": false
+    },
+    {
+      "id": 300016,
+      "alias": "load_c_kw",
+      "discrete": false
+    },
+    {
+      "id": 300017,
+      "alias": "normal_kw",
+      "discrete": false
+    },
+    {
+      "id": 300018,
+      "alias": "important_kw",
+      "discrete": false
+    },
+    {
+      "id": 300019,
+      "alias": "pv_available_kw",
+      "discrete": false
+    },
+    {
+      "id": 300020,
+      "alias": "price",
+      "discrete": false
+    },
+    {
+      "id": 300021,
+      "alias": "soc_terminal",
+      "discrete": false
+    },
+    {
+      "id": 300022,
+      "alias": "battery_phase_rating_kva",
+      "discrete": false
+    },
+    {
+      "id": 300023,
+      "alias": "candidate_valid",
+      "discrete": true
+    },
+    {
+      "id": 300024,
+      "alias": "candidate_converged",
+      "discrete": true
+    },
+    {
+      "id": 300025,
+      "alias": "candidate_grid_connected",
+      "discrete": true
+    },
+    {
+      "id": 300026,
+      "alias": "candidate_storage_gfm",
+      "discrete": true
+    },
+    {
+      "id": 300027,
+      "alias": "candidate_normal_on",
+      "discrete": true
+    },
+    {
+      "id": 300028,
+      "alias": "candidate_important_on",
+      "discrete": true
+    },
+    {
+      "id": 300029,
+      "alias": "candidate_soc",
+      "discrete": false
+    },
+    {
+      "id": 300030,
+      "alias": "pcc_a_kw",
+      "discrete": false
+    },
+    {
+      "id": 300031,
+      "alias": "pcc_b_kw",
+      "discrete": false
+    },
+    {
+      "id": 300032,
+      "alias": "pcc_c_kw",
+      "discrete": false
+    },
+    {
+      "id": 300033,
+      "alias": "actual_battery_kw",
+      "discrete": false
+    },
+    {
+      "id": 300034,
+      "alias": "battery_a_kw",
+      "discrete": false
+    },
+    {
+      "id": 300035,
+      "alias": "battery_b_kw",
+      "discrete": false
+    },
+    {
+      "id": 300036,
+      "alias": "battery_c_kw",
+      "discrete": false
+    },
+    {
+      "id": 300037,
+      "alias": "battery_a_kvar",
+      "discrete": false
+    },
+    {
+      "id": 300038,
+      "alias": "battery_b_kvar",
+      "discrete": false
+    },
+    {
+      "id": 300039,
+      "alias": "battery_c_kvar",
+      "discrete": false
+    },
+    {
+      "id": 300040,
+      "alias": "critical_energized_count",
+      "discrete": false
+    },
+    {
+      "id": 300041,
+      "alias": "candidate_command_battery_kw",
+      "discrete": false
+    },
+    {
+      "id": 300042,
+      "alias": "candidate_command_pv_kw",
+      "discrete": false
+    },
+    {
+      "id": 300043,
+      "alias": "duration_0",
+      "discrete": false
+    },
+    {
+      "id": 300044,
+      "alias": "connected_0",
+      "discrete": false
+    },
+    {
+      "id": 300045,
+      "alias": "load_a_0",
+      "discrete": false
+    },
+    {
+      "id": 300046,
+      "alias": "load_b_0",
+      "discrete": false
+    },
+    {
+      "id": 300047,
+      "alias": "load_c_0",
+      "discrete": false
+    },
+    {
+      "id": 300048,
+      "alias": "available_0",
+      "discrete": false
+    },
+    {
+      "id": 300049,
+      "alias": "price_0",
+      "discrete": false
+    },
+    {
+      "id": 300050,
+      "alias": "duration_1",
+      "discrete": false
+    },
+    {
+      "id": 300051,
+      "alias": "connected_1",
+      "discrete": false
+    },
+    {
+      "id": 300052,
+      "alias": "load_a_1",
+      "discrete": false
+    },
+    {
+      "id": 300053,
+      "alias": "load_b_1",
+      "discrete": false
+    },
+    {
+      "id": 300054,
+      "alias": "load_c_1",
+      "discrete": false
+    },
+    {
+      "id": 300055,
+      "alias": "available_1",
+      "discrete": false
+    },
+    {
+      "id": 300056,
+      "alias": "price_1",
+      "discrete": false
+    },
+    {
+      "id": 300057,
+      "alias": "duration_2",
+      "discrete": false
+    },
+    {
+      "id": 300058,
+      "alias": "connected_2",
+      "discrete": false
+    },
+    {
+      "id": 300059,
+      "alias": "load_a_2",
+      "discrete": false
+    },
+    {
+      "id": 300060,
+      "alias": "load_b_2",
+      "discrete": false
+    },
+    {
+      "id": 300061,
+      "alias": "load_c_2",
+      "discrete": false
+    },
+    {
+      "id": 300062,
+      "alias": "available_2",
+      "discrete": false
+    },
+    {
+      "id": 300063,
+      "alias": "price_2",
+      "discrete": false
+    },
+    {
+      "id": 300064,
+      "alias": "duration_3",
+      "discrete": false
+    },
+    {
+      "id": 300065,
+      "alias": "connected_3",
+      "discrete": false
+    },
+    {
+      "id": 300066,
+      "alias": "load_a_3",
+      "discrete": false
+    },
+    {
+      "id": 300067,
+      "alias": "load_b_3",
+      "discrete": false
+    },
+    {
+      "id": 300068,
+      "alias": "load_c_3",
+      "discrete": false
+    },
+    {
+      "id": 300069,
+      "alias": "available_3",
+      "discrete": false
+    },
+    {
+      "id": 300070,
+      "alias": "price_3",
+      "discrete": false
+    },
+    {
+      "id": 300071,
+      "alias": "duration_4",
+      "discrete": false
+    },
+    {
+      "id": 300072,
+      "alias": "connected_4",
+      "discrete": false
+    },
+    {
+      "id": 300073,
+      "alias": "load_a_4",
+      "discrete": false
+    },
+    {
+      "id": 300074,
+      "alias": "load_b_4",
+      "discrete": false
+    },
+    {
+      "id": 300075,
+      "alias": "load_c_4",
+      "discrete": false
+    },
+    {
+      "id": 300076,
+      "alias": "available_4",
+      "discrete": false
+    },
+    {
+      "id": 300077,
+      "alias": "price_4",
+      "discrete": false
+    },
+    {
+      "id": 300078,
+      "alias": "duration_5",
+      "discrete": false
+    },
+    {
+      "id": 300079,
+      "alias": "connected_5",
+      "discrete": false
+    },
+    {
+      "id": 300080,
+      "alias": "load_a_5",
+      "discrete": false
+    },
+    {
+      "id": 300081,
+      "alias": "load_b_5",
+      "discrete": false
+    },
+    {
+      "id": 300082,
+      "alias": "load_c_5",
+      "discrete": false
+    },
+    {
+      "id": 300083,
+      "alias": "available_5",
+      "discrete": false
+    },
+    {
+      "id": 300084,
+      "alias": "price_5",
+      "discrete": false
+    },
+    {
+      "id": 300085,
+      "alias": "duration_6",
+      "discrete": false
+    },
+    {
+      "id": 300086,
+      "alias": "connected_6",
+      "discrete": false
+    },
+    {
+      "id": 300087,
+      "alias": "load_a_6",
+      "discrete": false
+    },
+    {
+      "id": 300088,
+      "alias": "load_b_6",
+      "discrete": false
+    },
+    {
+      "id": 300089,
+      "alias": "load_c_6",
+      "discrete": false
+    },
+    {
+      "id": 300090,
+      "alias": "available_6",
+      "discrete": false
+    },
+    {
+      "id": 300091,
+      "alias": "price_6",
+      "discrete": false
+    },
+    {
+      "id": 300092,
+      "alias": "duration_7",
+      "discrete": false
+    },
+    {
+      "id": 300093,
+      "alias": "connected_7",
+      "discrete": false
+    },
+    {
+      "id": 300094,
+      "alias": "load_a_7",
+      "discrete": false
+    },
+    {
+      "id": 300095,
+      "alias": "load_b_7",
+      "discrete": false
+    },
+    {
+      "id": 300096,
+      "alias": "load_c_7",
+      "discrete": false
+    },
+    {
+      "id": 300097,
+      "alias": "available_7",
+      "discrete": false
+    },
+    {
+      "id": 300098,
+      "alias": "price_7",
+      "discrete": false
+    },
+    {
+      "id": 300099,
+      "alias": "duration_8",
+      "discrete": false
+    },
+    {
+      "id": 300100,
+      "alias": "connected_8",
+      "discrete": false
+    },
+    {
+      "id": 300101,
+      "alias": "load_a_8",
+      "discrete": false
+    },
+    {
+      "id": 300102,
+      "alias": "load_b_8",
+      "discrete": false
+    },
+    {
+      "id": 300103,
+      "alias": "load_c_8",
+      "discrete": false
+    },
+    {
+      "id": 300104,
+      "alias": "available_8",
+      "discrete": false
+    },
+    {
+      "id": 300105,
+      "alias": "price_8",
+      "discrete": false
+    },
+    {
+      "id": 300106,
+      "alias": "duration_9",
+      "discrete": false
+    },
+    {
+      "id": 300107,
+      "alias": "connected_9",
+      "discrete": false
+    },
+    {
+      "id": 300108,
+      "alias": "load_a_9",
+      "discrete": false
+    },
+    {
+      "id": 300109,
+      "alias": "load_b_9",
+      "discrete": false
+    },
+    {
+      "id": 300110,
+      "alias": "load_c_9",
+      "discrete": false
+    },
+    {
+      "id": 300111,
+      "alias": "available_9",
+      "discrete": false
+    },
+    {
+      "id": 300112,
+      "alias": "price_9",
+      "discrete": false
+    },
+    {
+      "id": 300113,
+      "alias": "duration_10",
+      "discrete": false
+    },
+    {
+      "id": 300114,
+      "alias": "connected_10",
+      "discrete": false
+    },
+    {
+      "id": 300115,
+      "alias": "load_a_10",
+      "discrete": false
+    },
+    {
+      "id": 300116,
+      "alias": "load_b_10",
+      "discrete": false
+    },
+    {
+      "id": 300117,
+      "alias": "load_c_10",
+      "discrete": false
+    },
+    {
+      "id": 300118,
+      "alias": "available_10",
+      "discrete": false
+    },
+    {
+      "id": 300119,
+      "alias": "price_10",
+      "discrete": false
+    },
+    {
+      "id": 300120,
+      "alias": "duration_11",
+      "discrete": false
+    },
+    {
+      "id": 300121,
+      "alias": "connected_11",
+      "discrete": false
+    },
+    {
+      "id": 300122,
+      "alias": "load_a_11",
+      "discrete": false
+    },
+    {
+      "id": 300123,
+      "alias": "load_b_11",
+      "discrete": false
+    },
+    {
+      "id": 300124,
+      "alias": "load_c_11",
+      "discrete": false
+    },
+    {
+      "id": 300125,
+      "alias": "available_11",
+      "discrete": false
+    },
+    {
+      "id": 300126,
+      "alias": "price_11",
+      "discrete": false
+    },
+    {
+      "id": 300127,
+      "alias": "duration_12",
+      "discrete": false
+    },
+    {
+      "id": 300128,
+      "alias": "connected_12",
+      "discrete": false
+    },
+    {
+      "id": 300129,
+      "alias": "load_a_12",
+      "discrete": false
+    },
+    {
+      "id": 300130,
+      "alias": "load_b_12",
+      "discrete": false
+    },
+    {
+      "id": 300131,
+      "alias": "load_c_12",
+      "discrete": false
+    },
+    {
+      "id": 300132,
+      "alias": "available_12",
+      "discrete": false
+    },
+    {
+      "id": 300133,
+      "alias": "price_12",
+      "discrete": false
+    },
+    {
+      "id": 300134,
+      "alias": "duration_13",
+      "discrete": false
+    },
+    {
+      "id": 300135,
+      "alias": "connected_13",
+      "discrete": false
+    },
+    {
+      "id": 300136,
+      "alias": "load_a_13",
+      "discrete": false
+    },
+    {
+      "id": 300137,
+      "alias": "load_b_13",
+      "discrete": false
+    },
+    {
+      "id": 300138,
+      "alias": "load_c_13",
+      "discrete": false
+    },
+    {
+      "id": 300139,
+      "alias": "available_13",
+      "discrete": false
+    },
+    {
+      "id": 300140,
+      "alias": "price_13",
+      "discrete": false
+    },
+    {
+      "id": 300141,
+      "alias": "duration_14",
+      "discrete": false
+    },
+    {
+      "id": 300142,
+      "alias": "connected_14",
+      "discrete": false
+    },
+    {
+      "id": 300143,
+      "alias": "load_a_14",
+      "discrete": false
+    },
+    {
+      "id": 300144,
+      "alias": "load_b_14",
+      "discrete": false
+    },
+    {
+      "id": 300145,
+      "alias": "load_c_14",
+      "discrete": false
+    },
+    {
+      "id": 300146,
+      "alias": "available_14",
+      "discrete": false
+    },
+    {
+      "id": 300147,
+      "alias": "price_14",
+      "discrete": false
+    },
+    {
+      "id": 300148,
+      "alias": "duration_15",
+      "discrete": false
+    },
+    {
+      "id": 300149,
+      "alias": "connected_15",
+      "discrete": false
+    },
+    {
+      "id": 300150,
+      "alias": "load_a_15",
+      "discrete": false
+    },
+    {
+      "id": 300151,
+      "alias": "load_b_15",
+      "discrete": false
+    },
+    {
+      "id": 300152,
+      "alias": "load_c_15",
+      "discrete": false
+    },
+    {
+      "id": 300153,
+      "alias": "available_15",
+      "discrete": false
+    },
+    {
+      "id": 300154,
+      "alias": "price_15",
+      "discrete": false
+    },
+    {
+      "id": 300155,
+      "alias": "duration_16",
+      "discrete": false
+    },
+    {
+      "id": 300156,
+      "alias": "connected_16",
+      "discrete": false
+    },
+    {
+      "id": 300157,
+      "alias": "load_a_16",
+      "discrete": false
+    },
+    {
+      "id": 300158,
+      "alias": "load_b_16",
+      "discrete": false
+    },
+    {
+      "id": 300159,
+      "alias": "load_c_16",
+      "discrete": false
+    },
+    {
+      "id": 300160,
+      "alias": "available_16",
+      "discrete": false
+    },
+    {
+      "id": 300161,
+      "alias": "price_16",
+      "discrete": false
+    },
+    {
+      "id": 300162,
+      "alias": "duration_17",
+      "discrete": false
+    },
+    {
+      "id": 300163,
+      "alias": "connected_17",
+      "discrete": false
+    },
+    {
+      "id": 300164,
+      "alias": "load_a_17",
+      "discrete": false
+    },
+    {
+      "id": 300165,
+      "alias": "load_b_17",
+      "discrete": false
+    },
+    {
+      "id": 300166,
+      "alias": "load_c_17",
+      "discrete": false
+    },
+    {
+      "id": 300167,
+      "alias": "available_17",
+      "discrete": false
+    },
+    {
+      "id": 300168,
+      "alias": "price_17",
+      "discrete": false
+    },
+    {
+      "id": 300169,
+      "alias": "duration_18",
+      "discrete": false
+    },
+    {
+      "id": 300170,
+      "alias": "connected_18",
+      "discrete": false
+    },
+    {
+      "id": 300171,
+      "alias": "load_a_18",
+      "discrete": false
+    },
+    {
+      "id": 300172,
+      "alias": "load_b_18",
+      "discrete": false
+    },
+    {
+      "id": 300173,
+      "alias": "load_c_18",
+      "discrete": false
+    },
+    {
+      "id": 300174,
+      "alias": "available_18",
+      "discrete": false
+    },
+    {
+      "id": 300175,
+      "alias": "price_18",
+      "discrete": false
+    },
+    {
+      "id": 300176,
+      "alias": "duration_19",
+      "discrete": false
+    },
+    {
+      "id": 300177,
+      "alias": "connected_19",
+      "discrete": false
+    },
+    {
+      "id": 300178,
+      "alias": "load_a_19",
+      "discrete": false
+    },
+    {
+      "id": 300179,
+      "alias": "load_b_19",
+      "discrete": false
+    },
+    {
+      "id": 300180,
+      "alias": "load_c_19",
+      "discrete": false
+    },
+    {
+      "id": 300181,
+      "alias": "available_19",
+      "discrete": false
+    },
+    {
+      "id": 300182,
+      "alias": "price_19",
+      "discrete": false
+    },
+    {
+      "id": 300183,
+      "alias": "duration_20",
+      "discrete": false
+    },
+    {
+      "id": 300184,
+      "alias": "connected_20",
+      "discrete": false
+    },
+    {
+      "id": 300185,
+      "alias": "load_a_20",
+      "discrete": false
+    },
+    {
+      "id": 300186,
+      "alias": "load_b_20",
+      "discrete": false
+    },
+    {
+      "id": 300187,
+      "alias": "load_c_20",
+      "discrete": false
+    },
+    {
+      "id": 300188,
+      "alias": "available_20",
+      "discrete": false
+    },
+    {
+      "id": 300189,
+      "alias": "price_20",
+      "discrete": false
+    },
+    {
+      "id": 300190,
+      "alias": "duration_21",
+      "discrete": false
+    },
+    {
+      "id": 300191,
+      "alias": "connected_21",
+      "discrete": false
+    },
+    {
+      "id": 300192,
+      "alias": "load_a_21",
+      "discrete": false
+    },
+    {
+      "id": 300193,
+      "alias": "load_b_21",
+      "discrete": false
+    },
+    {
+      "id": 300194,
+      "alias": "load_c_21",
+      "discrete": false
+    },
+    {
+      "id": 300195,
+      "alias": "available_21",
+      "discrete": false
+    },
+    {
+      "id": 300196,
+      "alias": "price_21",
+      "discrete": false
+    },
+    {
+      "id": 300197,
+      "alias": "duration_22",
+      "discrete": false
+    },
+    {
+      "id": 300198,
+      "alias": "connected_22",
+      "discrete": false
+    },
+    {
+      "id": 300199,
+      "alias": "load_a_22",
+      "discrete": false
+    },
+    {
+      "id": 300200,
+      "alias": "load_b_22",
+      "discrete": false
+    },
+    {
+      "id": 300201,
+      "alias": "load_c_22",
+      "discrete": false
+    },
+    {
+      "id": 300202,
+      "alias": "available_22",
+      "discrete": false
+    },
+    {
+      "id": 300203,
+      "alias": "price_22",
+      "discrete": false
+    },
+    {
+      "id": 300204,
+      "alias": "duration_23",
+      "discrete": false
+    },
+    {
+      "id": 300205,
+      "alias": "connected_23",
+      "discrete": false
+    },
+    {
+      "id": 300206,
+      "alias": "load_a_23",
+      "discrete": false
+    },
+    {
+      "id": 300207,
+      "alias": "load_b_23",
+      "discrete": false
+    },
+    {
+      "id": 300208,
+      "alias": "load_c_23",
+      "discrete": false
+    },
+    {
+      "id": 300209,
+      "alias": "available_23",
+      "discrete": false
+    },
+    {
+      "id": 300210,
+      "alias": "price_23",
+      "discrete": false
+    },
+    {
+      "id": 300211,
+      "alias": "duration_24",
+      "discrete": false
+    },
+    {
+      "id": 300212,
+      "alias": "connected_24",
+      "discrete": false
+    },
+    {
+      "id": 300213,
+      "alias": "load_a_24",
+      "discrete": false
+    },
+    {
+      "id": 300214,
+      "alias": "load_b_24",
+      "discrete": false
+    },
+    {
+      "id": 300215,
+      "alias": "load_c_24",
+      "discrete": false
+    },
+    {
+      "id": 300216,
+      "alias": "available_24",
+      "discrete": false
+    },
+    {
+      "id": 300217,
+      "alias": "price_24",
+      "discrete": false
+    },
+    {
+      "id": 300218,
+      "alias": "duration_25",
+      "discrete": false
+    },
+    {
+      "id": 300219,
+      "alias": "connected_25",
+      "discrete": false
+    },
+    {
+      "id": 300220,
+      "alias": "load_a_25",
+      "discrete": false
+    },
+    {
+      "id": 300221,
+      "alias": "load_b_25",
+      "discrete": false
+    },
+    {
+      "id": 300222,
+      "alias": "load_c_25",
+      "discrete": false
+    },
+    {
+      "id": 300223,
+      "alias": "available_25",
+      "discrete": false
+    },
+    {
+      "id": 300224,
+      "alias": "price_25",
+      "discrete": false
+    },
+    {
+      "id": 300225,
+      "alias": "duration_26",
+      "discrete": false
+    },
+    {
+      "id": 300226,
+      "alias": "connected_26",
+      "discrete": false
+    },
+    {
+      "id": 300227,
+      "alias": "load_a_26",
+      "discrete": false
+    },
+    {
+      "id": 300228,
+      "alias": "load_b_26",
+      "discrete": false
+    },
+    {
+      "id": 300229,
+      "alias": "load_c_26",
+      "discrete": false
+    },
+    {
+      "id": 300230,
+      "alias": "available_26",
+      "discrete": false
+    },
+    {
+      "id": 300231,
+      "alias": "price_26",
+      "discrete": false
+    },
+    {
+      "id": 300232,
+      "alias": "duration_27",
+      "discrete": false
+    },
+    {
+      "id": 300233,
+      "alias": "connected_27",
+      "discrete": false
+    },
+    {
+      "id": 300234,
+      "alias": "load_a_27",
+      "discrete": false
+    },
+    {
+      "id": 300235,
+      "alias": "load_b_27",
+      "discrete": false
+    },
+    {
+      "id": 300236,
+      "alias": "load_c_27",
+      "discrete": false
+    },
+    {
+      "id": 300237,
+      "alias": "available_27",
+      "discrete": false
+    },
+    {
+      "id": 300238,
+      "alias": "price_27",
+      "discrete": false
+    },
+    {
+      "id": 300239,
+      "alias": "duration_28",
+      "discrete": false
+    },
+    {
+      "id": 300240,
+      "alias": "connected_28",
+      "discrete": false
+    },
+    {
+      "id": 300241,
+      "alias": "load_a_28",
+      "discrete": false
+    },
+    {
+      "id": 300242,
+      "alias": "load_b_28",
+      "discrete": false
+    },
+    {
+      "id": 300243,
+      "alias": "load_c_28",
+      "discrete": false
+    },
+    {
+      "id": 300244,
+      "alias": "available_28",
+      "discrete": false
+    },
+    {
+      "id": 300245,
+      "alias": "price_28",
+      "discrete": false
+    },
+    {
+      "id": 300246,
+      "alias": "duration_29",
+      "discrete": false
+    },
+    {
+      "id": 300247,
+      "alias": "connected_29",
+      "discrete": false
+    },
+    {
+      "id": 300248,
+      "alias": "load_a_29",
+      "discrete": false
+    },
+    {
+      "id": 300249,
+      "alias": "load_b_29",
+      "discrete": false
+    },
+    {
+      "id": 300250,
+      "alias": "load_c_29",
+      "discrete": false
+    },
+    {
+      "id": 300251,
+      "alias": "available_29",
+      "discrete": false
+    },
+    {
+      "id": 300252,
+      "alias": "price_29",
+      "discrete": false
+    },
+    {
+      "id": 300253,
+      "alias": "duration_30",
+      "discrete": false
+    },
+    {
+      "id": 300254,
+      "alias": "connected_30",
+      "discrete": false
+    },
+    {
+      "id": 300255,
+      "alias": "load_a_30",
+      "discrete": false
+    },
+    {
+      "id": 300256,
+      "alias": "load_b_30",
+      "discrete": false
+    },
+    {
+      "id": 300257,
+      "alias": "load_c_30",
+      "discrete": false
+    },
+    {
+      "id": 300258,
+      "alias": "available_30",
+      "discrete": false
+    },
+    {
+      "id": 300259,
+      "alias": "price_30",
+      "discrete": false
+    },
+    {
+      "id": 300260,
+      "alias": "duration_31",
+      "discrete": false
+    },
+    {
+      "id": 300261,
+      "alias": "connected_31",
+      "discrete": false
+    },
+    {
+      "id": 300262,
+      "alias": "load_a_31",
+      "discrete": false
+    },
+    {
+      "id": 300263,
+      "alias": "load_b_31",
+      "discrete": false
+    },
+    {
+      "id": 300264,
+      "alias": "load_c_31",
+      "discrete": false
+    },
+    {
+      "id": 300265,
+      "alias": "available_31",
+      "discrete": false
+    },
+    {
+      "id": 300266,
+      "alias": "price_31",
+      "discrete": false
+    },
+    {
+      "id": 300267,
+      "alias": "duration_32",
+      "discrete": false
+    },
+    {
+      "id": 300268,
+      "alias": "connected_32",
+      "discrete": false
+    },
+    {
+      "id": 300269,
+      "alias": "load_a_32",
+      "discrete": false
+    },
+    {
+      "id": 300270,
+      "alias": "load_b_32",
+      "discrete": false
+    },
+    {
+      "id": 300271,
+      "alias": "load_c_32",
+      "discrete": false
+    },
+    {
+      "id": 300272,
+      "alias": "available_32",
+      "discrete": false
+    },
+    {
+      "id": 300273,
+      "alias": "price_32",
+      "discrete": false
+    },
+    {
+      "id": 300274,
+      "alias": "duration_33",
+      "discrete": false
+    },
+    {
+      "id": 300275,
+      "alias": "connected_33",
+      "discrete": false
+    },
+    {
+      "id": 300276,
+      "alias": "load_a_33",
+      "discrete": false
+    },
+    {
+      "id": 300277,
+      "alias": "load_b_33",
+      "discrete": false
+    },
+    {
+      "id": 300278,
+      "alias": "load_c_33",
+      "discrete": false
+    },
+    {
+      "id": 300279,
+      "alias": "available_33",
+      "discrete": false
+    },
+    {
+      "id": 300280,
+      "alias": "price_33",
+      "discrete": false
+    },
+    {
+      "id": 300281,
+      "alias": "duration_34",
+      "discrete": false
+    },
+    {
+      "id": 300282,
+      "alias": "connected_34",
+      "discrete": false
+    },
+    {
+      "id": 300283,
+      "alias": "load_a_34",
+      "discrete": false
+    },
+    {
+      "id": 300284,
+      "alias": "load_b_34",
+      "discrete": false
+    },
+    {
+      "id": 300285,
+      "alias": "load_c_34",
+      "discrete": false
+    },
+    {
+      "id": 300286,
+      "alias": "available_34",
+      "discrete": false
+    },
+    {
+      "id": 300287,
+      "alias": "price_34",
+      "discrete": false
+    },
+    {
+      "id": 300288,
+      "alias": "duration_35",
+      "discrete": false
+    },
+    {
+      "id": 300289,
+      "alias": "connected_35",
+      "discrete": false
+    },
+    {
+      "id": 300290,
+      "alias": "load_a_35",
+      "discrete": false
+    },
+    {
+      "id": 300291,
+      "alias": "load_b_35",
+      "discrete": false
+    },
+    {
+      "id": 300292,
+      "alias": "load_c_35",
+      "discrete": false
+    },
+    {
+      "id": 300293,
+      "alias": "available_35",
+      "discrete": false
+    },
+    {
+      "id": 300294,
+      "alias": "price_35",
+      "discrete": false
+    },
+    {
+      "id": 300295,
+      "alias": "duration_36",
+      "discrete": false
+    },
+    {
+      "id": 300296,
+      "alias": "connected_36",
+      "discrete": false
+    },
+    {
+      "id": 300297,
+      "alias": "load_a_36",
+      "discrete": false
+    },
+    {
+      "id": 300298,
+      "alias": "load_b_36",
+      "discrete": false
+    },
+    {
+      "id": 300299,
+      "alias": "load_c_36",
+      "discrete": false
+    },
+    {
+      "id": 300300,
+      "alias": "available_36",
+      "discrete": false
+    },
+    {
+      "id": 300301,
+      "alias": "price_36",
+      "discrete": false
+    },
+    {
+      "id": 300302,
+      "alias": "duration_37",
+      "discrete": false
+    },
+    {
+      "id": 300303,
+      "alias": "connected_37",
+      "discrete": false
+    },
+    {
+      "id": 300304,
+      "alias": "load_a_37",
+      "discrete": false
+    },
+    {
+      "id": 300305,
+      "alias": "load_b_37",
+      "discrete": false
+    },
+    {
+      "id": 300306,
+      "alias": "load_c_37",
+      "discrete": false
+    },
+    {
+      "id": 300307,
+      "alias": "available_37",
+      "discrete": false
+    },
+    {
+      "id": 300308,
+      "alias": "price_37",
+      "discrete": false
+    },
+    {
+      "id": 300309,
+      "alias": "duration_38",
+      "discrete": false
+    },
+    {
+      "id": 300310,
+      "alias": "connected_38",
+      "discrete": false
+    },
+    {
+      "id": 300311,
+      "alias": "load_a_38",
+      "discrete": false
+    },
+    {
+      "id": 300312,
+      "alias": "load_b_38",
+      "discrete": false
+    },
+    {
+      "id": 300313,
+      "alias": "load_c_38",
+      "discrete": false
+    },
+    {
+      "id": 300314,
+      "alias": "available_38",
+      "discrete": false
+    },
+    {
+      "id": 300315,
+      "alias": "price_38",
+      "discrete": false
+    },
+    {
+      "id": 300316,
+      "alias": "duration_39",
+      "discrete": false
+    },
+    {
+      "id": 300317,
+      "alias": "connected_39",
+      "discrete": false
+    },
+    {
+      "id": 300318,
+      "alias": "load_a_39",
+      "discrete": false
+    },
+    {
+      "id": 300319,
+      "alias": "load_b_39",
+      "discrete": false
+    },
+    {
+      "id": 300320,
+      "alias": "load_c_39",
+      "discrete": false
+    },
+    {
+      "id": 300321,
+      "alias": "available_39",
+      "discrete": false
+    },
+    {
+      "id": 300322,
+      "alias": "price_39",
+      "discrete": false
+    },
+    {
+      "id": 300323,
+      "alias": "duration_40",
+      "discrete": false
+    },
+    {
+      "id": 300324,
+      "alias": "connected_40",
+      "discrete": false
+    },
+    {
+      "id": 300325,
+      "alias": "load_a_40",
+      "discrete": false
+    },
+    {
+      "id": 300326,
+      "alias": "load_b_40",
+      "discrete": false
+    },
+    {
+      "id": 300327,
+      "alias": "load_c_40",
+      "discrete": false
+    },
+    {
+      "id": 300328,
+      "alias": "available_40",
+      "discrete": false
+    },
+    {
+      "id": 300329,
+      "alias": "price_40",
+      "discrete": false
+    },
+    {
+      "id": 300330,
+      "alias": "duration_41",
+      "discrete": false
+    },
+    {
+      "id": 300331,
+      "alias": "connected_41",
+      "discrete": false
+    },
+    {
+      "id": 300332,
+      "alias": "load_a_41",
+      "discrete": false
+    },
+    {
+      "id": 300333,
+      "alias": "load_b_41",
+      "discrete": false
+    },
+    {
+      "id": 300334,
+      "alias": "load_c_41",
+      "discrete": false
+    },
+    {
+      "id": 300335,
+      "alias": "available_41",
+      "discrete": false
+    },
+    {
+      "id": 300336,
+      "alias": "price_41",
+      "discrete": false
+    },
+    {
+      "id": 300337,
+      "alias": "duration_42",
+      "discrete": false
+    },
+    {
+      "id": 300338,
+      "alias": "connected_42",
+      "discrete": false
+    },
+    {
+      "id": 300339,
+      "alias": "load_a_42",
+      "discrete": false
+    },
+    {
+      "id": 300340,
+      "alias": "load_b_42",
+      "discrete": false
+    },
+    {
+      "id": 300341,
+      "alias": "load_c_42",
+      "discrete": false
+    },
+    {
+      "id": 300342,
+      "alias": "available_42",
+      "discrete": false
+    },
+    {
+      "id": 300343,
+      "alias": "price_42",
+      "discrete": false
+    },
+    {
+      "id": 300344,
+      "alias": "duration_43",
+      "discrete": false
+    },
+    {
+      "id": 300345,
+      "alias": "connected_43",
+      "discrete": false
+    },
+    {
+      "id": 300346,
+      "alias": "load_a_43",
+      "discrete": false
+    },
+    {
+      "id": 300347,
+      "alias": "load_b_43",
+      "discrete": false
+    },
+    {
+      "id": 300348,
+      "alias": "load_c_43",
+      "discrete": false
+    },
+    {
+      "id": 300349,
+      "alias": "available_43",
+      "discrete": false
+    },
+    {
+      "id": 300350,
+      "alias": "price_43",
+      "discrete": false
+    },
+    {
+      "id": 300351,
+      "alias": "duration_44",
+      "discrete": false
+    },
+    {
+      "id": 300352,
+      "alias": "connected_44",
+      "discrete": false
+    },
+    {
+      "id": 300353,
+      "alias": "load_a_44",
+      "discrete": false
+    },
+    {
+      "id": 300354,
+      "alias": "load_b_44",
+      "discrete": false
+    },
+    {
+      "id": 300355,
+      "alias": "load_c_44",
+      "discrete": false
+    },
+    {
+      "id": 300356,
+      "alias": "available_44",
+      "discrete": false
+    },
+    {
+      "id": 300357,
+      "alias": "price_44",
+      "discrete": false
+    },
+    {
+      "id": 300358,
+      "alias": "duration_45",
+      "discrete": false
+    },
+    {
+      "id": 300359,
+      "alias": "connected_45",
+      "discrete": false
+    },
+    {
+      "id": 300360,
+      "alias": "load_a_45",
+      "discrete": false
+    },
+    {
+      "id": 300361,
+      "alias": "load_b_45",
+      "discrete": false
+    },
+    {
+      "id": 300362,
+      "alias": "load_c_45",
+      "discrete": false
+    },
+    {
+      "id": 300363,
+      "alias": "available_45",
+      "discrete": false
+    },
+    {
+      "id": 300364,
+      "alias": "price_45",
+      "discrete": false
+    },
+    {
+      "id": 300365,
+      "alias": "duration_46",
+      "discrete": false
+    },
+    {
+      "id": 300366,
+      "alias": "connected_46",
+      "discrete": false
+    },
+    {
+      "id": 300367,
+      "alias": "load_a_46",
+      "discrete": false
+    },
+    {
+      "id": 300368,
+      "alias": "load_b_46",
+      "discrete": false
+    },
+    {
+      "id": 300369,
+      "alias": "load_c_46",
+      "discrete": false
+    },
+    {
+      "id": 300370,
+      "alias": "available_46",
+      "discrete": false
+    },
+    {
+      "id": 300371,
+      "alias": "price_46",
+      "discrete": false
+    },
+    {
+      "id": 300372,
+      "alias": "duration_47",
+      "discrete": false
+    },
+    {
+      "id": 300373,
+      "alias": "connected_47",
+      "discrete": false
+    },
+    {
+      "id": 300374,
+      "alias": "load_a_47",
+      "discrete": false
+    },
+    {
+      "id": 300375,
+      "alias": "load_b_47",
+      "discrete": false
+    },
+    {
+      "id": 300376,
+      "alias": "load_c_47",
+      "discrete": false
+    },
+    {
+      "id": 300377,
+      "alias": "available_47",
+      "discrete": false
+    },
+    {
+      "id": 300378,
+      "alias": "price_47",
+      "discrete": false
+    },
+    {
+      "id": 300379,
+      "alias": "duration_48",
+      "discrete": false
+    },
+    {
+      "id": 300380,
+      "alias": "connected_48",
+      "discrete": false
+    },
+    {
+      "id": 300381,
+      "alias": "load_a_48",
+      "discrete": false
+    },
+    {
+      "id": 300382,
+      "alias": "load_b_48",
+      "discrete": false
+    },
+    {
+      "id": 300383,
+      "alias": "load_c_48",
+      "discrete": false
+    },
+    {
+      "id": 300384,
+      "alias": "available_48",
+      "discrete": false
+    },
+    {
+      "id": 300385,
+      "alias": "price_48",
+      "discrete": false
+    },
+    {
+      "id": 300386,
+      "alias": "duration_49",
+      "discrete": false
+    },
+    {
+      "id": 300387,
+      "alias": "connected_49",
+      "discrete": false
+    },
+    {
+      "id": 300388,
+      "alias": "load_a_49",
+      "discrete": false
+    },
+    {
+      "id": 300389,
+      "alias": "load_b_49",
+      "discrete": false
+    },
+    {
+      "id": 300390,
+      "alias": "load_c_49",
+      "discrete": false
+    },
+    {
+      "id": 300391,
+      "alias": "available_49",
+      "discrete": false
+    },
+    {
+      "id": 300392,
+      "alias": "price_49",
+      "discrete": false
+    },
+    {
+      "id": 300393,
+      "alias": "duration_50",
+      "discrete": false
+    },
+    {
+      "id": 300394,
+      "alias": "connected_50",
+      "discrete": false
+    },
+    {
+      "id": 300395,
+      "alias": "load_a_50",
+      "discrete": false
+    },
+    {
+      "id": 300396,
+      "alias": "load_b_50",
+      "discrete": false
+    },
+    {
+      "id": 300397,
+      "alias": "load_c_50",
+      "discrete": false
+    },
+    {
+      "id": 300398,
+      "alias": "available_50",
+      "discrete": false
+    },
+    {
+      "id": 300399,
+      "alias": "price_50",
+      "discrete": false
+    },
+    {
+      "id": 300400,
+      "alias": "duration_51",
+      "discrete": false
+    },
+    {
+      "id": 300401,
+      "alias": "connected_51",
+      "discrete": false
+    },
+    {
+      "id": 300402,
+      "alias": "load_a_51",
+      "discrete": false
+    },
+    {
+      "id": 300403,
+      "alias": "load_b_51",
+      "discrete": false
+    },
+    {
+      "id": 300404,
+      "alias": "load_c_51",
+      "discrete": false
+    },
+    {
+      "id": 300405,
+      "alias": "available_51",
+      "discrete": false
+    },
+    {
+      "id": 300406,
+      "alias": "price_51",
+      "discrete": false
+    },
+    {
+      "id": 300407,
+      "alias": "duration_52",
+      "discrete": false
+    },
+    {
+      "id": 300408,
+      "alias": "connected_52",
+      "discrete": false
+    },
+    {
+      "id": 300409,
+      "alias": "load_a_52",
+      "discrete": false
+    },
+    {
+      "id": 300410,
+      "alias": "load_b_52",
+      "discrete": false
+    },
+    {
+      "id": 300411,
+      "alias": "load_c_52",
+      "discrete": false
+    },
+    {
+      "id": 300412,
+      "alias": "available_52",
+      "discrete": false
+    },
+    {
+      "id": 300413,
+      "alias": "price_52",
+      "discrete": false
+    },
+    {
+      "id": 300414,
+      "alias": "duration_53",
+      "discrete": false
+    },
+    {
+      "id": 300415,
+      "alias": "connected_53",
+      "discrete": false
+    },
+    {
+      "id": 300416,
+      "alias": "load_a_53",
+      "discrete": false
+    },
+    {
+      "id": 300417,
+      "alias": "load_b_53",
+      "discrete": false
+    },
+    {
+      "id": 300418,
+      "alias": "load_c_53",
+      "discrete": false
+    },
+    {
+      "id": 300419,
+      "alias": "available_53",
+      "discrete": false
+    },
+    {
+      "id": 300420,
+      "alias": "price_53",
+      "discrete": false
+    },
+    {
+      "id": 300421,
+      "alias": "duration_54",
+      "discrete": false
+    },
+    {
+      "id": 300422,
+      "alias": "connected_54",
+      "discrete": false
+    },
+    {
+      "id": 300423,
+      "alias": "load_a_54",
+      "discrete": false
+    },
+    {
+      "id": 300424,
+      "alias": "load_b_54",
+      "discrete": false
+    },
+    {
+      "id": 300425,
+      "alias": "load_c_54",
+      "discrete": false
+    },
+    {
+      "id": 300426,
+      "alias": "available_54",
+      "discrete": false
+    },
+    {
+      "id": 300427,
+      "alias": "price_54",
+      "discrete": false
+    },
+    {
+      "id": 300428,
+      "alias": "duration_55",
+      "discrete": false
+    },
+    {
+      "id": 300429,
+      "alias": "connected_55",
+      "discrete": false
+    },
+    {
+      "id": 300430,
+      "alias": "load_a_55",
+      "discrete": false
+    },
+    {
+      "id": 300431,
+      "alias": "load_b_55",
+      "discrete": false
+    },
+    {
+      "id": 300432,
+      "alias": "load_c_55",
+      "discrete": false
+    },
+    {
+      "id": 300433,
+      "alias": "available_55",
+      "discrete": false
+    },
+    {
+      "id": 300434,
+      "alias": "price_55",
+      "discrete": false
+    },
+    {
+      "id": 300435,
+      "alias": "duration_56",
+      "discrete": false
+    },
+    {
+      "id": 300436,
+      "alias": "connected_56",
+      "discrete": false
+    },
+    {
+      "id": 300437,
+      "alias": "load_a_56",
+      "discrete": false
+    },
+    {
+      "id": 300438,
+      "alias": "load_b_56",
+      "discrete": false
+    },
+    {
+      "id": 300439,
+      "alias": "load_c_56",
+      "discrete": false
+    },
+    {
+      "id": 300440,
+      "alias": "available_56",
+      "discrete": false
+    },
+    {
+      "id": 300441,
+      "alias": "price_56",
+      "discrete": false
+    },
+    {
+      "id": 300442,
+      "alias": "duration_57",
+      "discrete": false
+    },
+    {
+      "id": 300443,
+      "alias": "connected_57",
+      "discrete": false
+    },
+    {
+      "id": 300444,
+      "alias": "load_a_57",
+      "discrete": false
+    },
+    {
+      "id": 300445,
+      "alias": "load_b_57",
+      "discrete": false
+    },
+    {
+      "id": 300446,
+      "alias": "load_c_57",
+      "discrete": false
+    },
+    {
+      "id": 300447,
+      "alias": "available_57",
+      "discrete": false
+    },
+    {
+      "id": 300448,
+      "alias": "price_57",
+      "discrete": false
+    },
+    {
+      "id": 300449,
+      "alias": "duration_58",
+      "discrete": false
+    },
+    {
+      "id": 300450,
+      "alias": "connected_58",
+      "discrete": false
+    },
+    {
+      "id": 300451,
+      "alias": "load_a_58",
+      "discrete": false
+    },
+    {
+      "id": 300452,
+      "alias": "load_b_58",
+      "discrete": false
+    },
+    {
+      "id": 300453,
+      "alias": "load_c_58",
+      "discrete": false
+    },
+    {
+      "id": 300454,
+      "alias": "available_58",
+      "discrete": false
+    },
+    {
+      "id": 300455,
+      "alias": "price_58",
+      "discrete": false
+    },
+    {
+      "id": 300456,
+      "alias": "duration_59",
+      "discrete": false
+    },
+    {
+      "id": 300457,
+      "alias": "connected_59",
+      "discrete": false
+    },
+    {
+      "id": 300458,
+      "alias": "load_a_59",
+      "discrete": false
+    },
+    {
+      "id": 300459,
+      "alias": "load_b_59",
+      "discrete": false
+    },
+    {
+      "id": 300460,
+      "alias": "load_c_59",
+      "discrete": false
+    },
+    {
+      "id": 300461,
+      "alias": "available_59",
+      "discrete": false
+    },
+    {
+      "id": 300462,
+      "alias": "price_59",
+      "discrete": false
+    },
+    {
+      "id": 300463,
+      "alias": "duration_60",
+      "discrete": false
+    },
+    {
+      "id": 300464,
+      "alias": "connected_60",
+      "discrete": false
+    },
+    {
+      "id": 300465,
+      "alias": "load_a_60",
+      "discrete": false
+    },
+    {
+      "id": 300466,
+      "alias": "load_b_60",
+      "discrete": false
+    },
+    {
+      "id": 300467,
+      "alias": "load_c_60",
+      "discrete": false
+    },
+    {
+      "id": 300468,
+      "alias": "available_60",
+      "discrete": false
+    },
+    {
+      "id": 300469,
+      "alias": "price_60",
+      "discrete": false
+    },
+    {
+      "id": 300470,
+      "alias": "duration_61",
+      "discrete": false
+    },
+    {
+      "id": 300471,
+      "alias": "connected_61",
+      "discrete": false
+    },
+    {
+      "id": 300472,
+      "alias": "load_a_61",
+      "discrete": false
+    },
+    {
+      "id": 300473,
+      "alias": "load_b_61",
+      "discrete": false
+    },
+    {
+      "id": 300474,
+      "alias": "load_c_61",
+      "discrete": false
+    },
+    {
+      "id": 300475,
+      "alias": "available_61",
+      "discrete": false
+    },
+    {
+      "id": 300476,
+      "alias": "price_61",
+      "discrete": false
+    },
+    {
+      "id": 300477,
+      "alias": "duration_62",
+      "discrete": false
+    },
+    {
+      "id": 300478,
+      "alias": "connected_62",
+      "discrete": false
+    },
+    {
+      "id": 300479,
+      "alias": "load_a_62",
+      "discrete": false
+    },
+    {
+      "id": 300480,
+      "alias": "load_b_62",
+      "discrete": false
+    },
+    {
+      "id": 300481,
+      "alias": "load_c_62",
+      "discrete": false
+    },
+    {
+      "id": 300482,
+      "alias": "available_62",
+      "discrete": false
+    },
+    {
+      "id": 300483,
+      "alias": "price_62",
+      "discrete": false
+    },
+    {
+      "id": 300484,
+      "alias": "duration_63",
+      "discrete": false
+    },
+    {
+      "id": 300485,
+      "alias": "connected_63",
+      "discrete": false
+    },
+    {
+      "id": 300486,
+      "alias": "load_a_63",
+      "discrete": false
+    },
+    {
+      "id": 300487,
+      "alias": "load_b_63",
+      "discrete": false
+    },
+    {
+      "id": 300488,
+      "alias": "load_c_63",
+      "discrete": false
+    },
+    {
+      "id": 300489,
+      "alias": "available_63",
+      "discrete": false
+    },
+    {
+      "id": 300490,
+      "alias": "price_63",
+      "discrete": false
+    },
+    {
+      "id": 300491,
+      "alias": "duration_64",
+      "discrete": false
+    },
+    {
+      "id": 300492,
+      "alias": "connected_64",
+      "discrete": false
+    },
+    {
+      "id": 300493,
+      "alias": "load_a_64",
+      "discrete": false
+    },
+    {
+      "id": 300494,
+      "alias": "load_b_64",
+      "discrete": false
+    },
+    {
+      "id": 300495,
+      "alias": "load_c_64",
+      "discrete": false
+    },
+    {
+      "id": 300496,
+      "alias": "available_64",
+      "discrete": false
+    },
+    {
+      "id": 300497,
+      "alias": "price_64",
+      "discrete": false
+    },
+    {
+      "id": 300498,
+      "alias": "duration_65",
+      "discrete": false
+    },
+    {
+      "id": 300499,
+      "alias": "connected_65",
+      "discrete": false
+    },
+    {
+      "id": 300500,
+      "alias": "load_a_65",
+      "discrete": false
+    },
+    {
+      "id": 300501,
+      "alias": "load_b_65",
+      "discrete": false
+    },
+    {
+      "id": 300502,
+      "alias": "load_c_65",
+      "discrete": false
+    },
+    {
+      "id": 300503,
+      "alias": "available_65",
+      "discrete": false
+    },
+    {
+      "id": 300504,
+      "alias": "price_65",
+      "discrete": false
+    },
+    {
+      "id": 300505,
+      "alias": "duration_66",
+      "discrete": false
+    },
+    {
+      "id": 300506,
+      "alias": "connected_66",
+      "discrete": false
+    },
+    {
+      "id": 300507,
+      "alias": "load_a_66",
+      "discrete": false
+    },
+    {
+      "id": 300508,
+      "alias": "load_b_66",
+      "discrete": false
+    },
+    {
+      "id": 300509,
+      "alias": "load_c_66",
+      "discrete": false
+    },
+    {
+      "id": 300510,
+      "alias": "available_66",
+      "discrete": false
+    },
+    {
+      "id": 300511,
+      "alias": "price_66",
+      "discrete": false
+    },
+    {
+      "id": 300512,
+      "alias": "duration_67",
+      "discrete": false
+    },
+    {
+      "id": 300513,
+      "alias": "connected_67",
+      "discrete": false
+    },
+    {
+      "id": 300514,
+      "alias": "load_a_67",
+      "discrete": false
+    },
+    {
+      "id": 300515,
+      "alias": "load_b_67",
+      "discrete": false
+    },
+    {
+      "id": 300516,
+      "alias": "load_c_67",
+      "discrete": false
+    },
+    {
+      "id": 300517,
+      "alias": "available_67",
+      "discrete": false
+    },
+    {
+      "id": 300518,
+      "alias": "price_67",
+      "discrete": false
+    },
+    {
+      "id": 300519,
+      "alias": "duration_68",
+      "discrete": false
+    },
+    {
+      "id": 300520,
+      "alias": "connected_68",
+      "discrete": false
+    },
+    {
+      "id": 300521,
+      "alias": "load_a_68",
+      "discrete": false
+    },
+    {
+      "id": 300522,
+      "alias": "load_b_68",
+      "discrete": false
+    },
+    {
+      "id": 300523,
+      "alias": "load_c_68",
+      "discrete": false
+    },
+    {
+      "id": 300524,
+      "alias": "available_68",
+      "discrete": false
+    },
+    {
+      "id": 300525,
+      "alias": "price_68",
+      "discrete": false
+    },
+    {
+      "id": 300526,
+      "alias": "duration_69",
+      "discrete": false
+    },
+    {
+      "id": 300527,
+      "alias": "connected_69",
+      "discrete": false
+    },
+    {
+      "id": 300528,
+      "alias": "load_a_69",
+      "discrete": false
+    },
+    {
+      "id": 300529,
+      "alias": "load_b_69",
+      "discrete": false
+    },
+    {
+      "id": 300530,
+      "alias": "load_c_69",
+      "discrete": false
+    },
+    {
+      "id": 300531,
+      "alias": "available_69",
+      "discrete": false
+    },
+    {
+      "id": 300532,
+      "alias": "price_69",
+      "discrete": false
+    },
+    {
+      "id": 300533,
+      "alias": "duration_70",
+      "discrete": false
+    },
+    {
+      "id": 300534,
+      "alias": "connected_70",
+      "discrete": false
+    },
+    {
+      "id": 300535,
+      "alias": "load_a_70",
+      "discrete": false
+    },
+    {
+      "id": 300536,
+      "alias": "load_b_70",
+      "discrete": false
+    },
+    {
+      "id": 300537,
+      "alias": "load_c_70",
+      "discrete": false
+    },
+    {
+      "id": 300538,
+      "alias": "available_70",
+      "discrete": false
+    },
+    {
+      "id": 300539,
+      "alias": "price_70",
+      "discrete": false
+    },
+    {
+      "id": 300540,
+      "alias": "duration_71",
+      "discrete": false
+    },
+    {
+      "id": 300541,
+      "alias": "connected_71",
+      "discrete": false
+    },
+    {
+      "id": 300542,
+      "alias": "load_a_71",
+      "discrete": false
+    },
+    {
+      "id": 300543,
+      "alias": "load_b_71",
+      "discrete": false
+    },
+    {
+      "id": 300544,
+      "alias": "load_c_71",
+      "discrete": false
+    },
+    {
+      "id": 300545,
+      "alias": "available_71",
+      "discrete": false
+    },
+    {
+      "id": 300546,
+      "alias": "price_71",
+      "discrete": false
+    },
+    {
+      "id": 300547,
+      "alias": "duration_72",
+      "discrete": false
+    },
+    {
+      "id": 300548,
+      "alias": "connected_72",
+      "discrete": false
+    },
+    {
+      "id": 300549,
+      "alias": "load_a_72",
+      "discrete": false
+    },
+    {
+      "id": 300550,
+      "alias": "load_b_72",
+      "discrete": false
+    },
+    {
+      "id": 300551,
+      "alias": "load_c_72",
+      "discrete": false
+    },
+    {
+      "id": 300552,
+      "alias": "available_72",
+      "discrete": false
+    },
+    {
+      "id": 300553,
+      "alias": "price_72",
+      "discrete": false
+    },
+    {
+      "id": 300554,
+      "alias": "duration_73",
+      "discrete": false
+    },
+    {
+      "id": 300555,
+      "alias": "connected_73",
+      "discrete": false
+    },
+    {
+      "id": 300556,
+      "alias": "load_a_73",
+      "discrete": false
+    },
+    {
+      "id": 300557,
+      "alias": "load_b_73",
+      "discrete": false
+    },
+    {
+      "id": 300558,
+      "alias": "load_c_73",
+      "discrete": false
+    },
+    {
+      "id": 300559,
+      "alias": "available_73",
+      "discrete": false
+    },
+    {
+      "id": 300560,
+      "alias": "price_73",
+      "discrete": false
+    },
+    {
+      "id": 300561,
+      "alias": "duration_74",
+      "discrete": false
+    },
+    {
+      "id": 300562,
+      "alias": "connected_74",
+      "discrete": false
+    },
+    {
+      "id": 300563,
+      "alias": "load_a_74",
+      "discrete": false
+    },
+    {
+      "id": 300564,
+      "alias": "load_b_74",
+      "discrete": false
+    },
+    {
+      "id": 300565,
+      "alias": "load_c_74",
+      "discrete": false
+    },
+    {
+      "id": 300566,
+      "alias": "available_74",
+      "discrete": false
+    },
+    {
+      "id": 300567,
+      "alias": "price_74",
+      "discrete": false
+    },
+    {
+      "id": 300568,
+      "alias": "duration_75",
+      "discrete": false
+    },
+    {
+      "id": 300569,
+      "alias": "connected_75",
+      "discrete": false
+    },
+    {
+      "id": 300570,
+      "alias": "load_a_75",
+      "discrete": false
+    },
+    {
+      "id": 300571,
+      "alias": "load_b_75",
+      "discrete": false
+    },
+    {
+      "id": 300572,
+      "alias": "load_c_75",
+      "discrete": false
+    },
+    {
+      "id": 300573,
+      "alias": "available_75",
+      "discrete": false
+    },
+    {
+      "id": 300574,
+      "alias": "price_75",
+      "discrete": false
+    },
+    {
+      "id": 300575,
+      "alias": "duration_76",
+      "discrete": false
+    },
+    {
+      "id": 300576,
+      "alias": "connected_76",
+      "discrete": false
+    },
+    {
+      "id": 300577,
+      "alias": "load_a_76",
+      "discrete": false
+    },
+    {
+      "id": 300578,
+      "alias": "load_b_76",
+      "discrete": false
+    },
+    {
+      "id": 300579,
+      "alias": "load_c_76",
+      "discrete": false
+    },
+    {
+      "id": 300580,
+      "alias": "available_76",
+      "discrete": false
+    },
+    {
+      "id": 300581,
+      "alias": "price_76",
+      "discrete": false
+    },
+    {
+      "id": 300582,
+      "alias": "duration_77",
+      "discrete": false
+    },
+    {
+      "id": 300583,
+      "alias": "connected_77",
+      "discrete": false
+    },
+    {
+      "id": 300584,
+      "alias": "load_a_77",
+      "discrete": false
+    },
+    {
+      "id": 300585,
+      "alias": "load_b_77",
+      "discrete": false
+    },
+    {
+      "id": 300586,
+      "alias": "load_c_77",
+      "discrete": false
+    },
+    {
+      "id": 300587,
+      "alias": "available_77",
+      "discrete": false
+    },
+    {
+      "id": 300588,
+      "alias": "price_77",
+      "discrete": false
+    },
+    {
+      "id": 300589,
+      "alias": "duration_78",
+      "discrete": false
+    },
+    {
+      "id": 300590,
+      "alias": "connected_78",
+      "discrete": false
+    },
+    {
+      "id": 300591,
+      "alias": "load_a_78",
+      "discrete": false
+    },
+    {
+      "id": 300592,
+      "alias": "load_b_78",
+      "discrete": false
+    },
+    {
+      "id": 300593,
+      "alias": "load_c_78",
+      "discrete": false
+    },
+    {
+      "id": 300594,
+      "alias": "available_78",
+      "discrete": false
+    },
+    {
+      "id": 300595,
+      "alias": "price_78",
+      "discrete": false
+    },
+    {
+      "id": 300596,
+      "alias": "duration_79",
+      "discrete": false
+    },
+    {
+      "id": 300597,
+      "alias": "connected_79",
+      "discrete": false
+    },
+    {
+      "id": 300598,
+      "alias": "load_a_79",
+      "discrete": false
+    },
+    {
+      "id": 300599,
+      "alias": "load_b_79",
+      "discrete": false
+    },
+    {
+      "id": 300600,
+      "alias": "load_c_79",
+      "discrete": false
+    },
+    {
+      "id": 300601,
+      "alias": "available_79",
+      "discrete": false
+    },
+    {
+      "id": 300602,
+      "alias": "price_79",
+      "discrete": false
+    },
+    {
+      "id": 300603,
+      "alias": "duration_80",
+      "discrete": false
+    },
+    {
+      "id": 300604,
+      "alias": "connected_80",
+      "discrete": false
+    },
+    {
+      "id": 300605,
+      "alias": "load_a_80",
+      "discrete": false
+    },
+    {
+      "id": 300606,
+      "alias": "load_b_80",
+      "discrete": false
+    },
+    {
+      "id": 300607,
+      "alias": "load_c_80",
+      "discrete": false
+    },
+    {
+      "id": 300608,
+      "alias": "available_80",
+      "discrete": false
+    },
+    {
+      "id": 300609,
+      "alias": "price_80",
+      "discrete": false
+    },
+    {
+      "id": 300610,
+      "alias": "duration_81",
+      "discrete": false
+    },
+    {
+      "id": 300611,
+      "alias": "connected_81",
+      "discrete": false
+    },
+    {
+      "id": 300612,
+      "alias": "load_a_81",
+      "discrete": false
+    },
+    {
+      "id": 300613,
+      "alias": "load_b_81",
+      "discrete": false
+    },
+    {
+      "id": 300614,
+      "alias": "load_c_81",
+      "discrete": false
+    },
+    {
+      "id": 300615,
+      "alias": "available_81",
+      "discrete": false
+    },
+    {
+      "id": 300616,
+      "alias": "price_81",
+      "discrete": false
+    },
+    {
+      "id": 300617,
+      "alias": "duration_82",
+      "discrete": false
+    },
+    {
+      "id": 300618,
+      "alias": "connected_82",
+      "discrete": false
+    },
+    {
+      "id": 300619,
+      "alias": "load_a_82",
+      "discrete": false
+    },
+    {
+      "id": 300620,
+      "alias": "load_b_82",
+      "discrete": false
+    },
+    {
+      "id": 300621,
+      "alias": "load_c_82",
+      "discrete": false
+    },
+    {
+      "id": 300622,
+      "alias": "available_82",
+      "discrete": false
+    },
+    {
+      "id": 300623,
+      "alias": "price_82",
+      "discrete": false
+    },
+    {
+      "id": 300624,
+      "alias": "duration_83",
+      "discrete": false
+    },
+    {
+      "id": 300625,
+      "alias": "connected_83",
+      "discrete": false
+    },
+    {
+      "id": 300626,
+      "alias": "load_a_83",
+      "discrete": false
+    },
+    {
+      "id": 300627,
+      "alias": "load_b_83",
+      "discrete": false
+    },
+    {
+      "id": 300628,
+      "alias": "load_c_83",
+      "discrete": false
+    },
+    {
+      "id": 300629,
+      "alias": "available_83",
+      "discrete": false
+    },
+    {
+      "id": 300630,
+      "alias": "price_83",
+      "discrete": false
+    },
+    {
+      "id": 300631,
+      "alias": "duration_84",
+      "discrete": false
+    },
+    {
+      "id": 300632,
+      "alias": "connected_84",
+      "discrete": false
+    },
+    {
+      "id": 300633,
+      "alias": "load_a_84",
+      "discrete": false
+    },
+    {
+      "id": 300634,
+      "alias": "load_b_84",
+      "discrete": false
+    },
+    {
+      "id": 300635,
+      "alias": "load_c_84",
+      "discrete": false
+    },
+    {
+      "id": 300636,
+      "alias": "available_84",
+      "discrete": false
+    },
+    {
+      "id": 300637,
+      "alias": "price_84",
+      "discrete": false
+    },
+    {
+      "id": 300638,
+      "alias": "duration_85",
+      "discrete": false
+    },
+    {
+      "id": 300639,
+      "alias": "connected_85",
+      "discrete": false
+    },
+    {
+      "id": 300640,
+      "alias": "load_a_85",
+      "discrete": false
+    },
+    {
+      "id": 300641,
+      "alias": "load_b_85",
+      "discrete": false
+    },
+    {
+      "id": 300642,
+      "alias": "load_c_85",
+      "discrete": false
+    },
+    {
+      "id": 300643,
+      "alias": "available_85",
+      "discrete": false
+    },
+    {
+      "id": 300644,
+      "alias": "price_85",
+      "discrete": false
+    },
+    {
+      "id": 300645,
+      "alias": "duration_86",
+      "discrete": false
+    },
+    {
+      "id": 300646,
+      "alias": "connected_86",
+      "discrete": false
+    },
+    {
+      "id": 300647,
+      "alias": "load_a_86",
+      "discrete": false
+    },
+    {
+      "id": 300648,
+      "alias": "load_b_86",
+      "discrete": false
+    },
+    {
+      "id": 300649,
+      "alias": "load_c_86",
+      "discrete": false
+    },
+    {
+      "id": 300650,
+      "alias": "available_86",
+      "discrete": false
+    },
+    {
+      "id": 300651,
+      "alias": "price_86",
+      "discrete": false
+    },
+    {
+      "id": 300652,
+      "alias": "duration_87",
+      "discrete": false
+    },
+    {
+      "id": 300653,
+      "alias": "connected_87",
+      "discrete": false
+    },
+    {
+      "id": 300654,
+      "alias": "load_a_87",
+      "discrete": false
+    },
+    {
+      "id": 300655,
+      "alias": "load_b_87",
+      "discrete": false
+    },
+    {
+      "id": 300656,
+      "alias": "load_c_87",
+      "discrete": false
+    },
+    {
+      "id": 300657,
+      "alias": "available_87",
+      "discrete": false
+    },
+    {
+      "id": 300658,
+      "alias": "price_87",
+      "discrete": false
+    },
+    {
+      "id": 300659,
+      "alias": "duration_88",
+      "discrete": false
+    },
+    {
+      "id": 300660,
+      "alias": "connected_88",
+      "discrete": false
+    },
+    {
+      "id": 300661,
+      "alias": "load_a_88",
+      "discrete": false
+    },
+    {
+      "id": 300662,
+      "alias": "load_b_88",
+      "discrete": false
+    },
+    {
+      "id": 300663,
+      "alias": "load_c_88",
+      "discrete": false
+    },
+    {
+      "id": 300664,
+      "alias": "available_88",
+      "discrete": false
+    },
+    {
+      "id": 300665,
+      "alias": "price_88",
+      "discrete": false
+    },
+    {
+      "id": 300666,
+      "alias": "duration_89",
+      "discrete": false
+    },
+    {
+      "id": 300667,
+      "alias": "connected_89",
+      "discrete": false
+    },
+    {
+      "id": 300668,
+      "alias": "load_a_89",
+      "discrete": false
+    },
+    {
+      "id": 300669,
+      "alias": "load_b_89",
+      "discrete": false
+    },
+    {
+      "id": 300670,
+      "alias": "load_c_89",
+      "discrete": false
+    },
+    {
+      "id": 300671,
+      "alias": "available_89",
+      "discrete": false
+    },
+    {
+      "id": 300672,
+      "alias": "price_89",
+      "discrete": false
+    },
+    {
+      "id": 300673,
+      "alias": "duration_90",
+      "discrete": false
+    },
+    {
+      "id": 300674,
+      "alias": "connected_90",
+      "discrete": false
+    },
+    {
+      "id": 300675,
+      "alias": "load_a_90",
+      "discrete": false
+    },
+    {
+      "id": 300676,
+      "alias": "load_b_90",
+      "discrete": false
+    },
+    {
+      "id": 300677,
+      "alias": "load_c_90",
+      "discrete": false
+    },
+    {
+      "id": 300678,
+      "alias": "available_90",
+      "discrete": false
+    },
+    {
+      "id": 300679,
+      "alias": "price_90",
+      "discrete": false
+    },
+    {
+      "id": 300680,
+      "alias": "duration_91",
+      "discrete": false
+    },
+    {
+      "id": 300681,
+      "alias": "connected_91",
+      "discrete": false
+    },
+    {
+      "id": 300682,
+      "alias": "load_a_91",
+      "discrete": false
+    },
+    {
+      "id": 300683,
+      "alias": "load_b_91",
+      "discrete": false
+    },
+    {
+      "id": 300684,
+      "alias": "load_c_91",
+      "discrete": false
+    },
+    {
+      "id": 300685,
+      "alias": "available_91",
+      "discrete": false
+    },
+    {
+      "id": 300686,
+      "alias": "price_91",
+      "discrete": false
+    },
+    {
+      "id": 300687,
+      "alias": "duration_92",
+      "discrete": false
+    },
+    {
+      "id": 300688,
+      "alias": "connected_92",
+      "discrete": false
+    },
+    {
+      "id": 300689,
+      "alias": "load_a_92",
+      "discrete": false
+    },
+    {
+      "id": 300690,
+      "alias": "load_b_92",
+      "discrete": false
+    },
+    {
+      "id": 300691,
+      "alias": "load_c_92",
+      "discrete": false
+    },
+    {
+      "id": 300692,
+      "alias": "available_92",
+      "discrete": false
+    },
+    {
+      "id": 300693,
+      "alias": "price_92",
+      "discrete": false
+    },
+    {
+      "id": 300694,
+      "alias": "duration_93",
+      "discrete": false
+    },
+    {
+      "id": 300695,
+      "alias": "connected_93",
+      "discrete": false
+    },
+    {
+      "id": 300696,
+      "alias": "load_a_93",
+      "discrete": false
+    },
+    {
+      "id": 300697,
+      "alias": "load_b_93",
+      "discrete": false
+    },
+    {
+      "id": 300698,
+      "alias": "load_c_93",
+      "discrete": false
+    },
+    {
+      "id": 300699,
+      "alias": "available_93",
+      "discrete": false
+    },
+    {
+      "id": 300700,
+      "alias": "price_93",
+      "discrete": false
+    },
+    {
+      "id": 300701,
+      "alias": "duration_94",
+      "discrete": false
+    },
+    {
+      "id": 300702,
+      "alias": "connected_94",
+      "discrete": false
+    },
+    {
+      "id": 300703,
+      "alias": "load_a_94",
+      "discrete": false
+    },
+    {
+      "id": 300704,
+      "alias": "load_b_94",
+      "discrete": false
+    },
+    {
+      "id": 300705,
+      "alias": "load_c_94",
+      "discrete": false
+    },
+    {
+      "id": 300706,
+      "alias": "available_94",
+      "discrete": false
+    },
+    {
+      "id": 300707,
+      "alias": "price_94",
+      "discrete": false
+    },
+    {
+      "id": 300708,
+      "alias": "duration_95",
+      "discrete": false
+    },
+    {
+      "id": 300709,
+      "alias": "connected_95",
+      "discrete": false
+    },
+    {
+      "id": 300710,
+      "alias": "load_a_95",
+      "discrete": false
+    },
+    {
+      "id": 300711,
+      "alias": "load_b_95",
+      "discrete": false
+    },
+    {
+      "id": 300712,
+      "alias": "load_c_95",
+      "discrete": false
+    },
+    {
+      "id": 300713,
+      "alias": "available_95",
+      "discrete": false
+    },
+    {
+      "id": 300714,
+      "alias": "price_95",
+      "discrete": false
+    },
+    {
+      "id": 300715,
+      "alias": "power_limit",
+      "discrete": false
+    },
+    {
+      "id": 300716,
+      "alias": "energy_capacity",
+      "discrete": false
+    },
+    {
+      "id": 300717,
+      "alias": "eta_charge",
+      "discrete": false
+    },
+    {
+      "id": 300718,
+      "alias": "eta_discharge",
+      "discrete": false
+    },
+    {
+      "id": 300719,
+      "alias": "soc_min",
+      "discrete": false
+    },
+    {
+      "id": 300720,
+      "alias": "soc_max",
+      "discrete": false
+    },
+    {
+      "id": 300721,
+      "alias": "soc_initial",
+      "discrete": false
+    },
+    {
+      "id": 300722,
+      "alias": "terminal_target",
+      "discrete": false
+    },
+    {
+      "id": 300723,
+      "alias": "cmd_battery_kw",
+      "discrete": false
+    },
+    {
+      "id": 300724,
+      "alias": "cmd_pv_kw",
+      "discrete": false
+    },
+    {
+      "id": 300725,
+      "alias": "cmd_normal_on",
+      "discrete": true
+    },
+    {
+      "id": 300726,
+      "alias": "cmd_important_on",
+      "discrete": true
+    },
+    {
+      "id": 300727,
+      "alias": "cmd_grid_connected",
+      "discrete": true
+    },
+    {
+      "id": 300728,
+      "alias": "cmd_storage_gfm",
+      "discrete": true
+    },
+    {
+      "id": 300729,
+      "alias": "step_decision",
+      "discrete": true
+    },
+    {
+      "id": 300730,
+      "alias": "trace_plan_battery_kw",
+      "discrete": false
+    }
+  ]
+}

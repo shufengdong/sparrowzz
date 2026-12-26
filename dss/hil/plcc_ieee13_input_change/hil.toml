@@ -1,0 +1,31 @@
+schema_version = 1
+case_dir = "."
+channel_listen = "127.0.0.1:24040"
+output_dir = "/tmp/psa-hil-plcc-ieee13"
+
+[timing]
+receive_window_ms = 500
+startup_timeout_ms = 30000
+send_timeout_ms = 5000
+command_capacity = 4096
+
+[[controllers]]
+bee_id = "plcc-pv-675"
+aoe_ids = [81003]
+transport_file = "transports/iec104c-pv675.csv"
+point_files = ["points.csv"]
+
+[simulation]
+kind = "time_series"
+aoe_files = ["model.csv"]
+
+[time_series]
+network_file = "native/network.json"
+study_file = "native/study.json"
+points_file = "physical_points.csv"
+load_shape_file = "native/load_shape.csv"
+shape_assignment_file = "native/shape_assignment.csv"
+ibr_columns = ["name", "bus", "terminal_map", "topology", "prime_mover", "s_max", "p_avail"]
+
+[time_series.ibr_initial_values]
+q_setpoint = 0.0

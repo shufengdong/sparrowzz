@@ -1,0 +1,53 @@
+{
+  "status": "completed",
+  "args": [
+    "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+    "--dataframe",
+    "sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss",
+    "--result-dir",
+    "/tmp/psa-hil-task6-baseline-z51w7kz6/baseline"
+  ],
+  "cwd": "/tmp/psa-hil-task6-baseline-z51w7kz6/work",
+  "exit_code": 0,
+  "output_hashes": {
+    "native_strategy_source.csv": "d0942912fffc9bb2c808cc6619b2f0cb2ab0e32064fd7c491db40b3b9cf30baa",
+    "native_strategy_audit.csv": "e3494e2042f7e901278c7a6951f45718b16fe08066eaea141bb29a0a3a18a023",
+    "native_strategy_step.csv": "5f8ec0341f7f871939dd132f67f87f8b102f71670c1cd3ac0d6a3268f3c129fb",
+    "native_strategy_summary.csv": "b80108387934aa7669598156869695c0e500742f063040373f8de5ac3ebe9a8f",
+    "native_summary.csv": "8aacf2aeb1a3336457d4362689b253041f19ec3f4806677f7b079ba44a20e48f",
+    "native_capacitor_state.csv": "3d7a2af9c5243bcc6dde5c9bde9668ab52f8bb60970a65299b437547b883ca9e",
+    "native_regulator_state.csv": "5c634a9fbed67c744fce5c5828f6f49b85b9050f00b74062f2927fe87d45e067",
+    "native_load_state.csv": "ea413320fa08cc434d1fbaeee65356c3aab41b9f8b2824c2c3f8370e0e1d28f7",
+    "native_ibr_state.csv": "3cd53727c8557379856863181c5b3eaf4e36b8f546123d3a24d9e12eb0cc3511",
+    "native_bus_phase.csv": "100d2c51abed30a07ed3ff6f61c61e3f74f7f6918e33ee516102179771d6ae80"
+  },
+  "source": {
+    "schema_version": 1,
+    "source_dir": "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/strategies/ieee13_pv_voltage_control",
+    "repository_commit": "342bfca3a8d640cce8705d63d3b01b4bf9d8c059",
+    "source_dirty": false,
+    "files": {
+      "manifest.json": "c5b6604b8e81bf11ee6a682c157bed2c6621af4803a7cf29e4cca8daf296eaea",
+      "model.csv": "e98339e0dfc31c99e9a7f9f5918adc03871ebbbb899e14863edf78a07b192a41",
+      "points.csv": "673665b4f7862a4975de33e3cc10a449cc1a20564d07126977bc955b816d917a",
+      "native/network.json": "2ba4e48e6eda7d26bedc7b4c95a1908ebea0166535fd2183791233d1b9ce71b6",
+      "native/load_shape.csv": "c4907f23969c816665a9f7bb92b8521f9dafb56044fb93f56acce7195839d96b",
+      "native/main.rss": "3204229c6c5d55f8ede32ba44b2c216d20f646ad02036a4944d652ea936d5dd7",
+      "native/input_manifest.json": "45decdfa60ad010536487d621599b6e47691eb7594a3506bbc435879b4f2f2cf"
+    }
+  },
+  "binary_sha256": "e7238d0ada1f0e3f641db17f3388a36266bfba8b8dbbd89f715cf4fe7abec277",
+  "fixture_sha256": "d109a93bdbef65aea6b46678177c87db6fae9752d2639609b1ab7fbbc83f3490",
+  "external_command_points": {
+    "q_set": {
+      "point_id": 100002,
+      "canonical_target": "ibr_q_cmd:pv675:::",
+      "ibr": "pv675",
+      "column": "q_command",
+      "delay_s": 20.0
+    }
+  },
+  "schema_version": 1,
+  "reference_only": true,
+  "total_steps": 120
+}

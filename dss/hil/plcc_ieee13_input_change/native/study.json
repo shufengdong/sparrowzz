@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "mode": "DUTY",
+  "control_mode": "TIME",
+  "steps": 120,
+  "step_size_s": 10.0,
+  "start_time_s": 0.0,
+  "line_model": "exact",
+  "tol": 1e-9,
+  "max_iter": 100,
+  "max_control_iter": 50
+}

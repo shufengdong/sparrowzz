@@ -1,0 +1,1239 @@
+{
+  "templates": {
+    "0": {
+      "path": "templates/gfm.dss",
+      "acquisition_root": "."
+    },
+    "1": {
+      "path": "templates/gfl.dss",
+      "acquisition_root": "."
+    }
+  },
+  "template_expression": "cmd_grid_connected",
+  "points_json": "points.json",
+  "models": [],
+  "initial_state": {
+    "soc": 0.6,
+    "normal_on": 1,
+    "important_on": 1,
+    "grid_connected": 1,
+    "storage_gfm": 0,
+    "accepted_steps": 0
+  },
+  "commands": [
+    "cmd_battery_kw",
+    "cmd_pv_kw",
+    "cmd_normal_on",
+    "cmd_important_on",
+    "cmd_grid_connected",
+    "cmd_storage_gfm",
+    "trace_plan_battery_kw"
+  ],
+  "decision_alias": "step_decision",
+  "max_attempts": 20,
+  "patches": [
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "band",
+      "value": 1000000000000.0,
+      "column_type": "float"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "rev_band",
+      "value": 1000000000000.0,
+      "column_type": "float"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "v_limit",
+      "value": 0.0,
+      "column_type": "float"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "max_tap_change",
+      "value": 0.0,
+      "column_type": "float"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "reversible",
+      "value": false,
+      "column_type": "bool"
+    },
+    {
+      "table": "transformer",
+      "element": "*",
+      "column": "cogen",
+      "value": false,
+      "column_type": "bool"
+    }
+  ],
+  "bindings": [
+    {
+      "table": "load",
+      "element": "S102c",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S102c",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S103c",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S103c",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S104c",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S104c",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_3"
+    },
+    {
+      "table": "load",
+      "element": "S106b",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_2"
+    },
+    {
+      "table": "load",
+      "element": "S106b",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_2"
+    },
+    {
+      "table": "load",
+      "element": "S107b",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_2"
+    },
+    {
+      "table": "load",
+      "element": "S107b",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_2"
+    },
+    {
+      "table": "load",
+      "element": "S109a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S109a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S111a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S111a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S112a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S112a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S113a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S113a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S114a",
+      "column": "p_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "load",
+      "element": "S114a",
+      "column": "q_nom",
+      "index": 0,
+      "expression": "base*load_factor*phase_factor_1"
+    },
+    {
+      "table": "line",
+      "element": "sw5",
+      "column": "open_from",
+      "column_type": "list_bool",
+      "expression": "1-cmd_grid_connected"
+    },
+    {
+      "table": "line",
+      "element": "l107",
+      "column": "open_from",
+      "column_type": "list_bool",
+      "expression": "1-cmd_normal_on"
+    },
+    {
+      "table": "line",
+      "element": "l104",
+      "column": "open_from",
+      "column_type": "list_bool",
+      "expression": "1-cmd_important_on"
+    },
+    {
+      "table": "ibr",
+      "element": "mypv",
+      "column": "p_avail",
+      "expression": "cmd_pv_kw*1000"
+    },
+    {
+      "table": "ibr",
+      "element": "mypv",
+      "column": "irradiance",
+      "expression": "cmd_pv_kw/800"
+    },
+    {
+      "table": "storage",
+      "element": "mystorage",
+      "column": "soc_initial",
+      "expression": "soc"
+    },
+    {
+      "table": "storage",
+      "element": "mystorage",
+      "column": "p_nom",
+      "when": "cmd_grid_connected==1",
+      "expression": "cmd_battery_kw*1000/3"
+    },
+    {
+      "table": "storage",
+      "element": "mystorage",
+      "column": "dispatch_mode",
+      "value": "EXTERNAL",
+      "when": "cmd_grid_connected==1"
+    },
+    {
+      "table": "storage",
+      "element": "mystorage",
+      "column": "dispatch_state",
+      "when": "cmd_grid_connected==1",
+      "text_cases": {
+        "-1": "CHARGING",
+        "0": "IDLING",
+        "1": "DISCHARGING"
+      },
+      "expression": "(cmd_battery_kw>0)-(cmd_battery_kw<0)"
+    }
+  ],
+  "reads": [
+    {
+      "name": "candidate_converged",
+      "table": "summary",
+      "filters": {},
+      "column": "converged",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "control_actions",
+      "table": "summary",
+      "filters": {},
+      "column": "control_actions",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "physical_iterations",
+      "table": "summary",
+      "filters": {},
+      "column": "iterations",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pcc_open_1",
+      "table": "line",
+      "filters": {
+        "name": [
+          "sw5"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 0
+    },
+    {
+      "name": "pcc_open_2",
+      "table": "line",
+      "filters": {
+        "name": [
+          "sw5"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 1
+    },
+    {
+      "name": "pcc_open_3",
+      "table": "line",
+      "filters": {
+        "name": [
+          "sw5"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 2
+    },
+    {
+      "name": "normal_open",
+      "table": "line",
+      "filters": {
+        "name": [
+          "l107"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 0
+    },
+    {
+      "name": "important_open",
+      "table": "line",
+      "filters": {
+        "name": [
+          "l104"
+        ]
+      },
+      "column": "open_from",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1,
+      "index": 0
+    },
+    {
+      "name": "candidate_storage_gfm",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "1"
+        ]
+      },
+      "column": "gfm",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pcc_a_w",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "1"
+        ]
+      },
+      "aggregate": "one",
+      "min_rows": 0,
+      "max_rows": 1,
+      "absent": 0.0
+    },
+    {
+      "name": "pcc_a_rows",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "1"
+        ]
+      },
+      "aggregate": "count",
+      "min_rows": 0,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_a_w",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "1"
+        ]
+      },
+      "column": "p",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_a_var",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "1"
+        ]
+      },
+      "column": "q",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pv_a_w",
+      "table": "ibr_state",
+      "filters": {
+        "ibr": [
+          "mypv"
+        ],
+        "phase": [
+          "1"
+        ]
+      },
+      "column": "p_output",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pcc_b_w",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "2"
+        ]
+      },
+      "aggregate": "one",
+      "min_rows": 0,
+      "max_rows": 1,
+      "absent": 0.0
+    },
+    {
+      "name": "pcc_b_rows",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "2"
+        ]
+      },
+      "aggregate": "count",
+      "min_rows": 0,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_b_w",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "2"
+        ]
+      },
+      "column": "p",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_b_var",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "2"
+        ]
+      },
+      "column": "q",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pv_b_w",
+      "table": "ibr_state",
+      "filters": {
+        "ibr": [
+          "mypv"
+        ],
+        "phase": [
+          "2"
+        ]
+      },
+      "column": "p_output",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pcc_c_w",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "3"
+        ]
+      },
+      "aggregate": "one",
+      "min_rows": 0,
+      "max_rows": 1,
+      "absent": 0.0
+    },
+    {
+      "name": "pcc_c_rows",
+      "table": "branch_flow",
+      "column": "p_from",
+      "filters": {
+        "element": [
+          "sw5",
+          "line.sw5"
+        ],
+        "bus_from": [
+          "97"
+        ],
+        "bus_to": [
+          "197"
+        ],
+        "phase_from": [
+          "3"
+        ]
+      },
+      "aggregate": "count",
+      "min_rows": 0,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_c_w",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "p",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "battery_c_var",
+      "table": "storage_terminal",
+      "filters": {
+        "name": [
+          "mystorage"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "q",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "pv_c_w",
+      "table": "ibr_state",
+      "filters": {
+        "ibr": [
+          "mypv"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "p_output",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "normal_served_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "109",
+          "111",
+          "112",
+          "113",
+          "114"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 5,
+      "max_rows": 5
+    },
+    {
+      "name": "important_served_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "106",
+          "107"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 2,
+      "max_rows": 2
+    },
+    {
+      "name": "critical_served_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "102",
+          "103",
+          "104"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 3,
+      "max_rows": 3
+    },
+    {
+      "name": "critical_102_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "102"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_102_v",
+      "table": "bus_phase",
+      "filters": {
+        "bus": [
+          "102"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "v_mag",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_103_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "103"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_103_v",
+      "table": "bus_phase",
+      "filters": {
+        "bus": [
+          "103"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "v_mag",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_104_w",
+      "table": "load_state",
+      "filters": {
+        "bus": [
+          "104"
+        ]
+      },
+      "column": "served_p",
+      "aggregate": "sum",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "critical_104_v",
+      "table": "bus_phase",
+      "filters": {
+        "bus": [
+          "104"
+        ],
+        "phase": [
+          "3"
+        ]
+      },
+      "column": "v_mag",
+      "aggregate": "one",
+      "min_rows": 1,
+      "max_rows": 1
+    },
+    {
+      "name": "min_v_pu",
+      "table": "bus_phase",
+      "column": "v_pu",
+      "filters": {
+        "bus": [
+          "197",
+          "101",
+          "102",
+          "103",
+          "104",
+          "105",
+          "106",
+          "107",
+          "108",
+          "109",
+          "110",
+          "111",
+          "112",
+          "113",
+          "114",
+          "300",
+          "stobus",
+          "pvbus"
+        ],
+        "phase": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "aggregate": "min",
+      "min_rows": 1,
+      "where_expression": "v_mag>0.000001"
+    },
+    {
+      "name": "max_v_pu",
+      "table": "bus_phase",
+      "column": "v_pu",
+      "filters": {
+        "bus": [
+          "197",
+          "101",
+          "102",
+          "103",
+          "104",
+          "105",
+          "106",
+          "107",
+          "108",
+          "109",
+          "110",
+          "111",
+          "112",
+          "113",
+          "114",
+          "300",
+          "stobus",
+          "pvbus"
+        ],
+        "phase": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      "aggregate": "max",
+      "min_rows": 1,
+      "where_expression": "v_mag>0.000001"
+    }
+  ],
+  "measurements": [
+    {
+      "name": "price",
+      "expression": "tariff"
+    },
+    {
+      "name": "normal_kw",
+      "expression": "140*load_factor*phase_factor_1"
+    },
+    {
+      "name": "important_kw",
+      "expression": "80*load_factor*phase_factor_2"
+    },
+    {
+      "name": "critical_kw",
+      "expression": "100*load_factor*phase_factor_3"
+    },
+    {
+      "name": "load_a_kw",
+      "expression": "normal_kw*normal_on"
+    },
+    {
+      "name": "load_b_kw",
+      "expression": "important_kw*important_on"
+    },
+    {
+      "name": "load_c_kw",
+      "expression": "critical_kw"
+    }
+  ],
+  "physical_expressions": [
+    {
+      "name": "candidate_grid_connected",
+      "expression": "pcc_open_1==0 && pcc_open_2==0 && pcc_open_3==0"
+    },
+    {
+      "name": "candidate_normal_on",
+      "expression": "1-normal_open"
+    },
+    {
+      "name": "candidate_important_on",
+      "expression": "1-important_open"
+    },
+    {
+      "name": "pcc_a_kw",
+      "expression": "pcc_a_w/1000"
+    },
+    {
+      "name": "battery_a_kw",
+      "expression": "battery_a_w/1000"
+    },
+    {
+      "name": "battery_a_kvar",
+      "expression": "battery_a_var/1000"
+    },
+    {
+      "name": "pv_a_kw",
+      "expression": "pv_a_w/1000"
+    },
+    {
+      "name": "pcc_b_kw",
+      "expression": "pcc_b_w/1000"
+    },
+    {
+      "name": "battery_b_kw",
+      "expression": "battery_b_w/1000"
+    },
+    {
+      "name": "battery_b_kvar",
+      "expression": "battery_b_var/1000"
+    },
+    {
+      "name": "pv_b_kw",
+      "expression": "pv_b_w/1000"
+    },
+    {
+      "name": "pcc_c_kw",
+      "expression": "pcc_c_w/1000"
+    },
+    {
+      "name": "battery_c_kw",
+      "expression": "battery_c_w/1000"
+    },
+    {
+      "name": "battery_c_kvar",
+      "expression": "battery_c_var/1000"
+    },
+    {
+      "name": "pv_c_kw",
+      "expression": "pv_c_w/1000"
+    },
+    {
+      "name": "actual_battery_kw",
+      "expression": "battery_a_kw+battery_b_kw+battery_c_kw"
+    },
+    {
+      "name": "actual_pv_kw",
+      "expression": "pv_a_kw+pv_b_kw+pv_c_kw"
+    },
+    {
+      "name": "critical_energized_count",
+      "expression": "(critical_102_w>0.000001 && critical_102_v>1)+(critical_103_w>0.000001 && critical_103_v>1)+(critical_104_w>0.000001 && critical_104_v>1)"
+    },
+    {
+      "name": "normal_served_kw",
+      "expression": "normal_served_w/1000"
+    },
+    {
+      "name": "important_served_kw",
+      "expression": "important_served_w/1000"
+    },
+    {
+      "name": "critical_served_kw",
+      "expression": "critical_served_w/1000"
+    },
+    {
+      "name": "served_load_kw",
+      "expression": "normal_served_kw+important_served_kw+critical_served_kw"
+    },
+    {
+      "name": "normal_requested_kw",
+      "expression": "140*load_factor*phase_factor_1"
+    },
+    {
+      "name": "important_requested_kw",
+      "expression": "80*load_factor*phase_factor_2"
+    },
+    {
+      "name": "critical_requested_kw",
+      "expression": "100*load_factor*phase_factor_3"
+    },
+    {
+      "name": "requested_load_kw",
+      "expression": "normal_requested_kw+important_requested_kw+critical_requested_kw"
+    },
+    {
+      "name": "loss_kw",
+      "expression": "pcc_a_kw+pcc_b_kw+pcc_c_kw+actual_battery_kw+actual_pv_kw-served_load_kw"
+    }
+  ],
+  "candidate_expressions": [
+    {
+      "name": "candidate_command_battery_kw",
+      "expression": "cmd_battery_kw"
+    },
+    {
+      "name": "candidate_command_pv_kw",
+      "expression": "cmd_pv_kw"
+    },
+    {
+      "name": "candidate_soc",
+      "expression": "soc-(max(actual_battery_kw+idle_kw,0)/eta_discharge+min(actual_battery_kw+idle_kw,0)*eta_charge)*dt_s/3600/energy_capacity"
+    }
+  ],
+  "state_updates": [
+    {
+      "name": "soc",
+      "expression": "candidate_soc"
+    },
+    {
+      "name": "normal_on",
+      "expression": "candidate_normal_on"
+    },
+    {
+      "name": "important_on",
+      "expression": "candidate_important_on"
+    },
+    {
+      "name": "grid_connected",
+      "expression": "candidate_grid_connected"
+    },
+    {
+      "name": "storage_gfm",
+      "expression": "candidate_storage_gfm"
+    },
+    {
+      "name": "accepted_steps",
+      "expression": "accepted_steps+1"
+    }
+  ],
+  "candidate_guards": [
+    "dt_s==60 && time_s==minute*60 && minute==accepted_steps",
+    "load_factor>=0 && phase_factor_1>=0 && phase_factor_2>=0 && phase_factor_3>=0",
+    "pv_available_kw>=0 && pv_available_kw<=800 && tariff>=0",
+    "soc>=0 && soc<=1",
+    "candidate_converged==1",
+    "control_actions==0",
+    "candidate_grid_connected==cmd_grid_connected",
+    "candidate_storage_gfm==cmd_storage_gfm",
+    "candidate_normal_on==cmd_normal_on",
+    "candidate_important_on==cmd_important_on",
+    "critical_energized_count==3",
+    "candidate_soc>=soc_min-0.0000001 && candidate_soc<=soc_max+0.0000001",
+    "cmd_storage_gfm!=cmd_grid_connected",
+    "cmd_grid_connected==0 || (pcc_a_rows==1 && pcc_a_kw>=-0.000001)",
+    "cmd_grid_connected==0 || (pcc_b_rows==1 && pcc_b_kw>=-0.000001)",
+    "cmd_grid_connected==0 || (pcc_c_rows==1 && pcc_c_kw>=-0.000001)",
+    "cmd_grid_connected==1 || abs(pcc_a_kw)<=0.0000001",
+    "cmd_grid_connected==1 || abs(pcc_b_kw)<=0.0000001",
+    "cmd_grid_connected==1 || abs(pcc_c_kw)<=0.0000001",
+    "sqrt(battery_a_kw^2+battery_a_kvar^2)<=battery_phase_rating_kva+0.001",
+    "sqrt(battery_b_kw^2+battery_b_kvar^2)<=battery_phase_rating_kva+0.001",
+    "sqrt(battery_c_kw^2+battery_c_kvar^2)<=battery_phase_rating_kva+0.001"
+  ],
+  "final_guards": [
+    "accepted_steps==1440",
+    "soc>=soc_terminal-0.00001"
+  ],
+  "voltage_bases": {
+    "1": 2401.7771198288433,
+    "10": 2401.7771198288433,
+    "100": 2401.7771198288433,
+    "101": 2401.7771198288433,
+    "102": 2401.7771198288433,
+    "103": 2401.7771198288433,
+    "104": 2401.7771198288433,
+    "105": 2401.7771198288433,
+    "106": 2401.7771198288433,
+    "107": 2401.7771198288433,
+    "108": 2401.7771198288433,
+    "109": 2401.7771198288433,
+    "11": 2401.7771198288433,
+    "110": 2401.7771198288433,
+    "111": 2401.7771198288433,
+    "112": 2401.7771198288433,
+    "113": 2401.7771198288433,
+    "114": 2401.7771198288433,
+    "12": 2401.7771198288433,
+    "13": 2401.7771198288433,
+    "135": 2401.7771198288433,
+    "14": 2401.7771198288433,
+    "149": 2401.7771198288433,
+    "15": 2401.7771198288433,
+    "150": 2401.7771198288433,
+    "150r": 2401.7771198288433,
+    "151": 2401.7771198288433,
+    "152": 2401.7771198288433,
+    "16": 2401.7771198288433,
+    "160": 2401.7771198288433,
+    "160r": 2401.7771198288433,
+    "17": 2401.7771198288433,
+    "18": 2401.7771198288433,
+    "19": 2401.7771198288433,
+    "197": 2401.7771198288433,
+    "2": 2401.7771198288433,
+    "20": 2401.7771198288433,
+    "21": 2401.7771198288433,
+    "22": 2401.7771198288433,
+    "23": 2401.7771198288433,
+    "24": 2401.7771198288433,
+    "25": 2401.7771198288433,
+    "250": 2401.7771198288433,
+    "25r": 2401.7771198288433,
+    "26": 2401.7771198288433,
+    "27": 2401.7771198288433,
+    "28": 2401.7771198288433,
+    "29": 2401.7771198288433,
+    "3": 2401.7771198288433,
+    "30": 2401.7771198288433,
+    "300": 2401.7771198288433,
+    "300_open": 2401.7771198288433,
+    "31": 2401.7771198288433,
+    "32": 2401.7771198288433,
+    "33": 2401.7771198288433,
+    "34": 2401.7771198288433,
+    "35": 2401.7771198288433,
+    "36": 2401.7771198288433,
+    "37": 2401.7771198288433,
+    "38": 2401.7771198288433,
+    "39": 2401.7771198288433,
+    "4": 2401.7771198288433,
+    "40": 2401.7771198288433,
+    "41": 2401.7771198288433,
+    "42": 2401.7771198288433,
+    "43": 2401.7771198288433,
+    "44": 2401.7771198288433,
+    "45": 2401.7771198288433,
+    "450": 2401.7771198288433,
+    "46": 2401.7771198288433,
+    "47": 2401.7771198288433,
+    "48": 2401.7771198288433,
+    "49": 2401.7771198288433,
+    "5": 2401.7771198288433,
+    "50": 2401.7771198288433,
+    "51": 2401.7771198288433,
+    "52": 2401.7771198288433,
+    "53": 2401.7771198288433,
+    "54": 2401.7771198288433,
+    "55": 2401.7771198288433,
+    "56": 2401.7771198288433,
+    "57": 2401.7771198288433,
+    "58": 2401.7771198288433,
+    "59": 2401.7771198288433,
+    "6": 2401.7771198288433,
+    "60": 2401.7771198288433,
+    "61": 2401.7771198288433,
+    "610": 277.1281292110204,
+    "61s": 2401.7771198288433,
+    "62": 2401.7771198288433,
+    "63": 2401.7771198288433,
+    "64": 2401.7771198288433,
+    "65": 2401.7771198288433,
+    "66": 2401.7771198288433,
+    "67": 2401.7771198288433,
+    "68": 2401.7771198288433,
+    "69": 2401.7771198288433,
+    "7": 2401.7771198288433,
+    "70": 2401.7771198288433,
+    "71": 2401.7771198288433,
+    "72": 2401.7771198288433,
+    "73": 2401.7771198288433,
+    "74": 2401.7771198288433,
+    "75": 2401.7771198288433,
+    "76": 2401.7771198288433,
+    "77": 2401.7771198288433,
+    "78": 2401.7771198288433,
+    "79": 2401.7771198288433,
+    "8": 2401.7771198288433,
+    "80": 2401.7771198288433,
+    "81": 2401.7771198288433,
+    "82": 2401.7771198288433,
+    "83": 2401.7771198288433,
+    "84": 2401.7771198288433,
+    "85": 2401.7771198288433,
+    "86": 2401.7771198288433,
+    "87": 2401.7771198288433,
+    "88": 2401.7771198288433,
+    "89": 2401.7771198288433,
+    "9": 2401.7771198288433,
+    "90": 2401.7771198288433,
+    "91": 2401.7771198288433,
+    "92": 2401.7771198288433,
+    "93": 2401.7771198288433,
+    "94": 2401.7771198288433,
+    "94_open": 2401.7771198288433,
+    "95": 2401.7771198288433,
+    "96": 2401.7771198288433,
+    "97": 2401.7771198288433,
+    "98": 2401.7771198288433,
+    "99": 2401.7771198288433,
+    "9r": 2401.7771198288433,
+    "stobus": 277.1281292110204,
+    "pvbus": 277.1281292110204
+  },
+  "para": {
+    "line_model": "exact",
+    "algorithm": "newton",
+    "tol": 1e-08,
+    "max_iter": 100,
+    "max_control_iter": 100
+  }
+}

@@ -1,0 +1,32 @@
+schema_version = 1
+case_dir = "."
+channel_listen = "0.0.0.0:25040"
+output_dir = "/tmp/psa-hil-plcc-ieee123"
+
+[timing]
+receive_window_ms = 500
+startup_timeout_ms = 30000
+send_timeout_ms = 5000
+command_capacity = 4096
+
+[snapshot]
+config_file = "scenarios/tou__normal/optimized.json"
+input_file = "scenarios/tou__normal/inputs.csv"
+study_end_ms = 86400000
+phase_timeout_ms = 30000
+initialization_timeout_ms = 150000
+max_steps = 1440
+
+[[controllers]]
+bee_id = "plcc-ieee123"
+aoe_ids = [70001, 70002]
+transport_file = "transports/iec104c-ieee123.csv"
+point_files = ["points/inputs.csv", "points/outputs.csv"]
+
+[simulation]
+kind = "snapshot"
+aoe_files = ["models/grid.csv", "models/island.csv"]
+wire_file = "wire.json"
+
+[snapshot.constants]
+policy_optimized = 1.0

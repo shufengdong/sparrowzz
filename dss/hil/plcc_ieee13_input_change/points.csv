@@ -1,0 +1,6 @@
+序号,点号,名称,别名,是否离散,是否计算点,计算公式,变换公式,逆变换公式,变化公式,判零公式,单位,上限值,下限值,一级告警,二级告警,是否实时点,是否SOE,默认值,标签,备注
+1,100001,q_actual,q_actual,FALSE,FALSE,,,,,,,,,,,TRUE,FALSE,0,,
+2,100002,q_set,q_set,FALSE,FALSE,,,,,,,,,,,TRUE,FALSE,0,,
+3,100003,v_a,v_a,FALSE,FALSE,,,,,,,,,,,TRUE,FALSE,0,,
+4,100004,v_b,v_b,FALSE,FALSE,,,,,,,,,,,TRUE,FALSE,0,,
+5,100005,v_c,v_c,FALSE,FALSE,,,,,,,,,,,TRUE,FALSE,0,,
