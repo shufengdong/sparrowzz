@@ -6,7 +6,7 @@
 
 ```bash
 QSTS_ASSETS_OUT=/data/prepared/ieee34-qsts cargo test -p psa-helics --release --locked \
-  --no-default-features --features qsts-mumps,td-tsa --test prepare_examples \
+  --no-default-features --features mumps --test prepare_examples \
   prepare_distribution_microgrid_assets -- --ignored --exact --nocapture
 ```
 

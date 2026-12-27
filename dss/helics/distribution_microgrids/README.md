@@ -11,6 +11,6 @@ tensoreval-helics cosim run --case /data/ieee34_three_microgrids --result-dir /d
 
 ```bash
 QSTS_ASSETS_OUT=/data/new-assets cargo test -p psa-helics --release --no-default-features \
-  --features qsts-mumps --test prepare_examples \
+  --features mumps --test prepare_examples \
   prepare_distribution_microgrid_assets -- --ignored --exact --nocapture
 ```

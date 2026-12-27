@@ -14,11 +14,11 @@
 
 本 crate 默认连接原生 HELICS，始终包含 TSA、DSA、主配耦合、Parquet 和 RSS 准备。构建时选择 `mumps` 或 `intel-mkl`（静态简写），也可选择对应动态后端；研究类型与角色由案例配置决定。离线库测试用 `--no-default-features` 关闭 HELICS 链接。
 
-构建应用程序及文档生成器时使用一致 features，并把 `HELICS_ROOT` 指向包含头文件与共享库的 HELICS 安装前缀；QSTS 同时需要可用的 MUMPS 依赖。以下命令从仓库根运行：
+构建应用程序及文档生成器时使用一致 features，并把 `HELICS_ROOT` 指向包含头文件与共享库的 HELICS 安装前缀；数值研究使用所选的 MUMPS 或 MKL 后端。以下以 MUMPS 为例，从仓库根构建：
 
 ```bash
-cargo build -p psa-helics --release --no-default-features \
-  --features native-helics,mumps --bin tensoreval-helics
+cargo build -p psa-helics --release --locked \
+  --features mumps --bin tensoreval-helics
 ```
 
 QSTS 运行器自动选择 broker 主端口并检查两个相邻端口，最多尝试 100 个候选。启动或连接失败时读取本次报告和角色日志，不把失败运行记成成功。

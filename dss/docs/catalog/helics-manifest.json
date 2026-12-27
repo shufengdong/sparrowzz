@@ -37,8 +37,8 @@
     },
     {
       "path": "helics-compatibility.md",
-      "byte_size": 2097,
-      "sha256": "44191fc6f39f723577a0352fa795d3558abbd3fc0539b363cc8ab914ca9a9079"
+      "byte_size": 2092,
+      "sha256": "15bacc5c1892a91ecae65e20b2a0d1980d2e352f5d0d8c395fbdab5ddced701f"
     },
     {
       "path": "catalog/helics-engine.json",
