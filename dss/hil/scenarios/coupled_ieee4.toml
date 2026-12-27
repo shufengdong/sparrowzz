@@ -1,0 +1,33 @@
+# 两条 IEEE4 馈线通过闭合联络开关 tie_ab 并入同一求解会话。
+# 成员按显式 buses/elements 归属过滤逐拍物理行；事件流保留组内完整事件。
+name = "coupled_ieee4"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.01
+
+[[feeders]]
+id = "fa"
+dss = "../models/ieee4_coupled.dss"
+coupled_session = "tie-ab"
+buses = ["a_sourcebus", "a_n2", "a_n3", "a_n4"]
+elements = ["a_line1", "a_t1", "a_line2", "a_load1", "a_hil_pv", "tie_ab"]
+
+[[feeders]]
+id = "fb"
+dss = "../models/ieee4_coupled.dss"
+coupled_session = "tie-ab"
+buses = ["b_sourcebus", "b_n2", "b_n3", "b_n4"]
+elements = ["b_line1", "b_t1", "b_line2", "b_load1", "b_hil_pv"]
+
+# 初始闭合的联络开关在 2 ms 断开、6 ms 重新闭合，验证跨馈线隔离与转供恢复。
+[[scripted_events]]
+at_s = 0.002
+kind = "TopologyOpen"
+target = "tie_ab"
+feeder = "fa"
+
+[[scripted_events]]
+at_s = 0.006
+kind = "TopologyClose"
+target = "tie_ab"
+feeder = "fa"

@@ -1,0 +1,48 @@
+# 通信证据v1；预期结果见通信矩阵说明，不属于原保护试验包v1。
+# 标准ieee123策略验证；只脚本投切故障，开关动作来自虚拟终端。
+name = "ieee123_late_delivery"
+dt_io_s = 0.0001
+dt_solve_s = 0.001
+duration_s = 0.16
+tables = ["BusVoltage", "BranchCurrent", "SwitchState", "Event"]
+
+[[feeders]]
+id = "standard"
+dss = "../models/ieee123_dynamic.dss"
+
+[[scripted_events]]
+at_s = 0.02
+kind = "FaultOn"
+target = "strategy_fault"
+bus = "60"
+phases = ["1", "2", "3"]
+fault_kind = "ThreePhaseGrounded"
+fault_impedance = [0.1, 0.0]
+
+[[terminals]]
+id = "DOWN"
+kind = "virtual_fa"
+feeder = "standard"
+owns = ["L55", "L58"]
+measurement_cycles = 0.5
+[terminals.fa]
+pickup_a = 800.0
+confirm_s = 0.02
+
+[[assertions]]
+id = "target_action"
+kind = "trip_confirmed_v1"
+target = "L58"
+within_s = 0.08
+
+[[assertions]]
+id = "parent_stays_closed"
+kind = "no_trip"
+target = "L55"
+
+[channel]
+latency_s = 0.05
+jitter_s = 0.0
+loss_p = 0.0
+timeout_s = 0.005
+draws = []

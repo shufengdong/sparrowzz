@@ -1,0 +1,10 @@
+# 三个标准IEEE4副本的无耦合并集，共用一次会话。
+# ../models/ieee4_merged.dss 保留每个副本的标准有限电源，对标拆分会话。
+name = "three_ieee4_merged"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.01
+
+[[feeders]]
+id = "merged"
+dss = "../models/ieee4_merged.dss"

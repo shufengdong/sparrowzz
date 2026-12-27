@@ -36,6 +36,22 @@ plcc --sync-peer 127.0.0.1:24040 --bee-id plcc-pv-675
 脚本后处理消费原生结果表。未委派模型继续本地执行，写入所有权仍统一校验。
 没有 AOE 生命周期的研究可正常本地运行，不能通过配置凭空插入另一套控制逻辑。
 
+## 标准动态场景与保护测试
+
+标准动态场景、保护策略、通信异常及其模型分别放在 `hil/scenarios`、`hil/protection`、
+`hil/communication`、`hil/models`，运行说明、预期行为和结果解读随案例保存。
+在 `sparrowzz/dss/hil` 目录执行：
+
+```bash
+tensoreval-hil --scenario scenarios/coupled_ieee4.toml --out /tmp/hil-coupled
+tensoreval-hil --scenario protection/ieee37_fa_isolate.toml --report strategy-trace --out /tmp/hil-protection
+```
+
+这些场景只需要 `tensoreval-hil`。复制时保留模型与配置目录并列关系，配置中的 `../models/`
+相对 TOML 所在目录解析。无需运行生成器或读取原始标准系统目录。
+场景选择、扫描参数与预期退出码见[案例索引](../hil/README.md)，开发者 Cargo 回归和生成器维护见
+[模块测试说明](../../../psa-hil/tests/README.md)。
+
 ## 二进制能力与开发构建
 
 用户准备好相应二进制后即可运行，不需要本地构建。IEC104 案例还要求 PLCC 包含内置 MQTT，见 [案例总览](../hil/README.md)。

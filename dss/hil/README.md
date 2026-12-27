@@ -2,13 +2,32 @@
 
 本目录集中保存 `tensoreval-hil` 的运行案例。准备好对应功能的 `tensoreval-hil` 和必要的
 `plcc` 二进制后即可运行；不需要 Rust example、Python 生成器或旧 `psa-hil/examples` 目录。
-建议把两个程序加入 `PATH`。以下命令均在各案例目录执行，输入路径按原配置合同解析。
+建议把两个程序加入 `PATH`。IEC104 和 RSS 命令在各案例目录执行；标准动态场景的命令在本目录执行。输入路径按对应配置合同解析。
 
 | 案例目录 | 执行方式 | 默认时域 |
 |---|---|---|
+| [scenarios](scenarios/README.md) | 11 个动态场景，含单馈线、独立多馈线、强耦合与扫描 | 配置内声明 |
+| [protection](protection/README.md) | IEEE13/34/37/123 各六类保护策略，共 24 项 | 160 步，每步 1 ms |
+| [communication](communication/README.md) | 四系统各六类通信异常，共 24 项，含预期失败 | 160 步，每步 1 ms |
 | [plcc_ieee13_input_change](plcc_ieee13_input_change/README.md) | 原生部署/reset + IEC104 时序闭环 | 120 步，每步 10 秒，设备延时 20 秒 |
 | [plcc_ieee123](plcc_ieee123/README.md) | 双 AOE、IEC104 阶段回执与声明式物理快照 | 1440 个一分钟步，保留原 12 场景输入 |
 | [rss_controller](rss_controller/README.md) | 完整 RSS，可本地 AOE 或外部同步 PLCC | IEEE13 120 步；IEEE123 1440 步 |
+
+## 标准动态场景
+
+在本目录执行，只需要 `tensoreval-hil`：
+
+```bash
+tensoreval-hil --scenario scenarios/coupled_ieee4.toml --out /tmp/hil-coupled
+tensoreval-hil --scenario protection/ieee37_fa_isolate.toml --report strategy-trace --out /tmp/hil-protection
+tensoreval-hil --scenario communication/ieee13_latency.toml --report strategy-trace --audit --out /tmp/hil-communication
+```
+
+模型放在 [models](models/README.md)，由 TOML 通过 `../models/` 引用。复制标准案例时保留
+`models` 与所需的 `scenarios`、`protection`、`communication` 子目录并列关系，即可在仓库外运行，
+无须 Cargo、Python、原始标准系统目录或来源清单。各 README 说明扫描参数、预期退出码及结果文件。
+[标准来源与覆盖层](docs/standard-cases.md)随资源维护；生成与开发回归见
+[模块测试说明](../../../psa-hil/tests/README.md)。
 
 ## IEC104 案例
 
@@ -53,6 +72,7 @@ RSS 目录包含运行所需的冻结资源，复制该目录后不需要再取�
 
 | 用途 | `tensoreval-hil` 需要的功能 | `plcc` 需要的功能 |
 |---|---|---|
+| 标准动态、保护与通信场景 | 基础场景入口 | 不需要 |
 | IEC104 文件案例 | `plcc-iec104`；IEEE123 额外需要原生稀疏后端 | `with_mqttd`；IEEE123 优化额外需要 HiGHS |
 | 完整 RSS 本地执行 | `tensoreval-input`；IEEE123 需要原生稀疏与本地 HiGHS | 不需要 |
 | 完整 RSS 外部同步 | `tensoreval-input,plcc-sync`；IEEE123 需要原生稀疏后端 | 同步模式；IEEE123 优化额外需要 HiGHS |
@@ -70,6 +90,10 @@ PLCC 在案例目录下创建其配置指定的独立运行目录，不应覆盖
 完整输入、协议和开发构建说明见 [HIL 使用说明](../docs/hil.md)。
 
 ## 迁移验证
+
+2026-12-27 将 11 个标准动态场景复制到仓库外，仅保留 TOML/DSS，通过正式 CLI 与迁移前配置
+逐项对照。全部退出码一致：9 项退出 0，`ieee37_sweep` 与 `three_ieee37_virtual` 扫描退出 2，
+保留原有未通过断言。59 份配置除模型相对路径外语义一致，16 个 DSS 与来源清单字节保持不变。
 
 2026-12-25 将各案例复制到仓库外目录，使用 KLU 后端的 `tensoreval-hil` 与启用 HiGHS、
 内置 MQTT 的 `plcc` 进行真实进程验证，运行时未调用 Cargo、Python 或原策略目录。

@@ -1,0 +1,32 @@
+{
+  "sources_sha256": {
+    "psa/tests/bmopf/opendss_inputs/ieee37/psa_static_final_state.dss": "9fefe216647cc27b64a4fa6acf6ccdbb2ec019817bbc955709237dcfe5e82e8d",
+    "psa/tests/bmopf/opendss_inputs/ieee37/psa_IEEELineCodes.DSS": "8e9553bad77f4c980aa760a0b69fe1e02fac7526ee2ff3179e72f2f7ab9e0614",
+    "psa/tests/bmopf/opendss_inputs/ieee4/4Bus-DY-Bal.DSS": "437fa40a1257571ee29328d876d412afcb7d2aa61992c92e44331cfc45db4820",
+    "psa/tests/bmopf/opendss_inputs/ieee13/psa_static_final_state.dss": "060789cd1ffb0c67c6585f645f06b502b4a5825ef9481dc520552a2b0de70838",
+    "psa/tests/bmopf/opendss_inputs/ieee13/IEEELineCodes.DSS": "8e9553bad77f4c980aa760a0b69fe1e02fac7526ee2ff3179e72f2f7ab9e0614",
+    "psa/tests/bmopf/opendss_inputs/ieee34/ieee34Mod1.dss": "377739392ed91c06b313300f2e53ea2b91e719e86340eedddf7a559958d01e8b",
+    "psa/tests/bmopf/opendss_inputs/ieee34/IEEELineCodes.DSS": "8e9553bad77f4c980aa760a0b69fe1e02fac7526ee2ff3179e72f2f7ab9e0614",
+    "psa/tests/bmopf/opendss_inputs/ieee123/IEEE123Master.dss": "1d462df30e27c9ab409db0068352bf4c36b130c4006792599507db0740551f55",
+    "psa/tests/bmopf/opendss_inputs/ieee123/IEEELineCodes.DSS": "8e9553bad77f4c980aa760a0b69fe1e02fac7526ee2ff3179e72f2f7ab9e0614",
+    "psa/tests/bmopf/opendss_inputs/ieee123/IEEE123Regulators.DSS": "b0df470d8017119666cb5f8d5578485114f1e42f04afb7e277705dd403be0743",
+    "psa/tests/bmopf/opendss_inputs/ieee123/IEEE123Loads.DSS": "e0558fa571453f127150c1846513408375655585fd2ce38c4781c7d6c4dca9a9"
+  },
+  "projections_sha256": {
+    "ieee13_dynamic.dss": "4d4e85eadda934bdd0f5fc596d74806174ca30562d5e9bdbc4b8a6510fee3b55",
+    "ieee34_dynamic.dss": "c2a8a6277e3ad6e023ab0abd7735158ab5011aeeeb4d075246e09789d6310fe2",
+    "ieee37_dynamic.dss": "e30a2b75ac7ef5dada0cc9e168888c03c6453f1d2a23cb9bf82a9b4db5b806ee",
+    "ieee123_dynamic.dss": "60bfbc2789170858f60ecd256aea650847d135aa61b156f8a90a676e3137357c",
+    "ieee37_profiles.dss": "0a7d914311c4065d25f1a2ded4840f59206f336089f032ca1e979cec96a70687",
+    "ieee37_protection.dss": "f507c306713892c424df9317f72d2090afc54b4577d46827adbbed683df5c297",
+    "ieee4_controls.dss": "2104410136daee025b2547dbc9fbca71be2344dc5f4c3dc961096affb4a9a502",
+    "ieee4_dynamic.dss": "cf19bfa9dbf4f6583fe7a7877acd5eddf7902c412c928201c952c495cd56ce28",
+    "ieee37_a.dss": "191fd8ad56e024c53a29362b9715cb22e7023beb24b7c61df1a29c0ee96d50a3",
+    "ieee37_b.dss": "02d7ff33567954c8ce41ca4ec1b43a19c4e0773bc9102223d98d1177092b19c7",
+    "ieee37_c.dss": "19b14af9b31d13bdabdbeb16a275529ac45dec293fe8914a243d2e4a6e1e2e06",
+    "ieee4_a.dss": "754f68b22f6c5af6304d0aa33eb6d5ca3d31f198b079169e061aadec9d2578d1",
+    "ieee4_b.dss": "a364a7cab1b278167bf5fe015feb551ade537680cc98b2f6bb7261641dac202d",
+    "ieee4_c.dss": "ae8d4b36e1e3f9cc9a216190a2ee74d878da0389213b4c80c1ebc16afe83b91e",
+    "ieee4_merged.dss": "975697b8eb9fa3c6e3b72e2e0acd5b07f9c641e9e1fda33f43077911105caaf9"
+  }
+}

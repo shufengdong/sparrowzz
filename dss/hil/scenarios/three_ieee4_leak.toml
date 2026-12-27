@@ -1,0 +1,47 @@
+# P0-4 门禁（跨馈线隔离）：两条注入通道各只影响一条馈线。
+#
+# 1. DI：只有 fa 的位 0 映射到 a_line2 跳闸。协调线程把同一张位图写给三条线程，
+#    fb/fc 没有该位的映射，必须"看不见"这次跳闸（events.csv 不能出现 external）。
+# 2. 脚本故障：只归 fc 的 c_n4 三相接地，fa/fb 的逐拍结果里不能出现该故障事件。
+name = "hil_three_feeder_leak"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.01
+
+[[feeders]]
+id = "fa"
+dss = "../models/ieee4_a.dss"
+
+[[feeders]]
+id = "fb"
+dss = "../models/ieee4_b.dss"
+
+[[feeders]]
+id = "fc"
+dss = "../models/ieee4_c.dss"
+
+[[terminal_map]]
+bit = 0
+element = "a_line2"
+action = "open"
+feeder = "fa"
+
+[[loopback_script]]
+at_s = 0.004
+bits = 1
+
+[[scripted_events]]
+at_s = 0.006
+kind = "FaultOn"
+target = "fault_fc"
+bus = "c_n4"
+phases = ["1", "2", "3"]
+fault_kind = "ThreePhaseGrounded"
+fault_impedance = [1.0, 0.0]
+feeder = "fc"
+
+[[scripted_events]]
+at_s = 0.008
+kind = "FaultOff"
+target = "fault_fc"
+feeder = "fc"

@@ -1,0 +1,41 @@
+# 强耦合双馈线批量用例：联络开关闭合时分别在不同半网注入故障。
+name = "coupled_ieee4_sweep"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.006
+
+[[feeders]]
+id = "fa"
+dss = "../models/ieee4_coupled.dss"
+coupled_session = "tie-ab"
+buses = ["a_sourcebus", "a_n2", "a_n3", "a_n4"]
+elements = ["a_line1", "a_t1", "a_line2", "a_load1", "a_hil_pv", "tie_ab"]
+
+[[feeders]]
+id = "fb"
+dss = "../models/ieee4_coupled.dss"
+coupled_session = "tie-ab"
+buses = ["b_sourcebus", "b_n2", "b_n3", "b_n4"]
+elements = ["b_line1", "b_t1", "b_line2", "b_load1", "b_hil_pv"]
+
+[[cases]]
+id = "fa_fault"
+[cases.fault]
+bus = "a_n4"
+at_s = 0.002
+clear_s = 0.004
+r_ohm = 0.1
+phases = ["1", "2", "3"]
+fault_kind = "ThreePhaseGrounded"
+feeder = "fa"
+
+[[cases]]
+id = "fb_fault"
+[cases.fault]
+bus = "b_n4"
+at_s = 0.002
+clear_s = 0.004
+r_ohm = 0.1
+phases = ["1", "2", "3"]
+fault_kind = "ThreePhaseGrounded"
+feeder = "fb"

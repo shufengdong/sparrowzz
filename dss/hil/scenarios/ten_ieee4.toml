@@ -1,0 +1,73 @@
+# 10个独立标准IEEE4会话，共40个母线；三种命名空间副本按需复用。
+# 每条馈线独立运行，包含f01的a_n4故障和f03的c_line2外部开断。
+# 此场景验证隔离与并行确定性，不承担原2000母线合成规模要求。
+name = "ten_ieee4"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.02
+
+[[feeders]]
+id = "f01"
+dss = "../models/ieee4_a.dss"
+
+[[feeders]]
+id = "f02"
+dss = "../models/ieee4_b.dss"
+
+[[feeders]]
+id = "f03"
+dss = "../models/ieee4_c.dss"
+
+[[feeders]]
+id = "f04"
+dss = "../models/ieee4_a.dss"
+
+[[feeders]]
+id = "f05"
+dss = "../models/ieee4_b.dss"
+
+[[feeders]]
+id = "f06"
+dss = "../models/ieee4_c.dss"
+
+[[feeders]]
+id = "f07"
+dss = "../models/ieee4_a.dss"
+
+[[feeders]]
+id = "f08"
+dss = "../models/ieee4_b.dss"
+
+[[feeders]]
+id = "f09"
+dss = "../models/ieee4_c.dss"
+
+[[feeders]]
+id = "f10"
+dss = "../models/ieee4_a.dss"
+
+[[terminal_map]]
+bit = 0
+element = "c_line2"
+action = "open"
+feeder = "f03"
+
+[[loopback_script]]
+at_s = 0.012
+bits = 1
+
+[[scripted_events]]
+at_s = 0.005
+kind = "FaultOn"
+target = "fault_f01"
+bus = "a_n4"
+phases = ["1", "2", "3"]
+fault_kind = "ThreePhaseGrounded"
+fault_impedance = [1.0, 0.0]
+feeder = "f01"
+
+[[scripted_events]]
+at_s = 0.008
+kind = "FaultOff"
+target = "fault_f01"
+feeder = "f01"

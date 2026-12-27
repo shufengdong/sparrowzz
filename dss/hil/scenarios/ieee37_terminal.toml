@@ -1,0 +1,68 @@
+# 标准IEEE37终端示例：FTU-006监视L6，隔离730故障，L1保持闭合。
+# 测量窗、定时限和通信延迟按配置执行，实际动作时间由逐拍结果核验。
+name = "ieee37_terminal"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.12
+
+# 主馈线采用4.8kV参考；230/0.48kV跨压等级不适用统一失电电能估算，不设置bus_load_kw。
+nominal_kv_ll = 4.8
+branch_ampacity_a = 400.0
+
+[[feeders]]
+id = "std37"
+dss = "../models/ieee37_dynamic.dss"
+
+[[scripted_events]]
+at_s = 0.02
+kind = "FaultOn"
+target = "f_b006"
+bus = "730"
+phases = ["1", "2", "3"]
+fault_kind = "ThreePhaseGrounded"
+fault_impedance = [0.1, 0.0]
+note = "730 三相接地故障"
+
+[[scripted_events]]
+at_s = 0.10
+kind = "FaultOff"
+target = "f_b006"
+note = "清除故障"
+
+# 虚拟过流终端：owns 是排他控制权，场景校验要求定值齐全。
+[[terminals]]
+id = "FTU-006"
+kind = "virtual_overcurrent"
+feeder = "std37"
+owns = ["L6"]
+measurement_cycles = 0.5
+
+[terminals.overcurrent]
+pickup_a = 400.0
+time_dial = 1.0
+
+[[terminals.overcurrent.stages]]
+multiple = 6.0
+delay_s = 0.02
+
+[[terminals.overcurrent.stages]]
+multiple = 3.0
+delay_s = 0.05
+
+# 命令通道：抖动/丢包为 0 时只需 latency，不许"默认随机"。
+[channel]
+latency_s = 0.002
+jitter_s = 0.0
+loss_p = 0.0
+timeout_s = 0.1
+
+[[assertions]]
+id = "terminal_trips_target"
+kind = "trip_within"
+target = "L6"
+within_s = 0.08
+
+[[assertions]]
+id = "upstream_never_trips"
+kind = "no_trip"
+target = "L1"

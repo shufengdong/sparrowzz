@@ -1,0 +1,63 @@
+# 通信证据v1；预期结果见通信矩阵说明，不属于原保护试验包v1。
+# 标准ieee13策略验证；只脚本投切故障，开关动作来自虚拟终端。
+name = "ieee13_drop_close"
+dt_io_s = 0.0001
+dt_solve_s = 0.001
+duration_s = 0.16
+tables = ["BusVoltage", "BranchCurrent", "SwitchState", "Event"]
+
+[[feeders]]
+id = "standard"
+dss = "../models/ieee13_dynamic.dss"
+
+[[scripted_events]]
+at_s = 0.02
+kind = "FaultOn"
+target = "strategy_fault"
+bus = "671"
+phases = ["1", "2", "3"]
+fault_kind = "ThreePhaseGrounded"
+fault_impedance = [0.1, 0.0]
+
+[[scripted_events]]
+at_s = 0.06
+kind = "FaultOff"
+target = "strategy_fault"
+
+[[terminals]]
+id = "DOWN"
+kind = "virtual_recloser"
+feeder = "standard"
+owns = ["670671"]
+measurement_cycles = 0.5
+reclose_delay_s = 0.04
+[terminals.overcurrent]
+pickup_a = 1000.0
+time_dial = 1.0
+[[terminals.overcurrent.stages]]
+multiple = 1.5
+delay_s = 0.01
+
+[[assertions]]
+id = "target_action"
+kind = "trip_confirmed_v1"
+target = "670671"
+within_s = 0.08
+
+[[assertions]]
+id = "parent_stays_closed"
+kind = "no_trip"
+target = "632670"
+
+[[assertions]]
+id = "target_restored"
+kind = "restore_confirmed_v1"
+target = "670671"
+within_s = 0.08
+
+[channel]
+latency_s = 0.003
+jitter_s = 0.0
+loss_p = 0.5
+timeout_s = 0.01
+draws = [0.9, 0.5, 0.1, 0.5]

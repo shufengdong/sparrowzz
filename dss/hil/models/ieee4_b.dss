@@ -1,0 +1,22 @@
+! 标准 IEEE4 的独立命名空间 b，只改标识符。
+Clear
+Set DefaultBaseFrequency=60
+new circuit.b_4busDYBal   basekV=12.47 phases=3 bus1=b_sourcebus
+~ mvasc3=200000 200000
+set earthmodel=carson
+new wiredata.b_conductor Runits=mi Rac=0.306 GMRunits=ft GMRac=0.0244  Radunits=in Diam=0.721 normamps=530
+new wiredata.b_neutral   Runits=mi Rac=0.592 GMRunits=ft GMRac=0.00814 Radunits=in Diam=0.563 normamps=340
+new linegeometry.b_4wire nconds=4 nphases=3 reduce=yes
+~ cond=1 wire=b_conductor units=ft x=-4   h=28
+~ cond=2 wire=b_conductor units=ft x=-1.5 h=28
+~ cond=3 wire=b_conductor units=ft x=3    h=28
+~ cond=4 wire=b_neutral   units=ft x=0    h=24
+new line.b_line1 geometry=b_4wire length=2000 units=ft bus1=b_sourcebus bus2=b_n2
+new transformer.b_t1 xhl=6
+~ wdg=1 bus=b_n2 conn=delta kV=12.47 kVA=6000 %r=0.5
+~ wdg=2 bus=b_n3 conn=wye   kV=4.16  kVA=6000 %r=0.5
+new line.b_line2 bus1=b_n3 bus2=b_n4 geometry=b_4wire length=2500 units=ft
+new load.b_load1 phases=3 bus1=b_n4 conn=wye kV=4.16 kW=5400 pf=0.9  model=1
+~ vminpu=0.75
+New PVSystem.b_hil_pv phases=3 bus1=b_sourcebus.1.2.3 conn=delta kv=12.47 kva=1.25 pmpp=1 irradiance=1 kvar=0 model=1
+~ kvarMax=0.75 kvarMaxAbs=0.75 %cutin=0 %cutout=0 %r=50 %x=50 kvdc=12.47 kp=.006 pitol=1 safevoltage=0 controlmode=GFL

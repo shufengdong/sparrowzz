@@ -1,0 +1,41 @@
+# P1-5 端到端场景：开关位置 + 电容器投切 + PV/储能功率设定值。
+#
+# 前 0.3 s 让 PV/储能 PI 收敛到初始工作点；随后依次投切电容器、限制 PV 出力、
+# 覆盖储能出力，最后断开联络线验证 `switches.csv` 的位置与失电标记。
+name = "ieee4_controls"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.6
+
+tables = ["BusVoltage", "BranchCurrent", "Event", "PvSystemState", "StorageState", "ProtectionState", "SwitchState"]
+
+[[feeders]]
+id = "f1"
+dss = "../models/ieee4_controls.dss"
+
+[[scripted_events]]
+at_s = 0.300
+kind = "CapacitorStep"
+target = "hil_bank"
+value = 2.0
+note = "电容器投满两档"
+
+[[scripted_events]]
+at_s = 0.310
+kind = "PvSetpoint"
+target = "hil_pv"
+value = 50000.0
+note = "PV 限出力到 50 kW"
+
+[[scripted_events]]
+at_s = 0.320
+kind = "StorageSetpoint"
+target = "hil_storage"
+value = 30000.0
+note = "储能放电降到 30 kW"
+
+[[scripted_events]]
+at_s = 0.500
+kind = "TopologyOpen"
+target = "line2"
+note = "断开联络线，验证开关位置与下游失电"

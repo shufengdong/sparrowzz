@@ -1,0 +1,55 @@
+# 标准ieee34策略验证；只脚本投切故障，开关动作来自虚拟终端。
+name = "ieee34_reclose_temporary"
+dt_io_s = 0.0001
+dt_solve_s = 0.001
+duration_s = 0.16
+tables = ["BusVoltage", "BranchCurrent", "SwitchState", "Event"]
+
+[[feeders]]
+id = "standard"
+dss = "../models/ieee34_dynamic.dss"
+
+[[scripted_events]]
+at_s = 0.02
+kind = "FaultOn"
+target = "strategy_fault"
+bus = "848"
+phases = ["1", "2", "3"]
+fault_kind = "ThreePhaseGrounded"
+fault_impedance = [0.1, 0.0]
+
+[[scripted_events]]
+at_s = 0.06
+kind = "FaultOff"
+target = "strategy_fault"
+
+[[terminals]]
+id = "DOWN"
+kind = "virtual_recloser"
+feeder = "standard"
+owns = ["L23"]
+measurement_cycles = 0.5
+reclose_delay_s = 0.04
+[terminals.overcurrent]
+pickup_a = 50.0
+time_dial = 1.0
+[[terminals.overcurrent.stages]]
+multiple = 1.5
+delay_s = 0.01
+
+[[assertions]]
+id = "target_action"
+kind = "trip_within"
+target = "L23"
+within_s = 0.08
+
+[[assertions]]
+id = "parent_stays_closed"
+kind = "no_trip"
+target = "L22"
+
+[[assertions]]
+id = "target_restored"
+kind = "restore_within"
+target = "L23"
+within_s = 0.08

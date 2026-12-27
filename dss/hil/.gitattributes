@@ -1,0 +1,6 @@
+# 输入摘要逐字节校验，保留标准案例与模型的原始换行。
+models/*.dss -text
+models/standard_case_sources.json -text
+scenarios/*.toml -text
+protection/*.toml -text
+communication/*.toml -text

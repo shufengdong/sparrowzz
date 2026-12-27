@@ -1,0 +1,29 @@
+# 标准IEEE37动态演示：保持基础网络参数，追加701母线的相间PV与储能。
+# 在727投入并清除三相接地故障；故障电流由该标准网络求解，不沿用旧合成网估值。
+name = "ieee37_fault"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 1.0
+
+tables = ["BusVoltage", "BranchCurrent", "Event", "PvSystemState", "StorageState", "ProtectionState", "SwitchState"]
+
+[[feeders]]
+id = "f1"
+dss = "../models/ieee37_dynamic.dss"
+
+[[scripted_events]]
+at_s = 0.3
+kind = "FaultOn"
+target = "f05"
+bus = "727"
+phases = ["1", "2", "3"]
+fault_kind = "ThreePhaseGrounded"
+# 故障阻抗固定为0.1Ω，不改变求解容差。
+fault_impedance = [0.1, 0.0]
+note = "727 三相接地故障"
+
+[[scripted_events]]
+at_s = 0.6
+kind = "FaultOff"
+target = "f05"
+note = "清除故障"

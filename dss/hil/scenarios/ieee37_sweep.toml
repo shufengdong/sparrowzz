@@ -1,0 +1,73 @@
+# 标准IEEE37批量扫描：共用预处理，按713/727/720故障位置逐用例验证。
+# 共同的L8开断/重合事件保留，不再切换到合成或200节点夹具。
+name = "ieee37_sweep"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.08
+
+[[feeders]]
+id = "f1"
+dss = "../models/ieee37_dynamic.dss"
+
+# 基础场景的拓扑事件：0.05 s 切出末端 L8，0.07 s 复归；三个用例都保留。
+# 用例只替换故障，其余事件逐用例相同——对比表里的差异因此只来自故障位置。
+[[scripted_events]]
+at_s = 0.05
+kind = "TopologyOpen"
+target = "L8"
+note = "切出末端支路（所有用例共用）"
+
+[[scripted_events]]
+at_s = 0.07
+kind = "TopologyClose"
+target = "L8"
+note = "末端支路复归（所有用例共用）"
+
+[[cases]]
+id = "c_b003"
+
+[cases.fault]
+bus = "713"
+at_s = 0.02
+clear_s = 0.06
+r_ohm = 0.1
+
+[[cases]]
+id = "c_b005"
+
+[cases.fault]
+bus = "727"
+at_s = 0.02
+clear_s = 0.06
+r_ohm = 0.1
+
+[[cases]]
+id = "c_b008"
+
+[cases.fault]
+bus = "720"
+at_s = 0.02
+clear_s = 0.06
+r_ohm = 0.1
+
+# 断言（三条都与故障位置无关地声明一次，每个用例各判一遍）：
+# - 上游 L1 全程不开口（策略不得越到源头）；
+# - 末端 L8 在故障清除后 0.05 s 内复归（这里由脚本拓扑事件复归，观测 0.01 s）；
+# - 母线 713 电压不得低于 0.9 pu；0.1 Ω 故障把全馈线拉低，三个用例都会红，
+#   用来验证对比表能同时渲染通过与失败。
+[[assertions]]
+id = "upstream_never_opens"
+kind = "no_trip"
+target = "L1"
+
+[[assertions]]
+id = "tail_restored"
+kind = "restore_within"
+target = "L8"
+within_s = 0.05
+
+[[assertions]]
+id = "b003_voltage_floor"
+kind = "voltage_within"
+target = "713"
+min_pu = 0.9

@@ -1,0 +1,30 @@
+# 标准ieee13策略验证；只脚本投切故障，开关动作来自虚拟终端。
+name = "ieee13_healthy"
+dt_io_s = 0.0001
+dt_solve_s = 0.001
+duration_s = 0.16
+tables = ["BusVoltage", "BranchCurrent", "SwitchState", "Event"]
+
+[[feeders]]
+id = "standard"
+dss = "../models/ieee13_dynamic.dss"
+
+[[terminals]]
+id = "DOWN"
+kind = "virtual_fa"
+feeder = "standard"
+owns = ["632670", "670671"]
+measurement_cycles = 0.5
+[terminals.fa]
+pickup_a = 1000.0
+confirm_s = 0.02
+
+[[assertions]]
+id = "target_action"
+kind = "no_trip"
+target = "670671"
+
+[[assertions]]
+id = "parent_stays_closed"
+kind = "no_trip"
+target = "632670"

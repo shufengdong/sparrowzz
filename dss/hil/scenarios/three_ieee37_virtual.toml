@@ -1,0 +1,317 @@
+# 三个独立标准IEEE37副本，每个副本保留原参数与分支拓扑。
+# REC控制L1、OC控制L6；703故障由上游REC处理，730故障由较快OC隔离。
+# 各副本的对象及母线引用带a_/b_/c_前缀，跨馈线定值、事件和动作必须隔离。
+# pickup=250A，段倍数与时限保持原行为，正常/故障电流包络另有真实求解门禁。
+name = "three_feeder_virtual"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.12
+
+[[feeders]]
+id = "fa"
+dss = "../models/ieee37_a.dss"
+
+[[feeders]]
+id = "fb"
+dss = "../models/ieee37_b.dss"
+
+[[feeders]]
+id = "fc"
+dss = "../models/ieee37_c.dss"
+
+# 工况曲线两段：前段平稳，末段负荷降到 0.95 倍（线性插值）。
+[[profiles]]
+from_s = 0.0
+to_s = 0.06
+load_scale_start = 1.0
+load_scale_end = 1.0
+
+[[profiles]]
+from_s = 0.06
+to_s = 0.12
+load_scale_start = 1.0
+load_scale_end = 0.95
+
+[channel]
+latency_s = 0.002
+jitter_s = 0.0
+loss_p = 0.0
+timeout_s = 0.1
+
+# ---- 馈线 fa ----
+[[terminals]]
+id = "REC-fa"
+kind = "virtual_recloser"
+feeder = "fa"
+owns = ["a_L1"]
+measurement_cycles = 1.0
+reclose_delay_s = 0.03
+
+[terminals.overcurrent]
+pickup_a = 250.0
+time_dial = 2.0
+
+[[terminals.overcurrent.stages]]
+multiple = 6.0
+delay_s = 0.02
+
+[[terminals.overcurrent.stages]]
+multiple = 3.0
+delay_s = 0.10
+
+[[terminals.overcurrent.stages]]
+multiple = 1.5
+delay_s = 0.30
+
+[[terminals]]
+id = "OC-fa"
+kind = "virtual_overcurrent"
+feeder = "fa"
+owns = ["a_L6"]
+measurement_cycles = 1.0
+
+[terminals.overcurrent]
+pickup_a = 250.0
+time_dial = 1.0
+
+[[terminals.overcurrent.stages]]
+multiple = 6.0
+delay_s = 0.02
+
+[[terminals.overcurrent.stages]]
+multiple = 3.0
+delay_s = 0.10
+
+[[terminals.overcurrent.stages]]
+multiple = 1.5
+delay_s = 0.30
+
+# ---- 馈线 fb ----
+[[terminals]]
+id = "REC-fb"
+kind = "virtual_recloser"
+feeder = "fb"
+owns = ["b_L1"]
+measurement_cycles = 1.0
+reclose_delay_s = 0.03
+
+[terminals.overcurrent]
+pickup_a = 250.0
+time_dial = 2.0
+
+[[terminals.overcurrent.stages]]
+multiple = 6.0
+delay_s = 0.02
+
+[[terminals.overcurrent.stages]]
+multiple = 3.0
+delay_s = 0.10
+
+[[terminals.overcurrent.stages]]
+multiple = 1.5
+delay_s = 0.30
+
+[[terminals]]
+id = "OC-fb"
+kind = "virtual_overcurrent"
+feeder = "fb"
+owns = ["b_L6"]
+measurement_cycles = 1.0
+
+[terminals.overcurrent]
+pickup_a = 250.0
+time_dial = 1.0
+
+[[terminals.overcurrent.stages]]
+multiple = 6.0
+delay_s = 0.02
+
+[[terminals.overcurrent.stages]]
+multiple = 3.0
+delay_s = 0.10
+
+[[terminals.overcurrent.stages]]
+multiple = 1.5
+delay_s = 0.30
+
+# ---- 馈线 fc ----
+[[terminals]]
+id = "REC-fc"
+kind = "virtual_recloser"
+feeder = "fc"
+owns = ["c_L1"]
+measurement_cycles = 1.0
+reclose_delay_s = 0.03
+
+[terminals.overcurrent]
+pickup_a = 250.0
+time_dial = 2.0
+
+[[terminals.overcurrent.stages]]
+multiple = 6.0
+delay_s = 0.02
+
+[[terminals.overcurrent.stages]]
+multiple = 3.0
+delay_s = 0.10
+
+[[terminals.overcurrent.stages]]
+multiple = 1.5
+delay_s = 0.30
+
+[[terminals]]
+id = "OC-fc"
+kind = "virtual_overcurrent"
+feeder = "fc"
+owns = ["c_L6"]
+measurement_cycles = 1.0
+
+[terminals.overcurrent]
+pickup_a = 250.0
+time_dial = 1.0
+
+[[terminals.overcurrent.stages]]
+multiple = 6.0
+delay_s = 0.02
+
+[[terminals.overcurrent.stages]]
+multiple = 3.0
+delay_s = 0.10
+
+[[terminals.overcurrent.stages]]
+multiple = 1.5
+delay_s = 0.30
+
+# ---- 5 个用例：在三条馈线之间轮换故障位置 ----
+[[cases]]
+id = "fa_reclose"
+[cases.fault]
+bus = "a_703"
+at_s = 0.002
+clear_s = 0.06
+r_ohm = 0.1
+feeder = "fa"
+
+[[cases]]
+id = "fb_isolate"
+[cases.fault]
+bus = "b_730"
+at_s = 0.002
+clear_s = 0.06
+r_ohm = 0.1
+feeder = "fb"
+
+[[cases]]
+id = "fc_reclose"
+[cases.fault]
+bus = "c_703"
+at_s = 0.002
+clear_s = 0.06
+r_ohm = 0.1
+feeder = "fc"
+
+[[cases]]
+id = "fa_isolate"
+[cases.fault]
+bus = "a_730"
+at_s = 0.002
+clear_s = 0.06
+r_ohm = 0.1
+feeder = "fa"
+
+[[cases]]
+id = "fb_reclose"
+[cases.fault]
+bus = "b_703"
+at_s = 0.002
+clear_s = 0.06
+r_ohm = 0.1
+feeder = "fb"
+
+# ---- 断言：每条馈线一组，覆盖三种判定 ----
+[[assertions]]
+id = "fa_rec_trip"
+kind = "trip_within"
+target = "a_L1"
+within_s = 0.08
+feeder = "fa"
+
+[[assertions]]
+id = "fa_rec_restore"
+kind = "restore_within"
+target = "a_L1"
+within_s = 0.05
+feeder = "fa"
+
+[[assertions]]
+id = "fa_oc_trip"
+kind = "trip_within"
+target = "a_L6"
+within_s = 0.08
+feeder = "fa"
+
+[[assertions]]
+id = "fa_oc_isolate"
+kind = "isolate_only"
+target = "a_L6"
+within_s = 0.08
+must_not = ["a_L1"]
+feeder = "fa"
+
+[[assertions]]
+id = "fb_rec_trip"
+kind = "trip_within"
+target = "b_L1"
+within_s = 0.08
+feeder = "fb"
+
+[[assertions]]
+id = "fb_rec_restore"
+kind = "restore_within"
+target = "b_L1"
+within_s = 0.05
+feeder = "fb"
+
+[[assertions]]
+id = "fb_oc_trip"
+kind = "trip_within"
+target = "b_L6"
+within_s = 0.08
+feeder = "fb"
+
+[[assertions]]
+id = "fb_oc_isolate"
+kind = "isolate_only"
+target = "b_L6"
+within_s = 0.08
+must_not = ["b_L1"]
+feeder = "fb"
+
+[[assertions]]
+id = "fc_rec_trip"
+kind = "trip_within"
+target = "c_L1"
+within_s = 0.08
+feeder = "fc"
+
+[[assertions]]
+id = "fc_rec_restore"
+kind = "restore_within"
+target = "c_L1"
+within_s = 0.05
+feeder = "fc"
+
+[[assertions]]
+id = "fc_oc_trip"
+kind = "trip_within"
+target = "c_L6"
+within_s = 0.08
+feeder = "fc"
+
+[[assertions]]
+id = "fc_oc_isolate"
+kind = "isolate_only"
+target = "c_L6"
+within_s = 0.08
+must_not = ["c_L1"]
+feeder = "fc"

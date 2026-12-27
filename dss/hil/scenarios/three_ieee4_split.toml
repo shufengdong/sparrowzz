@@ -1,0 +1,18 @@
+# 三个标准IEEE4独立副本，各自保留有限电源；只对标识符加a_/b_/c_前缀。
+# 与ieee4_merged.dss表示的无耦合并集逐拍比对全部电压和支路电流。
+name = "three_ieee4_split"
+dt_io_s = 100e-6
+dt_solve_s = 1e-3
+duration_s = 0.01
+
+[[feeders]]
+id = "fa"
+dss = "../models/ieee4_a.dss"
+
+[[feeders]]
+id = "fb"
+dss = "../models/ieee4_b.dss"
+
+[[feeders]]
+id = "fc"
+dss = "../models/ieee4_c.dss"
