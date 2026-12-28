@@ -263,6 +263,26 @@ ExpControl 时，分别用从 0 连续递增的 `invcontrol_member_order` 或
 `expcontrol_member_order` 固定 OpenDSS DERList/PVSystemList 的逐设备顺序；这些序号
 不表示 fleet、权重或优先级。
 
+PV 的来源声明还使用以下可选列，值为全机原始单位，不能从逐相 SI 量或当前控制结果反推：
+
+| 列 | 类型／单位 | 含义 |
+|---|---|---|
+| `open_dss_pv_kva`、`open_dss_pv_pmpp_kw` | `f64`；kVA、kW | 换算前的容量和面板 Pmpp，有限且严格为正 |
+| `open_dss_pv_q_setpoint_kvar` | `f64`；kvar | 原始无功请求；有限、可带符号，最后由 pf 选择模式时可为空 |
+| `open_dss_pv_q_max_kvar`、`open_dss_pv_q_max_abs_kvar` | `f64`；kvar | 正向和吸收无功限额幅值，有限且非负 |
+| `open_dss_pv_p_min_no_vars_pct`、`open_dss_pv_p_min_kvar_max_pct` | `f64`；% | 原始无功关闭与爬升门槛，允许 `-1` 哨兵或非负有限值 |
+| `open_dss_pv_cut_in_pct`、`open_dss_pv_cut_out_pct` | `f64`；% | 原始 CutIn/CutOut 百分比，与派生比例 `cut_in/cut_out` 分别保存 |
+| `open_dss_pv_pf_nominal` | `f64` | 原始有限功率因数声明，不用当前 P/Q 比值代替 |
+| `open_dss_pv_nominal_state` | `String` | 版本化来源 New 名义状态 JSON；保留浮点位串与来源状态，由解析器校验声明及名义 Q/On 一致性 |
+
+这些来源列仅用于 PV。普通输入缺列或值为 null 时不补造来源历史；更新静态设点或处理结果时，
+不要把来源名义状态替换为当前工作点，也不要自行解包、重写其中的浮点位串。
+普通 `frames.ibr` 将它们登记为可选列，执行计划和谐波快照继承同一合同；
+`sequence_inputs.ibr` 的固定列序在 `study_index` 后保留这 11 列，旧序列表仅可省略生产代码
+明确列为兼容项的后加列，不能省略其他原有列或改变类型。
+具体机器合同见 [`catalog/dataframes.json`](catalog/dataframes.json)，对应实现为
+`psa/src/dsa/parse/devices.rs` 和 `psa/src/dsa/parse/dss_sequence_schema.rs`。
+
 ### `control_profile`
 
 `name` 必需，`enabled` 默认 true。`mode` 支持 `VOLTVAR`, `VOLTWATT`,

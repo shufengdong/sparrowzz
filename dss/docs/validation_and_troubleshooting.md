@@ -1,7 +1,8 @@
 # 验证与故障排查
 
 RSS 脚本的验证分三层：语法和依赖图、DataFrame/分析契约、与独立基准的数值一致性。
-“脚本能运行”只覆盖前两层；迁移 OpenDSS 工作时还必须完成第三层。
+“脚本能运行”只覆盖前两层；需要声明 OpenDSS 数值等价时，还必须完成第三层。
+当前目录要求按[案例验收规则](example_acceptance.md)确定，不能把运行成功直接写成数值对标通过。
 文档和目录的静态一致性检查不代替这三层实际执行；维护命令见[文档维护](README.md#文档维护与生成边界)。
 
 ## 1. 最小验证流程
@@ -454,3 +455,33 @@ Storage/PVSystem 的 GFM 激活再进入一次 Dynamic；其他组合会返回
   并检查 solver/event/终态三类证据；
 - 混合研究保留阶段身份，嵌套结果显式使用 Parquet 落盘；
 - 文档、案例和机器可读 catalog 同步更新。
+
+## HIL 入口与结果排查
+
+先确定执行的是完整脚本、场景 TOML，还是 IEC104 文件试验。
+同名 `hil.toml` 不保证结构相同；参数与路径基准见[HIL 使用说明](hil.md)。
+
+| 现象 | 检查方法 |
+|---|---|
+| `完整脚本输入需要启用 tensoreval-input feature` | 换用包含 `tensoreval-input` 的 HIL；标准场景的最小构建不包含完整 RSS 执行库 |
+| `未知参数 --case` | 当前没有通用案例名选择器；单项案例用 `--scenario FILE.toml`，IEC104 用对应的 `controller --config` |
+| 完整 RSS 不接受 `--out` | 完整脚本导出使用 `--result-dir`；场景和 IEC104 文件试验使用 `--out` |
+| 场景找不到 DSS | 检查 TOML 所在目录到 `../models/` 的相对关系，不要把 `models` 复制进错误的层级 |
+| RSS 的模型、曲线或策略资源找不到 | 按案例 README 进入正确的工作目录；`--hil-config` 不会改变脚本资源的解析基准 |
+| 两份 `hil.toml` 不能互换 | 完整脚本同步配置、IEC104 配置和场景 TOML 分别由不同入口解析，按声明职责选择文件 |
+| 运行退出 2 | 先看策略报告中的具体断言；通信丢包案例可能预期失败，其他未通过断言不能自动改记为通过 |
+| `strategy` 输出中没有逐拍 CSV | 该模式只累计指标并输出策略报告；单馈线离线普通运行可改用 `strategy-trace` |
+| 扫描目录没有逐案例 CSV | 扫描在根目录输出 `sweep_report.json/.md`，不承诺逐拍原始表；不要给扫描加 `strategy-trace` |
+| 没有终端或通道审计 JSON | 在支持的单馈线离线普通运行或离线扫描中显式加 `--audit`，并保留 `Event`、`SwitchState` 结果表 |
+| 同步 PLCC 注册超时 | 核对 HIL 的监听地址、PLCC 的 `--sync-peer`、`--bee-id` 及研究/模型绑定；该模式不使用 MQTT |
+| IEC104 无法完成部署或 reset | 按案例目录启动配置指定的 PLCC，确认包含 `with_mqttd`；按 `run.log` 定位连接、配置、reset 或阶段回执失败 |
+| 退出 0 但 `run.json` 是 `partial` | 检查是否指定 `--max-steps`；步数限制后的正常退出不等于完成全部时域 |
+
+标准通信案例的 `matched_expectation` 与 `protection_passed` 必须分别解读。
+通用 IEEE37 扫描的原有未通过断言见[场景现状](../hil/scenarios/README.md)，
+不要通过降低定值、缩短时域或关闭断言把它们改称通过。
+
+开发目录检查出现 `study sequence physical schema differs` 时，比较
+[`catalog/dataframes.json`](catalog/dataframes.json) 的 `sequence_inputs` 与生产代码中的固定列序；
+补齐已支持字段、dtype、单位和普通输入的继承合同，再运行目录校验与正反例。
+不得通过放开未知列或跳过物理 schema 对照消除错误，也不能以目录校验代替真实数值回归。

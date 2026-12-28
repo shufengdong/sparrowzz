@@ -22,6 +22,9 @@
 先确定运行入口：单进程 RSS 分析使用 `tensoreval`；外部 PLCC/IEC104 闭环、保护策略场景或实时循环
 使用 [`tensoreval-hil`](hil.md)；HELICS 联合仿真使用 [`tensoreval-helics`](helics.md)。
 HIL 可直接运行同一完整 `.rss` 或 `.rssbundle`；有必要时用 `--hil-config` 提供独立控制器/通信配置，不把物理参数重复写入 HIL 配置。
+已有标准保护或通信案例时，优先从 [`hil/`](../hil/README.md) 选择对应 TOML，通过 `--scenario` 运行；
+不为选择一项案例另造 RSS、Rust 包装入口或生成步骤。场景报告使用 `--out`，完整 RSS 导出使用
+`--result-dir`；IEC104 案例用 `controller --config`，配置不能与 `--hil-config` 互换。
 下表用于选择 `tensoreval` 的 RSS 函数。
 
 | 用户目标 | 首选函数 | 选择条件 |

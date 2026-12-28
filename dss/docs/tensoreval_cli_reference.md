@@ -12,6 +12,12 @@ tensoreval [参数] 输入
 [RSS 语言参考](rss_language_reference.md)、[DSA 函数参考](dsa_function_reference.md)和
 [DataFrame schema 参考](dataframe_schema_reference.md)。
 
+`tensoreval-hil` 的完整脚本入口兼容执行所需的基本参数，不承接普通工具的全部子功能。
+例如 `--dss-to-rss`、`--audit-dss-results` 继续使用 `tensoreval`；HIL 的 `--study` 则表示
+服务研究 JSON，不能把普通转换命令中的研究选择参数直接移植过去。
+`--result-dir` 用于完整脚本的具名表导出；HIL 场景和 IEC104 文件试验使用 `--out`，
+具体入口选择见[HIL 使用说明](hil.md#选择输入入口)。
+
 ## 0. 快速开始：运行仓库中的 bundle 并保存结果
 
 下载 `tensoreval`：访问[下载地址](https://sgool.zju.edu.cn/zh-CN/solutions/calculator/)。

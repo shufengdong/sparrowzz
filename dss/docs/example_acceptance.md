@@ -7,6 +7,7 @@
 | `rssbundle/` | 按已冻结的 OpenDSS 参考、输入、比较量和容差验证数值 |
 | 根目录 RSS、`strategies/`、`examples/`、`bmopf/` 等其他案例 | 入口运行成功，交付可读取的有效结果，不要求 OpenDSS 对标 |
 | `helics/` | 运行成功并交付结果，继续验证时间推进、角色通信、重放等协议行为 |
+| `hil/` | 按案例声明检查运行、物理输出、动作和通信证据；预期保护失败与实际保护通过分别记录，详见 [HIL 案例](../hil/README.md) |
 | 预期拒绝案例 | 按声明拒绝非法输入，不能改记为成功求解 |
 | 模型、定义片段、后处理工具 | 按入口合同提供依赖；不把缺少研究入口的模型强行计为独立案例 |
 
@@ -56,7 +57,8 @@ python3 psa/ci/replay_dss_reference_acceptance.py \
 
 ## 普通案例运行检查
 
-按案例 README 启动并确认退出成功；CSV 结果可用以下工具检查：
+正向案例按 README 启动并确认退出成功；预期拒绝和 HIL 负向案例按各自声明判定。
+普通 CSV 结果可用以下工具检查：
 
 ```bash
 python3 sparrowzz/dss/tools/check_example_outputs.py --result-dir /tmp/case-results
@@ -70,6 +72,12 @@ CSV 检查读取指定目录的结果表，要求合法表头、列数一致、�
 NaN 仍拒绝。允许可选事件表为空，不把输入快照当作结果，也不推断字符串列的数值类型。
 Parquet 或 HELICS 结果继续由各自的类型和协议读取器验证，不强行改为 CSV。
 输入依赖、schema、错误诊断、AOE 执行合同和预期拒绝检查继续有效。
+
+标准通信矩阵的 24 项中，16 项保护断言通过，8 项按声明因丢包或超时导致保护断言失败。
+`matched_expectation=true` 表示符合本项预期，不能替代 `protection_passed`；退出 2 不能一概当成
+工具启动失败，也不能一概记成保护通过。通用 IEEE37 扫描当前未通过的断言按
+[场景说明](../hil/scenarios/README.md)保留，不因运行器完成而升级为验收通过。
+实时循环、物理接线和目标机时限按各自合同另行验收，离线软件动作确认不授予硬件资格。
 
 非 `rssbundle` 目录原有 OpenDSS 工具与历史研究报告可供主动研究使用，不纳入默认案例
 运行验收。重新生成[入口目录](example_entrypoints.md)只更新静态目录，不代表重跑研究。

@@ -10,7 +10,9 @@ python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 
 ## 当前验收规则
 
-只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；根 RSS、策略、教学与其他目录只要求运行成功并产出有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。
+只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；根 RSS、策略与教学案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。
+
+[HIL 案例](../hil/README.md)由独立索引维护，按声明检查退出码、动作与通信证据，不计入本 JSON 的根 RSS 数量。预期保护失败与实际保护通过分别记录；重新生成本目录不会运行 HIL 案例。
 
 ## 如何判断“独立运行”
 

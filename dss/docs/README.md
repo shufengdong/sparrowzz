@@ -6,6 +6,17 @@
 `with_dsa` 提供的配电系统分析函数，以及 `tensoreval-helics` 和 `tensoreval-hil` 的应用合同。文档以当前仓库生产代码为准，目标是让用户和
 代码智能体能够从仿真需求生成可运行、可检查的 `.rss` 脚本。
 
+## 按任务查阅
+
+| 当前任务 | 先读 |
+|---|---|
+| 选择程序、确认运行目录和资源路径 | [目录与路径](../README.md#目录与路径)、[命令行参考](tensoreval_cli_reference.md) |
+| 编写 RSS 或给现有研究绑定输入表 | [智能体指南](agent_quickstart.md)、[RSS 语言参考](rss_language_reference.md) |
+| 选择一个 HIL 案例、接外部 PLCC 或查看策略判定 | [HIL 使用说明](hil.md)、[案例目录](../hil/README.md) |
+| 搬移一个已准备好的研究 | [bundle 使用](tensoreval_cli_reference.md)、[案例资源与生成物](generated_artifacts.md) |
+| 检查退出码、缺少资源或结果文件 | [验证与故障排查](validation_and_troubleshooting.md) |
+| 修改受管函数、参数卡或表结构 | [机器目录合同](catalog/README.md)、[DataFrame schema](dataframe_schema_reference.md) |
+
 ## 推荐阅读顺序
 
 1. [tensoreval 命令行与暂态仿真参考](tensoreval_cli_reference.md)：下载工具、选择执行模式、准备输入、落盘输出并区分 V12/V13/V14 暂态合同。
@@ -25,7 +36,7 @@
 13. [PSA HELICS 应用 API](helics.md)：HELICS 3.7.1 与 QSTS 的 CLI、输入/结果 schema、PCC/曲线约束、用户确认与结果读取；机器目录为 `catalog/helics-manifest.json`。
 14. [原生 AOE 工作流与物理快照](native_workflow_reference.md)：本地表导入、多结果整理、
     `aoe_workflow`、23 参数 `ds_pf_batch` 和两参数 `ds_aoe_snapshot` 的直接 RSS 调用合同。
-15. [tensoreval-hil 使用说明](hil.md)：完整 RSS/DSS/bundle 共用执行、必要的独立控制器配置及 IEEE13/IEEE123 外部同步案例。
+15. [tensoreval-hil 使用说明](hil.md)：标准场景与单项选择、完整 RSS/DSS/bundle 执行、各类独立配置、报告与退出码，以及 IEEE13/IEEE123 外部控制案例。
 
 VCCS 的公共输入新增可选 String `rms_dynamics`，用于显式选择有界 RMS 动态；
 旧输入缺列行为不变，字段与限制见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。

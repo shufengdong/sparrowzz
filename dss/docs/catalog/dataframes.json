@@ -3077,7 +3077,18 @@
         "gfm_i_max": "list<f64>",
         "gfm_amp_limit_gain": "f64",
         "dynamic_expression": "str",
-        "dynamic_panel_profile": "str"
+        "dynamic_panel_profile": "str",
+        "open_dss_pv_kva": "f64",
+        "open_dss_pv_pmpp_kw": "f64",
+        "open_dss_pv_q_setpoint_kvar": "f64",
+        "open_dss_pv_q_max_kvar": "f64",
+        "open_dss_pv_q_max_abs_kvar": "f64",
+        "open_dss_pv_p_min_no_vars_pct": "f64",
+        "open_dss_pv_p_min_kvar_max_pct": "f64",
+        "open_dss_pv_cut_in_pct": "f64",
+        "open_dss_pv_cut_out_pct": "f64",
+        "open_dss_pv_pf_nominal": "f64",
+        "open_dss_pv_nominal_state": "str"
       },
       "enums": {
         "topology": [
@@ -3601,6 +3612,94 @@
             "nullable": true,
             "unit": "not_applicable",
             "description": "可选、可为null的严格JSON String：base_panel_power_w、time_s、p_multiplier、period_s、interpolation、open_dss_fixed_interval、open_dss_solution_time；仅规范PV/GFL/PQ。固定间隔非UseActual的原生Daily STEP曲线，以绝对时钟的ties-even间隔编号采样后循环；Snapshot使用真实静态电流，预测/校正更新未按交流容量剪裁的Panel功率及限流。非固定曲线、温度时序、P-TCurve/效率曲线组合拒绝。"
+          },
+          {
+            "name": "open_dss_pv_kva",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "kVA",
+            "description": "PV 原始全机视在容量，换算为逐相 SI 量之前的声明；有限且严格为正，不能从 s_max 反推。"
+          },
+          {
+            "name": "open_dss_pv_pmpp_kw",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "kW",
+            "description": "PV 原始全机面板 Pmpp 声明；有限且严格为正，不能从逐相可用功率反推。"
+          },
+          {
+            "name": "open_dss_pv_q_setpoint_kvar",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "kvar",
+            "description": "PV 原始全机 kvar 请求，保留有限带符号值；最后由 pf 选择模式时可为空。"
+          },
+          {
+            "name": "open_dss_pv_q_max_kvar",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "kvar",
+            "description": "PV 原始全机正向无功限额幅值，有限且非负。"
+          },
+          {
+            "name": "open_dss_pv_q_max_abs_kvar",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "kvar",
+            "description": "PV 原始全机吸收无功限额幅值，有限且非负。"
+          },
+          {
+            "name": "open_dss_pv_p_min_no_vars_pct",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "%",
+            "description": "PV 原始无功关闭门槛百分比；允许 -1 哨兵或非负有限值。"
+          },
+          {
+            "name": "open_dss_pv_p_min_kvar_max_pct",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "%",
+            "description": "PV 原始无功爬升至最大限额的有功门槛百分比；允许 -1 哨兵或非负有限值。"
+          },
+          {
+            "name": "open_dss_pv_cut_in_pct",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "%",
+            "description": "PV 原始 CutIn 百分比；与派生 cut_in 比例分别保存，仅接受有限值。"
+          },
+          {
+            "name": "open_dss_pv_cut_out_pct",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "%",
+            "description": "PV 原始 CutOut 百分比；与派生 cut_out 比例分别保存，仅接受有限值。"
+          },
+          {
+            "name": "open_dss_pv_pf_nominal",
+            "dtype": "f64",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "PV 原始有限功率因数声明，保留原始浮点值；不能用当前 P/Q 比值替代。"
+          },
+          {
+            "name": "open_dss_pv_nominal_state",
+            "dtype": "str",
+            "required": false,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选的版本化来源 New 名义状态 JSON String，保留浮点位串与来源状态；解析器校验其声明及名义 Q/On 的一致性，缺列或 null 不补造来源历史，不手工从求解结果重建。"
           }
         ],
         "stableKeys": [
@@ -36692,7 +36791,18 @@
         "pct_r",
         "pct_x",
         "epoch_index",
-        "study_index"
+        "study_index",
+        "open_dss_pv_kva",
+        "open_dss_pv_pmpp_kw",
+        "open_dss_pv_q_setpoint_kvar",
+        "open_dss_pv_q_max_kvar",
+        "open_dss_pv_q_max_abs_kvar",
+        "open_dss_pv_p_min_no_vars_pct",
+        "open_dss_pv_p_min_kvar_max_pct",
+        "open_dss_pv_cut_in_pct",
+        "open_dss_pv_cut_out_pct",
+        "open_dss_pv_pf_nominal",
+        "open_dss_pv_nominal_state"
       ],
       "contract": {
         "kind": "model",
@@ -37272,6 +37382,94 @@
             "required": true,
             "nullable": false,
             "unit": "not_applicable"
+          },
+          {
+            "name": "open_dss_pv_kva",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "kVA",
+            "description": "PV 原始全机视在容量，换算为逐相 SI 量之前的声明；有限且严格为正，不能从 s_max 反推。"
+          },
+          {
+            "name": "open_dss_pv_pmpp_kw",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "kW",
+            "description": "PV 原始全机面板 Pmpp 声明；有限且严格为正，不能从逐相可用功率反推。"
+          },
+          {
+            "name": "open_dss_pv_q_setpoint_kvar",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "kvar",
+            "description": "PV 原始全机 kvar 请求，保留有限带符号值；最后由 pf 选择模式时可为空。"
+          },
+          {
+            "name": "open_dss_pv_q_max_kvar",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "kvar",
+            "description": "PV 原始全机正向无功限额幅值，有限且非负。"
+          },
+          {
+            "name": "open_dss_pv_q_max_abs_kvar",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "kvar",
+            "description": "PV 原始全机吸收无功限额幅值，有限且非负。"
+          },
+          {
+            "name": "open_dss_pv_p_min_no_vars_pct",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "%",
+            "description": "PV 原始无功关闭门槛百分比；允许 -1 哨兵或非负有限值。"
+          },
+          {
+            "name": "open_dss_pv_p_min_kvar_max_pct",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "%",
+            "description": "PV 原始无功爬升至最大限额的有功门槛百分比；允许 -1 哨兵或非负有限值。"
+          },
+          {
+            "name": "open_dss_pv_cut_in_pct",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "%",
+            "description": "PV 原始 CutIn 百分比；与派生 cut_in 比例分别保存，仅接受有限值。"
+          },
+          {
+            "name": "open_dss_pv_cut_out_pct",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "%",
+            "description": "PV 原始 CutOut 百分比；与派生 cut_out 比例分别保存，仅接受有限值。"
+          },
+          {
+            "name": "open_dss_pv_pf_nominal",
+            "dtype": "f64",
+            "required": true,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "PV 原始有限功率因数声明，保留原始浮点值；不能用当前 P/Q 比值替代。"
+          },
+          {
+            "name": "open_dss_pv_nominal_state",
+            "dtype": "str",
+            "required": true,
+            "nullable": true,
+            "unit": "not_applicable",
+            "description": "可选的版本化来源 New 名义状态 JSON String，保留浮点位串与来源状态；解析器校验其声明及名义 Q/On 的一致性，缺列或 null 不补造来源历史，不手工从求解结果重建。"
           }
         ],
         "stableKeys": [],

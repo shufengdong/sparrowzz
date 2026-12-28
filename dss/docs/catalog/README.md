@@ -549,3 +549,17 @@ Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬�
 `load/storage.dynamic_snapshot_operating_point` 分离Snapshot初值与动态命令。固定序列v1的对应表保留这些
 可选列并兼容旧缺列。PV/Storage结果与Generator一样，仅有表达式设备时追加成对可选
 `dynamic_variable_names/values`，内置行可为null；mode3读取接受快照。精确字段与约束以`dataframes.json`为准。
+
+## PV 来源声明列
+
+`frames.ibr` 包含 11 个可选 `open_dss_pv_*` 来源字段，保存原始全机 kVA、Pmpp、无功设点及限额、
+无功门槛、CutIn/CutOut、名义功率因数和版本化名义状态。普通输入允许缺列或 null，
+执行计划与谐波快照通过 `frames.ibr` 继承；固定有序研究的 `sequence_inputs.ibr` 则按生产 ABI
+在 `study_index` 后显式保留同序的 11 列。旧序列表只兼容生产投影器登记的后加列缺省，
+不放宽原有闭合列集或 dtype 校验。
+
+来源值使用原始全机单位，与逐相 SI 量和当前控制工作点分开；
+`open_dss_pv_nominal_state` 由生产解析器校验版本、来源声明与名义状态，不由目录消费者
+从当前求解结果重造。字段单位及约束见[IBR 输入说明](../dataframe_schema_reference.md#ibr)。
+目录校验直接对照 `psa/src/dsa/parse/dss_sequence_schema.rs`，新增列必须同时更新普通合同、
+序列列序及字段说明；不要通过修改校验器绕开缺列。
