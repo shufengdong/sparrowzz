@@ -11,7 +11,7 @@
 |---|---|---|
 | 运行仓库已有分析或编写自己的研究 | `--df FILE.rss` | [RSS 语言](rss_language_reference.md)、[仿真配方](simulation_recipes.md) |
 | 执行受支持的原始 OpenDSS 研究 | `FILE.dss` | [兼容矩阵](opendss_compatibility_matrix.md)、[CLI 参考](tensoreval_cli_reference.md) |
-| 搬移已冻结的完整研究与资源 | `FILE.rssbundle` | [发布案例](../rssbundle/README.md) |
+| 搬移已冻结的完整研究与资源 | `FILE.rssbundle` | [发布案例](../rssbundle/docs/README.md) |
 | 编写或替换 AOE 控制与优化策略 | 完整 RSS，显式调用策略入口 | [AOE 策略](aoe_custom_strategy.md)、[工作流与物理快照](native_workflow_reference.md) |
 | 将 DSS 转换为 RSS 或便携包 | `--dss-to-rss` | [严格转换](dss_to_rss.md) |
 | 从 OpenDSS Python 业务循环迁移 | 先整理研究与状态，再编写 RSS | [迁移指南](opendss_to_rss.md) |
@@ -74,4 +74,4 @@ Normal/电流注入法、辐射状和 Newton 是算法选择；策略、短路�
 - 按需求生成脚本：[智能体指南](agent_quickstart.md)。
 - 核对表、单位与结果：[DataFrame schema](dataframe_schema_reference.md)和[机器目录](catalog/README.md)。
 - 排查解析、求解与输出：[验证与故障排查](validation_and_troubleshooting.md)。
-- 查看已维护资源：[根案例](../README.md#案例说明)、[策略案例](../strategies/README.md)、[便携包](../rssbundle/README.md)。
+- 查看已维护资源：[根案例](../README.md#案例说明)、[策略案例](../strategies/README.md)、[便携包](../rssbundle/docs/README.md)。

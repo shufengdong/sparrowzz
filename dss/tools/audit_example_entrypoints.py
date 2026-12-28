@@ -79,7 +79,7 @@ def official_inventory():
             'candidate_binary_identity': 'record_only',
             'evidence_level': '此前已检查；本轮仅复用既有报告，不读 bundle manifest、不重复哈希/投影/仿真',
             'source': 'sparrowzz/dss/rssbundle/conversion_report.csv',
-            'publication_evidence': 'sparrowzz/dss/rssbundle/README.md',
+            'publication_evidence': 'sparrowzz/dss/rssbundle/docs/README.md',
             'counts': {key: len(value) for key, value in groups.items()},
             'standalone_count': len(groups['converted']) + len(groups['unsupported']),
             'numerical_boundary': '既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。',
@@ -281,7 +281,7 @@ def render(data):
              '| 分类 | 数量 | 证据 |', '|---|---:|---|']
     for key, title in [('converted', '已发布 bundle'), ('unsupported', '未支持入口'), ('not_standalone_entry', '模型或片段')]:
         lines.append('| ' + title + ' | ' + str(official['counts'][key]) + ' | [既有转换报告](../rssbundle/conversion_report.csv) |')
-    lines += ['', 'JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（' + str(official['standalone_count']) + '），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle/README.md](../rssbundle/README.md)。', '', official['numerical_boundary'], '',
+    lines += ['', 'JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（' + str(official['standalone_count']) + '），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle 发布清单](../rssbundle/docs/README.md)。', '', official['numerical_boundary'], '',
               '## 根目录 RSS', '', '命令均从 eig-rs 根目录运行；运行前准备显式列出的资产和所需数值后端。', '',
               '| 入口 | 类型 | CLI | 证据/边界 |', '|---|---|---|---|']
     for item in data['root_rss']:

@@ -78,7 +78,8 @@ HELICS 布局仅保留主指南、输入与结果三份 Markdown；旧五份短�
 
 ## 案例资源与生成物
 
-`rssbundle/README.md` 维护当前来源、状态、运行和范围决定，详细字段与筛选规则维护在
+`rssbundle/docs/README.md` 统一维护当前来源、状态、运行、范围决定和主题/历史索引；
+`rssbundle/` 根目录不再保留 Markdown 入口。详细字段与筛选规则维护在
 [`rssbundle/docs/publication-reference.md`](../rssbundle/docs/publication-reference.md)。
 短发布记录按研究主题并入 `rssbundle/docs/evidence/`，每份原记录保留独立锚点、来源、参考、
 容差和结果；不同研究与验收口径不能合为同一通过结论。历轮进展、旧路线和旧能力审计放入
@@ -202,7 +203,7 @@ git -C sparrowzz diff --cached --stat
 ## 已验证案例
 
 [案例验收规则](example_acceptance.md)定义普通运行、数值参考、HIL 预期失败与 HELICS 协议的不同结论。
-当前来源与状态分别查[发布清单](../rssbundle/README.md#结果)、[生成入口索引](example_entrypoints.md)、
+当前来源与状态分别查[发布清单](../rssbundle/docs/README.md#结果)、[生成入口索引](example_entrypoints.md)、
 [HIL 案例](../hil/README.md)和[HELICS 案例](../helics/README.md)。
 维护文档不另存案例长表或发布计数，也不把静态目录检查登记成重新求解或数值验收。
 
@@ -213,7 +214,7 @@ git -C sparrowzz diff --cached --stat
 
 ## 历史复核记录
 
-历史数值、停止原因和后续发布均保留在原证据中，当前发布状态以[发布清单](../rssbundle/README.md#结果)为准：
+历史数值、停止原因和后续发布均保留在原证据中，当前发布状态以[发布清单](../rssbundle/docs/README.md#结果)为准：
 
 - [剩余官方入口复扫](../rssbundle/docs/evidence/candidate-followup.md#remaining60-scan-20261210)：当时的入口分类与后续顺序。
 - [RunVplot 发布依据](../rssbundle/docs/evidence/candidate-followup.md#runvplot-ckt5)：缺失主文件别名及搬移验证范围。

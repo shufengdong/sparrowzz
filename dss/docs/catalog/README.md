@@ -178,7 +178,7 @@ Snapshot、Number=1。静态 21 表与执行计划 40 表的选择、源命令�
 2026-12-09 新增的 CIM IEEE13、北美低压网 Master／SecPar 使用 `dss_execution`，同时冻结
 `solver=newton`、`algorithm=newton`、`line_model=exact`。路由数量按 manifest 统计，不能只凭
 旧 `solver=newton` 名称推断所有既有案例的实际数值算法。完整数值和搬移证据见
-[发布清单](../../rssbundle/README.md)。
+[发布清单](../../rssbundle/docs/README.md)。
 
 ## AOE 策略合同与已知边界
 

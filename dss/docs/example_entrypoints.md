@@ -28,7 +28,7 @@ python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 | 未支持入口 | 46 | [既有转换报告](../rssbundle/conversion_report.csv) |
 | 模型或片段 | 545 | [既有转换报告](../rssbundle/conversion_report.csv) |
 
-JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（307），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle/README.md](../rssbundle/README.md)。
+JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（307），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle 发布清单](../rssbundle/docs/README.md)。
 
 既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。
 

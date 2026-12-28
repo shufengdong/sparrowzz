@@ -97,7 +97,7 @@ OpenDSS 语言兼容。状态含义如下：
 具体优先级见[研究类型选择](dss_to_rss.md#study-selection)。
 各生命周期的实际准入范围见[DSS到RSS转换](dss_to_rss.md)。
 
-当前发布数量与来源分类见[发布清单](../rssbundle/README.md)和
+当前发布数量与来源分类见[发布清单](../rssbundle/docs/README.md)和
 [`conversion_report.csv`](../rssbundle/conversion_report.csv)。CSV 的状态列随发布更新，
 诊断列可能保留首次扫描的历史失败原因；当前阻塞以发布清单及后续复核证据为准。CIM IEEE13、北美低压网等
 已发布入口均有各自的独立原生数值及搬移门禁。IEEE9500 的零导体额定值准入已补齐，
@@ -112,7 +112,7 @@ DOCTechNote 的 1_1、1_2、2_1、2_2 已按各自有界 Snapshot 合同发布�
 
 无 Solve 的完整模型、公共定义和真正未支持的研究入口使用不同统计类别；
 上一批 12 个发布中只有 Celso 1 个来自原未支持入口清单，另外 11 个来自模型入口。
-各类数量、迁移及其他阻塞原因以[发布清单](../rssbundle/README.md#结果)为准。
+各类数量、迁移及其他阻塞原因以[发布清单](../rssbundle/docs/README.md#结果)为准。
 
 同日新增唯一三相 PV 的 WATTVAR／VARMAX Snapshot：允许唯一成员省略 DERList，
 原始点及十二个变体通过静态／执行计划双入口数值门禁，见

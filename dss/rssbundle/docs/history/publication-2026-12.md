@@ -1,9 +1,9 @@
 # 2026 年 12 月发布、范围决定与补充复核记录
 
-[文档索引](../README.md) · [当前清单](../../README.md)
+[文档索引](../README.md) · [当前清单](../README.md)
 
 本页保存当时的发布、参考与复核记录。文中的“当前”“下一轮”、数量、构建命令与二进制身份均按各段原记录解释，
-不代表最新状态；现行清单见[目录入口](../../README.md)，通用验收规则见[案例验收](../../../docs/example_acceptance.md)。
+不代表最新状态；现行清单见[目录入口](../README.md)，通用验收规则见[案例验收](../../../docs/example_acceptance.md)。
 未写目录的 JSON、CSV 和参考归档名均以 `rssbundle/` 根目录为基准；可点击资源链接已按本页位置调整。
 原始来源、结果、失败记录、容差及哈希继续保留，不把执行成功或有界近似改写为原生数值通过。
 
@@ -85,7 +85,7 @@ bundle 自执行等门禁全部通过的案例才会发布。单纯定义片段�
 上述首批前八类共 **535 条**使用 `scan_policy=skip_non_case`，后两类共 **4 条**使用
 `scan_policy=skip_native_runtime`，两者的 `native_status` 留空，不误标为原生求解失败。
 这些标记只影响独立案例选择，不删除文件、不屏蔽主案例的依赖，也不排除其他四线制网络。
-GIC、VSConverter、UPFC 按[项目支持范围决定](../../README.md#project-scope-exclusions)排除；WindGen 沿用[暂缓支持决定](../../README.md#windgen-deferred)，同样不参与当前自动扫描。年度储能控制等其他未发布来源仍按各自合同评估。HWDyn、有界 Generator 及三相 PVSystem/Storage DynamicExp 已按下述合同发布。
+GIC、VSConverter、UPFC 按[项目支持范围决定](../README.md#project-scope-exclusions)排除；WindGen 沿用[暂缓支持决定](../README.md#windgen-deferred)，同样不参与当前自动扫描。年度储能控制等其他未发布来源仍按各自合同评估。HWDyn、有界 Generator 及三相 PVSystem/Storage DynamicExp 已按下述合同发布。
 
 2026-12-22 继续逐项核验后，新增 **29 条**不参与独立扫描的来源：
 
@@ -192,7 +192,7 @@ Monitor或重复运行证据；不拿源码分析、替换成PV/Generator或只�
 
 恢复评估前，须固定真正包含目标WindGen参数与方程的引擎版本，完成构建及依赖核验，
 原样跑通上述完整研究、确认各步收敛和有限输出、全部Monitor通道及重复性，再冻结参考后设计PSA模型。
-最初的暂缓说明没有改变扫描策略；后续[项目支持范围决定](../../README.md#project-scope-exclusions)将这两个入口
+最初的暂缓说明没有改变扫描策略；后续[项目支持范围决定](../README.md#project-scope-exclusions)将这两个入口
 标为 `skip_project_scope`，不把缺少参考误标成原生不收敛/崩溃。
 两个WindRamp仍因缺官方`Windoutput.txt`保留原有`skip_missing_inputs`，与此决定分开记录。
 作出暂缓决定时的分类计数为 **257 / 46 / 545**；当前计数见上文，最初决定保留为历史快照。

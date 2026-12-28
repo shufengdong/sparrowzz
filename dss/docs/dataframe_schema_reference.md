@@ -241,7 +241,7 @@ Rust `CurrentSource.waveform_dynamics` 为 `Option<VoltageControlledWaveformDyna
 当前波形路径仅接纳单个设备、相标签 1/2/3 的单相端口、正运行电流基值及强外部参考，
 不与 Independent 电流源混用。DSS bp1/bp2 同引用涉及原生共享游标，当前显式拒绝；
 typed 独立数组可以同值。多个波形设备、三相波形、波形保护、失电、孤岛、短路和谐波组合未开放。
-原样 HWDyn 的正式发布状态以 [rssbundle 记录](../rssbundle/README.md)为准，不能由新增字段推定数值门禁通过。
+原样 HWDyn 的正式发布状态以 [rssbundle 记录](../rssbundle/docs/README.md)为准，不能由新增字段推定数值门禁通过。
 
 执行计划与谐波快照通过公共 schema 保留可选参数；有序研究序列在封闭列集中显式保留
 `model`、`rms_dynamics` 和 `waveform_dynamics`，同时兼容旧表缺列，不放宽其他列约束。

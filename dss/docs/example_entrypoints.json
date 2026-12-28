@@ -20,7 +20,7 @@
     "candidate_binary_identity": "record_only",
     "evidence_level": "此前已检查；本轮仅复用既有报告，不读 bundle manifest、不重复哈希/投影/仿真",
     "source": "sparrowzz/dss/rssbundle/conversion_report.csv",
-    "publication_evidence": "sparrowzz/dss/rssbundle/README.md",
+    "publication_evidence": "sparrowzz/dss/rssbundle/docs/README.md",
     "counts": {
       "converted": 261,
       "unsupported": 46,

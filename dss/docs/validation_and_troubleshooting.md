@@ -238,7 +238,7 @@ tensoreval --df --result-dir results --output-format parquet path/to/case.rss
 
 Celso 后续已按该口径发布；早期停止记录是历史证据。检查全部预期物理端口、绕组及控制
 终态的覆盖，不只比较节点电压。高精度参考和 Python 属于离线验收工具，不是运行 bundle
-的依赖。具体范围、原始限制和可重放证据以[发布清单](../rssbundle/README.md#结果)为准。
+的依赖。具体范围、原始限制和可重放证据以[发布清单](../rssbundle/docs/README.md#结果)为准。
 
 ### 原生 AOE 接口错误
 

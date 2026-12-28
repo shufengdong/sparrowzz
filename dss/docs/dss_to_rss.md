@@ -280,7 +280,7 @@ Snapshot 不覆盖已有非 Snapshot 模式，具体优先级与拒绝条件见[
 完整模型必须有唯一 Circuit 和可解析的依赖；没有 Circuit 的会话片段不能靠增加 --study 参数变为
 独立案例。两种来源都可在验收通过后发布，因此发布数量的增加不一定全部来自原 `unsupported` 清单；
 `converted`、`unsupported` 与 `not_standalone_entry` 的统计口径及本轮 12=1+11 来源见
-[发布清单](../rssbundle/README.md#结果)。
+[发布清单](../rssbundle/docs/README.md#结果)。
 
 布局资产 `BusCoords`、`LatLongCoords`、`GIScoords` 按依赖账本冻结，不参与电气求解；
 有效且无需移植改写的相对反斜杠路径保持原字节。缺失数据、变量模板、执行编排、原生不收敛和
@@ -445,7 +445,7 @@ DSS import produced findings that can change OpenDSS results
 基线重扫结果是：10 个官方原始入口通过严格检查、生成 bundle 并完成构建期自执行；589 个文件
 是没有独立研究命令的模型或公共依赖片段；另有 249 个独立入口因当时未映射的生命周期、对象
 属性、路径、执行顺序或求解问题失败，没有文件超时。后续只在这 249 个独立入口中做定向改造，
-后续发布数量和剩余诊断随案例持续更新，以[实时发布清单](../rssbundle/README.md)及
+后续发布数量和剩余诊断随案例持续更新，以[实时发布清单](../rssbundle/docs/README.md)及
 [`conversion_report.csv`](../rssbundle/conversion_report.csv)为准；不要把历史批次数量当成
 当前支持数量。后续新增入口包括 Snapshot/QSTS、
 FaultStudy、HarmonicT、固定步长 Dynamic，以及 `Examples/FreqScan/Run_Scan.dss` 的 188 点
@@ -471,9 +471,9 @@ FaultStudy、HarmonicT、固定步长 Dynamic，以及 `Examples/FreqScan/Run_Sc
 
 纯模型 `IEEE123Master.dss` 另用 `--study snapshot` 完成定向检查和 bundle 自执行，但因原文件
 没有研究命令，不计入无 `--study` 扫描的 10 个可运行入口。实时清单、全部剩余诊断和 IEEE8500
-EnergyMeter 自动分区边界见[官方发行文件转换清单](../rssbundle/README.md)。
+EnergyMeter 自动分区边界见[官方发行文件转换清单](../rssbundle/docs/README.md)。
 
-[官方发行文件转换清单](../rssbundle/README.md)汇总各诊断码；
+[官方发行文件转换清单](../rssbundle/docs/README.md)汇总各诊断码；
 [`conversion_report.csv`](../rssbundle/conversion_report.csv)逐一列出 848 个文件、状态、
 全部诊断码和带源位置的首要原因。以后升级转换能力时，应使用同一固定输入重新扫描；只有
 检查、生成和 bundle 自执行都成功的案例才能改为 `converted`。
@@ -502,7 +502,7 @@ tensoreval --result-dir /tmp/case-parquet --output-format parquet path/to/case.r
 官方发行扫描的基线 10 个成功 bundle 已完成最终母线复电压对照，并全部通过已有 PSA 案例门限。
 EPRI J1 无/有 PV 案例的最大复电压相对误差分别为 0.007131% 和 0.006013%；SG2012 的两个
 三相 RegControl 最终 tap 均与 OpenDSS 一致，129 个节点最大相对误差为 0.03344%。完整节点
-集合、比较口径和误差见[官方发行文件转换清单](../rssbundle/README.md)及
+集合、比较口径和误差见[官方发行文件转换清单](../rssbundle/docs/README.md)及
 [`numerical_comparison.csv`](../rssbundle/numerical_comparison.csv)。
 
 FreqScan bundle 另以 Monitor 结果对照：188 个频点、3 相、564 行均有唯一稳定键；电压幅值最大
@@ -541,4 +541,4 @@ tensoreval path/to/reference-case.dss
 新增单相动态限单PV相对中性点、Daily／Static、固定续算步长、PreferQ=false和LimitCurrent=false；零Qmax及其他调度组合继续拒绝。
 Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬移的Parquet逐字节一致。
 该批发布时为208个bundle、全部可投影、0禁用；当前数量见第4节和
-[发布清单](../rssbundle/README.md)。详见[发布证据](../rssbundle/docs/evidence/pv-controls.md#expcontrol)。
+[发布清单](../rssbundle/docs/README.md)。详见[发布证据](../rssbundle/docs/evidence/pv-controls.md#expcontrol)。

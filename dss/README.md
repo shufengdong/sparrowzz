@@ -26,7 +26,7 @@ AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字�
 迁移同步了路径和哈希引用。
 根 RSS、策略、教学等入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行
 `python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check` 检查非 bundle 入口。
-官方源树 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/README.md)。
+官方源树 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/docs/README.md)。
 教学稳态快照的受控输入及正负示例见[微网教学快照](examples/microgrid_snapshots/README.md)。
 生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/documentation_maintenance.md#案例资源与生成物)。
 历史数值证据保留原身份；CLI 运行成功与独立数值对标分别说明。
@@ -38,7 +38,7 @@ AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字�
 |---|---|
 | 根目录 `*.rss` | 静态潮流、短路、谐波、QSTS 等脚本；从工作区根目录运行 |
 | `models/`、`bmopf/` | 电气模型及其输入；模型文件不一定包含独立研究入口 |
-| [`rssbundle/`](rssbundle/README.md) | 已发布的便携研究、固定输入及数值验收记录 |
+| [`rssbundle/`](rssbundle/docs/README.md) | 已发布的便携研究、固定输入及数值验收记录 |
 | [`strategies/`](strategies/README.md) | AOE 策略、场景与案例说明；按各案例要求准备优化后端 |
 | [`hil/`](hil/README.md) | 标准动态、保护、通信、IEC104 与完整 RSS 外部控制案例 |
 | [`helics/`](helics/README.md) | HELICS 联合仿真的角色输入、运行和协议说明 |
@@ -413,12 +413,12 @@ DataFrame，便于查看和修改每张输入表。
 回归测试会重新转换静态入口，并将静态潮流、Daily QSTS 和谐波结果逐节点、逐相、
 逐时点或逐谐波与 OpenDSS 复电压基准比较，最大允许相对误差为 `1e-3`。
 
-官方 OpenDSS 发行文件的便携转换结果集中在 [`rssbundle`](rssbundle/README.md)，
+官方 OpenDSS 发行文件的便携转换结果集中在 [`rssbundle`](rssbundle/docs/README.md)，
 其中列出 261 个已发布入口、尚未支持文件的原因和各自的独立数值验收范围。官方
 `Examples/FreqScan/Run_Scan.dss` 已转换为可搬移 bundle，完整重放 188 个非整数频点并以
 564 行 Monitor 数据与 OpenDSS 逐点比较。
 WindGen模型及两个完整研究入口当前暂不支持：独立原生参考尚未建立，原因、版本核验现状及恢复条件
-见[WindGen暂缓说明](rssbundle/README.md#windgen-deferred)。该决定不影响既有发布包，运行仍只需 `tensoreval`。
+见[WindGen暂缓说明](rssbundle/docs/README.md#windgen-deferred)。该决定不影响既有发布包，运行仍只需 `tensoreval`。
 此前一批候选的定向分析见
 [历史能力覆盖审计](rssbundle/docs/history/capability-coverage-audit.md)：IEEE34 的两个入口、
 三个 IEEE123 入口和 IEEE37 已补齐 `LoadShape.default`、RegControl `Like` 有序回放、`Mode=F`
@@ -464,7 +464,7 @@ YYD 已按有序多研究合同发布；InductionMachine 的 `Run.dss` 也已按
 详见[本轮发布范围与通用性边界](rssbundle/docs/history/publication-2026-12.md#official-four-candidates)。
 其中原发行树 848 条保持身份，另补充四个官方 Test 来源，不表示扩大范围后的全树扫描。
 三类为互斥来源分类，模型中仍可有适合显式研究请求的完整电路，未发布项也不都需要新设备模型。
-当前统计及每批分类迁移以[发布清单](rssbundle/README.md#结果)为准。
+当前统计及每批分类迁移以[发布清单](rssbundle/docs/README.md#结果)为准。
 同日继续接入 PST 原样完整模型，由调用方显式请求单次 Snapshot；复用既有 Isource 和恒阻抗 Load，
 补齐通用电流驱动分量、电压基准和 Load 端口监测，90 项数值检查通过固定 `1e-3`。
 官方波形仅增加同字节大小写别名，40 表受管、搬移和隐藏 DSS 来源的离线运行一致，仅需 tensoreval；
@@ -481,7 +481,7 @@ CIM IEEE13 两阶段及北美低压网 Master／SecPar 均固定完整 Newton
 [CIM 发布记录](rssbundle/docs/evidence/feeders.md#cim-ieee13)和
 [北美低压网发布记录](rssbundle/docs/evidence/feeders.md#lv-north-american)。
 当前 256 个发布入口均启用运行时投影；同一最终冻结 CLI 在 `PATH=/nonexistent` 下完成既有255包及新增Kundur发布目录实跑，合计256通过、0失败，16份语义审计通过；
-完整范围和冻结构建见[发布清单](rssbundle/README.md)。
+完整范围和冻结构建见[发布清单](rssbundle/docs/README.md)。
 2026-12-20 的两项 Manual 历史发布包含原样 2400 步 Duty，以及全局导纳 Snapshot 的
 完整电气量和补充监测验收；这些记录保留各自范围，不改写为新增研究模式的支持声明。
 此前十五个 GFM 案例的独立历史证据继续见

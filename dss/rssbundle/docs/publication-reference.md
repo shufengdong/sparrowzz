@@ -1,15 +1,15 @@
 # rssbundle 发布与扫描参考
 
-[目录入口](../README.md) · [主题与历史索引](README.md) · [共享验收规则](../../docs/example_acceptance.md)
+[目录入口](README.md) · [主题与历史索引](README.md) · [共享验收规则](../../docs/example_acceptance.md)
 
 本页维护发布清单、独立扫描及支持范围的长期规则。最新数量由 `conversion_report.csv` 与
-[目录入口](../README.md#结果)共同核对；各轮证据的数字是当时快照，不随新发布回填。
+[目录入口](README.md#结果)共同核对；各轮证据的数字是当时快照，不随新发布回填。
 转换、输入表、RSS/bundle 输出和数值验收细则分别复用现有参考，避免并行维护多套合同。
 
 ## 逐文件结果
 
 [`conversion_report.csv`](../conversion_report.csv) 包含原发行树 848 条与补充官方 Test 来源 4 条，
-三类状态的当前计数见[结果](../README.md#结果)。带扫描标记的现行报告为九列；历史七列发布快照继续保留：
+三类状态的当前计数见[结果](README.md#结果)。带扫描标记的现行报告为九列；历史七列发布快照继续保留：
 
 - `source_path`：相对于该来源修订根的规范 POSIX 路径；原发行树相对于 `Version8/Distrib`，
   补充官方 Test 来源相对于对应 SVN `trunk`。两种来源不能共用同一上游提交身份；
