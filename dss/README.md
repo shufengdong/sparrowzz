@@ -361,7 +361,7 @@ tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
 
 ### 开关写控制：`aoe_switch_control_qsts.rss`
 
-**目的**：验证 AOE 写设备链路：`switch_state` 命令、30 s 延时挂起、到期执行、断开并联
+**目的**：验证 AOE 写设备链路：`line_state` 命令、30 s 延时挂起、到期执行、断开并联
 辅助支路后的重求解与电压变化。网络存在并联路径，必须使用 Newton 法。
 
 **如何使用**：
@@ -370,7 +370,10 @@ tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
 |---|---|
 | [`aoe_switch_control_qsts.rss`](basic/aoe_switch_control_qsts.rss) | TIME QSTS + 第 34 个策略表 |
 | [`basic/aoe_switch_control/two_bus.dss`](basic/aoe_switch_control/two_bus.dss) | 含并联辅助支路和开关 `sw1` 的模型 |
-| [`strategies/switch_control/`](strategies/switch_control/) | 策略包（写目标 `Switch.sw1`） |
+| [`strategies/switch_control/`](strategies/switch_control/) | 策略包（写目标 `Line.sw1`） |
+
+DSS 中的 `Line.sw1 switch=yes` 按有限阻抗和并联电容导入为可开断线路，因此点表使用
+`line_state,Line.sw1`。`switch_state,Switch.sw1` 仅匹配显式 PSA 开关表，不能绑定这里的线路。
 
 需要 MUMPS 后端（`--no-default-features --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy`）：
 
@@ -386,6 +389,14 @@ tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
 - 90/120 s：电压保持 224.650188 V，不再动作；
 - `qsts_voltage` (3, 9)（末态）、`strategy_summary` 为 `scan_count=5, skipped_count=0`、
   `strategy_step` (10, 16)；30 s 的动作行 action_status=success，60 s 起无新 action 行。
+
+真实 CLI 集成回归同时检查原脚本的末态交付，以及显式请求全部时步和 `strategy_audit` 后的
+命令到期、支路电流、控制动作计数与重求解；从工作区根目录执行：
+
+```bash
+TENSOREVAL_BIN="$PWD/target/release/tensoreval" \
+  python3 -B sparrowzz/dss/tests/test_switch_control_runtime.py
+```
 
 主从分裂案例的每轮主网计算都是独立 Prog，通过
 [`runpf_bundle.txt`](basic/runpf_bundle.txt) 递归装入相同的 RSPower 依赖，避免在案例中重复维护

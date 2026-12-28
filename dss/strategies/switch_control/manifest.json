@@ -4,7 +4,7 @@
   "policy_version": 1,
   "points": {
     "path": "points.csv",
-    "sha256": "136a9b8aee26685c728be728ef7a032fb864b35e553cafb8fc45faf648bf1ab0"
+    "sha256": "af0be75e9d12e527542a62c1e46f469f287f4e1cce1f63003d143f01e2867455"
   },
   "control_models": [
     {

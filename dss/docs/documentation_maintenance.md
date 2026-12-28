@@ -52,6 +52,11 @@ RSS 的显式路径与递归 `#include` 仍按 eig-rs 工作区根目录解析�
 迁移后的运行须重新记录当前入口、哈希、命令和二进制身份，不能直接改写旧报告充当新验证。
 [本次目录迁移点检](history/basic_examples/migration-runtime.json)记录已有二进制的十七项成功与一项
 `aoe_strategy_unknown_target`，并附迁移前原文件复现；该拒绝不能算为迁移后通过，亦不能归因于目录变更。
+后续开关案例按导入后的线路类别修正点表，并同步策略清单哈希；修复后的实际运行单独登记在
+`example_entrypoints.json` 的 `execution_evidence.basic_rss`，保留旧失败记录。
+真实 CLI 回归位于 [test_switch_control_runtime.py](../tests/test_switch_control_runtime.py)，须显式设置
+`TENSOREVAL_BIN`；它检查真实 DSS 导入、30 s 延时命令、60 s 开断、支路电流和物理重求解，
+不纳入上面不执行仿真的工具单元测试命令。
 
 手写指南、机器合同与生成索引分别维护。修改入口或函数时，先核对实际分派、解析器与能力，
 同步函数参考、schema、机器目录及相关案例；直接执行和受管目录的公开范围分别说明，

@@ -188,7 +188,7 @@ RSDss 门面提供两个可运行案例，目的、运行方式和预期结果�
 | 案例 | 内容 |
 |---|---|
 | [`../basic/aoe_low_voltage_cap_qsts.rss`](../basic/aoe_low_voltage_cap_qsts.rss) | 只读咨询：策略包加载、状态采样、表达式/事件求值、侧车输出 |
-| [`../basic/aoe_switch_control_qsts.rss`](../basic/aoe_switch_control_qsts.rss) | 开关写控制：`switch_state` 延时命令、重求解与电压变化（Newton） |
+| [`../basic/aoe_switch_control_qsts.rss`](../basic/aoe_switch_control_qsts.rss) | 开关线路写控制：`line_state` 延时命令、重求解与电压变化（Newton） |
 
 两个示例都从 eig-rs 工作区根目录运行；若在 sparrowzz 独立仓库根运行，去掉
 `sparrowzz/` 前缀，并把 `strategy_dir` 改为 `dss/strategies/...`。写设备的完整约束见
@@ -361,6 +361,11 @@ cap_states,capacitor_states,Capacitor.cap1,,true,60
 | `storage_*` | `Storage.` |
 | `capacitor_states` | `Capacitor.` |
 | `regulator_tap` | `Regulator.`、`Transformer.` |
+
+点种类按导入后的 PSA 设备类别选择。DSS 的 `Line switch=yes` 保留有限阻抗与并联电容，
+导入后属于 `line` 表，应绑定 `line_state,Line.<name>`；`switch_state,Switch.<name>`
+用于显式 `switch` 表。二者都以 0 表示断开、1 表示闭合，但目标集合和类前缀不能混用。
+更改点表后须同步 `manifest.json` 中 `points.sha256`，保持策略包身份校验有效。
 
 省略前缀时按名称直接匹配；同一短名出现在多个设备类时会拒绝，需写成 `Class.name`。
 本仓库只读示例的 `points.csv` 只保留 `load_v`。测量单位、端口方向与写入约束的完整说明见

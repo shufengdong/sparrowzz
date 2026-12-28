@@ -100,7 +100,7 @@ def basic_entries():
         item.update(kind=study, cli='tensoreval --df ' + item['path'] + ' --result-dir /tmp/NEW_RESULT_DIR --output-format ' + output_format,
                     runtime_dependencies=['tensoreval', '显式模型/JSON/策略资产与 include 依赖'],
                     build_features=features, python_business_host=False,
-                    evidence_level='本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence',
+                    evidence_level='本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence',
                     semantic_boundary='显式三轮数据交换，不保证第三轮收敛；不是 HELICS 联邦' if study == '主从分裂' else
                     '原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同' if study == 'QSTS' else '仅脚本声明的研究/输出')
         rows.append(item)
@@ -242,6 +242,17 @@ def make_catalog(execution_evidence):
 
 def render(data):
     official = data['official_inventory']
+    basic_runtime = data['execution_evidence'].get('basic_rss', {})
+    basic_runtime_text = '基础案例后续成功运行尚未登记。'
+    if basic_runtime.get('passed') is True:
+        basic_runtime_text = ('基础案例 CLI 运行登记在 `execution_evidence.basic_rss`：' +
+                              str(basic_runtime.get('count', len(basic_runtime.get('records', [])))) +
+                              ' 个基础 RSS 运行成功并通过输出检查。')
+        checks = basic_runtime.get('regression', {})
+        if checks.get('passed') is True and checks.get('tests', 0) > 0:
+            basic_runtime_text += ('另有 ' + str(checks['tests']) +
+                                   ' 项真实 CLI 回归验证末态交付和延时开断、支路电流与重求解。')
+        basic_runtime_text += '具体二进制、输入身份及验证范围见 JSON；CLI 成功不扩张为新增 OpenDSS 数值对标。'
     regression = data['execution_evidence'].get('current_tip_regression', {})
     regression_text = ('实际回归尚未登记。' if not regression else
                        '已登记的历史回归：MEMS库' + str(regression['mems_library_passed']) + '项及dss_script ' + str(regression['dss_script_passed']) +
@@ -287,8 +298,9 @@ def render(data):
               '当前完整日使用[IEEE123 双 AOE 原生入口](../strategies/ieee123_microgrid_aoe/README.md)；它与旧单工作点快照的研究范围不同。课件第三版数值与实验保留原身份，重新生成此索引不重建 PPTX，也不重跑课件实验。', '',
               '## 已登记的实际验证记录', '',
               '基础案例迁移前的十八项[旧运行记录](history/basic_examples/execution-before-move.json)保留原路径、哈希和结果；它们不作为新目录的运行证据。机器清单格式为 `dss.example-entrypoints/2`，基础入口使用 `basic_rss` 字段。', '',
-              '目录迁移的[已有二进制点检](history/basic_examples/migration-runtime.json)共运行十八项：十七项成功，开关控制一项报告 `aoe_strategy_unknown_target`。同一二进制在隔离目录运行迁移前原文件复现相同拒绝；这一记录没有登记为十八项全部通过，也不作为最新源码的构建验证。', '',
-              'JSON 的 `execution_evidence` 登记其余保留的PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试；已移除教学快照的旧运行记录单独归档。' + regression_text + '入口的CLI成功不扩张为新增OpenDSS逐点对标。', '',
+              '目录迁移时的[旧二进制点检](history/basic_examples/migration-runtime.json)共运行十八项：十七项成功，开关控制一项报告 `aoe_strategy_unknown_target`。同一二进制在隔离目录运行迁移前原文件复现相同拒绝；这份历史报告保留失败原貌，与后续修复验收分别登记。', '',
+              basic_runtime_text, '',
+              'JSON 的 `execution_evidence` 还登记PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试；已移除教学快照的旧运行记录单独归档。' + regression_text + '入口的CLI成功不扩张为新增OpenDSS逐点对标。', '',
               '## 更新目录', '', '```bash',
               'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --write',
               'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check', '```', '',

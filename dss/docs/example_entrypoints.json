@@ -9436,8 +9436,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/4bus_dy_run.rss",
@@ -9464,8 +9470,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/IEEE13Nodeckt_harmonic_run.rss",
@@ -9493,8 +9505,14 @@
         "with_dsa_mumps（或相应数值后端）"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss",
@@ -9526,8 +9544,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/aoe_switch_control_qsts.rss",
@@ -9560,8 +9584,14 @@
         "with_dsa_mumps（或相应数值后端）"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/bmopf_4bus_power_flow.rss",
@@ -9589,8 +9619,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss",
@@ -9618,8 +9654,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/bmopf_ieee34_power_flow.rss",
@@ -9647,8 +9689,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss",
@@ -9737,8 +9785,14 @@
         "with_dsa_mumps（或相应数值后端）"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "显式三轮数据交换，不保证第三轮收敛；不是 HELICS 联邦"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "显式三轮数据交换，不保证第三轮收敛；不是 HELICS 联邦",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/ieee123_power_flow.rss",
@@ -9766,8 +9820,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/ieee13_daily_qsts.rss",
@@ -9795,8 +9855,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "原生 QSTS 默认导出末态；全部时步须显式 result_steps=\"all\"，策略累计审计按各表合同",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/ieee13_harmonic.rss",
@@ -9825,8 +9891,14 @@
         "with_dsa_mumps（或相应数值后端）"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/ieee13_power_flow.rss",
@@ -9854,8 +9926,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/ieee13_short_circuit.rss",
@@ -9883,8 +9961,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/ieee34Mod1_harmonic_run.rss",
@@ -9912,8 +9996,14 @@
         "with_dsa_mumps（或相应数值后端）"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/ieee34_harmonic.rss",
@@ -9942,8 +10032,14 @@
         "with_dsa_mumps（或相应数值后端）"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/ieee34_power_flow.rss",
@@ -9971,8 +10067,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     },
     {
       "path": "sparrowzz/dss/basic/ieee34_short_circuit.rss",
@@ -10000,8 +10102,14 @@
         "aoe-strategy"
       ],
       "python_business_host": false,
-      "evidence_level": "本轮静态入口/显式依赖检查；既有回归见 mems/tests/dss_script.rs；迁移前运行与已有二进制点检见 historical_execution_evidence",
-      "semantic_boundary": "仅脚本声明的研究/输出"
+      "evidence_level": "本轮静态入口/显式依赖检查；已登记运行见 execution_evidence，迁移前记录与旧点检见 historical_execution_evidence",
+      "semantic_boundary": "仅脚本声明的研究/输出",
+      "execution_status": {
+        "exit_code": 0,
+        "passed": true,
+        "expected_failure": false,
+        "scope": "已登记CLI运行及输出；保留原身份，不代表本次重跑或新增独立OpenDSS数值对标"
+      }
     }
   ],
   "strategies": [
@@ -11457,6 +11565,969 @@
         }
       ],
       "scope": "已读取本轮实际日志及正式报告；此处登记既有实际运行，不重新执行case或214bundle"
+    },
+    "basic_rss": {
+      "binary": "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+      "binary_sha256": "85b00c9adad25a5873cfdfb68e7cee9b45661d296d89346e8479c4387e9f87f7",
+      "passed": true,
+      "count": 18,
+      "report_path": "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/execution.json",
+      "scope": "修复开关线路点表后使用已有二进制运行18个基础RSS并检查可读取输出；未重建引擎，未新增OpenDSS数值对标。",
+      "regression": {
+        "command": "TENSOREVAL_BIN=\"$PWD/target/release/tensoreval\" python3 -B sparrowzz/dss/tests/test_switch_control_runtime.py",
+        "passed": true,
+        "tests": 2,
+        "source_sha256": "36d97077eeaf9c53c34e28593de5f37f94173dc388f929eac1ff126f0d65b6cc",
+        "scope": "正式RSS末态交付，以及真实DSS到延时开断、命令审计、支路电流与重求解的集成回归"
+      },
+      "strategy_inputs": {
+        "sparrowzz/dss/strategies/low_voltage_cap/case.json": "38baf65f5b6c15e0edce3e5dc65acc2ce2134b3047cce658c37fe89c7ea6063d",
+        "sparrowzz/dss/strategies/low_voltage_cap/manifest.json": "c5ec7f5fba5928d7da895aed11ff3f408f9cd10c41999e217911b28cfc97d13e",
+        "sparrowzz/dss/strategies/low_voltage_cap/model.csv": "7a0aba35d02b63290dd395474e96a0fb71eff6c0ddb2f2f5ab4a17384ae4a731",
+        "sparrowzz/dss/strategies/low_voltage_cap/points.csv": "a8e1014e9787b310986fb44bc28c3e9854b5305f0f712cf2515e0df13438efb3",
+        "sparrowzz/dss/strategies/switch_control/case.json": "704ccc527a9ab8053f7edcfec50e8599ce717312fbc8bfaa071094d39d326fbe",
+        "sparrowzz/dss/strategies/switch_control/manifest.json": "5af9cab84ba4bd398e5e775b51eccd2e05ffbcfb899cd392d630e277b318e0c1",
+        "sparrowzz/dss/strategies/switch_control/model.csv": "42532a2ca4b208eec9781bc887d3bf5b833f874f3fcd9d2ac59dcdc0473fb2b9",
+        "sparrowzz/dss/strategies/switch_control/points.csv": "af0be75e9d12e527542a62c1e46f469f287f4e1cce1f63003d143f01e2867455"
+      },
+      "records": [
+        {
+          "path": "sparrowzz/dss/basic/4bus_daily_qsts.rss",
+          "source_sha256": "3c0c0656fe98623ef5ac54e6122ea676ad2ff8fff65b00902c79fc6e0578817f",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/4bus_daily_qsts.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/4bus_daily_qsts",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.0161111808847636,
+          "frames": [
+            {
+              "name": "qsts_voltage",
+              "rows": 12,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang",
+                "time",
+                "load_multiplier",
+                "generation_multiplier"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/4bus_dy_run.rss",
+          "source_sha256": "f4d4d3784dc4ad33eeaae055ab0fbf7da4a000fd38d809b9bd18c25c01804b17",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/4bus_dy_run.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/4bus_dy_run",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.013386219972744584,
+          "frames": [
+            {
+              "name": "voltage",
+              "rows": 12,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang",
+                "time",
+                "load_multiplier",
+                "generation_multiplier",
+                "epoch_index",
+                "solve_event_sequence"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/IEEE13Nodeckt_harmonic_run.rss",
+          "source_sha256": "124c311df0beb008c3f6939ead135c98269dd35d58e268f8aa3d98c78be91bcb",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/IEEE13Nodeckt_harmonic_run.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/IEEE13Nodeckt_harmonic_run",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.027083036955446005,
+          "frames": [
+            {
+              "name": "branch_flow",
+              "rows": 532,
+              "columns": [
+                "kind",
+                "element",
+                "terminal",
+                "bus",
+                "phase",
+                "harmonic",
+                "voltage_re",
+                "voltage_im",
+                "voltage_mag",
+                "voltage_angle",
+                "current_re",
+                "current_im",
+                "current_mag",
+                "current_angle",
+                "p",
+                "q",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "branch_sequence",
+              "rows": 378,
+              "columns": [
+                "kind",
+                "element",
+                "terminal",
+                "bus",
+                "harmonic",
+                "sequence",
+                "voltage_re",
+                "voltage_im",
+                "voltage_mag",
+                "voltage_angle",
+                "current_re",
+                "current_im",
+                "current_mag",
+                "current_angle",
+                "p",
+                "q",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "bus_sequence",
+              "rows": 231,
+              "columns": [
+                "bus",
+                "harmonic",
+                "sequence",
+                "voltage_re",
+                "voltage_im",
+                "voltage_mag",
+                "voltage_angle",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "bus_voltage",
+              "rows": 287,
+              "columns": [
+                "bus",
+                "phase",
+                "harmonic",
+                "voltage_mag",
+                "voltage_angle",
+                "thd",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "conductor_flow",
+              "rows": 0,
+              "columns": [
+                "element",
+                "kind",
+                "conductor",
+                "terminal_from",
+                "terminal_to",
+                "bus_from",
+                "bus_to",
+                "harmonic",
+                "v_from_re",
+                "v_from_im",
+                "v_from_mag",
+                "v_to_re",
+                "v_to_im",
+                "v_to_mag",
+                "i_from_re",
+                "i_from_im",
+                "i_from_mag",
+                "i_to_re",
+                "i_to_im",
+                "i_to_mag",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "monitor",
+              "rows": 0,
+              "columns": [
+                "monitor",
+                "harmonic",
+                "mode",
+                "element",
+                "terminal",
+                "phase",
+                "channel",
+                "value",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_angle_deg",
+                "i_re",
+                "i_im",
+                "i_mag",
+                "i_angle_deg",
+                "p",
+                "q",
+                "s_va",
+                "s_angle_deg",
+                "p_loss",
+                "q_loss",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss",
+          "source_sha256": "185d9218268fcf797e0016d041a9a25a822443ef7c9bdac32c39caeef4331c39",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/aoe_low_voltage_cap_qsts",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.030086877988651395,
+          "frames": [
+            {
+              "name": "qsts_voltage",
+              "rows": 2,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang",
+                "time",
+                "load_multiplier",
+                "generation_multiplier"
+              ]
+            },
+            {
+              "name": "strategy_step",
+              "rows": 16,
+              "columns": [
+                "step_index",
+                "planned_time_s",
+                "control_time_s",
+                "candidate_version",
+                "model_id",
+                "row_kind",
+                "scan_status",
+                "skip_reason",
+                "command_count",
+                "event_id",
+                "happened",
+                "action_index",
+                "source_event_id",
+                "target_event_id",
+                "action_status",
+                "strategy_id"
+              ]
+            },
+            {
+              "name": "strategy_summary",
+              "rows": 1,
+              "columns": [
+                "scan_count",
+                "skipped_count"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/aoe_switch_control_qsts.rss",
+          "source_sha256": "9b5267abd168a49a343f06c66478c067bbfc10ece62ddcac1a11e7e6bf1be345",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/aoe_switch_control_qsts.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/aoe_switch_control_qsts",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.023746695835143328,
+          "frames": [
+            {
+              "name": "qsts_voltage",
+              "rows": 3,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang",
+                "time",
+                "load_multiplier",
+                "generation_multiplier"
+              ]
+            },
+            {
+              "name": "strategy_step",
+              "rows": 10,
+              "columns": [
+                "step_index",
+                "planned_time_s",
+                "control_time_s",
+                "candidate_version",
+                "model_id",
+                "row_kind",
+                "scan_status",
+                "skip_reason",
+                "command_count",
+                "event_id",
+                "happened",
+                "action_index",
+                "source_event_id",
+                "target_event_id",
+                "action_status",
+                "strategy_id"
+              ]
+            },
+            {
+              "name": "strategy_summary",
+              "rows": 1,
+              "columns": [
+                "scan_count",
+                "skipped_count"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/bmopf_4bus_power_flow.rss",
+          "source_sha256": "ca832593d87d90a5253c197c96a294c700b87e5ed84f924f3dff496d80f5df41",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/bmopf_4bus_power_flow.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/bmopf_4bus_power_flow",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.018993437057361007,
+          "frames": [
+            {
+              "name": "voltage",
+              "rows": 12,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss",
+          "source_sha256": "ec06dc9d7fb0a5716ade05317bf3da3ca33b3b222a02773a8707a8bad43218d6",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/bmopf_ieee13_power_flow",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.02388875698670745,
+          "frames": [
+            {
+              "name": "voltage",
+              "rows": 41,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/bmopf_ieee34_power_flow.rss",
+          "source_sha256": "a2ce3c33c03677c4ce95c398b5acc89ab35d732b860d01d0f140e1ece70c383f",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/bmopf_ieee34_power_flow.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/bmopf_ieee34_power_flow",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.026254755910485983,
+          "frames": [
+            {
+              "name": "voltage",
+              "rows": 95,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss",
+          "source_sha256": "53066efdcd96dfe7f51ebd3349540ba2d38c4a13069ad32c11e91b3ee8ee9037",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/case14_4bus_master_slave_pf",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.08889664290472865,
+          "frames": [
+            {
+              "name": "td_iteration_report",
+              "rows": 4,
+              "columns": [
+                "col_0",
+                "col_1",
+                "transmission_success",
+                "distribution_converged"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/ieee123_power_flow.rss",
+          "source_sha256": "df4e95192deb236d860833bf97276a736ecf3965404e395421c5ce9099f34e8a",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/ieee123_power_flow.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee123_power_flow",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.05249355803243816,
+          "frames": [
+            {
+              "name": "voltage",
+              "rows": 278,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/ieee13_daily_qsts.rss",
+          "source_sha256": "b2e505753d3f691e4d512b21c6ee5e4bd132083a2953775b89ff19625790df6a",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/ieee13_daily_qsts.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee13_daily_qsts",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.031933302991092205,
+          "frames": [
+            {
+              "name": "qsts_load_state",
+              "rows": 15,
+              "columns": [
+                "load",
+                "bus",
+                "requested_p",
+                "requested_q",
+                "served_p",
+                "served_q",
+                "v_min_pu",
+                "deenergized",
+                "time",
+                "load_multiplier",
+                "generation_multiplier"
+              ]
+            },
+            {
+              "name": "qsts_summary",
+              "rows": 1,
+              "columns": [
+                "method",
+                "converged",
+                "control_iterations",
+                "control_actions",
+                "control_time",
+                "solve_count",
+                "plan_builds",
+                "last_iterations",
+                "total_iterations",
+                "p_loss",
+                "q_loss",
+                "violation_count",
+                "max_violation_ratio",
+                "time",
+                "load_multiplier",
+                "generation_multiplier"
+              ]
+            },
+            {
+              "name": "qsts_voltage",
+              "rows": 41,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang",
+                "time",
+                "load_multiplier",
+                "generation_multiplier"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/ieee13_harmonic.rss",
+          "source_sha256": "46afeda55da7117df1979a25b16e804341171fb237f4357ccce2c3a5d7f55c6d",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/ieee13_harmonic.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee13_harmonic",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.04427682491950691,
+          "frames": [
+            {
+              "name": "harmonic_voltage",
+              "rows": 287,
+              "columns": [
+                "bus",
+                "phase",
+                "harmonic",
+                "voltage_mag",
+                "voltage_angle",
+                "thd"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/ieee13_power_flow.rss",
+          "source_sha256": "a6eee0411718df826bae290e9ac090f9f8c16340e2c613a3f1ce5f69bb9f4809",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/ieee13_power_flow.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee13_power_flow",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.028036218136548996,
+          "frames": [
+            {
+              "name": "voltage",
+              "rows": 41,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/ieee13_short_circuit.rss",
+          "source_sha256": "fbce34b30c1a26c378f827fe0e2d6676704717de96daa406677e6fd9e34f6336",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/ieee13_short_circuit.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee13_short_circuit",
+            "--output-format",
+            "parquet"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.06886710110120475,
+          "frames": [
+            {
+              "name": "fault_result",
+              "format": "parquet",
+              "rows": 1,
+              "bytes": 5182,
+              "readback_command": [
+                "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+                "--df",
+                "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/read-fault.rss",
+                "--input",
+                "fault=/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee13_short_circuit/fault_result.parquet",
+                "--result-dir",
+                "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee13_short_circuit/readback",
+                "--output-format",
+                "csv"
+              ],
+              "readback_bus": "652"
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/ieee34Mod1_harmonic_run.rss",
+          "source_sha256": "b83ca4c4cbc4daac6e122a3a73002b6ebdd37720afd541f06e0904e96b249f8d",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/ieee34Mod1_harmonic_run.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee34Mod1_harmonic_run",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.06485676905140281,
+          "frames": [
+            {
+              "name": "branch_flow",
+              "rows": 1288,
+              "columns": [
+                "kind",
+                "element",
+                "terminal",
+                "bus",
+                "phase",
+                "harmonic",
+                "voltage_re",
+                "voltage_im",
+                "voltage_mag",
+                "voltage_angle",
+                "current_re",
+                "current_im",
+                "current_mag",
+                "current_angle",
+                "p",
+                "q",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "branch_sequence",
+              "rows": 1092,
+              "columns": [
+                "kind",
+                "element",
+                "terminal",
+                "bus",
+                "harmonic",
+                "sequence",
+                "voltage_re",
+                "voltage_im",
+                "voltage_mag",
+                "voltage_angle",
+                "current_re",
+                "current_im",
+                "current_mag",
+                "current_angle",
+                "p",
+                "q",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "bus_sequence",
+              "rows": 609,
+              "columns": [
+                "bus",
+                "harmonic",
+                "sequence",
+                "voltage_re",
+                "voltage_im",
+                "voltage_mag",
+                "voltage_angle",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "bus_voltage",
+              "rows": 665,
+              "columns": [
+                "bus",
+                "phase",
+                "harmonic",
+                "voltage_mag",
+                "voltage_angle",
+                "thd",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "conductor_flow",
+              "rows": 0,
+              "columns": [
+                "element",
+                "kind",
+                "conductor",
+                "terminal_from",
+                "terminal_to",
+                "bus_from",
+                "bus_to",
+                "harmonic",
+                "v_from_re",
+                "v_from_im",
+                "v_from_mag",
+                "v_to_re",
+                "v_to_im",
+                "v_to_mag",
+                "i_from_re",
+                "i_from_im",
+                "i_from_mag",
+                "i_to_re",
+                "i_to_im",
+                "i_to_mag",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            },
+            {
+              "name": "monitor",
+              "rows": 0,
+              "columns": [
+                "monitor",
+                "harmonic",
+                "mode",
+                "element",
+                "terminal",
+                "phase",
+                "channel",
+                "value",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_angle_deg",
+                "i_re",
+                "i_im",
+                "i_mag",
+                "i_angle_deg",
+                "p",
+                "q",
+                "s_va",
+                "s_angle_deg",
+                "p_loss",
+                "q_loss",
+                "frequency_order",
+                "frequency_hz",
+                "step_index",
+                "time_s"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/ieee34_harmonic.rss",
+          "source_sha256": "942c4fa0e38bc4d2a74e1069fccbd0c16e9a4c091fbf193419c528dfa23fea5f",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/ieee34_harmonic.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee34_harmonic",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.04025743110105395,
+          "frames": [
+            {
+              "name": "harmonic_voltage",
+              "rows": 665,
+              "columns": [
+                "bus",
+                "phase",
+                "harmonic",
+                "voltage_mag",
+                "voltage_angle",
+                "thd"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/ieee34_power_flow.rss",
+          "source_sha256": "aa72087513f64af1cea7656e75603c166dc36352f6673f9488eba3250088353f",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/ieee34_power_flow.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee34_power_flow",
+            "--output-format",
+            "csv"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.031831127125769854,
+          "frames": [
+            {
+              "name": "voltage",
+              "rows": 95,
+              "columns": [
+                "bus",
+                "phase",
+                "v_re",
+                "v_im",
+                "v_mag",
+                "v_ang"
+              ]
+            }
+          ]
+        },
+        {
+          "path": "sparrowzz/dss/basic/ieee34_short_circuit.rss",
+          "source_sha256": "ff0eb14d64b39191a71ef1ca4aaf18c8e595e42566d7eeff65bd537f17f41c14",
+          "command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "sparrowzz/dss/basic/ieee34_short_circuit.rss",
+            "--result-dir",
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee34_short_circuit",
+            "--output-format",
+            "parquet"
+          ],
+          "exit_code": 0,
+          "passed": true,
+          "seconds": 0.05570691614411771,
+          "frames": [
+            {
+              "name": "fault_result",
+              "format": "parquet",
+              "rows": 1,
+              "bytes": 5182,
+              "readback_command": [
+                "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+                "--df",
+                "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/read-fault.rss",
+                "--input",
+                "fault=/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee34_short_circuit/fault_result.parquet",
+                "--result-dir",
+                "/home/dongshufeng/IdeaProjects/eig-rs/target/dss-switch-control-fix-aui7g1o4/ieee34_short_circuit/readback",
+                "--output-format",
+                "csv"
+              ],
+              "readback_bus": "810"
+            }
+          ]
+        }
+      ]
     }
   },
   "errors": []

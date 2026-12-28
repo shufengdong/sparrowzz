@@ -4,6 +4,8 @@ from pathlib import Path
 import tempfile
 import json
 import hashlib
+from contextlib import redirect_stdout
+import io
 from unittest.mock import patch
 import unittest
 MODULE = Path(__file__).resolve().with_name('audit_example_entrypoints.py')
@@ -11,6 +13,19 @@ spec = importlib.util.spec_from_file_location('audit_example_entrypoints', MODUL
 audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 class AuditContract(unittest.TestCase):
+    def test_execution_report_registration_accepts_missing_optional_regression_metadata(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            report = {'basic_rss': {'passed': True, 'count': 0, 'records': []}}
+            incoming = root / 'report.json'
+            incoming.write_text(json.dumps(report))
+            catalog = root / 'catalog.json'
+            document = root / 'catalog.md'
+            with patch.object(audit, 'CATALOG', catalog), patch.object(audit, 'DOCUMENT', document), \
+                    patch('sys.argv', ['audit', '--write', '--execution-report', str(incoming)]), redirect_stdout(io.StringIO()):
+                self.assertEqual(audit.main(), 0)
+            self.assertEqual(json.loads(catalog.read_text())['execution_evidence'], report)
+            self.assertTrue(document.is_file())
     def test_basic_inventory_checks_models_and_recursive_txt_dependencies(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
