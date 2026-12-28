@@ -1,7 +1,8 @@
 # tensoreval 命令行使用与暂态仿真参考
 
 本文描述单进程仿真工具 `tensoreval`。外部 PLCC 闭环、保护策略场景及实时循环使用
-[`tensoreval-hil`](hil.md)，HELICS 联合仿真使用 [`tensoreval-helics`](helics.md)。
+[`tensoreval-hil`](tensoreval-hil.md)，HELICS 联合仿真使用 [`tensoreval-helics`](tensoreval-helics.md)。
+初次使用先看[场景与运行主指南](tensoreval.md)；跨工具的选择见[三个工具总索引](README.md)。
 `tensoreval` 命令格式统一写为：
 
 ```text
@@ -16,39 +17,13 @@ tensoreval [参数] 输入
 例如 `--dss-to-rss`、`--audit-dss-results` 继续使用 `tensoreval`；HIL 的 `--study` 则表示
 服务研究 JSON，不能把普通转换命令中的研究选择参数直接移植过去。
 `--result-dir` 用于完整脚本的具名表导出；HIL 场景和 IEC104 文件试验使用 `--out`，
-具体入口选择见[HIL 使用说明](hil.md#选择输入入口)。
+具体入口选择见[HIL 使用说明](tensoreval-hil.md#选择输入入口)。
 
 ## 0. 快速开始：运行仓库中的 bundle 并保存结果
 
-下载 `tensoreval`：访问[下载地址](https://sgool.zju.edu.cn/zh-CN/solutions/calculator/)。
-
-以下命令在仓库根目录执行，并假定 `tensoreval` 已在 `PATH` 中；本地构建后也可替换为
-`./target/release/tensoreval`。输入或输出路径包含空格时，需要用引号包裹整个路径。
-
-只在终端查看结果：
-
-```bash
-tensoreval sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle
-```
-
-保存完整 CSV 结果：
-
-```bash
-tensoreval --result-dir /tmp/ieee13-csv \
-  sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle
-```
-
-该 bundle 声明的结果只有 `voltage`，因此生成 `/tmp/ieee13-csv/voltage.csv`。希望保留字段
-类型、空值和 List 等嵌套结构时，使用 Parquet；它也适合批量仿真和后续程序读取：
-
-```bash
-tensoreval --verbose --result-dir /tmp/ieee13-parquet --output-format parquet \
-  sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle
-```
-
-这会生成 `/tmp/ieee13-parquet/voltage.parquet`，同时在终端打印表格和 schema。
-**`--result-dir` 完整保存本次执行返回的全部结果表，但不会额外请求电流、功率、损耗或其他
-内部计算数据。**输出范围、文件格式和失败行为见第 3 节。
+获取程序可访问[下载地址](https://sgool.zju.edu.cn/zh-CN/solutions/calculator/)。
+首次选择输入、运行示例与结果判读统一见 [tensoreval 主指南](tensoreval.md)。
+本页维护参数组合、构建功能和输出合同；结果范围、格式与覆盖规则见[输出协议](#3-输出协议)。
 
 ## 1. 构建能力
 

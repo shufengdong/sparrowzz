@@ -5,7 +5,7 @@
 本目录保存 AI Agent 根据 ZJUDSS 仿真反馈生成并验证的最终 V3 AOE 策略及完整实验档案。`points.csv`、`model.csv` 与案例中冻结的 V3 逐字节一致；当前 `manifest.json` 的模型列表已统一改为 `control_models`。
 字段更名会改变清单字节及其 SHA-256，已有复验记录的清单引用已同步更新。这次格式迁移没有重新执行历史数值仿真。
 
-Git 保留维护的策略、场景、程序、说明及文档引用的 SVG；原始运行结果、迁移记录和冻结证据只在本地保留，见[生成物约定](../../docs/generated_artifacts.md)。本文的验证数据来自历史实验；原始结果及身份记录的链接需要本地资料。干净检出可以运行新的仿真，完整历史对照另需历史结果与身份记录。
+Git 保留维护的策略、场景、程序、说明及文档引用的 SVG；原始运行结果、迁移记录和冻结证据只在本地保留，见[生成物约定](../../docs/documentation_maintenance.md#案例资源与生成物)。本文的验证数据来自历史实验；原始结果及身份记录的链接需要本地资料。干净检出可以运行新的仿真，完整历史对照另需历史结果与身份记录。
 
 生成、部署、评估及两次修订的完整记录见 [案例过程](experiment_archive/Codex与AOE控制策略闭环验证案例.md)。V1～V3、校准与失败记录、全部场景和原始验证结果已集中迁入 [完整实验档案](experiment_archive/README.md)。迁移文件身份与检查结果见 [档案迁移记录](archive_migration.json)。
 
@@ -59,7 +59,7 @@ IEEE13 改造馈线，675 接入 3 MW 光伏，逆变器容量 3.6 MVA，原始�
 独立 HIL 案例已包含全部运行资源。在 `dss/hil/rss_controller` 目录执行
 `tensoreval-hil --df --hil-config ieee13.toml ieee13.rss`，即可在外部 PLCC 执行 AOE；
 物理求解与后处理继续沿用原 RSS。独立 HIL 配置只描述控制器与通信，
-命令、后端和真实运行记录见 [HIL 使用说明](../../docs/hil.md)及 [完整 RSS 控制器案例](../../hil/rss_controller/README.md)。
+命令、后端和真实运行记录见 [HIL 使用说明](../../docs/tensoreval-hil.md)及 [完整 RSS 控制器案例](../../hil/rss_controller/README.md)。
 
 当前入口为 [`native/main.rss`](native/main.rss)，从 eig-rs 根目录由 `tensoreval` 直接执行。网络来自原 Rust 案例的 `psa/tests/bmopf/ieee13.json`，离线只将源幅值乘以 1.025，并新增同参数的 675 三相通用 GFL 光伏。`native/load_shape.csv` 逐项投影原 `validation_final.json`；V3 模型、点表与 20 s 命令延时保持原样。运行使用精确线路模型、`DUTY` / `TIME`、10 s 外部步长、120 步，并通过 `result_steps="all"` 导出全部时步。
 

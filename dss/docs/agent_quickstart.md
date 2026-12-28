@@ -1,6 +1,15 @@
-# 智能体编写 RSS 仿真脚本快速指南
+# 智能体选择仿真入口与编写 RSS 指南
 
-本文给出从用户需求到可运行 `.rss` 的固定步骤。函数签名和表结构分别以
+先按[三个工具总索引](README.md)选择入口，再决定是否需要编写 RSS：
+
+| 研究目标 | 首选入口 | 后续工作 |
+|---|---|---|
+| 独立分析或同进程物理与策略 | [`tensoreval`](tensoreval.md) | 复用现有 RSS/bundle，或按本页步骤编写脚本 |
+| 保护场景、外部 PLCC 或实时 I/O | [`tensoreval-hil`](tensoreval-hil.md) | 优先选择场景/控制器配置；完整 RSS 可沿用普通脚本合同 |
+| 多角色交换数据与联邦时间协调 | [`tensoreval-helics`](tensoreval-helics.md) | 选择已有案例，再按专用合同准备角色、模型与输入表 |
+
+本页后续步骤描述 RSS 的编写和接口检查，不把 HELICS 联邦改写成普通单进程脚本。
+函数签名和表结构分别以
 [DSA 函数参考](dsa_function_reference.md) 和
 [DataFrame schema 参考](dataframe_schema_reference.md) 为准。代码生成器还必须读取
 [`catalog/study_facades.json`](catalog/study_facades.json)：它是逐门面参数位置、
@@ -20,7 +29,7 @@
 ## 1. 先把需求归入分析类型
 
 先确定运行入口：单进程 RSS 分析使用 `tensoreval`；外部 PLCC/IEC104 闭环、保护策略场景或实时循环
-使用 [`tensoreval-hil`](hil.md)；HELICS 联合仿真使用 [`tensoreval-helics`](helics.md)。
+使用 [`tensoreval-hil`](tensoreval-hil.md)；HELICS 联合仿真使用 [`tensoreval-helics`](tensoreval-helics.md#docs-overview)。
 HIL 可直接运行同一完整 `.rss` 或 `.rssbundle`；有必要时用 `--hil-config` 提供独立控制器/通信配置，不把物理参数重复写入 HIL 配置。
 已有标准保护或通信案例时，优先从 [`hil/`](../hil/README.md) 选择对应 TOML，通过 `--scenario` 运行；
 不为选择一项案例另造 RSS、Rust 包装入口或生成步骤。场景报告使用 `--out`，完整 RSS 导出使用

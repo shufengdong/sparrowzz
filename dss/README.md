@@ -14,10 +14,12 @@ RSS 脚本统一使用 `.rss` 扩展名；各案例的运行入口与验证范�
 
 从现有 OpenDSS 模型和 Python 仿真脚本迁移时，请参阅
 [从 OpenDSS Python 脚本迁移到 RSS](docs/opendss_to_rss.md)。
+三种仿真需求分别从 [tensoreval](docs/tensoreval.md)、[tensoreval-hil](docs/tensoreval-hil.md)、
+[tensoreval-helics](docs/tensoreval-helics.md)主指南进入，工具选择与共享参考见[文档总索引](docs/README.md)。
 完整命令行模式和暂态入口见 [tensoreval 命令行与暂态仿真参考](docs/tensoreval_cli_reference.md)；
 语法、函数、schema、兼容范围和智能体编写指南见 [`docs/README.md`](docs/README.md)。
 HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README.md) 和
-[`docs/helics.md`](docs/helics.md)。
+[HELICS 主指南](docs/tensoreval-helics.md#docs-overview)。
 
 AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字段统一为 `control_models`；
 已经生成的策略案例及资料快照也已迁移，不再接受旧 `models` 清单字段。
@@ -26,7 +28,7 @@ AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字�
 `python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check` 检查非 bundle 入口。
 官方源树 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/README.md)。
 教学稳态快照的受控输入及正负示例见[微网教学快照](examples/microgrid_snapshots/README.md)。
-生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/generated_artifacts.md)。
+生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/documentation_maintenance.md#案例资源与生成物)。
 历史数值证据保留原身份；CLI 运行成功与独立数值对标分别说明。
 `models/` 保存 DSS 电气网络模型，AOE 控制模型放在策略包的 `aoes/` 中。
 
@@ -43,16 +45,13 @@ AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字�
 | [`examples/`](examples/microgrid_snapshots/README.md) | 微网教学快照及正向、预期拒绝示例 |
 | [`docs/`](docs/README.md)、`tools/`、`notes/` | 使用合同、离线维护工具与专题资料 |
 
-| 输入 | 相对路径基准 | 复制运行时要保留什么 |
-|---|---|---|
-| 普通 RSS | 启动进程的工作目录；指定 `--hil-config` 不改变它 | 脚本和引用资源，以及 README 规定的启动位置 |
-| `.rssbundle` | bundle 自身的资源布局 | 完整包目录；不要只复制 `main.rss` |
-| HIL `--scenario FILE.toml` | DSS 路径相对场景 TOML 所在目录 | 标准案例的配置目录与相邻 `models/` |
-| HIL `controller --config FILE.toml` | `case_dir` 相对配置文件，案例资源相对 `case_dir` | 对应案例目录的全部运行输入 |
+输入路径与资源搬移规则分别见[普通脚本与 bundle 输入](docs/tensoreval_cli_reference.md#2-输入模式)、
+[HIL 配置与路径](docs/hil-input-reference.md#配置入口与路径基准)和[HELICS 资源准备](docs/tensoreval-helics.md#准备程序与资源)。
+按所选案例 README 确定启动位置和需要一起复制的资源。
 
 标准保护和通信案例可以直接选择一份 TOML 运行，不需要 Python 生成步骤；
 完整 RSS 本地执行只需 `tensoreval-hil`，外部控制时再准备对应的 `plcc`。
-案例选择、报告模式和输出目录参数见[HIL 使用说明](docs/hil.md)。
+案例选择、报告模式和输出目录参数见[HIL 使用说明](docs/tensoreval-hil.md)。
 
 ## 定位
 
@@ -101,8 +100,8 @@ DSS 导入不会自动加载策略。性能数据按各自模型、算法、后�
 | 工具 | 用途 | 输入入口 |
 |---|---|---|
 | `tensoreval` | 单进程网络分析与 AOE 策略仿真 | RSS、DSS 或 `.rssbundle` |
-| `tensoreval-helics` | HELICS 联合仿真 | 角色与案例配置，见 [HELICS 文档](docs/helics.md) |
-| `tensoreval-hil` | 保护策略场景、实时循环与外部 PLCC 闭环 | 完整 RSS/DSS/rssbundle，或显式 `--scenario`／`controller --config`；见 [HIL 使用说明](docs/hil.md) |
+| `tensoreval-helics` | HELICS 联合仿真 | 角色与案例配置，见 [HELICS 主指南](docs/tensoreval-helics.md) |
+| `tensoreval-hil` | 保护策略场景、实时循环与外部 PLCC 闭环 | 完整 RSS/DSS/rssbundle，或显式 `--scenario`／`controller --config`；见 [HIL 使用说明](docs/tensoreval-hil.md) |
 
 `tensoreval-hil` 是 eig-rs 中 `psa-hil` crate 的可执行文件名，完整脚本路径与 tensoreval 共用执行库。
 同一脚本保留模型、求解、AOE 与后处理；`--hil-config` 只补充外部控制器和通信分配，不重复声明物理研究。
@@ -543,16 +542,8 @@ tensoreval --df sparrowzz/dss/case14_4bus_master_slave_pf.rss
 tensoreval --df sparrowzz/dss/ieee13_harmonic.rss
 ```
 
-需要本地构建时，显式关闭默认功能并列出发布功能集合。例如包含 MUMPS 的普通仿真程序：
-
-```bash
-cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
-target/release/tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
-```
-
-只需要辐射状求解时可使用[命令行参考](docs/tensoreval_cli_reference.md#1-构建能力)中的无原生稀疏后端构建；
-AOE 的 MILP/NLP 动作还需相应优化后端。HIL 程序的构建命令和 PLCC 功能集合见
-[HIL 构建说明](docs/hil.md#二进制能力与开发构建)。
+普通工具的功能和数值后端按[构建参考](docs/tensoreval_cli_reference.md#1-构建能力)选择，
+HIL 与 HELICS 的要求分别见[HIL 构建](docs/tensoreval-hil.md#二进制能力与开发构建)和[HELICS 兼容合同](docs/tensoreval-helics.md#版本与运行边界)。
+准备好相应二进制后，按各案例命令运行。
 
 HIL 运行案例统一位于 [`hil/`](hil/README.md)，包含全部运行文件，使用 `tensoreval-hil` 与必要的 `plcc` 即可运行，无需 Rust example 或 Python 生成步骤。

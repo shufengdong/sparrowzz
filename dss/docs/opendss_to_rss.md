@@ -1,5 +1,7 @@
 # 从 OpenDSS Python 脚本迁移到 RSS
 
+本页描述 [tensoreval](tensoreval.md) 的研究迁移路径。产出的完整 RSS 可按 [HIL](tensoreval-hil.md)合同接外部控制器；联邦角色和联合时间推进按 [HELICS](tensoreval-helics.md)案例组织。
+
 本文面向已经使用 OpenDSS 或 OpenDSSDirect.py 的配电网仿真用户，说明如何保留现有
 `.dss` 模型文件，并把“载入模型、执行分析、读取结果和后处理”迁移到 `tensoreval`
 执行的 RustScriptSimulation（RSS）脚本。

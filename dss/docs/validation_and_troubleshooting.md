@@ -1,5 +1,13 @@
 # 验证与故障排查
 
+先按[工具总索引](README.md)确定当前执行路径，避免在不同输入和结果合同之间套用参数：
+
+| 工具 | 先检查 | 继续排查 |
+|---|---|---|
+| `tensoreval` | RSS/DSS/bundle、功能与后端、具名表和导出 | 本页的解析、schema、求解与暂态章节；[主指南](tensoreval.md) |
+| `tensoreval-hil` | `--scenario`、完整 RSS 或 `controller` 配置，策略报告与退出码 | [HIL 入口与结果](#hil-入口与结果排查)、[主指南](tensoreval-hil.md) |
+| `tensoreval-helics` | capabilities/contract、案例资源、角色日志与联邦时间 | [主指南](tensoreval-helics.md)、[稳定错误码](catalog/helics-errors.json)和[兼容合同](tensoreval-helics.md#version-matching) |
+
 RSS 脚本的验证分三层：语法和依赖图、DataFrame/分析契约、与独立基准的数值一致性。
 “脚本能运行”只覆盖前两层；需要声明 OpenDSS 数值等价时，还必须完成第三层。
 当前目录要求按[案例验收规则](example_acceptance.md)确定，不能把运行成功直接写成数值对标通过。
@@ -459,7 +467,8 @@ Storage/PVSystem 的 GFM 激活再进入一次 Dynamic；其他组合会返回
 ## HIL 入口与结果排查
 
 先确定执行的是完整脚本、场景 TOML，还是 IEC104 文件试验。
-同名 `hil.toml` 不保证结构相同；参数与路径基准见[HIL 使用说明](hil.md)。
+同名 `hil.toml` 不保证结构相同；参数与路径基准见[HIL 输入参考](hil-input-reference.md)，
+输出、退出码与复核范围见[HIL 结果参考](hil-result-reference.md)。
 
 | 现象 | 检查方法 |
 |---|---|

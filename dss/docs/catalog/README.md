@@ -19,9 +19,10 @@
 ## PSA HELICS 独立合同
 
 HELICS 的协议为 `psa-helics-parquet-v1`，案例目录为 `dss/helics/catalog.json`。应用文档从
-当前启用 `native-helics,mumps` 的类型注册表生成，文件均使用 `helics-` 前缀：
+当前启用 `native-helics,mumps` 的类型注册表生成：主指南为 `tensoreval-helics.md`，
+输入和结果各自保留参考页，机器 JSON 使用 `helics-` 前缀。
 
-- [`helics-manifest.json`](helics-manifest.json)：13 个文件的哈希、字节数与章节索引；
+- [`helics-manifest.json`](helics-manifest.json)：三份 Markdown 与六份机器目录的哈希、字节数与章节索引，不包含清单自身；
 - [`helics-document_index.json`](helics-document_index.json)：按稳定 section ID、文件和锚点检索；
 - [`helics-engine.json`](helics-engine.json)：协议、版本、实际能力和公开命令；应与目标程序的 `cosim contract --json` 相同；
 - [`helics-studies.json`](helics-studies.json)：研究可用性与完整输入/结果合同；
@@ -38,7 +39,7 @@ QSTS 在上述构建中可用；一微网案例仅投影 `mg1`，曲线须覆盖
 tensoreval-helics api-docs --layout helics --out sparrowzz/dss/docs --verify
 ```
 
-文档按需读取的入口和实际应用流程见 [HELICS 文档](../helics.md)。
+文档按需读取的入口和实际应用流程见 [HELICS 文档](../tensoreval-helics.md#docs-overview)。
 zjudss 集成约定为重启时读取并发布新的不可变资源快照，新研究使用当前快照、既有运行保留其
 冻结身份；实际服务端的确认、CAS、权限及配额流程需另行验收，不能由本仓库 CLI 校验推断已实现。
 

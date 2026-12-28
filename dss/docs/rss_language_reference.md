@@ -1,5 +1,7 @@
 # RSDss（`.rss`）语言参考
 
+本页是 `tensoreval` 与 HIL 完整脚本路径共享的语言参考。场景选择先读[三个工具总索引](README.md)，普通脚本从 [tensoreval 主指南](tensoreval.md)开始；HELICS 的角色输入遵循其[专用合同](tensoreval-helics.md)。
+
 RSDss 是面向 DataFrame 和配电系统分析的 RustScript 方言。`.rss` 是本目录采用的脚本
 扩展名；`tensoreval --dataframe`（简写 `--df`）先用 `eig-expr` RustScript 解析器读取
 程序，再把顶层声明编译为 RSDss 依赖图。RSDss 文件不是 Rust 源码，也不是 OpenDSS

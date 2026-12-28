@@ -1,10 +1,87 @@
-# 案例生成物与 Git 提交约定
+# 文档、案例资源与发布维护
 
-以是否为运行或文档依赖决定是否提交：tensoreval 与案例运行器必需的电气模型、RSS、策略、点表、场景及运行清单，以及 README 和已入库说明文档引用的 SVG，即使由脚本生成，也必须随 Git 保存。生成脚本和说明文档同时保留。原始运行结果、冻结副本、未被文档引用的图表、PNG 预览和自动报告只保存在本地，通过目录内的 `.gitignore` 排除；不要用 `git add -f` 加入这些输出。忽略规则不会删除本地文件。
+[三个工具总索引](README.md) · [tensoreval](tensoreval.md) · [HIL](tensoreval-hil.md) · [HELICS](tensoreval-helics.md)
 
-本页说明 HIL 案例、IEEE123 微网、IEEE13 光伏控制、相关课件和本地运行环境的生成物边界。
-按路径及生成入口判断文件用途，不能用全局 `*.csv`、`*.json`、`*.svg` 规则代替盘点：
-同一扩展名也用于维护的策略、场景、机器接口合同和测试输入。
+本页统一说明文档与机器合同、生成输入、运行产物和发布证据的维护规则。
+仿真操作按各工具主指南执行；案例数量和发布状态由对应案例索引及原始证据维护。
+
+## 共享执行合同
+
+| 要维护的内容 | 权威参考 |
+|---|---|
+| RSS 参数、函数、输入表和结果条件 | [机器目录](catalog/README.md)、[DSA 函数](dsa_function_reference.md)、[DataFrame schema](dataframe_schema_reference.md) |
+| 普通输入、转换、算法与导出参数 | [tensoreval CLI](tensoreval_cli_reference.md)、[严格转换](dss_to_rss.md) |
+| HIL 场景、控制器配置与报告 | [HIL 主指南](tensoreval-hil.md)、[输入参考](hil-input-reference.md)、[结果参考](hil-result-reference.md)；实现协议见模块长期合同 |
+| HELICS 角色、输入与交付协议 | [生成 API](tensoreval-helics.md#docs-overview)、[兼容合同](tensoreval-helics.md#version-matching)与 `catalog/helics-*` |
+| 直接调用与受管目录的公开范围 | [门面边界](dsa_function_reference.md#直接调用与受管目录边界)、[目录格式](catalog/README.md) |
+
+目录消费者联合读取函数、DataFrame、研究门面和案例投影合同；输入类别、版本条件与结果映射
+按机器合同解释，不根据函数名或内部结构推断。直接执行可用与受管目录已发布分别记录。
+具体 arity、列清单、协议版本和能力范围统一从相应参考与机器合同查阅。
+
+## 可信来源
+
+先识别目标工具，再沿对应实现判断行为：
+
+| 工具 | 入口与合同来源 |
+|---|---|
+| `tensoreval` | `mems` 的 CLI 与共享执行库、RSDss/DSA 函数分派 |
+| `tensoreval-hil` | `psa-hil/src/bin/tensoreval-hil.rs` 的分派、场景/服务/控制器解析；完整脚本再进入共享执行库 |
+| `tensoreval-helics` | `psa-helics/src/bin/tensoreval-helics.rs`、当前 `capabilities`、`cosim contract` 与应用类型注册表 |
+
+共享 RSS 与 PSA 分析路径内，按下列优先级判断实际行为：
+
+1. `tensoreval` 当前发布版本中的 RSDss 整表和 DSA 函数分派实现；
+2. `tensoreval` 当前发布版本中的 DataFrame 函数和表达式翻译实现；
+3. `psa/src/dsa/parse/` 及各分析模块的表解析器：schema、默认值和校验；
+4. 随发布版本执行的集成测试与 `psa/tests/`：可执行行为和数值边界；
+5. 本目录文档。
+
+HIL 和 HELICS 还须核对各模块自己的运行、协议与结果测试，不能只用普通 RSS 回归代替。
+三种工具的功能集合、配置和结果格式分别描述，不从共享求解核推导另一入口已经开放同一能力。
+
+## 文档维护与生成边界
+
+手写指南、机器合同与生成索引分别维护。修改入口或函数时，先核对实际分派、解析器与能力，
+同步函数参考、schema、机器目录及相关案例；直接执行和受管目录的公开范围分别说明，
+已有未支持边界继续保留。
+HIL 用户文档按主指南、输入与结果三份组织：主指南维护工具选择、启动与构建；输入参考维护
+CLI 参数、配置字段和资源路径；结果参考维护目录、表、状态与判定。短的运行、兼容与报告说明
+并入相应页，不再新增并行用户说明。模块 `psa-hil/docs/` 保留执行库、同步协议、实时实现、
+硬件接线和验收合同，案例目录保留实际命令、端口与预期结果；公共字段变化应更新用户参考，
+避免在模块文档复制同一套参数表。HIL 三页为手写文档，不加入 HELICS 的生成清单。
+发布计数取 `conversion_report.csv`，profile 分布取实际 manifest；历史日志中的数字不能
+覆盖当前清单。`converted` 是各自验收范围内的发布状态，不保证原始研究流程和原始 API
+比较全部等价。
+
+从 eig-rs 根目录运行以下不求解仿真的检查：
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/docs/catalog/validate_catalog.py
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/docs/catalog/test_validate_catalog.py
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/tools/test_audit_example_entrypoints.py
+PYTHONDONTWRITEBYTECODE=1 python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
+tensoreval-helics api-docs --layout helics --out sparrowzz/dss/docs --verify
+```
+
+`example_entrypoints.json/md` 必须用 `audit_example_entrypoints.py --write` 一起生成，保留
+`execution_evidence` 原身份；`--write` 不执行报告中的命令，不能刷新历史运行结论。
+HELICS 的主指南、输入/结果参考及机器目录由同版本、启用 `native-helics,mumps` 的
+`tensoreval-helics api-docs --layout helics --out sparrowzz/dss/docs` 生成，再执行 `--verify`。
+主指南正文模板位于 `psa-helics/src/app_contract/docs_guide.md`，CLI/工作流等章节由
+`psa-helics/src/app_contract/docs.rs` 渲染。修改内容须同步模板或对应注册表，不能单改
+Markdown 或手算清单哈希。所有检查通过后，还需按功能变更选择相应 Rust/CLI 和独立数值测试；
+文档校验本身不重新执行全部 bundle 或启动 HELICS 联邦。
+HELICS 布局仅保留主指南、输入与结果三份 Markdown；旧五份短页发布时按旧清单清理，
+生成器只写自己的当前文件，不删除同目录其他工具的文档。章节 section ID 与稳定锚点继续保留，
+合并主指南同时提供同名 HTML 锚点；输入、结果、错误和引擎机器合同不因页面合并而改写。
+
+## 案例资源与生成物
+
+运行或文档所依赖的模型、RSS、策略、点表、场景、清单和已引用 SVG 随 Git 保存；
+即使它们由脚本生成，干净检出后也应足以准备正常运行。生成器与说明一并维护。
+运行结果、临时冻结副本、自动报告、未引用图表及 PNG 预览按目录忽略规则保存在本地，
+不使用全局 `*.csv`、`*.json`、`*.svg` 规则代替用途核对；不强制加入被忽略的运行产物。
 
 ## HIL 案例资源
 
@@ -12,8 +89,8 @@
 
 | 随 Git 保存 | 用途 |
 |---|---|
-| `scenarios/`、`protection/`、`communication/` 中的 TOML | 11 个通用场景、24 个保护案例、24 个通信案例及各自使用说明 |
-| `models/*.dss`、`models/standard_case_sources.json` | 16 个自包含模型，以及 15 个标准投影与 11 份原始输入的来源摘要 |
+| `scenarios/`、`protection/`、`communication/` 中的 TOML | 通用场景、标准保护与通信配置，以及各自使用说明 |
+| `models/*.dss`、`models/standard_case_sources.json` | 自包含模型及其标准来源摘要；模型范围以来源清单为准 |
 | 保护和通信目录中的 `generate_cases.py` | 修改场景定义时生成或核对配置，运行案例不调用 |
 | IEC104 与 RSS 案例目录中的输入、通信配置和冻结资源 | 复制完整目录后仍可运行；不要删掉仍参与装载的 CSV、JSON 或策略模型 |
 | 案例内既有 `source.json`、`derivation.json`、`reference/` | 按原身份保留的追溯资料，不作为普通启动的前置检查 |
@@ -112,3 +189,26 @@ git -C sparrowzz diff --cached --stat
 ```
 
 `.gitignore` 不会让已跟踪文件自动退出版本管理。发现已跟踪的生成物，应先确认其用途，再用 `git rm --cached <路径>` 停止跟踪并保留本地文件。已有正式案例输入、测试基准和发布合同的调整需检查其消费者，不能只因文件由工具导出就批量移除。
+
+## 已验证案例
+
+[案例验收规则](example_acceptance.md)定义普通运行、数值参考、HIL 预期失败与 HELICS 协议的不同结论。
+当前来源与状态分别查[发布清单](../rssbundle/README.md#结果)、[生成入口索引](example_entrypoints.md)、
+[HIL 案例](../hil/README.md)和[HELICS 案例](../helics/README.md)。
+维护文档不另存案例长表或发布计数，也不把静态目录检查登记成重新求解或数值验收。
+
+## 运行入口
+
+运行与构建命令分别由 [tensoreval](tensoreval.md)、[HIL](tensoreval-hil.md)、[HELICS](tensoreval-helics.md)
+主指南及其参数参考维护；本页只列维护与提交检查，不复制仿真命令。
+
+## 历史复核记录
+
+历史数值、停止原因和后续发布均保留在原证据中，当前发布状态以[发布清单](../rssbundle/README.md#结果)为准：
+
+- [剩余官方入口复扫](../rssbundle/remaining60_scan_20261210.md)：当时的入口分类与后续顺序。
+- [RunVplot 发布依据](../rssbundle/runvplot_ckt5_publication_evidence.md)：缺失主文件别名及搬移验证范围。
+- [SeasonTarget 基础与年度停止](../rssbundle/season_base_publication_evidence.md)：单步与年度研究的边界。
+- [Celso 复核](../rssbundle/celso_recheck_evidence.md)：早期停止依据；后续状态从当前发布清单查阅。
+
+不为更新说明重写原始记录、重采固定参考或把新结果登记为旧运行。

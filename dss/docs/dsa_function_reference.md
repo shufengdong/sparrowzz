@@ -1,5 +1,7 @@
 # DSA 函数参考
 
+本页是 PSA 分析函数与 RSS 门面的共享参考，实际可调用范围还取决于目标程序的功能集合。普通脚本见 [tensoreval](tensoreval.md)，外部控制见 [HIL](tensoreval-hil.md)；HELICS 按其[角色与输入合同](tensoreval-helics.md)组织联合研究。
+
 本参考对应 `tensoreval --dataframe` 当前公开的 RSDss DSA 分派。所有函数都
 需要 `with_dsa`；Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计
 还需要 Native 稀疏后端（MUMPS 或 Intel MKL）。

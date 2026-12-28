@@ -16,7 +16,7 @@
 
 ## 迁移与复现
 
-Git 仅保存本目录维护的策略、场景、程序与说明。以下提及的历史结果、校准、冻结身份、图表和自动证据只在本地保留，不随 Git 分发，见[生成物约定](../../../docs/generated_artifacts.md)。干净检出可按案例使用说明运行新场景；执行下面的完整历史对照命令前，必须另外准备历史 `results/`、`evidence/input_identity.json`、`frozen_v2.json` 和 `frozen_strategy.json`。
+Git 仅保存本目录维护的策略、场景、程序与说明。以下提及的历史结果、校准、冻结身份、图表和自动证据只在本地保留，不随 Git 分发，见[生成物约定](../../../docs/documentation_maintenance.md#案例资源与生成物)。干净检出可按案例使用说明运行新场景；执行下面的完整历史对照命令前，必须另外准备历史 `results/`、`evidence/input_identity.json`、`frozen_v2.json` 和 `frozen_strategy.json`。
 
 [档案迁移记录](../archive_migration.json)列出全部原始文件的迁移前后SHA-256。原始结果、日志和冻结记录保留原字节；其中旧路径表示历史运行位置，不作为当前运行入口。原实施记录中的“上级目录”也指迁移前位置，现请使用上面的案例过程说明链接。复现脚本仅调整工作区定位。
 
@@ -28,7 +28,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover \
   -p test_analysis.py
 ```
 
-按 [案例使用说明](../README.md#使用)构建当前格式的运行器，再重放全部12组研究：
+按 [案例使用说明](../README.md#当前原生入口)构建当前格式的运行器，再重放全部12组研究：
 
 ```bash
 PYTHONDONTWRITEBYTECODE=1 python3 \

@@ -1,5 +1,7 @@
 # AOE 自定义控制策略（PSA Rust API）
 
+本地物理与 AOE 策略从 [tensoreval](tensoreval.md)进入；需要外部 PLCC 实际执行策略时从 [tensoreval-hil](tensoreval-hil.md)进入。三种仿真入口的选择见[总索引](README.md)。
+
 本页说明 `tensoreval` / RSDss 文档与 PSA AOE 自定义策略的当前边界。AOE 策略已在
 PSA Rust API、示例和 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts` 的可选第 34 个
 `strategy` DataFrame 中接入；不新增 `ds_*_aoe_strategy` 函数名。旧 33 参数调用保持
@@ -30,7 +32,7 @@ PSA Rust API、示例和 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts`
 
 完整 RSS 中的同步策略也可通过 `tensoreval-hil --df --hil-config hil.toml` 委派给外部 PLCC，
 保留原物理算法、点绑定、设备延时、检查点和真实执行结果。配置按研究输出名与模型 ID 分配控制器，
-必要的独立通信配置不强制转成 RSS 表，见 [HIL 使用说明](hil.md)。
+必要的独立通信配置不强制转成 RSS 表，见 [HIL 使用说明](tensoreval-hil.md)。
 
 ## 当前可用入口
 

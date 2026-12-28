@@ -1,5 +1,7 @@
 # 原生 AOE 工作流与物理快照参考
 
+本页属于同进程工作流与候选物理快照参考，使用入口见 [tensoreval](tensoreval.md)。同一完整 RSS 的外部同步执行见 [HIL](tensoreval-hil.md)，跨 federate 的联邦协同见 [HELICS](tensoreval-helics.md)。
+
 本页记录当前 `tensoreval --df` 整表分派中的直接调用接口，用于已有策略案例的同进程业务计算、
 物理验证与事务推进。`aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot` 要求 `aoe-strategy`；
 Normal/Newton 物理求解另需 Native 稀疏后端。构建命令见 [CLI 参考](tensoreval_cli_reference.md#1-构建能力)。
@@ -24,7 +26,7 @@ rssbundle profile。本文不扩展现有机器目录版本，也不把 CLI 静�
 
 同一完整 RSS 可以由 `tensoreval-hil --df` 执行。增加 `--hil-config` 后，指定研究中的同步 AOE 在 PLCC 运行，
 工作流和快照函数仍返回原有命令、扫描与真实求解器结果，后处理无需改成 HIL 专用格式。
-控制器和通信信息可保留在独立配置文件中，见 [HIL 使用说明](hil.md)。
+控制器和通信信息可保留在独立配置文件中，见 [HIL 使用说明](tensoreval-hil.md)。
 
 ## 1. 本地输入与多结果整理
 

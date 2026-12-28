@@ -1,5 +1,7 @@
 # OpenDSS 兼容矩阵
 
+本页描述 PSA/OpenDSS 的对象与分析边界；各工具再按自己的执行入口和能力集准入。选择工具见[总索引](README.md)，具体命令分别见 [tensoreval](tensoreval.md)、[HIL](tensoreval-hil.md)和[HELICS](tensoreval-helics.md)。
+
 本矩阵描述“DSS 文本 → PSA DataFrame → `ds_*` 分析”的当前公开路径。它不表示完整的
 OpenDSS 语言兼容。状态含义如下：
 

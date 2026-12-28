@@ -1,5 +1,7 @@
 # RSDss 函数参考
 
+本页提供普通 RSS 与 HIL 完整脚本共用的 DataFrame 函数参考。运行场景见 [tensoreval 主指南](tensoreval.md)与 [HIL 主指南](tensoreval-hil.md)，工具边界见[总索引](README.md)。
+
 本文记录 `tensoreval --dataframe` 当前实际注册的 DataFrame 函数。顶层调用先由
 `frame_function.rs` 或 `frame_ops.rs` 分派；嵌套表达式由 `translate.rs` 转为 Polars
 表达式。函数名在顶层分派时转成小写；嵌套列表达式的函数名按原样匹配，必须使用下文的小写形式。

@@ -26,7 +26,7 @@
 
 IEEE13 光伏调压与 IEEE123 双 AOE 微网的完整原生脚本也可以由 `tensoreval-hil --df` 执行；
 `--hil-config` 只分配外部控制器、研究和模型，保留必要的独立配置文件，不复制网络或物理时间轴。
-构建、真实扫描记录和案例命令见 [HIL 使用说明](../docs/hil.md)。
+构建、真实扫描记录和案例命令见 [HIL 使用说明](../docs/tensoreval-hil.md)。
 
 IEEE123双AOE采用声明式设备映射，复用公开快照事务；没有候选时不推进能量，AOE接受后才提交。IEEE13使用原BMOPF网络派生输入与原V3策略，全时步结果通过`result_steps="all"`显式请求。通用接口见[配置合同](../../../mems/docs/aoe-snapshot.md)，实施契约与结论见[PSA 导入与发布契约](../../../psa/docs/PSA_IMPORT_AND_RELEASE.md)及两个案例目录的 README。
 

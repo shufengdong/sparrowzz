@@ -1,9 +1,22 @@
-# tensoreval-hil 使用说明
+# tensoreval-hil：保护、外部控制与实时
+
+[三个工具总索引](README.md) · [输入参考](hil-input-reference.md) · [结果参考](hil-result-reference.md)
 
 `tensoreval-hil` 是 eig-rs 中 `psa-hil` crate 的命令行程序，支持标准动态与保护场景、
 完整脚本、外部 PLCC 闭环和实时循环。完整 RSS、DSS、rssbundle 与 `tensoreval` 共用执行库，
 保留原求解、AOE、内嵌程序、多研究与结果后处理。
 案例输入、运行说明和预期结果统一放在 [`hil/`](../hil/README.md)。
+
+## 适用需求
+
+- 在真实物理求解上验证虚拟终端、开关动作、保护断言与通信异常。
+- 让外部 PLCC 通过原生同步协议或 IEC104 参与控制，观察量测、策略、命令与物理反馈。
+- 将模型接入 I/O 节拍、软件环回或真实 EtherCAT 主站，按对应合同验证实时与硬件行为。
+- 通过服务研究、模型存储和批量任务管理既有 HIL 场景。
+
+完整 RSS 路径也可本地执行，便于同一研究切换本地与外部控制。
+只需独立分析或本地 AOE 策略时从 [`tensoreval`](tensoreval.md) 开始；
+研究需要多个 federate 协同推进时从 [`tensoreval-helics`](tensoreval-helics.md) 开始。
 
 ## 选择输入入口
 
@@ -41,21 +54,9 @@ IEC104 通过对应目录的 `controller --config hil.toml` 选择案例；`--ma
 
 ## 配置职责与路径基准
 
-| 配置或资源 | 保存内容 | 解析基准 |
-|---|---|---|
-| RSS、DSS、rssbundle | 网络、时间轴、曲线、模型、求解参数和后处理 | 普通脚本资源按启动工作目录；bundle 内资源按包自身布局 |
-| 场景 TOML，使用 `--scenario` | 馈线、解算时序、事件、终端、断言和扫描用例 | `feeders[].dss` 相对 TOML 所在目录 |
-| 完整脚本的可选 `--hil-config` | 控制器身份、连接地址、超时及研究/模型分配 | 命令行文件与普通脚本资源仍按启动工作目录；配置不切换工作目录 |
-| IEC104 的 `controller --config` | 连接、部署、测点和 `simulation` 文件声明 | `case_dir` 相对配置；案例资源相对 `case_dir`；共享物理规范内资源相对规范文件 |
-
-这些配置即使同名为 `hil.toml`，也分别由所选入口解析，不能互换；它们不是同一案例的新旧配置副本。
-必要的独立 TOML 继续保留，不要求把控制器、通信或接线信息塞进 RSS 表。
-完整脚本的物理研究只维护在原 RSS/bundle 及其资源中。
-
-标准场景目录包含 11 份通用场景、24 份保护配置和 24 份通信配置，共用相邻 `models/` 中的
-16 个自包含 DSS。复制时保留配置目录与 `models/` 并列关系，即可在仓库外运行，
-无需 Python、Cargo、原始标准模型目录或来源清单。来源清单和生成器供开发维护使用。
-IEC104 和完整 RSS 的冻结案例应整体复制对应目录，并按其 README 指定的工作目录启动。
+场景、完整 RSS 同步配置和 IEC104 配置分别保存所需声明，不能因都叫 `hil.toml` 就互换。
+必要的独立 TOML 继续保留，物理研究只维护在原 RSS/bundle 及资源中。
+参数、字段、路径解析和复制规则统一见[输入参考](hil-input-reference.md#配置入口与路径基准)。
 
 ## 完整 RSS 与外部同步 PLCC
 
@@ -79,16 +80,16 @@ tensoreval-hil --df --hil-config ieee13.toml ieee13.rss --result-dir /tmp/ieee13
 plcc --sync-peer 127.0.0.1:24040 --bee-id plcc-pv-675
 ```
 
-`--df` 与 `--dataframe` 等价；`--input NAME=FILE` 可绑定 CSV、Parquet、Excel 具名表，
-不同名称可重复指定。DSS/bundle 独占位置输入；不能用 `--input` 覆盖 bundle 已冻结的输入。
-`--output-format csv|parquet` 选择完整具名表导出；嵌套列使用 Parquet。
-结果目录可已存在，同名结果会覆盖，建议每次选择新的目录。
+完整 RSS 的 DataFrame 模式、具名表绑定与导出遵循共享执行器；
+参数与分配配置见[完整输入](hil-input-reference.md#完整-rssdss-与-rssbundle)，
+导出与覆盖规则见[完整脚本结果](hil-result-reference.md#完整脚本结果)。
 
 多个研究通过输出变量名明确绑定。HIL 向选定控制器发送该研究实际加载的模型、测点和同步策略，
 PLCC 回传真实扫描、动作及优化记录；物理引擎继续负责设备延时、候选回退和唯一状态提交。
 未委派的模型继续本地运行，写入所有权仍统一校验。没有 AOE 生命周期的研究可正常本地执行，
 不能通过配置凭空插入另一套控制逻辑。
-完整参数、配置字段及线程约束见[完整输入合同](../../../psa-hil/docs/tensoreval-input.md)。
+可委派研究和分配规则见[同步配置](hil-input-reference.md#外部同步配置)，
+开发线程与状态协议见[模块合同](../../../psa-hil/docs/tensoreval-input.md)。
 
 | 完整研究 | 输入与配置 | 已记录的验证范围 |
 |---|---|---|
@@ -102,25 +103,10 @@ IEC104 的部署、reset 与阶段回执采用另一份合同，命令见
 
 ## 报告模式与退出码
 
-| 场景模式 | 结果 |
-|---|---|
-| 普通 `--scenario` | 各馈线目录中的逐拍 CSV 和 `report.md` |
-| `--report strategy`，不扫描 | 输出根目录的 `strategy_report.json/.md`；不保留逐拍 CSV |
-| `--report strategy-trace` | 策略报告和逐拍 CSV；仅限单馈线离线普通运行 |
-| `--sweep --report strategy` | 输出根目录的 `sweep_report.json/.md`，包含各用例指标与判定 |
-| `--audit` | 额外输出 `terminal_state.json`、`channel_trace.json`；支持单馈线离线普通运行或离线扫描 |
-| `controller --config` | `run.log`、`run.json` 和后端实际物理结果；`--out` 必须不存在或为空 |
-
-场景运行的退出码为：0 正常完成，1 配置或运行错误，2 保护断言未通过。
-需要检查场景断言时，应选择策略报告或扫描入口；普通逐拍输出本身不执行策略报告的断言判定。
-通信案例 `drop_open`、`drop_close` 预期退出 2；其他通信案例预期退出 0。
-24 项通信矩阵中 16 项保护断言通过、8 项按声明失败；符合预期与保护通过必须分别记录。
-通用 `ieee37_sweep`、`three_ieee37_virtual` 扫描当前也会退出 2，保留原有未通过断言，
-不能因程序完成就记为保护验收通过。详细预期见[通用场景](../hil/scenarios/README.md)、
-[保护案例](../hil/protection/README.md)和[通信案例](../hil/communication/README.md)。
-
-`controller` 的退出 0 可包含按 `--max-steps` 提前结束，需同时查看 `run.json` 中的状态与实际结果。
-完整 RSS 本地/同步输出使用共享执行器的结果规则，运行成功同样不代表已经完成独立数值对标。
+普通场景保留逐拍 CSV；需要判定断言时选择 `--report strategy` 或扫描。
+单馈线离线运行需要同时保留判定与原始证据时用 `--report strategy-trace`，需要终端/通信审计再加 `--audit`。
+完整报告矩阵、退出码、预期失败、`partial` 与服务复核统一见[结果参考](hil-result-reference.md)。
+运行完成、策略通过和数值对标分别记录；普通逐拍输出本身不执行策略断言判定。
 
 ## 二进制能力与开发构建
 
@@ -160,11 +146,11 @@ cargo build -p plcc --release --no-default-features \
 
 ## 实时、服务与开发维护
 
-`--realtime` 当前只支持单馈线；不指定 `--ethercat-config` 时使用墙钟节拍与软件环回，
-指定后按冻结配置启动真实主站，启动失败不回退。`--loopback` 与 `--sweep` 互斥；
-实时模式也不能与扫描组合。`--duration` 以秒覆盖场景时长，覆盖后重新校验工况曲线等约束。
-`--cpu` 或 `--priority` 会显式请求实时预置，可能需要目标机权限；普通离线案例不需要这些选项。
-完整 RSS 同步闭环不据此声明硬实时能力，实物和目标机时序验收遵从对应合同。
+实时入口使用 `--scenario FILE --realtime`，只支持单馈线；无 EtherCAT 配置时使用墙钟软件环回。
+服务批量使用 `--study SPEC.json --data DIR`，HTTP/SSE 服务使用 `serve --config SERVICE.toml`。
+选项组合与硬件校验见[输入参考](hil-input-reference.md#实时与-ethercat)，
+诊断、波形与运行复核见[结果参考](hil-result-reference.md)。
+完整 RSS 同步闭环与目标机硬实时验收分别按各自合同判断。
 
 案例说明与模型来源随 [`hil/`](../hil/README.md) 保存；通用 API、服务及实现维护资料留在代码模块：
 

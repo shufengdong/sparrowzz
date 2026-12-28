@@ -1,4 +1,8 @@
-# 仿真配方
+# tensoreval 仿真配方
+
+本页提供单进程分析与本地策略的 RSS 配方，从[主指南](tensoreval.md)进入具体研究。
+保护/外部控制与联邦协同分别见 [HIL](tensoreval-hil.md)和[HELICS](tensoreval-helics.md)，
+工具选择见[总索引](README.md)。
 
 配方以当前 `tensoreval --df` 和完整网络参数为准。先复制最接近需求的已验证案例，再替换
 模型路径、研究表和结果选择。完整位置参数见 [DSA 函数参考](dsa_function_reference.md)，

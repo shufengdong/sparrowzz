@@ -1,5 +1,7 @@
 # DataFrame schema 参考
 
+本页说明通用 PSA/RSS 表的列、类型与单位。普通执行和 HIL 完整脚本分别见 [tensoreval](tensoreval.md)、[HIL](tensoreval-hil.md)；HELICS 的命名投影还须核对[专用输入表](helics-input-reference.md)和[结果表](helics-result-reference.md)。
+
 本文记录 RSS 中直接构造或传给 `ds_*` 的 DataFrame 契约。列名区分大小写，表内对象名的
 解析通常不区分 ASCII 大小写。完整类型语法、Arrow/Parquet 映射、nullable、受控上传转换、
 Struct 参数卡和结果继承规则以 [机器目录格式](catalog/README.md)及

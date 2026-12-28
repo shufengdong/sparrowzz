@@ -87,7 +87,8 @@ PLCC 在案例目录下创建其配置指定的独立运行目录，不应覆盖
 不要求把这些信息塞进 RSS 表。历史 `source.json`、`derivation.json` 和 `reference/` 仅用于追溯，
 其中原来源路径与摘要保持原样，不参与正常启动。
 
-完整输入、协议和开发构建说明见 [HIL 使用说明](../docs/hil.md)。
+工具选择和开发构建见[HIL 主指南](../docs/tensoreval-hil.md)，配置字段与路径见
+[输入参考](../docs/hil-input-reference.md)，报告、退出码与复核见[结果参考](../docs/hil-result-reference.md)。
 
 ## 迁移验证
 

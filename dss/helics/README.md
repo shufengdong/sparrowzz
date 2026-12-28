@@ -34,4 +34,4 @@ tensoreval-helics qsts hierarchical-run --case /data/helics/transmission_distrib
 
 生产运行保存联邦结果、全部 PCC／时点的反送电证据和通用逐负荷曲线记录；一体化参考对照与故障注入由开发测试／CI 显式执行，维持原验收门槛。资产与模型配置使用第 2 版，层级 `case.json` 使用第 2 版；RMS、`cosim` 外层案例和 TD 共同案例仍为第 1 版。
 
-API 与表合同见 [应用 API](../docs/helics.md)，完整运行清单见 [examples.json](examples.json)。真实隔离验收由 eig-rs 的 `psa-helics/ci/accept-clean-env.sh` 执行：只挂工具、运行库、本次只读案例和输出，隐藏源码、Python、Cargo及其他案例。`env -i` 仅为环境预检，不替代文件系统隔离。
+API 与表合同见 [应用 API](../docs/tensoreval-helics.md#docs-overview)，完整运行清单见 [examples.json](examples.json)。真实隔离验收由 eig-rs 的 `psa-helics/ci/accept-clean-env.sh` 执行：只挂工具、运行库、本次只读案例和输出，隐藏源码、Python、Cargo及其他案例。`env -i` 仅为环境预检，不替代文件系统隔离。

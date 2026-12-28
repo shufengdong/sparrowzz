@@ -1,5 +1,7 @@
 # DSS 案例验收规则
 
+三种工具的场景划分见[总索引](README.md)，运行入口分别见 [tensoreval](tensoreval.md)、[HIL](tensoreval-hil.md)和[HELICS](tensoreval-helics.md)。本页定义各类证据如何形成验收结论。
+
 `sparrowzz/dss` 按目录确定当前验收要求。该规则不改变 `psa/tests` 中生产求解器的独立数值回归。
 
 | 范围 | 验收要求 |

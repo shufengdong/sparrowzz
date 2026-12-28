@@ -1,5 +1,7 @@
 # DSS 到 RSS 严格转换
 
+转换命令由 [tensoreval](tensoreval.md)提供。后续独立执行、外部控制与联邦协同的选择见[三个工具总索引](README.md)，不要把转换参数直接套用于 HIL 或 HELICS。
+
 `tensoreval --dss-to-rss` 把一个本地 OpenDSS `.dss` 入口文件转换成可由
 `tensoreval --df` 执行的
 `.rss` 脚本。转换器在写文件前展开并审计本地 `Redirect`/`Compile` 文件树，按 PSA
