@@ -1,5 +1,5 @@
 // IEEE 34 节点馈线单相接地短路示例。
-[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, para] = import_dss("sparrowzz/dss/models/ieee34_static/ieee34Mod1.dss");
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, para] = import_dss("sparrowzz/dss/basic/ieee34_static/ieee34Mod1.dss");
 
 // 从线路表取出母线 810 的终端相映射，用于定义故障点。
 selected_terminal = filter(

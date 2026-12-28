@@ -11,9 +11,28 @@ spec = importlib.util.spec_from_file_location('audit_example_entrypoints', MODUL
 audit = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(audit)
 class AuditContract(unittest.TestCase):
+    def test_basic_inventory_checks_models_and_recursive_txt_dependencies(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            basic = root / 'basic'
+            (basic / 'feeder').mkdir(parents=True)
+            model = basic / 'feeder/main.dss'
+            model.write_text('New Circuit.example\n')
+            library = basic / 'bundle.txt'
+            library.write_text(f'voltage = import_dss("{model}");\n')
+            source = basic / 'case.rss'
+            source.write_text(f'#include {library}\n')
+            (root / 'unrelated.rss').write_text('voltage = import_dss("missing.dss");\n')
+            with patch.object(audit, 'DSS', root):
+                entries = audit.basic_entries()
+                self.assertEqual([entry['path'] for entry in entries], [str(source)])
+                self.assertEqual(entries[0]['errors'], [])
+                self.assertEqual({item['path'] for item in entries[0]['dependencies']}, {str(model), str(library)})
+                library.unlink()
+                self.assertTrue(any(str(library) in error for error in audit.basic_entries()[0]['errors']))
     def test_only_bundle_inventory_requires_opendss_parity(self):
         self.assertEqual(audit.official_inventory()['acceptance'], 'opendss_fixed_reference')
-        for entry in audit.root_entries() + audit.strategy_entries():
+        for entry in audit.basic_entries() + audit.strategy_entries():
             self.assertEqual(entry['acceptance'], 'runtime')
         for entry in audit.helics_entries():
             self.assertEqual(entry['acceptance'], 'runtime_protocol')

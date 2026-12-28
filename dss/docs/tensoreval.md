@@ -26,7 +26,7 @@
 
 ```bash
 tensoreval --df --result-dir /tmp/ieee13-pf \
-  sparrowzz/dss/ieee13_power_flow.rss
+  sparrowzz/dss/basic/ieee13_power_flow.rss
 ```
 
 需要便携暂态研究时，可直接运行已发布的 Distance 保护包：

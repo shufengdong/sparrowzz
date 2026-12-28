@@ -1,0 +1,760 @@
+{
+  "binary_sha256": "3f56366625b8421fa9ce173dbb65badf2c03ee1924b050c7c40bd45b44ffb4a2",
+  "binary": "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+  "passed": true,
+  "count": 18,
+  "records": [
+    {
+      "path": "sparrowzz/dss/4bus_daily_qsts.rss",
+      "source_sha256": "d0add2b0d0dfc530049b226d6feec9b0255b55e4ec8f574c71b4486adfb19834",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "qsts_voltage",
+          "rows": 12,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang",
+            "time",
+            "load_multiplier",
+            "generation_multiplier"
+          ]
+        }
+      ],
+      "seconds": 0.016141764994245023
+    },
+    {
+      "path": "sparrowzz/dss/4bus_dy_run.rss",
+      "source_sha256": "70846f85364c529a2badec913bb97af558ff25143c2b9e708c1731b18f9d4907",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "voltage",
+          "rows": 12,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang",
+            "time",
+            "load_multiplier",
+            "generation_multiplier",
+            "epoch_index",
+            "solve_event_sequence"
+          ]
+        }
+      ],
+      "seconds": 0.007907004037406296
+    },
+    {
+      "path": "sparrowzz/dss/IEEE13Nodeckt_harmonic_run.rss",
+      "source_sha256": "99596d60932ea10e35d20210b01819adf2792c9a7aca72e806a35abe0a0cd0e4",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "branch_flow",
+          "rows": 532,
+          "columns": [
+            "kind",
+            "element",
+            "terminal",
+            "bus",
+            "phase",
+            "harmonic",
+            "voltage_re",
+            "voltage_im",
+            "voltage_mag",
+            "voltage_angle",
+            "current_re",
+            "current_im",
+            "current_mag",
+            "current_angle",
+            "p",
+            "q",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "branch_sequence",
+          "rows": 378,
+          "columns": [
+            "kind",
+            "element",
+            "terminal",
+            "bus",
+            "harmonic",
+            "sequence",
+            "voltage_re",
+            "voltage_im",
+            "voltage_mag",
+            "voltage_angle",
+            "current_re",
+            "current_im",
+            "current_mag",
+            "current_angle",
+            "p",
+            "q",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "bus_sequence",
+          "rows": 231,
+          "columns": [
+            "bus",
+            "harmonic",
+            "sequence",
+            "voltage_re",
+            "voltage_im",
+            "voltage_mag",
+            "voltage_angle",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "bus_voltage",
+          "rows": 287,
+          "columns": [
+            "bus",
+            "phase",
+            "harmonic",
+            "voltage_mag",
+            "voltage_angle",
+            "thd",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "conductor_flow",
+          "rows": 0,
+          "columns": [
+            "element",
+            "kind",
+            "conductor",
+            "terminal_from",
+            "terminal_to",
+            "bus_from",
+            "bus_to",
+            "harmonic",
+            "v_from_re",
+            "v_from_im",
+            "v_from_mag",
+            "v_to_re",
+            "v_to_im",
+            "v_to_mag",
+            "i_from_re",
+            "i_from_im",
+            "i_from_mag",
+            "i_to_re",
+            "i_to_im",
+            "i_to_mag",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "monitor",
+          "rows": 0,
+          "columns": [
+            "monitor",
+            "harmonic",
+            "mode",
+            "element",
+            "terminal",
+            "phase",
+            "channel",
+            "value",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_angle_deg",
+            "i_re",
+            "i_im",
+            "i_mag",
+            "i_angle_deg",
+            "p",
+            "q",
+            "s_va",
+            "s_angle_deg",
+            "p_loss",
+            "q_loss",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        }
+      ],
+      "seconds": 0.017222695983946323
+    },
+    {
+      "path": "sparrowzz/dss/aoe_low_voltage_cap_qsts.rss",
+      "source_sha256": "1e1b9fb82cbac931166be30d820654b9858d30ecd4cd1fe6f7f40dc3ac4cacc7",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "qsts_voltage",
+          "rows": 2,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang",
+            "time",
+            "load_multiplier",
+            "generation_multiplier"
+          ]
+        },
+        {
+          "name": "strategy_step",
+          "rows": 16,
+          "columns": [
+            "step_index",
+            "planned_time_s",
+            "control_time_s",
+            "candidate_version",
+            "model_id",
+            "row_kind",
+            "scan_status",
+            "skip_reason",
+            "command_count",
+            "event_id",
+            "happened",
+            "action_index",
+            "source_event_id",
+            "target_event_id",
+            "action_status",
+            "strategy_id"
+          ]
+        },
+        {
+          "name": "strategy_summary",
+          "rows": 1,
+          "columns": [
+            "scan_count",
+            "skipped_count"
+          ]
+        }
+      ],
+      "seconds": 0.01589181600138545
+    },
+    {
+      "path": "sparrowzz/dss/aoe_switch_control_qsts.rss",
+      "source_sha256": "dadc305d18a88c68630aa54cb959989f626fd555c8d6ee8f38ea5480f787343e",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "qsts_voltage",
+          "rows": 3,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang",
+            "time",
+            "load_multiplier",
+            "generation_multiplier"
+          ]
+        },
+        {
+          "name": "strategy_step",
+          "rows": 10,
+          "columns": [
+            "step_index",
+            "planned_time_s",
+            "control_time_s",
+            "candidate_version",
+            "model_id",
+            "row_kind",
+            "scan_status",
+            "skip_reason",
+            "command_count",
+            "event_id",
+            "happened",
+            "action_index",
+            "source_event_id",
+            "target_event_id",
+            "action_status",
+            "strategy_id"
+          ]
+        },
+        {
+          "name": "strategy_summary",
+          "rows": 1,
+          "columns": [
+            "scan_count",
+            "skipped_count"
+          ]
+        }
+      ],
+      "seconds": 0.015810709970537573
+    },
+    {
+      "path": "sparrowzz/dss/bmopf_4bus_power_flow.rss",
+      "source_sha256": "ca832593d87d90a5253c197c96a294c700b87e5ed84f924f3dff496d80f5df41",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "voltage",
+          "rows": 12,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang"
+          ]
+        }
+      ],
+      "seconds": 0.007742646033875644
+    },
+    {
+      "path": "sparrowzz/dss/bmopf_ieee13_power_flow.rss",
+      "source_sha256": "ec06dc9d7fb0a5716ade05317bf3da3ca33b3b222a02773a8707a8bad43218d6",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "voltage",
+          "rows": 41,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang"
+          ]
+        }
+      ],
+      "seconds": 0.015897749981377274
+    },
+    {
+      "path": "sparrowzz/dss/bmopf_ieee34_power_flow.rss",
+      "source_sha256": "a2ce3c33c03677c4ce95c398b5acc89ab35d732b860d01d0f140e1ece70c383f",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "voltage",
+          "rows": 95,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang"
+          ]
+        }
+      ],
+      "seconds": 0.015776632993947715
+    },
+    {
+      "path": "sparrowzz/dss/case14_4bus_master_slave_pf.rss",
+      "source_sha256": "b61cfcd4954ff5b145e69aada2522c352e6bd784776384d1c8dffa9175c87dd8",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "td_iteration_report",
+          "rows": 4,
+          "columns": [
+            "col_0",
+            "col_1",
+            "transmission_success",
+            "distribution_converged"
+          ]
+        }
+      ],
+      "seconds": 0.03189583501080051
+    },
+    {
+      "path": "sparrowzz/dss/ieee123_power_flow.rss",
+      "source_sha256": "8cb4c7b6225fa2af107e441b4f196941e0f722bf8d0810ef0b2bda0875bde14b",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "voltage",
+          "rows": 278,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang"
+          ]
+        }
+      ],
+      "seconds": 0.01585799502208829
+    },
+    {
+      "path": "sparrowzz/dss/ieee13_daily_qsts.rss",
+      "source_sha256": "ffdc63b356f17680cf928e11c56e45f3f7de8d724fb484b22524fca7ecb83afd",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "qsts_load_state",
+          "rows": 15,
+          "columns": [
+            "load",
+            "bus",
+            "requested_p",
+            "requested_q",
+            "served_p",
+            "served_q",
+            "v_min_pu",
+            "deenergized",
+            "time",
+            "load_multiplier",
+            "generation_multiplier"
+          ]
+        },
+        {
+          "name": "qsts_summary",
+          "rows": 1,
+          "columns": [
+            "method",
+            "converged",
+            "control_iterations",
+            "control_actions",
+            "control_time",
+            "solve_count",
+            "plan_builds",
+            "last_iterations",
+            "total_iterations",
+            "p_loss",
+            "q_loss",
+            "violation_count",
+            "max_violation_ratio",
+            "time",
+            "load_multiplier",
+            "generation_multiplier"
+          ]
+        },
+        {
+          "name": "qsts_voltage",
+          "rows": 41,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang",
+            "time",
+            "load_multiplier",
+            "generation_multiplier"
+          ]
+        }
+      ],
+      "seconds": 0.015880900027696043
+    },
+    {
+      "path": "sparrowzz/dss/ieee13_harmonic.rss",
+      "source_sha256": "f549b1b91d3c1dccaac5fa243c53db97b43307156a91345eec328599e4b64694",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "harmonic_voltage",
+          "rows": 287,
+          "columns": [
+            "bus",
+            "phase",
+            "harmonic",
+            "voltage_mag",
+            "voltage_angle",
+            "thd"
+          ]
+        }
+      ],
+      "seconds": 0.01596316898940131
+    },
+    {
+      "path": "sparrowzz/dss/ieee13_power_flow.rss",
+      "source_sha256": "bd4590a11656724547d4fbd24ec7fb6d402744b5302b066cbb10fb3ad05c35b4",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "voltage",
+          "rows": 41,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang"
+          ]
+        }
+      ],
+      "seconds": 0.015740124974399805
+    },
+    {
+      "path": "sparrowzz/dss/ieee13_short_circuit.rss",
+      "source_sha256": "d29c115f97f2c56e1117a253b2beaacd146098229bc2571731ffd39a7601f65c",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "fault_result",
+          "format": "parquet",
+          "rows": null,
+          "bytes": 5182
+        }
+      ],
+      "seconds": 0.015799081011209637
+    },
+    {
+      "path": "sparrowzz/dss/ieee34Mod1_harmonic_run.rss",
+      "source_sha256": "ee6a8e254d70679989f2edcf66a162ad9bd77e27e24da1fbc9e9d880260bcdbc",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "branch_flow",
+          "rows": 1288,
+          "columns": [
+            "kind",
+            "element",
+            "terminal",
+            "bus",
+            "phase",
+            "harmonic",
+            "voltage_re",
+            "voltage_im",
+            "voltage_mag",
+            "voltage_angle",
+            "current_re",
+            "current_im",
+            "current_mag",
+            "current_angle",
+            "p",
+            "q",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "branch_sequence",
+          "rows": 1092,
+          "columns": [
+            "kind",
+            "element",
+            "terminal",
+            "bus",
+            "harmonic",
+            "sequence",
+            "voltage_re",
+            "voltage_im",
+            "voltage_mag",
+            "voltage_angle",
+            "current_re",
+            "current_im",
+            "current_mag",
+            "current_angle",
+            "p",
+            "q",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "bus_sequence",
+          "rows": 609,
+          "columns": [
+            "bus",
+            "harmonic",
+            "sequence",
+            "voltage_re",
+            "voltage_im",
+            "voltage_mag",
+            "voltage_angle",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "bus_voltage",
+          "rows": 665,
+          "columns": [
+            "bus",
+            "phase",
+            "harmonic",
+            "voltage_mag",
+            "voltage_angle",
+            "thd",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "conductor_flow",
+          "rows": 0,
+          "columns": [
+            "element",
+            "kind",
+            "conductor",
+            "terminal_from",
+            "terminal_to",
+            "bus_from",
+            "bus_to",
+            "harmonic",
+            "v_from_re",
+            "v_from_im",
+            "v_from_mag",
+            "v_to_re",
+            "v_to_im",
+            "v_to_mag",
+            "i_from_re",
+            "i_from_im",
+            "i_from_mag",
+            "i_to_re",
+            "i_to_im",
+            "i_to_mag",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        },
+        {
+          "name": "monitor",
+          "rows": 0,
+          "columns": [
+            "monitor",
+            "harmonic",
+            "mode",
+            "element",
+            "terminal",
+            "phase",
+            "channel",
+            "value",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_angle_deg",
+            "i_re",
+            "i_im",
+            "i_mag",
+            "i_angle_deg",
+            "p",
+            "q",
+            "s_va",
+            "s_angle_deg",
+            "p_loss",
+            "q_loss",
+            "frequency_order",
+            "frequency_hz",
+            "step_index",
+            "time_s"
+          ]
+        }
+      ],
+      "seconds": 0.036766531993635
+    },
+    {
+      "path": "sparrowzz/dss/ieee34_harmonic.rss",
+      "source_sha256": "edc5ef5c0e2eaf3a99f0894ec45e01b6193f0948d64bbbdebe90420fd6b228b6",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "harmonic_voltage",
+          "rows": 665,
+          "columns": [
+            "bus",
+            "phase",
+            "harmonic",
+            "voltage_mag",
+            "voltage_angle",
+            "thd"
+          ]
+        }
+      ],
+      "seconds": 0.016200885002035648
+    },
+    {
+      "path": "sparrowzz/dss/ieee34_power_flow.rss",
+      "source_sha256": "5be6876f6b2481c90af53a6bd7d4134d08fe6582d442063e97924c9736e54f56",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "voltage",
+          "rows": 95,
+          "columns": [
+            "bus",
+            "phase",
+            "v_re",
+            "v_im",
+            "v_mag",
+            "v_ang"
+          ]
+        }
+      ],
+      "seconds": 0.017498259956482798
+    },
+    {
+      "path": "sparrowzz/dss/ieee34_short_circuit.rss",
+      "source_sha256": "44204b3f602eb142761cbc173427b11dc735fc585277ee27be36cf9c2e6f45d9",
+      "exit_code": 0,
+      "passed": true,
+      "frames": [
+        {
+          "name": "fault_result",
+          "format": "parquet",
+          "rows": null,
+          "bytes": 5182
+        }
+      ],
+      "seconds": 0.015818618005141616
+    }
+  ],
+  "report_path": "/tmp/dss-root-examples-cleanup-final-20261211/summary.json",
+  "scope": "本轮实际运行根18RSS；两短路Parquet，其余CSV；未新增独立OpenDSS数值对标"
+}

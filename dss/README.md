@@ -24,19 +24,19 @@ HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README
 AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字段统一为 `control_models`；
 已经生成的策略案例及资料快照也已迁移，不再接受旧 `models` 清单字段。
 迁移同步了路径和哈希引用。
-根 RSS、策略等入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行
+基础 RSS、策略等入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行
 `python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check` 检查非 bundle 入口。
 官方源树 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/docs/README.md)。
 生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/documentation_maintenance.md#案例资源与生成物)。
 历史数值证据保留原身份；CLI 运行成功与独立数值对标分别说明。
-`models/` 保存 DSS 电气网络模型，AOE 控制模型放在策略包的 `aoes/` 中。
+`basic/` 集中保存基础 RSS、配套 TXT 和 DSS 电气网络模型，AOE 控制模型放在策略包的 `aoes/` 中。
 
 ## 目录与路径
 
 | 目录 | 内容与阅读入口 |
 |---|---|
-| 根目录 `*.rss` | 静态潮流、短路、谐波、QSTS 等脚本；从工作区根目录运行 |
-| `models/`、`bmopf/` | 电气模型及其输入；模型文件不一定包含独立研究入口 |
+| `basic/` | 静态潮流、短路、谐波、QSTS 等 RSS、共用 TXT 和 DSS 模型；从工作区根目录运行 |
+| `bmopf/` | BMOPF JSON 电气模型，由 `basic/bmopf_*_power_flow.rss` 调用 |
 | [`rssbundle/`](rssbundle/docs/README.md) | 已发布的便携研究、固定输入及数值验收记录 |
 | [`strategies/`](strategies/README.md) | AOE 策略、场景与案例说明；按各案例要求准备优化后端 |
 | [`hil/`](hil/README.md) | 标准动态、保护、通信、IEC104 与完整 RSS 外部控制案例 |
@@ -161,6 +161,8 @@ V13 追加受支持的 DER Monitor，V14 追加有界 Snapshot/GFM 交接，具�
 
 ## 脚本
 
+下表脚本均位于 `basic/`；命令仍从 eig-rs 工作区根目录运行，文件内的仓库相对路径保持这一基准。
+
 | 脚本 | 计算 |
 | --- | --- |
 | `bmopf_4bus_power_flow.rss` | BMOPF JSON 4Bus-DY-Bal 辐射状配电网潮流 |
@@ -196,15 +198,15 @@ V13 追加受支持的 DER Monitor，V14 追加有界 Snapshot/GFM 交接，具�
 
 | 脚本 | 数据来源 |
 |---|---|
-| `ieee13_power_flow.rss` | `models/ieee13_static/IEEE13Nodeckt.dss` |
-| `ieee34_power_flow.rss` | `models/ieee34_static/ieee34Mod1.dss` |
-| `ieee123_power_flow.rss` | `models/ieee123_static/IEEE123Master.dss` |
+| `ieee13_power_flow.rss` | `basic/ieee13_static/IEEE13Nodeckt.dss` |
+| `ieee34_power_flow.rss` | `basic/ieee34_static/ieee34Mod1.dss` |
+| `ieee123_power_flow.rss` | `basic/ieee123_static/IEEE123Master.dss` |
 | `bmopf_4bus_power_flow.rss` | `sparrowzz/dss/bmopf/4bus_dy.json` |
 | `bmopf_ieee13_power_flow.rss` | `sparrowzz/dss/bmopf/ieee13.json` |
 | `bmopf_ieee34_power_flow.rss` | `sparrowzz/dss/bmopf/ieee34.json` |
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
+tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
 ```
 
 脚本统一设置 `line_model=exact`，结果请求 `bus_phase`；无需 MUMPS/MKL 后端。
@@ -226,7 +228,7 @@ tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
   `bus_sequence`、`branch_sequence`、`monitor` 六张表。
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_harmonic.rss
+tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss
 ```
 
 谐波计算应使用发布版 `tensoreval`。
@@ -243,7 +245,7 @@ tensoreval --df sparrowzz/dss/ieee13_harmonic.rss
 母线的终端相映射，显式构造 `fault` 表，设置 `line_model=exact`，调用 `ds_fault_study`。
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_short_circuit.rss --output-format parquet --result-dir /tmp/ieee13-sc
+tensoreval --df sparrowzz/dss/basic/ieee13_short_circuit.rss --output-format parquet --result-dir /tmp/ieee13-sc
 ```
 
 `fault_result` 包含 List 嵌套列，落盘须用 Parquet；CSV 导出会明确拒绝，不能将其误判为仿真失败。
@@ -262,10 +264,10 @@ tensoreval --df sparrowzz/dss/ieee13_short_circuit.rss --output-format parquet -
 - `ieee13_daily_qsts.rss`：IEEE13 全部负荷共享 Daily 曲线，倍率 0.8/1.0/1.1，请求
   `bus_phase,load_state,summary`。
 - `4bus_dy_run.rss`：`dss2rss` 生成的执行计划脚本，调用 `ds_dss_execution_plan`，
-  以 `models/4bus_daily_qsts/4bus_dy_run.dss` 为权威输入。
+  以 `basic/4bus_daily_qsts/4bus_dy_run.dss` 为权威输入。
 
 ```bash
-tensoreval --df sparrowzz/dss/4bus_daily_qsts.rss
+tensoreval --df sparrowzz/dss/basic/4bus_daily_qsts.rss
 ```
 
 **当前默认输出**：`4bus_daily_qsts` 求解3个时点，`qsts_voltage` 仅导出末态12行；
@@ -286,7 +288,7 @@ tensoreval --df sparrowzz/dss/4bus_daily_qsts.rss
 数值求解器和配网后端。
 
 ```bash
-tensoreval --df sparrowzz/dss/case14_4bus_master_slave_pf.rss
+tensoreval --df sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss
 ```
 
 **当前默认输出**：脚本最深依赖层只导出 `td_iteration_report`（4行）；中间 `bus0..3`、
@@ -339,14 +341,14 @@ QSTS 的包格式、绑定和审计见[AOE 自定义控制策略](docs/aoe_custo
 
 | 文件 | 内容 |
 |---|---|
-| [`aoe_low_voltage_cap_qsts.rss`](aoe_low_voltage_cap_qsts.rss) | TIME QSTS + 第 34 个策略表 |
-| [`models/aoe_low_voltage_cap/two_bus.dss`](models/aoe_low_voltage_cap/two_bus.dss) | 230 V 单相两母线模型 |
+| [`aoe_low_voltage_cap_qsts.rss`](basic/aoe_low_voltage_cap_qsts.rss) | TIME QSTS + 第 34 个策略表 |
+| [`basic/aoe_low_voltage_cap/two_bus.dss`](basic/aoe_low_voltage_cap/two_bus.dss) | 230 V 单相两母线模型 |
 | [`strategies/low_voltage_cap/`](strategies/low_voltage_cap/) | 策略包 |
 
 需要带 `aoe-strategy` 的构建（`--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy`）：
 
 ```bash
-tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
+tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
 ```
 
 **预期结果**：
@@ -366,14 +368,14 @@ tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
 
 | 文件 | 内容 |
 |---|---|
-| [`aoe_switch_control_qsts.rss`](aoe_switch_control_qsts.rss) | TIME QSTS + 第 34 个策略表 |
-| [`models/aoe_switch_control/two_bus.dss`](models/aoe_switch_control/two_bus.dss) | 含并联辅助支路和开关 `sw1` 的模型 |
+| [`aoe_switch_control_qsts.rss`](basic/aoe_switch_control_qsts.rss) | TIME QSTS + 第 34 个策略表 |
+| [`basic/aoe_switch_control/two_bus.dss`](basic/aoe_switch_control/two_bus.dss) | 含并联辅助支路和开关 `sw1` 的模型 |
 | [`strategies/switch_control/`](strategies/switch_control/) | 策略包（写目标 `Switch.sw1`） |
 
 需要 MUMPS 后端（`--no-default-features --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy`）：
 
 ```bash
-tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
+tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
 ```
 
 **预期结果**：
@@ -386,10 +388,10 @@ tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
   `strategy_step` (10, 16)；30 s 的动作行 action_status=success，60 s 起无新 action 行。
 
 主从分裂案例的每轮主网计算都是独立 Prog，通过
-[`runpf_bundle.txt`](runpf_bundle.txt) 递归装入相同的 RSPower 依赖，避免在案例中重复维护
+[`runpf_bundle.txt`](basic/runpf_bundle.txt) 递归装入相同的 RSPower 依赖，避免在案例中重复维护
 函数清单。共享清单仍需写在每个 `{ ... }` 内，使对应 VM 获得完整函数定义。
 
-`models/*_static`、`models/*_harmonic` 和 `models/4bus_daily_qsts` 保存测试所用的
+`basic/*_static`、`basic/*_harmonic` 和 `basic/4bus_daily_qsts` 保存测试所用的
 OpenDSS 模型。基础模型保留网络定义，`*_run.dss` 是可由 OpenDSS 直接执行的完整入口，
 包含计算模式、必要参数和 `Solve`。模型同时补齐 PSA 严格导入所需的线路额定值。
 
@@ -397,12 +399,12 @@ OpenDSS 模型。基础模型保留网络定义，`*_run.dss` 是可由 OpenDSS 
 
 | OpenDSS 执行入口 | RSS 结果 | 说明 |
 | --- | --- | --- |
-| `models/ieee13_static/IEEE13Nodeckt_run.dss` | `ieee13_power_flow.rss` | IEEE13 Snapshot 潮流；已有脚本与生成结果等价，不重复保存 `_run.rss` |
-| `models/ieee34_static/ieee34Mod1_run.dss` | `ieee34_power_flow.rss` | IEEE34 Snapshot 潮流；已有脚本与生成结果等价，不重复保存 `_run.rss` |
-| `models/ieee123_static/IEEE123Master_run.dss` | `ieee123_power_flow.rss` | IEEE123 Snapshot 潮流；已有脚本与生成结果等价，不重复保存 `_run.rss` |
-| `models/4bus_daily_qsts/4bus_dy_run.dss` | `4bus_dy_run.rss` | 三个一小时时步的 Daily 执行计划；RSS 调用 DSS 执行计划门面 |
-| `models/ieee13_harmonic/IEEE13Nodeckt_harmonic_run.dss` | `IEEE13Nodeckt_harmonic_run.rss` | 完整内联 IEEE13 模型，先求解基频，再计算 1/3/5/7 次谐波 |
-| `models/ieee34_harmonic/ieee34Mod1_harmonic_run.dss` | `ieee34Mod1_harmonic_run.rss` | 完整内联 IEEE34 模型，先求解基频，再计算 1/3/5/7 次谐波 |
+| `basic/ieee13_static/IEEE13Nodeckt_run.dss` | `ieee13_power_flow.rss` | IEEE13 Snapshot 潮流；已有脚本与生成结果等价，不重复保存 `_run.rss` |
+| `basic/ieee34_static/ieee34Mod1_run.dss` | `ieee34_power_flow.rss` | IEEE34 Snapshot 潮流；已有脚本与生成结果等价，不重复保存 `_run.rss` |
+| `basic/ieee123_static/IEEE123Master_run.dss` | `ieee123_power_flow.rss` | IEEE123 Snapshot 潮流；已有脚本与生成结果等价，不重复保存 `_run.rss` |
+| `basic/4bus_daily_qsts/4bus_dy_run.dss` | `4bus_dy_run.rss` | 三个一小时时步的 Daily 执行计划；RSS 调用 DSS 执行计划门面 |
+| `basic/ieee13_harmonic/IEEE13Nodeckt_harmonic_run.dss` | `IEEE13Nodeckt_harmonic_run.rss` | 完整内联 IEEE13 模型，先求解基频，再计算 1/3/5/7 次谐波 |
+| `basic/ieee34_harmonic/ieee34Mod1_harmonic_run.dss` | `ieee34Mod1_harmonic_run.rss` | 完整内联 IEEE34 模型，先求解基频，再计算 1/3/5/7 次谐波 |
 
 三个生成的链接 RSS 保留 DSS 入口路径和源树摘要，运行时以表中 `.dss` 文件为权威输入。
 `4bus_daily_qsts.rss`、`ieee13_harmonic.rss` 和 `ieee34_harmonic.rss` 则显式组装
@@ -492,26 +494,26 @@ CIM IEEE13 两阶段及北美低压网 Master／SecPar 均固定完整 Newton
 
 ```bash
 tensoreval --dss-to-rss \
-  --output sparrowzz/dss/4bus_dy_run.rss \
-  sparrowzz/dss/models/4bus_daily_qsts/4bus_dy_run.dss
+  --output sparrowzz/dss/basic/4bus_dy_run.rss \
+  sparrowzz/dss/basic/4bus_daily_qsts/4bus_dy_run.dss
 ```
 
 潮流或短路脚本可直接运行：
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
+tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
 ```
 
 BMOPF JSON 潮流脚本同样从工作区根目录运行：
 
 ```bash
-tensoreval --df sparrowzz/dss/bmopf_ieee13_power_flow.rss
+tensoreval --df sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss
 ```
 
 QSTS 脚本也可直接运行：
 
 ```bash
-tensoreval --df sparrowzz/dss/4bus_daily_qsts.rss
+tensoreval --df sparrowzz/dss/basic/4bus_daily_qsts.rss
 ```
 
 该脚本用0、3600和7200秒负荷曲线样本求解三个一小时时步；对应结束时刻为3600、7200和10800秒。
@@ -531,13 +533,13 @@ tensoreval --result-dir /tmp/distance-dynamic \
 联合潮流案例需要主网数值求解器和配网后端：
 
 ```bash
-tensoreval --df sparrowzz/dss/case14_4bus_master_slave_pf.rss
+tensoreval --df sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss
 ```
 
 谐波计算应使用 release 构建：
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_harmonic.rss
+tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss
 ```
 
 普通工具的功能和数值后端按[构建参考](docs/tensoreval_cli_reference.md#1-构建能力)选择，

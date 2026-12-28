@@ -1,4 +1,4 @@
-// Shared RSPower dependencies for an embedded runpf_case program.
+// 内嵌 runpf_case 程序共用的 RSPower 依赖。
 #include sparrowzz/rspower/lib/idx_gen.txt
 #include sparrowzz/rspower/lib/idx_bus.txt
 #include sparrowzz/rspower/lib/idx_brch.txt

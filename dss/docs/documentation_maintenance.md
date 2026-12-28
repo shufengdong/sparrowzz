@@ -42,6 +42,17 @@ HIL 和 HELICS 还须核对各模块自己的运行、协议与结果测试，�
 
 ## 文档维护与生成边界
 
+基础案例统一放在 `dss/basic/`：该目录直接保存 RSS 和共用 TXT，子目录保存电气模型。
+`dss` 根目录不再并行保存入口，原 `dss/models/` 已整体迁入；`bmopf/` JSON 和策略包保持各自归属。
+RSS 的显式路径与递归 `#include` 仍按 eig-rs 工作区根目录解析，移动文件时须同步更新调用方、
+回归测试、策略 `case.json` 和文档链接；`hil/models/` 等模块内独立模型目录保持原合同。
+示例机器清单使用 `dss.example-entrypoints/2` 的 `basic_rss` 字段；扫描器只扫描 `basic/*.rss`，
+不把模型文件或其他模块的 RSS 递归计入基础案例。旧根 RSS 的十八项运行记录完整保留在
+[迁移前证据](history/basic_examples/execution-before-move.json)，其路径与源码哈希描述迁移前状态。
+迁移后的运行须重新记录当前入口、哈希、命令和二进制身份，不能直接改写旧报告充当新验证。
+[本次目录迁移点检](history/basic_examples/migration-runtime.json)记录已有二进制的十七项成功与一项
+`aoe_strategy_unknown_target`，并附迁移前原文件复现；该拒绝不能算为迁移后通过，亦不能归因于目录变更。
+
 手写指南、机器合同与生成索引分别维护。修改入口或函数时，先核对实际分派、解析器与能力，
 同步函数参考、schema、机器目录及相关案例；直接执行和受管目录的公开范围分别说明，
 已有未支持边界继续保留。

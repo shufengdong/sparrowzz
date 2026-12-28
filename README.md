@@ -22,7 +22,7 @@ Each folder contains paired `*.model` / `*.solution` files:
   result tables.
 
 ```text
-tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
+tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
 tensoreval --result-dir /tmp/dynamic-results \
   sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
 ```

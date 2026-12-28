@@ -460,7 +460,7 @@ plan_para = df(
 `diagnostics` 和 `events`。多 `Solve` 计划的逐 epoch 结果增加 `epoch_index` 与
 `solve_event_sequence`；执行轨迹覆盖整个命令流，并可记录 fault-aware 保护过程。
 
-仓库中的 [`4bus_daily_qsts.rss`](../4bus_daily_qsts.rss) 是可直接运行的
+仓库中的 [`4bus_daily_qsts.rss`](../basic/4bus_daily_qsts.rss) 是可直接运行的
 最小 Daily QSTS 示例。它在脚本中构造三个一小时时步、0.5/1.0/1.5 的负荷倍数及其
 LoadShape 绑定，并请求逐母线逐相电压；测试将 36 行复电压与 OpenDSS 参考结果按
 `time + bus + phase` 对齐，复数相对误差容差为 `1e-3`。曲线在时步起点采样，结果以
@@ -542,7 +542,7 @@ tensoreval --result-dir /tmp/run-results --output-format parquet path/to/run.rss
 不需要外部 DataFrame：
 
 ```bash
-tensoreval --dataframe sparrowzz/dss/ieee13_power_flow.rss
+tensoreval --dataframe sparrowzz/dss/basic/ieee13_power_flow.rss
 ```
 
 脚本可以通过 `import_dss("path/to/network.dss")` 导入网络、执行潮流并生成具名结果。
@@ -614,7 +614,7 @@ IEEE 13、34、123 节点静态潮流当前使用 `1e-3` 最大相对误差门�
 
 关键文件：
 
-- `sparrowzz/dss/*.rss`：可直接执行的 RSDss 案例；
+- `sparrowzz/dss/basic/*.rss`：可直接执行的 RSDss 案例；
 - `psa/tests/bmopf/generate_opendss_voltage.py`：独立 OpenDSSDirect 潮流基准生成器；
 - `psa/tests/bmopf/generate_opendss_ieee13_harmonics.py`、
   `generate_opendss_ieee34_harmonics.py`：独立谐波基准生成器；
@@ -625,7 +625,7 @@ IEEE 13、34、123 节点静态潮流当前使用 `1e-3` 最大相对误差门�
 运行迁移路径案例：
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
+tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
 ```
 
 运行 DSS 入口并直接查看结果：

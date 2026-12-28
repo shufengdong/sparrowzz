@@ -486,7 +486,7 @@ EnergyMeter 自动分区边界见[官方发行文件转换清单](../rssbundle/d
 谐波包括 `monitor_save`；零行结果仍保留固定 schema。仓库的数值测试还会：
 
 1. 用 OpenDSSDirect.py 0.9.4 / DSS C-API 0.14.5 直接运行
-   `models/ieee13_static/IEEE13Nodeckt_run.dss`，锁定 41 个节点的复电压；
+   `basic/ieee13_static/IEEE13Nodeckt_run.dss`，锁定 41 个节点的复电压；
 2. 从同一个入口文件生成 IEEE13 Snapshot RSS；
 3. 重新解析并执行生成文本；
 4. 按 `bus + phase` 与锁定结果连接，检查全部节点覆盖和 `1e-3` 最大相对误差。
@@ -527,7 +527,7 @@ tensoreval path/to/reference-case.dss
 ```
 
 对应的独立基准保存在
-`models/ieee13_static/IEEE13Nodeckt_run_opendss_voltage.csv`。OpenDSS 与原有 PSA 基准之间
+`basic/ieee13_static/IEEE13Nodeckt_run_opendss_voltage.csv`。OpenDSS 与原有 PSA 基准之间
 另行核对得到的最大复电压相对差为 `1.86e-4`，低于上述验收门限。
 
 该保证只覆盖被测试的分析、对象组合和结果表。业务模型仍应按

@@ -213,7 +213,7 @@ RSDss 中每个 `{ ... }` 都会编译为独立 Prog。某个代码块调用的�
 
 ```text
 result = {
-    #include sparrowzz/dss/runpf_bundle.txt
+    #include sparrowzz/dss/basic/runpf_bundle.txt
     return runpf_case(base_mva, bus, gen, branch);
 };
 ```

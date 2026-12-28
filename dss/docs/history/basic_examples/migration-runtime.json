@@ -1,0 +1,504 @@
+{
+  "binary": "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+  "binary_sha256": "85b00c9adad25a5873cfdfb68e7cee9b45661d296d89346e8479c4387e9f87f7",
+  "scope": "迁移后18个基础RSS使用已有release二进制进行CLI与输出点检：17项成功，1项aoe_strategy_unknown_target；迁移前隔离原文件复现相同失败。本记录不代表重建最新源码或新增OpenDSS数值对标。",
+  "report_path": "sparrowzz/dss/docs/history/basic_examples/migration-runtime.json",
+  "records": [
+    {
+      "path": "sparrowzz/dss/basic/4bus_daily_qsts.rss",
+      "source_sha256": "3c0c0656fe98623ef5ac54e6122ea676ad2ff8fff65b00902c79fc6e0578817f",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/4bus_daily_qsts.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/4bus_daily_qsts",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.024976911023259163,
+      "frames": [
+        {
+          "name": "qsts_voltage.csv",
+          "rows": 12
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/4bus_dy_run.rss",
+      "source_sha256": "f4d4d3784dc4ad33eeaae055ab0fbf7da4a000fd38d809b9bd18c25c01804b17",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/4bus_dy_run.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/4bus_dy_run",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.016147396992892027,
+      "frames": [
+        {
+          "name": "voltage.csv",
+          "rows": 12
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/IEEE13Nodeckt_harmonic_run.rss",
+      "source_sha256": "124c311df0beb008c3f6939ead135c98269dd35d58e268f8aa3d98c78be91bcb",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/IEEE13Nodeckt_harmonic_run.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/IEEE13Nodeckt_harmonic_run",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.04429305484518409,
+      "frames": [
+        {
+          "name": "branch_flow.csv",
+          "rows": 532
+        },
+        {
+          "name": "branch_sequence.csv",
+          "rows": 378
+        },
+        {
+          "name": "bus_sequence.csv",
+          "rows": 231
+        },
+        {
+          "name": "bus_voltage.csv",
+          "rows": 287
+        },
+        {
+          "name": "conductor_flow.csv",
+          "rows": 0
+        },
+        {
+          "name": "monitor.csv",
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss",
+      "source_sha256": "185d9218268fcf797e0016d041a9a25a822443ef7c9bdac32c39caeef4331c39",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/aoe_low_voltage_cap_qsts",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.02754112402908504,
+      "frames": [
+        {
+          "name": "qsts_voltage.csv",
+          "rows": 2
+        },
+        {
+          "name": "strategy_step.csv",
+          "rows": 16
+        },
+        {
+          "name": "strategy_summary.csv",
+          "rows": 1
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/aoe_switch_control_qsts.rss",
+      "source_sha256": "9b5267abd168a49a343f06c66478c067bbfc10ece62ddcac1a11e7e6bf1be345",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/aoe_switch_control_qsts.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/aoe_switch_control_qsts",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 1,
+      "passed": false,
+      "seconds": 0.01799040799960494,
+      "frames": [],
+      "diagnostic": "Failed to run expr_df: DataFrame function ds_newton_raphson_qsts failed: aoe_strategy_unknown_target: call_root=/home/dongshufeng/IdeaProjects/eig-rs strategy_dir=sparrowzz/dss/strategies/switch_control schema=psa.aoe.strategy.bundle policy_version=1; kind=UnknownTarget location=Target { element: \"sw1\", binding_row: Some(2), strategy_id: Some(\"\") }; unknown switch_state target"
+    },
+    {
+      "path": "sparrowzz/dss/basic/bmopf_4bus_power_flow.rss",
+      "source_sha256": "ca832593d87d90a5253c197c96a294c700b87e5ed84f924f3dff496d80f5df41",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/bmopf_4bus_power_flow.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/bmopf_4bus_power_flow",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.017497471999377012,
+      "frames": [
+        {
+          "name": "voltage.csv",
+          "rows": 12
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss",
+      "source_sha256": "ec06dc9d7fb0a5716ade05317bf3da3ca33b3b222a02773a8707a8bad43218d6",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/bmopf_ieee13_power_flow",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.021756757982075214,
+      "frames": [
+        {
+          "name": "voltage.csv",
+          "rows": 41
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/bmopf_ieee34_power_flow.rss",
+      "source_sha256": "a2ce3c33c03677c4ce95c398b5acc89ab35d732b860d01d0f140e1ece70c383f",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/bmopf_ieee34_power_flow.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/bmopf_ieee34_power_flow",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.027412628987804055,
+      "frames": [
+        {
+          "name": "voltage.csv",
+          "rows": 95
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss",
+      "source_sha256": "53066efdcd96dfe7f51ebd3349540ba2d38c4a13069ad32c11e91b3ee8ee9037",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/case14_4bus_master_slave_pf",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.09251036401838064,
+      "frames": [
+        {
+          "name": "td_iteration_report.csv",
+          "rows": 4
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/ieee123_power_flow.rss",
+      "source_sha256": "df4e95192deb236d860833bf97276a736ecf3965404e395421c5ce9099f34e8a",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/ieee123_power_flow.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/ieee123_power_flow",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.042825112817808986,
+      "frames": [
+        {
+          "name": "voltage.csv",
+          "rows": 278
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/ieee13_daily_qsts.rss",
+      "source_sha256": "b2e505753d3f691e4d512b21c6ee5e4bd132083a2953775b89ff19625790df6a",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/ieee13_daily_qsts.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/ieee13_daily_qsts",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.04121217713691294,
+      "frames": [
+        {
+          "name": "qsts_load_state.csv",
+          "rows": 15
+        },
+        {
+          "name": "qsts_summary.csv",
+          "rows": 1
+        },
+        {
+          "name": "qsts_voltage.csv",
+          "rows": 41
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/ieee13_harmonic.rss",
+      "source_sha256": "46afeda55da7117df1979a25b16e804341171fb237f4357ccce2c3a5d7f55c6d",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/ieee13_harmonic.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/ieee13_harmonic",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.03497472102753818,
+      "frames": [
+        {
+          "name": "harmonic_voltage.csv",
+          "rows": 287
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/ieee13_power_flow.rss",
+      "source_sha256": "a6eee0411718df826bae290e9ac090f9f8c16340e2c613a3f1ce5f69bb9f4809",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/ieee13_power_flow.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/ieee13_power_flow",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.025307083036750555,
+      "frames": [
+        {
+          "name": "voltage.csv",
+          "rows": 41
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/ieee13_short_circuit.rss",
+      "source_sha256": "fbce34b30c1a26c378f827fe0e2d6676704717de96daa406677e6fd9e34f6336",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/ieee13_short_circuit.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/ieee13_short_circuit",
+        "--output-format",
+        "parquet"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.023023054003715515,
+      "frames": [
+        {
+          "name": "fault_result",
+          "format": "parquet",
+          "bytes": 5182,
+          "rows": 1,
+          "readback_command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "/tmp/dss-basic-runtime-jwrd4tpu/read-fault.rss",
+            "--input",
+            "fault=/tmp/dss-basic-runtime-jwrd4tpu/ieee13_short_circuit/fault_result.parquet",
+            "--result-dir",
+            "/tmp/dss-basic-runtime-jwrd4tpu/ieee13_short_circuit/readback",
+            "--output-format",
+            "csv"
+          ],
+          "readback_bus": "652"
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/ieee34Mod1_harmonic_run.rss",
+      "source_sha256": "b83ca4c4cbc4daac6e122a3a73002b6ebdd37720afd541f06e0904e96b249f8d",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/ieee34Mod1_harmonic_run.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/ieee34Mod1_harmonic_run",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.0662465828936547,
+      "frames": [
+        {
+          "name": "branch_flow.csv",
+          "rows": 1288
+        },
+        {
+          "name": "branch_sequence.csv",
+          "rows": 1092
+        },
+        {
+          "name": "bus_sequence.csv",
+          "rows": 609
+        },
+        {
+          "name": "bus_voltage.csv",
+          "rows": 665
+        },
+        {
+          "name": "conductor_flow.csv",
+          "rows": 0
+        },
+        {
+          "name": "monitor.csv",
+          "rows": 0
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/ieee34_harmonic.rss",
+      "source_sha256": "942c4fa0e38bc4d2a74e1069fccbd0c16e9a4c091fbf193419c528dfa23fea5f",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/ieee34_harmonic.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/ieee34_harmonic",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.05082743801176548,
+      "frames": [
+        {
+          "name": "harmonic_voltage.csv",
+          "rows": 665
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/ieee34_power_flow.rss",
+      "source_sha256": "aa72087513f64af1cea7656e75603c166dc36352f6673f9488eba3250088353f",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/ieee34_power_flow.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/ieee34_power_flow",
+        "--output-format",
+        "csv"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.024599550990387797,
+      "frames": [
+        {
+          "name": "voltage.csv",
+          "rows": 95
+        }
+      ]
+    },
+    {
+      "path": "sparrowzz/dss/basic/ieee34_short_circuit.rss",
+      "source_sha256": "ff0eb14d64b39191a71ef1ca4aaf18c8e595e42566d7eeff65bd537f17f41c14",
+      "command": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+        "--df",
+        "sparrowzz/dss/basic/ieee34_short_circuit.rss",
+        "--result-dir",
+        "/tmp/dss-basic-runtime-jwrd4tpu/ieee34_short_circuit",
+        "--output-format",
+        "parquet"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "seconds": 0.03710982296615839,
+      "frames": [
+        {
+          "name": "fault_result",
+          "format": "parquet",
+          "bytes": 5182,
+          "rows": 1,
+          "readback_command": [
+            "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+            "--df",
+            "/tmp/dss-basic-runtime-jwrd4tpu/read-fault.rss",
+            "--input",
+            "fault=/tmp/dss-basic-runtime-jwrd4tpu/ieee34_short_circuit/fault_result.parquet",
+            "--result-dir",
+            "/tmp/dss-basic-runtime-jwrd4tpu/ieee34_short_circuit/readback",
+            "--output-format",
+            "csv"
+          ],
+          "readback_bus": "810"
+        }
+      ]
+    }
+  ],
+  "count": 18,
+  "passed": false,
+  "baseline_switch_control": {
+    "scope": "迁移前完整原始开关RSS、原模型和原策略清单，在隔离目录用同一现有二进制运行，复现相同拒绝",
+    "working_directory": "/tmp/dss-switch-before-move-saqo20tu",
+    "command": [
+      "/home/dongshufeng/IdeaProjects/eig-rs/target/release/tensoreval",
+      "--df",
+      "sparrowzz/dss/aoe_switch_control_qsts.rss",
+      "--result-dir",
+      "/tmp/dss-switch-before-move-saqo20tu/results",
+      "--output-format",
+      "csv"
+    ],
+    "exit_code": 1,
+    "stderr": "Failed to run expr_df: DataFrame function ds_newton_raphson_qsts failed: aoe_strategy_unknown_target: call_root=/tmp/dss-switch-before-move-saqo20tu strategy_dir=sparrowzz/dss/strategies/switch_control schema=psa.aoe.strategy.bundle policy_version=1; kind=UnknownTarget location=Target { element: \"sw1\", binding_row: Some(2), strategy_id: Some(\"\") }; unknown switch_state target\n",
+    "baseline_reproduced": true
+  },
+  "successful_count": 17,
+  "failed_count": 1
+}

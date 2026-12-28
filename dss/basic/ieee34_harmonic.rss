@@ -1,6 +1,6 @@
 // IEEE 34 节点馈线 1/3/5/7 次谐波示例。
 // 该模型使用谐波计算所需的高短路容量电源参数。
-[bus, line, linecode, load_raw, transformer, voltage_source_raw, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, _, control_profile, xy_curve, storage, para] = import_dss("sparrowzz/dss/models/ieee34_harmonic/ieee34Mod1.dss");
+[bus, line, linecode, load_raw, transformer, voltage_source_raw, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, _, control_profile, xy_curve, storage, para] = import_dss("sparrowzz/dss/basic/ieee34_harmonic/ieee34Mod1.dss");
 
 // 用 RSDss 建立电源频谱：h 为谐波次数，mag_pct 为基波百分比。
 source_h1 = select(alias("source_shape", name), alias(1, h), alias(100, mag_pct), alias(0, angle_deg), para);

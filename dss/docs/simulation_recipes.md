@@ -48,9 +48,9 @@ pf_para = with_columns(
 
 使用 `bus_phase` 做 OpenDSS 对照；使用 `branch_flow` 查线路、变压器功率与损耗；只关心
 收敛和系统总量时请求 `summary`。可运行版本见
-[`../ieee13_power_flow.rss`](../ieee13_power_flow.rss)、
-[`../ieee34_power_flow.rss`](../ieee34_power_flow.rss) 和
-[`../ieee123_power_flow.rss`](../ieee123_power_flow.rss)。
+[`../basic/ieee13_power_flow.rss`](../basic/ieee13_power_flow.rss)、
+[`../basic/ieee34_power_flow.rss`](../basic/ieee34_power_flow.rss) 和
+[`../basic/ieee123_power_flow.rss`](../basic/ieee123_power_flow.rss)。
 
 ## 2. Newton 潮流
 
@@ -91,7 +91,7 @@ Normal（电流注入法）；显式设置可使用 `with_columns(alias(normal, 
 
 最小 QSTS 需要 `solution`、`load_shape` 和 `shape_assignment`；没有配置的其余研究表可用
 任意已有零行表占位。以下模式取自可执行的
-[`../4bus_daily_qsts.rss`](../4bus_daily_qsts.rss)：
+[`../basic/4bus_daily_qsts.rss`](../basic/4bus_daily_qsts.rss)：
 
 ```text
 solution = select(
@@ -136,7 +136,7 @@ tcc_curve, fuse, recloser, relay, monitor, energy_meter, fault`。只在对应�
 `generation_multiplier`。
 
 将一条曲线绑定到模型中的所有负荷时，可以由 `load.name` 生成 assignment，而无需手工列出
-对象名。完整案例见 [`../ieee13_daily_qsts.rss`](../ieee13_daily_qsts.rss)：
+对象名。完整案例见 [`../basic/ieee13_daily_qsts.rss`](../basic/ieee13_daily_qsts.rss)：
 
 ```text
 shape_assignment = select(
@@ -176,8 +176,8 @@ harmonic_para = with_columns(
 ```
 
 倒数第二个 `storage` 是空 `monitor` 占位。完整例子见
-[`../ieee13_harmonic.rss`](../ieee13_harmonic.rss) 和
-[`../ieee34_harmonic.rss`](../ieee34_harmonic.rss)。整网谐波应使用 release 构建。
+[`../basic/ieee13_harmonic.rss`](../basic/ieee13_harmonic.rss) 和
+[`../basic/ieee34_harmonic.rss`](../basic/ieee34_harmonic.rss)。整网谐波应使用 release 构建。
 
 ## 5. 单相接地短路
 
@@ -207,8 +207,8 @@ fault_para = with_columns(alias(exact, line_model), alias("fault,branch_flow", r
 );
 ```
 
-可运行版本见 [`../ieee13_short_circuit.rss`](../ieee13_short_circuit.rss) 和
-[`../ieee34_short_circuit.rss`](../ieee34_short_circuit.rss)。两相、两相接地和三相故障只
+可运行版本见 [`../basic/ieee13_short_circuit.rss`](../basic/ieee13_short_circuit.rss) 和
+[`../basic/ieee34_short_circuit.rss`](../basic/ieee34_short_circuit.rss)。两相、两相接地和三相故障只
 能在端子映射与 `kind` 一致时改写。
 
 ## 6. 储能与 StorageController QSTS

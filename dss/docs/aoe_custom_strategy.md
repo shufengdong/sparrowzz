@@ -187,8 +187,8 @@ RSDss 门面提供两个可运行案例，目的、运行方式和预期结果�
 
 | 案例 | 内容 |
 |---|---|
-| [`../aoe_low_voltage_cap_qsts.rss`](../aoe_low_voltage_cap_qsts.rss) | 只读咨询：策略包加载、状态采样、表达式/事件求值、侧车输出 |
-| [`../aoe_switch_control_qsts.rss`](../aoe_switch_control_qsts.rss) | 开关写控制：`switch_state` 延时命令、重求解与电压变化（Newton） |
+| [`../basic/aoe_low_voltage_cap_qsts.rss`](../basic/aoe_low_voltage_cap_qsts.rss) | 只读咨询：策略包加载、状态采样、表达式/事件求值、侧车输出 |
+| [`../basic/aoe_switch_control_qsts.rss`](../basic/aoe_switch_control_qsts.rss) | 开关写控制：`switch_state` 延时命令、重求解与电压变化（Newton） |
 
 两个示例都从 eig-rs 工作区根目录运行；若在 sparrowzz 独立仓库根运行，去掉
 `sparrowzz/` 前缀，并把 `strategy_dir` 改为 `dss/strategies/...`。写设备的完整约束见
@@ -453,8 +453,8 @@ cargo build -p mems --release --no-default-features \
 两个 RSDss 示例（从仓库根执行）：
 
 ```bash
-tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss
-tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss
+tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
+tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
 ```
 
 只读示例的构建需显式使用 `--no-default-features` 与

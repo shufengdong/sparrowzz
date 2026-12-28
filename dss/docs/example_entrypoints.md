@@ -10,9 +10,9 @@ python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 
 ## 当前验收规则
 
-只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；根 RSS、策略等现有案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。
+只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；基础 RSS、策略等现有案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。
 
-[HIL 案例](../hil/README.md)由独立索引维护，按声明检查退出码、动作与通信证据，不计入本 JSON 的根 RSS 数量。预期保护失败与实际保护通过分别记录；重新生成本目录不会运行 HIL 案例。
+[HIL 案例](../hil/README.md)由独立索引维护，按声明检查退出码、动作与通信证据，不计入本 JSON 的基础 RSS 数量。预期保护失败与实际保护通过分别记录；重新生成本目录不会运行 HIL 案例。
 
 ## 如何判断“独立运行”
 
@@ -32,30 +32,30 @@ JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和�
 
 既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。
 
-## 根目录 RSS
+## basic 基础案例
 
 命令均从 eig-rs 根目录运行；运行前准备显式列出的资产和所需数值后端。
 
 | 入口 | 类型 | CLI | 证据/边界 |
 |---|---|---|---|
-| [4bus_daily_qsts.rss](../4bus_daily_qsts.rss) | QSTS | `tensoreval --df sparrowzz/dss/4bus_daily_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
-| [4bus_dy_run.rss](../4bus_dy_run.rss) | QSTS | `tensoreval --df sparrowzz/dss/4bus_dy_run.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
-| [IEEE13Nodeckt_harmonic_run.rss](../IEEE13Nodeckt_harmonic_run.rss) | 谐波 | `tensoreval --df sparrowzz/dss/IEEE13Nodeckt_harmonic_run.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [aoe_low_voltage_cap_qsts.rss](../aoe_low_voltage_cap_qsts.rss) | QSTS | `tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
-| [aoe_switch_control_qsts.rss](../aoe_switch_control_qsts.rss) | QSTS | `tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
-| [bmopf_4bus_power_flow.rss](../bmopf_4bus_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/bmopf_4bus_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [bmopf_ieee13_power_flow.rss](../bmopf_ieee13_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/bmopf_ieee13_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [bmopf_ieee34_power_flow.rss](../bmopf_ieee34_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/bmopf_ieee34_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [case14_4bus_master_slave_pf.rss](../case14_4bus_master_slave_pf.rss) | 主从分裂 | `tensoreval --df sparrowzz/dss/case14_4bus_master_slave_pf.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；显式三轮数据交换，不保证第三轮收敛；不是 HELICS 联邦 |
-| [ieee123_power_flow.rss](../ieee123_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/ieee123_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [ieee13_daily_qsts.rss](../ieee13_daily_qsts.rss) | QSTS | `tensoreval --df sparrowzz/dss/ieee13_daily_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
-| [ieee13_harmonic.rss](../ieee13_harmonic.rss) | 谐波 | `tensoreval --df sparrowzz/dss/ieee13_harmonic.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [ieee13_power_flow.rss](../ieee13_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/ieee13_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [ieee13_short_circuit.rss](../ieee13_short_circuit.rss) | 短路 | `tensoreval --df sparrowzz/dss/ieee13_short_circuit.rss --result-dir /tmp/NEW_RESULT_DIR --output-format parquet` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [ieee34Mod1_harmonic_run.rss](../ieee34Mod1_harmonic_run.rss) | 谐波 | `tensoreval --df sparrowzz/dss/ieee34Mod1_harmonic_run.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [ieee34_harmonic.rss](../ieee34_harmonic.rss) | 谐波 | `tensoreval --df sparrowzz/dss/ieee34_harmonic.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [ieee34_power_flow.rss](../ieee34_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/ieee34_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
-| [ieee34_short_circuit.rss](../ieee34_short_circuit.rss) | 短路 | `tensoreval --df sparrowzz/dss/ieee34_short_circuit.rss --result-dir /tmp/NEW_RESULT_DIR --output-format parquet` | 已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出 |
+| [4bus_daily_qsts.rss](../basic/4bus_daily_qsts.rss) | QSTS | `tensoreval --df sparrowzz/dss/basic/4bus_daily_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
+| [4bus_dy_run.rss](../basic/4bus_dy_run.rss) | QSTS | `tensoreval --df sparrowzz/dss/basic/4bus_dy_run.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
+| [IEEE13Nodeckt_harmonic_run.rss](../basic/IEEE13Nodeckt_harmonic_run.rss) | 谐波 | `tensoreval --df sparrowzz/dss/basic/IEEE13Nodeckt_harmonic_run.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [aoe_low_voltage_cap_qsts.rss](../basic/aoe_low_voltage_cap_qsts.rss) | QSTS | `tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
+| [aoe_switch_control_qsts.rss](../basic/aoe_switch_control_qsts.rss) | QSTS | `tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
+| [bmopf_4bus_power_flow.rss](../basic/bmopf_4bus_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/basic/bmopf_4bus_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [bmopf_ieee13_power_flow.rss](../basic/bmopf_ieee13_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [bmopf_ieee34_power_flow.rss](../basic/bmopf_ieee34_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/basic/bmopf_ieee34_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [case14_4bus_master_slave_pf.rss](../basic/case14_4bus_master_slave_pf.rss) | 主从分裂 | `tensoreval --df sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；显式三轮数据交换，不保证第三轮收敛；不是 HELICS 联邦 |
+| [ieee123_power_flow.rss](../basic/ieee123_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/basic/ieee123_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [ieee13_daily_qsts.rss](../basic/ieee13_daily_qsts.rss) | QSTS | `tensoreval --df sparrowzz/dss/basic/ieee13_daily_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；原生 QSTS 默认导出末态；全部时步须显式 result_steps="all"，策略累计审计按各表合同 |
+| [ieee13_harmonic.rss](../basic/ieee13_harmonic.rss) | 谐波 | `tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [ieee13_power_flow.rss](../basic/ieee13_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [ieee13_short_circuit.rss](../basic/ieee13_short_circuit.rss) | 短路 | `tensoreval --df sparrowzz/dss/basic/ieee13_short_circuit.rss --result-dir /tmp/NEW_RESULT_DIR --output-format parquet` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [ieee34Mod1_harmonic_run.rss](../basic/ieee34Mod1_harmonic_run.rss) | 谐波 | `tensoreval --df sparrowzz/dss/basic/ieee34Mod1_harmonic_run.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [ieee34_harmonic.rss](../basic/ieee34_harmonic.rss) | 谐波 | `tensoreval --df sparrowzz/dss/basic/ieee34_harmonic.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [ieee34_power_flow.rss](../basic/ieee34_power_flow.rss) | 静态潮流 | `tensoreval --df sparrowzz/dss/basic/ieee34_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv` | 本轮静态检查；仅脚本声明的研究/输出 |
+| [ieee34_short_circuit.rss](../basic/ieee34_short_circuit.rss) | 短路 | `tensoreval --df sparrowzz/dss/basic/ieee34_short_circuit.rss --result-dir /tmp/NEW_RESULT_DIR --output-format parquet` | 本轮静态检查；仅脚本声明的研究/输出 |
 
 原生 QSTS 的常规电气表默认仅导出末态。若要全部时步，在脚本参数表显式设置 `result_steps="all"`；这不是命令行全局开关，也不改变原时间轴或策略门槛。DSS 执行计划门面遵循其独立输出合同。
 
@@ -63,15 +63,15 @@ JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和�
 
 | 案例 | 当前入口 | 证据 |
 |---|---|---|
-| [low_voltage_cap](../strategies/low_voltage_cap/model.csv) | `tensoreval --df sparrowzz/dss/aoe_low_voltage_cap_qsts.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
-| [switch_control](../strategies/switch_control/model.csv) | `tensoreval --df sparrowzz/dss/aoe_switch_control_qsts.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
+| [low_voltage_cap](../strategies/low_voltage_cap/model.csv) | `tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
+| [switch_control](../strategies/switch_control/model.csv) | `tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
 | [ieee13_pv_voltage_control](../strategies/ieee13_pv_voltage_control/README.md) | `tensoreval --df sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
 | [ieee123_microgrid_aoe](../strategies/ieee123_microgrid_aoe/README.md) | `bash sparrowzz/dss/strategies/ieee123_microgrid_aoe/native/run.sh TENSOREVAL tou__normal optimized /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；本轮检查入口 |
 | [ieee123_restoration_aoe](../strategies/ieee123_restoration_aoe/README.md) | `tensoreval --df sparrowzz/dss/strategies/ieee123_restoration_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份 |
 | [decc_admm_aoe](../strategies/decc_admm_aoe/README.md) | `tensoreval --df sparrowzz/dss/strategies/decc_admm_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份 |
 | [ieee33_stochastic_aoe](../strategies/ieee33_stochastic_aoe/README.md) | `tensoreval --df sparrowzz/dss/strategies/ieee33_stochastic_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR` | 当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份 |
 
-低电压观察与开关分别复用根 RSS；其余由各自 `native/main.rss` 进入同进程 AOE/原生物理。IEEE123 双 AOE 的薄启动器仅冻结身份并注入 `inputs/spec`，无 Python 业务宿主。当前只要求运行成功并产出有效结果；运行身份继续记录，独立参考为历史研究证据。历史登记的独立验收：ieee123_restoration_aoe、decc_admm_aoe、ieee33_stochastic_aoe，原运行身份及报告见JSON。IEEE13和双AOE完整轨迹保留前次数值证据身份。具体范围与二进制 SHA-256 见 JSON。
+低电压观察与开关分别复用基础 RSS；其余由各自 `native/main.rss` 进入同进程 AOE/原生物理。IEEE123 双 AOE 的薄启动器仅冻结身份并注入 `inputs/spec`，无 Python 业务宿主。当前只要求运行成功并产出有效结果；运行身份继续记录，独立参考为历史研究证据。历史登记的独立验收：ieee123_restoration_aoe、decc_admm_aoe、ieee33_stochastic_aoe，原运行身份及报告见JSON。IEEE13和双AOE完整轨迹保留前次数值证据身份。具体范围与二进制 SHA-256 见 JSON。
 
 ## HELICS 协同集成
 
@@ -105,7 +105,11 @@ notes教学副本属于本地历史资料；重复的受控教学快照目录已
 
 ## 已登记的实际验证记录
 
-JSON 的 `execution_evidence` 登记现有根RSS、PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试；已移除教学快照的旧运行记录单独归档。已登记的历史回归：MEMS库236项及dss_script 39项通过，跳过 `audit_all_rssbundle_dataframe_projections`；不代表本次更新重新执行。入口的CLI成功不扩张为新增OpenDSS逐点对标。
+基础案例迁移前的十八项[旧运行记录](history/basic_examples/execution-before-move.json)保留原路径、哈希和结果；它们不作为新目录的运行证据。机器清单格式为 `dss.example-entrypoints/2`，基础入口使用 `basic_rss` 字段。
+
+目录迁移的[已有二进制点检](history/basic_examples/migration-runtime.json)共运行十八项：十七项成功，开关控制一项报告 `aoe_strategy_unknown_target`。同一二进制在隔离目录运行迁移前原文件复现相同拒绝；这一记录没有登记为十八项全部通过，也不作为最新源码的构建验证。
+
+JSON 的 `execution_evidence` 登记其余保留的PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试；已移除教学快照的旧运行记录单独归档。已登记的历史回归：MEMS库236项及dss_script 39项通过，跳过 `audit_all_rssbundle_dataframe_projections`；不代表本次更新重新执行。入口的CLI成功不扩张为新增OpenDSS逐点对标。
 
 ## 更新目录
 

@@ -5,7 +5,7 @@
     motor, transformer_winding, transformer_impedance, current_source,
     generator, ibr, switch, shunt, capacitor, reactor, spectrum,
     control_profile, xy_curve, storage, para
-] = import_dss("sparrowzz/dss/models/ieee13_static/IEEE13Nodeckt.dss");
+] = import_dss("sparrowzz/dss/basic/ieee13_static/IEEE13Nodeckt.dss");
 
 // 三个一小时时步；曲线在 0、3600、7200 s 采样，结果时间为
 // 3600、7200、10800 s。静态投影不执行自动控制，因此使用 OFF。

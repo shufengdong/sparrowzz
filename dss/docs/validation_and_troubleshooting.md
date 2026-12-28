@@ -18,19 +18,19 @@ RSS 脚本的验证分三层：语法和依赖图、DataFrame/分析契约、与
 先运行脚本：
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_power_flow.rss
+tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
 ```
 
 再运行使用相同网络和分析类型的对照脚本：
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_daily_qsts.rss
+tensoreval --df sparrowzz/dss/basic/ieee13_daily_qsts.rss
 ```
 
 谐波整网计算应使用发布版 `tensoreval`：
 
 ```bash
-tensoreval --df sparrowzz/dss/ieee13_harmonic.rss
+tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss
 ```
 
 Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计需要包含 Native 稀疏后端
@@ -62,7 +62,7 @@ manifest schema v2/v3 还会校验 `projection` 和 `managed.rss` 的哈希；v3
 
 ## 2. 当前案例的对照规则
 
-发布前集成测试直接执行 `sparrowzz/dss/*.rss`，并复用
+发布前集成测试直接执行 `sparrowzz/dss/basic/*.rss`，并复用
 `psa/tests/bmopf` 的 OpenDSS CSV 基准。当前规则为：
 
 | 案例 | 比较量 | 误差定义 | 容差 |

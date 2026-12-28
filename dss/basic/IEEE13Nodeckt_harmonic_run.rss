@@ -1,0 +1,7 @@
+// 由 dss2rss 生成，以 DSS 源文件树为权威输入。
+// dss2rss.mode=linked
+// dss2rss.study=harmonic
+// dss2rss.source-entry=sparrowzz/dss/basic/ieee13_harmonic/IEEE13Nodeckt_harmonic_run.dss
+// dss2rss.source-tree-sha256=79de517bfcc6ea3b5ff84d2c8a3b1f0d9128659846bfae9729da3032be9b4799
+// dss2rss.psa-contract-version=0.1.0
+[bus_voltage, branch_flow, conductor_flow, bus_sequence, branch_sequence, monitor] = ds_dss_harmonic_plan("sparrowzz/dss/basic/ieee13_harmonic/IEEE13Nodeckt_harmonic_run.dss", "bus_voltage,branch_flow,conductor_flow,bus_sequence,branch_sequence,monitor");

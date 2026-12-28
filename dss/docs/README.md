@@ -8,7 +8,7 @@
 
 | 仿真需求 | 工具 | 主指南 | 案例资源 |
 |---|---|---|---|
-| 潮流、QSTS、短路、谐波、RMS 暂态，或在同一进程运行物理与 AOE 策略 | `tensoreval` | [单进程分析与策略仿真](tensoreval.md) | [根 RSS 与策略目录](../README.md#案例说明)、[便携包](../rssbundle/docs/README.md) |
+| 潮流、QSTS、短路、谐波、RMS 暂态，或在同一进程运行物理与 AOE 策略 | `tensoreval` | [单进程分析与策略仿真](tensoreval.md) | [基础 RSS 与策略目录](../README.md#案例说明)、[便携包](../rssbundle/docs/README.md) |
 | 终端保护、通信异常、PLCC/IEC104 闭环，或 I/O 与实时循环 | `tensoreval-hil` | [保护、外部控制与实时](tensoreval-hil.md) | [HIL 案例](../hil/README.md) |
 | 将馈线、微网、控制器或主配系统拆成角色，按 HELICS 时间和消息合同联合推进 | `tensoreval-helics` | [多角色联合仿真](tensoreval-helics.md) | [HELICS 案例](../helics/README.md) |
 
@@ -83,7 +83,7 @@ PLCC 是对应案例中的外部控制器，启动与连接命令随案例说明
 - [案例验收规则](example_acceptance.md)：区分普通运行、固定数值参考、HIL 预期失败与 HELICS 协议验收。
 - [验证与故障排查](validation_and_troubleshooting.md)：先按工具检查入口，再检查模型、参数和输出。
 - [维护与发布](documentation_maintenance.md)：文档与机器合同、案例资源、生成物、发布证据和 Git 边界。
-- [生成示例索引](example_entrypoints.md)：根 RSS、策略与教学等入口；HIL、HELICS 的运行资源由各自案例索引维护。
+- [生成示例索引](example_entrypoints.md)：基础 RSS、策略等入口及历史教学记录；HIL、HELICS 的运行资源由各自案例索引维护。
 
 普通工具指南、总索引及 HIL 的主指南、输入和结果参考为手写文档；HELICS 对应的三份文档由
 生产模板及注册表生成。修改生成内容须同步模板、章节索引和文件哈希清单。

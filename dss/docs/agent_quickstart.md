@@ -182,9 +182,9 @@ strategy = select(
 `enabled` 省略即启用；需要显式布尔列时，RSS 没有布尔字面量，可用
 `alias(gt(1.0, 0.0), enabled)`（`true`）或 `alias(gt(0.0, 1.0), enabled)`（`false`）。
 策略包格式、调用根和错误族见 [AOE 自定义控制策略](aoe_custom_strategy.md)；可运行示例为
-[`../aoe_low_voltage_cap_qsts.rss`](../aoe_low_voltage_cap_qsts.rss)。
+[`../basic/aoe_low_voltage_cap_qsts.rss`](../basic/aoe_low_voltage_cap_qsts.rss)。
 
-参考 [`../4bus_daily_qsts.rss`](../4bus_daily_qsts.rss)。该案例的曲线在时步起点
+参考 [`../basic/4bus_daily_qsts.rss`](../basic/4bus_daily_qsts.rss)。该案例的曲线在时步起点
 `0/3600/7200 s` 采样，Solution 结果在时步结束时刻 `3600/7200/10800 s` 输出。
 
 ## 5. 只请求任务所需结果

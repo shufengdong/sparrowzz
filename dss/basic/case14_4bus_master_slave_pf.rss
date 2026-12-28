@@ -5,7 +5,7 @@
 
 // 第 0 轮配电网模型。静态设备表在本案例中保持不变；
 // voltage_source0..3 和四组配电潮流结果随轮次变化。
-[d_bus0, d_line0, d_linecode0, d_load0, d_transformer0, d_voltage_source0, d_motor0, d_transformer_winding0, d_transformer_impedance0, d_current_source0, d_generator0, d_ibr0, d_switch0, d_shunt0, d_capacitor0, d_reactor0, d_spectrum0, d_control_profile0, d_xy_curve0, d_storage0, d_import_para0] = import_dss("sparrowzz/dss/models/4bus_daily_qsts/4bus_dy.dss");
+[d_bus0, d_line0, d_linecode0, d_load0, d_transformer0, d_voltage_source0, d_motor0, d_transformer_winding0, d_transformer_impedance0, d_current_source0, d_generator0, d_ibr0, d_switch0, d_shunt0, d_capacitor0, d_reactor0, d_spectrum0, d_control_profile0, d_xy_curve0, d_storage0, d_import_para0] = import_dss("sparrowzz/dss/basic/4bus_daily_qsts/4bus_dy.dss");
 
 // 第 0 轮的 MATPOWER case14 DataFrame。
 bus0 = {
@@ -88,7 +88,7 @@ d_pq0 = select(
 // 第 1 轮：把馈线等值功率叠加到母线 14 的原始负荷，然后运行 rspower。
 // 每个数值代码块是独立 Prog，使用共享清单为各 VM 装入相同的 runpf 依赖。
 [t_pcc_power1, _, bus1, gen1, branch1, t_success1, t_iterations1] = {
-    #include sparrowzz/dss/runpf_bundle.txt
+    #include sparrowzz/dss/basic/runpf_bundle.txt
     pcc_row = 13;
     pcc_power = d_pq0;
     t_bus_input = set(
@@ -124,7 +124,7 @@ d_pq1 = select(
 // 第 2 轮：显式采用 alpha=0.5 的松弛系数。每轮都从 bus0 重建主网母线输入，
 // 避免重复累加馈线负荷。
 [t_pcc_power2, _, bus2, gen2, branch2, t_success2, t_iterations2] = {
-    #include sparrowzz/dss/runpf_bundle.txt
+    #include sparrowzz/dss/basic/runpf_bundle.txt
     pcc_row = 13;
     pcc_power = 0.5 * t_pcc_power1 + 0.5 * d_pq1;
     t_bus_input = set(
@@ -160,7 +160,7 @@ d_pq2 = select(
 // 第 3 轮：执行最后一次固定计算。本案例不检查收敛，也不提前退出；
 // bus3 和 d_bus_phase3 只表示第三轮状态。
 [t_pcc_power3, _, bus3, gen3, branch3, t_success3, t_iterations3] = {
-    #include sparrowzz/dss/runpf_bundle.txt
+    #include sparrowzz/dss/basic/runpf_bundle.txt
     pcc_row = 13;
     pcc_power = 0.5 * t_pcc_power2 + 0.5 * d_pq2;
     t_bus_input = set(

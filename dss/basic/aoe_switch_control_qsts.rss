@@ -5,7 +5,7 @@
     motor, transformer_winding, transformer_impedance, current_source,
     generator, ibr, switch, shunt, capacitor, reactor, spectrum,
     control_profile, xy_curve, storage, para
-] = import_dss("sparrowzz/dss/models/aoe_switch_control/two_bus.dss");
+] = import_dss("sparrowzz/dss/basic/aoe_switch_control/two_bus.dss");
 
 // TIME 模式 4 个 30 s 时步；加载滤波器须显式使用 TIME。
 solution = select(
