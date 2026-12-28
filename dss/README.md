@@ -420,7 +420,7 @@ DataFrame，便于查看和修改每张输入表。
 WindGen模型及两个完整研究入口当前暂不支持：独立原生参考尚未建立，原因、版本核验现状及恢复条件
 见[WindGen暂缓说明](rssbundle/README.md#windgen-deferred)。该决定不影响既有发布包，运行仍只需 `tensoreval`。
 此前一批候选的定向分析见
-[`rssbundle/capability_coverage_audit.md`](rssbundle/capability_coverage_audit.md)：IEEE34 的两个入口、
+[历史能力覆盖审计](rssbundle/docs/history/capability-coverage-audit.md)：IEEE34 的两个入口、
 三个 IEEE123 入口和 IEEE37 已补齐 `LoadShape.default`、RegControl `Like` 有序回放、`Mode=F`
 规范化、Mode 时钟/控制队列和 DSS 母线名大小写语义，完成 OpenDSS 数值门禁并发布 bundle。
 YYD 已按有序多研究合同发布；InductionMachine 的 `Run.dss` 也已按有界 Dynamic 合同发布，
@@ -437,31 +437,31 @@ YYD 已按有序多研究合同发布；InductionMachine 的 `Run.dss` 也已按
 原样 DG_Prot_Fdr 的完整9600步、12个Monitor及整端Voltage Relay动作已通过高精度原生验收：
 7,307,391项零失败，最大归一化误差 `4.219980826e-6`；30输入/16结果的四种运行方式逐字节一致。
 用户仅授权两侧幅值均≤`1e-3 A`的I0/I2按复数实虚部及幅值验收，原始相角5750项失败与默认原生975项失败保留；
-其他角度、功率和近零Q不放宽，详见[本次发布记录](rssbundle/README.md#vccs-protection-publication)。
+其他角度、功率和近零Q不放宽，详见[本次发布记录](rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)。
 
 原样 HWDyn 的 Snapshot→125 步波形动态已发布，保留 2ms 外部步长、10kHz 内部采样、临时 Fault 和全部 4 个 Monitor。
 18,974 项逐分量检查按固定 `1e-3` 全部通过，最大归一化误差 `7.0263270667e-8`；原生默认参考也通过。
-30 输入与 16 结果的四种运行方式逐字节一致，业务运行仅需 tensoreval；详见[波形发布记录](rssbundle/README.md#vccs-waveform-publication)。
+30 输入与 16 结果的四种运行方式逐字节一致，业务运行仅需 tensoreval；详见[波形发布记录](rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication)。
 
 原样 Kundur 的 Generator DynamicExp 已发布：完整5000步与7个Monitor，通用表达式绑定和两阶段积分，
 1720242项授权口径检查零失败。仅按用户授权处理近零V0/V2及I0/I2/中性I4相角，
 保留24996项原始角度失败和默认原生精度偏差审计；其他角度及P/Q不放宽。
-运行只需tensoreval，详见[表达式发布记录](rssbundle/README.md#generator-dynamic-expression-publication)。
+运行只需tensoreval，详见[表达式发布记录](rssbundle/docs/history/publication-2026-12.md#generator-dynamic-expression-publication)。
 原样 IEEE123 GFL Daily DynExp 现已独立验收并发布：完整470步、6个Monitor，PVSystem/Storage
 逐相电流、PI调制器及单DynOut表达式，含Daily与Snapshot运行点交接。2,155,220项检查按原`1e-3`门槛
 零失败，无近零量豁免；原始API精度误差与独立70位无源参考分别保留，运行仍只需tensoreval。
-详见[逆变器表达式发布记录](rssbundle/README.md#inverter-dynamic-expression-publication)。
+详见[逆变器表达式发布记录](rssbundle/docs/history/publication-2026-12.md#inverter-dynamic-expression-publication)。
 
 <!-- VCCS RMS 总览 -->
 2026-12-21新增HWPLL、HWPLL3原样RMS动态入口；完整时间点、真实端口、六状态与监测通道均通过固定`1e-3`，30表/16结果的四种运行方式一致，仅需tensoreval。
 
 新增官方 `Test/PVSystemTest-Duty.dss`：原样两次 Snapshot 与 288 个 5 秒时步，复用既有模型。
 官方 EPRI C++ 10.1.0.1 严格参考下 18,238 项检查通过固定 `1e-3`，保留与 CAPI 的半间隔取样差异；
-40 表离线、搬移运行一致，仅需 tensoreval，详见[光伏 Duty 发布记录](rssbundle/README.md#pv-duty-publication)。
+40 表离线、搬移运行一致，仅需 tensoreval，详见[光伏 Duty 发布记录](rssbundle/docs/history/publication-2026-12.md#pv-duty-publication)。
 
 当前转换报告含 261 个已发布入口、46 个未支持入口和 545 个模型或片段，总记录 852。
 最新三个官方 Test 模型/调压入口已完成原生、完整端口及离线门禁；培训 PV 两候选继续未发布，
-详见[本轮发布范围与通用性边界](rssbundle/README.md#official-four-candidates)。
+详见[本轮发布范围与通用性边界](rssbundle/docs/history/publication-2026-12.md#official-four-candidates)。
 其中原发行树 848 条保持身份，另补充四个官方 Test 来源，不表示扩大范围后的全树扫描。
 三类为互斥来源分类，模型中仍可有适合显式研究请求的完整电路，未发布项也不都需要新设备模型。
 当前统计及每批分类迁移以[发布清单](rssbundle/README.md#结果)为准。
@@ -478,14 +478,14 @@ PST 发布后的 54 条历史复扫保留；新增模型获授权后继续发布
 CIM IEEE13 两阶段及北美低压网 Master／SecPar 均固定完整 Newton
 和精确线路模型，通过独立原生数值门禁及原位／改名搬移验证。CIM 各阶段覆盖57个原生节点；
 低压网每例覆盖1170个节点及420个变压器物理相端口。证据见
-[CIM 发布记录](rssbundle/cim_ieee13_publication_evidence.md)和
-[北美低压网发布记录](rssbundle/lv_north_american_publication_evidence.md)。
+[CIM 发布记录](rssbundle/docs/evidence/feeders.md#cim-ieee13)和
+[北美低压网发布记录](rssbundle/docs/evidence/feeders.md#lv-north-american)。
 当前 256 个发布入口均启用运行时投影；同一最终冻结 CLI 在 `PATH=/nonexistent` 下完成既有255包及新增Kundur发布目录实跑，合计256通过、0失败，16份语义审计通过；
 完整范围和冻结构建见[发布清单](rssbundle/README.md)。
 2026-12-20 的两项 Manual 历史发布包含原样 2400 步 Duty，以及全局导纳 Snapshot 的
 完整电气量和补充监测验收；这些记录保留各自范围，不改写为新增研究模式的支持声明。
 此前十五个 GFM 案例的独立历史证据继续见
-[`gfm_fifteen_final_audit_completion.md`](rssbundle/gfm_fifteen_final_audit_completion.md)。
+[GFM 十五例最终统一审计](rssbundle/docs/evidence/gfm.md#gfm-fifteen-final-audit-completion)。
 
 ## 运行
 

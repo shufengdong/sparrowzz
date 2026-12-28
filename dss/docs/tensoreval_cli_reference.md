@@ -381,7 +381,7 @@ DSS 动态入口必须满足：
   原样 DG_Prot_Fdr 已完成 9600 步、12 个 Monitor 的完整验收，30 张输入与16张结果在原位、改名搬移、受管及隐藏 DSS 离线运行逐字节相等；
 - Generator Model=1 可使用有界 Time 域 `DynamicEq/DynOut`：四则标量 RPN、唯一显式绑定，
   两个有序输出依次表示速度偏差和转角；PVSystem/Storage 自定义方程、其他域及用户 DLL 仍拒绝。
-  [原样 Kundur 发布记录](../rssbundle/README.md#generator-dynamic-expression-publication)说明5000步、7个Monitor的验收范围；
+  [原样 Kundur 发布记录](../rssbundle/docs/history/publication-2026-12.md#generator-dynamic-expression-publication)说明5000步、7个Monitor的验收范围；
 - 运行期有界 `New Fault` 及该身份后续的 `enabled` 编辑或 Enable/Disable，在 Solve 屏障后
   下放为下一实际样本的故障事件；启停不能引用此前未由运行期 `New Fault` 创建的身份；
 - 运行期 `Open/Close` 只接纳单个 Line/Switch 目标，不接受额外端子／导体参数。

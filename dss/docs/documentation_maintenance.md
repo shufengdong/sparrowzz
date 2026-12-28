@@ -78,6 +78,15 @@ HELICS 布局仅保留主指南、输入与结果三份 Markdown；旧五份短�
 
 ## 案例资源与生成物
 
+`rssbundle/README.md` 维护当前来源、状态、运行和范围决定，详细字段与筛选规则维护在
+[`rssbundle/docs/publication-reference.md`](../rssbundle/docs/publication-reference.md)。
+短发布记录按研究主题并入 `rssbundle/docs/evidence/`，每份原记录保留独立锚点、来源、参考、
+容差和结果；不同研究与验收口径不能合为同一通过结论。历轮进展、旧路线和旧能力审计放入
+`rssbundle/docs/history/`，其中“当前”只指各自记录时点，不继续维护为现行待办。
+主题与历史从[文档索引](../rssbundle/docs/README.md)进入。原始 JSON、CSV、参考归档和已发布
+bundle 保持自身身份；文档合并不重算历史摘要，不修改冻结证据里登记的构建或结果。
+迁移文档时检查机器证据中已有的路径/锚点及开发回归，避免让旧引用失效或扩大审计范围。
+
 运行或文档所依赖的模型、RSS、策略、点表、场景、清单和已引用 SVG 随 Git 保存；
 即使它们由脚本生成，干净检出后也应足以准备正常运行。生成器与说明一并维护。
 运行结果、临时冻结副本、自动报告、未引用图表及 PNG 预览按目录忽略规则保存在本地，
@@ -206,9 +215,9 @@ git -C sparrowzz diff --cached --stat
 
 历史数值、停止原因和后续发布均保留在原证据中，当前发布状态以[发布清单](../rssbundle/README.md#结果)为准：
 
-- [剩余官方入口复扫](../rssbundle/remaining60_scan_20261210.md)：当时的入口分类与后续顺序。
-- [RunVplot 发布依据](../rssbundle/runvplot_ckt5_publication_evidence.md)：缺失主文件别名及搬移验证范围。
-- [SeasonTarget 基础与年度停止](../rssbundle/season_base_publication_evidence.md)：单步与年度研究的边界。
-- [Celso 复核](../rssbundle/celso_recheck_evidence.md)：早期停止依据；后续状态从当前发布清单查阅。
+- [剩余官方入口复扫](../rssbundle/docs/evidence/candidate-followup.md#remaining60-scan-20261210)：当时的入口分类与后续顺序。
+- [RunVplot 发布依据](../rssbundle/docs/evidence/candidate-followup.md#runvplot-ckt5)：缺失主文件别名及搬移验证范围。
+- [SeasonTarget 基础与年度停止](../rssbundle/docs/evidence/candidate-followup.md#season-base)：单步与年度研究的边界。
+- [Celso 复核](../rssbundle/docs/evidence/candidate-followup.md#celso-recheck-evidence)：早期停止依据；后续状态从当前发布清单查阅。
 
 不为更新说明重写原始记录、重采固定参考或把新结果登记为旧运行。

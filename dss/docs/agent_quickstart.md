@@ -229,7 +229,7 @@ V13 的 `monitor` 对 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 及 Fault 
 VCCS 和普通 Line/Transformer 还接纳 VI mode 16/32/48 及 residual；
 不能据此假定存在完整 OpenDSS Monitor 缓冲区生命周期。
 原样 `Examples/VCCS/DG_Prot_Fdr.dss` 已完成 9600 步、12 个 Monitor 和真实整端 Voltage Relay 动作的完整验收，
-范围及近零序电流比较策略见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
+范围及近零序电流比较策略见[发布记录](../rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)。
 
 V12 的 15 张基础暂态结果使用 `time_s,sequence`；内部故障、保护、控制和 FRT 边界可能在外部
 时间轴之间插入行。同一时间的动作前后状态靠 `sequence` 区分。验收至少同时检查

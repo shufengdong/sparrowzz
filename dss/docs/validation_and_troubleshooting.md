@@ -209,7 +209,7 @@ tensoreval --df --result-dir results --output-format parquet path/to/case.rss
 - DOCTechNote 的旧首诊断已被后续实现与发布覆盖：1_1、1_2、2_1 已按有界 Snapshot 合同发布，
   2_2 也已按单个永久相间故障与保护后重算合同发布。2_1 保留原始省略端子的开关动作和 9 个 DOC 保护开断；只在被动矩阵 Snapshot
   与未采样 `native_snapshot` 区域合同内接纳，Take/Save/自动能量采样等仍拒绝。
-  当前边界见[DOC 2_1 证据](../rssbundle/doc_2_1_publication_evidence.md)，
+  当前边界见[DOC 2_1 证据](../rssbundle/docs/evidence/protection.md#doc-2-1)，
   [旧逐入口证据](../rssbundle/remaining_ordered_parity_2026-12-09.json) 只代表当时首诊断。
 
 ### `--study` 与 Snapshot 路由
@@ -389,7 +389,7 @@ RMS VCCS 应检查严格 JSON `rms_dynamics`、正电流基值、单相标签或
 DG_Prot_Fdr 的高精度原生正式门禁覆盖完整 9600 步、7,307,391 项，零失败，最大归一化误差 `4.219980826e-6`。
 用户明确授权：仅当两侧 I0/I2 幅值均不超过 `1e-3 A`，以复数实部/虚部及幅值按原 `1e-3` 门槛验收；
 原始相角的 5750 项失败仍留审计。其他角度、功率和近零 Q 门槛不放宽。
-原生默认精度参考的 975 项失败另行保留，不能宣称默认精度全部通过；证据见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
+原生默认精度参考的 975 项失败另行保留，不能宣称默认精度全部通过；证据见[发布记录](../rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)。
 
 ### VCCS 波形参数或状态失败
 
@@ -417,7 +417,7 @@ Monitor 0/1/3 与既有 VI 投影使用真实端口；网络注入使用 `Irms*B
 开发维护的模块分工与候选缓冲约束见[波形动态合同](../../../psa/docs/opendss_electromechanical_transient.md#vccs-waveform-dynamics)。
 两个动态字段均为空时旧稳态、RMS 列序及 serde 不变；40 表入口、30 张动态输入位置及 29/30/35 参数不变。
 HWDyn 完整 125 步的 18,974 项固定 `1e-3` 检查已通过，默认原生参考也通过；
-正式参考、负控制与离线运行证据见 [rssbundle 发布记录](../rssbundle/README.md#vccs-waveform-publication)及其原生归档。
+正式参考、负控制与离线运行证据见 [rssbundle 发布记录](../rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication)及其原生归档。
 
 ### V13 Monitor 或 V14 初始化交接失败
 

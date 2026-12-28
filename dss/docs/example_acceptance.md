@@ -26,7 +26,7 @@
 历史发布记录中的构建命令和二进制 SHA 描述当时的验收，保留原值；对历史报告的身份核验
 不应被用来限制当前候选引擎。输入、bundle、参考文件的完整性校验继续保留。
 
-已有独立参考分布在 [`rssbundle` 发布记录](../rssbundle/README.md)链接的 JSON 证据与
+已有独立参考分布在 [`rssbundle` 主题证据索引](../rssbundle/docs/README.md)链接的 JSON 证据与
 `*_reference_*.tar.gz`、`*.json.gz` 中。Snapshot 的 `native_reference`、
 `native_reference_sha256` 和可选 `native_observations` 是固定基准；历史汇总的最大误差
 不能替代这些实际参考数据。`numerical_parity=false` 的近似研究仍不能计为完整 OpenDSS

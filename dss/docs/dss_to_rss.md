@@ -312,7 +312,7 @@ Line表示第一端全部导体，Switch表示整开关拓扑动作。其他未�
 单参数投影器和既有30表ABI保持兼容；源中的显式`Tolerance`仍优先，源码预算仍可继续提高。
 配置与边界见[动态CLI输入要求](tensoreval_cli_reference.md#6-dss-dynamicdynamics-输入要求)。
 无 Snapshot 的 VCCS 从 CalcV SERIESONLY 解冻结初值和首预测阶段电压；动态 Exact 模型不改变，
-不会补一次 Snapshot。DG 的完整数值、四模式离线和验收策略见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
+不会补一次 Snapshot。DG 的完整数值、四模式离线和验收策略见[发布记录](../rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)。
 `MaxIterations` 约束基础潮流迭代；对算法不同的 PSA 动态网络耦合迭代，它只能提高、不能降低
 默认的 40 次预算。`MaxControlIter` 约束基础潮流控制迭代。
 `ControlMode=Time` 和零时钟 `Time=(0,0)` 可直接导入；其他控制模式或非零时钟重置会明确失败。
@@ -456,18 +456,18 @@ FaultStudy、HarmonicT、固定步长 Dynamic，以及 `Examples/FreqScan/Run_Sc
 本轮新增 CIM IEEE13 两阶段及北美低压网 Master／SecPar，bundle均显式冻结
 `solver=newton, algorithm=newton, line_model=exact`，完成独立原生数值与原位／改名搬移验证。
 只写旧路由 `solver=newton` 不保证实际算法为完整Newton。边界和证据见
-[CIM记录](../rssbundle/cim_ieee13_publication_evidence.md)与
-[低压网记录](../rssbundle/lv_north_american_publication_evidence.md)。
+[CIM记录](../rssbundle/docs/evidence/feeders.md#cim-ieee13)与
+[低压网记录](../rssbundle/docs/evidence/feeders.md#lv-north-american)。
 
 同日新增无 Solve 的官方 `SnapShot_wattvar.dss`，由显式 `--study snapshot` 选择研究，
 使用 `ds_newton_raphson_pf` 和 `exact`，不把模型改写为预置研究。
 唯一三相 PV 的 VARMAX 控制通过十三个原生工作点及原位／搬移门禁；单成员 VARAVAL 与
-新 QSTS 仍拒绝，见[单 PV Watt-Var 证据](../rssbundle/wattvar_singleton_publication_evidence.md)。
+新 QSTS 仍拒绝，见[单 PV Watt-Var 证据](../rssbundle/docs/evidence/pv-controls.md#wattvar-singleton)。
 
 原始无Solve且含SwtControl的Civanlar模型在显式 `--study snapshot` 下使用调用方执行计划投影，
 保留原始控制队列，追加裸Solve而不切换Mode；复用 `ds_execution_plan`。
 新profile为 `dss_snapshot_execution`，冻结Newton与exact，见
-[Civanlar证据](../rssbundle/civanlar_snapshot_publication_evidence.md)。
+[Civanlar证据](../rssbundle/docs/evidence/feeders.md#civanlar-snapshot)。
 
 纯模型 `IEEE123Master.dss` 另用 `--study snapshot` 完成定向检查和 bundle 自执行，但因原文件
 没有研究命令，不计入无 `--study` 扫描的 10 个可运行入口。实时清单、全部剩余诊断和 IEEE8500
@@ -541,4 +541,4 @@ tensoreval path/to/reference-case.dss
 新增单相动态限单PV相对中性点、Daily／Static、固定续算步长、PreferQ=false和LimitCurrent=false；零Qmax及其他调度组合继续拒绝。
 Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬移的Parquet逐字节一致。
 该批发布时为208个bundle、全部可投影、0禁用；当前数量见第4节和
-[发布清单](../rssbundle/README.md)。详见[发布证据](../rssbundle/expcontrol_publication_evidence.md)。
+[发布清单](../rssbundle/README.md)。详见[发布证据](../rssbundle/docs/evidence/pv-controls.md#expcontrol)。

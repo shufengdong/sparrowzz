@@ -216,7 +216,7 @@ Rust `CurrentSource.rms_dynamics` 为 `Option<VoltageControlledRmsDynamics>`，
 六状态按原生顺序推进。HWPLL/HWPLL3 原始完整轨迹已通过固定 `1e-3` 门禁并发布；
 30 张输入表和 16 张结果表在原位、搬移、受管及隐藏 DSS 的离线运行中逐字节一致。
 RMS 三相整端单次 Voltage Relay 的保护断开能力已由 DG_Prot_Fdr 验收；失电、孤岛、
-独立电流源混用、短路和谐波组合仍显式拒绝，历史发布边界见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
+独立电流源混用、短路和谐波组合仍显式拒绝，历史发布边界见[发布记录](../rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)。
 
 `current_source.waveform_dynamics` 是可选、可为 null 的 String 列，仅允许绑定
 `model="voltage_controlled"`，与 `rms_dynamics` 互斥。非 null 值为公共
@@ -807,7 +807,7 @@ mode 0/1/3，以及 VI mode 16/32/48 和 residual；普通 Line/Transformer 的�
 Line 两端须为规范一相或三相映射，含独立中性节点的新增物化、AutoTrans/Switch 的新增组合仍拒绝。
 Transformer 第四导体与相残差 N 分别保留。
 原样 DG_Prot_Fdr 的 12 个 Monitor 已完整验收；仅该次授权的近零 I0/I2 比较策略改变验收表示，
-原始幅值、相角和复数通道均保留，不修改本表 schema 或运行输出，详见[发布记录](../rssbundle/README.md#vccs-protection-publication)。
+原始幅值、相角和复数通道均保留，不修改本表 schema 或运行输出，详见[发布记录](../rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)。
 会被活动保护或拓扑动作开断的串联端口尚无持续快照，新物化请求求解前拒绝；旧 Line32 无残差继续诊断，
 禁用保护不影响观测准入。不能从开断后的缺失行推断电流为零。Fault 仅接纳 terminal 1 的 mode 0。VCCS mode 3 按原生公开号一到六输出，
 RMS 第五、第六个原生同名 `NA` 通道在长表中唯一化为 `NA[5]`、`NA[6]`，不删除或合并；

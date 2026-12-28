@@ -17,7 +17,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Circuit` / 隐式 `Vsource.source` | `voltage_source`, `para` | 直接/有界 | 基频和受支持的源参数会转换；不可表示的源阻抗或属性报错 |
 | `Vsource` | `voltage_source` | 有界 | 电压、相角、连接和已建模的源阻抗语义；不能假定与 OpenDSS 所有短路容量模型等价 |
 | `Isource` | `current_source` | 有界 | 支持幅值、相角、频率、scan type 和 spectrum 的已声明子集 |
-| `VCCS` | `current_source.model=voltage_controlled` | 有界 | 稳态一相或三相额定换算及各相电压方向；可选 `rms_dynamics` 选择有界 RMS 动态，一相跟随本相、三相跟随正序，真实六状态与 Monitor 0/1/3；HWPLL/HWPLL3 原始完整轨迹固定 `1e-3` 通过并发布；三相整端单次 Voltage Relay 断开及 VI 16/32/48/residual 已由原样 DG_Prot_Fdr 完整9600步覆盖，用户授权的近零I0/I2复数验收边界见[发布记录](../rssbundle/README.md#vccs-protection-publication)；互斥的`waveform_dynamics`支持已发布[HWDyn](../rssbundle/README.md#vccs-waveform-publication)的单设备、单相、强外部参考；多设备/三相波形、波形保护、其他未验证保护/失电/孤岛/Independent混用、短路及谐波仍拒绝 |
+| `VCCS` | `current_source.model=voltage_controlled` | 有界 | 稳态一相或三相额定换算及各相电压方向；可选 `rms_dynamics` 选择有界 RMS 动态，一相跟随本相、三相跟随正序，真实六状态与 Monitor 0/1/3；HWPLL/HWPLL3 原始完整轨迹固定 `1e-3` 通过并发布；三相整端单次 Voltage Relay 断开及 VI 16/32/48/residual 已由原样 DG_Prot_Fdr 完整9600步覆盖，用户授权的近零I0/I2复数验收边界见[发布记录](../rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)；互斥的`waveform_dynamics`支持已发布[HWDyn](../rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication)的单设备、单相、强外部参考；多设备/三相波形、波形保护、其他未验证保护/失电/孤岛/Independent混用、短路及谐波仍拒绝 |
 | `Bus` | `bus` | 直接 | 从设备连接生成端子和接地信息 |
 | `LineCode` | `linecode` | 直接/有界 | 相矩阵、单位和额定值；DSS 几何未显式指定时统一默认 Deri，公开 typed 几何默认仍为 FullCarson，不按端子标签/接线改变；显式模型选择保留；仅由开关引用的无单位纯序分量模型保留已解析线路快照；无法解析的几何/引用 fail-closed |
 | `Line` | `line` | 直接 | 显式线路、电缆参数和端子映射 |
@@ -108,7 +108,7 @@ DOCTechNote 的 1_1、1_2、2_1、2_2 已按各自有界 Snapshot 合同发布�
 2_1 保留被动矩阵 Snapshot、本地 DOC Relay 保护后开断计量区域及
 关闭能量采样的 `native_snapshot` 合同；2_2 另覆盖单个永久相间故障的保护后重算。
 这些验收不扩展为任意网状计量或动态保护，证据分别见
-[DOC 2_1](../rssbundle/doc_2_1_publication_evidence.md)和[DOC 2_2](../rssbundle/doc_2_2_publication_evidence.md)。
+[DOC 2_1](../rssbundle/docs/evidence/protection.md#doc-2-1)和[DOC 2_2](../rssbundle/docs/evidence/protection.md#doc-2-2)。
 
 无 Solve 的完整模型、公共定义和真正未支持的研究入口使用不同统计类别；
 上一批 12 个发布中只有 Celso 1 个来自原未支持入口清单，另外 11 个来自模型入口。
@@ -116,13 +116,13 @@ DOCTechNote 的 1_1、1_2、2_1、2_2 已按各自有界 Snapshot 合同发布�
 
 同日新增唯一三相 PV 的 WATTVAR／VARMAX Snapshot：允许唯一成员省略 DERList，
 原始点及十二个变体通过静态／执行计划双入口数值门禁，见
-[单 PV Watt-Var 证据](../rssbundle/wattvar_singleton_publication_evidence.md)。
+[单 PV Watt-Var 证据](../rssbundle/docs/evidence/pv-controls.md#wattvar-singleton)。
 单成员 VARAVAL 和新 QSTS 继续拒绝。DOC 原始源的后续发布边界见上面的逐入口证据，不能套用早期诊断副本的结论。
 
 Civanlar显式调用方Snapshot已发布：普通线路SwtControl的Snapshot队列及 `c/o` 缩写有原生参考；
 真实Normal取状态API，不采用文本缓存。51节点、114线路相端口、源／损耗及16控制终态均验收，
 显式模式切换另作反例；不扩大普通线路初始Open/Close和QSTS范围。
-见[Civanlar证据](../rssbundle/civanlar_snapshot_publication_evidence.md)。
+见[Civanlar证据](../rssbundle/docs/evidence/feeders.md#civanlar-snapshot)。
 
 ## 3. 分析模式
 
@@ -141,7 +141,7 @@ Civanlar显式调用方Snapshot已发布：普通线路SwtControl的Snapshot队�
 | 故障定位 | `ds_fault_location` | 显式表 | measurement 与候选表；当前拒绝非空 storage |
 | 电机网络动态 | `ds_motor_dynamics` | 显式表 | timeline/event/保护/spec；当前拒绝非空 storage |
 | 完整网络动态 V12/V13/V14 | `ds_network_dynamics` | 显式表/有界 | 29/30/35 参数；V13 追加 Monitor，V14 追加匹配的 Snapshot/GFM 交接；结果分别允许 15/16/18 项 |
-| Dynamic/Dynamics 命令流 | `ds_dss_dynamic_plan` → `ds_network_dynamics` | 直接/有界 | 固定正步长和连续时钟；V13 保留受支持的 DER Monitor；V14 仅接纳两 Snapshot、一次开关拓扑动作和一次三相 GFM owner 激活后的 Dynamic，当前交接消费端只接受 Storage owner；VCCS 有界 RMS 动态已接入 HWPLL/HWPLL3 和 DG_Prot_Fdr 原始完整研究，DG含真实Voltage保护及12个Monitor，完整门禁与授权近零序电流策略见[发布记录](../rssbundle/README.md#vccs-protection-publication)；Generator有界Time域DynamicEq/DynOut与7Monitor已接入[原样Kundur](../rssbundle/README.md#generator-dynamic-expression-publication)；单设备/单相/强参考的波形模型已接入[HWDyn](../rssbundle/README.md#vccs-waveform-publication)；PVSystem/Storage自定义方程、其他未映射生命周期、用户DLL与EMT仍拒绝 |
+| Dynamic/Dynamics 命令流 | `ds_dss_dynamic_plan` → `ds_network_dynamics` | 直接/有界 | 固定正步长和连续时钟；V13 保留受支持的 DER Monitor；V14 仅接纳两 Snapshot、一次开关拓扑动作和一次三相 GFM owner 激活后的 Dynamic，当前交接消费端只接受 Storage owner；VCCS 有界 RMS 动态已接入 HWPLL/HWPLL3 和 DG_Prot_Fdr 原始完整研究，DG含真实Voltage保护及12个Monitor，完整门禁与授权近零序电流策略见[发布记录](../rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)；Generator有界Time域DynamicEq/DynOut与7Monitor已接入[原样Kundur](../rssbundle/docs/history/publication-2026-12.md#generator-dynamic-expression-publication)；单设备/单相/强参考的波形模型已接入[HWDyn](../rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication)；PVSystem/Storage自定义方程、其他未映射生命周期、用户DLL与EMT仍拒绝 |
 | 多个 `Solve` 连续命令流 | 路径导入 `ds_*_dss_plan` → DataFrame `ds_*_execution_plan` | 有界 | 保留 typed continuation state；结果按 epoch 合并并携带全局 trace；受管执行不读取路径 |
 | Snapshot/Direct/FaultStudy/Harmonic 混合研究 | `ds_dss_study_sequence` → `ds_study_sequence` | 有界 | 48 张路径无关投影表；仅 Snapshot→Direct/FaultStudy/Harmonic、FaultStudy→Harmonic 续接，阶段结果按索引选择；Daily/Yearly/Dynamic 等不能任意拼入 |
 

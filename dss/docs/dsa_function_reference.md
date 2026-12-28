@@ -472,7 +472,7 @@ typed 独立数组允许同值。内部两阶段采样与插值以 `Irms*BaseCur
 原样 HWDyn 保留 Snapshot 后 125 步、`0.002 s`、内部 `10000 Hz` 和 4 个 Monitor，
 Fault 的正 `OnTime=0.1 s` 首次投入采样为 `t=0.10000000000000007 s`；
 18,974 项固定 `1e-3` 全轨迹检查通过，最大归一化误差 `7.0263270667e-8`，默认原生参考也通过。
-30 输入/16 结果四模式逐字节一致，原样案例已发布，见 [rssbundle 记录](../rssbundle/README.md#vccs-waveform-publication)。
+30 输入/16 结果四模式逐字节一致，原样案例已发布，见 [rssbundle 记录](../rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication)。
 参数、资源限制及范围见[电源输入合同](dataframe_schema_reference.md#voltage_source-与-current_source)。
 
 路径入口与受管门面的权威映射位于
@@ -807,4 +807,4 @@ para2 = with_columns(
 DSS SeasonRating／SeasonSignal仅接纳无StorageController、无EnergyMeter的单步Snapshot，设置跨Clear保留。
 活动信号必须绑定已存在XYCurve，原生季节过载CSV不生成；不改变现有DataFrame门面的season_shape／rating_seasons语义。
 SeasonTarget年度涉及储能即时动作与调压延时动作的共同队列及取消语义，完整轨迹未通过门禁，继续拒绝。
-基础案例发布和年度停止依据见[本轮证据](../rssbundle/season_base_publication_evidence.md)。
+基础案例发布和年度停止依据见[本轮证据](../rssbundle/docs/evidence/candidate-followup.md#season-base)。

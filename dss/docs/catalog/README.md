@@ -162,13 +162,13 @@ AutoAdd/RelCalc 的新 bundle
 
 单 PV Watt-Var 原始无 Solve 模型通过显式 Snapshot 发布，沿用 `dss_static_newton_v1`；
 受管目标为 `ds_newton_raphson_pf`，无需新增投影 profile。十三个 VARMAX 工作点的双入口数值门禁
-及原位／改名搬移证据见[发布记录](../../rssbundle/wattvar_singleton_publication_evidence.md)。
+及原位／改名搬移证据见[发布记录](../../rssbundle/docs/evidence/pv-controls.md#wattvar-singleton)。
 
 原始无Solve且含SwtControl的Civanlar模型通过显式Snapshot发布，使用
 `project_dss_snapshot_execution_plan`／`dss_snapshot_execution`，复用同一40表 `ds_execution_plan`。
 新profile只改变导入语义与身份，其他ABI及冻结参数合同与 `dss_execution` 相等；不能通过普通计划
 投影默默补研究。模式复位与真实Normal的边界见
-[Civanlar记录](../../rssbundle/civanlar_snapshot_publication_evidence.md)。
+[Civanlar记录](../../rssbundle/docs/evidence/feeders.md#civanlar-snapshot)。
 
 调用方 Snapshot 要求原始无 Solve、唯一 Circuit，内存追加裸 Solve 后仍须满足单 epoch、
 Snapshot、Number=1。静态 21 表与执行计划 40 表的选择、源命令优先级及参数示例见
@@ -477,7 +477,7 @@ String 列 `model` 和 `rms_dynamics`。`model` 缺列或 null 默认 `independe
 有界 RMS 动态采用真实一相端口或三相正序方向；HWPLL/HWPLL3 原始完整轨迹已通过固定 `1e-3` 门禁并发布。
 30 张输入表和 16 张结果表在原位、搬移、受管及隐藏 DSS 的离线运行中逐字节一致。
 三相整端单次 Voltage Relay 及 VI mode 16/32/48/residual 已由原样 DG_Prot_Fdr 的完整 9600 步验收覆盖，
-其近零序电流策略和默认/高精度原生边界见[发布记录](../../rssbundle/README.md#vccs-protection-publication)。
+其近零序电流策略和默认/高精度原生边界见[发布记录](../../rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)。
 HW 波形、其他未验证保护、失电、孤岛、独立电流源混用、短路及谐波组合继续显式拒绝。
 `network_dynamic_v12_device_state` 仅在存在真实端口观测时可追加 `phase`、`vccs_states`、
 `v_re/v_im/i_re/i_im` 可选 List 列，基础列和封闭列策略不变；电流流入元件为正。
@@ -511,18 +511,18 @@ DataFrame 参数位置的 `<frame>_columns` 列名表兼容引用。`rename` 不
 新增单相动态限单PV相对中性点、Daily／Static、固定续算步长、PreferQ=false和LimitCurrent=false；零Qmax及其他调度组合继续拒绝。
 Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬移的Parquet逐字节一致。
 该批发布时为208个bundle、全部可投影、0禁用；后续发布数量见上文完整性检查及后续记录。
-详见[发布证据](../../rssbundle/expcontrol_publication_evidence.md)。
+详见[发布证据](../../rssbundle/docs/evidence/pv-controls.md#expcontrol)。
 
 
 2026-12-10新增DOC `Examples/DOCTechNote/1_1.dss` 原始两阶段，该批发布后为209个bundle。
 复用 `dss_execution`／40表执行门面，冻结Newton／exact；未采样Snapshot区域使用可选
 `zone_policy=native_snapshot`，默认legacy与可空字段合同保留；Take／Save／自动采样／负荷调整拒绝。
-完整数值和实际Parquet门禁见[发布证据](../../rssbundle/doc_1_1_publication_evidence.md)。
+完整数值和实际Parquet门禁见[发布证据](../../rssbundle/docs/evidence/protection.md#doc-1-1)。
 
 
 2026-12-10继续新增DOC `1_2.dss`，该批发布后为210个bundle；仍复用 `dss_execution`／40表，
 冻结Newton／exact，无新profile或schema。两阶段原生参考与实际Parquet证据见
-[1_2记录](../../rssbundle/doc_1_2_publication_evidence.md)。该批发布时2_1的省略端子与保护后开断计量
+[1_2记录](../../rssbundle/docs/evidence/protection.md#doc-1-2)。该批发布时2_1的省略端子与保护后开断计量
 边界尚未开放；随后已验证的支持范围见下一条2_1记录。
 
 
@@ -530,18 +530,18 @@ Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬�
 本例包含9个DOC开断和开断计量边界，未增加profile、参数位置或schema字段。
 计量策略仍只开放未采样单步Snapshot；开断边界仍保留，按原生规则分配另一侧区域。
 已验证的Line活动端子在执行投影下放，源原文与事件保留，未知上下文继续拒绝。
-证据见[2_1记录](../../rssbundle/doc_2_1_publication_evidence.md)。
+证据见[2_1记录](../../rssbundle/docs/evidence/protection.md#doc-2-1)。
 
 2026-12-10新增DOC `2_2.dss`，当时212个bundle；复用 `dss_execution`／40表与Newton／exact。
 本例76保护器执行35个DOC／过流开断，单个永久同母线相间故障在隔离后电流为零；无新profile、参数位置或schema字段。
-原生、真实Parquet及独立改名搬移证据见[2_2记录](../../rssbundle/doc_2_2_publication_evidence.md)。
+原生、真实Parquet及独立改名搬移证据见[2_2记录](../../rssbundle/docs/evidence/protection.md#doc-2-2)。
 
 2026-12-10新增RunVplot，当时213个bundle；复用dss_execution／40表及Newton／exact，未增加schema字段。
-本例显式补同目录官方主文件别名，不能据此声明任意缺失依赖自动补齐。详见[证据](../../rssbundle/runvplot_ckt5_publication_evidence.md)。
+本例显式补同目录官方主文件别名，不能据此声明任意缺失依赖自动补齐。详见[证据](../../rssbundle/docs/evidence/candidate-followup.md#runvplot-ckt5)。
 
 2026-12-10新增SeasonTarget基础Snapshot，当时214个bundle；复用dss_execution／40表及Newton／exact。
 没有新增季节控制schema或年度默认映射；与StorageController／EnergyMeter的季节组合保持拒绝。
-见[发布与停止证据](../../rssbundle/season_base_publication_evidence.md)。
+见[发布与停止证据](../../rssbundle/docs/evidence/candidate-followup.md#season-base)。
 
 该批最终目录门禁为214启用／0禁用、完整性零诊断；当时98项Python测试通过。年度失败探针不进入正式案例或数值通过清单。
 
