@@ -4,7 +4,8 @@
 
 本页保存当时的发布、参考与复核记录。文中的“当前”“下一轮”、数量、构建命令与二进制身份均按各段原记录解释，
 不代表最新状态；现行清单见[目录入口](../README.md)，通用验收规则见[案例验收](../../../docs/example_acceptance.md)。
-未写目录的 JSON、CSV 和参考归档名均以 `rssbundle/` 根目录为基准；可点击资源链接已按本页位置调整。
+JSON 中的相对资源仍以 `rssbundle/` 为基准；机器证据已分类归档，旧文件名的现行位置见[机器证据索引](../evidence-files.md)。
+CSV、参考归档及 JSON 内的历史路径保留原身份，可点击资源链接已更新。
 原始来源、结果、失败记录、容差及哈希继续保留，不把执行成功或有界近似改写为原生数值通过。
 
 <a id="opendss-官方发行文件转换清单"></a>
@@ -112,7 +113,7 @@ GIC、VSConverter、UPFC 按[项目支持范围决定](../README.md#project-scop
 均为 `unsupported`；来源分类和已发布数量不因排除标记改变。
 只有人工显式指定 `--retry-native-failures` 才重试此前 5 条原生失败来源；该选项不会恢复另外
 576 条范围／输入排除项，此时扫描范围为 **15 条**（其中 `unsupported` 为 13 条），标记不会自动清除。
-逐项原因、源文件哈希和证据见[机器证据](../../remaining_ordered_parity_2026-12-09.json)的
+逐项原因、源文件哈希和证据见[机器证据](../../evidence/remaining_ordered_parity_2026-12-09.json)的
 `native_reference_scan_exclusions`、`publication_scope_scan_exclusions` 和
 `incomplete_source_scan_exclusions_20261222`、`project_scope_scan_exclusions_20261223`和`ncim_support_deferred_20261223`；历史扫描记录保留原来的范围，
 不作为后续扫描输入策略。
@@ -308,7 +309,7 @@ MEMS动态15项和CLI171项回归通过。该批次仅验收 Generator；PVSyste
 PI调制器及单DynOut适配另见本轮独立发布记录，不声明完整 DynamicExp 或 EMT。
 完整原生轨迹、严格失败及授权验收、双设备非线性参考、构建身份和独立运行证据见
 [`dynamic_expression_generator_reference_2026-12-23.tar.gz`](../../dynamic_expression_generator_reference_2026-12-23.tar.gz)，
-机器记录为[同一证据文件](../../remaining_ordered_parity_2026-12-09.json)的 `dynamic_expression_generator_publication_20261223`。
+机器记录为[同一证据文件](../../evidence/remaining_ordered_parity_2026-12-09.json)的 `dynamic_expression_generator_publication_20261223`。
 
 <a id="vccs-waveform-publication"></a>
 
@@ -330,7 +331,7 @@ PI调制器及单DynOut适配另见本轮独立发布记录，不声明完整 Dy
 HELICS QSTS 只保留波形参数，本次不扩展其动态执行合同，也不声明 EMT。
 完整原生轨迹、Monitor 原始数据、固定原生源码、数学及负控制证据见
 [`vccs_waveform_reference_2026-12-22.tar.gz`](../../vccs_waveform_reference_2026-12-22.tar.gz)，
-机器发布记录为[同一证据文件](../../remaining_ordered_parity_2026-12-09.json)的 `vccs_waveform_dynamic_publication_20261222`。
+机器发布记录为[同一证据文件](../../evidence/remaining_ordered_parity_2026-12-09.json)的 `vccs_waveform_dynamic_publication_20261222`。
 
 <a id="vccs-protection-publication"></a>
 
@@ -350,7 +351,7 @@ Relay首次开断第3662拍（0.3662s），同拍真实端流及六状态归零�
 f64逐拍累加时钟、同拍保护清零及实际中性端反浮置接地投影；正式动态线路继续使用Exact。
 完整原生、逐点角度/sequence和历史失败证据见
 [`vccs_protection_reference_2026-12-22.tar.gz`](../../vccs_protection_reference_2026-12-22.tar.gz)，
-机器发布记录为[同一证据文件](../../remaining_ordered_parity_2026-12-09.json)的 `vccs_protection_dynamic_publication_20261222`。
+机器发布记录为[同一证据文件](../../evidence/remaining_ordered_parity_2026-12-09.json)的 `vccs_protection_dynamic_publication_20261222`。
 
 <!-- VCCS RMS 发布记录开始 -->
 2026-12-21 新增通用 VCCS RMS 动态模型，完整重放原始 Snapshot→Dynamic、临时故障及全部 Monitor 0/1/3：
@@ -384,7 +385,7 @@ Normal、Newton 与辐射状采用同一本构；40 表投影、序列兼容、�
 动态参数与曲线完整保留并校验：滤波器分母系数不误作插值横坐标，错误引用顺序和坏元数据仍拒绝。
 本批稳态验收时尚不执行动态滤波/PLL；后续有界RMS动态见前述新增记录，短路/谐波仍拒绝。原始物理时刻 0s、PSA 标签 1s；
 补充包装保留原始 Solve 并增加第二次求解，仅比较补充观测的最终 epoch，不声明原生自动采样或时间戳等价。
-源身份、全部参考、四种运行回执及脚本见同一[机器证据](../../remaining_ordered_parity_2026-12-09.json)的
+源身份、全部参考、四种运行回执及脚本见同一[机器证据](../../evidence/remaining_ordered_parity_2026-12-09.json)的
 `vccs_steady_publication_20261221`。本次发布后先整理代码和现有文档，再用最终 CLI 重扫全部 53 条候选：5 条转换成功均为已有会话片段，
 没有新的完整入口直接通过，也没有超时；544 条既有排除项继续跳过。当前复扫见同节 `post_publication_frontier`。
 
@@ -401,7 +402,7 @@ Normal、Newton 与辐射状采用同一本构；40 表投影、序列兼容、�
 
 原始物理时刻为 0s，PSA 交付标签为 1s；原生 Snapshot 自动 Monitor 样本为 0，VI/PQ 参考来自
 显式补充采样。本次不声明 Matlab 编排、原生自动采样、时间戳或闪变/Pst 时间序列等价。
-源码身份、原生参考、数值比较及四种运行方式见同一[机器证据](../../remaining_ordered_parity_2026-12-09.json)的
+源码身份、原生参考、数值比较及四种运行方式见同一[机器证据](../../evidence/remaining_ordered_parity_2026-12-09.json)的
 `pst_snapshot_publication_20261221`。每个新包发布后同步整理通用实现与现有文档，再评估下一候选。
 
 实施前使用 Kundur 冻结 CLI 复扫 55 条的历史记录保留在 `remaining_capability_frontier_20261221`；
@@ -468,7 +469,7 @@ SeasonTarget 的全年诊断还发现 10 个原生缓存过渡小时点：储能
 同一时钟额外重算后电流误差由约 `8.97e-3` 降至 `1.39e-8`。年度扩展未进入生产代码，
 案例保持未发布；不能把这类问题或缺数据统称为“缺新设备模型”。VCCS、VSConverter 与
 Generator Model=6 外部模型三类真实模型边界已由最终 CLI 再次确认。详细记录追加在
-[同一机器证据](../../remaining_ordered_parity_2026-12-09.json)的 `existing_model_frontier_20261220`。
+[同一机器证据](../../evidence/remaining_ordered_parity_2026-12-09.json)的 `existing_model_frontier_20261220`。
 
 2026-12-21 新增原样 `Examples/InductionMachine/Master.DSS`，由调用方显式请求一次
 Snapshot，复用既有 IndMach012 模型，发布数变为 **248 / 54 / 546**，剩余 600 条来源。
@@ -479,7 +480,7 @@ Snapshot，复用既有 IndMach012 模型，发布数变为 **248 / 54 / 546**�
 本例物理时钟为原生初始 0s，ONtime=0.3s 的未来故障不激活，保护状态与原生一致。
 PSA 既有交付标签仍为 1s；原生 Snapshot 自动 Monitor 样本为 0，补充数值来自显式
 `SampleAll`，不声明自动采样或时间戳等价，也不新增动态模型或扩大动态监测合同。
-证据追加到同一[剩余入口机器证据](../../remaining_ordered_parity_2026-12-09.json)。
+证据追加到同一[剩余入口机器证据](../../evidence/remaining_ordered_parity_2026-12-09.json)。
 
 同日维护将端子观测的内部身份字段命名并共用量测转换，保持求解和公开表合同不变。
 维护后的全库／导入测试、catalog 校验、完整模型 `1e-3` 对标与四种运行方式，
@@ -496,7 +497,7 @@ PSA 既有交付标签仍为 1s；原生 Snapshot 自动 Monitor 样本为 0，�
 PSA 既有 Snapshot 采样时刻为 1s，原生为 0s，因此只声明完整电气快照及补充量测数值验收，
 不声明原生自动采样、时间戳或 Monte Carlo 故障选择等价。通用准入继续拒绝时序、
 其他 PC 设备、主动控制保护以及定时/临时 Fault 与全局导纳的组合，避免错误套用生命周期。
-证据追加到同一[剩余入口机器证据](../../remaining_ordered_parity_2026-12-09.json)。
+证据追加到同一[剩余入口机器证据](../../evidence/remaining_ordered_parity_2026-12-09.json)。
 
 2026-12-20 新增原样 `Examples/Manual/Example1.DSS`，由调用方显式 `--study execution`
 执行原有 `Duty/Time` 的 **2400 个一秒步长**，没有改成 Snapshot。该条从模型/片段分类转入发布，
@@ -508,7 +509,7 @@ PSA 既有 Snapshot 采样时刻为 1s，原生为 0s，因此只声明完整电
 原位、搬移、受管和无 DSS 来源的 40 表离线默认电压结果逐字节一致，并等于完整电压轨迹的最后一步；
 运行仅需 `tensoreval`。官方 CSV 的大小写差异使用有哈希记录的同字节别名，原 DSS 不改写。
 实现只补通用位置参数、显式研究编排、母线身份及外部端口功率输出，没有增加设备模型。
-完整重放代码和证据追加到既有[剩余入口机器证据](../../remaining_ordered_parity_2026-12-09.json)
+完整重放代码和证据追加到既有[剩余入口机器证据](../../evidence/remaining_ordered_parity_2026-12-09.json)
 的 `existing_model_frontier_20261220`。
 
 2026-12-20 新增原样 `Examples/DOCTechNote/ExamplesMaster.dss`，从 `unsupported` 转为
@@ -524,7 +525,7 @@ KCL 小于 `3e-21 A`、功率平衡残差小于 `3e-17 VA`，不读取或拟合 
 不倒灌到已完成研究，不追加 Solve，不声明后续保护动作、计量采样或原生时间戳等价。
 5 份官方来源字节不变；原位、改名搬移、受管、40 表离线受管和完整量测电压逐字节一致，
 运行仅需 `tensoreval`。完整证据与可重放参考追加到既有
-[DOC 家族机器证据](../../doc_2_2_publication_evidence.json)的 `standalone_master_publication`。
+[DOC 家族机器证据](../../evidence/publications/doc_2_2_publication_evidence.json)的 `standalone_master_publication`。
 
 2026-12-19 新增 Celso 光伏示例以及 ADiakoptics 的 IEEE13、IEEE123、EPRI Ckt5、Ckt7、Ckt24
 及 IEEE123 的 zone_2 分区，共 12 个原样声明模型入口；其入口文件没有 Solve，由调用方显式要求单次 Snapshot，冻结
@@ -537,7 +538,7 @@ Newton/exact/tol=`1e-10`。完整独立参考按固定 `1e-3` 验收全部节点
 没有增加设备模型，没有改动潮流方程、案例专用规则或原始 DSS 字节；少量官方路径差异通过
 逐一登记的同字节数据别名处理。12 例均完成 40 表原位、改名搬移、受管和离线受管输出字节一致验证，
 运行仅需 `tensoreval`。完整参考和可重放验收追加到既有
-[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)的 `existing_model_frontier_snapshot_cases`
+[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)的 `existing_model_frontier_snapshot_cases`
 和 `existing_model_frontier_snapshot_followup`。
 
 剩余诊断分开处理，不能由“本轮遇到新设备模型”推断其他入口都必须增加模型：
@@ -566,7 +567,7 @@ Newton/exact/tol=`1e-10`。完整独立参考按固定 `1e-3` 验收全部节点
 公开 `dss_static_newton_v1` 合同的 21 表原位、改名搬移、受管及离线受管电压结果逐字节一致，
 运行仅需 `tensoreval`；离线重放同时支持该合同及既有 40 表 Snapshot 执行合同。
 来源、完整参考、参数与通用修复回归材料追加到既有
-[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)的 `single_phase_port_model_snapshot_cases`
+[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)的 `single_phase_port_model_snapshot_cases`
 和 `single_phase_port_model_snapshot_followup`。本例无电容控制、调压器、Monitor、EnergyMeter；
 不声明自动控制、计量、年度时序或原生时间戳等价。
 当前为 232 个已发布、56 个未支持独立入口、560 个模型或片段；以下数量保留为历史记录。
@@ -587,7 +588,7 @@ Snapshot，冻结 Newton/exact/tol=`1e-8`；DSS 字节、生产求解器和固�
 原位、改名搬移、受管、40 表离线受管及全量测电压字节一致，运行仅需 `tensoreval`。
 本例无 Monitor/EnergyMeter，仅验证单 Snapshot 电气、档位及开断终态，不声明动作时序、
 年度轨迹或原生时间戳一致。完整来源、参考、失败记录及重放材料追加到既有
-[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)的 `open_switch_model_snapshot_cases`
+[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)的 `open_switch_model_snapshot_cases`
 与 `open_switch_model_snapshot_followup`。
 本轮 29 项参考、165 项 CLI、99 项目录和 64 项 PSA 契约测试通过；231 个 bundle
 实际运行生成 421 张结果表，16 项结果审计通过，231 个公开投影全部启用。
@@ -609,7 +610,7 @@ Mod1/Mod2 使用文件中原有的集中负荷与中点母线，不声明新增�
 原位、独立改名搬移、受管、40 表离线受管及完整量测电压输出逐字节一致；运行仅需
 `tensoreval`。本批没有 Monitor 或 EnergyMeter，只验证单 Snapshot 电气及档位终态，
 不声明年度轨迹、自动控制队列全过程或原生时间戳一致。完整参考、原始 API、来源和重放材料
-追加到既有[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)的
+追加到既有[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)的
 `distributed_load_model_snapshot_cases` 与 `distributed_load_model_snapshot_followup`。
 本轮 28 项参考、165 项 CLI、99 项目录和 64 项 PSA 契约测试通过；230 个 bundle
 实际运行生成 420 张结果表，16 项结果审计通过，230 个公开投影全部启用。
@@ -634,7 +635,7 @@ Mod1/Mod2 使用文件中原有的集中负荷与中点母线，不声明新增�
 原位、独立改名搬移、受管及 40 表离线受管输出逐字节一致，运行只需 `tensoreval`。
 本例没有 EnergyMeter 或 Monitor；只验证单 Snapshot 的电气与档位终态，不声明年度时序、
 控制队列全过程或原生 hour/sec 时戳一致。可重跑参考、全部量测、控制和原始失败记录见既有
-[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)的 `delta_model_snapshot_cases`
+[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)的 `delta_model_snapshot_cases`
 与 `delta_model_snapshot_followup`。本轮 28 项离线参考、165 项 CLI、99 项目录及 64 项 PSA
 契约测试通过；228 个 bundle 实际执行生成 418 张结果表，16 项结果审计通过，公开投影全部可用。
 新包完整隔离重放通过；当前生成器对旧 Ckt24/Ckt5 默认参考及 Ckt7 声明 π 参考逐值重现，
@@ -659,7 +660,7 @@ Mod1/Mod2 使用文件中原有的集中负荷与中点母线，不声明新增�
 
 原位、独立改名搬移、受管及 40 表离线受管的电压 Parquet 逐字节一致；搬移时隐藏实际转换输入
 和原候选目录，离线执行时再隐藏全部 DSS 源。运行只需 `tensoreval`，不依赖 Python/OpenDSS。
-来源、完整通过/失败结果、可重跑生成器、文件集合及哈希保存在既有[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)
+来源、完整通过/失败结果、可重跑生成器、文件集合及哈希保存在既有[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)
 的 `declared_pi_model_snapshot_cases` 和 `declared_pi_model_snapshot_followup`。
 本轮 24 项离线参考、165 项 CLI、99 项目录和 64 项 PSA 契约测试通过；
 227 个 bundle 全量实际执行通过，生成 417 张结果表，16 项结果审计通过；
@@ -681,7 +682,7 @@ PSA 单 Snapshot 结果时标为 `time=1.0`，本轮不声明与原生 hour/sec 
 这两个包不代表年度曲线、自动监测缓冲区或动态计量轨迹已完整对标。
 原始 21/13 项源资产逐字节保持，原位/改名搬移/受管/40 表离线受管输出一致，运行只依赖 `tensoreval`。
 当前 226 个已发布、56 个未支持独立入口、566 个模型或片段。来源、完整端口、控制终态与重跑参数
-记录在既有[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)的 `model_snapshot_cases`
+记录在既有[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)的 `model_snapshot_cases`
 及 `model_snapshot_followup`；以下各批结论为历史记录。
 本轮 2716 项 PSA、165 项 CLI、99 项目录、20 项离线验证测试全部通过；226 个 bundle
 运行生成 416 张结果表、16 项结果审计通过，226 个公开投影全部可用。新旧两批完整重跑通过，
@@ -701,7 +702,7 @@ Snapshot，冻结已有 Newton/exact 与 `tol=1e-8`，未改上游 DSS、门槛�
 原位、改名搬移、受管、40 表离线受管及完整测量的电压输出逐字节一致；运行只依赖 `tensoreval`。
 当前 224 个已发布、56 个未支持独立入口、568 个模型或片段；仅为分区独立 Snapshot，
 不代表 A-Diakoptics 并行或完整 ckt24 的年度曲线、监测与计量均已支持。
-详细证书、raw 失败、覆盖和生成脚本保留在既有[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)
+详细证书、raw 失败、覆盖和生成脚本保留在既有[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)
 的 `refined_snapshot_followup` 与两个新增 `cases` 中；以下各批数量和未发布结论保留为历史记录。
 本轮 11 项离线参考测试、163 项 CLI 测试、99 项目录测试及全部 224 个 bundle 运行通过，
 生成 414 张结果表，完成 16 项结果审计；224 个公开投影全部可用。完整数值重跑入口见
@@ -713,7 +714,7 @@ Snapshot，冻结已有 Newton/exact 与 `tol=1e-8`，未改上游 DSS、门槛�
 通用导纳到传输矩阵换基已改为稳定恒等式，防止低阻抗线路产生伪并联项；输入 Y 自身的
 舍入误差仍会保留。TnD 与 ckt24 zone_2 的原始 OpenDSS 近零功率对比仍独立记录，未晋级发布。
 2715 个 PSA、163 个 CLI、99 个目录测试及全部 222 个包运行和公开投影审计通过。
-最新证据见既有[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)的
+最新证据见既有[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)的
 `low_impedance_precision_followup`；历史默认容差异常继续保留，不当作新参数的验收结论。
 
 2026-12-18 新增原样 `IEEETestCases/NEVTestCase/NEVMASTER.DSS` 的独立 Snapshot，明确冻结
@@ -725,7 +726,7 @@ PSA 摘要统计全部物理支路；OpenDSS `Circuit.Losses` 不计这 94 个�
 负荷 `xfkVA=0` 的通用导入语义及跨命令属性结算已修复，无案例专用生产分支。ckt24 zone_2
 仍未通过近零线路功率门槛；完整 ckt24/ckt5 的曲线、监测及计量语义未闭合，均未发布。
 当前 222 个已发布、56 个未支持独立入口、570 个模型或片段。全导体对标及本轮边界记录在
-既有[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)的 `full_conductor_snapshots`
+既有[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)的 `full_conductor_snapshots`
 及 `load_allocation_followup`。该包不代表既有 Normal 全导体详细输出问题已解决。
 
 2026-12-18 本轮三个候选中，新增 Ckt7 `Torn_Circuit/zone_2`、`zone_3` 两个原始声明模型。
@@ -736,7 +737,7 @@ TnD Transmission zone_2 剩余约 0.038 VA 的近零线路功率比较未过门�
 最终 2711 个 PSA、162 个 CLI 测试及 221 个包实际运行全部通过，公开 DataFrame 投影禁用数为 0。
 单相调压器与旁路线的通用归并已补齐，两个旧 J1 包继续输出 4259 行；全目录运行子进程使用空 PATH。
 当前为 221 个已发布、56 个未支持独立入口、571 个模型或片段。本轮源字节、执行哈希与未通过项
-记录在既有[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)的 `publication_batch`。
+记录在既有[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)的 `publication_batch`。
 
 2026-12-18 继续新增未修改的 `Examples/ADiakoptics/EPRI_Ckt5-G/Torn_Circuit/zone_2/master.dss`，
 显式选择独立 Snapshot，冻结已有 Normal 算法和 `line_model=exact`。manifest 的 `solver=normal`
@@ -744,7 +745,7 @@ TnD Transmission zone_2 剩余约 0.038 VA 的近零线路功率比较未过门�
 全部 2332 节点、3830 线路端口、414 台变压器的 1656 个物理端口及源 V/I/PQ、总功率、损耗和
 三组电容关闭终态均通过固定 `1e-3` 门禁。原位、改名搬移、受管和全部 DSS 不可见时的 40 表离线
 受管输出逐字节一致，运行只依赖 `tensoreval`。未修改生产求解逻辑，也不代表并行 A-Diakoptics。
-详见既有[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)中 `epri-ckt5-zone2`。
+详见既有[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)中 `epri-ckt5-zone2`。
 以上为原引擎的历史验收。通用开关线路修复后，Ckt5 在默认容差下曾有四个近零功率比较
 未过固定门槛；当前已冻结公开 `tol=1e-8` 并重新完成全端口门禁。各轮参数与证据分别保留。
 
@@ -754,7 +755,7 @@ TnD Transmission zone_2 剩余约 0.038 VA 的近零线路功率比较未过门�
 修复潮流接地有限源向未连接相盖章的问题后，全部 19/52 节点、32/98 个线路端口及源 V/I/PQ、
 总源功率和损耗通过固定 `1e-3` 门禁。统一冻结 Newton 与 `line_model=exact`，常规、受管、
 改名搬移以及全部 DSS 不可见时的四十表离线受管输出逐字节一致，运行只依赖 `tensoreval`。
-见[机器证据](../../partial_phase_source_snapshot_publication_evidence.json)。原有模型片段分类由 576 降为 574，
+见[机器证据](../../evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz)。原有模型片段分类由 576 降为 574，
 已发布数由 216 增为 218，尚未支持的独立入口仍为 56。
 
 2026-12-18 新增未修改的 `Examples/InverterTechNote/kWRated/11_2_kWRatedViolation.dss` 和
@@ -764,14 +765,14 @@ Solve epoch 和 24 点轨迹，冻结 Normal、`line_model=exact` 与原生精�
 逐点比较实际落盘的 Parquet。固定归一化误差门槛 `1e-3`、能量误差门槛 `2 Wh`，
 未放宽数值门禁。原位和隐藏采集根后的改名搬移输出逐字节一致。运行仅依赖 `tensoreval`；
 Python 仅用于离线独立参考和验收。来源、哈希、逐项误差和边界见
-[机器证据](../../storage_invcontrol_publication_evidence.json)。
+[机器证据](../../evidence/publications/storage_invcontrol_publication_evidence.json)。
 
 2026-12-18 已修复 7 个旧 schema-v3 sequence bundle 的冻结输入兼容问题。五张表缺少
 当前模板新增列，其他历史列值也存在导入版本差异，因此从未修改的包内原始 DSS 完整重建
 48 张输入，保留研究阶段、状态衔接及公开结果列表。七例常规、受管及改名搬移执行均通过；
 Parquet 按稳定键核对，非浮点值一致，归一化数值差异不超过 `1e-12`，微小相量的无定义相角
 单独记录。新增回归直接执行发布包的冻结表，避免重新投影掩盖旧资产失配。
-完整来源、逐表比较及重建摘要见[兼容修复证据](../../sequence_frozen_input_compatibility_evidence.json)。
+完整来源、逐表比较及重建摘要见[兼容修复证据](../../evidence/publications/sequence_frozen_input_compatibility_evidence.json)。
 
 2026-12-09 新增未修改的 `Examples/CIM/IEEE13_CDPSM.dss`，固定 Newton 与精确线路模型。
 两个原生 Snapshot 各比较全部 57 个节点（包含通过绕组电流恢复的非零中性点）、
@@ -797,7 +798,7 @@ Parquet 按稳定键核对，非浮点值一致，归一化数值差异不超过
 详见 [`civanlar_snapshot_publication_evidence.md`](../evidence/feeders.md#civanlar-snapshot)。
 
 同日按序检查北美低压网、IEEE9500 和四个 DOCTechNote 入口的首轮证据见
-[`remaining_ordered_parity_2026-12-09.json`](../../remaining_ordered_parity_2026-12-09.json)。
+[`remaining_ordered_parity_2026-12-09.json`](../../evidence/remaining_ordered_parity_2026-12-09.json)。
 未通过的入口继续保留 unsupported；IEEE9500 原始脚本在固定原生版本中也未收敛。
 
 本批新增 `Run_IEEE123Bus_GFMDaily` 和 `Run_IEEE123Bus_GFMWholeDaily` 两个 schema-v2
@@ -963,7 +964,7 @@ Master／Run_IEEE30仍未提升；原样事件顺序、规范路径后的Actor�
 逐项归类为6项优先验证、29项编排／器件／动态专项、20项会话依赖／辅助／模板、2项缺外部资产、3项原生参考／求解合同阻断。
 专项不等于均需大改，优先项也尚未完成数值验收。建议先验证RunVplot的缺失主文件别名，再做SeasonTarget基础及年度映射；
 Celso模型调用合同和两项Storage InvControl扩展随后评估。发布仍212／60／576，未改清单状态或批量覆盖历史诊断。
-见[全量报告与60项表](../evidence/candidate-followup.md#remaining60-scan-20261210)、[CSV](../../remaining60_scan_20261210.csv)及[完整机器证据](../../remaining60_scan_20261210.json)。
+见[全量报告与60项表](../evidence/candidate-followup.md#remaining60-scan-20261210)、[CSV](../../remaining60_scan_20261210.csv)及[完整机器证据](../../evidence/scans/remaining60_scan_20261210.json)。
 
 <a id="2026-12-10-runvplot补充主文件别名接入"></a>
 

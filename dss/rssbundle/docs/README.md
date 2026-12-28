@@ -91,7 +91,8 @@ CLI 省略 `--scope` 时只检查 `unsupported`，重试时选中 13 条，不�
 - [转换参考](../../docs/dss_to_rss.md)、[兼容矩阵](../../docs/opendss_compatibility_matrix.md)：长期可用的转换合同和能力边界。
 - [资源与发布维护](../../docs/documentation_maintenance.md)：输入、生成物、证据与 Git 边界。
 
-原始 JSON、CSV、参考归档与 bundle 内容分别保留原身份；文档整理不刷新历史哈希、不改写旧数值或发布结论。
+机器证据集中于 `rssbundle/evidence/`；分类、旧文件名映射和 gzip 身份见[机器证据索引](evidence-files.md)。
+JSON 解压内容、CSV、参考归档与 bundle 内容分别保留原身份，不改写旧数值或发布结论。
 
 ## 文档与证据索引
 
@@ -111,8 +112,9 @@ CLI 省略 `--scope` 时只检查 `unsupported`，重试时选中 13 条，不�
 | [批量入口发布](evidence/batches.md) | 5 | 五模型、三批五入口、最终小候选与终局扫描 |
 | [候选复核与停止依据](evidence/candidate-followup.md) | 5 | Celso、Transmission、剩余 60 项、RunVplot 与 SeasonTarget |
 
-主题合并不改变 37 份原记录的范围与结果。可点击资源链接仍指向 `rssbundle/` 根目录中的原始 JSON、CSV 和参考归档；
-裸文件名按该根目录解释。归档和源文件字节不随 Markdown 合并重写。
+主题合并不改变 37 份原记录的范围与结果。JSON 的现行位置见[机器证据索引](evidence-files.md)，
+CSV 与参考归档仍保留在 `rssbundle/` 根目录；裸文件名与嵌入脚本按历史身份和索引解释。
+归档内容和源文件字节不随 Markdown 合并重写。
 
 ## 按阶段查历史
 

@@ -4,7 +4,8 @@
 
 本页保存当时的发布、参考与复核记录。文中的“当前”“下一轮”、数量、构建命令与二进制身份均按各段原记录解释，
 不代表最新状态；现行清单见[目录入口](../README.md)，通用验收规则见[案例验收](../../../docs/example_acceptance.md)。
-未写目录的 JSON、CSV 和参考归档名均以 `rssbundle/` 根目录为基准；可点击资源链接已按本页位置调整。
+JSON 中的相对资源仍以 `rssbundle/` 为基准；机器证据已分类归档，旧文件名的现行位置见[机器证据索引](../evidence-files.md)。
+CSV、参考归档及 JSON 内的历史路径保留原身份，可点击资源链接已更新。
 原始来源、结果、失败记录、容差及哈希继续保留，不把执行成功或有界近似改写为原生数值通过。
 
 ## 本页记录
@@ -28,7 +29,7 @@
 2026-12-09 将固定上游提交 `3b208397160213cae4a9e2d0a7d1aa3528ce26e1` 的
 `Examples/CIM/IEEE13_CDPSM.dss` 原样发布。使用显式 Newton 和 `line_model=exact`；
 未删除命令或修改模型，未依据失败结果放宽门限。文件身份和搬移输出摘要见
-[`cim_ieee13_publication_evidence.json`](../../cim_ieee13_publication_evidence.json)。
+[`cim_ieee13_publication_evidence.json`](../../evidence/publications/cim_ieee13_publication_evidence.json)。
 
 <a id="cim-ieee13--独立数值门禁"></a>
 
@@ -86,7 +87,7 @@ SHA256 为 `958991d6f33916d2253e29c463396979d2893e86f41e7cfd7968f68e4475a711`。
 `IEEETestCases/LVTestCaseNorthAmerican/Master.dss` 和 `SecPar.dss`。两个原始入口与
 `buscoords.dat` 均保持原始字节，bundle 冻结 `solver=newton, algorithm=newton, line_model=exact`。
 文件、输入、二进制和搬移输出摘要见
-[`lv_north_american_publication_evidence.json`](../../lv_north_american_publication_evidence.json)。
+[`lv_north_american_publication_evidence.json`](../../evidence/publications/lv_north_american_publication_evidence.json)。
 
 <a id="lv-north-american--独立参考和数值门禁"></a>
 
@@ -147,7 +148,7 @@ DSS C-API 0.14.5；全部复数量有限，参考端口功率还与原生 `Power
 `Examples/civinlar model/civanlar.dss` 原样发布，源SHA256为
 `f0b4ea550a200f4a902b4929aad6680fb05fa9b52d78ac67d2617400c2ce88b3`。
 坐标资产也保持原始字节。二进制、源、manifest、输入及搬移输出摘要见
-[`civanlar_snapshot_publication_evidence.json`](../../civanlar_snapshot_publication_evidence.json)。
+[`civanlar_snapshot_publication_evidence.json`](../../evidence/publications/civanlar_snapshot_publication_evidence.json)。
 
 <a id="civanlar-snapshot--调用方研究与原生时序"></a>
 

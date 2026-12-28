@@ -39,7 +39,7 @@
 
 ```bash
 python3 psa/ci/replay_dss_reference_acceptance.py \
-  --evidence sparrowzz/dss/rssbundle/partial_phase_source_snapshot_publication_evidence.json \
+  --evidence sparrowzz/dss/rssbundle/evidence/publications/partial_phase_source_snapshot_publication_evidence.json.gz \
   --bundle-root sparrowzz/dss/rssbundle \
   --cli CANDIDATE --parquet-reader PARQUET_READER \
   --case-collection single_phase_port_model_snapshot_cases \

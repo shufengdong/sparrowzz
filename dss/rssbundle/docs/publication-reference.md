@@ -81,7 +81,7 @@ CLI 的 `--scope` 和 `load_scan_entries` 的 `scope` 参数均默认 `unsupport
 不会恢复另外 576 条范围或输入排除记录，也不会自动清除原标记。
 扫描回执保留 `excluded_entries`、跳过总数和分类计数；历史复扫不能替代当前 CSV 的选择策略。
 
-清单与历史扫描的机器记录位于[remaining_ordered_parity_2026-12-09.json](../remaining_ordered_parity_2026-12-09.json)。
+清单与历史扫描的机器记录位于[remaining_ordered_parity_2026-12-09.json](../evidence/remaining_ordered_parity_2026-12-09.json)。
 其 `scan_inventory` 为现行数量，带日期的发布、排除与失败节点保留各自创建时身份。
 读取当前剩余集合只需使用扫描器的加载接口；实际探测、求解与发布必须按相应门禁单独执行。
 

@@ -4,7 +4,8 @@
 
 本页保存当时的发布、参考与复核记录。文中的“当前”“下一轮”、数量、构建命令与二进制身份均按各段原记录解释，
 不代表最新状态；现行清单见[目录入口](../README.md)，通用验收规则见[案例验收](../../../docs/example_acceptance.md)。
-未写目录的 JSON、CSV 和参考归档名均以 `rssbundle/` 根目录为基准；可点击资源链接已按本页位置调整。
+JSON 中的相对资源仍以 `rssbundle/` 为基准；机器证据已分类归档，旧文件名的现行位置见[机器证据索引](../evidence-files.md)。
+CSV、参考归档及 JSON 内的历史路径保留原身份，可点击资源链接已更新。
 原始来源、结果、失败记录、容差及哈希继续保留，不把执行成功或有界近似改写为原生数值通过。
 
 ## 本页记录
@@ -77,7 +78,7 @@ Normal／Newton均显式exact，门限维持1e-3，复数量指标为abs(actual-
 这些证据只说明能够执行、节点对标及搬移成立，不能替代完整端口门禁，因此没有复制到发布目录或新增数值通过行。
 
 最终生产代码保持任务基线；无需新增发布引擎。小修补丁、测试、候选CLI、六CSV、生成器和搬移门禁均归档至
-/tmp/psa-celso-followup-20261210/withdrawn-candidate，摘要和完整失败记录见[机器证据](../../celso_recheck_evidence.json)。
+/tmp/psa-celso-followup-20261210/withdrawn-candidate，摘要和完整失败记录见[机器证据](../../evidence/publications/celso_recheck_evidence.json)。
 归档的152项CLI通过、PSA诊断4通过／1失败均属临时候选，不记作最终受支持案例通过。
 正式清单和所有既有bundle字节保持，未修改并行课件暂存、提交、推送、部署或重启服务。
 
@@ -158,7 +159,7 @@ python3 psa/docs/plans/2026-12-10-transmission-probe.py \
   --output-dir /tmp/transmission-recheck-new
 ```
 
-输出目录必须尚不存在。完整机器记录见[同名JSON](../../transmission_recheck_evidence.json)，
+输出目录必须尚不存在。完整机器记录见[同名JSON](../../evidence/publications/transmission_recheck_evidence.json)，
 冻结binary／脚本／81份输入／日志摘要、原生结果、16处路径变更与停止依据。
 本轮复用已构建CLI，没有重建tensoreval或运行全局格式化。目录清单只更正这两个入口的过时首诊断，不改变发布数量。
 
@@ -213,7 +214,7 @@ python3 psa/docs/plans/2026-12-10-transmission-probe.py \
 
 ### 全部60项
 
-`C/B`表示linked是否成功及解析器报告的Circuit bootstrap；未取得bootstrap不根据本地源码猜测。所有原样严格检查均失败，详细代码、历史诊断、完整stdout及SHA见[JSON](../../remaining60_scan_20261210.json)，平面表见[CSV](../../remaining60_scan_20261210.csv)。
+`C/B`表示linked是否成功及解析器报告的Circuit bootstrap；未取得bootstrap不根据本地源码猜测。所有原样严格检查均失败，详细代码、历史诊断、完整stdout及SHA见[JSON](../../evidence/scans/remaining60_scan_20261210.json)，平面表见[CSV](../../remaining60_scan_20261210.csv)。
 
 | ID | 入口 | 工作方向 | C/B | 当前实际缺口及证据范围 |
 |---:|---|---|---|---|
@@ -325,7 +326,7 @@ Normal及Newton均显式exact、固定1e-3：3437个原生节点全部覆盖，P
 标准bundle复用dss_execution／40表与Newton／exact，无新schema字段；原位与独立改名搬移运行保存的Parquet逐字节一致。
 另用CLI只读回实际Parquet而不重新运行研究，确认3437原生节点及36额外零节点，误差3.717422217739541e-6。
 
-完整输入、binary、manifest、日志和产物摘要见[JSON](../../runvplot_ckt5_publication_evidence.json)。
+完整输入、binary、manifest、日志和产物摘要见[JSON](../../evidence/publications/runvplot_ckt5_publication_evidence.json)。
 可用[发布检查脚本](../../../../../psa/ci/check_runvplot_publication.py)重现；脚本只生成和验证，不自动登记目录：
 
 ```bash
@@ -356,7 +357,7 @@ Normal／Newton均显式exact、固定1e-3，全部41个原生节点、电源三
 正式原生参考4张CSV及元数据独立重新生成后逐字节一致。标准bundle冻结Newton／exact，
 原位与独立改名搬移运行的Parquet逐字节一致；仅读回实际保存产物再次核对41节点，
 最大归一化复电压误差`7.899636841883397e-5`，最大绝对差约0.193 V。
-完整文件、binary、manifest、参数、日志和产物摘要见[JSON](../../season_base_publication_evidence.json)。
+完整文件、binary、manifest、参数、日志和产物摘要见[JSON](../../evidence/publications/season_base_publication_evidence.json)。
 
 ```bash
 python3 psa/ci/check_season_base_publication.py \

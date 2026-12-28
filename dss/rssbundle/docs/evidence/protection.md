@@ -4,7 +4,8 @@
 
 本页保存当时的发布、参考与复核记录。文中的“当前”“下一轮”、数量、构建命令与二进制身份均按各段原记录解释，
 不代表最新状态；现行清单见[目录入口](../README.md)，通用验收规则见[案例验收](../../../docs/example_acceptance.md)。
-未写目录的 JSON、CSV 和参考归档名均以 `rssbundle/` 根目录为基准；可点击资源链接已按本页位置调整。
+JSON 中的相对资源仍以 `rssbundle/` 为基准；机器证据已分类归档，旧文件名的现行位置见[机器证据索引](../evidence-files.md)。
+CSV、参考归档及 JSON 内的历史路径保留原身份，可点击资源链接已更新。
 原始来源、结果、失败记录、容差及哈希继续保留，不把执行成功或有界近似改写为原生数值通过。
 
 ## 本页记录
@@ -23,7 +24,7 @@
 
 固定上游 `3b208397160213cae4a9e2d0a7d1aa3528ce26e1` 的 `Examples/DOCTechNote/1_1.dss` 原样接入。
 六份官方依赖保持原始字节，保留68个Relay、77个EnergyMeter及SLG故障，不使用删除设备的诊断副本。
-[机器证据](../../doc_1_1_publication_evidence.json)登记源、引擎、二进制、manifest、输入及输出SHA。
+[机器证据](../../evidence/publications/doc_1_1_publication_evidence.json)登记源、引擎、二进制、manifest、输入及输出SHA。
 
 <a id="doc-1-1--执行和计量边界"></a>
 
@@ -93,7 +94,7 @@ RMS为 `6.16873036891e-07`，未用另一轮求解代替产物检查。
 固定上游 `3b208397160213cae4a9e2d0a7d1aa3528ce26e1`，原样接入 `Examples/DOCTechNote/1_2.dss`。
 六份官方输入保持原始字节；故障为S203单相接地，保留68个Relay和77个EnergyMeter。
 复用1_1已经实现的模型、保护队列和未采样Snapshot计量合同，本轮没有生产代码改动。
-[机器证据](../../doc_1_2_publication_evidence.json)冻结源、参考、引擎、binary、manifest和实际产物SHA。
+[机器证据](../../evidence/publications/doc_1_2_publication_evidence.json)冻结源、参考、引擎、binary、manifest和实际产物SHA。
 
 <a id="doc-1-2--独立原生门禁"></a>
 
@@ -143,7 +144,7 @@ Take／Save／自动采样／负荷调整继续拒绝。DebugTrace保留非电�
 原生有9个保护开断且9个计量边界断开，现有区域策略明确拒绝这一组合。
 CLI通用计量错误尚不能给出PSA逐目标开断顺序；这里的9个目标仅指独立原生观测。
 继续需要扩展活动端子上下文及保护后开断计量区域合同，按用户指定边界停止；2_1／2_2不提升。
-详细原生状态与失败摘要见本页[机器证据](../../doc_1_2_publication_evidence.json)的stop字段。
+详细原生状态与失败摘要见本页[机器证据](../../evidence/publications/doc_1_2_publication_evidence.json)的stop字段。
 消费端需匹配binary并重启生成新snapshot；本轮未部署或执行zjudss服务验收。
 
 <a id="doc-1-2--最终验证"></a>
@@ -165,7 +166,7 @@ DOC消费者15项、参考清单43项、Python目录98项全部通过；全目�
 
 固定上游 `3b208397160213cae4a9e2d0a7d1aa3528ce26e1`，原样接入 `Examples/DOCTechNote/2_1.dss`。
 六份官方输入保持原始字节，保留 `Open Line.10_sw` 的缺省端子、68个Relay和77个EnergyMeter。
-[机器证据](../../doc_2_1_publication_evidence.json)冻结源、参考、生产代码、binary、manifest及实际产物SHA。
+[机器证据](../../evidence/publications/doc_2_1_publication_evidence.json)冻结源、参考、生产代码、binary、manifest及实际产物SHA。
 
 <a id="doc-2-1--本轮实现"></a>
 
@@ -234,7 +235,7 @@ DOC 1_1、1_2使用最终新版CLI的Parquet仍与各自历史发布逐字节一
 
 固定上游 `3b208397160213cae4a9e2d0a7d1aa3528ce26e1`，原样接入 `Examples/DOCTechNote/2_2.dss`。
 六份官方输入保持原始字节，保留p105相间故障、76个Relay与77个EnergyMeter。
-[机器证据](../../doc_2_2_publication_evidence.json)冻结源、参考、生产代码、binary、manifest和实际产物摘要。
+[机器证据](../../evidence/publications/doc_2_2_publication_evidence.json)冻结源、参考、生产代码、binary、manifest和实际产物摘要。
 
 <a id="doc-2-2--根因和最小修改"></a>
 

@@ -210,7 +210,7 @@ tensoreval --df --result-dir results --output-format parquet path/to/case.rss
   2_2 也已按单个永久相间故障与保护后重算合同发布。2_1 保留原始省略端子的开关动作和 9 个 DOC 保护开断；只在被动矩阵 Snapshot
   与未采样 `native_snapshot` 区域合同内接纳，Take/Save/自动能量采样等仍拒绝。
   当前边界见[DOC 2_1 证据](../rssbundle/docs/evidence/protection.md#doc-2-1)，
-  [旧逐入口证据](../rssbundle/remaining_ordered_parity_2026-12-09.json) 只代表当时首诊断。
+  [旧逐入口证据](../rssbundle/evidence/remaining_ordered_parity_2026-12-09.json) 只代表当时首诊断。
 
 ### `--study` 与 Snapshot 路由
 

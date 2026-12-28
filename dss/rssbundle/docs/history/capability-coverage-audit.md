@@ -4,7 +4,8 @@
 
 本页保存当时的发布、参考与复核记录。文中的“当前”“下一轮”、数量、构建命令与二进制身份均按各段原记录解释，
 不代表最新状态；现行清单见[目录入口](../README.md)，通用验收规则见[案例验收](../../../docs/example_acceptance.md)。
-未写目录的 JSON、CSV 和参考归档名均以 `rssbundle/` 根目录为基准；可点击资源链接已按本页位置调整。
+JSON 中的相对资源仍以 `rssbundle/` 为基准；机器证据已分类归档，旧文件名的现行位置见[机器证据索引](../evidence-files.md)。
+CSV、参考归档及 JSON 内的历史路径保留原身份，可点击资源链接已更新。
 原始来源、结果、失败记录、容差及哈希继续保留，不把执行成功或有界近似改写为原生数值通过。
 
 ## OpenDSS 官方案例转换失败与 PSA 能力覆盖审计
@@ -40,7 +41,7 @@ CIM两阶段各覆盖57个原生节点；低压网各覆盖1170节点及420个�
 本轮修复初始开关后的无关声明排序及无单位纯序分量LineCode的有效快照关联；同目标布局／Like
 后写、矩阵／复制／几何等未准入组合继续走既有适配器或明确拒绝。IEEE9500原生仍不收敛且
 PSA有111条导线载流量／几何诊断；四个DOC入口停在Relay BatchEdit准入，不计入新增bundle。
-逐项机器记录见[首轮与修复后证据](../../remaining_ordered_parity_2026-12-09.json)。
+逐项机器记录见[首轮与修复后证据](../../evidence/remaining_ordered_parity_2026-12-09.json)。
 
 下文按日期保留各轮历史结果；2026-11-12的CIM未发布结论已由本节更新，不能用历史首诊断
 替代当前状态。最新完整清单以[README](../README.md)和`conversion_report.csv`为准。
@@ -670,7 +671,7 @@ epoch 和全部 8,760 个 Yearly 时点。schema v2 bundle 在仓库内与独立
 
 ### 2026-11-04 发布后 110 个入口的有界复扫
 
-冻结报告 [`candidate_scan_2026-11-04.json`](../../candidate_scan_2026-11-04.json) 对当前 110 个
+冻结报告 [`candidate_scan_2026-11-04.json`](../../evidence/scans/candidate_scan_2026-11-04.json) 对当前 110 个
 `unsupported` 入口全部执行 30 秒 linked conversion，并只对 7 个转换成功者追加 60 秒
 `--check`。结果为 103 个转换诊断、7 个转换成功后检查诊断、0 个超时、0 个完整检查成功；扫描未
 修改 `conversion_report.csv`，也不构成任何新案例的发布声明。扫描使用按发布 feature 构建并增加
@@ -697,7 +698,7 @@ Snapshot epoch、正式 bundle 和迁移副本自执行。最终 epoch 1 显式�
 失电节点的 PSA 电压为精确零，OpenDSS 残差最大 `0.005418309046707934 V`，低于 `0.01 V` 判据。
 `conversion_report.csv` 计数由 149/110 更新为 150/109。
 
-冻结报告 [`candidate_scan_2026-11-05.json`](../../candidate_scan_2026-11-05.json)（SHA-256
+冻结报告 [`candidate_scan_2026-11-05.json`](../../evidence/scans/candidate_scan_2026-11-05.json)（SHA-256
 `c05a640861c1c86660f300adf6278d2959188ed721fdeeaf583514b199fd3dfb`）对剩余 109 个入口全部完成
 有界扫描：103 个 linked conversion 诊断、6 个转换成功后检查诊断、0 个超时、0 个完整检查成功。
 6 个转换成功者均依赖预置会话状态，不能作为独立 bundle 发布。
@@ -726,7 +727,7 @@ OpenDSS 数值门禁比较电压、端子电流、端子功率、Generator 聚�
 `converted`，当前计数由 150/109 更新为 151/108；既有三相 Stevenson bundle 未修改。
 
 冻结报告
-[`candidate_scan_2026-11-06-post-stevenson.json`](../../candidate_scan_2026-11-06-post-stevenson.json)
+[`candidate_scan_2026-11-06-post-stevenson.json`](../../evidence/scans/candidate_scan_2026-11-06-post-stevenson.json)
 （SHA-256 `197a90ce76d670de6d68456038d3e5dda83c0280c954c41007776e2c12f6e0be`）对剩余 108 个入口
 完成有界复扫：102 个 linked conversion 诊断、6 个转换成功后检查诊断、0 个超时、0 个完整检查成功。
 6 个转换成功者均依赖预置会话状态，不是独立发布入口；排除这些片段后，下一完整工程候选仍为
@@ -1186,7 +1187,7 @@ DOC四例已接入后，按顺序复核Transmission Master／Run_IEEE30，均仍
 不把专项一律等同大改，也不承诺优先项已可小改接入。先验证RunVplot主文件别名、SeasonTarget基础及年度映射，
 随后评估Celso模型调用／BatchEdit与两项Storage InvControl控制扩展。
 VCCS、WindGen、DynamicEq越过Monitor后仍有模型缺口；IEEE118／9500及NCIM Kundur尚无本环境收敛参考。
-详见[全量逐项报告](../evidence/candidate-followup.md#remaining60-scan-20261210)及[完整日志与机器记录](../../remaining60_scan_20261210.json)。
+详见[全量逐项报告](../evidence/candidate-followup.md#remaining60-scan-20261210)及[完整日志与机器记录](../../evidence/scans/remaining60_scan_20261210.json)。
 
 ### 2026-12-10 RunVplot优先项闭合
 

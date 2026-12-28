@@ -4,7 +4,8 @@
 
 本页保存当时的发布、参考与复核记录。文中的“当前”“下一轮”、数量、构建命令与二进制身份均按各段原记录解释，
 不代表最新状态；现行清单见[目录入口](../README.md)，通用验收规则见[案例验收](../../../docs/example_acceptance.md)。
-未写目录的 JSON、CSV 和参考归档名均以 `rssbundle/` 根目录为基准；可点击资源链接已按本页位置调整。
+JSON 中的相对资源仍以 `rssbundle/` 为基准；机器证据已分类归档，旧文件名的现行位置见[机器证据索引](../evidence-files.md)。
+CSV、参考归档及 JSON 内的历史路径保留原身份，可点击资源链接已更新。
 原始来源、结果、失败记录、容差及哈希继续保留，不把执行成功或有界近似改写为原生数值通过。
 
 ## 本页记录
@@ -290,7 +291,7 @@ Kundur DynamicExp 的进一步探测证明 Monitor 导出只是首层阻断。�
 `2489f2324dd0a7e27394721ce5d72d1b58026eaf26435e833e71aa3531afaa2c`。
 文件没有 Solve，调用方显式选择 `--study snapshot --solver newton-raphson`；线路模型为 `exact`。
 生成的 bundle、二进制、资产与搬移输出摘要见
-[`wattvar_singleton_publication_evidence.json`](../../wattvar_singleton_publication_evidence.json)。
+[`wattvar_singleton_publication_evidence.json`](../../evidence/publications/wattvar_singleton_publication_evidence.json)。
 
 <a id="wattvar-singleton--原生数值门禁"></a>
 
@@ -356,7 +357,7 @@ PV 有功接近零、无功约50 kvar。原生迭代次数只记录，不要求�
 
 ### 其他候选
 
-[`candidate_followup_2026-12-09.json`](../../candidate_followup_2026-12-09.json)记录本轮32个
+[`candidate_followup_2026-12-09.json`](../../evidence/scans/candidate_followup_2026-12-09.json)记录本轮32个
 自身声明 Circuit 的模型入口扫描，以及 DOC 仅用于诊断的临时副本结果。
 扫描时均有实际阻断；不把无父会话上下文的文件视作独立网络。DOC 临时越过
 BatchEdit／DebugTrace 首层后，仍有网状计量区域归属、输出身份或未解析线路问题。
@@ -370,7 +371,7 @@ ExamplesMaster 的一次临时成功发生在保护与计量声明之前的求�
 
 固定上游 `3b208397160213cae4a9e2d0a7d1aa3528ce26e1` 的 `Examples/ExpControl/Master.dss` 原样接入。
 Master、两个DSS依赖及四份CSV曲线共7份资产保持原始字节；不缩短86400步，不删除控制器，不改零动态参数。
-二进制、源、manifest、输入和搬移输出摘要见[机器证据](../../expcontrol_publication_evidence.json)。
+二进制、源、manifest、输入和搬移输出摘要见[机器证据](../../evidence/publications/expcontrol_publication_evidence.json)。
 
 <a id="expcontrol--控制语义与边界"></a>
 

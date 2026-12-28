@@ -4,7 +4,8 @@
 
 本页保存当时的发布、参考与复核记录。文中的“当前”“下一轮”、数量、构建命令与二进制身份均按各段原记录解释，
 不代表最新状态；现行清单见[目录入口](../README.md)，通用验收规则见[案例验收](../../../docs/example_acceptance.md)。
-未写目录的 JSON、CSV 和参考归档名均以 `rssbundle/` 根目录为基准；可点击资源链接已按本页位置调整。
+JSON 中的相对资源仍以 `rssbundle/` 为基准；机器证据已分类归档，旧文件名的现行位置见[机器证据索引](../evidence-files.md)。
+CSV、参考归档及 JSON 内的历史路径保留原身份，可点击资源链接已更新。
 原始来源、结果、失败记录、容差及哈希继续保留，不把执行成功或有界近似改写为原生数值通过。
 
 <a id="第四十一轮-ckt7-8760-点-yearly-发布"></a>
@@ -31,7 +32,7 @@ OpenDSS 对标显式使用 `line_model=exact`，并按本入口发布合同只�
 
 ## Ckt7 发布后的候选扫描
 
-[`candidate_scan_2026-11-04.json`](../../candidate_scan_2026-11-04.json) 使用按相同发布 feature 构建并增加
+[`candidate_scan_2026-11-04.json`](../../evidence/scans/candidate_scan_2026-11-04.json) 使用按相同发布 feature 构建并增加
 解析器证据输出的 release `tensoreval`（SHA-256
 `382ce2670964ccb5df9d8f7c4c6106ec93dbef5d3892aa6d2f527ce6febffb57`）和固定上游提交，对其余 110 个
 `unsupported` 独立入口逐一执行 30 秒 linked conversion；转换成功者
@@ -81,7 +82,7 @@ OpenDSS 对标显式使用 `line_model=exact`，并按本入口合同只门禁�
 
 ## GFMSnap-B 发布后的候选扫描
 
-[`candidate_scan_2026-11-05.json`](../../candidate_scan_2026-11-05.json) 使用同一发布 binary 和固定上游提交，
+[`candidate_scan_2026-11-05.json`](../../evidence/scans/candidate_scan_2026-11-05.json) 使用同一发布 binary 和固定上游提交，
 对剩余 109 个 `unsupported` 入口重新执行 30 秒 linked conversion，并只对 6 个转换成功者追加
 60 秒 `--check`。103 个入口在转换阶段返回诊断，6 个转换成功者均在检查阶段返回诊断；没有超时，
 也没有可直接发布的新入口。报告设置 `publishes_cases=false`，没有改变任何目录状态。
@@ -117,7 +118,7 @@ OpenDSS 对标显式使用 `line_model=exact`。电压、端子电流、端子�
 
 ## Stevenson 正序发布后的候选扫描
 
-[`candidate_scan_2026-11-06-post-stevenson.json`](../../candidate_scan_2026-11-06-post-stevenson.json)
+[`candidate_scan_2026-11-06-post-stevenson.json`](../../evidence/scans/candidate_scan_2026-11-06-post-stevenson.json)
 （SHA-256 `197a90ce76d670de6d68456038d3e5dda83c0280c954c41007776e2c12f6e0be`）使用同一
 release binary 和固定上游提交扫描剩余 108 个 `unsupported` 入口。102 个入口在 linked conversion
 阶段返回诊断；6 个转换成功者均在 `--check` 阶段返回诊断，并依赖预置会话状态，不能作为独立 bundle
@@ -190,7 +191,7 @@ DSS 语句、1 个 solve epoch 和 Circuit bootstrap；bundle 搬迁后独立自
 sibling 的 `1e-6 W/var` 绝对门限。
 
 42 条“自身创建 Circuit 但历史标为 `not_standalone_entry`”的模型入口扫描固定在
-[`model_only_snapshot_candidate_scan_2026-11-07.json`](../../model_only_snapshot_candidate_scan_2026-11-07.json)：
+[`model_only_snapshot_candidate_scan_2026-11-07.json`](../../evidence/scans/model_only_snapshot_candidate_scan_2026-11-07.json)：
 7 条完成显式 Snapshot 转换与检查，报告本身设置 `publishes_cases=false`。本轮只发布具有独立数值
 证据的 VV 入口，状态计数变为 154 `converted`、108 `unsupported`、586
 `not_standalone_entry`；独立入口分母增至 262，尚未发布数仍为 108。
@@ -329,7 +330,7 @@ check 全部失败。其中唯一 scope 已确认的完整入口 M1 是 QSTS 拓
 因此严格发布口径下已无可通过小修改发布的剩余案例。本轮只证明一个 Snapshot 终态，不声明
 8,760 小时性能。完整证据见
 [`final_small_candidates_publication_evidence.md`](../evidence/batches.md#final-small-candidates) 和
-[`candidate_scan_2026-11-08-final.json`](../../candidate_scan_2026-11-08-final.json)。
+[`candidate_scan_2026-11-08-final.json`](../../evidence/scans/candidate_scan_2026-11-08-final.json)。
 最终 `dss_import` 全量为 546/546 通过、0 失败、0 忽略，耗时 496.77 秒。
 
 <a id="第五十四轮-yyd-direct-故障-continuation-发布"></a>
