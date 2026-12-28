@@ -1,3 +1,5 @@
+> 2026-12-28 入口清理：重复的受控教学快照目录已删除。下文 `examples/microgrid_snapshots` 的路径、命令及“当前正式快照”说明均按 2026-12-11 的旧状态阅读，不能用于现行干净检出。原来源身份与运行结果见[历史来源](../../docs/history/teaching_snapshots/source_identity.json)和[历史运行](../../docs/history/teaching_snapshots/execution.json)。现行完整日入口仍见[IEEE123 双 AOE 案例](../../strategies/ieee123_microgrid_aoe/README.md)，其研究范围与单快照不同；本地课件输入和 PPTX 保留原样。
+
 > 2026-12-11入口更新：当前完整日已统一为策略目录 `native/main.rss`，由同一 tensoreval 完成双AOE及物理反馈；当前教学快照正式入口为 `dss/examples/microgrid_snapshots/`，从 eig-rs 根目录运行。讲稿下述原v3数值、教学复跑和对照实验保留原历史身份，未因入口整理而登记为本轮重跑；PPTX未重新生成，旧页面截图/命令应以本讲稿及当前案例README为准。
 
 # 含构网型逆变器的配微协同仿真实验：逐页讲稿

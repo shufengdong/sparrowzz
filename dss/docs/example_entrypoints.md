@@ -10,7 +10,7 @@ python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 
 ## 当前验收规则
 
-只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；根 RSS、策略与教学案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。
+只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；根 RSS、策略等现有案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。
 
 [HIL 案例](../hil/README.md)由独立索引维护，按声明检查退出码、动作与通信证据，不计入本 JSON 的根 RSS 数量。预期保护失败与实际保护通过分别记录；重新生成本目录不会运行 HIL 案例。
 
@@ -95,17 +95,17 @@ JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和�
 | `ieee123_microgrid_aoe` | 库 API 示例及双 AOE 独立参考 | `aoe-strategy,mumps` |
 | `transmission_timeseries` | 库 API/流式回调示例；原生 RSS 边界见 PSA 索引 | `tsa` |
 
-## 正式教学快照与历史课件
+## 历史课件与已移除教学快照
 
-旧notes本地副本未受控；当前8个V3教学RSS及最小11文件DSS闭包已提取至dss/examples/microgrid_snapshots，旧v2副本只列历史。来源身份保留，原 ignored 文件不改写。
+notes教学副本属于本地历史资料；重复的受控教学快照目录已移除，完整日使用策略案例的原生入口。原 ignored 文件不改写。
 
-[正式教学入口及命令](../examples/microgrid_snapshots/README.md)覆盖5个正例、1个预期拒绝和2个实际结果注入后处理；11个DSS输入共42,519字节，保留原始字节和Redirect相对路径。实际运行与原生输出登记在JSON，未将其登记为新OpenDSS独立数值对标。
+旧教学快照的[来源身份](history/teaching_snapshots/source_identity.json)和[八项实际运行记录](history/teaching_snapshots/execution.json)已归档；其中的文件路径、哈希、命令和结果属于删除前的历史身份，不作为当前可运行入口或本轮验证。原案例可从删除前的 sparrowzz 提交 `c7d7fcc` 查阅。
 
-当前完整日使用策略目录原生入口；课件第三版历史数值、教学复跑及单因素实验保持原身份。重新生成此索引不重建 PPTX，也不重跑课件实验。
+当前完整日使用[IEEE123 双 AOE 原生入口](../strategies/ieee123_microgrid_aoe/README.md)；它与旧单工作点快照的研究范围不同。课件第三版数值与实验保留原身份，重新生成此索引不重建 PPTX，也不重跑课件实验。
 
 ## 已登记的实际验证记录
 
-JSON 的 `execution_evidence` 分别登记根RSS、教学运行、PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试。已登记的历史回归：MEMS库236项及dss_script 39项通过，跳过 `audit_all_rssbundle_dataframe_projections`；不代表本次更新重新执行。根脚本和教学快照的CLI成功不扩张为新增OpenDSS逐点对标。
+JSON 的 `execution_evidence` 登记现有根RSS、PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试；已移除教学快照的旧运行记录单独归档。已登记的历史回归：MEMS库236项及dss_script 39项通过，跳过 `audit_all_rssbundle_dataframe_projections`；不代表本次更新重新执行。入口的CLI成功不扩张为新增OpenDSS逐点对标。
 
 ## 更新目录
 

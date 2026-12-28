@@ -182,7 +182,9 @@ def note_inventory():
     lecture = 'notes/含构网型逆变器的配微协同仿真实验/'
     names = ['gfl.rss', 'gfm.rss', 'minimal.rss', 'pv100.rss', 'pv300.rss', 'read-results.rss', 'read-pv.rss', 'invalid-result.rss']
     return {'tracked_files': sorted(path for path in tracked if path),
-            'availability': '旧notes本地副本未受控；当前8个V3教学RSS及最小11文件DSS闭包已提取至dss/examples/microgrid_snapshots，旧v2副本只列历史',
+            'availability': 'notes教学副本属于本地历史资料；重复的受控教学快照目录已移除，完整日使用策略案例的原生入口',
+            'historical_teaching_evidence': {'source_identity': 'sparrowzz/dss/docs/history/teaching_snapshots/source_identity.json',
+                                             'execution': 'sparrowzz/dss/docs/history/teaching_snapshots/execution.json'},
             'local_only_entries': [{'path': lecture + 'experiments/tensoreval-snapshot/' + name,
                                     'kind': '预期拒绝' if name == 'invalid-result.rss' else '结果读取工具' if name.startswith('read-') else '教学电气快照'} for name in names]
                                   + [{'path': lecture + 'assets/case-v2/teaching-gfl.rss', 'kind': '旧 v2 教学资产副本'}],
@@ -190,37 +192,12 @@ def note_inventory():
             'boundary': '课件既有结果保持历史身份；受控讲稿更新当前入口，PPTX未重新生成'}
 
 
-def teaching_entries():
-    """核查正式教学副本来源身份；不要求原 ignored 来源仍在磁盘。"""
-    directory = DSS / 'examples/microgrid_snapshots'
-    identity = json.loads((directory / 'source_identity.json').read_text())
-    errors = []
-    for item in identity['files'] + identity['rss']:
-        path = (directory / item['path']).resolve()
-        if not path.is_relative_to(directory.resolve()):
-            errors.append('教学资产路径越界：' + item['path'])
-        elif not path.is_file() or digest(path) != item['sha256']:
-            errors.append('教学资产缺失或哈希不符：' + item['path'])
-    rows = []
-    for source in sorted(directory.glob('*.rss')):
-        item = audit_rss(source)
-        item.update(kind='预期拒绝' if source.name == 'invalid-result.rss' else '结果后处理' if source.name.startswith('read-') else '稳态教学快照',
-                    cli='tensoreval --df ' + relative(source) + ' --result-dir /tmp/NEW_RESULT_DIR --output-format parquet',
-                    evidence_level='本轮来源字节/显式依赖检查；实际运行另列execution_evidence',
-                    semantic_boundary='单个稳态工作点；不替代完整日双AOE或HELICS协议',
-                    python_business_host=False)
-        if source.name.startswith('read-'):
-            item['cli'] = '按README通过 --input 注入真实Parquet表，--output-format csv导出所选标量列'
-        rows.append(item)
-    return {'entries': rows, 'source_identity': relative(directory / 'source_identity.json'),
-            'input_count': len(identity['files']), 'input_bytes': sum(item['byte_size'] for item in identity['files']), 'errors': errors}
-
-
 def make_catalog(execution_evidence):
     official, root, strategies, helics, rust = official_inventory(), root_entries(), strategy_entries(), helics_entries(), psa_examples()
-    teaching = teaching_entries()
-    errors = [entry['path'] + '：' + error for entry in root + strategies + helics + teaching['entries'] for error in entry['errors']]
-    errors += teaching['errors']
+    notes = note_inventory()
+    errors = [entry['path'] + '：' + error for entry in root + strategies + helics for error in entry['errors']]
+    errors += ['历史教学证据缺失：' + path for path in notes['historical_teaching_evidence'].values()
+               if not (REPOSITORY / path).is_file()]
     errors += ['PSA 入口缺失：' + entry['path'] for entry in rust if not entry['exists']]
     for report in execution_evidence.values():
         if not isinstance(report, dict):
@@ -231,7 +208,7 @@ def make_catalog(execution_evidence):
             path = REPOSITORY / record['path']
             if record.get('source_sha256') and (not path.is_file() or digest(path) != record['source_sha256']):
                 errors.append('入口与已登记实际运行身份不符：' + record['path'])
-            for item in root + teaching['entries']:
+            for item in root:
                 if item['path'] == record['path']:
                     item['execution_status'] = {'exit_code': record['exit_code'], 'passed': record['passed'],
                                                 'expected_failure': record.get('expected_failure', False),
@@ -257,7 +234,7 @@ def make_catalog(execution_evidence):
                                 'integration': '真实broker/federates协议验收，单体潮流不等价'},
             'official_inventory': official, 'root_rss': root, 'strategies': strategies,
             'helics_integration': helics, 'psa_cargo_examples': rust, 'psa_index': 'psa/examples/README.md',
-            'notes': note_inventory(), 'teaching_snapshots': teaching, 'execution_evidence': execution_evidence, 'errors': errors}
+            'notes': notes, 'execution_evidence': execution_evidence, 'errors': errors}
 
 
 def render(data):
@@ -272,7 +249,7 @@ def render(data):
              '```bash', 'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check', '```', '',
              f"工具不构建、不执行仿真。{official['counts']['converted']} 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。{official['counts']['unsupported']} 个未支持入口和 {official['counts']['not_standalone_entry']} 个模型或片段仅分类，不自动运行或修复。", '',
              '## 当前验收规则', '',
-             '只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；根 RSS、策略与教学案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。', '',
+             '只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；根 RSS、策略等现有案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。', '',
              '[HIL 案例](../hil/README.md)由独立索引维护，按声明检查退出码、动作与通信证据，不计入本 JSON 的根 RSS 数量。预期保护失败与实际保护通过分别记录；重新生成本目录不会运行 HIL 案例。', '',
              '## 如何判断“独立运行”', '',
              '一个 tensoreval 进程须完成该案例的业务判断、求解、物理反馈和状态推进。Python 离线生成、身份冻结与独立验收分别登记；零 `dssprocess` 不能推导零 Python 业务宿主。真实 HELICS 实验单列协同集成，不能以单体潮流替代。', '',
@@ -302,11 +279,11 @@ def render(data):
               '| Cargo 入口 | 类别 | required-features |', '|---|---|---|']
     for item in data['psa_cargo_examples']:
         lines.append('| `' + item['name'] + '` | ' + item['kind'] + ' | `' + ','.join(item['required_features']) + '` |')
-    lines += ['', '## 正式教学快照与历史课件', '', data['notes']['availability'] + '。来源身份保留，原 ignored 文件不改写。', '',
-              '[正式教学入口及命令](../examples/microgrid_snapshots/README.md)覆盖5个正例、1个预期拒绝和2个实际结果注入后处理；11个DSS输入共42,519字节，保留原始字节和Redirect相对路径。实际运行与原生输出登记在JSON，未将其登记为新OpenDSS独立数值对标。', '',
-              '当前完整日使用策略目录原生入口；课件第三版历史数值、教学复跑及单因素实验保持原身份。重新生成此索引不重建 PPTX，也不重跑课件实验。', '',
+    lines += ['', '## 历史课件与已移除教学快照', '', data['notes']['availability'] + '。原 ignored 文件不改写。', '',
+              '旧教学快照的[来源身份](history/teaching_snapshots/source_identity.json)和[八项实际运行记录](history/teaching_snapshots/execution.json)已归档；其中的文件路径、哈希、命令和结果属于删除前的历史身份，不作为当前可运行入口或本轮验证。原案例可从删除前的 sparrowzz 提交 `c7d7fcc` 查阅。', '',
+              '当前完整日使用[IEEE123 双 AOE 原生入口](../strategies/ieee123_microgrid_aoe/README.md)；它与旧单工作点快照的研究范围不同。课件第三版数值与实验保留原身份，重新生成此索引不重建 PPTX，也不重跑课件实验。', '',
               '## 已登记的实际验证记录', '',
-              'JSON 的 `execution_evidence` 分别登记根RSS、教学运行、PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试。' + regression_text + '根脚本和教学快照的CLI成功不扩张为新增OpenDSS逐点对标。', '',
+              'JSON 的 `execution_evidence` 登记现有根RSS、PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试；已移除教学快照的旧运行记录单独归档。' + regression_text + '入口的CLI成功不扩张为新增OpenDSS逐点对标。', '',
               '## 更新目录', '', '```bash',
               'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --write',
               'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check', '```', '',

@@ -24,10 +24,9 @@ HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README
 AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字段统一为 `control_models`；
 已经生成的策略案例及资料快照也已迁移，不再接受旧 `models` 清单字段。
 迁移同步了路径和哈希引用。
-根 RSS、策略、教学等入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行
+根 RSS、策略等入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行
 `python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check` 检查非 bundle 入口。
 官方源树 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/docs/README.md)。
-教学稳态快照的受控输入及正负示例见[微网教学快照](examples/microgrid_snapshots/README.md)。
 生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/documentation_maintenance.md#案例资源与生成物)。
 历史数值证据保留原身份；CLI 运行成功与独立数值对标分别说明。
 `models/` 保存 DSS 电气网络模型，AOE 控制模型放在策略包的 `aoes/` 中。
@@ -42,7 +41,6 @@ AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字�
 | [`strategies/`](strategies/README.md) | AOE 策略、场景与案例说明；按各案例要求准备优化后端 |
 | [`hil/`](hil/README.md) | 标准动态、保护、通信、IEC104 与完整 RSS 外部控制案例 |
 | [`helics/`](helics/README.md) | HELICS 联合仿真的角色输入、运行和协议说明 |
-| [`examples/`](examples/microgrid_snapshots/README.md) | 微网教学快照及正向、预期拒绝示例 |
 | [`docs/`](docs/README.md)、`tools/`、`notes/` | 使用合同、离线维护工具与专题资料 |
 
 输入路径与资源搬移规则分别见[普通脚本与 bundle 输入](docs/tensoreval_cli_reference.md#2-输入模式)、

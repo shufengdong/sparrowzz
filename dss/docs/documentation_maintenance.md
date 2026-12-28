@@ -179,6 +179,12 @@ PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/scripts/test_case.py"
 
 ## 课件与本地环境
 
+重复的 `dss/examples/microgrid_snapshots/` 教学副本已移除；来源清单和八项旧运行记录分别保留在
+[历史来源身份](history/teaching_snapshots/source_identity.json)与[历史运行记录](history/teaching_snapshots/execution.json)。
+其中的原文件路径、哈希、命令和通过结果仅描述删除前状态；活动入口索引不再检查或发布这组快照。
+原输入可从删除前的 `sparrowzz` 提交 `c7d7fcc` 查阅。完整日仍由策略目录的原生入口维护，
+它与单工作点教学快照分别定义研究范围；历史报告不能当成完整日或当前源码的新验证。
+
 `dss/notes/含构网型逆变器的配微协同仿真实验/` 中：
 
 - `prepare_content.py` 与 `teaching_enrichment.py` 生成 `content.json`、`speech.md`、`outline.md`、课堂自检及逐页合并讲稿。

@@ -13,7 +13,7 @@ spec.loader.exec_module(audit)
 class AuditContract(unittest.TestCase):
     def test_only_bundle_inventory_requires_opendss_parity(self):
         self.assertEqual(audit.official_inventory()['acceptance'], 'opendss_fixed_reference')
-        for entry in audit.root_entries() + audit.strategy_entries() + audit.teaching_entries()['entries']:
+        for entry in audit.root_entries() + audit.strategy_entries():
             self.assertEqual(entry['acceptance'], 'runtime')
         for entry in audit.helics_entries():
             self.assertEqual(entry['acceptance'], 'runtime_protocol')
@@ -31,15 +31,23 @@ class AuditContract(unittest.TestCase):
             (root/'library.txt').write_text('#include case.rss\n#include missing.txt\n')
             result=audit.audit_rss(root/'case.rss', root)
             self.assertTrue(any('missing.txt' in x for x in result['errors']))
-    def test_teaching_identity_rejects_modified_rss(self):
+    def test_retired_teaching_entries_only_keep_historical_evidence(self):
+        data = audit.make_catalog({})
+        self.assertNotIn('teaching_snapshots', data)
+        history = data['notes']['historical_teaching_evidence']
+        identity = json.loads((audit.REPOSITORY / history['source_identity']).read_text())
+        execution = json.loads((audit.REPOSITORY / history['execution']).read_text())
+        self.assertEqual(len(identity['files']), 11)
+        self.assertEqual(len(identity['rss']), 8)
+        self.assertEqual(len(execution['records']), 8)
+    def test_registered_active_execution_rejects_missing_or_modified_source(self):
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory); case=root/'examples/microgrid_snapshots';case.mkdir(parents=True)
-            source=case/'case.rss';source.write_text('before')
-            identity={'files': [], 'rss':[{'path':'case.rss','sha256':hashlib.sha256(source.read_bytes()).hexdigest()}]}
-            (case/'source_identity.json').write_text(json.dumps(identity))
+            source=Path(directory)/'case.rss';source.write_text('before')
+            report={'records':[{'path':str(source),'source_sha256':hashlib.sha256(source.read_bytes()).hexdigest()}]}
             source.write_text('after')
-            with patch.object(audit,'DSS',root):
-                self.assertTrue(audit.teaching_entries()['errors'])
+            self.assertTrue(any('实际运行身份不符' in error for error in audit.make_catalog({'active':report})['errors']))
+            source.unlink()
+            self.assertTrue(any('实际运行身份不符' in error for error in audit.make_catalog({'active':report})['errors']))
     def test_official_inventory_never_reads_bundle_manifests(self):
         original=Path.read_text
         def guarded(path,*args,**kwargs):

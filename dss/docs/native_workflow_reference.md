@@ -176,5 +176,5 @@ vmax_pu,bus_count,line_count,network_sha256`；HV 功率按源端口功率总和
   [IEEE33 随机优化](../strategies/ieee33_stochastic_aoe/README.md)：`aoe_workflow` 生成命令，
   `ds_pf_batch` 验证真实网络端口；以各案例的独立验收和状态管理边界为准。
 
-根 RSS、策略案例、教学快照、HELICS 联邦及历史数值身份分别登记在
+根 RSS、策略案例、HELICS 联邦及历史数值身份分别登记在
 [示例入口目录](example_entrypoints.md)。重新生成入口索引不执行上述研究，也不刷新历史数值证据。

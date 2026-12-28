@@ -1,0 +1,202 @@
+{
+  "binary": "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+  "binary_sha256": "3f56366625b8421fa9ce173dbb65badf2c03ee1924b050c7c40bd45b44ffb4a2",
+  "passed": true,
+  "count": 8,
+  "scope": "五个正例实际原生稳态运行、一个预期拒绝、两组实际Parquet注入后处理；未独立重算OpenDSS",
+  "records": [
+    {
+      "path": "sparrowzz/dss/examples/microgrid_snapshots/gfl.rss",
+      "source_sha256": "5637b11a652912d42624ba41c9f41d33e4cbb85f3d650a85f81654644c191130",
+      "argv": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+        "--df",
+        "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/examples/microgrid_snapshots/gfl.rss",
+        "--result-dir",
+        "/tmp/dss-microgrid-snapshots-cleanup-20261211/gfl",
+        "--output-format",
+        "parquet"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "passed": true,
+      "outputs": [
+        "branch.parquet",
+        "gfm.parquet",
+        "pv.parquet",
+        "storage.parquet",
+        "summary.parquet",
+        "voltage.parquet"
+      ],
+      "seconds": 0.04086120898136869
+    },
+    {
+      "path": "sparrowzz/dss/examples/microgrid_snapshots/gfm.rss",
+      "source_sha256": "1132cff951a4122dcf0f6202890b851641ccd7cf12a792a0ddc0ff84c07f5097",
+      "argv": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+        "--df",
+        "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/examples/microgrid_snapshots/gfm.rss",
+        "--result-dir",
+        "/tmp/dss-microgrid-snapshots-cleanup-20261211/gfm",
+        "--output-format",
+        "parquet"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "passed": true,
+      "outputs": [
+        "branch.parquet",
+        "gfm.parquet",
+        "pv.parquet",
+        "storage.parquet",
+        "summary.parquet",
+        "voltage.parquet"
+      ],
+      "seconds": 0.04718209296697751
+    },
+    {
+      "path": "sparrowzz/dss/examples/microgrid_snapshots/minimal.rss",
+      "source_sha256": "4f051038239c99125b1c2a01df4c71c8248a0e7c23cef02357535179ce0fc4e4",
+      "argv": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+        "--df",
+        "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/examples/microgrid_snapshots/minimal.rss",
+        "--result-dir",
+        "/tmp/dss-microgrid-snapshots-cleanup-20261211/minimal",
+        "--output-format",
+        "parquet"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "passed": true,
+      "outputs": [
+        "gfm.parquet",
+        "summary.parquet",
+        "voltage.parquet"
+      ],
+      "seconds": 0.03798957302933559
+    },
+    {
+      "path": "sparrowzz/dss/examples/microgrid_snapshots/pv100.rss",
+      "source_sha256": "08d06f1c2c6c2906ef93a6f26beb8f27edd1fdcec61f3d2c0c0131790cbc4541",
+      "argv": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+        "--df",
+        "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/examples/microgrid_snapshots/pv100.rss",
+        "--result-dir",
+        "/tmp/dss-microgrid-snapshots-cleanup-20261211/pv100",
+        "--output-format",
+        "parquet"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "passed": true,
+      "outputs": [
+        "branch.parquet",
+        "pv.parquet",
+        "summary.parquet"
+      ],
+      "seconds": 0.03640172001905739
+    },
+    {
+      "path": "sparrowzz/dss/examples/microgrid_snapshots/pv300.rss",
+      "source_sha256": "12c940cd8ab58ad58dabf08ab4187242112b206ee822fd4584c2d8541a3cac5a",
+      "argv": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+        "--df",
+        "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/examples/microgrid_snapshots/pv300.rss",
+        "--result-dir",
+        "/tmp/dss-microgrid-snapshots-cleanup-20261211/pv300",
+        "--output-format",
+        "parquet"
+      ],
+      "exit_code": 0,
+      "expected_failure": false,
+      "passed": true,
+      "outputs": [
+        "branch.parquet",
+        "pv.parquet",
+        "summary.parquet"
+      ],
+      "seconds": 0.03903646697290242
+    },
+    {
+      "path": "sparrowzz/dss/examples/microgrid_snapshots/invalid-result.rss",
+      "source_sha256": "f9244c8b0e75f116ed62000783dcd8adc3a8d1fe6a4e142eb220feadff015869",
+      "argv": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+        "--df",
+        "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/examples/microgrid_snapshots/invalid-result.rss",
+        "--result-dir",
+        "/tmp/dss-microgrid-snapshots-cleanup-20261211/invalid-result",
+        "--output-format",
+        "parquet"
+      ],
+      "exit_code": 1,
+      "expected_failure": true,
+      "passed": true,
+      "outputs": [],
+      "seconds": 0.010895629995502532
+    },
+    {
+      "path": "sparrowzz/dss/examples/microgrid_snapshots/read-results.rss",
+      "argv": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+        "--df",
+        "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/examples/microgrid_snapshots/read-results.rss",
+        "--result-dir",
+        "/tmp/dss-microgrid-snapshots-cleanup-20261211/read-results",
+        "--output-format",
+        "csv",
+        "--input",
+        "branch=/tmp/dss-microgrid-snapshots-cleanup-20261211/gfl/branch.parquet",
+        "--input",
+        "voltage=/tmp/dss-microgrid-snapshots-cleanup-20261211/gfl/voltage.parquet",
+        "--input",
+        "gfm=/tmp/dss-microgrid-snapshots-cleanup-20261211/gfl/gfm.parquet",
+        "--input",
+        "summary=/tmp/dss-microgrid-snapshots-cleanup-20261211/gfl/summary.parquet"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "outputs": [
+        "forming.csv",
+        "pcc.csv",
+        "status.csv",
+        "volts.csv"
+      ],
+      "source_sha256": "ad294f4315f46bd5ae0db8e8eee99c8b8240b6143d3320fe39d098919bdab549"
+    },
+    {
+      "path": "sparrowzz/dss/examples/microgrid_snapshots/read-pv.rss",
+      "argv": [
+        "/home/dongshufeng/IdeaProjects/eig-rs/target/tensoreval-example-cleanup-20261211",
+        "--df",
+        "/home/dongshufeng/IdeaProjects/eig-rs/sparrowzz/dss/examples/microgrid_snapshots/read-pv.rss",
+        "--result-dir",
+        "/tmp/dss-microgrid-snapshots-cleanup-20261211/read-pv",
+        "--output-format",
+        "csv",
+        "--input",
+        "pv=/tmp/dss-microgrid-snapshots-cleanup-20261211/pv300/pv.parquet",
+        "--input",
+        "branch=/tmp/dss-microgrid-snapshots-cleanup-20261211/pv300/branch.parquet",
+        "--input",
+        "summary=/tmp/dss-microgrid-snapshots-cleanup-20261211/pv300/summary.parquet"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "outputs": [
+        "pcc.csv",
+        "pv_output.csv",
+        "status.csv"
+      ],
+      "source_sha256": "3be6a5a20fcff4a04f91affe3a16fdeee20f288dd2255bec09c5be71dd92c494"
+    }
+  ],
+  "report_path": "/tmp/dss-microgrid-snapshots-cleanup-20261211/summary.json",
+  "parquet_magic_footer_checked": true,
+  "gfl_voltage_rows": 284,
+  "postprocessing_converged": true
+}
