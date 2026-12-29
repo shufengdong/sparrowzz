@@ -20,7 +20,7 @@
 
 物理仿真、设备端口映射、单位换算和运行日志由tensoreval及原生库完成，独立拒绝性验收由验收工具完成。完整实验的场景/基线枚举属于输入配置。开关的30秒、IEEE13的20秒点表延时保留为通用设备执行配置，由原生队列实现；该队列没有案例专属控制分支，不是额外的业务调度器。
 
-实现边界与验证计划见[AOE自主控制设计](paper_reproductions/aoe-autonomy-design.md)和[实施计划](paper_reproductions/aoe-autonomy-plan.md)。
+实现边界、数学与事务约束、论文来源及历史验证经验见[论文案例技术契约](paper_reproductions/docs/technical-contract.md)。
 
 ## 当前统一入口
 
@@ -32,7 +32,7 @@ IEEE123双AOE采用声明式设备映射，复用公开快照事务；没有候�
 
 前一批[七案例统一入口验收索引](paper_reproductions/results/all-strategies-native-verification.json)保留该批运行与身份记录；原始结果不提交Git。
 
-本次目录整理将必要的离线AOE事件图构造和求解模型导出集中到`dss/tools/aoe_build.py`，删除示例目录的`workflow.py`、旧Python桥接客户端与宿主。三例实际重生成的58份CSV/点表保持原字节；当前三论文案例重新运行与独立验收见[清理后验证](paper_reproductions/entrypoint-cleanup-verification.md)。历史冻结身份不重写，也不当作本轮源码的运行证明。全域入口、输出格式、证据范围及HELICS边界见[示例目录](../docs/example_entrypoints.md)。
+离线 AOE 事件图构造和求解模型导出统一由 `dss/tools/aoe_build.py` 提供。2026-12-11 的入口整理删除了旧 Python 桥接客户端、宿主及专用 `workflow.py`，三例实际重生成的 58 份 CSV 与点表保持原字节；该版本的运行与独立验收见[入口整理验证](paper_reproductions/entrypoint-cleanup-verification.md)。历史冻结身份保留原运行范围。全域入口、输出格式、证据范围及 HELICS 边界见[示例目录](../docs/example_entrypoints.md)。
 
 ## 前三个论文案例迁移记录
 

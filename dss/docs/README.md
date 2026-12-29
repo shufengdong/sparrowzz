@@ -1,5 +1,7 @@
 # TensorEval 仿真工具文档
 
+[技术文档与案例导航](../../docs/README.md) · [主配微一体化仿真产品](../../products/simulation-validation.md) · [电力系统计算引擎产品](../../products/power-system-engine.md)
+
 本目录围绕三个命令行工具组织：`tensoreval` 负责单进程分析与策略仿真，
 `tensoreval-hil` 负责保护场景、外部控制器和实时循环，`tensoreval-helics` 负责多角色联合仿真。
 先按研究需要选择工具，再阅读对应输入、运行与结果合同。
@@ -8,6 +10,7 @@
 
 | 仿真需求 | 工具 | 主指南 | 案例资源 |
 |---|---|---|---|
+| 主网潮流、最优潮流与独立时序 | `tensoreval` / PSA TSA | [RSPower 算法及计算入口](../../rspower/README.md) | [主网案例](../../rspower/examples/) |
 | 潮流、QSTS、短路、谐波、RMS 暂态，或在同一进程运行物理与 AOE 策略 | `tensoreval` | [单进程分析与策略仿真](tensoreval.md) | [基础 RSS 与策略目录](../README.md#案例说明)、[便携包](../rssbundle/docs/README.md) |
 | 终端保护、通信异常、PLCC/IEC104 闭环，或 I/O 与实时循环 | `tensoreval-hil` | [保护、外部控制与实时](tensoreval-hil.md) | [HIL 案例](../hil/README.md) |
 | 将馈线、微网、控制器或主配系统拆成角色，按 HELICS 时间和消息合同联合推进 | `tensoreval-helics` | [多角色联合仿真](tensoreval-helics.md) | [HELICS 案例](../helics/README.md) |
@@ -15,6 +18,8 @@
 “暂态”或“多个网络”本身不决定工具：独立网络动态可使用 `tensoreval`；
 同一求解会话中的多馈线与联络开关可使用 HIL 场景；需要不同 federate 交换量测并协调时间时选择 HELICS。
 AOE 策略在同一进程运行时用 `tensoreval`，委派给外部 PLCC 时用 `tensoreval-hil`。
+
+主网平衡交流计算与配微网三相分析之间的接口及协同案例见[主配微仿真技术导航](../../docs/grid-simulation.md)。
 
 ## 按工具阅读
 

@@ -2,10 +2,14 @@
 
 [三个工具总索引](README.md) · [HIL](tensoreval-hil.md) · [HELICS 联合仿真](tensoreval-helics.md)
 
+[RSPower 主网算法与调用入口](../../rspower/README.md) · [电力系统计算引擎产品](../../products/power-system-engine.md)
+
 `tensoreval` 在同一进程中执行网络分析、时序或事件推进、AOE 策略与结果后处理。
 需要独立运行潮流、QSTS、短路、谐波、RMS 暂态，或比较本地策略时，从本页开始。
 
 ## 适用需求与入口
+
+主网潮流、最优潮流与时序研究使用 RSPower 数值脚本或 TSA DataFrame 入口，具体见[RSPower 技术索引](../../rspower/README.md)。主配微联合研究见[主配微技术导航](../../docs/grid-simulation.md)。
 
 | 需求 | 输入与入口 | 继续阅读 |
 |---|---|---|

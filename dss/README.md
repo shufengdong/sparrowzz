@@ -1,5 +1,7 @@
 # 配电网与 AOE 自定义策略仿真环境 TensorEval
 
+[资源首页](../README.md) · [技术文档与案例导航](../docs/README.md) · [主配微一体化仿真产品](../products/simulation-validation.md) · [RSPower 输电网分析](../rspower/README.md)
+
 `tensoreval` 将配电网物理仿真、AOE 自定义控制策略和优化求解放在统一的 Rust 运行环境中，
 支持策略开发、闭环验证与可复现实验。
 
@@ -21,9 +23,8 @@ RSS 脚本统一使用 `.rss` 扩展名；各案例的运行入口与验证范�
 HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README.md) 和
 [HELICS 主指南](docs/tensoreval-helics.md#docs-overview)。
 
-AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字段统一为 `control_models`；
-已经生成的策略案例及资料快照也已迁移，不再接受旧 `models` 清单字段。
-迁移同步了路径和哈希引用。
+AOE 自定义策略的控制模型目录采用 `aoes/`，策略包清单字段采用 `control_models`；
+模型格式及配置要求见 [AOE 自定义策略](docs/aoe_custom_strategy.md)。
 基础 RSS、策略等入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行
 `python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check` 检查非 bundle 入口。
 官方源树 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/docs/README.md)。
@@ -41,7 +42,9 @@ AOE 自定义策略的控制模型目录统一为 `aoes/`，策略包清单字�
 | [`strategies/`](strategies/README.md) | AOE 策略、场景与案例说明；按各案例要求准备优化后端 |
 | [`hil/`](hil/README.md) | 标准动态、保护、通信、IEC104 与完整 RSS 外部控制案例 |
 | [`helics/`](helics/README.md) | HELICS 联合仿真的角色输入、运行和协议说明 |
-| [`docs/`](docs/README.md)、`tools/`、`notes/` | 使用合同、离线维护工具与专题资料 |
+| [`docs/`](docs/README.md) | 仿真工具、接口、输入输出和维护合同 |
+| [`tools/`](tools/) | 离线资源准备、生成及验收工具 |
+| [`notes/`](notes/README.md) | 配电网理论笔记、研究与教学课件 |
 
 输入路径与资源搬移规则分别见[普通脚本与 bundle 输入](docs/tensoreval_cli_reference.md#2-输入模式)、
 [HIL 配置与路径](docs/hil-input-reference.md#配置入口与路径基准)和[HELICS 资源准备](docs/tensoreval-helics.md#准备程序与资源)。

@@ -1,5 +1,7 @@
 # MATLAB 求解接口兼容与 MATPOWER OPF 移植方案
 
+[RSPower 技术索引](../README.md) · [数学优化案例](../../math/README.md) · [主配微仿真技术](../../docs/grid-simulation.md)
+
 截至 2026-10-27，已实现函数式 `fmincon` 和基础通用极坐标 AC OPF，使用同一入口求解
 case9、case30，并与本机 MATLAB/MATPOWER 7.1 对照。第1–7节保留设计约定，第8节记录
 实际接口和范围；后续扩展不计入本次交付。
@@ -417,10 +419,10 @@ case9/30 独立目标值分别为5296.686204227695、576.892336862181；另测�
 MATLAB 对照数值直接写在测试断言中，与 PF 测试相同。当前 MATLAB/Rust 性能比较入口是
 `bench/benchmark_matpower_opf.m` 和 Rust `opf_benchmark`。
 串行比较同时运行 MATLAB/MIPS、MATLAB/IPOPT 和 Rust/IPOPT，汇总在
-[`bench/opf_performance_rs_vs_matpower.csv`](bench/opf_performance_rs_vs_matpower.csv)；
+[`bench/opf_performance_rs_vs_matpower.csv`](../bench/opf_performance_rs_vs_matpower.csv)；
 版本、计时范围及波动见下方性能记录。
 同一IPOPT算法的成本、约束/Jacobian和网络Hessian阶段对照见
-[`bench/opf_stage_performance_rs_vs_matpower.csv`](bench/opf_stage_performance_rs_vs_matpower.csv)，
+[`bench/opf_stage_performance_rs_vs_matpower.csv`](../bench/opf_stage_performance_rs_vs_matpower.csv)，
 可用 `benchmark_matpower_opf_breakdown.m` 复现；普通/诊断计时和内存分开运行。
 规模覆盖9/30/57/300/1354/2736母线，case145三端未收敛单列记录。
 可运行案例位于 `bench/opf_case30.txt`、`opf_case57.txt`、`opf_case300.txt`、
@@ -428,5 +430,5 @@ MATLAB 对照数值直接写在测试断言中，与 PF 测试相同。当前 MA
 `tensoreval` 从bench目录运行；Rust bench也可用 `--script bench/opf_case300.txt` 执行，具体命令见性能记录。
 测试同时独立计算每个母线的 MW/MVAr 平衡，并比较电压、出力、双端潮流和已支持的乘子。
 
-[端到端测试及加载清单](../../eig-aoe/tests/test_rspower_opf.rs)、
-[串行耗时与内存记录](../../eig-aoe/benches/opf_performance.md)。
+[端到端测试及加载清单](../../../eig-aoe/tests/test_rspower_opf.rs)、
+[串行耗时与内存记录](../../../eig-aoe/benches/opf_performance.md)。

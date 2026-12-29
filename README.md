@@ -1,104 +1,51 @@
-# SOLVER-EMBEDDED Model Examples
+# Sparrowzz 软件产品、技术文档与仿真案例
 
-This repository provides small model/example suites for an external solver, organized by model type:
+Sparrowzz 面向微电网控制器、电力自动化及能源管理软件厂商，提供嵌入式控制运行时、电力系统计算引擎、工业通信及主配微一体化仿真验证的产品与技术资源。
 
-- [leq/](leq/): linear equation systems (Ax = b) examples
-- [neq/](neq/): nonlinear equation systems f(x)=0 examples
-- [nlp/](nlp/): nonlinear programming (NLP) examples (includes AC-OPF benchmarks)
-- [milp/](milp/): mixed-integer linear programming (MILP) examples
+## 选择阅读路径
 
-Each folder contains paired `*.model` / `*.solution` files:
+| 您希望了解什么 | 阅读入口 |
+| --- | --- |
+| 产品功能、优势、客户价值及合作方式 | [软件产品总览](products/README.md) |
+| 软件集成、模型、接口与工具选择 | [技术文档与案例导航](docs/README.md) |
+| 主网、配网与微电网仿真 | [RSPower 输电网分析](rspower/README.md)、[仿真工具文档](dss/docs/README.md) |
+| 控制策略验证、真实控制器接入 | [HIL 案例](dss/hil/README.md)、[HELICS 案例](dss/helics/README.md) |
+| 数值程序及数学优化模型 | [RustScript 手册](rustscript/docs/RustScript手册.md)、[数学求解案例](math/README.md) |
 
-- `*.model` is the input model text consumed by the solver
-- `*.solution` is the reference (ground-truth) result for validation
+## 产品体系
 
-## Distribution simulation with tensoreval
+- [嵌入式控制运行时](products/control-runtime.md)
+- [电力系统计算引擎](products/power-system-engine.md)
+- [工业通信与数据接入组件](products/industrial-communication.md)
+- [主配微一体化电网仿真与验证平台](products/simulation-validation.md)
+- [核心板参考与半实物验证平台](products/reference-platform.md)
 
-- [dss/](dss/) contains the public RSS distribution-system examples and the complete `tensoreval`
-  documentation for power flow, QSTS, harmonics, short circuit, state estimation, Monte Carlo,
-  restoration, protection, fault location, DSS conversion, and bounded RMS/phasor transient studies.
-- Start with the [tensoreval command-line and transient reference](dss/docs/tensoreval_cli_reference.md)
-  for input modes, output files, the 29-argument DataFrame dynamic facade, and all 15 V12 transient
-  result tables.
+产品介绍描述面向客户的最终产品形态。实际工具、数据格式、执行条件、算法范围、案例结果及支持状态由技术文档与案例说明维护。
 
-```text
+## 技术资源目录
+
+| 目录 | 内容与职责 |
+| --- | --- |
+| [products/](products/README.md) | 产品功能、优势、客户价值、典型应用与交付方式 |
+| [docs/](docs/README.md) | 跨模块技术导航、控制器集成、主配微仿真与参考平台技术配置 |
+| [rspower/](rspower/README.md) | 输电网数据模型、潮流、状态估计、最优潮流算法、测试与性能基准 |
+| [dss/](dss/README.md) | 配微网模型、RSS、仿真工具接口、AOE 策略及单网、HIL、HELICS 案例 |
+| [math/](math/README.md) | LEQ、NEQ、NLP、MILP 数学模型与求解结果案例 |
+| [rustscript/](rustscript/README.md) | 数值脚本语言、张量、稀疏矩阵与求值执行参考 |
+| [data/](data/README.md) | 专项数据与报告资源 |
+| [index/](index/README.md) | 网站展示与静态资源 |
+
+## 从案例开始
+
+以下命令在 `eig-rs` 仓库根目录运行，要求相应工具已安装。每次实验使用新的结果目录，各案例运行要求见其说明。
+
+```bash
 tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
 tensoreval --result-dir /tmp/dynamic-results \
   sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
+tensoreval-helics qsts hierarchical-run \
+  --case sparrowzz/dss/helics/transmission_distribution_microgrid \
+  --output /tmp/tdm-run
 ```
 
-All other top-level folders not listed as stable suites or `dss/` are currently **work in progress (WIP)**.
-
-## Other directories (WIP)
-
-The following top-level directories are under active development and are not part of the stable example suites yet:
-
-- [data/](data/)
-- [index/](index/)
-- [rspower/](rspower/)
-- [rustscript/](rustscript/)
-
-## CLI usage (model selection)
-
-The solver CLI supports selecting **at most one** model input at a time:
-
-- `./solver_embedded --nlp <FILE or String>`
-- `./solver_embedded --milp <FILE or String>`
-- `./solver_embedded --leq <FILE or String>`
-- `./solver_embedded --neq <FILE or String>`
-
-Inputs can be provided either as:
-
-- a file path, or
-- an inline string
-
-### Splitting rules (common)
-
-- If the input contains `;` -> split by `;`
-- Otherwise -> split by lines
-
-## Model formats (summary)
-
-### NLP (`--nlp`)
-
-- Overall:
-  - `<Objective>;`
-  - `<Constraint1>;`
-  - `...`
-  - `<VariableBounds>;` (**must be last**)
-- Constraints use range form: `<expr>:[lower/upper]`
-- Variables use bounds/initial value: `xi:[lower/upper/init]`
-
-### MILP (`--milp`)
-
-- Overall:
-  - `<Objective>;`
-  - `<Constraint1>;`
-  - `...`
-  - `<VariableTypes>;` (**must be last**)
-- Constraints use boolean comparisons: `<=`, `>=`, `==`
-- Variable types (last line): `x1:1, x2:2, ...`
-  - `1` binary, `2` integer, `3` real/continuous
-
-### LEQ (`--leq`)
-
-- Overall:
-  - `<Eq1>;`
-  - `<Eq2>;`
-  - `...`
-  - `<Variables>;` (**must be last**)
-- Each equation is interpreted as `<expr> = 0`
-- Variables (last line): `x1, x2, x3, ...`
-
-### NEQ (`--neq`)
-
-- Same overall format as `--leq`, but nonlinear:
-  - equations are interpreted as `<expr> = 0`
-  - variables are listed on the last line
-
-## Where to start
-
-- LEQ toy examples: [leq/examples/basic/](leq/examples/basic/)
-- NEQ toy examples: [neq/examples/basic/](neq/examples/basic/)
-- NLP toy examples: [nlp/examples/basic/](nlp/examples/basic/)
-- MILP toy examples: [milp/examples/basic/](milp/examples/basic/)
+更多案例按需求和技术领域组织在[技术文档与案例导航](docs/README.md)。

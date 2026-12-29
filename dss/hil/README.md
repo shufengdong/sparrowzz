@@ -1,5 +1,7 @@
 # HIL 案例
 
+[仿真工具文档](../docs/README.md) · [控制器集成技术](../../docs/controller-integration.md) · [参考平台产品](../../products/reference-platform.md) · [仿真验证产品](../../products/simulation-validation.md)
+
 本目录集中保存 `tensoreval-hil` 的运行案例。准备好对应功能的 `tensoreval-hil` 和必要的
 `plcc` 二进制后即可运行；不需要 Rust example、Python 生成器或旧 `psa-hil/examples` 目录。
 建议把两个程序加入 `PATH`。IEC104 和 RSS 命令在各案例目录执行；标准动态场景的命令在本目录执行。输入路径按对应配置合同解析。

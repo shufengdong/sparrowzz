@@ -24,7 +24,7 @@ RSDss 是面向 DataFrame 和配电系统分析的 RustScript 方言。`.rss` �
 | 宿主流程中的 `TensorEval` 节点 | 由 `para` 参数位选择 DataFrame 图、Tensor 图或整段 VM 程序 | 入边别名对应的 DataFrame，以及流程变量和量测上下文 | 一张或多张 DataFrame，交给后续流程边 |
 
 本文把第一个入口和 `TensorEval` 节点设置 `TE_PARA_DF` 后使用的 DataFrame 语言称为
-RSDss。第二个入口的完整数值语法见[《RustScript 手册》](../../rustscript/RustScript手册.md)。
+RSDss。第二个入口的完整数值语法见[《RustScript 手册》](../../rustscript/docs/RustScript手册.md)。
 
 RSDss 命令行模式通过以下命令启用：
 
@@ -655,7 +655,7 @@ tensoreval --df --input profile=profiles.csv --verbose case.rss
 ## 9. 内嵌 RustScript 数值程序
 
 完整的 RustScript 词法、数据类型、张量运算、控制流和函数定义语法见
-[《RustScript 手册》](../../rustscript/RustScript手册.md)。该手册是语言语法参考；RSDss
+[《RustScript 手册》](../../rustscript/docs/RustScript手册.md)。该手册是语言语法参考；RSDss
 内嵌代码块只开放下述计算子集，并不提供手册所处完整运行环境中的全部原生函数。
 
 ### 9.1 声明与返回值

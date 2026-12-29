@@ -1,10 +1,12 @@
 # RustScript 手册
 
+[技术文档导航](../../docs/README.md) · [数学求解案例](../../math/README.md) · [RSPower 算法](../../rspower/README.md) · [电力系统计算引擎产品](../../products/power-system-engine.md)
+
 本文按当前 `eig-expr` 解析器、表达式求值器、脚本 VM 和 `tensoreval` 实现编写。带 feature 条件的能力只有在相应构建中可用。
 
 RustScript 面向数值计算，支持实数、复数、稠密张量、二维稀疏矩阵、控制流和用户函数。它借用了 Rust 与 MATLAB 的部分外观，但不兼容任一门语言。
 
-RSDss 的 `{ ... }` 内嵌块只开放 RustScript 的受限计算子集，范围见 [RSDss 语言参考](../dss/docs/rss_language_reference.md#8-内嵌-rustscript-数值程序)。
+RSDss 的 `{ ... }` 内嵌块只开放 RustScript 的受限计算子集，范围见 [RSDss 语言参考](../../dss/docs/rss_language_reference.md#8-内嵌-rustscript-数值程序)。
 
 ## 1. 运行方式
 
@@ -15,7 +17,7 @@ tensoreval constants.rss calculation.rss
 
 多个文件按命令行顺序拼接后解析。`--verbose` 打印 VM 统计信息。`--complex` 当前只是兼容参数；实数或复数域由输入和运算自动决定，该参数不改变执行路径。
 
-`--df` 或 `--dataframe` 启用 RSDss DataFrame 模式，见 [RSDss 语言参考](../dss/docs/rss_language_reference.md)。
+`--df` 或 `--dataframe` 启用 RSDss DataFrame 模式，见 [RSDss 语言参考](../../dss/docs/rss_language_reference.md)。
 
 ### 1.1 普通模式的两条执行路径
 

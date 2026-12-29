@@ -1,5 +1,7 @@
 # 三个独立的配微协同AOE案例
 
+[策略案例总览](../README.md) · [技术边界与验证契约](docs/technical-contract.md) · [控制器集成](../../../docs/controller-integration.md)
+
 | 案例 | 复现的主要效果 | 历史研究验收工具（可选） |
 |---|---|---|
 | [IEEE123多源恢复](../ieee123_restoration_aoe/README.md) | 微网互联协同恢复更多重要负荷 | `ieee123_restoration_aoe/scripts/verify_native.py` |
@@ -22,7 +24,7 @@
 
 清理前的本地[原生迁移验收总表](results/native-migration-verification.json)索引当前正式结果；[原始总表](results/verification.json)和[自主控制总表](results/aoe-autonomy-verification.json)保留历史索引。[全目录说明](../README.md)列出验证范围。IEEE33没有复现每个微网利润均增加，且MT移动费用单项上升；DECC比较的是同一近似数学问题的调度目标。详细边界见各案例说明。
 
-当前源码整理与新构建的三例完整正式验收见 [入口整理验收](entrypoint-cleanup-verification.md)，包含二进制身份、生成字节证明与原生负例结果。
+2026-12-11 入口整理后的三例正式验收见[入口整理验收](entrypoint-cleanup-verification.md)，包含二进制身份、生成字节证明与原生负例结果。
 
 ## 运行
 

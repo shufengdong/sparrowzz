@@ -6,7 +6,7 @@
 
 ## 快速开始（Overleaf）
 
-下载 [Release](../../releases) 中的 zip → 新建项目 → Upload Project → 编译器改为 **XeLaTeX** → 编译两次。
+将本模板目录打包为 zip → 新建项目 → Upload Project → 编译器改为 **XeLaTeX** → 编译两次。
 
 ## 本地使用
 

@@ -1,20 +1,22 @@
 # PSA HELICS 自包含案例
 
+[仿真工具文档](../docs/README.md) · [主配微仿真技术](../../docs/grid-simulation.md) · [主配微一体化仿真产品](../../products/simulation-validation.md)
+
 本目录是 `tensoreval-helics` 的案例资源根，含完整模型、角色配置、控制曲线与算法包。使用具备相应能力的工具及其发行运行库即可运行，无需 Python、PYPOWER、Cargo、源码或外部 broker 程序。
 
 `examples.json` 是全部原生运行变体的清单，`catalog.json` 继续记录已通过原发布门禁的两个 QSTS 案例；新增运行案例不借用其 published 声明。开发配方在 `distribution_microgrids/`，离线准备与参考审计在 `tools/`。
 
 | 案例目录 | 运行入口 | 特征 |
 |---|---|---|
-| `single_feeder` | `cosim run` | 单馈线、声明式连续输入 |
-| `two_feeders` | `cosim run` | 双馈线、同拍迭代控制 |
-| `ev_grid_control/unmanaged` | `cosim run` | 三车无管理充电 |
-| `ev_grid_control/managed` | `cosim run` | FIFO 容量控制 |
-| `ev_grid_control/voltage_dip` | `cosim run` | 低压停充与恢复 |
-| `ieee34_one_microgrid` | `cosim run` | IEEE34＋一个 ISource 微网 |
-| `ieee34_three_microgrids` | `cosim run` | IEEE34＋三个 ISource 微网 |
-| `td_tsa_dsa` | `qsts td-run` | IEEE118／123，288 PF、96 OPF |
-| `transmission_distribution_microgrid` | `qsts hierarchical-run` | IEEE118／34／ISource，三个数值进程 |
+| [single_feeder](single_feeder/README.md) | `cosim run` | 单馈线、声明式连续输入 |
+| [two_feeders](two_feeders/README.md) | `cosim run` | 双馈线、同拍迭代控制 |
+| [ev_grid_control/unmanaged](ev_grid_control/unmanaged/) | `cosim run` | 三车无管理充电 |
+| [ev_grid_control/managed](ev_grid_control/managed/) | `cosim run` | FIFO 容量控制 |
+| [ev_grid_control/voltage_dip](ev_grid_control/voltage_dip/) | `cosim run` | 低压停充与恢复 |
+| [ieee34_one_microgrid](ieee34_one_microgrid/README.md) | `cosim run` | IEEE34＋一个 ISource 微网 |
+| [ieee34_three_microgrids](ieee34_three_microgrids/README.md) | `cosim run` | IEEE34＋三个 ISource 微网 |
+| [td_tsa_dsa](td_tsa_dsa/README.md) | `qsts td-run` | IEEE118／123，288 PF、96 OPF |
+| [transmission_distribution_microgrid](transmission_distribution_microgrid/README.md) | `qsts hierarchical-run` | IEEE118／34／ISource，三个数值进程 |
 
 ```bash
 tensoreval-helics capabilities --json
