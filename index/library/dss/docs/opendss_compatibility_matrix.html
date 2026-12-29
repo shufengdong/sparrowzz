@@ -1,0 +1,485 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>OpenDSS 兼容矩阵 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#1-%E5%AF%B9%E8%B1%A1%E6%97%8F">1. 对象族</a></li><li class="level-2"><a href="#2-dss-%E5%91%BD%E4%BB%A4%E6%B5%81">2. DSS 命令流</a></li><li class="level-2"><a href="#3-%E5%88%86%E6%9E%90%E6%A8%A1%E5%BC%8F">3. 分析模式</a></li><li class="level-2"><a href="#4-%E6%95%B0%E5%80%BC%E8%AF%AD%E4%B9%89%E5%B7%AE%E5%BC%82">4. 数值语义差异</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/opendss_compatibility_matrix.md">GitHub 原文 ↗</a><span>dss/docs/opendss_compatibility_matrix.md</span></div><h1 id="opendss-兼容矩阵">OpenDSS 兼容矩阵</h1>
+<p>本页描述 PSA/OpenDSS 的对象与分析边界；各工具再按自己的执行入口和能力集准入。选择工具见<a href="README.html">总索引</a>，具体命令分别见 <a href="tensoreval.html">tensoreval</a>、<a href="tensoreval-hil.html">HIL</a>和<a href="tensoreval-helics.html">HELICS</a>。</p>
+<p>本矩阵描述“DSS 文本 → PSA DataFrame → <code>ds_*</code> 分析”的当前公开路径。它不表示完整的
+OpenDSS 语言兼容。状态含义如下：</p>
+<ul>
+<li><strong>直接</strong>：<code>import_dss</code> 的 <code>StaticPowerFlow</code> profile 能生成对应网络表；</li>
+<li><strong>有界</strong>：只支持代码中明确校验和转换的属性/模式，超出范围会 fail-closed；</li>
+<li><strong>显式表</strong>：RSS/调用方必须构造额外 DataFrame；</li>
+<li><strong>未公开</strong>：PSA 内部可能已有结构，但 RSDss 当前没有对应导入或执行入口。</li>
+</ul>
+<h2 id="1-对象族">1. 对象族</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>OpenDSS 对象</th>
+<th>RSS/PSA 表</th>
+<th>状态</th>
+<th>当前边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Circuit</code> / 隐式 <code>Vsource.source</code></td>
+<td><code>voltage_source</code>, <code>para</code></td>
+<td>直接/有界</td>
+<td>基频和受支持的源参数会转换；不可表示的源阻抗或属性报错</td>
+</tr>
+<tr>
+<td><code>Vsource</code></td>
+<td><code>voltage_source</code></td>
+<td>有界</td>
+<td>电压、相角、连接和已建模的源阻抗语义；不能假定与 OpenDSS 所有短路容量模型等价</td>
+</tr>
+<tr>
+<td><code>Isource</code></td>
+<td><code>current_source</code></td>
+<td>有界</td>
+<td>支持幅值、相角、频率、scan type 和 spectrum 的已声明子集</td>
+</tr>
+<tr>
+<td><code>VCCS</code></td>
+<td><code>current_source.model=voltage_controlled</code></td>
+<td>有界</td>
+<td>稳态一相或三相额定换算及各相电压方向；可选 <code>rms_dynamics</code> 选择有界 RMS 动态，一相跟随本相、三相跟随正序，真实六状态与 Monitor 0/1/3；HWPLL/HWPLL3 原始完整轨迹固定 <code>1e-3</code> 通过并发布；三相整端单次 Voltage Relay 断开及 VI 16/32/48/residual 已由原样 DG_Prot_Fdr 完整9600步覆盖，用户授权的近零I0/I2复数验收边界见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication">发布记录</a>；互斥的<code>waveform_dynamics</code>支持已发布<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication">HWDyn</a>的单设备、单相、强外部参考；多设备/三相波形、波形保护、其他未验证保护/失电/孤岛/Independent混用、短路及谐波仍拒绝</td>
+</tr>
+<tr>
+<td><code>Bus</code></td>
+<td><code>bus</code></td>
+<td>直接</td>
+<td>从设备连接生成端子和接地信息</td>
+</tr>
+<tr>
+<td><code>LineCode</code></td>
+<td><code>linecode</code></td>
+<td>直接/有界</td>
+<td>相矩阵、单位和额定值；DSS 几何未显式指定时统一默认 Deri，公开 typed 几何默认仍为 FullCarson，不按端子标签/接线改变；显式模型选择保留；仅由开关引用的无单位纯序分量模型保留已解析线路快照；无法解析的几何/引用 fail-closed</td>
+</tr>
+<tr>
+<td><code>Line</code></td>
+<td><code>line</code></td>
+<td>直接</td>
+<td>显式线路、电缆参数和端子映射</td>
+</tr>
+<tr>
+<td><code>Line switch=yes</code></td>
+<td><code>switch</code></td>
+<td>有界</td>
+<td>导入器识别开关线路并恢复为显式开关身份</td>
+</tr>
+<tr>
+<td><code>Transformer</code></td>
+<td><code>transformer</code>, <code>transformer_winding</code>, <code>transformer_impedance</code></td>
+<td>有界</td>
+<td>DSS 两绕组和受支持的多绕组约束；PSA owned DataFrame 另支持完整三相主绕组加 grounded-Wye 非空相子集，DSS 没有逐绕组相数语义</td>
+</tr>
+<tr>
+<td><code>Load</code></td>
+<td><code>load</code></td>
+<td>有界</td>
+<td>支持已实现的负荷模型、电压边界、曲线和 spectrum 绑定</td>
+</tr>
+<tr>
+<td><code>Generator</code></td>
+<td><code>generator</code></td>
+<td>有界</td>
+<td>已实现 operating model、Model 3 和 GenDispatcher 子集；组合限制会显式报错</td>
+</tr>
+<tr>
+<td><code>PVSystem</code></td>
+<td><code>ibr</code>, <code>control_profile</code>, <code>xy_curve</code></td>
+<td>有界</td>
+<td>DC operating point、曲线和 InvControl/ExpControl 的已声明子集；省略 <code>%CutIn/%CutOut</code> 时按 OpenDSS <code>20%/20%</code> 导入</td>
+</tr>
+<tr>
+<td><code>Storage</code></td>
+<td><code>storage</code></td>
+<td>显式表/有界</td>
+<td>PSA/QSTS 有储能契约；执行型导入支持一相、三相及 GFL/PQ 模式的两相 Wye；GFM 仅接纳执行计划和 V14 动态各自明确支持的三相有界子集，其他两相接法继续 fail-closed；RSDss <code>import_dss</code> 的静态 21 返回值中该表当前固定为空</td>
+</tr>
+<tr>
+<td><code>IndMach012</code></td>
+<td><code>motor</code></td>
+<td>有界</td>
+<td>稳态和动态所需的已支持参数</td>
+</tr>
+<tr>
+<td><code>Capacitor</code></td>
+<td><code>capacitor</code></td>
+<td>有界</td>
+<td>固定/分级状态和已支持控制字段；省略多步 <code>states</code> 时按 OpenDSS 把全部 <code>numsteps</code> 初始为投入，显式长度或内容非法仍 fail-closed</td>
+</tr>
+<tr>
+<td><code>Reactor</code></td>
+<td><code>reactor</code>, <code>xy_curve</code></td>
+<td>有界</td>
+<td>包括按频率曲线采样的已支持形式</td>
+</tr>
+<tr>
+<td><code>Spectrum</code></td>
+<td><code>spectrum</code></td>
+<td>直接/有界</td>
+<td><code>h</code>, <code>mag_pct</code>, <code>angle_deg</code> 及设备引用</td>
+</tr>
+<tr>
+<td><code>XYCurve</code></td>
+<td><code>xy_curve</code></td>
+<td>直接</td>
+<td>每曲线多行点表</td>
+</tr>
+<tr>
+<td><code>RegControl</code>, <code>CapControl</code></td>
+<td>设备表、<code>control_profile</code></td>
+<td>有界</td>
+<td>自动控制仍限已有等价状态/控制律；RegControl TapNum 在构造时按源顺序修改动作绕组并跨 Solve 传递，EventLog 仅保留严格布尔元数据，Reset 只接受 No</td>
+</tr>
+<tr>
+<td><code>InvControl</code>, <code>ExpControl</code></td>
+<td><code>control_profile</code>, <code>ibr</code> 扩展列</td>
+<td>有界</td>
+<td>Volt-Watt 支持四种 Y 轴基准、有限正 <code>DeltaP_factor</code>、单 PV 隐式成员、固定 PF 联动及停机归零；纯 Volt-Var 支持单 PV 隐式成员、原始 VVC 曲线、有限正 <code>DeltaQ_factor</code>、<code>VARMAX</code>/<code>VARAVAL</code>、OpenDSS 默认控制容差和视在功率受限后的 QSTS 控制记忆；远端监测、多 DER、Storage、DRC、AVR、Watt-PF/Watt-Var 等仍按各自受控子集</td>
+</tr>
+<tr>
+<td><code>StorageController</code></td>
+<td>QSTS <code>storage_controller</code></td>
+<td>显式表/有界</td>
+<td>PSA 执行型导入可生成；RSDss 静态导入不返回该表</td>
+</tr>
+<tr>
+<td><code>GenDispatcher</code></td>
+<td><code>generator</code> 扩展列</td>
+<td>有界</td>
+<td>监视线路、成员和功率约束必须能保持身份及顺序</td>
+</tr>
+<tr>
+<td><code>SwtControl</code></td>
+<td>QSTS <code>switch_control</code></td>
+<td>显式表/有界</td>
+<td>支持动作、延时、锁定、复位和稳定源顺序</td>
+</tr>
+<tr>
+<td><code>TCC_Curve</code></td>
+<td>QSTS <code>tcc_curve</code></td>
+<td>显式表/有界</td>
+<td><code>npts/c_array/t_array</code> 必须一致</td>
+</tr>
+<tr>
+<td><code>Fuse</code></td>
+<td>QSTS <code>fuse</code></td>
+<td>显式表/有界</td>
+<td>曲线、额定电流、开断状态和 reset</td>
+</tr>
+<tr>
+<td><code>Recloser</code></td>
+<td>QSTS <code>recloser</code></td>
+<td>显式表/有界</td>
+<td>fast/delayed 曲线和 multi-shot 延续状态</td>
+</tr>
+<tr>
+<td><code>Relay</code></td>
+<td>QSTS <code>relay</code></td>
+<td>显式表/有界</td>
+<td>Current、Voltage、ReversePower、46、47、Generic、DOC、Distance、TD21 按各自 schema 校验</td>
+</tr>
+<tr>
+<td><code>Monitor</code></td>
+<td>QSTS/harmonic/动态 V13 <code>monitor</code></td>
+<td>显式表/有界</td>
+<td>目标类型必须与 mode 匹配；DSS Transformer mode 0/1 保留物理回流导体，三相序分量/均值/残差排除回流，单相序分量开关保留第二导体；动态 V13 对 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 生成长表，VCCS 两个原生 NA 按公开号区分为 NA[5]/NA[6]；Fault terminal 1 mode 0 读取真实故障端口；VCCS 及普通 Line/Transformer 的 VI 0/16/32/48/residual 可物化，中性回流先扣除反浮置对地电流；AutoTrans/Switch 新增组合及缓冲区动作/采样/修改仍拒绝；远端 <code>MonBus</code> 按 InvControl 受控子集</td>
+</tr>
+<tr>
+<td><code>EnergyMeter</code></td>
+<td>QSTS <code>energy_meter</code></td>
+<td>显式表/有界</td>
+<td>区域、累计量和可靠性输出使用 PSA 的计量契约</td>
+</tr>
+<tr>
+<td><code>Fault</code></td>
+<td><code>fault</code></td>
+<td>显式表/有界</td>
+<td>静态短路或带起止时间的 QSTS 故障；ExecutionStudy 支持接地故障及同母线不同非零节点的 <code>Phases=1</code> 相间故障</td>
+</tr>
+</tbody>
+</table></div>
+<p>“显式表”不表示该对象无法由 PSA 的 <code>ExecutionStudy</code> 导入器降低。静态
+<code>import_dss()</code> 只调用 <code>StaticPowerFlow</code> 并返回固定 21 项，因此这条路径要求 RSS 显式
+传入第 21–32 位的研究表；<code>import_dss_execution()</code> 可从受支持的单 <code>Solve</code> 命令流返回
+完整 33 项 QSTS bundle。V4 案例导入使用 <code>project_dss_execution_plan</code> 展开多 Solve 生命周期为
+40 张注入表，并由 <code>ds_execution_plan</code> 执行；该路径通过 <code>para.solver</code> 保留显式求解器，
+保留 epoch、continuation state、mutation、Monitor/保护/计量和诊断，不再读取 DSS 路径。</p>
+<p>通用 <code>ds_pf</code> / <code>ds_qsts</code> 的 <code>para.algorithm=normal|current_injection|radial|newton</code> 去除首尾空白、
+忽略 ASCII 大小写；固定静态和固定 QSTS 入口忽略该字段。execution/mixed sequence 的
+<code>solver=normal</code> 固定 Normal，<code>solver=radial</code> 固定辐射状，冲突算法被拒绝；旧 <code>solver=newton</code>
+仍为矩阵路由，可搭配 Normal/Newton。无 <code>solver</code> 且 <code>algorithm=radial</code> 时走辐射状，其余按
+调用方算法、DSS 源算法、Normal 默认值依次选择。完整语义见
+<a href="dsa_function_reference.html#dss-execution-plan">函数参考</a>；下表描述直接引擎能力，受管生成限制见
+<a href="dsa_function_reference.html#%E7%9B%B4%E6%8E%A5%E8%B0%83%E7%94%A8%E4%B8%8E%E5%8F%97%E7%AE%A1%E7%9B%AE%E5%BD%95%E8%BE%B9%E7%95%8C">直接调用与受管目录边界</a>。</p>
+<h2 id="2-dss-命令流">2. DSS 命令流</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>DSS 语义</th>
+<th>静态 <code>import_dss</code></th>
+<th>PSA 执行型导入</th>
+<th>RSS 等价方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>New</code></td>
+<td>支持已知对象/属性</td>
+<td>支持</td>
+<td>保留在 <code>.dss</code></td>
+</tr>
+<tr>
+<td><code>Edit</code></td>
+<td>支持最终静态状态</td>
+<td>支持 Solve 前有序变更</td>
+<td>保留在 <code>.dss</code></td>
+</tr>
+<tr>
+<td><code>More</code>, <code>~</code>, <code>m</code></td>
+<td>支持当前活动对象</td>
+<td>支持且记录顺序</td>
+<td>保留在 <code>.dss</code></td>
+</tr>
+<tr>
+<td>属性引用赋值</td>
+<td>支持可解析形式</td>
+<td>支持且记录顺序</td>
+<td>保留在 <code>.dss</code></td>
+</tr>
+<tr>
+<td><code>Redirect</code>, <code>Compile</code></td>
+<td>本地入口支持相对 include 树</td>
+<td>支持保留的 include</td>
+<td>使用本地 <code>import_dss</code></td>
+</tr>
+<tr>
+<td><code>Set DefaultBaseFrequency</code></td>
+<td>支持</td>
+<td>支持</td>
+<td>导入为 <code>para.base_frequency_hz</code></td>
+</tr>
+<tr>
+<td>其他运行时 <code>Set</code></td>
+<td>fail-closed</td>
+<td>在执行契约内有界支持；<code>CaseName</code> 作为输出命名省略，<code>Maxi</code>/<code>MaxControli</code> 归一化为求解迭代参数</td>
+<td>在 <code>solution</code>/<code>para</code> 中显式设置</td>
+</tr>
+<tr>
+<td><code>Solve</code></td>
+<td>fail-closed</td>
+<td>单 Solve profile 和多 Solve execution plan 均有 PSA API</td>
+<td>单 Solve 可用 <code>import_dss_execution</code>；多 Solve 可投影到 <code>ds_execution_plan</code>，路径入口只负责首次导入</td>
+</tr>
+<tr>
+<td><code>Open</code>, <code>Close</code></td>
+<td>静态最终状态必须可表示</td>
+<td>已支持目标的整设备动作及 epoch mutation 有界支持；初始动作后可声明无关对象和设置</td>
+<td>修改显式开关表或使用 QSTS 控制表</td>
+</tr>
+<tr>
+<td><code>Enable</code>, <code>Disable</code></td>
+<td>已支持对象的最终静态状态必须可表示</td>
+<td>单 execution profile 拒绝；execution plan 按源位置有界处理，并保留后写 enabled 覆盖</td>
+<td>用执行计划保留生命周期，或显式构造设备表</td>
+</tr>
+<tr>
+<td><code>CalcVoltageBases</code></td>
+<td>fail-closed</td>
+<td>在已声明执行契约中有界支持</td>
+<td>降低为网络基准计算，不产生独立结果表</td>
+</tr>
+<tr>
+<td><code>Show</code>, <code>Export</code>, <code>Plot</code>, bus-marker 命令</td>
+<td>fail-closed</td>
+<td>仅经审计的非电气副作用命令可作为 Warning 忽略</td>
+<td>求解结果由 <code>tensoreval --result-dir</code> 导出</td>
+</tr>
+<tr>
+<td>未知命令/属性/对象</td>
+<td>fail-closed</td>
+<td>fail-closed</td>
+<td>查看稳定 diagnostic code 后改写或补充 adapter</td>
+</tr>
+</tbody>
+</table></div>
+<p>静态导入器会把留存在上游 typed model 中的运行命令视为错误，不会静默跳过。<code>Clear</code> 可作为
+仓库已验证模型的入口重置语句使用；它不产生一张网络表，也不能用来表达 RSS 运行期间的
+状态重置。</p>
+<p>初始端子动作必须引用先前已声明的对象。动作后同目标的布局、Like等非 enabled 定义重写
+返回 <code>PSA.DSS.EXECUTION.STATE_REPLAY_ORDER_UNREPRESENTABLE</code>；不允许把历史动作重新套在最终布局上。
+无单位纯序分量 LineCode 的快照保留不包含复制、Kron或几何历史；矩阵式和显式 LineCode 单位仍
+走既有适配器，不能据此推断所有开关组合已支持。</p>
+<p><code>tensoreval --dss-to-rss</code> 对不含执行敏感对象的普通单个 Snapshot 采用静态投影，
+需要执行语义的单个 Snapshot 及多个普通 <code>Solve</code> 则交给有序 execution plan；
+纯模型必须显式加 <code>--study snapshot</code>，先尝试静态投影；需要执行语义时，由严格调用方 Snapshot 计划复用 40 表执行；
+<code>VoltageBases</code>、<code>CalcV</code> 和已审计布局命令按相应合同处理。
+<code>tensoreval CASE.dss</code> 分类并计算；普通 linked <code>--dss-to-rss</code> 只做解析、分类和转换所需的
+严格导入，不执行求解。<code>--check</code> 求解但不写产物，bundle 在暂存目录自执行后发布。
+<code>--study</code> 不强制覆盖已有研究命令；无 Solve 模型的 <code>--study execution</code> 也不补求解，
+具体优先级见<a href="dss_to_rss.html#study-selection">研究类型选择</a>。
+各生命周期的实际准入范围见<a href="dss_to_rss.html">DSS到RSS转换</a>。</p>
+<p>当前发布数量与来源分类见<a href="../rssbundle/docs/README.html">发布清单</a>和
+<a href="../../../../dss/rssbundle/conversion_report.csv"><code>conversion_report.csv</code></a>。CSV 的状态列随发布更新，
+诊断列可能保留首次扫描的历史失败原因；当前阻塞以发布清单及后续复核证据为准。CIM IEEE13、北美低压网等
+已发布入口均有各自的独立原生数值及搬移门禁。IEEE9500 的零导体额定值准入已补齐，
+当前仍有既有 Generator kVA 属性的映射缺口；原始脚本在锁定原生版本的 Normal/Newton 严格配置下
+均运行 1000 次仍未收敛。后者是参考后端阻塞，不能等同于新增设备模型需求。
+DOCTechNote 的 1_1、1_2、2_1、2_2 已按各自有界 Snapshot 合同发布；ExamplesMaster 也已
+按原始单 Solve 与末尾 Relay 日志元数据发布，不能沿用早期编排诊断。
+2_1 保留被动矩阵 Snapshot、本地 DOC Relay 保护后开断计量区域及
+关闭能量采样的 <code>native_snapshot</code> 合同；2_2 另覆盖单个永久相间故障的保护后重算。
+这些验收不扩展为任意网状计量或动态保护，证据分别见
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/evidence/protection.md#doc-2-1">DOC 2_1</a>和<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/evidence/protection.md#doc-2-2">DOC 2_2</a>。</p>
+<p>无 Solve 的完整模型、公共定义和真正未支持的研究入口使用不同统计类别；
+上一批 12 个发布中只有 Celso 1 个来自原未支持入口清单，另外 11 个来自模型入口。
+各类数量、迁移及其他阻塞原因以<a href="../rssbundle/docs/README.html#%E7%BB%93%E6%9E%9C">发布清单</a>为准。</p>
+<p>同日新增唯一三相 PV 的 WATTVAR／VARMAX Snapshot：允许唯一成员省略 DERList，
+原始点及十二个变体通过静态／执行计划双入口数值门禁，见
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/evidence/pv-controls.md#wattvar-singleton">单 PV Watt-Var 证据</a>。
+单成员 VARAVAL 和新 QSTS 继续拒绝。DOC 原始源的后续发布边界见上面的逐入口证据，不能套用早期诊断副本的结论。</p>
+<p>Civanlar显式调用方Snapshot已发布：普通线路SwtControl的Snapshot队列及 <code>c/o</code> 缩写有原生参考；
+真实Normal取状态API，不采用文本缓存。51节点、114线路相端口、源／损耗及16控制终态均验收，
+显式模式切换另作反例；不扩大普通线路初始Open/Close和QSTS范围。
+见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/evidence/feeders.md#civanlar-snapshot">Civanlar证据</a>。</p>
+<h2 id="3-分析模式">3. 分析模式</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>OpenDSS 工作</th>
+<th>RSS 函数</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Snapshot 辐射状潮流</td>
+<td><code>ds_radial_pf</code></td>
+<td>直接/有界</td>
+<td>适合满足单电源、连通、无环等辐射状校验的网络，支持完整 20 表</td>
+</tr>
+<tr>
+<td>Snapshot Normal/通用潮流</td>
+<td><code>ds_pf</code></td>
+<td>直接</td>
+<td>完整 21 参数；默认 Normal（<code>current_injection</code>），需要 Native 稀疏后端（MUMPS 或 MKL）</td>
+</tr>
+<tr>
+<td>Snapshot Newton 潮流</td>
+<td><code>ds_newton_raphson_pf</code></td>
+<td>直接</td>
+<td>需要 MUMPS 或 MKL feature</td>
+</tr>
+<tr>
+<td>Daily/Yearly/Duty/PeakDay/LD1/LD2</td>
+<td><code>ds_qsts</code>, <code>ds_radial_qsts</code>, <code>ds_newton_raphson_qsts</code></td>
+<td>显式表</td>
+<td>固定 33 个研究参数，可选第 34 个 AOE <code>strategy</code> 表；时间、曲线、控制和计量独立成表</td>
+</tr>
+<tr>
+<td>Harmonic / HarmonicT</td>
+<td><code>ds_harmonic_study</code>, <code>ds_dss_harmonic_plan</code>, <code>ds_harmonic_execution_plan</code></td>
+<td>直接/有界</td>
+<td>支持显式频谱、整数谐波和 Spectrum 驱动的非整数频率集合；DataFrame 执行计划保留基波初始化、逐 Solve 网络快照、跨 Solve mutation、Monitor 和 MonitorSave</td>
+</tr>
+<tr>
+<td>FaultStudy / 单故障求解</td>
+<td><code>ds_fault_study</code></td>
+<td>显式表</td>
+<td>故障位置、类型和阻抗放在 <code>fault</code></td>
+</tr>
+<tr>
+<td>状态估计</td>
+<td><code>ds_wls_se</code>, <code>ds_mnmr_se</code>, <code>ds_mce_se</code></td>
+<td>显式表</td>
+<td>需要 measurement；需要稀疏后端</td>
+</tr>
+<tr>
+<td>Monte Carlo</td>
+<td><code>ds_monte_carlo</code></td>
+<td>显式表</td>
+<td>随机或 replay；当前拒绝非空独立 storage</td>
+</tr>
+<tr>
+<td>恢复重构</td>
+<td><code>ds_restore</code></td>
+<td>显式表</td>
+<td>需要 switch 与 fault；完整形式对未消费对象 fail-closed</td>
+</tr>
+<tr>
+<td>保护配合审计</td>
+<td><code>ds_protection_coordination</code></td>
+<td>显式表</td>
+<td>消费故障电流和动作证据，不执行网络故障求解</td>
+</tr>
+<tr>
+<td>故障定位</td>
+<td><code>ds_fault_location</code></td>
+<td>显式表</td>
+<td>measurement 与候选表；当前拒绝非空 storage</td>
+</tr>
+<tr>
+<td>电机网络动态</td>
+<td><code>ds_motor_dynamics</code></td>
+<td>显式表</td>
+<td>timeline/event/保护/spec；当前拒绝非空 storage</td>
+</tr>
+<tr>
+<td>完整网络动态 V12/V13/V14</td>
+<td><code>ds_network_dynamics</code></td>
+<td>显式表/有界</td>
+<td>29/30/35 参数；V13 追加 Monitor，V14 追加匹配的 Snapshot/GFM 交接；结果分别允许 15/16/18 项</td>
+</tr>
+<tr>
+<td>Dynamic/Dynamics 命令流</td>
+<td><code>ds_dss_dynamic_plan</code> → <code>ds_network_dynamics</code></td>
+<td>直接/有界</td>
+<td>固定正步长和连续时钟；V13 保留受支持的 DER Monitor；V14 仅接纳两 Snapshot、一次开关拓扑动作和一次三相 GFM owner 激活后的 Dynamic，当前交接消费端只接受 Storage owner；VCCS 有界 RMS 动态已接入 HWPLL/HWPLL3 和 DG_Prot_Fdr 原始完整研究，DG含真实Voltage保护及12个Monitor，完整门禁与授权近零序电流策略见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication">发布记录</a>；Generator有界Time域DynamicEq/DynOut与7Monitor已接入<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#generator-dynamic-expression-publication">原样Kundur</a>；单设备/单相/强参考的波形模型已接入<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication">HWDyn</a>；PVSystem/Storage自定义方程、其他未映射生命周期、用户DLL与EMT仍拒绝</td>
+</tr>
+<tr>
+<td>多个 <code>Solve</code> 连续命令流</td>
+<td>路径导入 <code>ds_*_dss_plan</code> → DataFrame <code>ds_*_execution_plan</code></td>
+<td>有界</td>
+<td>保留 typed continuation state；结果按 epoch 合并并携带全局 trace；受管执行不读取路径</td>
+</tr>
+<tr>
+<td>Snapshot/Direct/FaultStudy/Harmonic 混合研究</td>
+<td><code>ds_dss_study_sequence</code> → <code>ds_study_sequence</code></td>
+<td>有界</td>
+<td>48 张路径无关投影表；仅 Snapshot→Direct/FaultStudy/Harmonic、FaultStudy→Harmonic 续接，阶段结果按索引选择；Daily/Yearly/Dynamic 等不能任意拼入</td>
+</tr>
+</tbody>
+</table></div>
+<p>AOE 自定义策略是 PSA/RSDss 扩展，不是 OpenDSS 标准对象，也没有对应的 DSS 导入属性。
+它只能通过 QSTS 第 34 个 <code>strategy</code> DataFrame 启用；DSS 导入、<code>ds_*_dss_plan</code> 和
+execution-plan 投影不会自动读取策略目录。</p>
+<p>QSTS 可直接选择 PSA 当前的 typed continuation state：<code>storage_state</code>,
+<code>storage_controller_state</code>, <code>switch_control_state</code>, <code>fuse_state</code>, <code>recloser_state</code>,
+<code>relay_state</code>, <code>fault_state</code>。这些结果用于观察一个 <code>ds_*_qsts</code> 调用内部的跨时点状态；
+多 <code>Solve</code> 案例必须使用独立的 execution-plan 投影表；不能只把一次 QSTS 调用的状态结果
+反向当作完整 DSS 命令生命周期。</p>
+<h2 id="4-数值语义差异">4. 数值语义差异</h2>
+<p>兼容对象并不自动保证逐位相同。对照前至少统一：</p>
+<ol>
+<li>线路模型：凡与 OpenDSS/native reference 做一致性断言，显式设 <code>line_model=exact</code>；
+默认 Modified 忽略线路两端并联导纳，会使无功、电压和损耗产生系统性差异；</li>
+<li>电源模型：短路容量产生的内部阻抗与理想源假设；</li>
+<li>负荷模型及 <code>Vminpu/Vmaxpu</code> 外行为；</li>
+<li>变压器 tap、相移、绕组方向和额定基准；</li>
+<li>开关阻抗、控制器模式和初始状态；</li>
+<li>单位和角度：详细功率为 W/var，PF 相角通常为 rad，谐波 <code>voltage_angle</code> 为 degree；</li>
+<li>方向：按稳定键连接结果，再按端口定义处理电流/功率符号。</li>
+</ol>
+<p>V14 的 <code>psa_gfm_approx_v1</code> 是有界近似模型；GFM 准入、孤岛分类、限流或运行成功均不能
+替代适用窗口内独立的 OpenDSS 数值门禁。</p>
+<p>兼容性判断应以导入诊断和数值对照为准。对象名相同、脚本成功执行，只能证明 schema 和
+拓扑被接受，不能证明 OpenDSS 的全部内部算法已被复现。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

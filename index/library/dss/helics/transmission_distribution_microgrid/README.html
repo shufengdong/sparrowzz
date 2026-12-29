@@ -1,0 +1,17 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>IEEE118／IEEE34／ISource 主配微协同 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/helics/transmission_distribution_microgrid/README.md">GitHub 原文 ↗</a><span>dss/helics/transmission_distribution_microgrid/README.md</span></div><h1 id="ieee118ieee34isource-主配微协同">IEEE118／IEEE34／ISource 主配微协同</h1>
+<p>本目录包含三个数值角色的完整模型、控制曲线和算法包，只需 <code>tensoreval-helics</code> 及其发行运行库。</p>
+<pre><code class="language-bash">tensoreval-helics qsts hierarchical-run \
+  --case /data/transmission_distribution_microgrid \
+  --output /data/runs/tdm --deadline-s 600
+</code></pre>
+<p>需要 <code>native-helics,mumps</code>。目录可移动或改名、可只读挂载，输出位于案例外且须尚不存在。工具自动创建 broker，分别启动主网、配网和微网三个 HELICS 进程，运行期不访问 Python、Cargo 或源码。</p>
+<p>原案例有 61 个 60 秒样本，最后样本 3600 秒，授时终点 3660 秒。主配使用跨步显式边界，配微在同一步内迭代并独立核验最终边界；微网电流注入在第 15、45 拍改变。<code>case.json</code> 显式声明模型、母线/PCC、基准电压、变比/相角、初始边界、曲线和容差，运行器不内置这些案例常量。</p>
+<p>输出三角色逐步 JSON、五张 Parquet、<code>curves.csv</code>、 <code>run-summary.json</code>。摘要保留真实角色 PID、实际求解次数和终点。<code>expected/</code> 保存迁移前历史对照；新运行的五表行数分别为 7198、9150、2318、366、61，残差与曲线变化仍按原门槛验证。</p>
+<p>开发侧导出使用 eig-rs 的 <code>tests/tdm.rs</code> 中显式忽略的 <code>export_hierarchical_case</code>，要求同时提供 <code>TDM_TRANSMISSION</code>（原 PYPOWER case118 的中性矩阵）与 <code>TDM_EXPORT</code>（尚不存在的输出目录）。原准备和可选绘图工具保存在 <code>../tools/transmission_distribution_microgrid/</code>；普通运行不需要它们。</p>
+<p>主配合成接入增加 138/69 kV 变压器，并通过理想变比与相角变换恢复 IEEE34 初始的 1.05 pu、A 相 30°供电参考；它用于三层贯通验证，不声明复现原 IEEE118／123 的数值。DSA 使用 exact 线路模型并冻结普通控制。微网功率包含于配网进口；主网保留母线 118 原背景负荷，再加配网进口，并将 W/var 显式换算为 MW/MVAr，接口损耗不重复计量。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

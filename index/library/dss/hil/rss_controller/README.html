@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>完整 RSS 的本地及外部同步控制 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#ieee13-%E5%85%89%E4%BC%8F%E8%B0%83%E5%8E%8B">IEEE13 光伏调压</a></li><li class="level-2"><a href="#ieee123-%E5%8F%8C-aoe-%E5%BE%AE%E7%BD%91">IEEE123 双 AOE 微网</a></li><li class="level-2"><a href="#%E8%B5%84%E6%BA%90%E4%B8%8E%E9%85%8D%E7%BD%AE">资源与配置</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/rss_controller/README.md">GitHub 原文 ↗</a><span>dss/hil/rss_controller/README.md</span></div><h1 id="完整-rss-的本地及外部同步控制">完整 RSS 的本地及外部同步控制</h1>
+<p>本目录包含两个完整研究入口与所需的冻结资源，可整体复制到任意目录运行。
+物理求解、AOE、内嵌程序与后处理由 <code>tensoreval-hil</code> 执行；外部模式额外使用 <code>plcc</code>。
+不依赖原策略目录、Rust example 或 Python 生成器。以下命令在本目录执行。</p>
+<h2 id="ieee13-光伏调压">IEEE13 光伏调压</h2>
+<p>本地运行只需要一个程序：</p>
+<pre><code class="language-bash">tensoreval-hil --df ieee13.rss --result-dir /tmp/ieee13-rss-local
+</code></pre>
+<p>外部同步控制使用两个终端：</p>
+<pre><code class="language-bash"># 终端一。
+tensoreval-hil --df --hil-config ieee13.toml ieee13.rss --result-dir /tmp/ieee13-rss-remote
+
+# 终端二。
+plcc --sync-peer 127.0.0.1:24040 --bee-id plcc-pv-675
+</code></pre>
+<p>原 AOE 81003、120 个 10 秒步、exact 线路模型和 20 秒设备延时保持不变。
+入口只将原脚本资源前缀改为本目录 <code>assets/ieee13</code>，网络、模型和曲线原始字节保持不变。
+输出原生十张具名结果表，不能把命令请求值当作设备实际响应。</p>
+<h2 id="ieee123-双-aoe-微网">IEEE123 双 AOE 微网</h2>
+<pre><code class="language-bash"># 终端一。
+tensoreval-hil --df --hil-config ieee123.toml ieee123.rss --result-dir /tmp/ieee123-rss-remote
+
+# 终端二。
+plcc --sync-peer 127.0.0.1:25040 --bee-id plcc-ieee123
+</code></pre>
+<p>HIL 需要原生稀疏后端（KLU 或 MUMPS），PLCC 需要 HiGHS。同步模式不启动数据库或 MQTT。
+若 HIL 自身也含 HiGHS，可省略 <code>--hil-config ieee123.toml</code> 在单进程内执行原 AOE。</p>
+<p><code>ieee123.rss</code> 绑定本目录原分钟输入及完整声明式配置，再包含原 <code>native/main.rss</code>。
+原模型 70001/70002、初始化守卫、1440 步候选反馈、重试和唯一能量提交均保留，返回原生六表；
+<code>passes</code>、<code>solvers</code> 与 <code>initialization</code> 包含本次真实扫描和优化记录。</p>
+<h2 id="资源与配置">资源与配置</h2>
+<p><code>assets/</code> 是原研究资源的冻结分发副本，来源及字节摘要保存在 <code>assets/sources.json</code>，运行无需读取该记录。
+不在此维护另一套手写物理参数；更新案例时应按原研究资源同步并重新验证。
+<code>ieee13.toml</code> 和 <code>ieee123.toml</code> 只分配控制器、研究、连接及超时，不重复声明网络或时间轴。
+结果目录按普通 tensoreval 导出规则写入，同名结果文件会被覆盖。</p>
+<p>完整目录索引及二进制能力见 <a href="../README.html">HIL 案例总览</a>。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

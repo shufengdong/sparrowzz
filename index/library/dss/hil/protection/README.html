@@ -1,0 +1,104 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>标准配电网保护策略案例库 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%A0%87%E5%87%86%E6%9D%A5%E6%BA%90%E4%B8%8E%E5%AE%9A%E5%80%BC">标准来源与定值</a></li><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C">运行</a></li><li class="level-2"><a href="#%E9%80%9A%E7%94%A8%E5%8D%8F%E8%AE%AE">通用协议</a></li><li class="level-2"><a href="#%E7%A6%BB%E7%BA%BF%E7%A7%BB%E4%BA%A4">离线移交</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/protection/README.md">GitHub 原文 ↗</a><span>dss/hil/protection/README.md</span></div><h1 id="标准配电网保护策略案例库">标准配电网保护策略案例库</h1>
+<p>本案例库供无硬件条件下验证保护策略，不考核墙钟性能。IEEE13、IEEE34、IEEE37、IEEE123各有六类TOML配置，共24项，全部调用真实PSA求解器与既有虚拟终端。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例后缀</th>
+<th>预期目标动作</th>
+<th>最终目标状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>healthy</td>
+<td>无动作</td>
+<td>闭合</td>
+</tr>
+<tr>
+<td>fa_isolate</td>
+<td>FA确认后Open</td>
+<td>断开</td>
+</tr>
+<tr>
+<td>fa_short_fault</td>
+<td>确认时间内故障清除，无动作</td>
+<td>闭合</td>
+</tr>
+<tr>
+<td>reclose_temporary</td>
+<td>Open→Close</td>
+<td>闭合</td>
+</tr>
+<tr>
+<td>reclose_permanent</td>
+<td>Open→Close→Open，重合次数耗尽</td>
+<td>断开</td>
+</tr>
+<tr>
+<td>coordination</td>
+<td>下游Open，上游不动作</td>
+<td>断开</td>
+</tr>
+</tbody>
+</table></div>
+<p>每项均要求父级开关保持闭合。测试另外逐拍检查电压/电流有限、全部目标端子状态及真实终端来源DOWN，禁止用脚本开关事件伪造保护效果。通信、记录回放和服务取消等继续由既有功能回归覆盖。</p>
+<h2 id="标准来源与定值">标准来源与定值</h2>
+<p>IEEE13采用仓库锁定静态终态，IEEE34采用官方Mod1声明，IEEE37采用锁定静态终态，IEEE123采用仓库锁定官方Master及各重定向文件；完整来源及依赖摘要由<a href="../../../../../dss/hil/models/standard_case_sources.json">来源清单</a>记录。13/34/123投影只展平标准依赖，并分别在650/800/83追加1kW相间GFL PV覆盖层；37沿用已有动态投影。标准线路、负荷、变压器和原始60Hz声明不变。HIL驱动显式使用精确线路模型，解算1ms。</p>
+<p>IEEE34保留六个原始RegControl声明及其初始分接头位置；动态运行使用普通控制Off，不在仿真期间自动调档。保护案例因此以声明的工作点为准。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>故障母线</th>
+<th>目标 / 父级线路</th>
+<th style="text-align:right">起动值（A，一次值）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEEE13</td>
+<td>671</td>
+<td>670671 / 632670</td>
+<td style="text-align:right">1000</td>
+</tr>
+<tr>
+<td>IEEE34</td>
+<td>848</td>
+<td>L23 / L22</td>
+<td style="text-align:right">50</td>
+</tr>
+<tr>
+<td>IEEE37</td>
+<td>730</td>
+<td>L6 / L4</td>
+<td style="text-align:right">400</td>
+</tr>
+<tr>
+<td>IEEE123</td>
+<td>60</td>
+<td>L58 / L55</td>
+<td style="text-align:right">800</td>
+</tr>
+</tbody>
+</table></div>
+<p>故障为0.1Ω三相接地，20ms投入；短故障25ms清除，暂时故障60ms清除，其余故障持续至结束。FA确认20ms；过流段为1.5倍起动值、下游10ms/上游80ms；重合等待40ms。上述值为案例覆盖用定值，不作为现场保护整定建议。</p>
+<p>FA按父级→目标顺序声明owns，直接复用LocalFa；确认时间为0虽是合法设置，但窗口起动先后可能使上游先出口，因此本例用20ms连续确认检验目标隔离。现有工厂测量窗采用50Hz标称频率，半周波为10ms；原标准网络60Hz声明保持不变。本库验证软件判据、命令及开关因果，不授予实物装置测量精度或动作时限资格。</p>
+<h2 id="运行">运行</h2>
+<p>在本目录执行，已准备好的 <code>tensoreval-hil</code> 加入 <code>PATH</code> 后即可运行单项，无须 Python 或 Cargo：</p>
+<pre><code class="language-bash">tensoreval-hil --scenario ieee37_fa_isolate.toml --report strategy-trace --out /tmp/ieee37-fa
+</code></pre>
+<p>运行完成后退出 0；保护断言失败时退出 2。结果根目录包含 <code>strategy_report.json/.md</code>，
+<code>standard/</code> 内保存逐拍电压、电流、事件、开关和设备表。保留相邻的 <code>../models</code> 后可复制到仓库外运行。
+全部 24 项的批量核验与生成器检查见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/tests/README.md#%E6%A0%87%E5%87%86%E6%A1%88%E4%BE%8B%E8%B5%84%E6%BA%90%E7%BB%B4%E6%8A%A4">模块测试说明</a>。</p>
+<p>批量运行显式使用<code>strategy-trace</code>，同一次求解启用策略断言并保留原始表；普通<code>strategy</code>仍只累计指标，不保留逐拍帧。运行器逐项核验原始CSV中的故障投入/清除时刻、applied、全部终端动作、动作后两端口状态及最终位置。永久故障必须确实完成第二次Open。summary.json记录源码状态、二进制/配置摘要、退出码及validation_errors；断言或原始证据任一失败，汇总passed=false且进程返回2。既有目录不会被覆盖。</p>
+<h2 id="通用协议">通用协议</h2>
+<p>FA 服务字段、定值继承与非法输入约束见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/hil_service_api.md">服务契约</a>。
+失败断言的结构化原因码及同源指标证据见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/failure-diagnostics.md">失败诊断说明</a>。</p>
+<h2 id="离线移交">离线移交</h2>
+<p>新版运行器实际使用输出inputs/中的29份冻结输入，并在 v4 摘要保存身份及完整性错误；冻结后核对固定标准身份，整批执行同一求解器副本，避免构建路径版本切换混跑。可把该输出交给<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/trial-package.md">试验包工具</a>，导出含输入、全部报告/日志、原始CSV和独立校验器的ZIP；迁移前的摘要需用新版运行器重跑后再导出。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

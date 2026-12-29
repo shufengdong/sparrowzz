@@ -1,0 +1,761 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>RustScript 手册 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#1-%E8%BF%90%E8%A1%8C%E6%96%B9%E5%BC%8F">1. 运行方式</a></li><li class="level-3"><a href="#11-%E6%99%AE%E9%80%9A%E6%A8%A1%E5%BC%8F%E7%9A%84%E4%B8%A4%E6%9D%A1%E6%89%A7%E8%A1%8C%E8%B7%AF%E5%BE%84">1.1 普通模式的两条执行路径</a></li><li class="level-2"><a href="#2-%E8%AF%8D%E6%B3%95%E5%92%8C%E8%AF%AD%E5%8F%A5">2. 词法和语句</a></li><li class="level-3"><a href="#21-%E6%A0%87%E8%AF%86%E7%AC%A6">2.1 标识符</a></li><li class="level-3"><a href="#22-%E6%95%B0%E5%80%BC%E5%A4%8D%E6%95%B0%E5%92%8C%E5%B8%B8%E9%87%8F">2.2 数值、复数和常量</a></li><li class="level-3"><a href="#23-%E5%AD%97%E7%AC%A6%E4%B8%B2">2.3 字符串</a></li><li class="level-3"><a href="#24-%E6%B3%A8%E9%87%8A%E5%92%8C%E5%88%86%E5%8F%B7">2.4 注释和分号</a></li><li class="level-2"><a href="#3-%E5%80%BC%E7%B1%BB%E5%9E%8B">3. 值类型</a></li><li class="level-3"><a href="#31-%E5%BC%A0%E9%87%8F">3.1 张量</a></li><li class="level-3"><a href="#32-%E7%A8%80%E7%96%8F%E7%9F%A9%E9%98%B5">3.2 稀疏矩阵</a></li><li class="level-2"><a href="#4-%E5%8F%98%E9%87%8F%E5%92%8C%E5%87%BD%E6%95%B0">4. 变量和函数</a></li><li class="level-2"><a href="#5-%E6%8E%A7%E5%88%B6%E6%B5%81">5. 控制流</a></li><li class="level-3"><a href="#51-%E6%9D%A1%E4%BB%B6">5.1 条件</a></li><li class="level-3"><a href="#52-%E5%BE%AA%E7%8E%AF">5.2 循环</a></li><li class="level-2"><a href="#6-%E8%BF%90%E7%AE%97%E7%AC%A6">6. 运算符</a></li><li class="level-2"><a href="#7-%E5%86%85%E7%BD%AE%E6%95%B0%E5%80%BC%E5%87%BD%E6%95%B0">7. 内置数值函数</a></li><li class="level-3"><a href="#71-%E6%95%B0%E5%AD%A6%E4%B8%8E%E5%A4%8D%E6%95%B0">7.1 数学与复数</a></li><li class="level-3"><a href="#72-%E5%88%9B%E5%BB%BA%E6%8B%BC%E6%8E%A5%E4%B8%8E%E5%BD%A2%E7%8A%B6">7.2 创建、拼接与形状</a></li><li class="level-3"><a href="#73-%E7%B4%A2%E5%BC%95%E5%92%8C%E6%9B%B4%E6%96%B0">7.3 索引和更新</a></li><li class="level-3"><a href="#74-%E5%BD%92%E7%BA%A6%E6%9F%A5%E6%89%BE%E4%B8%8E%E7%A8%80%E7%96%8F%E8%BD%AC%E6%8D%A2">7.4 归约、查找与稀疏转换</a></li><li class="level-3"><a href="#75-%E6%9D%A1%E4%BB%B6%E7%BA%BF%E6%80%A7%E4%BB%A3%E6%95%B0%E5%87%BD%E6%95%B0">7.5 条件线性代数函数</a></li><li class="level-3"><a href="#76-%E5%BC%A0%E9%87%8F%E6%93%8D%E4%BD%9C%E7%BB%84%E5%90%88%E7%A4%BA%E4%BE%8B">7.6 张量操作组合示例</a></li><li class="level-2"><a href="#8-tensoreval-%E5%8E%9F%E7%94%9F%E5%87%BD%E6%95%B0">8. tensoreval 原生函数</a></li><li class="level-3"><a href="#81-%E8%BE%93%E5%87%BA%E6%97%A5%E5%BF%97%E5%92%8C%E8%AE%A1%E6%97%B6">8.1 输出、日志和计时</a></li><li class="level-3"><a href="#82-%E6%96%87%E4%BB%B6%E5%92%8C%E7%BD%91%E7%BB%9C-io">8.2 文件和网络 I/O</a></li><li class="level-3"><a href="#83-%E6%96%AD%E8%A8%80">8.3 断言</a></li><li class="level-3"><a href="#84-%E6%B1%82%E8%A7%A3%E5%99%A8%E5%8E%9F%E7%94%9F%E5%87%BD%E6%95%B0">8.4 求解器原生函数</a></li><li class="level-2"><a href="#9-include-%E9%A2%84%E5%A4%84%E7%90%86">9. include 预处理</a></li><li class="level-2"><a href="#10-%E5%BD%93%E5%89%8D%E6%9C%AA%E5%AE%9E%E7%8E%B0%E7%9A%84%E6%97%A7%E6%89%8B%E5%86%8C%E5%90%8D%E7%A7%B0">10. 当前未实现的旧手册名称</a></li><li class="level-2"><a href="#11-matlab-%E8%BF%81%E7%A7%BB">11. MATLAB 迁移</a></li><li class="level-2"><a href="#12-%E7%94%B5%E5%8A%9B%E7%B3%BB%E7%BB%9F%E8%A1%A8%E6%A0%BC%E6%95%B0%E6%8D%AE">12. 电力系统表格数据</a></li><li class="level-2"><a href="#13-%E5%AE%8C%E6%95%B4%E7%A4%BA%E4%BE%8B">13. 完整示例</a></li><li class="level-2"><a href="#14-%E6%97%A7%E7%89%88%E6%89%8B%E5%86%8C%E5%86%85%E5%AE%B9%E8%BF%81%E7%A7%BB%E8%A1%A8">14. 旧版手册内容迁移表</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/rustscript/docs/RustScript%E6%89%8B%E5%86%8C.md">GitHub 原文 ↗</a><span>rustscript/docs/RustScript手册.md</span></div><h1 id="rustscript-手册">RustScript 手册</h1>
+<p><a href="../../docs/README.html">技术文档导航</a> · <a href="../../math/README.html">数学求解案例</a> · <a href="../../rspower/README.html">RSPower 算法</a> · <a href="../../products/power-system-engine.html">电力系统计算引擎产品</a></p>
+<p>本文按当前 <code>eig-expr</code> 解析器、表达式求值器、脚本 VM 和 <code>tensoreval</code> 实现编写。带 feature 条件的能力只有在相应构建中可用。</p>
+<p>RustScript 面向数值计算，支持实数、复数、稠密张量、二维稀疏矩阵、控制流和用户函数。它借用了 Rust 与 MATLAB 的部分外观，但不兼容任一门语言。</p>
+<p>RSDss 的 <code>{ ... }</code> 内嵌块只开放 RustScript 的受限计算子集，范围见 <a href="../../dss/docs/rss_language_reference.html#9-%E5%86%85%E5%B5%8C-rustscript-%E6%95%B0%E5%80%BC%E7%A8%8B%E5%BA%8F">RSDss 语言参考</a>。</p>
+<h2 id="1-运行方式">1. 运行方式</h2>
+<pre><code class="language-bash">tensoreval program.rss
+tensoreval constants.rss calculation.rss
+</code></pre>
+<p>多个文件按命令行顺序拼接后解析。<code>--verbose</code> 打印 VM 统计信息。<code>--complex</code> 当前只是兼容参数；实数或复数域由输入和运算自动决定，该参数不改变执行路径。</p>
+<p><code>--df</code> 或 <code>--dataframe</code> 启用 RSDss DataFrame 模式，见 <a href="../../dss/docs/rss_language_reference.html">RSDss 语言参考</a>。</p>
+<h3 id="11-普通模式的两条执行路径">1.1 普通模式的两条执行路径</h3>
+<ol>
+<li>顶层全部为单结果变量声明时，优先构建表达式依赖图。它允许前向引用，拒绝循环依赖，并输出未被其他节点消费的终端变量。</li>
+<li>出现函数、控制流、调用语句、<code>return</code>、多结果声明，或表达式图构建失败时，进入脚本 VM 并按语句顺序执行。</li>
+</ol>
+<pre><code class="language-rustscript">// 依赖图允许前向引用
+result = intermediate * 2;
+intermediate = 10 + 5;
+</code></pre>
+<p>需要顺序副作用或更新变量时应进入 VM：</p>
+<pre><code class="language-rustscript">x = 1;
+x = x + 1;
+println(x);
+</code></pre>
+<h2 id="2-词法和语句">2. 词法和语句</h2>
+<h3 id="21-标识符">2.1 标识符</h3>
+<p>脚本声明解析器接受 Unicode 字母、<code>_</code>、<code>$</code> 和 <code>\uXXXX</code>。数学表达式层的裸名称只接受 ASCII 字母、数字、<code>_</code>、<code>$</code>，且首字符不能是数字。为保证各层一致，新脚本应使用：</p>
+<pre><code class="language-text">[A-Za-z_$][A-Za-z0-9_]*
+</code></pre>
+<h3 id="22-数值复数和常量">2.2 数值、复数和常量</h3>
+<p>数值统一为 <code>f64</code>，支持小数和科学计数法。负号是前缀运算符；应写 <code>0.5</code>，不能写 <code>.5</code>。</p>
+<pre><code class="language-rustscript">a = 42;
+b = 1.23e-4;
+z1 = 2 + 3i;
+z2 = c(2, 3);
+</code></pre>
+<p>数字后缀 <code>i</code>、<code>j</code> 产生纯虚数；未被变量覆盖时，裸 <code>i</code>、<code>j</code> 是虚数单位。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pi</code>, <code>PI</code></td>
+<td>圆周率</td>
+</tr>
+<tr>
+<td><code>e</code></td>
+<td>自然常数</td>
+</tr>
+<tr>
+<td><code>eps</code></td>
+<td><code>f64::EPSILON</code></td>
+</tr>
+<tr>
+<td><code>NAN</code></td>
+<td>非数</td>
+</tr>
+<tr>
+<td><code>INF</code>, <code>NEG_INF</code></td>
+<td>正、负无穷</td>
+</tr>
+<tr>
+<td><code>i</code>, <code>j</code></td>
+<td>虚数单位</td>
+</tr>
+</tbody>
+</table></div>
+<p>语言没有 <code>const</code>。大写名称没有只读语义。</p>
+<h3 id="23-字符串">2.3 字符串</h3>
+<p>传给 VM 原生函数的字符串使用反引号：</p>
+<pre><code class="language-rustscript">println(`calculation started`);
+data = read_tensor(`data/input.csv`);
+</code></pre>
+<p>双引号和单引号在数学表达式层会生成名称词元，不是可靠的 VM 字符串字面量。例如 <code>println(&quot;hello&quot;)</code> 会查找名为 <code>hello</code> 的变量。反引号主要用于原生函数参数；当前没有完整的字符串运算、插值或转义系统。</p>
+<h3 id="24-注释和分号">2.4 注释和分号</h3>
+<pre><code class="language-rustscript">// 单行注释
+x = 1; /* 块注释可以跨行 */
+</code></pre>
+<p>块注释不能嵌套。换行在表达式中是空白，不能可靠分隔语句；变量声明和调用应始终用分号结束。解析器也接受 <code>:</code> 赋值，新代码统一使用 <code>=</code>。</p>
+<h2 id="3-值类型">3. 值类型</h2>
+<p>当前运行时值包括：</p>
+<ul>
+<li><code>f64</code> 实数标量和 <code>Complex64</code> 复数标量；</li>
+<li>任意维度的稠密实数或复数张量；</li>
+<li>二维稀疏实数或复数矩阵；</li>
+<li>控制流使用的 VM 布尔值；</li>
+<li>有限用途的字符串、函数、表达式和空值对象。</li>
+</ul>
+<p>没有整数、结构体、字典、枚举或用户类型声明。位运算要求数值能无损表示为有限 <code>i64</code>。</p>
+<h3 id="31-张量">3.1 张量</h3>
+<pre><code class="language-rustscript">empty = [];
+vector = [1, 2, 3];
+row = [[1, 2, 3]];
+column = [[1], [2], [3]];
+matrix = [[1, 2], [3, 4]];
+cube = [[[1, 2], [3, 4]], [[5, 6], [7, 8]]];
+</code></pre>
+<p>同层元素必须形成一致形状。出现复数元素时，整个值提升到复数域。</p>
+<h3 id="32-稀疏矩阵">3.2 稀疏矩阵</h3>
+<p><code>sparse(rows, columns, values, row_count, column_count)</code> 用零基坐标创建二维稀疏矩阵：</p>
+<pre><code class="language-rustscript">s = sparse([0, 1, 2], [1, 0, 1], [2, 3, 6], 3, 2);
+dense = full(s);
+</code></pre>
+<p>坐标和值向量必须等长且不越界。<code>issparse(x)</code> 返回 <code>1</code> 或 <code>0</code>；<code>full(x)</code> 转为稠密张量。</p>
+<h2 id="4-变量和函数">4. 变量和函数</h2>
+<p>声明不使用 <code>let</code>、<code>mut</code> 或类型注解。在 VM 中再次赋值会更新绑定；纯声明图遇到重复名称会构图失败并回退到 VM。</p>
+<pre><code class="language-rustscript">x = 1;
+x = x + 1;
+matrix = ones(2, 3);
+</code></pre>
+<p>函数使用 <code>fn</code>，声明会提升，因此可以先调用后声明：</p>
+<pre><code class="language-rustscript">value = square(4);
+fn square(x) {
+    return x * x;
+}
+println(value);
+</code></pre>
+<p>函数可以返回多个值：</p>
+<pre><code class="language-rustscript">fn split_power(s) {
+    return (s * 0.95, s * 0.20);
+}
+[active, reactive] = split_power(100);
+</code></pre>
+<p>多结果必须由 <code>[name1, name2, ...]</code> 接收。<code>return;</code> 表示无返回值。顶层 CLI 只展示一个可选结果，多返回值主要用于函数绑定。函数可读取父作用域变量；没有默认参数、命名参数、可变参数、方法或匿名函数。</p>
+<h2 id="5-控制流">5. 控制流</h2>
+<h3 id="51-条件">5.1 条件</h3>
+<pre><code class="language-rustscript">if voltage &gt; 1.05 {
+    state = 1;
+} else if voltage &lt; 0.95 {
+    state = -1;
+} else {
+    state = 0;
+}
+</code></pre>
+<p>条件只把实数标量大于 <code>0</code> 视为真；零、负数、非标量和其他对象为假。复数条件使用实部。</p>
+<h3 id="52-循环">5.2 循环</h3>
+<pre><code class="language-rustscript">i = 0;
+sum_value = 0;
+while i &lt; 4 {
+    sum_value = sum_value + i;
+    i = i + 1;
+}
+
+for i in 0..4 {
+    println(i);
+}
+for i in 0..=3 {
+    println(i);
+}
+
+loop {
+    break;
+}
+</code></pre>
+<p>范围循环以 <code>1</code> 为固定步长；<code>..</code> 为半开区间，<code>..=</code> 包含终点。降序循环应使用 <code>while</code>。</p>
+<p>解析器接受 <code>for i = 0; i &lt; 10; i + 1 { ... }</code>，但第三段只求值，不会把结果写回 <code>i</code>。当前 <code>continue</code> 直接跳到循环起点，会跳过 C 风格循环更新段，也会跳过范围循环尾部的自动 <code>+1</code>。应优先使用不含 <code>continue</code> 的范围循环，或用 <code>while</code> 明确更新变量。</p>
+<h2 id="6-运算符">6. 运算符</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>运算符</th>
+<th>语义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>前缀</td>
+<td><code>+x</code>, <code>-x</code></td>
+<td>正号、负号</td>
+</tr>
+<tr>
+<td>前缀</td>
+<td><code>!x</code></td>
+<td>标量阶乘；<code>x!</code> 不合法</td>
+</tr>
+<tr>
+<td>前缀</td>
+<td><code>~~x</code>, <code>~x</code></td>
+<td>逻辑非、位取反</td>
+</tr>
+<tr>
+<td>后缀</td>
+<td><code>x'</code></td>
+<td>共轭转置；实数仅转置</td>
+</tr>
+<tr>
+<td>后缀</td>
+<td><code>x.'</code></td>
+<td>普通转置，不共轭</td>
+</tr>
+<tr>
+<td>幂</td>
+<td><code>^</code>, <code>.^</code></td>
+<td>矩阵/标量幂、逐元素幂</td>
+</tr>
+<tr>
+<td>乘除</td>
+<td><code>*</code>, <code>/</code>, <code>\</code>, <code>%</code></td>
+<td>乘法、右除、左除、余数</td>
+</tr>
+<tr>
+<td>逐元素</td>
+<td><code>.*</code>, <code>./</code></td>
+<td>逐元素乘、除</td>
+</tr>
+<tr>
+<td>算术</td>
+<td><code>+</code>, <code>-</code></td>
+<td>加、减</td>
+</tr>
+<tr>
+<td>移位</td>
+<td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td>
+<td>标量整数移位</td>
+</tr>
+<tr>
+<td>比较</td>
+<td><code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>==</code>, <code>!=</code></td>
+<td>逐元素比较</td>
+</tr>
+<tr>
+<td>位运算</td>
+<td><code>&amp;</code>, <code>^^</code>, `</td>
+<td>`</td>
+</tr>
+<tr>
+<td>位读取</td>
+<td><code>@</code></td>
+<td>按从 <code>1</code> 开始的位序号读取一位</td>
+</tr>
+<tr>
+<td>逻辑</td>
+<td><code>&amp;&amp;</code>, `</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>幂右结合，其他二元运算符左结合。前缀正负号优先级低于幂，所以 <code>-x^2</code> 是 <code>-(x^2)</code>。</p>
+<p><code>*</code> 在两个非标量值间执行矩阵乘法，标量参与时执行缩放。<code>.*</code>、<code>./</code>、<code>.^</code> 逐元素计算。<code>/</code> 在标量参与时为普通除法；矩阵间求解 <code>X * right = left</code>。<code>\</code> 求解 <code>left * X = right</code>。矩阵除法、矩阵负一次幂和线性代数函数需要 MKL 或 MUMPS/OpenBLAS 构建。矩阵求逆写成 <code>a ^ -1</code>，没有 <code>inv(a)</code>。</p>
+<p>比较和逻辑运算返回实数结果；复数比较使用实部。逻辑规则是“大于零为真”。二元位运算只接受可表示为 <code>i64</code> 的标量，复数取实部；<code>~</code> 可逐元素处理张量和稀疏值。</p>
+<h2 id="7-内置数值函数">7. 内置数值函数</h2>
+<p>以下名称来自 <code>eig-expr/src/expr_tensor.rs</code> 当前分发表。</p>
+<h3 id="71-数学与复数">7.1 数学与复数</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>函数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基础一元</td>
+<td><code>abs</code>, <code>sqrt</code>, <code>exp</code>, <code>ln</code>, <code>log10</code>, <code>floor</code>, <code>ceil</code>, <code>round</code>, <code>signum</code></td>
+</tr>
+<tr>
+<td>三角</td>
+<td><code>sin</code>, <code>cos</code>, <code>tan</code>, <code>asin</code>, <code>acos</code>, <code>atan</code>, <code>atan2</code></td>
+</tr>
+<tr>
+<td>双曲</td>
+<td><code>sinh</code>, <code>cosh</code>, <code>tanh</code>, <code>asinh</code>, <code>acosh</code>, <code>atanh</code></td>
+</tr>
+<tr>
+<td>角度</td>
+<td><code>deg2rad</code>, <code>rad2deg</code></td>
+</tr>
+<tr>
+<td>极值与幂</td>
+<td><code>max</code>, <code>min</code>, <code>power</code></td>
+</tr>
+<tr>
+<td>复数构造</td>
+<td><code>c</code>, <code>c1</code>, <code>c2</code></td>
+</tr>
+<tr>
+<td>复数分解</td>
+<td><code>real</code>, <code>imag</code>, <code>conj</code>, <code>angle</code>, <code>rad</code></td>
+</tr>
+<tr>
+<td>复数矩阵</td>
+<td><code>ctranspose</code>, <code>max_im</code>, <code>min_im</code>, <code>max_abs</code>, <code>min_abs</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>c(real, imag)</code> 用实部和虚部构造复数；<code>c1(magnitude, radians)</code> 使用弧度；<code>c2(magnitude, degrees)</code> 使用角度。<code>power(base, exponent)</code> 逐元素计算。</p>
+<p>启用 <code>with_rand</code> 后提供 <code>rand()</code> 和 <code>rand2(lower, upper)</code>。默认 <code>tools</code> feature 会启用 <code>with_rand</code>，精简构建不一定包含。</p>
+<h3 id="72-创建拼接与形状">7.2 创建、拼接与形状</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>zeros(d1, ...)</code>, <code>ones(d1, ...)</code></td>
+<td>创建指定形状的全零、全一张量</td>
+</tr>
+<tr>
+<td><code>eye(n)</code></td>
+<td>创建单位矩阵</td>
+</tr>
+<tr>
+<td><code>range(start, end[, step])</code></td>
+<td>左闭右开序列，默认步长 <code>1</code></td>
+</tr>
+<tr>
+<td><code>horzcat</code>, <code>vertcat</code></td>
+<td>水平、垂直拼接兼容的一维或二维值</td>
+</tr>
+<tr>
+<td><code>blockcat(block_rows, block_columns, blocks...)</code></td>
+<td>按给定块网格的行列数拼接块矩阵</td>
+</tr>
+<tr>
+<td><code>ndim(x)</code></td>
+<td>标量为 <code>1</code>，张量为维数，稀疏矩阵为 <code>2</code></td>
+</tr>
+<tr>
+<td><code>size(x)</code> / <code>size(x, dim)</code></td>
+<td>形状向量或指定零基维度长度</td>
+</tr>
+<tr>
+<td><code>length(x)</code></td>
+<td>最大维度长度；稀疏值沿用稀疏实现</td>
+</tr>
+</tbody>
+</table></div>
+<p>形状参数必须可转换为索引，<code>range</code> 步长不能为零。</p>
+<h3 id="73-索引和更新">7.3 索引和更新</h3>
+<p>所有索引从 <code>0</code> 开始。不支持 <code>a[0, 1]</code>，应使用：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>get(x, i, ...)</code></td>
+<td>按每维索引取单个元素</td>
+</tr>
+<tr>
+<td><code>get_multi(x, indices)</code></td>
+<td>按行主序扁平索引取多个元素</td>
+</tr>
+<tr>
+<td><code>slice(x, spec1, ...)</code></td>
+<td>连续切片</td>
+</tr>
+<tr>
+<td><code>assign(x, value, spec1, ...)</code></td>
+<td>返回替换切片后的新值</td>
+</tr>
+<tr>
+<td><code>select(x, rows[, columns])</code></td>
+<td>按显式行列集合选取二维矩阵</td>
+</tr>
+<tr>
+<td><code>select_assign(x, value, rows, columns)</code></td>
+<td>返回替换显式行列集合后的矩阵</td>
+</tr>
+<tr>
+<td><code>set(x, indices, values)</code></td>
+<td>按扁平索引覆盖，返回新值</td>
+</tr>
+<tr>
+<td><code>set2(x, indices, values)</code></td>
+<td>按扁平索引累加，返回新值</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>slice</code> 描述规则：标量选一个索引并移除该维；<code>[]</code> 插入新维；<code>[start]</code> 从起点到末尾；<code>[start,end]</code> 左闭右开；<code>[start,end,step]</code> 增加步长。旧手册所说的 <code>[0]</code> 选整维，是因为它表示从 <code>0</code> 到末尾。</p>
+<pre><code class="language-rustscript">a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+element = get(a, 1, 2);
+column = slice(a, [0], 1);
+submatrix = select(a, [0, 2], [0, 2]);
+changed = assign(a, [-2, -5, -8], [0], 1);
+picked = get_multi(a, [0, 4, 8]);
+</code></pre>
+<p>更新函数不原地修改输入。需要写 <code>a = assign(a, ...)</code>、<code>a = set(a, ...)</code> 或 <code>a = select_assign(a, ...)</code>。</p>
+<h3 id="74-归约查找与稀疏转换">7.4 归约、查找与稀疏转换</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sum(x[, dim_or_dims])</code>, <code>sum_all(x)</code></td>
+<td>按维或全部求和</td>
+</tr>
+<tr>
+<td><code>max(x, ...)</code>, <code>min(x, ...)</code></td>
+<td>极值或指定范围极值</td>
+</tr>
+<tr>
+<td><code>any(x[, dim])</code></td>
+<td>检查非零元素</td>
+</tr>
+<tr>
+<td><code>find(x)</code></td>
+<td>非零元素位置；稀疏输入保留稀疏表示</td>
+</tr>
+<tr>
+<td><code>find_nearest</code>, <code>find_nearest_pos</code></td>
+<td>最近值、最近值位置</td>
+</tr>
+<tr>
+<td><code>is_empty</code>, <code>is_inf</code></td>
+<td>检查空值、逐元素检查无穷</td>
+</tr>
+<tr>
+<td><code>diag</code></td>
+<td>提取对角或从向量创建对角矩阵</td>
+</tr>
+<tr>
+<td><code>transpose</code>, <code>ctranspose</code></td>
+<td>转置、共轭转置</td>
+</tr>
+<tr>
+<td><code>sparse</code>, <code>full</code>, <code>issparse</code></td>
+<td>创建稀疏、转稠密、检查稀疏存储</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="75-条件线性代数函数">7.5 条件线性代数函数</h3>
+<p>MKL 或 MUMPS/OpenBLAS feature 启用时注册：</p>
+<pre><code class="language-text">trace norm_l1 norm_l2 norm_max det svd rank eig
+linsolve linsolve_t linsolve_h
+</code></pre>
+<p><code>linsolve(a,b)</code> 求解 <code>a*x=b</code>；<code>linsolve_t</code> 求解转置系统；<code>linsolve_h</code> 求解共轭转置系统。后端未启用时这些名称作为未知函数失败。</p>
+<h3 id="76-张量操作组合示例">7.6 张量操作组合示例</h3>
+<p>下面的例子覆盖旧手册中分散在“创建张量”“切片”“赋值”“拼接”和“稀疏矩阵”各节的典型操作：</p>
+<pre><code class="language-rustscript">a = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+
+// 创建与形状
+z = zeros(2, 3);
+identity = eye(3);
+indices = range(0, 3);
+shape = size(a);                 // [3, 3]
+
+// 读取：全部使用零基索引
+one_value = get(a, 1, 2);        // 6
+one_column = slice(a, [0], 1);   // [2, 5, 8]
+corners = select(a, [0, 2], [0, 2]);
+
+// 更新函数返回新值
+b = select_assign(a, -1, [0, 2], [1]);
+cumulative = set2(zeros(3), [0, 0, 2], [1, 2, 4]); // [3, 0, 4]
+
+// 拼接与归约
+blocks = blockcat(2, 2, eye(2), zeros(2, 1), ones(1, 2), [[2]]);
+column_sum = sum(a, 0);
+total = sum_all(a);              // 45
+
+// 稀疏值可显式转回稠密值
+s = sparse([0, 1, 2], [0, 1, 2], [1, 5, 9], 3, 3);
+dense = full(s);
+
+assert_eq(shape, [3, 3]);
+assert_eq(cumulative, [3, 0, 4]);
+assert_eq(total, 45);
+</code></pre>
+<p><code>select_assign</code> 中行、列索引的顺序决定待写入矩阵的对应位置，并支持标量扩展。<code>set2</code> 会将重复索引对应的值累加；上例索引 <code>0</code> 出现两次，所以结果首项为 <code>3</code>。</p>
+<h2 id="8-tensoreval-原生函数">8. <code>tensoreval</code> 原生函数</h2>
+<p>这些函数由 <code>mems</code> 的普通 <code>tensoreval</code> VM 注册，不属于独立 <code>eig-expr</code> API。</p>
+<h3 id="81-输出日志和计时">8.1 输出、日志和计时</h3>
+<pre><code class="language-text">println debug info warn error monotonic_ms
+</code></pre>
+<p>前五个函数逐个输出参数。<code>monotonic_ms()</code> 返回进程内相对毫秒值，适合测量耗时，不是 Unix 时间戳。</p>
+<h3 id="82-文件和网络-io">8.2 文件和网络 I/O</h3>
+<pre><code class="language-text">read_tensor(path)
+read_tensor_url(url)
+write_tensor(tensor_variable, path)
+</code></pre>
+<p>路径和 URL 使用反引号。读取函数支持 <code>.xls</code>、<code>.xlsx</code>、<code>.parquet</code>、<code>.csv</code> 数值表；其他后缀按包含单个数学表达式的 UTF-8 文本读取。失败时记录警告并返回空值。</p>
+<p><code>write_tensor</code> 支持 <code>.parquet</code>、<code>.xlsx</code>、<code>.csv</code>、<code>.txt</code> 和无后缀路径。第一个参数应是已绑定的张量或稀疏变量，不应传复杂临时表达式。</p>
+<pre><code class="language-rustscript">input = read_tensor(`data/input.csv`);
+scaled = input * 2;
+write_tensor(scaled, `output.csv`);
+</code></pre>
+<p>RSDss 内嵌块不注册这些 I/O 函数。</p>
+<h3 id="83-断言">8.3 断言</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>assert_eq(a,b)</code></td>
+<td>比较数值域、容器、形状和精确值</td>
+</tr>
+<tr>
+<td><code>assert_relative_eq(a,b[,epsilon])</code></td>
+<td>相对与同值绝对容差，默认 <code>1e-8</code></td>
+</tr>
+<tr>
+<td><code>assert_abs_diff_eq(a,b[,epsilon])</code></td>
+<td>绝对容差，默认 <code>1e-6</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>失败会 panic，适合测试脚本。</p>
+<h3 id="84-求解器原生函数">8.4 求解器原生函数</h3>
+<p>启用 <code>mems/with_allsolvers</code> 后，编译器允许 <code>sp_linsolve</code>、<code>fsolve</code>、<code>fmincon</code>、<code>intlinprog</code>；实际注册仍取决于 <code>eig-aoe</code> 的 solver、NLP 和 MILP backend feature。它们接收尚未代入未知量的表达式，因此未知量名称通常用反引号传递。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>调用协议</th>
+<th>返回值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sp_linsolve</code></td>
+<td><code>sp_linsolve(equations, b, initial, names)</code></td>
+<td><code>[x..., status]</code></td>
+</tr>
+<tr>
+<td><code>fsolve</code></td>
+<td><code>fsolve(equations, names)</code> 或 <code>fsolve(equations, initial, names)</code></td>
+<td><code>[x..., status]</code></td>
+</tr>
+<tr>
+<td><code>intlinprog</code></td>
+<td><code>intlinprog(objective, constraints, types, names)</code>；可在 <code>types</code> 前加入 <code>lower, upper</code></td>
+<td><code>[x..., objective, status]</code></td>
+</tr>
+<tr>
+<td><code>fmincon</code></td>
+<td><code>fmincon(objective, constraints, constraint_lower, constraint_upper, variable_lower, variable_upper, names[, initial])</code></td>
+<td><code>[x..., objective, status]</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>sp_linsolve</code> 的 <code>equations</code> 是等式左端，函数把同位置的 <code>b</code> 作为右端；<code>b=[]</code> 表示全零。<code>initial=[]</code> 表示全零初值。<code>fsolve</code> 直接以表达式等于零构造方程；省略初值时先读取上下文中同名标量，找不到时使用零。</p>
+<pre><code class="language-rustscript">linear = sp_linsolve(
+    [`x1` + `x2`, `x1` - `x2`],
+    [3, 1],
+    [],
+    [`x1`, `x2`]
+);
+
+nonlinear = fsolve(
+    [`x1`^2 - 4, `x2` - `x1`],
+    [1, 1],
+    [`x1`, `x2`]
+);
+</code></pre>
+<p><code>intlinprog</code> 的变量类型为 <code>1</code>（0/1）、<code>2</code>（整数）、<code>3</code>（连续实数）。目标必须写成 <code>min(expression)</code> 或 <code>max(expression)</code>，约束表达式可以使用 <code>&lt;=</code>、<code>&gt;=</code> 或 <code>==</code>。例如：</p>
+<pre><code class="language-rustscript">result = intlinprog(
+    max(5*`x1` + 3*`x2`),
+    [2*`x1` + `x2` &lt;= 4],
+    [1, 3],
+    [`x1`, `x2`]
+);
+</code></pre>
+<p><code>fmincon</code> 的每个约束表达式都必须有对应的下限和上限。变量名、变量上下限和可选初值的长度也必须一致。VM 桥接层还接受在末尾追加 <code>parameter_keys, parameter_values</code> 的 9 或 10 参数形式，供求解器后端传入字符串参数。</p>
+<p><code>sp_linsolve</code> 和 <code>fsolve</code> 成功时状态码为 <code>0</code>，求解失败时为 <code>1</code>。<code>intlinprog</code> 和 <code>fmincon</code> 的状态码来自所选后端；调用者应把末项当作状态码，而不是迭代次数。模型参数无法解析时，这些函数当前返回单元素 <code>[100]</code>。</p>
+<p>这些专用模型函数不同于直接矩阵 <code>linsolve(a,b)</code>。前者从符号表达式建模并把状态附在结果末尾，后者直接计算矩阵方程。</p>
+<p>当前 <code>solver_fn_names()</code> 也允许 <code>sp_linsolvex</code> 通过编译，但 <code>register_solver_fns()</code> 没有注册同名函数，因此它在 <code>tensoreval</code> 中不可用。</p>
+<h2 id="9-include-预处理">9. include 预处理</h2>
+<p><code>#include</code> 和 <code>#include_url</code> 是 <code>tensoreval</code> 在解析前执行的文本预处理，不是模块语法：</p>
+<pre><code class="language-text">#include shared/constants.rss
+#include_url https://example.test/common.rss
+</code></pre>
+<ul>
+<li><code>#include</code> 相对进程当前工作目录解析，不相对当前脚本；</li>
+<li>内容在指令位置展开；</li>
+<li>本地 <code>#include</code> 递归展开，嵌套文件中的相对路径仍以进程当前工作目录为基准；</li>
+<li>本地展开拒绝包含循环、超过 32 层的嵌套和超过 16 MiB 的结果；</li>
+<li><code>#include_url</code> 需要网络权限；</li>
+<li>URL 返回内容不继续扫描 include；</li>
+<li>不支持 <code>mod</code>、<code>module</code>、<code>import</code>、命名空间或可见性语法。</li>
+</ul>
+<h2 id="10-当前未实现的旧手册名称">10. 当前未实现的旧手册名称</h2>
+<p>以下名称曾出现在旧手册中，但当前内置分发表没有注册：</p>
+<pre><code class="language-text">all chol cond inv linspace mean median nnz numel qr
+repmat reshape spy std tril triu var
+</code></pre>
+<p>当前也没有结构体字段访问、直接下标 <code>a[i]</code>、<code>const</code>、<code>let</code>、<code>mut</code>、类型声明、异常处理、模块系统或通用字符串计算。</p>
+<h2 id="11-matlab-迁移">11. MATLAB 迁移</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>MATLAB</th>
+<th>RustScript</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一基索引</td>
+<td>零基索引</td>
+</tr>
+<tr>
+<td><code>A(i,j)</code></td>
+<td><code>get(A,i,j)</code></td>
+</tr>
+<tr>
+<td><code>A(i,j)=v</code></td>
+<td><code>assign</code>、<code>select_assign</code> 或 <code>set</code>，并接收返回值</td>
+</tr>
+<tr>
+<td><code>A .* B</code>, <code>A ./ B</code>, <code>A .^ B</code></td>
+<td>相同</td>
+</tr>
+<tr>
+<td><code>A'</code></td>
+<td>同样为共轭转置，也可用 <code>ctranspose(A)</code></td>
+</tr>
+<tr>
+<td><code>A.'</code></td>
+<td>同样为普通转置，也可用 <code>transpose(A)</code></td>
+</tr>
+<tr>
+<td><code>A\b</code></td>
+<td>相同，需线性代数 backend</td>
+</tr>
+<tr>
+<td><code>inv(A)</code></td>
+<td><code>A ^ -1</code>，需线性代数 backend</td>
+</tr>
+<tr>
+<td><code>1:n</code></td>
+<td><code>range(1,n+1)</code></td>
+</tr>
+<tr>
+<td>字符串 <code>'text'</code></td>
+<td>原生函数参数使用反引号 <code>`text`</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>迁移时先确认一维张量、二维行向量和二维列向量的差异，再选择 <code>get</code>、<code>slice</code> 或 <code>select</code>。</p>
+<h2 id="12-电力系统表格数据">12. 电力系统表格数据</h2>
+<p>RustScript 没有内置的 <code>bus</code>、<code>gen</code> 或 <code>branch</code> 结构体，但可以用二维张量保存 MATPOWER 风格的表格。列的含义由脚本约定，语言不会检查电力系统模式：</p>
+<pre><code class="language-rustscript">baseMVA = 100;
+
+// bus_i, type, Pd, Qd, Gs, Bs, area, Vm, Va, baseKV, zone, Vmax, Vmin
+bus = [
+    [1, 3,  0.0,  0.0, 0, 0, 1, 1.060,   0.00, 0, 1, 1.06, 0.94],
+    [2, 2, 21.7, 12.7, 0, 0, 1, 1.045,  -4.98, 0, 1, 1.06, 0.94],
+    [3, 1, 94.2, 19.0, 0, 0, 1, 1.010, -12.72, 0, 1, 1.06, 0.94]
+];
+
+// bus, Pg, Qg, Qmax, Qmin, Vg, mBase, status, Pmax, Pmin
+gen = [
+    [1, 232.4, -16.9, 10,   0, 1.060, 100, 1, 332.4, 0],
+    [2,  40.0,  42.4, 50, -40, 1.045, 100, 1, 140.0, 0]
+];
+
+// fbus, tbus, r, x, b, rateA, rateB, rateC, ratio, angle, status, angmin, angmax
+branch = [
+    [1, 2, 0.01938, 0.05917, 0.0528, 0, 0, 0, 0, 0, 1, -360, 360],
+    [2, 3, 0.04699, 0.19797, 0.0438, 0, 0, 0, 0, 0, 1, -360, 360]
+];
+
+bus_count = size(bus, 0);
+from_bus = slice(branch, [0], 0) - 1; // 表内母线号转为零基索引
+to_bus = slice(branch, [0], 1) - 1;
+</code></pre>
+<p>读取列时直接使用该列的零基位置。若已有常量采用 MATPOWER 的一基列号，应在传给 <code>get</code>、<code>slice</code> 或 <code>select</code> 前减 <code>1</code>。表内保存的母线编号是否减 <code>1</code> 取决于后续算法；上例在生成索引向量时才转换。</p>
+<h2 id="13-完整示例">13. 完整示例</h2>
+<pre><code class="language-rustscript">fn row_energy(matrix, row_index) {
+    row = slice(matrix, row_index, [0]);
+    return sum_all(row .* row);
+}
+
+matrix = [[1, 2, 3], [4, 5, 6]];
+energies = zeros(size(matrix, 0));
+for row_index in 0..size(matrix, 0) {
+    value = row_energy(matrix, row_index);
+    energies = set(energies, [row_index], value);
+}
+
+expected = [14, 77];
+assert_eq(energies, expected);
+println(energies);
+return energies;
+</code></pre>
+<p>运行 <code>tensoreval example.rss</code>，正常情况下先打印 <code>[14, 77]</code>，再报告成功及顶层返回值。</p>
+<h2 id="14-旧版手册内容迁移表">14. 旧版手册内容迁移表</h2>
+<p>当前手册按实现重组内容，没有按旧版的篇幅逐段保留。下表说明旧章节在当前手册中的去向：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>旧版章节</th>
+<th>当前位置</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–4 概述、词法、类型、变量</td>
+<td>1–4</td>
+<td>保留并补充表达式图与 VM 的差异；把未实现的 <code>const</code> 明确列为不支持</td>
+</tr>
+<tr>
+<td>5–6 创建和操作张量</td>
+<td>3、7.2、7.3、7.6</td>
+<td>保留真实接口，统一零基索引；删去无效的直接 <code>A[i]</code> 写法</td>
+</tr>
+<tr>
+<td>7 运算符</td>
+<td>6</td>
+<td>合并重复的逐运算符示例，并补充优先级、矩阵/逐元素差异和后端条件</td>
+</tr>
+<tr>
+<td>8–9 控制流和函数</td>
+<td>4–5</td>
+<td>保留并补充函数提升、多返回值、循环边界和 <code>continue</code> 行为</td>
+</tr>
+<tr>
+<td>10 内置函数</td>
+<td>7</td>
+<td>所有当前注册名称均已列出；典型组合示例见 7.6</td>
+</tr>
+<tr>
+<td>11 方程和优化</td>
+<td>8.4</td>
+<td>保留并按 VM 桥接代码修正参数协议、可选参数和返回状态</td>
+</tr>
+<tr>
+<td>12 电力系统数据</td>
+<td>12</td>
+<td>保留表格组织方式，并说明它只是脚本约定，不是内置类型</td>
+</tr>
+<tr>
+<td>13 模块系统</td>
+<td>9、10</td>
+<td>旧 <code>import</code>、<code>module</code>、<code>export</code> 是未实现设计，改为说明实际存在的 include 预处理</td>
+</tr>
+<tr>
+<td>14 MATLAB 对比</td>
+<td>11</td>
+<td>保留迁移规则，修正索引、字符串、转置和逻辑运算的错误示例</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧版为每个数学函数重复编写的“输入/输出”段落改为第 7 节的完整名称表和统一语义；这部分是压缩，不是删除能力。旧版提到但实现中不存在的函数集中列在第 10 节，避免读者误以为可以调用。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

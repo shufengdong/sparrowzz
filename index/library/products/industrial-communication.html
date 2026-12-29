@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>工业通信与数据接入组件 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%8D%8F%E8%AE%AE%E4%B8%8E%E7%BB%84%E4%BB%B6">协议与组件</a></li><li class="level-2"><a href="#%E5%AE%A2%E6%88%B7%E4%BB%B7%E5%80%BC">客户价值</a></li><li class="level-2"><a href="#%E9%80%9A%E4%BF%A1-sdk-%E4%B8%8E%E8%AE%BE%E5%A4%87%E6%A8%A1%E5%9E%8B">通信 SDK 与设备模型</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81%E6%A1%88%E4%BE%8B">验证案例</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/products/industrial-communication.md">GitHub 原文 ↗</a><span>products/industrial-communication.md</span></div><h1 id="工业通信与数据接入组件">工业通信与数据接入组件</h1>
+<blockquote>
+<p>产品愿景与目标形态</p>
+</blockquote>
+<p>面向微电网及配电自动化控制器厂商，提供由 NIO 协议组件和 DPU 量测运行时组成的设备接入能力。通过统一测点、通道配置和数据接口，支持客户将电表、光伏、储能、智能开关等设备接入自己的控制应用。</p>
+<h2 id="协议与组件">协议与组件</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>协议或接口</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modbus RTU/TCP</td>
+<td>电表、逆变器、储能 PCS、传感器接入</td>
+</tr>
+<tr>
+<td>IEC 60870-5-104</td>
+<td>电力遥测、遥信、遥控及外部控制器连接</td>
+</tr>
+<tr>
+<td>IEC 61850 MMS</td>
+<td>IED 数据及报告接入</td>
+</tr>
+<tr>
+<td>MQTT</td>
+<td>量测发布、模型运行管理与北向连接</td>
+</tr>
+<tr>
+<td>OPC UA</td>
+<td>工业信息与设备数据接入</td>
+</tr>
+<tr>
+<td>DL/T 645</td>
+<td>电能表通信</td>
+</tr>
+<tr>
+<td>EtherCAT</td>
+<td>周期 I/O 主站与工业端子接入</td>
+</tr>
+<tr>
+<td>串口与请求响应</td>
+<td>通用串行通信及持续连接应用适配</td>
+</tr>
+</tbody>
+</table></div>
+<p>协议组件结合 DPU 统一测点模型、通道映射及设备设值。各协议的实现模块、支持范围和集成资料见<a href="../docs/controller-integration.html#%E5%B7%A5%E4%B8%9A%E9%80%9A%E4%BF%A1%E4%B8%8E%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%85%A5">工业通信与设备接入技术导航</a>。</p>
+<h2 id="客户价值">客户价值</h2>
+<ul>
+<li>通过测点和通道配置组织不同厂家的现场设备，为上层控制策略提供统一数据。</li>
+<li>复用工业协议模块，降低设备连接、量测读取、命令下发和重连恢复的开发成本。</li>
+<li>使用客户自有串口、网口及外部通信模块，在同一个 Linux 控制器平台上集成所需协议。</li>
+<li>将虚拟设备、真实设备和客户控制器纳入同一验证环境，保留相同的业务测点映射。</li>
+</ul>
+<h2 id="通信-sdk-与设备模型">通信 SDK 与设备模型</h2>
+<p>现场接口由客户硬件及操作系统提供，协议软件与业务设备配置共同完成接入。以标准测点描述设备的量测、状态、命令、数据质量与时间信息，为上层应用提供一致的接口。EtherCAT 主站提供周期交换、同步、过程映像、失效处理和 I/O 状态诊断能力。各协议产品提供明确的角色、功能配置与设备兼容范围。</p>
+<p>客户可通过 PLCC 运行时使用通道配置，也可将协议组件作为独立 SDK 集成到自有控制应用。产品配套稳定的调用接口、标准设备接入模板、映射配置工具、设备兼容清单、通信诊断工具和目标平台验证报告。</p>
+<h2 id="验证案例">验证案例</h2>
+<ul>
+<li><a href="../dss/hil/plcc_ieee123/README.html">IEC104 微网控制器闭环</a></li>
+<li><a href="../dss/hil/communication/README.html">通信延迟与异常案例</a></li>
+<li><a href="reference-platform.html">核心板与 EtherCAT 参考验证平台</a></li>
+</ul>
+<p><a href="../docs/controller-integration.html">通信技术与控制器集成</a> · <a href="../docs/README.html">技术导航</a> · <a href="README.html">产品总览</a></p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

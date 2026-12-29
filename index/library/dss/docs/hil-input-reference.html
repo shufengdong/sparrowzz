@@ -1,0 +1,596 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>HIL 输入参考 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%85%A5%E5%8F%A3%E4%B8%8E%E5%8F%82%E6%95%B0%E8%8C%83%E5%9B%B4">入口与参数范围</a></li><li class="level-2"><a href="#%E9%85%8D%E7%BD%AE%E5%85%A5%E5%8F%A3%E4%B8%8E%E8%B7%AF%E5%BE%84%E5%9F%BA%E5%87%86">配置入口与路径基准</a></li><li class="level-2"><a href="#%E5%9C%BA%E6%99%AF-toml">场景 TOML</a></li><li class="level-3"><a href="#%E6%A0%B8%E5%BF%83%E5%A3%B0%E6%98%8E">核心声明</a></li><li class="level-3"><a href="#%E8%BF%90%E8%A1%8C%E9%80%89%E9%A1%B9%E4%B8%8E%E7%BB%84%E5%90%88">运行选项与组合</a></li><li class="level-2"><a href="#%E5%AE%8C%E6%95%B4-rssdss-%E4%B8%8E-rssbundle">完整 RSS、DSS 与 rssbundle</a></li><li class="level-3"><a href="#%E7%9B%B4%E6%8E%A5%E8%BF%90%E8%A1%8C%E5%8E%9F%E8%BE%93%E5%85%A5">直接运行原输入</a></li><li class="level-3"><a href="#%E5%A4%96%E9%83%A8%E5%90%8C%E6%AD%A5%E9%85%8D%E7%BD%AE">外部同步配置</a></li><li class="level-3"><a href="#%E5%8F%AF%E5%A7%94%E6%B4%BE%E7%9A%84%E7%A0%94%E7%A9%B6%E4%B8%8E%E8%83%BD%E5%8A%9B%E8%BE%B9%E7%95%8C">可委派的研究与能力边界</a></li><li class="level-2"><a href="#iec104-%E6%96%87%E4%BB%B6%E8%AF%95%E9%AA%8C">IEC104 文件试验</a></li><li class="level-3"><a href="#%E8%BF%9E%E6%8E%A5%E4%B8%8E%E6%8E%A7%E5%88%B6%E5%99%A8%E5%88%86%E9%85%8D">连接与控制器分配</a></li><li class="level-3"><a href="#%E7%AD%89%E5%BE%85%E6%97%B6%E9%97%B4%E4%B8%8E%E5%AE%B9%E9%87%8F">等待时间与容量</a></li><li class="level-3"><a href="#%E6%97%B6%E5%BA%8F%E7%89%A9%E7%90%86%E8%BE%93%E5%85%A5">时序物理输入</a></li><li class="level-3"><a href="#%E5%BF%AB%E7%85%A7%E7%89%A9%E7%90%86%E8%BE%93%E5%85%A5">快照物理输入</a></li><li class="level-2"><a href="#%E6%9C%8D%E5%8A%A1%E7%A0%94%E7%A9%B6%E4%B8%8E%E9%85%8D%E7%BD%AE">服务研究与配置</a></li><li class="level-2"><a href="#%E5%AE%9E%E6%97%B6%E4%B8%8E-ethercat">实时与 EtherCAT</a></li><li class="level-2"><a href="#%E7%BB%B4%E6%8A%A4%E4%BE%9D%E6%8D%AE">维护依据</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/hil-input-reference.md">GitHub 原文 ↗</a><span>dss/docs/hil-input-reference.md</span></div><h1 id="hil-输入参考">HIL 输入参考</h1>
+<p><a href="tensoreval-hil.html">主指南</a> · <a href="hil-result-reference.html">结果参考</a> · <a href="../hil/README.html">案例资源</a></p>
+<p>本页集中说明 <code>tensoreval-hil</code> 各执行入口的参数、配置和资源路径。
+完整 RSS/DSS/rssbundle 与 <code>tensoreval</code> 共用执行库；场景、IEC104 和服务研究分别按自己的合同装载。
+案例的实际时间轴、端口和预期判定由对应案例说明维护，不能只按文件扩展名或同名参数互换配置。</p>
+<h2 id="入口与参数范围">入口与参数范围</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>命令形态</th>
+<th>输出参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>动态、保护或通信场景</td>
+<td><code>tensoreval-hil --scenario FILE.toml</code></td>
+<td><code>--out DIR</code></td>
+</tr>
+<tr>
+<td>完整 RSS</td>
+<td><code>tensoreval-hil --df [--hil-config FILE] FILE.rss</code></td>
+<td><code>--result-dir DIR</code></td>
+</tr>
+<tr>
+<td>完整 DSS / rssbundle</td>
+<td><code>tensoreval-hil FILE.dss</code>、<code>tensoreval-hil FILE.rssbundle</code></td>
+<td><code>--result-dir DIR</code></td>
+</tr>
+<tr>
+<td>IEC104 文件试验</td>
+<td><code>tensoreval-hil controller --config FILE.toml</code></td>
+<td>必填 <code>--out DIR</code></td>
+</tr>
+<tr>
+<td>服务研究 JSON</td>
+<td><code>tensoreval-hil --study SPEC.json --data DIR</code></td>
+<td>数据目录内的 <code>runs/</code></td>
+</tr>
+<tr>
+<td>HTTP/SSE 服务</td>
+<td><code>tensoreval-hil serve --config SERVICE.toml</code></td>
+<td>服务配置的数据目录</td>
+</tr>
+</tbody>
+</table></div>
+<p>显式场景、服务、控制器入口各自解析参数，不共享一套通用选项。
+<code>--study</code> 在 HIL 中指定 <code>hil-study-v1</code> JSON，不是普通 <code>tensoreval</code> 的研究选择器。
+转换、DSS 审计等工具命令继续使用普通 <code>tensoreval</code>。<code>--help</code> 可查看当前程序的入口与选项，
+实际可用能力还须与<a href="tensoreval-hil.html#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%83%BD%E5%8A%9B%E4%B8%8E%E5%BC%80%E5%8F%91%E6%9E%84%E5%BB%BA">构建功能</a>一致。</p>
+<h2 id="配置入口与路径基准">配置入口与路径基准</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>配置或资源</th>
+<th>保存内容</th>
+<th>解析基准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--scenario FILE.toml</code></td>
+<td>馈线、时序、事件、终端、断言与扫描用例</td>
+<td><code>feeders[].dss</code> 相对 TOML 所在目录</td>
+</tr>
+<tr>
+<td>完整输入的可选 <code>--hil-config FILE</code></td>
+<td>控制器身份、地址、超时与研究/模型分配</td>
+<td>命令行文件与普通 RSS 资源按启动工作目录；配置不切换工作目录</td>
+</tr>
+<tr>
+<td>IEC104 的 <code>controller --config FILE</code></td>
+<td>连接、部署、测点与 <code>simulation</code> 文件声明</td>
+<td><code>case_dir</code> 相对配置文件；案例资源相对 <code>case_dir</code>；共享物理规范内资源相对规范文件</td>
+</tr>
+<tr>
+<td><code>--study SPEC.json --data DIR</code></td>
+<td>服务研究、模型 ID 与数据存储</td>
+<td>按 <code>--data</code> 中已登记的模型与场景装载</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些配置即使都叫 <code>hil.toml</code>，也由所选入口解析，不能互换；它们不是同一案例的新旧配置副本。
+必要的独立 TOML 继续保存通信、控制器和接线信息，不要求塞进 RSS 表。
+完整脚本的物理研究只在原 RSS/bundle 及其资源中维护。bundle 内部资源遵循自身解析规则。</p>
+<p>标准场景复制时保留 <code>models/</code> 与场景子目录的并列关系；IEC104 与完整 RSS 案例整体复制各自目录。
+普通 RSS 的可搬移运行先进入案例目录，再按其 README 启动；不通过改写历史来源摘要修复路径。</p>
+<h2 id="场景-toml">场景 TOML</h2>
+<h3 id="核心声明">核心声明</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>声明</th>
+<th>用途与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>场景名，写入报告</td>
+</tr>
+<tr>
+<td><code>mode</code></td>
+<td>默认 <code>offline</code>；声明 <code>physical_dtu</code> 须使用 <code>realtime</code>，与 CLI 的墙钟循环选择分别定义</td>
+</tr>
+<tr>
+<td><code>dt_io_s</code>、<code>dt_solve_s</code>、<code>duration_s</code></td>
+<td>均为正有限秒数，<code>dt_io_s</code> 上限为 1 ms；求解周期是 I/O 周期的整数倍，时域必须足以完成至少一个求解拍</td>
+</tr>
+<tr>
+<td><code>[[feeders]]</code></td>
+<td><code>id</code>、<code>dss</code>；可声明 <code>source_scale</code>。独立馈线分会话推进</td>
+</tr>
+<tr>
+<td><code>feeders[].coupled_session</code></td>
+<td>相同会话合入同网求解；成员的 <code>buses</code>、<code>elements</code> 显式界定结果归属，事件保留组内完整流</td>
+</tr>
+<tr>
+<td><code>tables</code></td>
+<td>引擎结果表选择；省略时使用默认集合，显式选择必须包含 <code>BusVoltage</code>、<code>BranchCurrent</code>，动作确认与审计还需要 <code>Event</code>、<code>SwitchState</code></td>
+</tr>
+<tr>
+<td><code>[[terminals]]</code></td>
+<td><code>id</code>、<code>kind</code>、<code>feeder</code>、<code>owns</code> 与测量窗；按类型配置过流、重合闸或 FA 判据</td>
+</tr>
+<tr>
+<td><code>[channel]</code></td>
+<td>虚拟终端命令的延迟、抖动、丢包、超时与确定性抽样；必须有虚拟终端</td>
+</tr>
+<tr>
+<td><code>[[profiles]]</code></td>
+<td>时段负荷倍率；覆盖后仍须落在场景时域内</td>
+</tr>
+<tr>
+<td><code>[[scripted_events]]</code></td>
+<td>按仿真时刻声明故障、拓扑或设备事件及归属馈线</td>
+</tr>
+<tr>
+<td><code>[[terminal_map]]</code>、<code>[[loopback_script]]</code></td>
+<td>DI 位到元件动作的绑定与环回位图时间线</td>
+</tr>
+<tr>
+<td><code>[[assertions]]</code></td>
+<td>判据、目标、时限和禁止动作；没有断言时仅输出指标</td>
+</tr>
+<tr>
+<td><code>[[cases]]</code></td>
+<td>扫描用例的故障、负荷、终端与通道覆盖项，只有加 <code>--sweep</code> 才逐用例运行</td>
+</tr>
+<tr>
+<td><code>nominal_kv_ll</code>、<code>branch_ampacity_a</code>、<code>bus_load_kw</code></td>
+<td>策略报告使用的电压基准、额定电流与失供估算参数；不应通过任意填值改变验收口径</td>
+</tr>
+</tbody>
+</table></div>
+<p>字段详细类型与交叉约束由 <code>psa-hil/src/kernel/scenario.rs</code> 校验；
+<a href="../hil/scenarios/README.html">通用场景</a>、<a href="../hil/protection/README.html">保护</a>、
+<a href="../hil/communication/README.html">通信</a>提供可运行输入。</p>
+<p>TOML 的 <code>mode</code> 用于终端身份校验；CLI 的 <code>--realtime</code> 选择紧凑墙钟循环，不会改写该字段。
+终端列表非空且 <code>mode = &quot;realtime&quot;</code> 时至少包含一个 <code>physical_dtu</code>，同一馈线元件只能由一个终端拥有，
+DI 映射元件须由实物终端在 <code>owns</code> 中认领。纯虚拟终端场景使用 <code>offline</code>，需要墙钟环回时仍可加 <code>--realtime</code>。
+未声明终端的场景保留原 DI 映射语义，不套用非空终端列表的认领要求。</p>
+<h3 id="运行选项与组合">运行选项与组合</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--scenario FILE</code></td>
+<td>选择一个场景文件；当前没有通用 <code>--case</code> 选择器</td>
+</tr>
+<tr>
+<td><code>--out DIR</code></td>
+<td>场景输出目录，默认 <code>./out</code></td>
+</tr>
+<tr>
+<td><code>--report strategy</code></td>
+<td>累计策略指标并判定断言，不保留普通逐拍 CSV</td>
+</tr>
+<tr>
+<td><code>--report strategy-trace</code></td>
+<td>策略报告与逐拍 CSV；只支持单馈线离线普通运行</td>
+</tr>
+<tr>
+<td><code>--sweep</code></td>
+<td>执行该场景所有 <code>[[cases]]</code>；至少声明一个用例，不支持只选其中一个</td>
+</tr>
+<tr>
+<td><code>--audit</code></td>
+<td>单馈线离线普通运行或支持的离线扫描中导出终端与命令审计；不支持普通多馈线、环回或实时；强耦合会话扫描也不支持</td>
+</tr>
+<tr>
+<td><code>--loopback</code></td>
+<td>单馈线 I/O / 求解双层节拍与软件环回；不能与 <code>--sweep</code> 联用</td>
+</tr>
+<tr>
+<td><code>--duration SECONDS</code></td>
+<td>覆盖时长后重新校验事件、曲线等约束，不用于跳过未通过断言</td>
+</tr>
+</tbody>
+</table></div>
+<p>扫描结果使用自身报告合同，普通运行不会自动执行 <code>[[cases]]</code>；输出区别见<a href="hil-result-reference.html#%E5%9C%BA%E6%99%AF%E6%8A%A5%E5%91%8A%E4%B8%8E%E9%80%90%E6%8B%8D%E8%A1%A8">场景结果</a>。
+需要另一个扫描集合时复制场景并保留需要的声明，不覆盖维护中的输入。
+波形准备路径还有采样率下限：单馈线 <code>--loopback</code> / <code>--realtime</code> 以及多馈线非扫描运行要求
+<code>round(1 / dt_io_s) &gt;= 10000</code>，通常选 100 µs 或更小。不能只按 1 ms 的场景硬上限配置；
+多馈线非扫描路径虽不写环回波形文件，其会话准备仍校验波形采样率。</p>
+<h2 id="完整-rssdss-与-rssbundle">完整 RSS、DSS 与 rssbundle</h2>
+<h3 id="直接运行原输入">直接运行原输入</h3>
+<p>从 eig-rs 根目录执行，脚本的普通相对路径与 tensoreval 一样基于当前工作目录：</p>
+<pre><code class="language-bash">tensoreval-hil --df sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss \
+  --result-dir /tmp/ieee13-local
+
+tensoreval-hil --df --input inputs=inputs.csv --input spec=spec.parquet \
+  --result-dir /tmp/snapshot main.rss
+
+tensoreval-hil --result-dir /tmp/bundle case.rssbundle
+tensoreval-hil --result-dir /tmp/dss case.dss
+</code></pre>
+<p><code>--df</code> 与 <code>--dataframe</code> 等价。多个 RSS 按命令行顺序拼接，保留原本的包含和末层具名结果规则。
+<code>--input NAME=FILE</code> 共用 CSV、Parquet、Excel 读取器，重复名字在读取文件前报错。
+DSS 和 bundle 都必须独占位置输入，且不能搭配 <code>--input</code>；bundle 的绑定由包内资源固定。
+bundle 校验、重定位、输入 schema 和声明结果检查均调用 tensoreval 的同一个实现。</p>
+<p>本地直接执行 DSS 保留共享执行器的原生计划能力，其中部分计划可以执行但不能导出为 RSS。
+带 <code>--hil-config</code> 时必须先由转换器生成完整 RSS，再绑定具有 AOE 生命周期的研究；
+无法转换或没有可绑定研究时直接报错，不回退为本地运行。已准备的 RSS/bundle 也须满足同样的研究绑定条件。</p>
+<p>普通 Tensor/VM RSS 也共用原执行逻辑，不加 <code>--df</code>；该模式不支持具名 DataFrame 输入或结果目录。
+完整参数与数据规则见 <a href="tensoreval_cli_reference.html">tensoreval 参考</a>。</p>
+<p>本入口兼容执行所需的基本参数，具体范围如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>参数或入口</th>
+<th>完整脚本模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--df</code>、<code>--dataframe</code></td>
+<td>RSS DataFrame 模式；不加时执行普通 Tensor/VM</td>
+</tr>
+<tr>
+<td><code>--input NAME=FILE</code>、<code>--input=NAME=FILE</code></td>
+<td>RSS 命名表输入，可重复指定不同名称</td>
+</tr>
+<tr>
+<td><code>--result-dir</code>、<code>--output-format</code></td>
+<td>具名表导出，支持空格及等号写法</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>具名表模式显示 schema；VM 模式打印执行统计，纯表达式图不使用此开关</td>
+</tr>
+<tr>
+<td><code>--complex</code></td>
+<td>接受原 CLI 的兼容参数，当前不改变数值类型选择</td>
+</tr>
+<tr>
+<td><code>--</code></td>
+<td>其后全部作为位置文件，允许以 <code>-</code> 开头的文件名</td>
+</tr>
+<tr>
+<td><code>--hil-config</code></td>
+<td>HIL 专用的可选控制器配置，支持空格及等号写法</td>
+</tr>
+<tr>
+<td><code>--dss-to-rss</code>、<code>--audit-dss-results</code> 等工具命令</td>
+<td>继续使用普通 <code>tensoreval</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>具名结果的导出格式、目录覆盖与嵌套列限制见<a href="hil-result-reference.html#%E5%AE%8C%E6%95%B4%E8%84%9A%E6%9C%AC%E7%BB%93%E6%9E%9C">完整脚本结果</a>。</p>
+<h3 id="外部同步配置">外部同步配置</h3>
+<p>同一完整脚本接入外部同步 PLCC 时增加 <code>--hil-config</code>：</p>
+<pre><code class="language-bash">cd sparrowzz/dss/hil/rss_controller
+tensoreval-hil --df --hil-config ieee13.toml ieee13.rss --result-dir /tmp/ieee13-remote
+</code></pre>
+<p>独立配置只声明 HIL 信息，也可以保存为同结构 JSON：</p>
+<pre><code class="language-toml">schema_version = 1
+channel_listen = &quot;127.0.0.1:24040&quot;
+startup_timeout_ms = 30000
+request_timeout_ms = 5000
+
+[[controllers]]
+bee_id = &quot;plcc-pv-675&quot;
+aoe_ids = [81003]
+research = &quot;native_summary&quot;
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_version</code></td>
+<td>当前为 1</td>
+</tr>
+<tr>
+<td><code>channel_listen</code></td>
+<td>HIL 等待控制器原生注册连接的地址</td>
+</tr>
+<tr>
+<td><code>startup_timeout_ms</code></td>
+<td>全部控制器注册和协议协商的总上限，默认 30000 ms</td>
+</tr>
+<tr>
+<td><code>request_timeout_ms</code></td>
+<td>单次同步执行请求等待上限，默认 5000 ms</td>
+</tr>
+<tr>
+<td><code>controllers[].bee_id</code></td>
+<td>与 PLCC 注册一致的身份</td>
+</tr>
+<tr>
+<td><code>controllers[].aoe_ids</code></td>
+<td>将脚本实际加载的哪些模型交给该控制器</td>
+</tr>
+<tr>
+<td><code>controllers[].research</code></td>
+<td>研究语句左侧任一输出变量名；仅一个可接入研究时可省略</td>
+</tr>
+</tbody>
+</table></div>
+<p>模型、点绑定、时间轴、曲线、求解参数、候选事务和后处理仍来自原脚本及其资源。
+可搬移案例位于<a href="../hil/README.html"><code>sparrowzz/dss/hil</code></a>，冻结资源已随案例提供，
+从案例目录运行时不再依赖原策略目录或旧<code>psa-hil/examples</code>路径。
+HIL 把该研究实际解析的模型、点元数据和同步策略发送给控制器；无需再维护模型文件路径副本。
+旧文件中重复的物理声明应迁回 RSS/共享资源，不为新入口保留另一份完整物理配置。</p>
+<p>同一程序包含多个研究时必须明确选择，不能按执行顺序猜测。一个研究的同一模型不能重复分配。
+绑定语句的最外层调用须是下表列出的可控制函数；嵌套在其他表达式内的调用没有独立的研究绑定身份。
+同一 <code>bee_id</code> 可分配给不同研究或不同模型，对应一条注册连接。
+未委派的模型继续本地运行；PSA 原有模型、测点及写入所有权校验仍作用于完整策略集合。
+被分配模型必须在远端真实扫描，否则本次执行失败，不用本地结果冒充外部控制成功。</p>
+<h3 id="可委派的研究与能力边界">可委派的研究与能力边界</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>脚本调用</th>
+<th>外部同步 AOE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ds_qsts</code>、<code>ds_radial_qsts</code>、<code>ds_newton_raphson_qsts</code></td>
+<td>保留原算法、所有输入表、设备延时、结果选择及策略结果</td>
+</tr>
+<tr>
+<td><code>ds_aoe_snapshot</code></td>
+<td>保留初始化、提案、反馈、重试、物理校验和唯一状态提交</td>
+</tr>
+<tr>
+<td><code>aoe_workflow</code></td>
+<td>保留模型的多轮扫描、请求事务及真实求解器记录</td>
+</tr>
+<tr>
+<td>静态、短路、谐波、数值处理等</td>
+<td>继续普通执行；没有 AOE 生命周期的调用不能绑定为外部策略研究</td>
+</tr>
+</tbody>
+</table></div>
+<p>原 DSS/bundle 不含 AOE 调用时仍能按原合同本地运行；<code>--hil-config</code> 不会凭空向物理研究插入另一套模型或控制逻辑。
+bundle 中的 AOE 调用按同样的研究绑定和结果合同接入；资产可搬移性仍须符合原 bundle 合同。
+Normal/Newton 的物理求解后端由 HIL 构建提供，模型的 MILP/NLP 后端由控制器构建提供。
+本地未委派模型执行求解动作时，HIL 也须具备对应优化后端。</p>
+<p>完整 RSS 模式用于普通仿真和同步闭环，不据此声明硬实时能力。紧凑实时循环仍走预分配接口，
+其硬件与时序验收见 <a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/realtime-compact-consumers.md">实时消费者说明</a>。</p>
+<h2 id="iec104-文件试验">IEC104 文件试验</h2>
+<p><code>controller --config FILE --out DIR [--max-steps N]</code> 读取必要文件，不自动启动 PLCC。
+输出目录必须不存在或为空；步数限制只截短运行，状态语义见<a href="hil-result-reference.html#iec104-%E6%96%87%E4%BB%B6%E8%AF%95%E9%AA%8C%E7%BB%93%E6%9E%9C">IEC104 结果</a>。</p>
+<p>所有输入路径相对<code>case_dir</code>解析；<code>case_dir</code>本身相对<code>hil.toml</code>所在目录解析。共享物理规范中的DSS模板、点目录等资源以物理规范文件所在目录为基准。修改文件声明即可改变案例，不需要Rust适配代码。</p>
+<h3 id="连接与控制器分配">连接与控制器分配</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>schema_version</code></td>
+<td>连接配置版本，当前为1</td>
+</tr>
+<tr>
+<td><code>case_dir</code></td>
+<td>案例文件根目录</td>
+</tr>
+<tr>
+<td><code>channel_listen</code></td>
+<td>HIL接受PLCC原生注册和配置请求响应的监听地址</td>
+</tr>
+<tr>
+<td><code>output_dir</code></td>
+<td>连接配置保留字段；正式入口实际输出以必填的<code>--out</code>为准</td>
+</tr>
+<tr>
+<td><code>controllers[].bee_id</code></td>
+<td>与PLCC注册身份一致，非空且唯一</td>
+</tr>
+<tr>
+<td><code>controllers[].aoe_ids</code></td>
+<td>从统一装载的AOE模型集合按ID选择，不指定文件名</td>
+</tr>
+<tr>
+<td><code>controllers[].point_files</code></td>
+<td>PLCC原生测点CSV集合，同一控制器内合并点号与标签</td>
+</tr>
+<tr>
+<td><code>controllers[].transport_file</code></td>
+<td>原生<code>iec104c</code>通道CSV；PLCC作为客户端连接HIL监听端点</td>
+</tr>
+<tr>
+<td><code>simulation.kind</code></td>
+<td><code>time_series</code>或<code>snapshot</code>，必须且只能声明对应的物理配置段</td>
+</tr>
+<tr>
+<td><code>simulation.aoe_files</code></td>
+<td>从CSV解析的AOE文件集合；模型ID不能重复，分配的ID必须存在</td>
+</tr>
+<tr>
+<td><code>simulation.wire_file</code></td>
+<td>快照后端必需的逻辑点、三段传输、阶段token和模型回执映射</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="等待时间与容量">等待时间与容量</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段</th>
+<th>单位与适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>timing.receive_window_ms</code></td>
+<td>时序后端上送本步量测后的固定接收窗口，毫秒；快照后端不把它当阶段屏障</td>
+</tr>
+<tr>
+<td><code>timing.startup_timeout_ms</code></td>
+<td>配置部署/启动核对上限，毫秒；后续104就绪等待另以此值计算截止时间</td>
+</tr>
+<tr>
+<td><code>timing.send_timeout_ms</code></td>
+<td>单次104发送阶段上限，毫秒</td>
+</tr>
+<tr>
+<td><code>timing.command_capacity</code></td>
+<td>时序命令登记容量，1至65536；容量不足使运行失败，不静默丢弃指令</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有超时均使用本机单调时间，与物理仿真时间分开；增大窗口会增加运行耗时，不改变设备的仿真延时。共有<code>timing</code>字段在两种后端中均须合法，但快照推进使用下面的阶段超时。</p>
+<h3 id="时序物理输入">时序物理输入</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>time_series</code>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>network_file</code></td>
+<td>BMOPF网络JSON</td>
+</tr>
+<tr>
+<td><code>study_file</code></td>
+<td>时序研究参数JSON</td>
+</tr>
+<tr>
+<td><code>points_file</code></td>
+<td>PSA物理点目录CSV，与PLCC原生测点CSV分开</td>
+</tr>
+<tr>
+<td><code>load_shape_file</code>、<code>shape_assignment_file</code></td>
+<td>可选曲线及设备到曲线的绑定CSV</td>
+</tr>
+<tr>
+<td><code>ibr_columns</code></td>
+<td>非空时只保留指定IBR列，避免导入器默认控制字段影响案例</td>
+</tr>
+<tr>
+<td><code>ibr_initial_values</code></td>
+<td>按列名指定所有IBR的有限数值初值</td>
+</tr>
+</tbody>
+</table></div>
+<p>研究JSON包含<code>schema_version</code>、<code>mode</code>、<code>control_mode</code>、<code>steps</code>、<code>step_size_s</code>、<code>start_time_s</code>、<code>line_model</code>、<code>tol</code>、<code>max_iter</code>和<code>max_control_iter</code>。步长、起点及设备延时使用秒；求解模式由PSA支持范围决定。文件中的参数实际进入求解，不固定为IEEE13默认值。与OpenDSS参照对齐时显式使用<code>line_model=&quot;exact&quot;</code>。</p>
+<h3 id="快照物理输入">快照物理输入</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>snapshot</code>字段</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>config_file</code></td>
+<td>场景JSON或直接声明式物理规范；场景可引用<code>plant_file</code>和<code>constants_file</code></td>
+</tr>
+<tr>
+<td><code>input_file</code></td>
+<td>含<code>request_id</code>、<code>now_ms</code>、<code>dt_ms</code>及业务输入列的CSV</td>
+</tr>
+<tr>
+<td><code>study_end_ms</code></td>
+<td>完整输入时域的结束时刻，毫秒</td>
+</tr>
+<tr>
+<td><code>phase_timeout_ms</code></td>
+<td>提案、反馈、提交阶段的本机等待上限，毫秒</td>
+</tr>
+<tr>
+<td><code>initialization_timeout_ms</code></td>
+<td>初始化阶段本机等待上限，毫秒</td>
+</tr>
+<tr>
+<td><code>max_steps</code></td>
+<td>默认最多执行的输入行数；CLI的<code>--max-steps</code>可覆盖，不改变完整时域</td>
+</tr>
+<tr>
+<td><code>constants</code></td>
+<td>覆盖场景和共享物理规范常量的键值表</td>
+</tr>
+</tbody>
+</table></div>
+<p>输入请求ID非空且唯一，时钟为精确非负整数，步长为正且时间连续；第一行可以从非零时刻开始，最后一行必须恰好结束在<code>study_end_ms</code>。执行步数上限不得超过完整输入行数，提前结束记录为<code>partial</code>。</p>
+<p>量测投影、控制器部署与阶段推进的详细语义见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/plcc-iec104.md">IEC104 协议</a>。</p>
+<p>时序后端使用辐射状潮流，快照后端沿用Newton。快照线路模型读取显式<code>para.line_model</code>，省略时默认<code>exact</code>。</p>
+<h2 id="服务研究与配置">服务研究与配置</h2>
+<p><code>--study SPEC.json --data DIR</code> 按 <code>hil-study-v1</code> 的模型 ID、时域、终端、事件、用例、断言与输出选项运行。
+先在数据目录中准备有效的模型资源，再提交 spec；它不直接读取完整 RSS，也不接受场景 TOML 的配置结构。
+该入口与 <code>--scenario</code> 互斥，不支持场景的 <code>--loopback</code>、<code>--realtime</code>、<code>--sweep</code>、<code>--report</code>、<code>--audit</code>、<code>--duration</code>。
+保留逐拍产物由 spec 的 <code>options.keep_timeseries</code> 控制。</p>
+<p><code>serve --config SERVICE.toml</code> 启动 HTTP/SSE 服务，配置监听、鉴权与数据目录。
+HTTP 与 CLI 批量执行共用服务合同；完整 spec、模型登记、端点和版本规则见
+<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/hil_service_api.md">服务 API</a>。服务运行的读取与复核见<a href="hil-result-reference.html#%E6%9C%8D%E5%8A%A1%E7%A0%94%E7%A9%B6%E7%BB%93%E6%9E%9C%E4%B8%8E%E5%A4%8D%E6%A0%B8">服务结果</a>。</p>
+<h2 id="实时与-ethercat">实时与 EtherCAT</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>参数或入口</th>
+<th>行为与条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--scenario FILE --realtime</code></td>
+<td>紧凑实时循环，当前只支持单馈线；不能与扫描联用</td>
+</tr>
+<tr>
+<td>不指定 <code>--ethercat-config</code></td>
+<td>墙钟节拍与软件环回，用于功能回归，不作为目标机时序资格</td>
+</tr>
+<tr>
+<td><code>--ethercat-config FILE</code></td>
+<td>需 <code>ethercat</code> 功能；随 <code>--scenario --realtime</code> 启动真实主站，失败不回退</td>
+</tr>
+<tr>
+<td><code>--cpu ID</code>、<code>--priority 1..99</code></td>
+<td>需 <code>--realtime</code>；显式请求核绑定、<code>SCHED_FIFO</code> 与 <code>mlockall</code>，预置失败中止</td>
+</tr>
+<tr>
+<td><code>--ethercat-config FILE --validate-config</code></td>
+<td>只编译校验冻结配置，不打开网卡</td>
+</tr>
+<tr>
+<td><code>--ethercat-config FILE --validate-hardware</code></td>
+<td>打开主站完成启动核验后退出，失败不回退</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个校验入口互斥，不能与场景、服务或实时运行选项组合，可用 <code>--out</code> 指定核验输出。
+冻结配置的 PDO、通道、DC 与启动约束见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/ethercat_config_v1.md">EtherCAT 配置合同</a>，
+目标机准备见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/rt_setup.md">实时环境</a>。
+完整 RSS 的同步 PLCC 闭环沿用完整脚本执行，不因配置了外部控制器就具有硬实时能力。</p>
+<h2 id="维护依据">维护依据</h2>
+<p>本页是手写用户参考。参数变化须对照正式 CLI、<code>script::cli</code>、<code>kernel::scenario</code>、
+<code>service::controller_study::simulation</code> 与服务 schema 同步更新；不从默认 feature 或案例名称推导能力。
+执行库线程与远端状态协议见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/tensoreval-input.md">模块合同</a>，
+开发回归与资源维护见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/tests/README.md">测试说明</a>。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

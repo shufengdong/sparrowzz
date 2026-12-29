@@ -1,0 +1,131 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>技术文档与案例导航 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="../products/README.html">产品体系</a><a href="README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E4%BB%8E%E4%BA%A7%E5%93%81%E8%BF%9B%E5%85%A5%E6%8A%80%E6%9C%AF%E4%B8%8E%E6%A1%88%E4%BE%8B">从产品进入技术与案例</a></li><li class="level-2"><a href="#%E6%8C%89%E6%8A%80%E6%9C%AF%E9%A2%86%E5%9F%9F%E6%8E%A2%E7%B4%A2">按技术领域探索</a></li><li class="level-2"><a href="#%E6%96%87%E6%A1%A3%E8%81%8C%E8%B4%A3%E4%B8%8E%E7%BB%B4%E6%8A%A4%E7%BA%A6%E5%AE%9A">文档职责与维护约定</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/docs/README.md">GitHub 原文 ↗</a><span>docs/README.md</span></div><h1 id="技术文档与案例导航">技术文档与案例导航</h1>
+<p><a href="https://github.com/shufengdong/sparrowzz/blob/master/README.md">返回资源首页</a> · <a href="../products/README.html">软件产品总览</a></p>
+<p>本页连接产品介绍、专业技术资料及实验资源。按应用需求进入对应产品，按技术文档理解接口和使用条件，再选择能够直接阅读或运行的参考案例。产品目标、技术实现范围与案例实际证据分层维护。</p>
+<h2 id="从产品进入技术与案例">从产品进入技术与案例</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>产品或研究需求</th>
+<th>技术文档</th>
+<th>推荐参考案例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../products/control-runtime.html">微网协调控制器</a></td>
+<td><a href="controller-integration.html">控制器集成与策略开发</a>、<a href="../dss/docs/aoe_custom_strategy.html">AOE 自定义策略</a></td>
+<td><a href="../dss/hil/plcc_ieee123/README.html">IEEE123 规则与优化策略闭环</a></td>
+</tr>
+<tr>
+<td><a href="../products/power-system-engine.html">输电网分析与优化</a></td>
+<td><a href="../rspower/README.html">RSPower 算法与数据</a>、<a href="../rspower/docs/OPF.html">最优潮流</a></td>
+<td><a href="../../../rspower/examples/runpf_case30.txt">IEEE30 交流潮流脚本</a>、<a href="https://github.com/shufengdong/sparrowzz/tree/master/rspower/tests">输电网测试脚本</a></td>
+</tr>
+<tr>
+<td><a href="../products/power-system-engine.html">三相配网与微网计算</a></td>
+<td><a href="../dss/docs/tensoreval.html">TensorEval</a>、<a href="../dss/docs/dsa_function_reference.html">DSA 函数与数据表</a></td>
+<td><a href="../dss/docs/example_entrypoints.html">基础仿真入口</a>、<a href="../dss/rssbundle/docs/README.html">便携案例</a></td>
+</tr>
+<tr>
+<td><a href="../products/industrial-communication.html">工业通信与设备接入</a></td>
+<td><a href="controller-integration.html#%E5%B7%A5%E4%B8%9A%E9%80%9A%E4%BF%A1%E4%B8%8E%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%85%A5">工业通信与设备接入</a>、<a href="../dss/docs/hil-input-reference.html">HIL 输入</a></td>
+<td><a href="../dss/hil/plcc_ieee13_input_change/README.html">IEC104 控制器联调</a>、<a href="../dss/hil/communication/README.html">通信异常</a></td>
+</tr>
+<tr>
+<td><a href="../products/simulation-validation.html">主配微一体化联合仿真</a></td>
+<td><a href="grid-simulation.html">主配微模型与仿真工具</a>、<a href="../dss/docs/helics-input-reference.html">HELICS 输入</a>、<a href="../dss/docs/helics-result-reference.html">结果</a></td>
+<td><a href="../dss/helics/td_tsa_dsa/README.html">IEEE118／123 主配</a>、<a href="../dss/helics/transmission_distribution_microgrid/README.html">IEEE118／34／ISource 主配微</a></td>
+</tr>
+<tr>
+<td><a href="../products/reference-platform.html">控制器半实物验证</a></td>
+<td><a href="reference-platform.html">核心板与 I/O 平台技术说明</a>、<a href="../dss/docs/tensoreval-hil.html">HIL 工具</a></td>
+<td><a href="../dss/hil/README.html">通信闭环</a>、<a href="../dss/hil/protection/README.html">保护策略</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="按技术领域探索">按技术领域探索</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>技术领域</th>
+<th>专业文档与资源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电力系统模型与算法</td>
+<td><a href="../rspower/docs/README.html">RSPower</a>、<a href="../dss/docs/dsa_function_reference.html">DSA 函数</a>、<a href="../dss/notes/README.html">配电网理论笔记</a></td>
+</tr>
+<tr>
+<td>数学优化与数值求解</td>
+<td><a href="../math/README.html">数学模型与案例</a>、<a href="../rspower/docs/OPF.html">RSPower OPF</a></td>
+</tr>
+<tr>
+<td>脚本与数据处理</td>
+<td><a href="../rustscript/docs/RustScript%E6%89%8B%E5%86%8C.html">RustScript 手册</a>、<a href="../dss/docs/rss_language_reference.html">RSS 语言</a>、<a href="../dss/docs/rsdss_function_reference.html">RSDss 函数</a>、<a href="../dss/docs/dataframe_schema_reference.html">DataFrame schema</a></td>
+</tr>
+<tr>
+<td>控制模型、命令与反馈</td>
+<td><a href="controller-integration.html">控制器集成</a>、<a href="../dss/docs/aoe_custom_strategy.html">AOE 策略</a>、<a href="../dss/docs/native_workflow_reference.html">工作流与快照</a></td>
+</tr>
+<tr>
+<td>电网仿真与多角色协同</td>
+<td><a href="grid-simulation.html">主配微仿真</a>、<a href="../dss/docs/README.html">三个工具的技术索引</a></td>
+</tr>
+<tr>
+<td>硬件与真实设备</td>
+<td><a href="reference-platform.html">参考平台技术说明</a>、<a href="../dss/docs/hil-input-reference.html">HIL 输入及实时选项</a></td>
+</tr>
+<tr>
+<td>兼容性、验收与结果复核</td>
+<td><a href="../dss/docs/opendss_compatibility_matrix.html">OpenDSS 兼容矩阵</a>、<a href="../dss/docs/example_acceptance.html">案例验收规范</a>、<a href="../dss/docs/validation_and_troubleshooting.html">验证与故障排查</a></td>
+</tr>
+<tr>
+<td>专项数据与教学资料</td>
+<td><a href="../data/README.html">通用数据索引</a>、<a href="../dss/notes/README.html">配电网专题笔记与课件</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="文档职责与维护约定">文档职责与维护约定</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>归属</th>
+<th>维护内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>products/</code></td>
+<td>客户需求、产品功能、优势、典型应用及目标交付形态。具体支持范围和版本证据通过链接查询技术资料。</td>
+</tr>
+<tr>
+<td><code>docs/</code></td>
+<td>跨模块导航、组合关系、参考部署与集成说明。专业算法、接口字段与命令参数指向各自技术文档。</td>
+</tr>
+<tr>
+<td><code>rspower/</code>、<code>dss/</code>、<code>math/</code>、<code>rustscript/</code></td>
+<td>所属领域的实际算法、输入输出、脚本语言、技术原理及案例。</td>
+</tr>
+<tr>
+<td>各案例目录</td>
+<td>模型与配置、运行步骤、预期输出、参考证据及案例适用条件。</td>
+</tr>
+<tr>
+<td>专业目录的 <code>docs/</code>、<code>bench/</code>、<code>notes/</code> 等</td>
+<td>技术说明、性能基准、理论笔记与专题材料按用途归档。冻结的历史证据保持原位置与身份，本地草稿与运行产物不列为正式发布文档。</td>
+</tr>
+<tr>
+<td><code>eig-rs</code> 各代码模块的文档</td>
+<td>实现架构、构建特性、内部协议、发布和验收记录。完整工作区可通过链接进入。</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一操作及接口的详细说明由一个权威技术页面维护，其他页面通过链接引用。产品页使用能力架构图和应用示意图帮助客户理解价值；技术页维护执行条件、参数及模型约束。案例入口应能返回相关技术指南与对应产品。生成文档和机器合同遵循<a href="../dss/docs/documentation_maintenance.html">维护规范</a>，导航通过手写索引维护。</p>
+<p>各专业目录以 <code>README.md</code> 作为入口，较长的正式技术文档归属相应 <code>docs/</code>，案例操作说明与案例资源放在一起。专题笔记、课件和历史证据各自保留出处。对于不随 Git 分发的运行结果或历史本地快照，在相关案例说明内明确其证据属性和生成方式；无需本地结果即可阅读的技术指南与案例入口使用纳管资源。已完成的一次性设计与实施计划提炼至长期技术契约，原版本通过 Git 历史查阅；被冻结身份清单引用的历史文档保持原位置和原字节。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

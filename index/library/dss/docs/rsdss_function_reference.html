@@ -1,0 +1,785 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>RSDss 函数参考 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E9%98%85%E8%AF%BB%E8%A7%84%E5%88%99">阅读规则</a></li><li class="level-2"><a href="#1-%E5%8D%95%E8%A1%A8%E5%87%BD%E6%95%B0">1. 单表函数</a></li><li class="level-3"><a href="#filter-%E7%A4%BA%E4%BE%8B">filter 示例</a></li><li class="level-2"><a href="#2-%E6%95%B4%E8%A1%A8%E5%87%BD%E6%95%B0">2. 整表函数</a></li><li class="level-3"><a href="#df">df</a></li><li class="level-3"><a href="#rename--rename_columns">rename / rename_columns</a></li><li class="level-3"><a href="#join">join</a></li><li class="level-3"><a href="#sort">sort</a></li><li class="level-3"><a href="#concat">concat</a></li><li class="level-3"><a href="#pivot">pivot</a></li><li class="level-3"><a href="#unpivot">unpivot</a></li><li class="level-3"><a href="#import_df_url">import_df_url</a></li><li class="level-3"><a href="#%E8%BE%93%E7%94%B5%E7%BD%91%E5%85%A5%E5%8F%A3with_tsa">输电网入口（with_tsa）</a></li><li class="level-2"><a href="#3-%E5%88%97%E8%A1%A8%E8%BE%BE%E5%BC%8F%E5%87%BD%E6%95%B0">3. 列表达式函数</a></li><li class="level-3"><a href="#%E9%80%89%E6%8B%A9%E5%99%A8%E5%92%8C%E7%89%B9%E6%AE%8A%E8%A1%A8%E8%BE%BE%E5%BC%8F">选择器和特殊表达式</a></li><li class="level-3"><a href="#%E8%A1%8C%E8%AE%A1%E6%95%B0%E5%92%8C%E5%94%AF%E4%B8%80%E6%80%A7">行、计数和唯一性</a></li><li class="level-3"><a href="#nullnan-%E5%92%8C%E5%B8%83%E5%B0%94">null、NaN 和布尔</a></li><li class="level-3"><a href="#%E6%AF%94%E8%BE%83%E5%91%BD%E5%90%8D%E5%92%8C%E7%B1%BB%E5%9E%8B">比较、命名和类型</a></li><li class="level-3"><a href="#%E8%81%9A%E5%90%88%E5%92%8C%E7%BB%9F%E8%AE%A1">聚合和统计</a></li><li class="level-3"><a href="#%E6%8E%92%E5%BA%8F%E7%AD%9B%E9%80%89%E4%BD%8D%E7%A7%BB%E5%92%8C%E7%B4%AF%E8%AE%A1">排序、筛选、位移和累计</a></li><li class="level-3"><a href="#%E6%95%B0%E5%AD%A6%E5%87%BD%E6%95%B0">数学函数</a></li><li class="level-3"><a href="#%E5%AD%97%E7%AC%A6%E4%B8%B2%E5%87%BD%E6%95%B0">字符串函数</a></li><li class="level-3"><a href="#%E5%8F%AA%E5%9C%A8-arity-%E6%A0%A1%E9%AA%8C%E5%99%A8%E4%B8%AD%E5%87%BA%E7%8E%B0%E7%9A%84%E5%90%8D%E7%A7%B0">只在 arity 校验器中出现的名称</a></li><li class="level-3"><a href="#%E5%AD%97%E9%9D%A2%E9%87%8F%E5%8F%82%E6%95%B0%E6%80%BB%E8%A1%A8">字面量参数总表</a></li><li class="level-2"><a href="#4-%E7%B1%BB%E5%9E%8B%E5%90%8D%E7%A7%B0">4. 类型名称</a></li><li class="level-2"><a href="#5-%E5%88%97%E5%90%8D%E4%B8%8E-dataframe-%E5%90%8D%E7%9A%84%E4%B8%8A%E4%B8%8B%E6%96%87">5. 列名与 DataFrame 名的上下文</a></li><li class="level-2"><a href="#6-%E5%A4%B1%E8%B4%A5%E8%AF%AD%E4%B9%89">6. 失败语义</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/rsdss_function_reference.md">GitHub 原文 ↗</a><span>dss/docs/rsdss_function_reference.md</span></div><h1 id="rsdss-函数参考">RSDss 函数参考</h1>
+<p>本页提供普通 RSS 与 HIL 完整脚本共用的 DataFrame 函数参考。运行场景见 <a href="tensoreval.html">tensoreval 主指南</a>与 <a href="tensoreval-hil.html">HIL 主指南</a>，工具边界见<a href="README.html">总索引</a>。</p>
+<p>本文记录 <code>tensoreval --dataframe</code> 当前实际注册的 DataFrame 函数。顶层调用先由
+<code>frame_function.rs</code> 或 <code>frame_ops.rs</code> 分派；嵌套表达式由 <code>translate.rs</code> 转为 Polars
+表达式。函数名在顶层分派时转成小写；嵌套列表达式的函数名按原样匹配，必须使用下文的小写形式。</p>
+<h2 id="阅读规则">阅读规则</h2>
+<ul>
+<li>签名从左到右就是 RSS 实参顺序；<code>expr...</code> 表示至少一个表达式；</li>
+<li><code>frame</code>、<code>left</code>、<code>right</code> 必须解析为当前上下文中的 DataFrame，既可引用变量，也可嵌套返回单表的调用；</li>
+<li><code>name/type/direction/mode/how</code> 等控制参数必须是字面量或能解析成对应字符串的名称，
+不能用一列在运行期逐行决定；</li>
+<li>通用整表函数执行后返回一张 DataFrame；<code>height/width</code> 返回一个 RSDss 标量，TSA/DSA 入口按各自多表合同返回；</li>
+<li>单表分派器当前只校验“DataFrame 之前的表达式数量不少于最低值”。下表给出唯一推荐的
+规范签名；多传的表达式可能被忽略或改变选择结果，脚本生成器不得依赖这种兼容行为；</li>
+<li>整表函数和列表达式函数按各节标明的精确 arity 校验；</li>
+<li>Polars 的列类型、null 和溢出错误不会自动修复，会作为 RSDss 执行错误返回。</li>
+</ul>
+<h2 id="1-单表函数">1. 单表函数</h2>
+<p>单表函数的最后一个参数是输入 DataFrame，前面的参数是表达式。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>签名</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>height</code></td>
+<td><code>height(frame)</code></td>
+<td>返回行数标量</td>
+</tr>
+<tr>
+<td><code>width</code></td>
+<td><code>width(frame)</code></td>
+<td>返回列数标量</td>
+</tr>
+<tr>
+<td><code>select</code></td>
+<td><code>select(expr..., frame)</code></td>
+<td>选择或计算列；至少一个表达式</td>
+</tr>
+<tr>
+<td><code>filter</code></td>
+<td><code>filter(select_expr..., predicate, frame)</code></td>
+<td>按最后一个表达式过滤，再选择前面的表达式</td>
+</tr>
+<tr>
+<td><code>with_column</code></td>
+<td><code>with_column(expr, frame)</code></td>
+<td>增加或替换一列</td>
+</tr>
+<tr>
+<td><code>with_columns</code></td>
+<td><code>with_columns(expr..., frame)</code></td>
+<td>增加或替换多列</td>
+</tr>
+<tr>
+<td><code>group_by</code></td>
+<td><code>group_by(key..., frame)</code></td>
+<td>按键分组并聚合全部列</td>
+</tr>
+<tr>
+<td><code>agg</code></td>
+<td><code>agg(group_by(key...), aggregate..., frame)</code></td>
+<td>显式分组聚合</td>
+</tr>
+<tr>
+<td><code>drop_nulls</code></td>
+<td><code>drop_nulls(frame)</code></td>
+<td>删除含 null 的行</td>
+</tr>
+<tr>
+<td><code>drop_nans</code></td>
+<td><code>drop_nans(frame)</code></td>
+<td>删除含 NaN 的行</td>
+</tr>
+<tr>
+<td><code>fill_null</code></td>
+<td><code>fill_null(value, frame)</code></td>
+<td>填充 null</td>
+</tr>
+<tr>
+<td><code>fill_nan</code></td>
+<td><code>fill_nan(value, frame)</code></td>
+<td>填充 NaN</td>
+</tr>
+<tr>
+<td><code>count</code></td>
+<td><code>count(frame)</code></td>
+<td>各列计数</td>
+</tr>
+<tr>
+<td><code>null_count</code></td>
+<td><code>null_count(frame)</code></td>
+<td>各列 null 数</td>
+</tr>
+<tr>
+<td><code>first</code> / <code>last</code></td>
+<td><code>first(frame)</code> / <code>last(frame)</code></td>
+<td>每列首值/末值</td>
+</tr>
+<tr>
+<td><code>reverse</code></td>
+<td><code>reverse(frame)</code></td>
+<td>反转行顺序</td>
+</tr>
+<tr>
+<td><code>cast_all</code></td>
+<td><code>cast_all(type, frame)</code></td>
+<td>全表转换类型</td>
+</tr>
+<tr>
+<td><code>limit</code></td>
+<td><code>limit(n, frame)</code></td>
+<td>取前 <code>n</code> 行；<code>n</code> 必须是数值字面量</td>
+</tr>
+<tr>
+<td><code>tail</code></td>
+<td><code>tail(n, frame)</code></td>
+<td>取后 <code>n</code> 行；<code>n</code> 必须是数值字面量</td>
+</tr>
+<tr>
+<td><code>sum</code> / <code>min</code> / <code>max</code></td>
+<td><code>sum(frame)</code> 等</td>
+<td>按列聚合</td>
+</tr>
+<tr>
+<td><code>mean</code> / <code>median</code></td>
+<td><code>mean(frame)</code> 等</td>
+<td>按列聚合</td>
+</tr>
+<tr>
+<td><code>shift</code></td>
+<td><code>shift(periods, frame)</code></td>
+<td>整表位移</td>
+</tr>
+<tr>
+<td><code>shift_and_fill</code></td>
+<td><code>shift_and_fill(fill, periods, frame)</code></td>
+<td>位移并填充值；实现按末两个表达式依次弹出</td>
+</tr>
+</tbody>
+</table></div>
+<p>别名同时可用：<code>withcolumn</code>、<code>withcolumns</code>、<code>groupby</code>、<code>dropnulls</code>、<code>dropnans</code>、
+<code>fillnull</code>、<code>fillnan</code>、<code>nullcount</code>、<code>castall</code>、<code>aggregate</code>、<code>shiftandfill</code>。</p>
+<p><code>height/width/drop_nulls/drop_nans/count/null_count/first/last/reverse/sum/min/max/mean/ median</code> 的规范形式不含表达式；<code>select/with_columns/group_by</code> 可接收多个表达式；
+<code>filter</code> 的规范形式包含选择表达式和 predicate；当前实现也接受仅有 predicate 的形式，但随后
+选择空列集，不应依赖它保留原列。<code>agg</code> 的第一个表达式必须是
+<code>group_by(...)</code>，其后至少一个聚合表达式。<code>with_column/fill_null/fill_nan/cast_all/limit/ tail/shift</code> 只使用最后一个表达式，<code>shift_and_fill</code> 使用最后两个表达式。</p>
+<p><code>limit/tail</code> 的当前实现只接受解析成浮点字面量的 <code>n</code>，随后按 Rust <code>f64 as u32</code> 转换：
+小数向零截断，负值变成 0，超范围值饱和到 <code>u32::MAX</code>。可移植脚本必须写
+<code>0..=4294967295</code> 内的非负整数字面量，不应利用截断或饱和行为。</p>
+<h3 id="filter-示例"><code>filter</code> 示例</h3>
+<pre><code class="language-text">result = filter(
+    col(bus),
+    col(phase),
+    col(v_mag),
+    col(v_mag) &gt; 1000,
+    voltage
+);
+</code></pre>
+<p>若只想保留全部原列，应显式使用 <code>all()</code> 作为选择表达式。</p>
+<h2 id="2-整表函数">2. 整表函数</h2>
+<p>本节的通用函数与 DSA、TSA、AOE 扩展分别注册。<code>import_df</code> 和 <code>collect_frames</code> 也可直接调用；
+它们以及 <code>aoe-strategy</code> 扩展的输入输出详见<a href="native_workflow_reference.html">原生工作流参考</a>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>签名</th>
+<th>返回</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import_df</code></td>
+<td><code>import_df(path)</code></td>
+<td>从本地 CSV、Parquet 或单表 Excel 读取一张表，路径相对进程工作目录</td>
+</tr>
+<tr>
+<td><code>collect_frames</code></td>
+<td><code>collect_frames(frame...)</code></td>
+<td>按参数顺序返回表，不拼接、不求解</td>
+</tr>
+<tr>
+<td><code>aoe_workflow</code></td>
+<td><code>aoe_workflow(inputs,spec)</code></td>
+<td>固定三表：commands、audit、solvers；要求 <code>aoe-strategy</code></td>
+</tr>
+<tr>
+<td><code>ds_pf_batch</code></td>
+<td><code>ds_pf_batch(20张网络表,snapshots,bindings,para)</code></td>
+<td>固定八表；要求 <code>aoe-strategy</code>，共 23 参数</td>
+</tr>
+<tr>
+<td><code>ds_aoe_snapshot</code></td>
+<td><code>ds_aoe_snapshot(inputs,spec)</code></td>
+<td>固定六表：steps、passes、solvers、voltage、ports、initialization；要求 <code>aoe-strategy</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>后三项尚未登记为 DSA 受管门面；直接调用能力不表示 Agent 参数卡已支持。</p>
+<h3 id="df"><code>df</code></h3>
+<pre><code class="language-text">para = df(alias(&quot;exact&quot;, line_model), alias(&quot;bus_phase,summary&quot;, result));
+timeline = df(alias(arange(0, 3) * 0.01, time_s));
+</code></pre>
+<p><code>df(expr...)</code> 至少接收一个列表达式，不需要输入表；实现是在零列空表上执行 <code>select</code>。
+纯标量表达式通常形成单行，<code>arange</code> 等表达式可以产生多行，广播与长度兼容性遵循 Polars。
+应通过 <code>alias</code> 明确列名，并通过 <code>cast</code> 明确 DSA 所需的整数或布尔类型。
+<code>df()</code> 无参数形式失败；方括号 Tensor 字面量不因此成为通用 DataFrame 行字面量。</p>
+<h3 id="rename--rename_columns"><code>rename</code> / <code>rename_columns</code></h3>
+<pre><code class="language-text">renamed = rename([0, q], [p_w, q_var], frame);
+</code></pre>
+<p>固定 3 个参数：旧列引用、新列引用、输入表。两组引用各可使用单个名称、名称数组、零基
+列序号或名称/序号混合数组；两边长度必须相同。数字在两组参数中都表示输入表的列序号，
+因此新列名若是数字文本必须加引号。序号应为合法的非负整数；越界失败。当前使用 Polars
+非严格重命名，缺失的旧列名不会被改名；重复目标名称等冲突按 Polars 规则失败。</p>
+<h3 id="join"><code>join</code></h3>
+<pre><code class="language-text">joined = join(left, right, left_columns, right_columns, how);
+</code></pre>
+<p>固定 5 个参数。列参数可以是单个名称、逗号分隔字符串或名称数组。当前实现只接受
+<code>inner</code>、<code>left</code>、<code>right</code> 和 <code>full</code> 四种 <code>how</code>；其他值返回 <code>Unsupported join type</code>。
+左右键列表必须非空、长度相同，并且列必须存在；重复列名和后缀处理沿用 Polars join。</p>
+<h3 id="sort"><code>sort</code></h3>
+<pre><code class="language-text">sorted = sort(by, descending, maintain_order, frame);
+</code></pre>
+<ul>
+<li><code>by</code>：一个或多个列名；</li>
+<li><code>descending</code>：与列对应的字符串/数组，<code>true/down/descending/default</code> 为降序，
+<code>false/up/ascending</code> 为升序；</li>
+<li><code>maintain_order</code>：<code>true</code> 或 <code>maintain_order</code> 时保持稳定顺序。</li>
+</ul>
+<p><code>by</code> 必须至少一列。<code>descending</code> 只能给一个值（广播到全部排序列）或与 <code>by</code> 等长；
+未知 direction token 当前按降序处理。<code>maintain_order</code> 的其他值均按 false 处理。</p>
+<p>还存在只有一个输入 DataFrame 时的三参数隐式形式。新脚本应使用四参数显式形式。</p>
+<h3 id="concat"><code>concat</code></h3>
+<pre><code class="language-text">combined = concat(&quot;vertical&quot;, frame1, frame2, frame3);
+</code></pre>
+<p>当前实现有两条显式分支：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>vertical</code></td>
+<td>相同 schema 纵向拼接</td>
+</tr>
+<tr>
+<td><code>diagonal</code></td>
+<td>按列名对角拼接，缺列填 null</td>
+</tr>
+<tr>
+<td><code>horizontal</code></td>
+<td>横向拼接</td>
+</tr>
+</tbody>
+</table></div>
+<p>除 <code>diagonal</code> 和 <code>horizontal</code> 外，当前实现走普通纵向拼接路径；它不会提供
+<code>vertical_relaxed</code> 的类型放宽或 <code>align</code> 的公共列对齐语义。新脚本应只写上述三种明确
+模式。第一个参数固定为模式槽。无参数形式会按变量名排序后拼接上下文中的所有
+DataFrame，依赖范围过大，不应用于仿真脚本。</p>
+<h3 id="pivot"><code>pivot</code></h3>
+<pre><code class="language-text">wide = pivot(on, index, values, aggregate, maintain_order, separator, frame);
+</code></pre>
+<p>固定 7 个参数。<code>on/index/values</code> 接受一个或多个列名，<code>aggregate</code> 是 Polars 聚合表达式，
+<code>maintain_order</code> 是字符串布尔值，<code>separator</code> 用于生成列名。
+<code>on</code> 至少一列；<code>maintain_order</code> 只有忽略大小写后等于 <code>true</code> 才为真。所有列都按严格
+存在规则解析。</p>
+<h3 id="unpivot"><code>unpivot</code></h3>
+<pre><code class="language-text">long = unpivot(on, index, frame);
+</code></pre>
+<p>显式形式固定 3 个参数。只有一个输入表时还支持隐式列名形式，新脚本应使用显式形式。
+显式形式中 <code>on</code> 是展开为 value/variable 行的列，<code>index</code> 是保留的标识列。隐式形式会
+反转参数顺序后按中点分成 <code>on/index</code>，奇数列的划分不直观，仅保留旧脚本兼容。</p>
+<h3 id="import_df_url"><code>import_df_url</code></h3>
+<pre><code class="language-text">frame = import_df_url(&quot;https://example.test/input.csv&quot;);
+</code></pre>
+<p>固定一个 URL 参数，下载后由 DataFrame 文件读取器解析。远程失败返回结构化执行错误。
+URL scheme 只能是 HTTP/HTTPS；解析格式取 URL path 的扩展名：<code>.xls/.xlsx</code> 读取一个
+工作表，<code>.parquet</code> 读取 Parquet，其他扩展名按 CSV 读取。下载使用当前公共 30 秒、
+64 MiB 上限。</p>
+<h3 id="输电网入口with_tsa">输电网入口（<code>with_tsa</code>）</h3>
+<p>当前引擎还通过 <code>frame_ops/tsa.rs</code> 注册以下入口。它们使用独立 TSA 表结构，不接受 DSA
+的 20 张网络表；这组直接调用能力尚未登记到本目录的 DSA 受管 catalog，不能据此推断受管
+产品已经支持。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>签名</th>
+<th>返回表（固定顺序）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ts_import_case</code></td>
+<td><code>ts_import_case(path,import_parameters)</code></td>
+<td><code>case,bus,gen,branch,gencost</code></td>
+</tr>
+<tr>
+<td><code>ts_runpf</code></td>
+<td><code>ts_runpf(case,bus,gen,branch,gencost,parameters)</code></td>
+<td><code>bus,gen,branch,step_summary,metadata</code></td>
+</tr>
+<tr>
+<td><code>ts_runopf</code></td>
+<td><code>ts_runopf(case,bus,gen,branch,gencost,parameters)</code></td>
+<td><code>bus,gen,branch,step_summary,metadata</code></td>
+</tr>
+<tr>
+<td><code>ts_time_series</code></td>
+<td><code>ts_time_series(case,bus,gen,branch,gencost,profiles,events,study,parameters)</code></td>
+<td><code>bus,gen,branch,step_summary,metadata</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>分别固定 2、6、6、9 个参数，并各返回 5 张表。导入参数必须恰好一行，只接受
+<code>gc_object_budget_bytes</code>；求解参数显式指定本地算法包及 digest。输入、单位、后端和时序合同见
+<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/rspower_transmission_timeseries.md#dataframe-%E4%B8%8E-tensoreval">PSA 输电网独立时序</a>。</p>
+<h2 id="3-列表达式函数">3. 列表达式函数</h2>
+<p>以下清单以 <code>translate</code> 的实际执行分支为准，不包含外层单表函数末尾的 DataFrame 参数。
+同名函数可能同时存在于顶层和表达式层，例如 <code>sort(by,...,frame)</code> 排序整张表，
+<code>sort(expr,direction)</code> 排序一个表达式。</p>
+<h3 id="选择器和特殊表达式">选择器和特殊表达式</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>all()</code></td>
+<td>选择全部列</td>
+</tr>
+<tr>
+<td><code>pi()</code></td>
+<td>产生 π 字面量</td>
+</tr>
+<tr>
+<td><code>element()</code></td>
+<td><code>pivot</code> 等列表/聚合上下文中的当前元素</td>
+</tr>
+<tr>
+<td><code>col(name)</code></td>
+<td>按字符串字面量读取一列</td>
+</tr>
+<tr>
+<td><code>cols(name...)</code></td>
+<td>按一个或多个字符串字面量选择多列，至少一个参数</td>
+</tr>
+<tr>
+<td><code>group_by(key...)</code></td>
+<td>仅作为顶层 <code>agg/aggregate</code> 的第一个参数标记分组键；不单独进入普通表达式求值</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="行计数和唯一性">行、计数和唯一性</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reverse(expr)</code></td>
+<td>反转表达式的行顺序</td>
+</tr>
+<tr>
+<td><code>count(expr)</code></td>
+<td>非 null 值计数</td>
+</tr>
+<tr>
+<td><code>null_count(expr)</code></td>
+<td>null 值计数</td>
+</tr>
+<tr>
+<td><code>len(expr)</code></td>
+<td>当前分组/上下文长度</td>
+</tr>
+<tr>
+<td><code>first(expr)</code>, <code>last(expr)</code></td>
+<td>首值、末值</td>
+</tr>
+<tr>
+<td><code>n_unique(expr)</code></td>
+<td>唯一值数量</td>
+</tr>
+<tr>
+<td><code>unique(expr)</code></td>
+<td>唯一值序列</td>
+</tr>
+<tr>
+<td><code>arg_unique(expr)</code></td>
+<td>唯一值首次出现位置</td>
+</tr>
+<tr>
+<td><code>arg_min(expr)</code>, <code>arg_max(expr)</code></td>
+<td>最小值、最大值的位置</td>
+</tr>
+<tr>
+<td><code>is_unique(expr)</code></td>
+<td>每行是否只出现一次</td>
+</tr>
+<tr>
+<td><code>is_duplicated(expr)</code></td>
+<td>每行是否为重复值</td>
+</tr>
+<tr>
+<td><code>head(expr,n)</code>, <code>tail(expr,n)</code></td>
+<td>取表达式头/尾 <code>n</code> 项；<code>n</code> 必须是数值字面量</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nullnan-和布尔">null、NaN 和布尔</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>not(expr)</code></td>
+<td>布尔取反</td>
+</tr>
+<tr>
+<td><code>not_null(expr)</code>, <code>is_null(expr)</code></td>
+<td>非 null/null 判定</td>
+</tr>
+<tr>
+<td><code>drop_nulls(expr)</code></td>
+<td>从表达式中移除 null</td>
+</tr>
+<tr>
+<td><code>not_nan(expr)</code>, <code>is_nan(expr)</code></td>
+<td>非 NaN/NaN 判定</td>
+</tr>
+<tr>
+<td><code>drop_nans(expr)</code></td>
+<td>从表达式中移除 NaN</td>
+</tr>
+<tr>
+<td><code>any_horizontal(expr)</code></td>
+<td>对传入的 selector 表达式做横向 any</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="比较命名和类型">比较、命名和类型</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>eq(left,right)</code>, <code>neq(left,right)</code></td>
+<td>相等、不等比较</td>
+</tr>
+<tr>
+<td><code>eq_missing(left,right)</code>, <code>neq_missing(left,right)</code></td>
+<td>带 missing/null 等价规则的相等、不等比较</td>
+</tr>
+<tr>
+<td><code>lt(left,right)</code>, <code>gt(left,right)</code></td>
+<td>小于、大于</td>
+</tr>
+<tr>
+<td><code>lt_eq(left,right)</code>, <code>gt_eq(left,right)</code></td>
+<td>小于等于、大于等于</td>
+</tr>
+<tr>
+<td><code>alias(expr,name)</code></td>
+<td>把表达式命名为字符串字面量 <code>name</code></td>
+</tr>
+<tr>
+<td><code>cast(expr,type)</code></td>
+<td>转为第 4 节列出的类型</td>
+</tr>
+<tr>
+<td><code>when_then_otherwise(predicate,yes,no)</code></td>
+<td>条件表达式</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="聚合和统计">聚合和统计</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sum(expr)</code>, <code>min(expr)</code>, <code>max(expr)</code></td>
+<td>求和、最小值、最大值；裸字符串参数按列名解释</td>
+</tr>
+<tr>
+<td><code>mean(expr)</code>, <code>avg(expr)</code>, <code>median(expr)</code></td>
+<td>均值、中位数；<code>avg</code> 是 <code>mean</code> 的别名</td>
+</tr>
+<tr>
+<td><code>nan_min(expr)</code>, <code>nan_max(expr)</code></td>
+<td>保留 NaN 规则的最小值、最大值</td>
+</tr>
+<tr>
+<td><code>min_horizontal(expr)</code>, <code>max_horizontal(expr)</code></td>
+<td>对 selector 展开的列做横向最小/最大值</td>
+</tr>
+<tr>
+<td><code>sum_horizontal(expr)</code></td>
+<td>对 selector 展开的列做横向求和，当前固定 <code>ignore_nulls=false</code></td>
+</tr>
+<tr>
+<td><code>std(expr,ddof)</code>, <code>var(expr,ddof)</code></td>
+<td>标准差、方差；<code>ddof</code> 必须是可转为 <code>u8</code> 的数值字面量</td>
+</tr>
+<tr>
+<td><code>dot(left,right)</code></td>
+<td>点积</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="排序筛选位移和累计">排序、筛选、位移和累计</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sort(expr,direction)</code></td>
+<td>排序表达式；<code>true/down/descending</code> 降序，<code>false/up/ascending</code> 升序，其他值也按降序</td>
+</tr>
+<tr>
+<td><code>filter(expr,predicate)</code></td>
+<td>在表达式级按 predicate 过滤 <code>expr</code></td>
+</tr>
+<tr>
+<td><code>shift(expr,periods)</code></td>
+<td>位移；<code>periods</code> 必须是数值字面量</td>
+</tr>
+<tr>
+<td><code>shift_and_fill(expr,periods,fill)</code></td>
+<td>位移并用 <code>fill</code> 表达式填充；<code>periods</code> 必须是数值字面量</td>
+</tr>
+<tr>
+<td><code>cum_count(expr,reverse)</code></td>
+<td>累计计数</td>
+</tr>
+<tr>
+<td><code>cum_sum(expr,reverse)</code></td>
+<td>累计求和</td>
+</tr>
+<tr>
+<td><code>cum_min(expr,reverse)</code>, <code>cum_max(expr,reverse)</code></td>
+<td>累计最小值、最大值</td>
+</tr>
+<tr>
+<td><code>cum_prod(expr,reverse)</code></td>
+<td>累计乘积</td>
+</tr>
+</tbody>
+</table></div>
+<p>累计函数的 <code>reverse</code> 按字符串读取；<code>cum_count/cum_min/cum_max/cum_prod</code> 忽略大小写后匹配
+<code>true</code>，<code>cum_sum</code> 只匹配小写 <code>true</code>。推荐统一写 <code>&quot;true&quot;</code> 或 <code>&quot;false&quot;</code>；数值 <code>1</code> 不表示反向。</p>
+<h3 id="数学函数">数学函数</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>abs(expr)</code>, <code>sign(expr)</code></td>
+<td>绝对值、符号</td>
+</tr>
+<tr>
+<td><code>exp(expr)</code>, <code>log1p(expr)</code></td>
+<td>指数、<code>ln(1+x)</code></td>
+</tr>
+<tr>
+<td><code>log(expr,base)</code></td>
+<td>以表达式 <code>base</code> 为底的对数</td>
+</tr>
+<tr>
+<td><code>pow(expr,exponent)</code></td>
+<td>幂；指数必须是数值字面量</td>
+</tr>
+<tr>
+<td><code>sqrt(expr)</code>, <code>cbrt(expr)</code></td>
+<td>平方根、立方根</td>
+</tr>
+<tr>
+<td><code>sin</code>, <code>cos</code>, <code>tan</code>, <code>cot</code></td>
+<td><code>fn(expr)</code>，输入按弧度</td>
+</tr>
+<tr>
+<td><code>arcsin</code>, <code>arccos</code>, <code>arctan</code></td>
+<td><code>fn(expr)</code>，结果按弧度</td>
+</tr>
+<tr>
+<td><code>sinh</code>, <code>cosh</code>, <code>tanh</code></td>
+<td>双曲函数 <code>fn(expr)</code></td>
+</tr>
+<tr>
+<td><code>arcsinh</code>, <code>arccosh</code>, <code>arctanh</code></td>
+<td>反双曲函数 <code>fn(expr)</code></td>
+</tr>
+<tr>
+<td><code>degrees(expr)</code>, <code>radians(expr)</code></td>
+<td>弧度转角度、角度转弧度</td>
+</tr>
+<tr>
+<td><code>floor(expr)</code>, <code>ceil(expr)</code></td>
+<td>向下、向上取整</td>
+</tr>
+<tr>
+<td><code>round(expr,decimals)</code></td>
+<td>按小数位数取整；<code>decimals</code> 必须是可转为 <code>u32</code> 的数值字面量</td>
+</tr>
+<tr>
+<td><code>arange(start,end[,step[,dtype]])</code></td>
+<td>生成范围；默认 <code>step=1</code>、<code>dtype=i32</code>，step 和 dtype 必须是字面量</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="字符串函数">字符串函数</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>函数</th>
+<th>行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>split(expr,by)</code></td>
+<td>按表达式 <code>by</code> 分割字符串</td>
+</tr>
+<tr>
+<td><code>starts_with(expr,prefix)</code>, <code>ends_with(expr,suffix)</code></td>
+<td>前缀、后缀判定</td>
+</tr>
+<tr>
+<td><code>contains(expr,pattern[,strict])</code></td>
+<td>正则包含匹配；<code>strict</code> 默认为 true，决定无效正则是否报错</td>
+</tr>
+<tr>
+<td><code>replace(expr,pattern,value[,literal])</code></td>
+<td>替换第一个匹配；<code>literal</code> 默认为 true，false 时按正则模式</td>
+</tr>
+<tr>
+<td><code>find(expr,pattern[,strict])</code></td>
+<td>返回匹配位置；<code>strict</code> 默认为 true</td>
+</tr>
+<tr>
+<td><code>slice(expr,offset,length)</code></td>
+<td>字符串切片，不是 DataFrame 行切片</td>
+</tr>
+<tr>
+<td><code>to_lowercase(expr)</code>, <code>to_uppercase(expr)</code></td>
+<td>转为小写、大写</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>replace</code> 的 <code>literal</code> 与 <code>contains/find</code> 的 <code>strict</code> 在当前实现中经数值转换后判断是否大于
+零。省略时为 true；显式启用/禁用应写数值 <code>1/0</code>。裸 <code>true/false</code> 以及字符串
+<code>&quot;true&quot;/&quot;false&quot;</code> 不是此处的布尔字面量，它们转为零，因此都关闭该选项。
+<code>contains</code> 的第三参数在翻译器中局部命名为 <code>literal</code>，但传给 Polars 的实际语义是
+<code>strict</code>；它不提供字面子串匹配开关，需要字面模式时应先转义正则特殊字符。
+例如 <code>contains(&quot;aa&quot;, &quot;.&quot;, 1)</code> 返回 true；无效模式 <code>&quot;[&quot;</code> 在 strict=1 时失败，
+strict=0 时产生 null。</p>
+<h3 id="只在-arity-校验器中出现的名称">只在 arity 校验器中出现的名称</h3>
+<p><code>sum_col</code>、<code>min_col</code>、<code>max_col</code>、<code>mean_col</code>、<code>avg_col</code>、<code>median_col</code> 当前会通过
+<code>is_fun_arg_num_ok</code>，但 <code>translate</code> 没有对应执行分支，调用会返回
+<code>Unimplemented function</code>。它们不属于可用函数，文档和机器 catalog 不把它们列入
+supported 集合。</p>
+<h3 id="字面量参数总表">字面量参数总表</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>参数族</th>
+<th>必须是字面量的函数</th>
+<th>接受值/默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>列名</td>
+<td><code>col,cols,alias</code>，整表 join/sort/pivot/unpivot</td>
+<td>字符串、裸名称或名称数组；裸名称不读取同名列值</td>
+</tr>
+<tr>
+<td>类型</td>
+<td><code>cast,cast_all,arange</code> 的 dtype</td>
+<td>第 4 节类型名；<code>arange</code> 默认 <code>i32</code></td>
+</tr>
+<tr>
+<td>行数/位移</td>
+<td><code>head,tail,shift,shift_and_fill,limit</code></td>
+<td>数值字面量；各函数再转换到目标整数类型</td>
+</tr>
+<tr>
+<td>统计参数</td>
+<td><code>std,var,round</code></td>
+<td><code>ddof -&gt; u8</code>，<code>decimals -&gt; u32</code></td>
+</tr>
+<tr>
+<td>字符串模式</td>
+<td><code>contains,replace,find</code> 的末参数</td>
+<td>默认均启用；显式用数值 <code>1/0</code>，按 <code>u8</code> 转换后是否大于零判断</td>
+</tr>
+<tr>
+<td>累计方向</td>
+<td><code>cum_*</code> 的 <code>reverse</code></td>
+<td>字符串 <code>&quot;true&quot;</code> 反向；<code>cum_sum</code> 区分大小写</td>
+</tr>
+<tr>
+<td>排序方向</td>
+<td>表达式 <code>sort</code> 的 direction</td>
+<td><code>false/up/ascending</code> 升序，其余值降序</td>
+</tr>
+</tbody>
+</table></div>
+<p>省略可选参数时只应用表中明确写出的默认值。null 不是“省略”：传入 null 后由表达式或
+Polars 类型规则处理，不能代替缺省实参。数值参数的兼容转换器会把字符串、null 和目标类型越界值
+回退为零；脚本应主动给出合法数值，不能把这种回退误认为类型验证或默认值。</p>
+<h2 id="4-类型名称">4. 类型名称</h2>
+<p><code>cast</code>/<code>cast_all</code> 支持基础类型短名及时间类型，包括：</p>
+<pre><code class="language-text">i8 i16 i32 i64 i128
+u8 u16 u32 u64 u128
+f32 f64
+str bool binary null unknown
+date time
+datetime[ms] datetime[μs] datetime[ns]
+duration[ms] duration[μs] duration[ns]
+</code></pre>
+<p><code>datetime[unit,timezone]</code> 还可携带 Chrono 能解析的时区。微秒单位使用字符 <code>μs</code>；写成
+<code>us</code> 会回退到毫秒。未知类型会回退为 Polars <code>Unknown(Any)</code>，因此脚本生成器应只使用
+参考中列出的类型。</p>
+<h2 id="5-列名与-dataframe-名的上下文">5. 列名与 DataFrame 名的上下文</h2>
+<pre><code class="language-text">col(bus)       // 读取 bus 列
+alias(1, bus)  // 生成名为 bus 的列
+select(..., bus) // 最后一个 bus 是 DataFrame 变量
+</code></pre>
+<p>DataFrame 参数位置还保留 <code>frame_columns</code> 兼容后缀：当 <code>frame</code> 已在执行上下文中时，
+解析器生成一张只有 <code>columns:str</code> 列的列名表，例如 <code>select(all(), input_columns)</code> 可查看已注入
+<code>input</code> 的列名。该后缀不提供 dtype，也不会自动把依赖名改写成 <code>input</code>；引用脚本声明产生的
+表时不能依靠它建立依赖。避免给实际 DataFrame 变量使用 <code>_columns</code> 后缀，以免被特殊解析。</p>
+<p>相同裸名称在不同参数位置具有不同含义。生成脚本时应优先保留清楚的变量名，例如
+<code>bus_table</code>、<code>voltage_result</code>，并用 <code>col(...)</code> 显式访问列。</p>
+<h2 id="6-失败语义">6. 失败语义</h2>
+<ul>
+<li>arity 不符合注册规则：<code>InvalidArgumentCount</code> 或解析阶段的 wrong-number 错误；</li>
+<li>DataFrame 变量不存在：<code>MissingDataFrame</code>；</li>
+<li>函数已通过名称校验但没有执行分支：<code>UnsupportedFunction</code>/<code>Unimplemented function</code>；</li>
+<li>列不存在、类型不兼容或 Polars 操作失败：<code>Polars</code>；</li>
+<li>字符串控制参数、URL、隐式表上下文或 DSA 语义无效：<code>OperationFailed</code>。</li>
+</ul>
+<p>这些错误都终止当前 ExprGraph 求值，不产生部分声明结果。<code>tensoreval --df</code> 将失败映射为
+非零退出码；调用方应同时保留标准输出和标准错误以取得完整诊断。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

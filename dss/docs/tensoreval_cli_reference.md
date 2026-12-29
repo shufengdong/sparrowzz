@@ -21,7 +21,7 @@ tensoreval [参数] 输入
 
 ## 0. 快速开始：运行仓库中的 bundle 并保存结果
 
-获取程序可访问[下载地址](https://sgool.zju.edu.cn/zh-CN/solutions/calculator/)。
+获取相应版本的程序及运行库后，按照本页的构建和功能说明核对所需能力。
 首次选择输入、运行示例与结果判读统一见 [tensoreval 主指南](tensoreval.md)。
 本页维护参数组合、构建功能和输出合同；结果范围、格式与覆盖规则见[输出协议](#3-输出协议)。
 

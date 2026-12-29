@@ -1,0 +1,182 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>主配微一体化电网仿真与验证平台 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%A0%B8%E5%BF%83%E8%AE%A1%E7%AE%97%E4%BD%93%E7%B3%BB">核心计算体系</a></li><li class="level-2"><a href="#%E4%B8%BB%E9%85%8D%E5%BE%AE%E4%B8%80%E4%BD%93%E5%8C%96%E4%BB%BF%E7%9C%9F">主配微一体化仿真</a></li><li class="level-2"><a href="#%E5%85%B8%E5%9E%8B%E7%A0%94%E7%A9%B6%E4%B8%8E%E5%BA%94%E7%94%A8">典型研究与应用</a></li><li class="level-2"><a href="#%E5%B7%A5%E5%85%B7%E7%BB%84%E5%90%88">工具组合</a></li><li class="level-2"><a href="#%E4%BB%8E%E8%BD%AF%E4%BB%B6%E4%BB%BF%E7%9C%9F%E5%88%B0%E5%AE%9E%E7%89%A9%E9%AA%8C%E8%AF%81">从软件仿真到实物验证</a></li><li class="level-2"><a href="#%E5%AE%9E%E9%AA%8C%E4%BA%A4%E4%BB%98%E5%86%85%E5%AE%B9">实验交付内容</a></li><li class="level-2"><a href="#%E4%BA%A7%E5%93%81%E4%BC%98%E5%8A%BF">产品优势</a></li><li class="level-2"><a href="#%E6%8A%80%E6%9C%AF%E8%B5%84%E6%96%99%E4%B8%8E%E6%A1%88%E4%BE%8B">技术资料与案例</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/products/simulation-validation.md">GitHub 原文 ↗</a><span>products/simulation-validation.md</span></div><h1 id="主配微一体化电网仿真与验证平台">主配微一体化电网仿真与验证平台</h1>
+<blockquote>
+<p>产品愿景与目标形态</p>
+</blockquote>
+<p>面向电网分析、能源管理、微电网控制器研发、算法工程与测试团队，提供覆盖输电主网、配电网、微电网及分布式能源的<strong>主配微一体化仿真与验证平台</strong>。平台将 RSPower 的输电网分析能力与 PSA 的三相配电网及微电网计算能力结合，统一组织电网模型、时间轴、边界交换、控制策略和实验结果，实现从单网分析、多层级联合仿真到控制器在环的完整研究流程。</p>
+<h2 id="核心计算体系">核心计算体系</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>核心技术</th>
+<th>计算能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主网</td>
+<td>RSPower、PSA TSA</td>
+<td>平衡交流网络潮流（PF）、最优潮流（OPF）、状态估计、独立准静态时序及周期优化调度</td>
+</tr>
+<tr>
+<td>配电网</td>
+<td>PSA DSA</td>
+<td>三相不平衡潮流、辐射状及非辐射状网络分析、QSTS、短路、谐波、状态估计及 RMS 动态研究</td>
+</tr>
+<tr>
+<td>微电网</td>
+<td>PSA DSA、AOE</td>
+<td>光伏、储能、负荷、分布式电源和开关建模，设备控制、微网运行优化及动态响应研究</td>
+</tr>
+<tr>
+<td>主配微协同</td>
+<td>PSA TD、TensorEval-HELICS</td>
+<td>多层级电网连接、PCC 电压与功率边界交换、时间协调、分区耦合及联合结果分析</td>
+</tr>
+<tr>
+<td>控制器验证</td>
+<td>TensorEval-HIL、PLCC、NIO</td>
+<td>软件在环、真实控制器通信闭环、物理 I/O 在环及控制策略评价</td>
+</tr>
+</tbody>
+</table></div>
+<p>RSPower 是可编程的电力系统分析算法包，采用 MATPOWER 风格的母线、发电机、支路与成本数据模型，提供交流潮流、最优潮流和状态估计算法，并通过张量、稀疏矩阵及优化求解能力执行计算。PSA TSA 将主网数值计算组织为独立网络会话、时序研究和主配协同计算模块。PSA DSA 负责三相不平衡配电网及微电网的设备级建模和求解，两类网络通过明确的物理边界及时间合同连接。</p>
+<h2 id="主配微一体化仿真">主配微一体化仿真</h2>
+<pre><code class="language-mermaid">flowchart TB
+    OPF[主网计划与运行优化]
+    TSA[输电主网&lt;br/&gt;RSPower / PSA TSA]
+    DSA[三相配电网&lt;br/&gt;PSA DSA]
+    MG1[微电网 A&lt;br/&gt;光伏 / 储能 / 负荷]
+    MG2[微电网 B&lt;br/&gt;光储充 / 分布式电源]
+    Ctrl[AOE / PLCC / 客户控制器]
+    OPF --&gt;|计划与约束| TSA
+    TSA --&gt;|接口电压与运行约束| DSA
+    DSA --&gt;|聚合有功 / 无功| TSA
+    DSA --&gt;|PCC 电压| MG1
+    MG1 --&gt;|PCC 功率| DSA
+    DSA --&gt;|PCC 电压| MG2
+    MG2 --&gt;|PCC 功率| DSA
+    Ctrl &lt;--&gt;|量测与调节命令| MG1
+    Ctrl &lt;--&gt;|量测与调节命令| MG2
+    Ctrl &lt;--&gt;|量测与协调控制| DSA
+    Sync[联合仿真时间协调与结果管理&lt;br/&gt;TensorEval-HELICS]
+    Sync -.- TSA
+    Sync -.- DSA
+    Sync -.- MG1
+    Sync -.- MG2
+</code></pre>
+<p>主网采用平衡交流网络模型进行潮流、状态分析和优化调度，配电网采用完整的三相模型计算不平衡运行状态，微网根据设备及控制模型计算分布式能源、储能和负荷的响应。主配、配微网络通过公共连接点（PCC）交换物理边界与控制信息。</p>
+<p>上层网络向下层传递电压与运行约束，下层网络将实际有功、无功和运行状态反馈至上层，使多层级电网能够共同参与运行评价。具体接口映射、耦合算法和时间约定见<a href="../docs/grid-simulation.html">主配微仿真技术导航</a>。</p>
+<p>平台支持多馈线、多微网和多控制器的组合研究，在不同时间尺度上协调运行计划、配网 QSTS、微网本地控制及适用的 RMS 动态响应。主网优化与各层电气约束共同纳入系统运行评价，使局部微网策略的影响能够传递到配网和主网，主网运行状态的变化也能够反馈到微网。</p>
+<h2 id="典型研究与应用">典型研究与应用</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>研究场景</th>
+<th>一体化仿真价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主配协同运行</td>
+<td>在主网潮流或周期 OPF 中考虑配网的实际功率需求，分析主网电压变化对馈线的影响</td>
+</tr>
+<tr>
+<td>配微协调优化</td>
+<td>分析多个微网的光伏出力、储能调度和负荷变化对馈线电压、容量与损耗的影响</td>
+</tr>
+<tr>
+<td>主配微多层级调度</td>
+<td>联合评估主网运行计划、配网约束和微网经济运行策略，研究分层功率分配与灵活性调用</td>
+</tr>
+<tr>
+<td>分布式能源承载力</td>
+<td>对光伏、储能、电动汽车及可控负荷开展时序扫描，评价电压越限、反送功率和网络拥塞</td>
+</tr>
+<tr>
+<td>故障与恢复策略</td>
+<td>在适用的电气模型和时间尺度下分析配微故障、拓扑变化、供电恢复及控制器配合</td>
+</tr>
+<tr>
+<td>多控制器联合验证</td>
+<td>在同一主配微物理研究中接入虚拟控制器、参考核心板和客户控制器，比较协调策略与实际设备行为</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="工具组合">工具组合</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>主要功能</th>
+<th>典型应用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TensorEval</td>
+<td>RSPower 主网 PF/OPF/状态估计、PSA 配微网独立计算、主配协同、RSS 脚本、数据表处理和本地 AOE 策略</td>
+<td>输配微网分析、方案设计、优化计算、算法回归</td>
+</tr>
+<tr>
+<td>TensorEval-HIL</td>
+<td>保护场景、外部 PLCC 闭环、虚拟终端、通信异常和紧凑实时循环</td>
+<td>真实控制器策略验证、故障场景、I/O 联调</td>
+</tr>
+<tr>
+<td>TensorEval-HELICS</td>
+<td>HELICS 多角色协调、RMS 与 QSTS 联合仿真、RSPower TSA 与 PSA DSA 主配微边界耦合</td>
+<td>主配微分层协同、多微网及分布式控制研究</td>
+</tr>
+</tbody>
+</table></div>
+<p>工具套件提供一致的网络模型语义、可复现的场景配置和标准结果合同。主网使用 MATPOWER 风格的数据结构、RSPower 算法包与输电网数据表；配网及微网使用 DSS、RSS、rssbundle 或网络 Parquet 表。联合研究通过案例配置组织各层模型和连接关系，并复用准备好的模型资产。策略可在本地执行，也可委派给独立控制器，便于将仿真验证结果用于真实设备的开发和测试。</p>
+<h2 id="从软件仿真到实物验证">从软件仿真到实物验证</h2>
+<pre><code class="language-mermaid">flowchart LR
+    A[RSPower 主网 / PSA 配微网模型与策略] --&gt; B[独立电网计算及主配协同]
+    B --&gt; C[外部控制器协议闭环]
+    C --&gt; D[ARM 核心板实机运行]
+    D --&gt; E[真实 I/O 与控制器在环]
+    E --&gt; F[可复核的运行结果与实验报告]
+    B --&gt; G[HELICS 主配微一体化联合研究]
+    G --&gt; C
+</code></pre>
+<p>控制策略首先在标准或客户网络模型上进行软件验证。随后，可将策略委派给独立运行的 PLCC，或为客户设备配置适用的通信接口。真实控制器通过网络或物理 I/O 交换量测和命令，仿真系统推进模型并计算物理反馈。</p>
+<p>HELICS 用于角色之间的时间协调和边界交换，HIL 负责面向真实设备的实时推进与信号交互。两者通过明确的模型、时钟、通信和数据合同支持复杂的多控制器系统验证。</p>
+<h2 id="实验交付内容">实验交付内容</h2>
+<ul>
+<li>主配微网络及场景配置、RSPower 算法包、控制模型、PCC 与设备通信映射。</li>
+<li>仿真工具和所需运行环境、模型准备与运行指南。</li>
+<li>主网潮流及优化结果、配网与微网三相物理结果、PCC 交换轨迹、量测、命令、时序及异常状态等结果数据。</li>
+<li>数值对比、策略判定、运行记录和可复现的验证案例。</li>
+</ul>
+<h2 id="产品优势">产品优势</h2>
+<ul>
+<li>支持标准网络、客户网络及可重复使用的场景库，统一管理模型、策略、设备映射、扰动和判据。</li>
+<li>将主网运行优化、三相配网约束与微网控制纳入同一研究，从全网角度评估局部控制决策及多微网协同效果。</li>
+<li>支持软件在环、真实控制器通信闭环及物理 I/O 在环等实验模式，并在同一场景下对照控制效果。</li>
+<li>支持虚拟终端与实物终端混合，评估多个控制器及其策略之间的协调行为。</li>
+<li>面向相量动态及策略级协调测试提供实时计算、工业 I/O、时钟同步、时序诊断与安全状态管理。</li>
+<li>支持批量测试、参数扫描、异常试验、结果回放与验证报告，为控制器研发和版本升级提供可复核的测试依据。</li>
+</ul>
+<p>产品的核心研究范围为电力系统相量模型、控制策略及系统协调。实验规格按模型适用范围、硬件接口、实时周期与验证目标定义，并提供相应的数值和时序验收依据。</p>
+<h2 id="技术资料与案例">技术资料与案例</h2>
+<ul>
+<li><a href="../docs/grid-simulation.html">主配微仿真技术与案例导航</a>及<a href="README.html">产品总览</a></li>
+<li><a href="../rspower/README.html">RSPower 算法与案例</a></li>
+<li><a href="../dss/docs/README.html">仿真工具文档总览</a></li>
+<li><a href="../rspower/docs/OPF.html">RSPower 最优潮流算法说明</a>及<a href="https://github.com/shufengdong/sparrowzz/tree/master/rspower/data">输电网模型案例</a></li>
+<li><a href="../dss/helics/td_tsa_dsa/README.html">IEEE118／IEEE123 主配协同</a></li>
+<li><a href="../dss/helics/transmission_distribution_microgrid/README.html">IEEE118／IEEE34／ISource 主配微协同</a></li>
+<li><a href="../dss/helics/ieee34_one_microgrid/README.html">IEEE34 配网与一个微网</a>、<a href="../dss/helics/ieee34_three_microgrids/README.html">IEEE34 配网与三个微网</a></li>
+<li><a href="../dss/docs/tensoreval.html">TensorEval</a></li>
+<li><a href="../dss/docs/tensoreval-hil.html">TensorEval-HIL</a>及<a href="../dss/hil/README.html">案例</a></li>
+<li><a href="../dss/docs/tensoreval-helics.html">TensorEval-HELICS</a>及<a href="../dss/helics/README.html">案例</a></li>
+<li><a href="reference-platform.html">参考平台与实物验证</a></li>
+</ul>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

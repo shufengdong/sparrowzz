@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>IEEE123 光储微网双 AOE 原生 RSDss 案例 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%9E%84%E5%BB%BA%E4%B8%8E%E8%BF%90%E8%A1%8C">构建与运行</a></li><li class="level-2"><a href="#%E8%BE%93%E5%87%BA%E4%B8%8E%E7%8B%AC%E7%AB%8B%E9%AA%8C%E6%94%B6">输出与独立验收</a></li><li class="level-2"><a href="#%E7%94%B5%E6%B0%94%E6%A8%A1%E5%9E%8B%E4%B8%8E%E4%B8%A4%E4%B8%AA%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%9E%8B">电气模型与两个控制模型</a></li><li class="level-2"><a href="#%E6%A1%88%E4%BE%8B%E6%8B%93%E6%89%91%E5%9B%BE">案例拓扑图</a></li><li class="level-2"><a href="#%E6%A8%A1%E5%9E%8B%E8%BE%B9%E7%95%8C">模型边界</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/README.md">GitHub 原文 ↗</a><span>dss/strategies/ieee123_microgrid_aoe/README.md</span></div><h1 id="ieee123-光储微网双-aoe-原生-rsdss-案例">IEEE123 光储微网双 AOE 原生 RSDss 案例</h1>
+<p>当前案例按运行成功与有效输出验收，OpenDSS 独立对标工具及下述既有数值作为可选研究和历史记录；详见<a href="../../docs/example_acceptance.html">案例验收规则</a>。</p>
+<p>当前入口是 <a href="../../../../../dss/strategies/ieee123_microgrid_aoe/native/main.rss"><code>native/main.rss</code></a>：一次 <code>tensoreval</code> 进程调用通用 <code>ds_aoe_snapshot(inputs, spec)</code>，加载原来的 <code>aoes/grid.csv</code>、<code>aoes/island.csv</code>，继续使用 PSA 的 <code>AoeSnapshotDriver</code> 完成初始化、提案、反馈、提交。并离网、日前优化、规则对照和切复负荷均由原双 AOE 决定；Rust 公共函数不包含本案例设备名或策略分支。</p>
+<p><a href="https://github.com/shufengdong/sparrowzz/tree/master/dss/strategies/ieee123_microgrid_aoe/native/cases"><code>native/cases/</code></a> 保存12场景的分钟CSV和每场景两种策略的声明式配置。配置指定原电气模板、字段绑定、逐相物理读数、候选SOC、同时状态更新及最终硬约束。分钟求解沿用原生 Storage GFL/GFM 与 PV 门槛；SOC只在接受后提交一次。运行期间不调用案例专用 Rust 示例或 Python 业务计算。</p>
+<p>本轮12场景×2策略的24条完整日轨迹已通过独立验收：34,560次唯一能量提交、43,815次真实物理试算，以及9,815,040个母线相电压样本均已与本次重新运行的原示例逐分钟核对。身份、数学、逐相安全与quota重试证据见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/experiments/native-migration/verification.md">原生迁移验证</a>。</p>
+<p>双模型与电气背景见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/docs/aoe-control-explained.md">控制策略</a>、<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/docs/technical-guide.md">技术说明</a>、<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/docs/milp-walkthrough.md">日前数学</a>。此前专用示例入口、第三版数字和产物说明保存在<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/docs/history/README-before-native.md">迁移前入口归档</a>；旧 <code>results/v1</code>、<code>results/v2</code>、<code>results/v3</code> 保留原位。历史结果不代表本次检出已经通过原生迁移验证。</p>
+<h2 id="构建与运行">构建与运行</h2>
+<p>独立 HIL 案例已包含全部运行资源。在 <code>dss/hil/rss_controller</code> 目录执行
+<code>tensoreval-hil --df --hil-config ieee123.toml ieee123.rss</code>，即可在外部 PLCC 执行 AOE；
+物理求解与后处理继续沿用原 RSS。独立 HIL 配置只描述控制器与通信，
+命令、后端和真实运行记录见 <a href="../../docs/tensoreval-hil.html">HIL 使用说明</a>及 <a href="../../hil/rss_controller/README.html">完整 RSS 控制器案例</a>。</p>
+<p>以下命令从 eig-rs 根目录执行。MUMPS用于不平衡完整网络的 Newton 求解：</p>
+<pre><code class="language-bash">cargo +1.99.0 build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy \
+  --bin tensoreval --target-dir target/psa-full-regression-cache-20261204
+
+CASE=sparrowzz/dss/strategies/ieee123_microgrid_aoe
+BIN=target/psa-full-regression-cache-20261204/release/tensoreval
+
+# 输出目录必须不存在。脚本冻结完整案例、核心源码、可执行文件及哈希，然后exec一次冻结的tensoreval。
+&quot;$CASE/native/run.sh&quot; &quot;$BIN&quot; tou__normal optimized /tmp/ieee123-native-one
+
+# 12场景×2策略，每次运行各自拥有独立的双AOE状态和能量事务。
+&quot;$CASE/native/run_suite.sh&quot; &quot;$BIN&quot; /tmp/ieee123-native-suite 2
+</code></pre>
+<p><code>run.sh</code> 不重建双AOE、不重新生成场景、不计算命令或SOC。直接使用仓库已展开的配置即可运行。只有修改离线配置映射时才运行 <code>python3 &quot;$CASE/scripts/build_native_config.py&quot;</code>；它读取原场景，展开与原 <code>optimizer::forecast_values</code> 一致的常量和96段初始化约束，不改写原模板、原CSV模型、点表或场景。</p>
+<h2 id="输出与独立验收">输出与独立验收</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>输出</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>steps.csv</code></td>
+<td>1440个接受步的输入与物理读数JSON、命令、提交前后状态、尝试次数</td>
+</tr>
+<tr>
+<td><code>passes.csv</code></td>
+<td>每个模型每个阶段的真实动作/事件/命令与模型、配置、点表哈希</td>
+</tr>
+<tr>
+<td><code>solvers.csv</code></td>
+<td>真实求解调用，优化只能初始化一次，规则必须为零</td>
+</tr>
+<tr>
+<td><code>voltage.csv</code></td>
+<td>每分钟全部母线相电压及按显式基准得到的标幺值</td>
+</tr>
+<tr>
+<td><code>ports.csv</code></td>
+<td>每轮候选字段绑定的请求与实际应用审计</td>
+</tr>
+<tr>
+<td><code>initialization.csv</code></td>
+<td>两模型初始化记录，保留MILP完整1152个变量供独立复算</td>
+</tr>
+<tr>
+<td><code>_inputs/</code></td>
+<td>本次冻结的完整案例、实际配置、输入、二进制与核心源码副本及哈希</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个候选都须满足真实模式/开合回读、关键母线逐个带电、PCC逐相不反送、储能逐相P/Q容量与SOC边界。初始化发布计划前同样由通用表达式独立检查96段功率平衡、充放电互斥、SOC递推、终值和完整目标；优化器状态为 optimal 不能替代这些校验。</p>
+<p>迁移验收使用本次重新构建的原示例作为独立物理基准，并对完整12×2轨迹逐分钟检查。原示例只用于比较，当前运行入口不调用它：</p>
+<pre><code class="language-bash"># REFERENCE为本次从最新原示例生成的新目录；不要拿旧历史数字冒充本次基准。
+python3 &quot;$CASE/scripts/verify_native_migration.py&quot; /tmp/ieee123-native-suite &quot;$REFERENCE&quot;
+</code></pre>
+<p>验收器先检查三份冻结清单、基准identity/execution、实际输入CSV与原场景/接受值的链接、每次扫描的模型/配置/点表哈希，再独立读取六张原生输出表，对比原示例的全部分钟功率、逐相P/Q、SOC、离散状态、尝试次数和全部母线相电压；另行复算每轮真实端口的候选能量、日前数学、双AOE阶段与唯一提交。输出 <code>native-migration.json</code>；少于24条轨迹时只属于局部点检。</p>
+<h2 id="电气模型与两个控制模型">电气模型与两个控制模型</h2>
+<ul>
+<li>完整 IEEE123 馈线，<code>sw5</code> 在 97—197 之间定义微网边界，网络为 4.16 kV。</li>
+<li>光伏 800 kW / 800 kVA、储能 800 kW / 800 kVA / 6000 kWh，均在 0.48 kV 侧，分别经 1 MVA 变压器接入 108、101。</li>
+<li>24 小时，10:00—16:00 离网。日前计划每15分钟一段，物理步为1分钟；AOE在每步的明确阶段扫描，必要时同分钟重试。</li>
+<li>并网经济调度：<code>aoes/grid.csv</code> 的 MILP 动作在 SyncAoe 中调用 HiGHS 求解96段计划；计划校验后由同一模型的分钟分支执行，并根据真实逐相 PCC 量测纠偏；每相均不得反送。</li>
+<li>离网功率平衡：<code>aoes/island.csv</code> 协调光储和分级负荷，普通 A 相组先切、重要 B 相组后切，优先保持关键 C 相组；按裕度及 300 s 保持时间逐组恢复。</li>
+<li>两个真实 <code>SyncAoe</code> 实例在每阶段均扫描，CSV门控使物理命令权限按模式互斥；恢复并网时离网模型也执行历史清理。日前求解仅在初始化触发，分钟重试不重新求解；求解墙钟耗时单列审计，不推进仿真时钟。</li>
+</ul>
+<p>SyncAoe 同时支持显式启用 <code>SOLVE</code>、<code>NLSOLVE</code>、<code>SIMPLEMILP</code>、<code>MILP</code>、<code>NLP</code>；NLP 使用真实 IPOPT 并报告局部最优，失败或超时整轮回滚。接口与资源限制见 <a href="https://github.com/shufengdong/eig-rc/blob/master/eig-aoe/docs/sync-solvers.md">同步求解器说明</a>，独立 <a href="../../../../../dss/strategies/ieee123_microgrid_aoe/experiments/sync-solvers/sync-nlp.csv">NLP CSV</a> 和 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/experiments/sync-solvers/sync_nonlinear.rs">真实采样测试</a> 可用于教学。验证记录见 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/experiments/sync-solvers/verification.md">核心及案例检查</a>。</p>
+<h2 id="案例拓扑图">案例拓扑图</h2>
+<p><a href="../../../../../dss/strategies/ieee123_microgrid_aoe/topology.svg">topology.svg</a> 为原生矢量图，左侧展示完整馈线，右侧放大 <code>sw5</code> 下游微网，标明光储接入变压器、低压母线、三类负荷及 <code>L107</code> / <code>L104</code> 切负荷端口。线条、节点和文字均为 SVG 元素，没有嵌入位图。</p>
+<p><img src="../../../../../dss/strategies/ieee123_microgrid_aoe/topology.svg" alt="IEEE123 完整馈线与光储微网局部拓扑" /></p>
+<p>图中保留来源模型的辅助母线与新增低压母线，共 134 个实际母线；136 个两端元件按 133 组连接绘制，同端点多相调压器按组表示。IEEE123 是馈线名称，不意味着派生模型恰有 123 个母线记录。原模型中的 <code>300_OPEN</code>、<code>94_OPEN</code> 是独立端点，不与 <code>300</code>、<code>94</code> 合并。图示并网连接，离网时断开 <code>sw5</code>；三类负荷的重要性是本案例指定的。该图不展示任何时刻的潮流结果。</p>
+<p><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/scripts/draw_topology.py">draw_topology.py</a> 从本目录冻结的 DSS 声明、负荷及母线坐标生成 SVG，核对所有连接、微网分区、光储接入位置和分相负荷额定值，并将输入 SHA-256 与连接清单写入 <a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">topology-check.json</a>。从 eig-rs 工作区根目录运行以下命令即可重新生成，不会改写仿真模型、策略或场景：</p>
+<pre><code class="language-bash">python3 sparrowzz/dss/strategies/ieee123_microgrid_aoe/scripts/draw_topology.py
+</code></pre>
+<p>上述相对路径以 eig-rs 工作区根目录为起点；也可使用脚本绝对路径。</p>
+<h2 id="模型边界">模型边界</h2>
+<p>每分钟是独立的原生快照，调压器保留原物理tap与元数据并由配置冻结自动动作。GFM采用 <code>psa_gfm_approx_v1</code>、<code>numerical_parity=false</code>，不计算频率动态或同步并网瞬态。原生PV投入/退出门槛为20%，800kVA设备的低出力请求可能实际为0；不能用请求功率替换实际功率。</p>
+<p>储能GFL逐相P/Q沿用原示例的导体端口回算，GFM沿用原生逐电气支路结果；Delta接线下两者的逐相口径不同。PV逐相功率也是Delta线间支路量，不能与PCC对地导体功率逐项相减。边界损耗使用微网PCC、实际光储端口及实际负荷核算，不混入上游完整馈线损耗。电压质量、动态稳定性与经济优势需另按研究要求判断，不由上述安全验收推断。</p>
+<p>切复负荷的300秒保持门槛按五个连续合格分钟样本计量。原生配置点表由当前快照函数解析，不是 <code>ds_qsts</code> 传统策略目录；两个入口不能互换。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

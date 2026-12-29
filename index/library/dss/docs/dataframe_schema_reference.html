@@ -1,0 +1,1853 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>DataFrame schema 参考 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%9C%BA%E5%99%A8%E5%8F%AF%E8%AF%BB%E9%97%A8%E9%9D%A2%E4%B8%8E%E8%BE%93%E5%85%A5%E5%88%86%E7%B1%BB">机器可读门面与输入分类</a></li><li class="level-2"><a href="#1-%E5%AE%8C%E6%95%B4%E7%BD%91%E7%BB%9C%E7%9A%84-20-%E5%BC%A0%E8%A1%A8">1. 完整网络的 20 张表</a></li><li class="level-2"><a href="#2-%E7%BD%91%E7%BB%9C%E5%9F%BA%E7%A1%80%E8%A1%A8">2. 网络基础表</a></li><li class="level-3"><a href="#bus">bus</a></li><li class="level-3"><a href="#linecode">linecode</a></li><li class="level-3"><a href="#line">line</a></li><li class="level-3"><a href="#transformer">transformer</a></li><li class="level-3"><a href="#switch">switch</a></li><li class="level-2"><a href="#3-%E5%8F%AF%E6%B3%A8%E5%85%A5%E8%AE%BE%E5%A4%87">3. 可注入设备</a></li><li class="level-3"><a href="#load-%E4%B8%8E-generator">load 与 generator</a></li><li class="level-3"><a href="#voltage_source-%E4%B8%8E-current_source">voltage_source 与 current_source</a></li><li class="level-3"><a href="#ibr">ibr</a></li><li class="level-3"><a href="#control_profile">control_profile</a></li><li class="level-3"><a href="#motor">motor</a></li><li class="level-3"><a href="#storage">storage</a></li><li class="level-2"><a href="#4-para">4. para</a></li><li class="level-2"><a href="#5-qsts-%E8%A1%A8">5. QSTS 表</a></li><li class="level-3"><a href="#solution">solution</a></li><li class="level-3"><a href="#load_shape">load_shape</a></li><li class="level-3"><a href="#shape_assignment">shape_assignment</a></li><li class="level-3"><a href="#storage_controller">storage_controller</a></li><li class="level-3"><a href="#switch_control">switch_control</a></li><li class="level-3"><a href="#strategy%E5%8F%AF%E9%80%89%E7%AC%AC-34-%E4%B8%AA-qsts-%E5%8F%82%E6%95%B0">strategy（可选第 34 个 QSTS 参数）</a></li><li class="level-2"><a href="#6-%E4%BF%9D%E6%8A%A4%E8%A1%A8">6. 保护表</a></li><li class="level-3"><a href="#tcc_curve">tcc_curve</a></li><li class="level-3"><a href="#fuse">fuse</a></li><li class="level-3"><a href="#recloser">recloser</a></li><li class="level-3"><a href="#relay">relay</a></li><li class="level-2"><a href="#7-%E7%9B%91%E8%A7%86%E8%AE%A1%E9%87%8F%E5%92%8C%E6%95%85%E9%9A%9C">7. 监视、计量和故障</a></li><li class="level-3"><a href="#monitor">monitor</a></li><li class="level-3"><a href="#energy_meter">energy_meter</a></li><li class="level-3"><a href="#fault">fault</a></li><li class="level-2"><a href="#8-%E5%88%86%E6%9E%90%E4%B8%93%E7%94%A8%E8%BE%93%E5%85%A5%E8%A1%A8">8. 分析专用输入表</a></li><li class="level-3"><a href="#%E8%B0%90%E6%B3%A2-para">谐波 para</a></li><li class="level-3"><a href="#%E7%8A%B6%E6%80%81%E4%BC%B0%E8%AE%A1-measurement">状态估计 measurement</a></li><li class="level-3"><a href="#monte-carlo-spec-%E4%B8%8E-multipliers">Monte Carlo spec 与 multipliers</a></li><li class="level-3"><a href="#%E6%81%A2%E5%A4%8D%E9%87%8D%E6%9E%84-fault">恢复重构 fault</a></li><li class="level-3"><a href="#%E4%BF%9D%E6%8A%A4%E9%85%8D%E5%90%88%E8%BE%93%E5%85%A5">保护配合输入</a></li><li class="level-3"><a href="#%E6%95%85%E9%9A%9C%E5%AE%9A%E4%BD%8D%E8%BE%93%E5%85%A5">故障定位输入</a></li><li class="level-3"><a href="#%E7%BD%91%E7%BB%9C%E5%8A%A8%E6%80%81-v12v13-%E8%BE%93%E5%85%A5%E4%B8%8E%E7%BB%93%E6%9E%9C">网络动态 V12/V13 输入与结果</a></li><li class="level-2"><a href="#9-%E5%9B%BA%E5%AE%9A%E7%BB%93%E6%9E%9C-schema">9. 固定结果 schema</a></li><li class="level-3"><a href="#%E6%BD%AE%E6%B5%81%E4%B8%8E%E7%8A%B6%E6%80%81%E4%BC%B0%E8%AE%A1">潮流与状态估计</a></li><li class="level-3"><a href="#%E8%B0%90%E6%B3%A2%E5%92%8C%E7%9F%AD%E8%B7%AF">谐波和短路</a></li><li class="level-3"><a href="#monte-carlo">Monte Carlo</a></li><li class="level-3"><a href="#%E6%81%A2%E5%A4%8D%E9%87%8D%E6%9E%84">恢复重构</a></li><li class="level-3"><a href="#%E4%BF%9D%E6%8A%A4%E9%85%8D%E5%90%88">保护配合</a></li><li class="level-3"><a href="#%E6%95%85%E9%9A%9C%E5%AE%9A%E4%BD%8D">故障定位</a></li><li class="level-3"><a href="#%E7%94%B5%E6%9C%BA%E7%BD%91%E7%BB%9C%E5%8A%A8%E6%80%81">电机网络动态</a></li><li class="level-2"><a href="#10-%E6%97%B6%E5%BA%8F%E5%92%8C%E6%89%A7%E8%A1%8C%E8%AE%A1%E5%88%92%E9%99%84%E5%8A%A0%E5%88%97">10. 时序和执行计划附加列</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/dataframe_schema_reference.md">GitHub 原文 ↗</a><span>dss/docs/dataframe_schema_reference.md</span></div><h1 id="dataframe-schema-参考">DataFrame schema 参考</h1>
+<p>本页说明通用 PSA/RSS 表的列、类型与单位。普通执行和 HIL 完整脚本分别见 <a href="tensoreval.html">tensoreval</a>、<a href="tensoreval-hil.html">HIL</a>；HELICS 的命名投影还须核对<a href="helics-input-reference.html">专用输入表</a>和<a href="helics-result-reference.html">结果表</a>。</p>
+<p>本文记录 RSS 中直接构造或传给 <code>ds_*</code> 的 DataFrame 契约。列名区分大小写，表内对象名的
+解析通常不区分 ASCII 大小写。完整类型语法、Arrow/Parquet 映射、nullable、受控上传转换、
+Struct 参数卡和结果继承规则以 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/catalog/README.md">机器目录格式</a>及
+<code>catalog/dataframes.json.dtype_grammar</code> 为准。自然语言表格用于阅读，不得覆盖机器合同。</p>
+<p>除非单独说明，电气量使用 SI：电压 V、电流 A、有功 W、无功 var、视在功率 VA、阻抗
+ohm、时间 s、频率 Hz、角度 rad。DSS 导入器负责把 OpenDSS 常用的 kV、kW、kvar、kVA
+和角度制换算到这些契约。</p>
+<h2 id="机器可读门面与输入分类">机器可读门面与输入分类</h2>
+<p><a href="../../../../dss/docs/catalog/study_facades.json"><code>catalog/study_facades.json</code></a> 是全部已注入 DataFrame <code>ds_*</code>
+研究门面的权威参数映射。它逐函数、逐位置给出 <code>inputKind</code> 和指向本文件同一 snapshot 中
+<a href="../../../../dss/docs/catalog/dataframes.json"><code>catalog/dataframes.json</code></a> 的 <code>schemaRef</code>；函数名、arity 和结果名仍由
+<a href="../../../../dss/docs/catalog/functions.json"><code>catalog/functions.json</code></a> 定义。目录格式见
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/catalog/README.md"><code>catalog/README.md</code></a>。调用方必须读取这三份合同，禁止根据函数名或参数名
+猜测输入类别、列类型、默认值或结果结构。</p>
+<p>DSS/rssbundle 的投影还必须读取
+<a href="../../../../dss/docs/catalog/case_projections.json"><code>catalog/case_projections.json</code></a>。它不新增猜测规则，而是把
+来源函数绑定到已有 facade 和 schema，并以 <code>projectorOutputs</code> 给出导入器每张返回表的顺序、
+角色、schema 和去向。manifest 只保存 profile 引用及本案例的结果绑定。调用方必须保存
+<code>disposition=diagnostic</code> 的投影诊断，但不得把它注入目标门面。</p>
+<p>分类语义固定为：</p>
+<ul>
+<li><code>model</code>：网络拓扑、设备、保护装置或持久控制对象；身份和跨表引用关系属于模型；</li>
+<li><code>data</code>：量测、曲线采样值、场景、事件、故障工况、观测、假设等可替换的行式数据；</li>
+<li><code>struct</code>：逻辑上的一个配置对象，使用零行或单行参数 DataFrame，具体行数由 schema 约束。</li>
+</ul>
+<p>变化频率不能单独决定类别。解析器如何消费每行、该表是否声明持久身份、是否被其他模型表
+引用，才是分类依据。当前源码审计矩阵如下；固定网络在 JSON 中展开为 20 个独立输入：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>门面/输入</th>
+<th><code>inputKind</code></th>
+<th><code>schemaRef</code></th>
+<th>源码语义与判断依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>全部完整门面的 <code>bus</code>…<code>storage</code> 20 张固定网络表</td>
+<td><code>model</code></td>
+<td><code>frames.bus</code>…<code>frames.storage</code></td>
+<td>构成拓扑、设备和持久网络控制模型；位置顺序固定</td>
+</tr>
+<tr>
+<td>通用 <code>para</code></td>
+<td><code>struct</code></td>
+<td><code>frames.para</code></td>
+<td>表示零个或一个配置对象；底层 <code>parse_params</code> 在无 <code>result</code> 时容忍多行但只读取第 0 行，调用方禁止依赖被忽略的额外行；有 <code>result</code> 时强制恰好一行</td>
+</tr>
+<tr>
+<td>QSTS <code>solution</code></td>
+<td><code>struct</code></td>
+<td><code>frames.solution</code></td>
+<td><code>parse_solution</code> 强制恰好一行并生成整个求解日程</td>
+</tr>
+<tr>
+<td>QSTS <code>load_shape</code></td>
+<td><code>data</code></td>
+<td><code>frames.load_shape</code></td>
+<td>每行是命名曲线的一个时间采样点</td>
+</tr>
+<tr>
+<td>QSTS <code>shape_assignment</code></td>
+<td><code>model</code></td>
+<td><code>frames.shape_assignment</code></td>
+<td>保存设备身份到命名曲线的持久引用关系</td>
+</tr>
+<tr>
+<td>QSTS <code>storage_controller</code>、<code>switch_control</code></td>
+<td><code>model</code></td>
+<td><code>frames.storage_controller</code>、<code>frames.switch_control</code></td>
+<td>有稳定控制器身份、受控设备引用和跨时点状态</td>
+</tr>
+<tr>
+<td>QSTS/保护/动态 <code>tcc_curve</code></td>
+<td><code>data</code></td>
+<td><code>frames.tcc_curve</code></td>
+<td>保存电流—时间曲线采样值；保护设备按名称引用它</td>
+</tr>
+<tr>
+<td>QSTS/保护/动态 <code>fuse</code>、<code>recloser</code>、<code>relay</code></td>
+<td><code>model</code></td>
+<td><code>frames.fuse</code>、<code>frames.recloser</code>、<code>frames.relay</code></td>
+<td>有保护装置身份、整定、曲线引用和动作目标</td>
+</tr>
+<tr>
+<td>QSTS/谐波/动态 V13 <code>monitor</code>、QSTS <code>energy_meter</code></td>
+<td><code>model</code></td>
+<td><code>frames.monitor</code>、<code>frames.energy_meter</code></td>
+<td>有持久表计身份、被测元件或区域引用及寄存器配置</td>
+</tr>
+<tr>
+<td>QSTS 可选第 34 个 <code>strategy</code></td>
+<td><code>data</code></td>
+<td><code>frames.strategy</code></td>
+<td>每行是一个策略来源（本地目录或远程 URL）；零行、单行或多行</td>
+</tr>
+<tr>
+<td>短路/QSTS <code>fault</code></td>
+<td><code>data</code></td>
+<td><code>frames.fault</code></td>
+<td>每行是可替换的故障位置、类型、阻抗或投退工况</td>
+</tr>
+<tr>
+<td>恢复重构 <code>fault</code></td>
+<td><code>data</code></td>
+<td><code>analysis_inputs.restore_fault</code></td>
+<td>每行只声明必须保持断开的开关身份，不使用短路 fault schema</td>
+</tr>
+<tr>
+<td>网络动态 <code>fault</code></td>
+<td><code>data</code></td>
+<td><code>analysis_inputs.dynamic_fault</code></td>
+<td>在基础故障电气数据上增加稳定事件名和投退生命周期</td>
+</tr>
+<tr>
+<td>状态估计 <code>measurement</code></td>
+<td><code>data</code></td>
+<td><code>analysis_inputs.state_estimation_measurement</code></td>
+<td>标量量测、位置、数值和权重行</td>
+</tr>
+<tr>
+<td>Monte Carlo <code>spec</code>、<code>multipliers</code></td>
+<td><code>struct</code>、<code>data</code></td>
+<td><code>analysis_inputs.monte_carlo_spec</code>、<code>analysis_inputs.monte_carlo_multipliers</code></td>
+<td><code>spec</code> 恰好一行；<code>multipliers</code> 是 replay 场景样本行</td>
+</tr>
+<tr>
+<td>保护配合 <code>fault_case</code>、<code>current_sample</code>、<code>pair</code>、<code>observed_action</code></td>
+<td><code>data</code></td>
+<td>对应 <code>analysis_inputs.protection_*</code></td>
+<td>本次审计的故障工况、电流样本、主后备组合和观测证据</td>
+</tr>
+<tr>
+<td>保护配合 <code>para</code></td>
+<td><code>struct</code></td>
+<td><code>analysis_inputs.protection_para</code></td>
+<td>零行或单行容差与结果选择配置</td>
+</tr>
+<tr>
+<td>故障定位 <code>measurement</code>、<code>hypothesis_switch</code>、<code>hypothesis_line</code></td>
+<td><code>data</code></td>
+<td>对应 <code>analysis_inputs.fault_location_*</code></td>
+<td>复相量观测及可替换的候选网络假设行</td>
+</tr>
+<tr>
+<td>故障定位 <code>para</code></td>
+<td><code>struct</code></td>
+<td><code>analysis_inputs.fault_location_para</code></td>
+<td>零行或单行搜索与损失函数配置</td>
+</tr>
+<tr>
+<td>动态 <code>timeline</code>、<code>event</code></td>
+<td><code>data</code></td>
+<td><code>analysis_inputs.dynamic_timeline</code>、<code>analysis_inputs.dynamic_event</code></td>
+<td>外部采样要求和按时刻排列的运行事件</td>
+</tr>
+<tr>
+<td>动态 <code>spec</code></td>
+<td><code>struct</code></td>
+<td><code>analysis_inputs.dynamic_spec</code></td>
+<td>零行或单行动态模型与积分配置</td>
+</tr>
+<tr>
+<td>V14 的五张 Snapshot 交接表</td>
+<td><code>data</code></td>
+<td><code>analysis_inputs.dynamic_handoff_*</code>、<code>dynamic_prelude_island_status</code>、<code>dynamic_handoff</code></td>
+<td>同一次 Snapshot 前奏及最终检查点的已物化电压、状态和来源证据；单行证书也不是参数 Struct</td>
+</tr>
+</tbody>
+</table></div>
+<p>execution-plan 投影中的 <code>execution_inputs.bus</code>…<code>storage</code> 与 Solve epoch 一起形成 <code>model</code>；
+<code>shape_assignment</code>、控制器、保护装置、Monitor 和 EnergyMeter 仍为 <code>model</code>。<code>solution</code>、
+<code>load_shape</code>、<code>tcc_curve</code>、<code>fault</code>、epoch/setting/mutation/action/reference/event/diagnostic 为
+<code>data</code>，末尾 <code>para</code> 为 <code>struct</code>。这里的 <code>solution</code> 是逐 epoch 已物化日程行，因此不同于
+普通 QSTS 门面中单配置对象的 <code>frames.solution</code> 分类。它不声明 Struct <code>card</code>，必须作为普通
+Data 资源整体提供。</p>
+<p>谐波计划的基础网络和 <code>snapshot_*</code> 20 表均为 <code>model</code>；<code>frequency_axis</code>、
+<code>frequency_spectrum</code>、<code>harmonic_monitor</code>、<code>harmonic_snapshot</code> 为 <code>data</code>；<code>harmonic_plan</code> 与
+<code>para</code> 为 <code>struct</code>。<code>harmonic_snapshot</code> 用连续 <code>snapshot_index</code>、<code>time_s</code> 和
+<code>base_frequency_hz</code> 选择同索引的快照模型行。空快照集合表示直接使用基础模型；非空集合
+必须完整提供全部 20 个固定位置，不能只覆盖发生变化的列。<code>snapshot_index</code> 的
+<code>contiguous_zero_based</code> 规则要求非空时从 0 开始并逐行连续递增；是否允许空表仍由
+<code>rowCount</code> 决定。</p>
+<p>同名 alias 不建立 schema 等价关系。状态估计和故障定位的 <code>measurement</code>、短路/QSTS、恢复
+重构和网络动态的 <code>fault</code> 都必须按所选 facade 的 <code>schemaRef</code> 分别处理。</p>
+<p><code>dss_snapshot_execution</code> 与 <code>dss_execution</code> 共用上述 40 表输入 schema；前者改变的是无 Solve
+模型的导入方式，不把 epoch 数据改成静态网络参数，也不创建新的 Snapshot 专用设备列。
+<code>aoe_workflow</code>、<code>ds_pf_batch</code>、<code>ds_aoe_snapshot</code> 的直接 RSS 输入输出另见
+<a href="native_workflow_reference.html">原生工作流参考</a>。这些入口尚未发布受管 schema，不能把其
+动态命令列、JSON 证据列或零列空表当作本目录已有的固定 QSTS/动态结果合同。</p>
+<h2 id="1-完整网络的-20-张表">1. 完整网络的 20 张表</h2>
+<p>完整网络参数必须按下列顺序传入。<code>import_dss</code> 和 <code>import_bmopf</code> 也按此顺序返回。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">位置</th>
+<th>表</th>
+<th>每行表示</th>
+<th>最小必需列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td><code>bus</code></td>
+<td>母线</td>
+<td><code>id:str</code>, <code>terminals:list&lt;str&gt;</code></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><code>line</code></td>
+<td>线路</td>
+<td><code>name</code>, <code>bus_from</code>, <code>bus_to</code>, <code>terminal_map_from</code>, <code>terminal_map_to</code>, <code>length</code>，以及 <code>linecode</code> 或 <code>geometry</code></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td><code>linecode</code></td>
+<td>单位长度线路参数</td>
+<td><code>name</code>, <code>n_conductors</code>, <code>r_series</code>, <code>x_series</code></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td><code>load</code></td>
+<td>负荷</td>
+<td><code>name</code>, <code>bus</code>, <code>terminal_map</code>, <code>configuration</code>, <code>p_nom</code>, <code>q_nom</code></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td><code>transformer</code></td>
+<td>变压器本体</td>
+<td>简单两绕组或 <code>multi_winding</code> 契约，见下文</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td><code>voltage_source</code></td>
+<td>理想电压源</td>
+<td><code>name</code>, <code>bus</code>, <code>terminal_map</code>, <code>v_magnitude</code>, <code>v_angle</code></td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td><code>motor</code></td>
+<td>感应电机</td>
+<td><code>name</code>, <code>bus</code>, <code>terminal_map</code>, <code>kv</code>, <code>kw</code></td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td><code>transformer_winding</code></td>
+<td>多绕组的物理绕组</td>
+<td>与 <code>transformer</code> 的 <code>multi_winding</code> 行配套</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td><code>transformer_impedance</code></td>
+<td>多绕组两两短路阻抗</td>
+<td>与物理绕组编号配套</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td><code>current_source</code></td>
+<td>电流源</td>
+<td><code>name</code>, <code>bus</code>, <code>terminal_map</code>, <code>i_magnitude</code>, <code>i_angle</code></td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td><code>generator</code></td>
+<td>同步/等值发电机</td>
+<td><code>name</code>, <code>bus</code>, <code>terminal_map</code>, <code>configuration</code>, <code>p_nom</code>, <code>q_nom</code></td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td><code>ibr</code></td>
+<td>逆变器资源</td>
+<td><code>name</code>, <code>bus</code>, <code>terminal_map</code>, <code>topology</code>, <code>prime_mover</code>, <code>s_max</code></td>
+</tr>
+<tr>
+<td style="text-align:right">13</td>
+<td><code>switch</code></td>
+<td>显式线路开关</td>
+<td><code>name</code>, <code>bus_from</code>, <code>bus_to</code>, <code>terminal_map_from</code>, <code>terminal_map_to</code></td>
+</tr>
+<tr>
+<td style="text-align:right">14</td>
+<td><code>shunt</code></td>
+<td>并联导纳</td>
+<td><code>name</code>, <code>bus</code>, <code>terminal_map</code>, <code>g</code>, <code>b</code></td>
+</tr>
+<tr>
+<td style="text-align:right">15</td>
+<td><code>capacitor</code></td>
+<td>电容器组</td>
+<td><code>name</code>, <code>bus</code>, <code>terminal_map</code>, <code>configuration</code>, <code>q_rated</code>, <code>v_nom</code></td>
+</tr>
+<tr>
+<td style="text-align:right">16</td>
+<td><code>reactor</code></td>
+<td>电抗器</td>
+<td>由 <code>reactor</code> 解析器规定；优先使用导入器生成</td>
+</tr>
+<tr>
+<td style="text-align:right">17</td>
+<td><code>spectrum</code></td>
+<td>谐波频谱</td>
+<td><code>name</code>, <code>h</code>, <code>mag_pct</code>, <code>angle_deg</code>，三列可为等长列表</td>
+</tr>
+<tr>
+<td style="text-align:right">18</td>
+<td><code>control_profile</code></td>
+<td>InvControl、ExpControl 和 GFM 控制配置</td>
+<td>由 <code>ibr.control_profile</code> 引用</td>
+</tr>
+<tr>
+<td style="text-align:right">19</td>
+<td><code>xy_curve</code></td>
+<td>XY 曲线点</td>
+<td><code>name</code>, <code>x</code>, <code>y</code>；一个曲线占多行</td>
+</tr>
+<tr>
+<td style="text-align:right">20</td>
+<td><code>storage</code></td>
+<td>储能设备及状态</td>
+<td>见“可注入设备”</td>
+</tr>
+</tbody>
+</table></div>
+<p>零行 DataFrame 可用于没有该对象族的可选位置。它只作为空值占位，不会绕过对非空表的
+schema 检查。不要交换位置，也不要用一张有行的无关表占位。</p>
+<h2 id="2-网络基础表">2. 网络基础表</h2>
+<h3 id="bus"><code>bus</code></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th style="text-align:right">必需</th>
+<th>含义/默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">是</td>
+<td>唯一母线名</td>
+</tr>
+<tr>
+<td><code>terminals</code></td>
+<td><code>list&lt;str&gt;</code></td>
+<td style="text-align:right">是</td>
+<td>节点/相标签，如 <code>[&quot;1&quot;,&quot;2&quot;,&quot;3&quot;]</code></td>
+</tr>
+<tr>
+<td><code>grounded</code></td>
+<td><code>list&lt;str&gt;</code></td>
+<td style="text-align:right">否</td>
+<td>接地端子集合</td>
+</tr>
+<tr>
+<td><code>v_min</code>, <code>v_max</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">否</td>
+<td>母线总限值</td>
+</tr>
+<tr>
+<td><code>v_min_phase</code>, <code>v_max_phase</code></td>
+<td><code>f64</code> 或列表</td>
+<td style="text-align:right">否</td>
+<td>分相限值</td>
+</tr>
+</tbody>
+</table></div>
+<p>端子标签来自实际连接，不能假定所有母线都是三相 <code>1,2,3</code>。</p>
+<h3 id="linecode"><code>linecode</code></h3>
+<p><code>r_series</code>、<code>x_series</code> 是按导体顺序展开的方阵，<code>n_conductors</code> 必须与矩阵维度一致。
+可选 <code>g_from</code>、<code>b_from</code>、<code>g_to</code>、<code>b_to</code> 描述两端并联导纳；可选 <code>i_max</code>、<code>s_max</code> 及
+normal/emergency rating 列用于越限检查。矩阵值是单位长度参数，<code>line.length</code> 与之相乘。</p>
+<h3 id="line"><code>line</code></h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th style="text-align:right">必需</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">是</td>
+<td>唯一线路名</td>
+</tr>
+<tr>
+<td><code>bus_from</code>, <code>bus_to</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">是</td>
+<td>首、末端母线</td>
+</tr>
+<tr>
+<td><code>terminal_map_from</code>, <code>terminal_map_to</code></td>
+<td><code>list&lt;str&gt;</code></td>
+<td style="text-align:right">是</td>
+<td>两端导体到母线端子的映射</td>
+</tr>
+<tr>
+<td><code>linecode</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">条件必需</td>
+<td>与 <code>geometry</code> 二选一</td>
+</tr>
+<tr>
+<td><code>geometry</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">条件必需</td>
+<td>与 <code>linecode</code> 二选一</td>
+</tr>
+<tr>
+<td><code>length</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">是</td>
+<td>与线路参数的单位长度基准一致</td>
+</tr>
+<tr>
+<td><code>open_from</code>, <code>open_to</code></td>
+<td><code>list&lt;bool&gt;</code></td>
+<td style="text-align:right">否</td>
+<td>分导体开断状态</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="transformer"><code>transformer</code></h3>
+<p>简单两绕组形式使用 <code>name, subtype, bus_from, bus_to, terminal_map_from, terminal_map_to, v_nom_from, v_nom_to, s_rating</code>，并提供相应串联/励磁阻抗列。
+<code>subtype=multi_winding</code> 时，绕组连接和两两阻抗放入 <code>transformer_winding</code> 与
+<code>transformer_impedance</code>。该契约包含绕组编号、tap、连接方式和阻抗基准等关联约束，手写
+前应查阅 <code>psa/src/dsa/parse/transformer*.rs</code>；普通 DSS 变压器优先交给 <code>import_dss</code>。
+PSA owned DataFrame 支持的混合相数子集要求完整三相主绕组，其他非空相子集只能使用
+grounded-Wye，并由各行 <code>terminal_map</code> 保留物理相身份。mixed Delta、floating-Wye、
+两绕组混合宽度和 AutoTrans 混合宽度会 fail closed；该扩展不能由 DSS Transformer
+自动导入，因为 OpenDSS 没有逐绕组相数属性。</p>
+<h3 id="switch"><code>switch</code></h3>
+<p>基础列与一条无 <code>linecode</code> 的连接支路相同：<code>name, bus_from, bus_to, terminal_map_from, terminal_map_to</code>。可选 <code>open</code> 给出开断状态，<code>i_max</code> 和额定值列用于
+越限。显式 <code>switch</code> 表保留开关身份和控制状态，不应改写成普通线路来代替。</p>
+<h2 id="3-可注入设备">3. 可注入设备</h2>
+<h3 id="load-与-generator"><code>load</code> 与 <code>generator</code></h3>
+<p>共同必需列为 <code>name, bus, terminal_map, configuration, p_nom, q_nom</code>。
+<code>configuration</code> 使用解析器支持的连接名。<code>load.model</code> 默认为恒功率；负荷还可以提供
+电压模型边界和 <code>spectrum</code>。有功/无功的符号由设备契约决定，不能通过观察某个结果表的
+功率方向反推输入符号。</p>
+<p><code>generator</code> 还支持当前 PSA 的 typed execution contract：<code>execution_mode</code> 可为
+<code>CONSTANT_PQ</code> 或 <code>CONSTANT_PV</code>，显式 PV 必须提供逐相 <code>v_ref:list&lt;f64&gt;</code>，PQ 禁止提供。
+<code>kvar_limit</code> 与 <code>v_ref</code> 互斥；<code>v_min_pu/v_max_pu</code> 默认 0.95/1.05。逐相
+<code>p_min/p_max/q_min/q_max</code>、<code>s_max/i_max</code> 约束工作点。短路等值使用 <code>z_r/z_x</code>，或
+<code>z1_r/z1_x/z0_r/z0_x</code>，也可由 <code>xdpp</code>（优先）/<code>xdp</code>、<code>s_rating</code>、<code>v_nom</code> 和 <code>x_r</code>
+折算。<code>dispatcher</code> 相同的发电机组成 GenDispatcher；同组还使用
+<code>dispatch_bus_from</code>, <code>dispatch_bus_to</code>, <code>dispatch_terminal</code>, <code>dispatch_kw_limit</code>,
+<code>dispatch_kvar_limit</code>, <code>dispatch_kw_band</code>, <code>dispatch_weight</code>。</p>
+<h3 id="voltage_source-与-current_source"><code>voltage_source</code> 与 <code>current_source</code></h3>
+<p>电压源使用逐端子的 <code>v_magnitude:list&lt;f64&gt;</code> 和 <code>v_angle:list&lt;f64&gt;</code>；电流源使用逐相的
+<code>i_magnitude:list&lt;f64&gt;</code>（A）和 <code>i_angle:list&lt;f64&gt;</code>（rad）。电压源还可用 <code>bus2/terminal_map2</code>
+表达 Newton 双端口，并通过短路容量或序阻抗字段表示源阻抗。
+<code>current_source.frequency_hz</code> 默认网络基频，<code>scan_type</code> 和 <code>spectrum</code> 用于谐波行为。</p>
+<p><code>current_source.model</code> 是可选 String 列，严格接受 <code>independent</code> 和 <code>voltage_controlled</code>；
+缺列或为 null 时保留原有的 <code>independent</code> 独立相量源行为。<code>voltage_controlled</code> 的
+稳态端口必须为一相或三相，<code>i_magnitude</code> 已换算为每相安培值，<code>i_angle</code> 必须全为 0，
+<code>bus2</code>、<code>terminal_map2</code> 和 <code>spectrum</code> 必须为空。对于每相电压 $V\ne 0$，
+网络注入为 $I=i_{\mathrm{magnitude}}V/|V|$；零幅值在任意电压下均注入 0，
+非零幅值遇到零电压时拒绝。该模型不提供孤岛相角参考。</p>
+<p><code>current_source.rms_dynamics</code> 是可选、可为 null 的 String 列，仅允许与
+<code>model=&quot;voltage_controlled&quot;</code> 绑定；缺列或 null 不改变旧独立源及稳态行为。
+非 null 值为 <code>VoltageControlledRmsDynamics</code> 的严格 JSON，必须包含以下字段且禁止未知字段：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>JSON 字段</th>
+<th>单位与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rated_current_a</code></td>
+<td>A；有限且严格为正</td>
+</tr>
+<tr>
+<td><code>base_voltage_v</code></td>
+<td>V；有限且严格为正</td>
+</tr>
+<tr>
+<td><code>sample_frequency_hz</code></td>
+<td>Hz；有限且严格为正</td>
+</tr>
+<tr>
+<td><code>max_current_pu</code></td>
+<td>标幺；有限且非负，与 <code>rated_current_a</code> 的乘积也须有限</td>
+</tr>
+<tr>
+<td><code>voltage_tau_s</code>, <code>current_tau_s</code></td>
+<td>s；有限且严格为正</td>
+</tr>
+<tr>
+<td><code>denominator</code>, <code>numerator</code></td>
+<td>有限数值数组，非空且等长；<code>denominator</code> 首项严格等于 1，不自动归一化</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rust <code>CurrentSource.rms_dynamics</code> 为 <code>Option&lt;VoltageControlledRmsDynamics&gt;</code>，
+<code>None</code> 不序列化。有界 RMS 动态使用真实相端口：一相方向跟随本相电压，三相按正序电压方向
+生成平衡注入；动态单相标签为 1、2 或 3，三相按 <code>1,2,3</code> 排列。运行电流基值取严格为正的
+<code>i_magnitude[0]</code>（含 Ppct），限流以不含 Ppct 的 <code>rated_current_a</code> 为基准；三相参数已经是每相量。
+六状态按原生顺序推进。HWPLL/HWPLL3 原始完整轨迹已通过固定 <code>1e-3</code> 门禁并发布；
+30 张输入表和 16 张结果表在原位、搬移、受管及隐藏 DSS 的离线运行中逐字节一致。
+RMS 三相整端单次 Voltage Relay 的保护断开能力已由 DG_Prot_Fdr 验收；失电、孤岛、
+独立电流源混用、短路和谐波组合仍显式拒绝，历史发布边界见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication">发布记录</a>。</p>
+<p><code>current_source.waveform_dynamics</code> 是可选、可为 null 的 String 列，仅允许绑定
+<code>model=&quot;voltage_controlled&quot;</code>，与 <code>rms_dynamics</code> 互斥。非 null 值为公共
+<code>VoltageControlledWaveformDynamics</code> 的严格 JSON，以下字段均必需且禁止未知字段：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>JSON 字段</th>
+<th>单位与约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_voltage_v</code></td>
+<td>V；有限且严格为正，每相额定相电压</td>
+</tr>
+<tr>
+<td><code>sample_frequency_hz</code></td>
+<td>Hz；有限且严格为正，内部波形采样频率</td>
+</tr>
+<tr>
+<td><code>input_x</code>, <code>input_y</code></td>
+<td>输入 PWL；有限、非空、等长，<code>input_x</code> 严格递增</td>
+</tr>
+<tr>
+<td><code>output_x</code>, <code>output_y</code></td>
+<td>输出 PWL；有限、非空、等长，<code>output_x</code> 严格递增，反查所需的 <code>output_y</code> 严格递增或严格递减；单点保留原生常量语义</td>
+</tr>
+<tr>
+<td><code>denominator</code>, <code>numerator</code></td>
+<td>有限、非空、等长的 IIR 系数；<code>denominator</code> 首项严格为 1，不自动归一化</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rust <code>CurrentSource.waveform_dynamics</code> 为 <code>Option&lt;VoltageControlledWaveformDynamics&gt;</code>，
+<code>None</code> 不序列化；两个动态字段都为空时保持旧稳态行为，旧 serde 与 RMS-only 列序不变。
+窗口为内部采样频率与设备基频之比的截断整数；窗口和每阶段样本数均不超过 <code>1e6</code>，
+滤波器长度不超过窗口，系数与样本运算预算不超过 <code>1e8</code>，每步至少一次内部采样。
+两阶段内部采样与插值经 PWL、IIR 和平方 RMS 窗口得到 <code>Irms</code>，以 <code>Irms*BaseCurr</code>
+按实际端电压角驱动相量网络；<code>Iwave</code> 不直接注入，内部波形采样不表示 EMT。
+原生 PWL 近点 <code>1e-5</code> 是数学语义，不是原生验收容差。</p>
+<p>当前波形路径仅接纳单个设备、相标签 1/2/3 的单相端口、正运行电流基值及强外部参考，
+不与 Independent 电流源混用。DSS bp1/bp2 同引用涉及原生共享游标，当前显式拒绝；
+typed 独立数组可以同值。多个波形设备、三相波形、波形保护、失电、孤岛、短路和谐波组合未开放。
+原样 HWDyn 的正式发布状态以 <a href="../rssbundle/docs/README.html">rssbundle 记录</a>为准，不能由新增字段推定数值门禁通过。</p>
+<p>执行计划与谐波快照通过公共 schema 保留可选参数；有序研究序列在封闭列集中显式保留
+<code>model</code>、<code>rms_dynamics</code> 和 <code>waveform_dynamics</code>，同时兼容旧表缺列，不放宽其他列约束。
+40 表离线入口、30 张动态输入的位置及 <code>ds_network_dynamics</code> 的 29/30/35 参数合同不变。
+保留参数不表示对应研究已开放动态、短路或谐波执行。</p>
+<h3 id="ibr"><code>ibr</code></h3>
+<p><code>topology</code> 当前使用 <code>SINGLE_PHASE</code>、<code>THREE_LEG</code> 或 <code>FOUR_LEG</code>；<code>prime_mover</code> 使用
+<code>PV</code>、<code>BATTERY</code>、<code>GENERIC</code>、<code>STATCOM</code> 或 <code>DSTATCOM</code>。除必需的 <code>s_max</code> 外，可选
+<code>i_max</code>、<code>p_avail</code> 和控制/限值列决定实际注入。OpenDSS <code>PVSystem</code> 映射到这张表。
+<code>port_model</code> 可为 <code>PQ</code> 或 <code>GFM</code>；GFM 还使用 <code>v_nom</code>, <code>e_mag_pu</code>, <code>e_angle_deg</code>,
+<code>gfm_angle_source</code>, <code>r_ohm</code>, <code>x_ohm</code>, <code>droop_p</code>, <code>droop_q</code>。PV 可用
+<code>pmpp</code>, <code>irradiance</code>, <code>pct_pmpp</code>, 温度字段、<code>pv_pt_curve_x/y</code>、<code>pv_eff_curve_x/y</code>、
+<code>inverter_efficiency</code>, <code>cut_in/cut_out</code>, <code>var_follow_inverter</code> 描述阵列和逆变器。
+<code>watt_priority</code> 在视在功率越限时优先保持有功；<code>pf_priority</code> 对固定功率因数设备按同一比例
+缩放 P/Q。DSS 导入的 <code>pf_priority=true</code> + InvControl 只覆盖单 PV、单 Volt-Watt 且未启用
+<code>watt_priority</code>/<code>LimitCurrent</code> 的有界子集，其他组合 fail closed。
+<code>q_setpoint</code> 优先于控制配置中的定功率因数。多个设备共享 bounded InvControl 或
+ExpControl 时，分别用从 0 连续递增的 <code>invcontrol_member_order</code> 或
+<code>expcontrol_member_order</code> 固定 OpenDSS DERList/PVSystemList 的逐设备顺序；这些序号
+不表示 fleet、权重或优先级。</p>
+<p>PV 的来源声明还使用以下可选列，值为全机原始单位，不能从逐相 SI 量或当前控制结果反推：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型／单位</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>open_dss_pv_kva</code>、<code>open_dss_pv_pmpp_kw</code></td>
+<td><code>f64</code>；kVA、kW</td>
+<td>换算前的容量和面板 Pmpp，有限且严格为正</td>
+</tr>
+<tr>
+<td><code>open_dss_pv_q_setpoint_kvar</code></td>
+<td><code>f64</code>；kvar</td>
+<td>原始无功请求；有限、可带符号，最后由 pf 选择模式时可为空</td>
+</tr>
+<tr>
+<td><code>open_dss_pv_q_max_kvar</code>、<code>open_dss_pv_q_max_abs_kvar</code></td>
+<td><code>f64</code>；kvar</td>
+<td>正向和吸收无功限额幅值，有限且非负</td>
+</tr>
+<tr>
+<td><code>open_dss_pv_p_min_no_vars_pct</code>、<code>open_dss_pv_p_min_kvar_max_pct</code></td>
+<td><code>f64</code>；%</td>
+<td>原始无功关闭与爬升门槛，允许 <code>-1</code> 哨兵或非负有限值</td>
+</tr>
+<tr>
+<td><code>open_dss_pv_cut_in_pct</code>、<code>open_dss_pv_cut_out_pct</code></td>
+<td><code>f64</code>；%</td>
+<td>原始 CutIn/CutOut 百分比，与派生比例 <code>cut_in/cut_out</code> 分别保存</td>
+</tr>
+<tr>
+<td><code>open_dss_pv_pf_nominal</code></td>
+<td><code>f64</code></td>
+<td>原始有限功率因数声明，不用当前 P/Q 比值代替</td>
+</tr>
+<tr>
+<td><code>open_dss_pv_nominal_state</code></td>
+<td><code>String</code></td>
+<td>版本化来源 New 名义状态 JSON；保留浮点位串与来源状态，由解析器校验声明及名义 Q/On 一致性</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些来源列仅用于 PV。普通输入缺列或值为 null 时不补造来源历史；更新静态设点或处理结果时，
+不要把来源名义状态替换为当前工作点，也不要自行解包、重写其中的浮点位串。
+普通 <code>frames.ibr</code> 将它们登记为可选列，执行计划和谐波快照继承同一合同；
+<code>sequence_inputs.ibr</code> 的固定列序在 <code>study_index</code> 后保留这 11 列，旧序列表仅可省略生产代码
+明确列为兼容项的后加列，不能省略其他原有列或改变类型。
+具体机器合同见 <a href="../../../../dss/docs/catalog/dataframes.json"><code>catalog/dataframes.json</code></a>，对应实现为
+<code>psa/src/dsa/parse/devices.rs</code> 和 <code>psa/src/dsa/parse/dss_sequence_schema.rs</code>。</p>
+<h3 id="control_profile"><code>control_profile</code></h3>
+<p><code>name</code> 必需，<code>enabled</code> 默认 true。<code>mode</code> 支持 <code>VOLTVAR</code>, <code>VOLTWATT</code>,
+<code>DYNAMICREACCURR</code>, <code>WATTPF</code>, <code>WATTVAR</code>, <code>AVR</code>, <code>EXPCONTROL</code>, <code>GFM</code>；<code>combi_mode</code>
+支持 <code>VV_VW</code>, <code>VV_DRC</code> 以及兼容的 GFM 值，且不能与 <code>mode</code> 同时给出。</p>
+<p>曲线与公共控制字段包括 <code>volt_var_breakpoints/volt_var_q_limits</code>,
+<code>volt_watt_breakpoints/volt_watt_p_limits</code>,
+<code>volt_watt_charge_breakpoints/volt_watt_charge_p_limits</code>,
+<code>watt_pf_breakpoints/watt_pf_pf</code>, <code>watt_var_breakpoints/watt_var_q_limits</code>,
+<code>voltage_reference</code>, <code>voltage_curve_x_ref</code>, <code>reactive_power_reference</code>,
+<code>delta_p_factor/delta_q_factor</code>, 三个 change tolerance、<code>rate_of_change_mode</code>,
+<code>lpf_tau</code>, <code>rise_fall_limit</code>, <code>control_model</code>, <code>mon_voltage_calc</code>，以及远方量测的
+<code>monitored_bus/monitored_phases/monitored_v_base</code>。OpenDSS 多节点 <code>MonBus</code> 使用
+<code>monitored_nodes/monitored_v_bases</code> 两个等长列表；节点写作 <code>bus.1</code>（相地）或
+<code>bus.1.2</code>（相间），额定电压单位为 kV。</p>
+<p>AVR 使用 <code>v_setpoint/avr_gain</code>。ExpControl 使用 <code>exp_vreg</code>, <code>exp_slope</code>,
+<code>exp_vreg_tau</code>, <code>exp_q_bias</code>, <code>exp_vreg_min/max</code>, <code>exp_q_max_lead/lag</code>,
+<code>exp_t_response</code>, <code>prefer_q</code>。<code>prefer_q=true</code> 允许当前 bounded 契约中的三相或单相
+PVSystem 在无功能力不足时削减本机有功释放 kVA，且与 <code>ibr.watt_priority</code> 独立。
+GFM 使用 <code>frequency_deviation_pu</code>。这些字段的单位、缺省值与组合约束以当前
+<code>psa/src/dsa/parse.rs</code> 的 <code>control_profile</code> 表为准。</p>
+<h3 id="motor"><code>motor</code></h3>
+<p>必需 <code>name, bus, terminal_map, kv, kw</code>。<code>configuration</code> 默认 <code>DELTA</code>，<code>kva</code> 默认
+<code>1.2 * abs(kw)</code>；启动、滑差和动态参数由具体分析解析。</p>
+<h3 id="storage"><code>storage</code></h3>
+<p>必需列为：</p>
+<pre><code class="language-text">name, bus, terminal_map, configuration,
+p_nom, q_nom, energy_rated, soc_initial, soc_min, soc_max,
+charge_efficiency, discharge_efficiency
+</code></pre>
+<p>逐相 <code>p_rated</code>, <code>p_min/p_max/q_min/q_max</code>, <code>s_max/i_max</code>，以及 <code>v_nom</code>,
+<code>sc_r_pct/sc_x_pct</code>, <code>spectrum</code>, <code>watt_priority</code>, <code>idling_loss</code>, <code>cut_in/cut_out</code>,
+<code>var_follow_inverter</code>, <code>voltage_model</code>, <code>v_min_pu/v_max_pu</code>, <code>limit_current</code> 均为可选。
+<code>p_min_no_vars/p_min_kvar_max</code> 必须成对给出并满足
+<code>0 &lt;= p_min_no_vars &lt;= p_min_kvar_max &lt;= 1</code>；二者以 <code>p_rated</code> 为基准，因此给出阈值时
+也必须给出 <code>p_rated</code>。运行态有功低于前者时无功能力为零，在两阈值之间线性恢复，达到后者时
+使用完整 <code>q_min/q_max</code>。
+调度字段包括 <code>dispatch_mode</code>（<code>DEFAULT</code>, <code>FOLLOW</code>, <code>EXTERNAL</code>, <code>LOADLEVEL</code>, <code>PRICE</code>）、
+<code>dispatch_state</code>, <code>charge_rate/discharge_rate</code>, <code>charge_trigger/discharge_trigger</code> 和
+<code>time_charge_trigger</code>。QSTS 按潮流实际有功推进 SOC，并把 dispatch 状态跨时点保留。
+<code>import_dss</code> 的 RSDss 静态返回值当前不会填充这张表；需要储能时，应在 RSS 中构造或从
+外部数据读取后放在完整网络的第 20 位。</p>
+<p>除额定能量、SOC 和充放电效率外，Storage 可选使用成对的
+<code>inverter_efficiency_curve_x/y:list&lt;f64&gt;</code> 表示 OpenDSS <code>EffCurve</code>。两列必须同时出现、
+长度相等且至少含两个点；X 必须非负并严格递增，Y 必须在 <code>(0,1]</code>，同时必须提供
+<code>s_max</code>。X 是交流端有功绝对值与设备额定 VA 的比值，Y 是逆变器效率，运行时线性插值并
+按端点斜率外推。放电能量顺序为“交流输出除以曲线效率、加空载损耗、再除以放电效率”；
+充电顺序为“交流输入乘曲线效率、扣空载损耗、再乘充电效率”。机器调用方必须以
+<a href="../../../../dss/docs/catalog/dataframes.json"><code>catalog/dataframes.json</code></a> 的 <code>frames.storage.contract</code> 为准。</p>
+<h2 id="4-para">4. <code>para</code></h2>
+<p>通用 <code>para</code> 的公开合同是零行或单行配置表；零行选择该分析默认值。底层 <code>parse_params</code>
+在没有 <code>result</code> 列时会容忍多行但只读取第 0 行；调用方禁止依赖被忽略的额外行。
+<code>result</code> 列存在时，表达式分派会强制表恰好一行。<code>import_dss</code> 只生成
+<code>base_frequency_hz</code> 一列；其余公共参数由调用方按需补充：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>base_frequency_hz</code></td>
+<td><code>f64</code></td>
+<td>有限且大于 0</td>
+</tr>
+<tr>
+<td><code>max_iter</code></td>
+<td>正整数</td>
+<td>非线性或优化迭代上限，公共默认 100</td>
+</tr>
+<tr>
+<td><code>max_control_iter</code></td>
+<td>正整数</td>
+<td>离散控制外层迭代上限，公共默认 30</td>
+</tr>
+<tr>
+<td><code>tol</code></td>
+<td><code>f64</code></td>
+<td>有限且大于 0，公共默认 <code>1e-6</code></td>
+</tr>
+<tr>
+<td><code>line_model</code></td>
+<td><code>str</code></td>
+<td>公共默认 <code>modified</code>，对照 OpenDSS/reference 时显式设置 <code>exact</code>；DSS 原生入口可覆盖缺省值</td>
+</tr>
+<tr>
+<td><code>algorithm</code></td>
+<td><code>str</code></td>
+<td>通用 <code>ds_pf</code> / <code>ds_qsts</code> 接受 <code>normal</code>/<code>current_injection</code>/<code>radial</code>/<code>newton</code>；去除首尾空白、忽略 ASCII 大小写；缺失/null 默认 Normal</td>
+</tr>
+<tr>
+<td><code>result</code></td>
+<td><code>str</code></td>
+<td>逗号分隔、忽略大小写；整体空白使用默认结果，列表内部不得有空项、未知项或重复项</td>
+</tr>
+</tbody>
+</table></div>
+<p>公共 <code>parse_params</code> 会忽略非法或缺失的迭代数、容差和线路模型并保留默认值；严格的
+<code>algorithm</code>、结果选择和特定分析参数校验由各门面另外执行，不能将公共容错行为当成所有参数的规则。</p>
+<p>每个 <code>ds_*</code> 支持的 <code>result</code> 名称见 <a href="dsa_function_reference.html">DSA 函数参考</a>。返回表顺序
+严格跟随 <code>result</code> 中的顺序。</p>
+<p><code>algorithm</code> 中 <code>normal</code> 与 <code>current_injection</code> 同义，<code>radial</code> 选择辐射状前推回代法，
+<code>newton</code> 选择完整 Newton；空字符串、未知值和错误类型会被通用入口拒绝。固定静态
+<code>ds_radial_pf</code> / <code>ds_newton_raphson_pf</code> 及固定 QSTS <code>ds_radial_qsts</code> /
+<code>ds_newton_raphson_qsts</code> 均忽略此字段。Normal 与 Newton 都需要 Native 稀疏后端。</p>
+<p>execution plan 和 mixed study sequence 的 <code>para.solver</code> 接受 <code>normal|radial|newton</code>
+（ASCII 大小写不敏感，不去除首尾空白；缺省为省略字段）。<code>normal</code> 固定 Normal，<code>radial</code> 固定辐射状，冲突的 <code>algorithm</code>
+会被拒绝；旧 <code>newton</code> 为矩阵路由，可搭配 Normal/Newton。无 <code>solver</code> 且
+<code>algorithm=radial</code> 时走辐射状；其它情况下按调用方算法、DSS 源算法、Normal 默认值依次选择。
+完整规则见<a href="dsa_function_reference.html#dss-execution-plan">DSA 函数参考</a>。
+本轮机器目录已同步上述枚举与固定门面的忽略声明；参数卡与受管 Agent 仍受已加载 snapshot 约束，见
+<a href="dsa_function_reference.html#%E7%9B%B4%E6%8E%A5%E8%B0%83%E7%94%A8%E4%B8%8E%E5%8F%97%E7%AE%A1%E7%9B%AE%E5%BD%95%E8%BE%B9%E7%95%8C">直接调用与受管目录边界</a>。</p>
+<h2 id="5-qsts-表">5. QSTS 表</h2>
+<h3 id="solution"><code>solution</code></h3>
+<p>必须恰好表达一组时间设置：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th style="text-align:right">必需</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">是</td>
+<td><code>DAILY</code>, <code>YEARLY</code>, <code>DUTY</code>/<code>DUTYCYCLE</code>, <code>PEAKDAY</code>, <code>LOADDURATION</code>, <code>LD1</code>, <code>LD2</code></td>
+</tr>
+<tr>
+<td><code>number</code></td>
+<td>数值</td>
+<td style="text-align:right">是</td>
+<td>求解步数，正整数语义</td>
+</tr>
+<tr>
+<td><code>step_size_s</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">是</td>
+<td>步长，秒</td>
+</tr>
+<tr>
+<td><code>hour</code>, <code>seconds</code></td>
+<td>数值</td>
+<td style="text-align:right">否</td>
+<td>起始时刻，默认 0</td>
+</tr>
+<tr>
+<td><code>load_multiplier</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">否</td>
+<td>全局负荷倍率</td>
+</tr>
+<tr>
+<td><code>generation_multiplier</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">否</td>
+<td>全局发电倍率</td>
+</tr>
+<tr>
+<td><code>control_mode</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">否</td>
+<td>控制模式</td>
+</tr>
+<tr>
+<td><code>trapezoidal</code></td>
+<td><code>bool</code></td>
+<td style="text-align:right">否</td>
+<td>累计量积分方式</td>
+</tr>
+<tr>
+<td><code>sample_energy_meters</code></td>
+<td><code>bool</code></td>
+<td style="text-align:right">否</td>
+<td>是否采样电能表</td>
+</tr>
+<tr>
+<td><code>default_daily</code>, <code>default_yearly</code>, <code>default_duty</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">否</td>
+<td>全局默认曲线名</td>
+</tr>
+<tr>
+<td><code>price_curve</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">否</td>
+<td>价格曲线名</td>
+</tr>
+<tr>
+<td><code>price_signal</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">否</td>
+<td>默认价格信号</td>
+</tr>
+<tr>
+<td><code>peak_day</code></td>
+<td><code>u32</code></td>
+<td style="text-align:right">否</td>
+<td>仅 PeakDay 模式</td>
+</tr>
+</tbody>
+</table></div>
+<p>运行时先在 <code>hour*3600 + seconds</code> 采样曲线，然后求解首个 <code>start + step_size_s</code> 结果；共返回
+<code>number</code> 个时点。</p>
+<h3 id="load_shape"><code>load_shape</code></h3>
+<p>长表形式，每个曲线点一行：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th style="text-align:right">必需</th>
+<th>默认/约束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">是</td>
+<td>曲线名</td>
+</tr>
+<tr>
+<td><code>time_s</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">是</td>
+<td>曲线内时间，秒</td>
+</tr>
+<tr>
+<td><code>p_multiplier</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">是</td>
+<td>有功倍率或 actual 值</td>
+</tr>
+<tr>
+<td><code>q_multiplier</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">否</td>
+<td>默认等于 <code>p_multiplier</code></td>
+</tr>
+<tr>
+<td><code>period_s</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">否</td>
+<td>同一曲线各行必须一致</td>
+</tr>
+<tr>
+<td><code>interpolation</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">否</td>
+<td>同一曲线各行必须一致</td>
+</tr>
+<tr>
+<td><code>use_actual</code></td>
+<td><code>bool</code></td>
+<td style="text-align:right">否</td>
+<td>同一曲线各行必须一致</td>
+</tr>
+<tr>
+<td><code>open_dss_fixed_interval</code></td>
+<td><code>bool</code></td>
+<td style="text-align:right">否</td>
+<td>默认 <code>false</code>；DSS importer 对固定间隔 LoadShape 设为 <code>true</code>，按 OpenDSS 解时钟减去半个曲线间隔后采样；同一曲线各行必须一致</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>open_dss_fixed_interval</code> 是 importer 生成的执行语义标记。自行构造的 DataFrame 曲线通常应省略它；
+省略时保持现有的区间起点采样语义。显式时间点曲线不会设置该标记。</p>
+<h3 id="shape_assignment"><code>shape_assignment</code></h3>
+<p>每行把曲线绑定到设备：<code>device_kind:str</code>, <code>device:str</code> 必需；<code>daily</code>, <code>yearly</code>, <code>duty</code>
+为可选曲线名。<code>device_kind</code> 应使用运行时支持的对象族，如 <code>LOAD</code>。</p>
+<h3 id="storage_controller"><code>storage_controller</code></h3>
+<p>核心列是 <code>name</code>, <code>element</code>, <code>terminal</code>, <code>mon_phase</code>, <code>mode_discharge</code>,
+<code>mode_charge</code>, <code>kw_target</code>, <code>kw_target_low</code>。放电模式支持 <code>PeakShave</code>, <code>Follow</code>,
+<code>Support</code>, <code>Loadshape</code>, <code>Time</code>, <code>Schedule</code>, <code>I-PeakShave</code>；充电模式支持 <code>Loadshape</code>,
+<code>Time</code>, <code>PeakShaveLow</code>, <code>I-PeakShaveLow</code>。绝对死区 <code>kw_band/kw_band_low</code> 优先于百分比
+死区 <code>pct_kw_band/pct_kw_band_low</code>。</p>
+<p><code>element_list:list&lt;str&gt;</code> 与正 <code>weights:list&lt;f64&gt;</code> 按位置对应。其他当前字段为
+<code>pct_rate_kw</code>, <code>pct_rate_charge</code>, <code>pct_reserve</code>, <code>reset_level</code>,
+<code>time_discharge_trigger</code>, <code>time_charge_trigger</code>, <code>inhibit_time</code>, <code>t_up/t_flat/t_down</code>,
+<code>kw_threshold</code>, <code>disp_factor</code>, <code>daily/yearly/duty</code>, <code>season_shape</code>,
+<code>season_targets/season_targets_low</code>, <code>enabled</code>。一个储能只能属于一个启用控制器；省略
+<code>element_list</code> 时按表顺序接管尚未分配的储能。</p>
+<h3 id="switch_control"><code>switch_control</code></h3>
+<p>核心列为 <code>name</code>, <code>switched_obj</code>, <code>switched_term</code>, <code>action</code>；<code>switched_conductor=0</code>
+表示整个端子，正数表示从 1 开始的单导体。状态列包括 <code>delay</code>, <code>normal</code>, <code>state</code>,
+<code>lock</code>, <code>reset</code>, <code>enabled</code>。声明式 QSTS 扩展还支持 <code>action_time</code>, <code>repeat_daily</code>,
+<code>condition</code>, <code>monitored_element</code>, <code>monitored_terminal</code>, <code>monitored_phase</code>, <code>threshold</code>,
+<code>reset_threshold</code>。<code>condition</code> 可为 <code>Always/Time</code> 或 Voltage/Current/ActivePower/
+ReactivePower 的 Above/Below。DSS 导入器另保留 <code>source_order</code>,
+<code>construction_action_pending</code>, <code>initial_locked</code>，以重放 New/Edit/More 的全局稳定顺序。</p>
+<h3 id="strategy可选第-34-个-qsts-参数"><code>strategy</code>（可选第 34 个 QSTS 参数）</h3>
+<p><code>ds_qsts</code> / <code>ds_radial_qsts</code> / <code>ds_newton_raphson_qsts</code> 接受这张表，位置固定在 33 个研究参数
+之后。完整 34 参数形式中该位置必须给出一张表（可为零行）；旧 33 参数调用整体省略这一位。
+它不替换 <code>para</code>，也不参与 DSS 导入或 execution-plan 投影。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th style="text-align:right">必需</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strategy_dir</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">本地行必填</td>
+<td>非空相对目录，相对调用根解析；拒绝绝对路径、URI 和 <code>..</code> 分量</td>
+</tr>
+<tr>
+<td><code>strategy_url</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">远程行必填</td>
+<td>HTTPS 包 URL；与 <code>strategy_dir</code> 互斥，拒绝 userinfo/query/fragment</td>
+</tr>
+<tr>
+<td><code>strategy_root</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">否</td>
+<td>本地行共享根；缺省为进程当前工作目录，远程行必须为 null</td>
+</tr>
+<tr>
+<td><code>enabled</code></td>
+<td><code>bool</code></td>
+<td style="text-align:right">否</td>
+<td>默认 <code>true</code>；显式 null 或非 bool 拒绝</td>
+</tr>
+<tr>
+<td><code>strategy_id</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">多行时必填</td>
+<td>多行时非空且唯一；单行可省略或为 null，结果侧车写空字符串</td>
+</tr>
+</tbody>
+</table></div>
+<p>行数规则为 <code>zero_or_more</code>：</p>
+<ul>
+<li>零行表可以没有列，表示未启用策略；</li>
+<li>单行可省略 <code>strategy_id</code> 或提供 null，结果侧车使用空身份；</li>
+<li>多行时每行一个来源，<code>strategy_id</code> 必须存在、非空且唯一；</li>
+<li>每行必须且只能提供 <code>strategy_dir</code> 或 <code>strategy_url</code>，未使用来源列可缺省或为 null；</li>
+<li>本地行要么全部不指定 <code>strategy_root</code>（列缺省或值均为 null），要么共享同一个非空根；
+远程行根必须为 null，不能把“表中有根列”等同于该行指定了根；</li>
+<li>未知列拒绝；已选择的来源值和显式 <code>enabled</code> 不可为 null，其余 null 规则按对应列判断；</li>
+<li><code>enabled=false</code> 仍校验本表结构和路径字面值，但不读取策略目录、manifest、模型文件
+或网络；</li>
+<li>多来源要求点别名（大小写不敏感）和 AOE 模型 ID 在整个研究内唯一；不同策略可观测
+同一只读物理量，但不能声明同一个可写目标；</li>
+<li>启用时必须显式设置 <code>solution.control_mode</code> 为 <code>TIME</code>、<code>STATIC</code> 或 <code>EVENT</code>；
+非空 <code>fault</code> 和 <code>execution_trace</code> 可以与策略组合；故障候选不可用时保护优先，
+策略扫描跳过并取消旧解挂起命令。</li>
+</ul>
+<p>「调用根」默认是门面求值开始时的进程当前工作目录（规范化后），不是 <code>.rss</code> 文件目录；
+提供 <code>strategy_root</code> 时，本地目录和所有文件都不能越出该规范化根。远程源必须构建启用
+<code>aoe-strategy-remote</code> 且运行环境设置 <code>PSA_AOE_ALLOW_REMOTE=1</code>，默认不触网。</p>
+<p>策略目录由 <code>manifest.json</code>、<code>points</code>、有序 <code>control_models</code> 和可选 <code>case</code> 组成，当前只有单一
+schema <code>psa.aoe.strategy.bundle</code> / <code>schema_version=1</code>：</p>
+<pre><code class="language-json">{
+  &quot;schema&quot;: &quot;psa.aoe.strategy.bundle&quot;,
+  &quot;schema_version&quot;: 1,
+  &quot;policy_version&quot;: 1,
+  &quot;points&quot;: { &quot;path&quot;: &quot;points.csv&quot;, &quot;sha256&quot;: &quot;&lt;sha256&gt;&quot; },
+  &quot;case&quot;: { &quot;path&quot;: &quot;case.json&quot;, &quot;sha256&quot;: &quot;&lt;sha256&gt;&quot; },
+  &quot;control_models&quot;: [{ &quot;path&quot;: &quot;aoes/a.csv&quot;, &quot;sha256&quot;: &quot;&lt;sha256&gt;&quot; }]
+}
+</code></pre>
+<p><code>control_models</code> 数组顺序就是加载顺序，每个文件独立解析，AOE ID 跨文件必须唯一；模型路径
+必须以 <code>.csv</code> 结尾且是安全相对路径。<code>case</code> 可选，只作为哈希校验和复现身份，不覆盖
+调用方的网络、<code>solution</code> 或 <code>para</code>。
+模型列表只接受 <code>control_models</code> 字段，旧 <code>models</code> 字段及新旧字段并存均拒绝。
+控制模型使用子目录时统一命名为 <code>aoes/</code>。
+旧 v1/v2 schema 与 <code>files</code> 映射明确拒绝；v1 需转换映射，v2 可保留点表对象及模型数组
+并把原 <code>models</code> 字段改为 <code>control_models</code>、更新 schema/version，均需保留模型加载顺序。<code>schema_version</code> 与引擎 <code>policy_version</code>
+分别核对，不能互相替代。
+完整示例、SHA-256 重算和稳定错误族见 <a href="aoe_custom_strategy.html">AOE 自定义控制策略</a>；
+<code>points.csv</code> 的列定义、kind/phase 取值和 <code>element</code> 前缀规则见该页的
+<a href="aoe_custom_strategy.html#pointscsv">points.csv</a> 小节。</p>
+<h2 id="6-保护表">6. 保护表</h2>
+<h3 id="tcc_curve"><code>tcc_curve</code></h3>
+<p>列顺序和名称固定为 <code>source_order, name, npts, c_array, t_array</code>。
+<code>c_array:list&lt;f64&gt;</code> 和 <code>t_array:list&lt;f64&gt;</code> 长度都必须等于 <code>npts</code>，并按同一位置组成
+电流/动作时间点。</p>
+<h3 id="fuse"><code>fuse</code></h3>
+<pre><code class="language-text">source_order, name, monitored_obj, monitored_term,
+switched_obj, switched_term, fuse_curve, rated_current, delay,
+normal:list&lt;str&gt;, state:list&lt;str&gt;, reset:bool, enabled:bool
+</code></pre>
+<h3 id="recloser"><code>recloser</code></h3>
+<pre><code class="language-text">source_order, name, monitored_obj, monitored_term,
+switched_obj, switched_term, num_fast,
+phase_fast, phase_delayed, [ground_fast], [ground_delayed],
+phase_trip, ground_trip, phase_inst, ground_inst,
+reset, shots, reclose_intervals:list&lt;f64&gt;, delay,
+td_phase_fast, td_ground_fast, td_phase_delayed, td_ground_delayed,
+normal, state, enabled
+</code></pre>
+<p>方括号列是可选列。<code>reclose_intervals</code> 与 <code>shots</code> 的关系由解析器校验，不应在 RSS 中自行
+截断。多次重合闸状态会跨 QSTS 时步继续。</p>
+<h3 id="relay"><code>relay</code></h3>
+<p>公共前缀为：</p>
+<pre><code class="language-text">source_order, name, monitored_obj, monitored_term,
+switched_obj, switched_term, type,
+phase_trip, ground_trip, td_phase, td_ground,
+phase_inst, ground_inst, kv_base,
+pct_pickup_46, base_amps_46, isqt_46, pct_pickup_47,
+over_trip, under_trip
+</code></pre>
+<p>后续列随 relay 类型扩展，包括方向过流、电压、频率、距离和跳闸/重合闸状态。手写非过流
+Relay 时应直接核对 <code>psa/src/dsa/parse/dss_import/controls.rs::relay_frame</code> 与保护解析器，
+不能只填公共前缀。</p>
+<h2 id="7-监视计量和故障">7. 监视、计量和故障</h2>
+<h3 id="monitor"><code>monitor</code></h3>
+<p>必需 <code>name, element</code>；常用可选列为 <code>terminal, mode, enabled, v_base, residual, vi_polar, p_polar, action, on_time</code>。DSS 导入器生成的核心列是：</p>
+<pre><code class="language-text">source_order, name, element, terminal, mode,
+enabled, residual, vi_polar, p_polar
+</code></pre>
+<h3 id="energy_meter"><code>energy_meter</code></h3>
+<p>必需 <code>name, element</code>；可选 <code>terminal, enabled, zone_elements, local_only, customers, voltage_level, aux1..aux30, action, on_time, action_param, param, reduce_pct</code>。导入器还可生成
+<code>source_order, option, kva_normal, kva_emerg, peak_current</code>。区域成员名称和电气拓扑必须能
+一致解析。</p>
+<p>可选 <code>zone_policy</code> 默认为 <code>legacy</code>，保留既有区域行为。<code>native_snapshot</code> 只接受
+单步、关闭计量采样的 Snapshot，并要求所有启用计量器使用同一策略；边界和
+<code>zone_elements</code> 使用完整 <code>Class.Name</code>，按计量器声明顺序认领支路和负荷。初始成员
+须与当前拓扑一致，控制后重新分区。此策略仅支持 Reset/Clear 和只读 ZoneList，
+拒绝自动采样、Take、Save、分配和削减；不声明能量积分、容量或 EEN/UE 的原生一致性。
+当前只覆盖二端线路、开关及双绕组变压器。计量边界开断后仍保留边界自身，
+另一侧区域按原生规则和声明顺序认领，不能直接清空；含点负荷名仍拒绝。</p>
+<h3 id="fault"><code>fault</code></h3>
+<p>静态故障的核心列为：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th style="text-align:right">必需</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bus</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">是</td>
+<td>故障母线</td>
+</tr>
+<tr>
+<td><code>terminal_map</code></td>
+<td><code>list&lt;str&gt;</code></td>
+<td style="text-align:right">是</td>
+<td>参与故障的端子</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">是</td>
+<td><code>slg</code>, <code>ll</code>, <code>llg</code>, <code>2pg</code>, <code>3p</code>, <code>3pg</code></td>
+</tr>
+<tr>
+<td><code>bus2</code></td>
+<td><code>str</code></td>
+<td style="text-align:right">否</td>
+<td>第二端母线</td>
+</tr>
+<tr>
+<td><code>percent</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">否</td>
+<td>线路中点百分比等定位信息</td>
+</tr>
+<tr>
+<td><code>zf</code>, <code>xf</code></td>
+<td><code>f64</code></td>
+<td style="text-align:right">否</td>
+<td>故障阻抗分量</td>
+</tr>
+</tbody>
+</table></div>
+<p>QSTS 故障还可使用 <code>on_time</code>/<code>ontime</code>, <code>off_time</code>, <code>temporary</code>, <code>min_amps</code>/<code>minamps</code>,
+<code>enabled</code>。DSS ExecutionStudy 的有界 Fault 导入要求显式提供 <code>ontime</code>、<code>temporary</code>、
+<code>minamps</code> 和 <code>enabled</code>，不从 OpenDSS 运行期默认值猜测。
+相间故障使用 <code>kind=ll</code> 和两个不同的非接地 <code>terminal_map</code> 节点。ExecutionStudy 可把
+<code>Phases=1 Bus1=bus.1 Bus2=bus.2</code> 的同母线 DSS Fault 无损降低为该形式；跨母线、同节点、
+显式 <code>GMatrix</code> 或多节点非接地 Bus2 仍会 fail closed。</p>
+<h2 id="8-分析专用输入表">8. 分析专用输入表</h2>
+<p>本节中的逻辑表名用于区分同一个 RSDss 参数槽在不同函数中的 schema。例如状态估计和
+故障定位都把参数写成 <code>measurement</code>，但它们不是同一种表，不能互换。机器目录使用
+<code>state_estimation_measurement</code> 和 <code>fault_location_measurement</code> 消除这种歧义。</p>
+<h3 id="谐波-para">谐波 <code>para</code></h3>
+<p>谐波 <code>para</code> 使用 <code>analysis_inputs.harmonic_para</code>，必须恰好一行并包含正整数语义的
+<code>h_max</code>。可选 <code>buses:list&lt;str&gt;</code> 只能含大小写不敏感的唯一非空母线名；<code>skin_effect</code> 和
+<code>neglect_load_y</code> 默认为 <code>false</code>。公共求解、基频和 <code>result</code> 列遵循通用 <code>para</code> 规则。</p>
+<h3 id="状态估计-measurement">状态估计 <code>measurement</code></h3>
+<p>每行必需 <code>type:str, phase:str, value:f64</code>；<code>weight:f64</code> 可省略，默认 <code>1.0</code>，且必须
+有限并大于零。其余必需列由 <code>type</code> 决定：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>type</code></th>
+<th>位置列</th>
+<th>其他列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>voltage_magnitude</code></td>
+<td><code>bus</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>power_injection</code></td>
+<td><code>bus</code></td>
+<td><code>kind=P/Q</code></td>
+</tr>
+<tr>
+<td><code>power_flow</code></td>
+<td><code>bus_from,bus_to</code></td>
+<td><code>kind=P/Q</code></td>
+</tr>
+<tr>
+<td><code>current_magnitude</code></td>
+<td><code>bus_from,bus_to</code></td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p>未知 <code>type</code>、非有限 <code>value</code>、无效 <code>kind</code> 或缺少对应位置列都会使整个量测表解析失败。
+状态估计结果采用 <code>bus_voltage</code> 列表 schema：<code>bus,v_mag,v_ang</code>，电压单位 V、角度单位 rad。</p>
+<h3 id="monte-carlo-spec-与-multipliers">Monte Carlo <code>spec</code> 与 <code>multipliers</code></h3>
+<p><code>spec</code> 必须恰好一行。可选列和默认值为：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>默认值/范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mode</code></td>
+<td><code>str</code></td>
+<td><code>m1</code>；还可取 <code>global,m1_replay,global_replay</code></td>
+</tr>
+<tr>
+<td><code>solver</code></td>
+<td><code>str</code></td>
+<td><code>radial</code>；还可取 <code>newton,newton_raphson</code></td>
+</tr>
+<tr>
+<td><code>n_scenarios</code></td>
+<td>无符号整数</td>
+<td><code>100</code>，随机模式使用</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td>无符号整数</td>
+<td>PSA 固定默认 seed</td>
+</tr>
+<tr>
+<td><code>mean</code></td>
+<td><code>f64</code></td>
+<td><code>1.0</code></td>
+</tr>
+<tr>
+<td><code>std</code></td>
+<td><code>f64</code></td>
+<td><code>0.1</code>，必须非负</td>
+</tr>
+<tr>
+<td><code>v_min</code> / <code>v_max</code></td>
+<td><code>f64</code></td>
+<td><code>0.95</code> / <code>1.05</code>，满足 <code>0 &lt;= v_min &lt; v_max</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>随机模式要求 <code>multipliers</code> 是零行表。Replay 模式要求
+<code>scenario:整数,multiplier:f64</code>；场景编号从 1 连续递增。<code>m1_replay</code> 还要求 <code>load:str</code>，
+并为每个场景和每个网络负荷恰好提供一行；<code>global_replay</code> 每个场景恰好一行。</p>
+<h3 id="恢复重构-fault">恢复重构 <code>fault</code></h3>
+<p>恢复重构的 <code>fault</code> 使用 <code>analysis_inputs.restore_fault</code>，每行只需要 <code>name:str</code>。<code>name</code>
+必须引用完整网络 <code>switch</code> 表中的开关，表示故障隔离后该开关必须保持断开。该表不接受
+短路 <code>frames.fault</code> 的 <code>bus,terminal_map,kind</code> 语义；两者参数 alias 相同，但 schema 不同。</p>
+<h3 id="保护配合输入">保护配合输入</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>参数表</th>
+<th>必需列</th>
+<th>可选列与默认值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fault_case</code></td>
+<td><code>name,location</code></td>
+<td><code>start_time_seconds=0</code></td>
+</tr>
+<tr>
+<td><code>current_sample</code></td>
+<td><code>fault,device,phase_currents_amp:list&lt;f64&gt;</code></td>
+<td><code>ground_current_amp=0</code></td>
+</tr>
+<tr>
+<td><code>pair</code></td>
+<td><code>primary,backup</code></td>
+<td><code>minimum_margin_seconds=0</code></td>
+</tr>
+<tr>
+<td><code>observed_action</code></td>
+<td><code>fault,device,action,time_seconds</code></td>
+<td>整张表可为空</td>
+</tr>
+<tr>
+<td><code>para</code></td>
+<td>无</td>
+<td>三个非负容差列及 <code>result</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>fault_case.name</code> 按 ASCII 大小写不敏感规则唯一。电流列表必须非空，所有电流有限且非负。
+<code>current_sample.fault</code> 和 <code>observed_action.fault</code> 必须引用已有工况；主保护和后备保护不能是
+同一个设备。<code>para</code> 的容差列为 <code>pickup_tolerance_seconds</code>、
+<code>operation_tolerance_seconds</code>、<code>reclose_tolerance_seconds</code>。</p>
+<h3 id="故障定位输入">故障定位输入</h3>
+<p><code>measurement</code> 至少一行，必需列为：</p>
+<pre><code class="language-text">bus:str, element:str,
+current_re:list&lt;f64&gt;, current_im:list&lt;f64&gt;
+</code></pre>
+<p>可选列为 <code>terminal=1</code>、成对的 <code>voltage_re/voltage_im</code>、
+<code>current_standard_deviation</code>、<code>voltage_standard_deviation</code>、<code>covariance</code> 和 <code>weight=1</code>。
+实虚部列表必须非空、等长且有限；标准差必须为正并与相量等长。<code>covariance</code> 使用
+电流实/虚部后接电压实/虚部的残差顺序，长度必须为矩阵阶数的平方且矩阵正定；它与两列
+标准差不能同时设置。</p>
+<p><code>hypothesis_switch</code> 使用 <code>hypothesis,name,open</code>，<code>hypothesis_line</code> 使用
+<code>hypothesis,name,scale</code>。后者的 <code>scale</code> 必须有限且大于零。同一假设中不能重复同名设备。
+两张表都可为零行表。</p>
+<p>故障定位 <code>para</code> 可为零行或一行。可选列是 <code>candidate_lines,step_percent,top_n, resistance_min_ohm,resistance_max_ohm,reactance_min_ohm,reactance_max_ohm,loss, loss_parameter</code>，以及公共潮流列 <code>max_iter,max_control_iter,tol,line_model</code>。<code>loss</code> 仅接受
+<code>least_squares,huber,cauchy</code>。</p>
+<h3 id="网络动态-v12v13-输入与结果">网络动态 V12/V13 输入与结果</h3>
+<p><code>ds_network_dynamics</code> 的前 20 个参数是固定网络表。V12 后接 9 个位置，V13 在末尾增量追加
+第 30 个 <code>monitor</code>；V14 再追加第 31–35 个 Snapshot 交接位置：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th style="text-align:right">位置</th>
+<th>表</th>
+<th>行数要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">21</td>
+<td><code>timeline</code></td>
+<td>至少一行</td>
+</tr>
+<tr>
+<td style="text-align:right">22</td>
+<td><code>event</code></td>
+<td>零行或多行</td>
+</tr>
+<tr>
+<td style="text-align:right">23</td>
+<td><code>tcc_curve</code></td>
+<td>零行或多行</td>
+</tr>
+<tr>
+<td style="text-align:right">24</td>
+<td><code>fuse</code></td>
+<td>零行或多行</td>
+</tr>
+<tr>
+<td style="text-align:right">25</td>
+<td><code>recloser</code></td>
+<td>零行或多行</td>
+</tr>
+<tr>
+<td style="text-align:right">26</td>
+<td><code>relay</code></td>
+<td>零行或多行</td>
+</tr>
+<tr>
+<td style="text-align:right">27</td>
+<td><code>fault</code></td>
+<td>零行或多行</td>
+</tr>
+<tr>
+<td style="text-align:right">28</td>
+<td><code>spec</code></td>
+<td>零行或一行</td>
+</tr>
+<tr>
+<td style="text-align:right">29</td>
+<td><code>para</code></td>
+<td>零行或一行；有 <code>result</code> 时必须恰好一行</td>
+</tr>
+<tr>
+<td style="text-align:right">30</td>
+<td><code>monitor</code></td>
+<td>V13/V14；零行或多行，<code>frames.monitor</code> model schema</td>
+</tr>
+<tr>
+<td style="text-align:right">31</td>
+<td><code>handoff_bus_phase</code></td>
+<td>仅 V14；最终 Snapshot 的母线相电压，完整固定 schema</td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td><code>handoff_storage_state</code></td>
+<td>仅 V14；恰好一行 GFM Storage 交接状态</td>
+</tr>
+<tr>
+<td style="text-align:right">33</td>
+<td><code>handoff_control_state</code></td>
+<td>仅 V14；完整普通控制状态；即使零行也必须有固定 schema</td>
+</tr>
+<tr>
+<td style="text-align:right">34</td>
+<td><code>prelude_island_status</code></td>
+<td>仅 V14；非空 Snapshot 前奏权威连通分量结果</td>
+</tr>
+<tr>
+<td style="text-align:right">35</td>
+<td><code>dynamic_handoff</code></td>
+<td>仅 V14；恰好一行交接证书</td>
+</tr>
+</tbody>
+</table></div>
+<p>V12 的 29 个位置与 V13 的前 29 个位置完全相同，运行时继续接受旧调用；V13 只在末尾追加
+<code>monitor</code>，V14 保留其前 30 个位置。各版本内部位置不可省略或交换。V12/V13 的零行表
+表示对应子系统未配置；V14 交接组必须整体提供并按固定 schema 验证。任何非空表都会按
+该位置的 schema 解析。</p>
+<p><code>timeline</code> 必需 <code>time_s:f64</code>，可选 <code>source_scale_re:f64=1,source_scale_im:f64=0</code>。所有值必须
+有限，时刻必须严格递增且保持等间隔。该表同时用于 <code>ds_network_dynamics</code> 和兼容入口
+<code>ds_motor_dynamics</code>。</p>
+<p><code>event</code> 每行必需 <code>time_s,kind</code>，<code>kind</code> 决定其他列：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th><code>kind</code></th>
+<th>必需列</th>
+<th>可选列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>fault_on</code></td>
+<td><code>event_id,bus,phases,fault_kind</code></td>
+<td><code>bus2,percent,zf_re=0,zf_im=0,g_matrix</code></td>
+</tr>
+<tr>
+<td><code>fault_off</code></td>
+<td><code>event_id</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>topology</code></td>
+<td><code>element,action</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>conductor_topology</code></td>
+<td><code>element,terminal,conductor,action</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>protection</code></td>
+<td><code>device,element,action</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>conductor_protection</code></td>
+<td><code>device,element,terminal,conductor,action</code></td>
+<td>无</td>
+</tr>
+<tr>
+<td><code>storage_state</code></td>
+<td><code>device,action</code></td>
+<td><code>action=IDLING/CHARGING/DISCHARGING</code></td>
+</tr>
+<tr>
+<td><code>device_availability</code></td>
+<td><code>device_class,device,enabled</code></td>
+<td><code>device_class=Load/PVSystem/Generator</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>拓扑/保护 <code>action</code> 接受 <code>open/trip</code> 或 <code>close/reclose</code>。<code>fault_on.g_matrix</code> 若非空，
+必须是按行展平、有限、对称的 <code>len(phases) × len(phases)</code> 电导矩阵。<code>spec</code> 可为零行或一行；支持
+<code>frequency_hz,initial_slip,shaft_power_w,mechanical_load,torque_exponent, voltage_exponent,speed_exponent,locked_rotor,stall_slip_threshold, max_corrector_iterations,tolerance,max_network_iterations,voltage_tolerance,relaxation, max_same_time_action_rounds=16</code>。
+<code>mechanical_load</code> 接受 <code>constant_power/constant</code>、<code>speed_dependent_torque/torque</code> 或
+<code>power_law</code>；省略的数值取 PSA <code>MotorNetworkDynamicSpec</code> 默认值。
+RSDss V12/V13 门面还读取 <code>initial_snapshot_solve:bool=false</code>，为 true 时先执行静态初始化；
+该字段不是第 21 位 timeline 的替代品。V14 直接消费已物化交接组，不再次进行此初始化。
+数值默认值为 <code>frequency_hz=60</code>、<code>stall_slip_threshold=0.95</code>、
+<code>max_corrector_iterations=20</code>、<code>tolerance=1e-10</code>、<code>max_network_iterations=40</code>、
+<code>voltage_tolerance=1e-8</code>、<code>relaxation=0.7</code>、<code>locked_rotor=false</code>；
+<code>initial_slip/shaft_power_w</code> 缺省时由设备初始化决定。</p>
+<p><code>para</code> 使用公共潮流参数 <code>max_iter,max_control_iter,tol,line_model,base_frequency_hz</code>，并用
+<code>result:str</code> 选择输出。<code>base_frequency_hz</code> 必须有限且大于零；<code>result</code> 的逗号项去除首尾空白后
+按顺序返回，空项、未知名称和重复名称失败。零行 <code>para</code> 使用默认求解参数和默认结果
+<code>bus_voltage</code>。</p>
+<p>第 27 位 <code>fault</code> 使用保护型动态 fault schema：
+声明中至少提供故障名称、母线、故障类型和相别，并可用 <code>on_time/off_time</code> 定义生命周期；
+精确列与 DSS <code>Fault</code> 导入表一致。<code>tcc_curve/fuse/recloser/relay</code> 使用 QSTS 同名输入
+schema。四张表和 <code>fault</code> 都可为零行表。</p>
+<p>V12 固定返回以下 15 种可选结果。逐采样电气表均以 <code>time_s,sequence</code> 开头；空设备族仍
+返回带固定列的零行表。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>固定列（省略换行）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bus_voltage</code></td>
+<td><code>time_s,sequence,bus,phase,v_re,v_im,v_mag,v_angle_deg</code></td>
+</tr>
+<tr>
+<td><code>branch_current</code></td>
+<td><code>time_s,sequence,element,kind,terminal,bus,phase,i_re,i_im,i_mag,i_angle_deg</code></td>
+</tr>
+<tr>
+<td><code>source_flow</code></td>
+<td><code>time_s,sequence,source,terminal,bus,phase,v_re,v_im,i_re,i_im,p_w,q_var</code></td>
+</tr>
+<tr>
+<td><code>pvsystem_state</code></td>
+<td><code>time_s,sequence,pvsystem,bus,phase,voltage_re,voltage_im,current_re,current_im,p_w,q_var,modulation,control_error,safe_mode</code></td>
+</tr>
+<tr>
+<td><code>storage_state</code></td>
+<td><code>time_s,sequence,storage,bus,phase,voltage_re,voltage_im,current_re,current_im,p_w,q_var,modulation,control_error,command_state,safe_mode,stored_kwh,soc_pu</code></td>
+</tr>
+<tr>
+<td><code>motor_state</code></td>
+<td><code>time_s,sequence,motor,phase,voltage_re,voltage_im,current_re,current_im,current_mag,current_angle_deg,slip,speed_pu,relative_speed_rad_s,rotor_angle_deg,p_w,q_var,electromagnetic_torque_nm,shaft_power_w,stalled</code></td>
+</tr>
+<tr>
+<td><code>event</code></td>
+<td><code>time_s,event_id,kind,target,action,applied,sequence,source,reason</code></td>
+</tr>
+<tr>
+<td><code>solver_trace</code></td>
+<td><code>time_s,sequence,predictor_iterations,corrector_iterations,voltage_residual,current_residual,kcl_residual,converged</code></td>
+</tr>
+<tr>
+<td><code>fault_state</code></td>
+<td><code>time_s,sequence,name,bus,kind,enabled,active,cleared,current_a,transition_reason</code></td>
+</tr>
+<tr>
+<td><code>protection_state</code></td>
+<td><code>time_s,sequence,name,device_type,monitored_obj,monitored_term,channel,current_a,pickup,timer_s,operation,state,pending_action,next_due_s,relay_type,measurement_kind,min_voltage_pu,max_voltage_pu,trip_source,locked_out,doc_control_power_w,doc_current_a,doc_current_angle_deg,directional_blocked,doc_region,negative_sequence_current_a,negative_sequence_voltage_v,reverse_power_w,monitored_conductor,pickup_phase,switched_obj,switched_term,switched_conductor</code></td>
+</tr>
+<tr>
+<td><code>frt_state</code></td>
+<td><code>time_s,sequence,name,bus,voltage_pu,frequency_hz,voltage_zone,frequency_zone,violation_time_s,connection_state,recovery_fraction,p_w,q_var,stored_kwh,min_voltage_pu,max_voltage_pu,governing_voltage_side,operating_mode,zone_response,policy,connection_kind,measurement_phase_from,measurement_phase_to,device_voltage_pu,port_available</code></td>
+</tr>
+<tr>
+<td><code>control_state</code></td>
+<td><code>time_s,sequence,name,control_type,monitored_obj,monitored_term,controlled_obj,mode,measurement_kind,measurement_value,setpoint_value,deadband_value,state,pending_action,next_due_s,source_ordinal,tap_position,tap_ratio,regulator_direction,capacitor_step,capacitor_steps,last_open_s</code></td>
+</tr>
+<tr>
+<td><code>device_state</code></td>
+<td><code>time_s,sequence,class,name,bus,enabled,p_w,q_var,protection_connected,protection_owner,frt_connected,effective_connected,disconnect_reason,protection_owner_count,protection_connected_phase_count,protection_required_phase_count</code></td>
+</tr>
+<tr>
+<td><code>generator_state</code></td>
+<td><code>time_s,sequence,generator,bus,phase,enabled,energized,voltage_re,voltage_im,current_re,current_im,current_mag,current_angle_deg,p_w,q_var,e1_mag_v,rotor_angle_deg,relative_speed_rad_s,speed_pu,shaft_power_w,electrical_power_w</code></td>
+</tr>
+<tr>
+<td><code>device_protection_connection</code></td>
+<td><code>time_s,sequence,class,name,terminal,conductor,phase,owner_type,owner,owner_connected,effective_conductor_connected,aggregate_device_connected</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>device_state</code> 保留以上基础列；仅存在真实端口观测时追加可选 List 列
+<code>phase:list&lt;str&gt;</code>、<code>vccs_states:list&lt;f64&gt;</code> 和 <code>v_re/v_im/i_re/i_im:list&lt;f64&gt;</code>。
+各电气数组与 <code>phase</code> 对齐，电流采用流入元件的被动符号，新增 VCCS 状态功率同样以吸收为正；
+没有该类观测的设备行可为 null。<code>vccs_states</code> 列仅在存在实际 VCCS 状态时追加；
+Fault 端口由 Rust 的 <code>NetworkDynamicStudySpecV3.collect_fault_ports</code> 或 V13/V14 中启用的
+terminal 1 mode 0 Monitor 请求，与 VCCS 无关。
+<code>class=&quot;VCCS&quot;</code> 的 <code>vccs_states</code> 按模型保留原生六状态：RMS 为
+<code>Vrms,Ipwr,Hout,Irms,NA,NA</code>，波形为 <code>Vwave,Iwave,Irms,Ipeak,BP1out,Hout</code>。
+仅在存在波形模型时追加可选 String 列 <code>vccs_model</code>，VCCS 行取 <code>rms</code> 或 <code>waveform</code>，
+无该类状态的设备行可为 null；RMS-only 不追加此列，也不改变既有列序。
+<code>class=&quot;Fault&quot;</code> 的真实端口行不提供 VCCS 状态。VCCS 动态 Monitor 接纳 terminal 1 的
+mode 0/1/3，以及 VI mode 16/32/48 和 residual；普通 Line/Transformer 的对应 VI 模式也可物化。
+新增 VI 物化限 <code>vipolar=true</code>，residual 限 mode 0/32；PVSystem/Storage/Fault 的动态 residual 仍拒绝。
+Line 两端须为规范一相或三相映射，含独立中性节点的新增物化、AutoTrans/Switch 的新增组合仍拒绝。
+Transformer 第四导体与相残差 N 分别保留。
+原样 DG_Prot_Fdr 的 12 个 Monitor 已完整验收；仅该次授权的近零 I0/I2 比较策略改变验收表示，
+原始幅值、相角和复数通道均保留，不修改本表 schema 或运行输出，详见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication">发布记录</a>。
+会被活动保护或拓扑动作开断的串联端口尚无持续快照，新物化请求求解前拒绝；旧 Line32 无残差继续诊断，
+禁用保护不影响观测准入。不能从开断后的缺失行推断电流为零。Fault 仅接纳 terminal 1 的 mode 0。VCCS mode 3 按原生公开号一到六输出，
+RMS 第五、第六个原生同名 <code>NA</code> 通道在长表中唯一化为 <code>NA[5]</code>、<code>NA[6]</code>，不删除或合并；
+波形通道使用上述六个真实状态名称。Monitor 0/1/3 和既有 VI 投影共用真实相端口。</p>
+<p><code>fault_state.current_a</code> 在故障未活动且从未测量时为物理零；活动但尚未测量时仍可为 null。
+已有测量保留临时清除当刻的真实历史，不通过启用额外 Fault 端口来填补该字段。</p>
+<p>V13 保持上述 15 项基础名称和顺序，并把 <code>monitor</code> 作为第 16 项增量结果。
+<code>monitor</code> 使用机器目录中的 <code>result_frames.qsts_monitor</code>：稳定键为
+<code>monitor,time,phase,channel</code>，包含 mode、element、terminal、复数电压/电流、P/Q、视在功率
+和损耗字段。新生成的 V13 bundle 的原生与受管入口均声明完整 16 项，并在 <code>para.result</code>
+冻结完整选择；既有受管仅选择 V12 的 15 项的历史包继续兼容，旧的 29 参数调用方无需升级。</p>
+<h4 id="v14-snapshot-交接与增量结果">V14 Snapshot 交接与增量结果</h4>
+<p>V14 的五张交接表对应 <code>analysis_inputs.dynamic_handoff_bus_phase</code>、
+<code>dynamic_handoff_storage_state</code>、<code>dynamic_handoff_control_state</code>、
+<code>dynamic_prelude_island_status</code> 和 <code>dynamic_handoff</code>。这些表不是可自由替换的普通时间序列；
+它们必须来自同一次成功 Snapshot 前奏及其最终检查点。列顺序和 dtype 均精确匹配，
+不能省略空表的列：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>表</th>
+<th>固定列及类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>handoff_bus_phase</code></td>
+<td><code>bus:str,phase:str,v_re:f64,v_im:f64,v_mag:f64,v_ang:f64</code></td>
+</tr>
+<tr>
+<td><code>handoff_storage_state</code></td>
+<td><code>owner_class:str,owner_name:str,soc:f64,energy:f64,dispatch_state:str,previous_p:f64,previous_q:f64</code></td>
+</tr>
+<tr>
+<td><code>handoff_control_state</code></td>
+<td><code>kind:str,name:str,state:str,position:i64,value:f64</code></td>
+</tr>
+<tr>
+<td><code>prelude_island_status</code></td>
+<td>与下方 V14 <code>island_status</code> 完全相同</td>
+</tr>
+<tr>
+<td><code>dynamic_handoff</code></td>
+<td><code>revision:u32</code>；<code>final_snapshot_sequence,dynamic_solve_sequence,checkpoint_epoch,checkpoint_solve_event_sequence,checkpoint_step:u64</code>；<code>owner_class,owner_name,line_model,electrical_model,source_model:str</code>；<code>numerical_parity:bool</code>；<code>locked_source_revision:str</code>；<code>bus_phase_rows,storage_state_rows,control_state_rows,island_status_rows:u64</code>，按此顺序</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>dynamic_handoff.revision=1</code>、<code>line_model=exact</code>、<code>electrical_model=psa_gfm_approx_v1</code>、
+<code>source_model=opendss_builtin_gfm</code>、<code>numerical_parity=false</code>；四个行数必须与对应表一致，
+<code>para.line_model</code> 也必须为 <code>exact</code>。当前有界路径要求 <code>checkpoint_epoch=1</code>，前奏 epoch 为
+<code>0,1</code>，每个 epoch 的 step、每个 step 的 island 均从 0 连续编号且复合键唯一。
+最终检查点至少保留一个 <code>ENERGIZED_CONVERGED</code> 和一个 <code>DEENERGIZED_NO_REFERENCE</code>
+分量；交接证书、Storage 所有者和源修订版必须与网络设备来源一致。应使用投影器生成完整
+证据，不能手拼假定任意 GFM 网络都能通过这一有界合同。</p>
+<p>V14 保留前 16 项结果，再追加下列两项；它们有自己的键和单位，不套用 V12 的
+<code>time_s,sequence</code> 前缀规则：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>固定列（按顺序）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>gfm_state</code></td>
+<td><code>owner_class,owner_name,time_s,mode,frequency_hz,angle_rad,internal_voltage_pu,power_command_w,accepted_p_w,accepted_q_var,terminal_voltage_v,terminal_current_a,stored_kwh,soc_pu,p_limited,q_limited,s_limited,i_limited,electrical_model,source_model,numerical_parity,locked_source_revision</code></td>
+</tr>
+<tr>
+<td><code>island_status</code></td>
+<td><code>epoch,step,time,island,outcome,energized,converged,reference_kind,reference_devices,reason,p_limited,q_limited,s_limited,i_limited,model_identity</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>gfm_state</code> 按所有者和 <code>time_s</code> 记录频率 Hz、角度 rad、有功 W、无功 var、电压 V、电流 A
+及储能 kWh/SOC。<code>source_model</code>、<code>locked_source_revision</code> 可空；容量终止行的无法定义数值
+可以为 NaN。它与静态/QSTS 的同名 <code>gfm_state</code> schema 不同。
+<code>island_status</code> 的 <code>epoch/step/island</code> 为 <code>u64</code>，<code>time:f64</code>，<code>reference_devices:list&lt;str&gt;</code>，
+<code>energized/converged</code> 与四个限幅标记为 bool，其他列为 str（<code>reason/model_identity</code> 可空）。
+它同时保留 Snapshot 前奏和后续动态 epoch，动态 epoch 从前奏最大 epoch 加 1 开始。
+<code>outcome</code> 可为 <code>ENERGIZED_CONVERGED</code>、<code>DEENERGIZED_NO_REFERENCE</code> 或
+<code>GFM_CAPACITY_INSUFFICIENT</code>。后两类分别表示无参考失电和 GFM 容量受限，不能仅由零电压
+推断原因。选择前 16 项只改变返回投影；需要判断 V14 完整语义时应同时读取权威状态。</p>
+<p>电压、电流、有功、无功和角度分别使用 V、A、W、var 和 degree。<code>branch_current</code> 的电流方向为
+从端口母线流入支路；PV/Storage 的 P/Q 正值表示向网络注入，Storage 充电 P 为负；电机 P/Q
+正值表示流入电机。未配置设备族时仍返回上述固定列的零行表。</p>
+<p>外部 <code>timeline</code> 是采样要求，不是输出行数承诺。故障切换、保护到期、普通控制和 FRT 状态变化
+会插入精确内部边界；同一个 <code>time_s</code> 可以有多个 <code>sequence</code>。跨表连接使用
+<code>time_s,sequence</code> 加结果自身的设备/母线/端子/相身份列，不能只按时间或当前行号连接。</p>
+<h2 id="9-固定结果-schema">9. 固定结果 schema</h2>
+<p>同一个结果名可能随分析不同而改变 schema。例如静态潮流的 <code>bus_voltage</code> 与谐波的
+<code>bus_voltage</code> 不同。下列上下文是契约的一部分。</p>
+<h3 id="潮流与状态估计">潮流与状态估计</h3>
+<ul>
+<li><code>bus_voltage</code>：<code>bus,v_mag,v_ang</code>，其中后两列是按母线相序排列的列表，单位 V/rad；</li>
+<li><code>bus_phase</code>：<code>bus,phase,v_re,v_im,v_mag,v_ang</code>，单位 V/rad；</li>
+<li><code>generator_state</code>：<code>generator,bus,phase,p,q,v_mag,i_mag,q_min,q_max,control_mode, q_limited</code>；</li>
+<li><code>summary</code>：<code>method,converged,control_iterations,control_actions,control_time,solve_count, plan_builds,last_iterations,total_iterations,p_loss,q_loss,violation_count, max_violation_ratio</code>；</li>
+<li><code>violations</code>：<code>kind,element,bus,phase,value,limit,ratio</code>。</li>
+</ul>
+<p>支路、电源、绕组、导体和设备状态表的固定列定义在 PSA
+<code>src/dsa/output/power_flow.rs</code>、<code>device_state.rs</code> 和 <code>line_conductor.rs</code>。它们的精确列顺序
+已登记在 <a href="../../../../dss/docs/catalog/dataframes.json"><code>catalog/dataframes.json</code></a> 的 <code>result_frames</code>，并由目录
+校验器直接与这些 DataFrame 构造器核对。不能从 OpenDSS 导出列猜测名称。</p>
+<p>QSTS 的 <code>meter_phase_voltage</code> 固定为
+<code>meter,time,voltage_base_v,phase,sample_count,v_min_pu,v_max_pu,v_avg_pu</code>。</p>
+<h3 id="谐波和短路">谐波和短路</h3>
+<p>谐波 <code>bus_voltage</code> 固定为
+<code>bus,phase,harmonic,voltage_mag,voltage_angle,thd</code>，角度单位 deg，THD 单位 <code>%</code>。
+谐波 <code>bus_sequence</code> 为
+<code>bus,harmonic,sequence,voltage_re,voltage_im,voltage_mag,voltage_angle</code>；
+<code>sequence</code> 取 <code>zero/positive/negative</code>。</p>
+<p>谐波 <code>branch_flow</code> 为 <code>kind,element,terminal,bus,phase,harmonic,voltage_re, voltage_im,voltage_mag,voltage_angle,current_re,current_im,current_mag,current_angle,p,q</code>。
+<code>branch_sequence</code> 在相同电气量之前使用
+<code>kind,element,terminal,bus,harmonic,sequence</code> 标识行。<code>monitor</code> 的固定 23 列及
+<code>monitor_save</code> 的两个前缀列已登记在机器目录；后者是在相同 monitor schema 前增加
+<code>save_harmonic,save_frequency_hz</code>。</p>
+<p>短路 <code>fault</code> 每个独立故障一行，固定列为：</p>
+<pre><code class="language-text">bus,kind,i_f_mag,i_f_ang,voc_mag,voc_ang,v_f_mag,v_f_ang,
+i_seq_mag,i_seq_ang,i_residual_mag,i_residual_ang,z_sc_mag,z_sc_ang
+</code></pre>
+<p>逐相故障电流、故障前/故障后电压和序量使用 <code>list&lt;f64&gt;</code>；残流幅值/相角是标量。电压、
+电流和角度分别使用 V、A 和 rad。</p>
+<p>短路 <code>branch_flow</code> 固定为：</p>
+<pre><code class="language-text">fault_bus,kind,element,bus_from,bus_to,phase_from,phase_to,
+v_from_re,v_from_im,v_to_re,v_to_im,
+i_from_re,i_from_im,i_from_mag,i_to_re,i_to_im,i_to_mag,
+p_from,q_from,p_to,q_to,i_fault_max
+</code></pre>
+<h3 id="monte-carlo">Monte Carlo</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>固定列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>voltage_statistics</code></td>
+<td><code>bus,phase,v_mean,v_std,v_min,v_max,v_violation_pct,successful_scenarios,non_converged_scenarios</code></td>
+</tr>
+<tr>
+<td><code>scenario_voltage</code></td>
+<td><code>scenario,bus,phase,v_mag,violated</code></td>
+</tr>
+<tr>
+<td><code>scenario_load_power</code></td>
+<td><code>scenario,load,multiplier,p_total,q_total,converged</code></td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td><code>requested_scenarios,successful_scenarios,non_converged_scenarios,seed,solver</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="恢复重构">恢复重构</h3>
+<ul>
+<li><code>switches</code>：<code>switch,closed</code>；</li>
+<li><code>restored_loads</code>：<code>bus,phase,demand_p,demand_q,restored_p,restored_q,fraction</code>；</li>
+<li><code>bus_voltage</code>：潮流列表 schema；</li>
+<li><code>objective</code>：单行单列 <code>objective</code>，单位 W。</li>
+</ul>
+<h3 id="保护配合">保护配合</h3>
+<ul>
+<li><code>operations</code>：<code>fault,location,device,kind,shot,curve_mode,phase,source, phase_current_amp,ground_current_amp,pickup_time_seconds,trip_time_seconds, operating_time_seconds</code>；</li>
+<li><code>selectivity</code>：<code>fault,location,primary,backup,shot,phase,primary_source,backup_source, primary_time_seconds,backup_time_seconds,margin_seconds,required_margin_seconds,selective,status</code>；</li>
+<li><code>minimum_margins</code>：<code>primary,backup,minimum_margin_seconds,required_margin_seconds, worst_fault,worst_location,worst_shot,worst_phase,insufficient_margin_count,overtrip_count, uncovered_count</code>；</li>
+<li><code>misoperations</code> 和 <code>uncovered</code> 与 <code>selectivity</code> 同 schema；</li>
+<li><code>action_diagnostics</code>：<code>event_id,device,action_family,observed_action,predicted_action, observed_time_seconds,predicted_time_seconds,time_error_seconds,tolerance_seconds,status</code>。</li>
+</ul>
+<h3 id="故障定位">故障定位</h3>
+<p>单张结果固定为：</p>
+<pre><code class="language-text">model_hypothesis,relative_likelihood,line,distance_percent,fault_kind,fault_phases,
+fault_resistance_ohm,fault_reactance_ohm,current_match_error,objective,refined,
+identifiable,identifiability_condition,distance_stddev_percent,
+distance_ci95_low_percent,distance_ci95_high_percent,
+fault_resistance_stddev_ohm,fault_reactance_stddev_ohm,weak_parameter_direction,
+measurement_count,residual_count,measurement_element,measurement_terminal,
+predicted_current_re,predicted_current_im,predicted_voltage_re,predicted_voltage_im
+</code></pre>
+<h3 id="电机网络动态">电机网络动态</h3>
+<ul>
+<li><code>bus_voltage</code>：<code>time_s,bus,phase,v_re,v_im,v_mag,v_angle_deg,source_scale_re, source_scale_im</code>；</li>
+<li><code>motor_state</code>：<code>time_s,motor,phase,voltage_re,voltage_im,current_re,current_im, current_mag,current_angle_deg,slip,speed_pu,relative_speed_rad_s,rotor_angle_deg,p_w, q_var,electromagnetic_torque_nm,shaft_power_w,stalled</code>；</li>
+<li><code>event</code>：<code>time_s,kind,event_id,device,element,terminal,conductor,action,bus,bus2,percent</code>。</li>
+</ul>
+<h2 id="10-时序和执行计划附加列">10. 时序和执行计划附加列</h2>
+<p>QSTS 对每张逐时步结果追加 <code>time,load_multiplier,generation_multiplier</code>。执行计划入口再
+追加 <code>epoch_index,solve_event_sequence</code>；<code>diagnostics</code> 和 <code>events</code> 使用各自的执行审计
+schema。各状态结果在三列时序元数据之前的固定列为：</p>
+<p>机器目录的 <code>qsts_outputs</code> 为每个公开 QSTS 结果保存上下文完整的 schema；逐时步结果的
+<code>columns</code> 已包含上述三列，Monitor、EnergyMeter、可靠性、区域、保存快照和负荷持续时间
+结果则引用各自真实构造器合同。调用方不得把静态 <code>result_frames.bus_voltage</code> 直接当成
+QSTS <code>bus_voltage</code>，否则会遗漏时间元数据。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>固定列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>storage_state</code></td>
+<td><code>name,soc,energy,p_total,q_total</code></td>
+</tr>
+<tr>
+<td><code>storage_controller_state</code></td>
+<td><code>name,mode,state,monitored,target,deadband,requested_p,fleet_p,inhibited,locked</code></td>
+</tr>
+<tr>
+<td><code>switch_control_state</code></td>
+<td><code>name,switched_obj,switched_term,switched_conductor,state,normal,locked,condition_active,measurement,pending_action,due_time,phases,phase_states</code></td>
+</tr>
+<tr>
+<td><code>fuse_state</code></td>
+<td><code>name,monitored_obj,monitored_term,switched_obj,switched_term,state,blown,current,trip_time,due_time,phases,phase_states</code></td>
+</tr>
+<tr>
+<td><code>recloser_state</code></td>
+<td><code>name,monitored_obj,monitored_term,switched_obj,switched_term,switched_conductor,state,locked_out,operation,curve_mode,phase_current,ground_current,trip_source,trip_time,pending_action,due_time,phases,phase_states</code></td>
+</tr>
+<tr>
+<td><code>fault_state</code></td>
+<td><code>index,bus,kind,active,cleared,on_time,off_time,temporary,min_amps,current,phases</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>relay_state</code> 列较多，完整顺序登记在机器目录的 <code>result_frames.relay_state</code>。其中包含一般
+电流/电压状态、DOC、Distance、TD21、动作时刻，以及末尾的 <code>phases,phase_states</code>。</p>
+<p>AOE 策略侧车只在第 34 个 <code>strategy</code> 表启用且 <code>para.result</code> 显式请求时返回。它们不是
+逐时步电气结果，不追加 <code>time/load_multiplier/generation_multiplier</code>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>固定列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>strategy_summary</code></td>
+<td><code>scan_count,skipped_count</code>；恰好一行</td>
+</tr>
+<tr>
+<td><code>strategy_step</code></td>
+<td><code>step_index,planned_time_s,control_time_s,candidate_version,model_id,row_kind,scan_status,skip_reason,command_count,event_id,happened,action_index,source_event_id,target_event_id,action_status,strategy_id</code></td>
+</tr>
+<tr>
+<td><code>strategy_audit</code></td>
+<td><code>step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason,strategy_id</code></td>
+</tr>
+<tr>
+<td><code>strategy_source</code></td>
+<td><code>strategy_index,strategy_id,source_kind,source_locator,source_location_sha256,manifest_sha256,bundle_schema,policy_version</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>strategy_step</code> 是带行类型的固定长表：<code>row_kind=model</code> 行填写 <code>scan_status</code>
+（<code>sampled</code> 或 <code>skipped</code>）、<code>skip_reason</code>（<code>off</code>、<code>period_not_due</code> 或
+<code>same_candidate</code>）和 <code>command_count</code>；<code>row_kind=event</code> 行填写 <code>event_id</code>、<code>happened</code>；
+<code>row_kind=action</code> 行填写 <code>action_index</code>、<code>source_event_id</code>、<code>target_event_id</code> 和
+<code>action_status</code>（<code>not_run</code> 或 <code>success</code>）。不属于该行类型的列为 null。空结果仍保留
+全部列和类型；同一时步可能有多条模型、事件或动作行，不能只按 <code>step_index</code> 去重。
+<code>command_count</code> 是公共报告的原始命令计数，不是已执行、撤销或挂起命令的审计。</p>
+<p><code>strategy_audit</code> 是命令生命周期固定长表：<code>state</code> 为 <code>requested</code>、<code>pending</code>、<code>applied</code>、
+<code>unchanged</code>、<code>canceled</code>、<code>failed</code> 或 <code>skipped</code>；<code>due_time_s</code> 与 <code>applied_time_s</code> 可空；
+同一 <code>command_id</code> 跨时步稳定。空审计仍保留全部列和类型。</p>
+<p><code>strategy_source</code> 是策略包加载收据长表：每个启用且成功加载的策略一行，按输入行顺序；
+<code>strategy_index</code> 是原始零基行号，<code>source_kind</code> 为 <code>local</code>/<code>remote</code>，本地
+<code>source_locator</code> 是安全相对目录，远程只输出脱敏 origin。无启用策略时仍返回相同列类型
+的零行表；不请求时不产生额外读取或收据输出。
+其合同标识为 <code>psa.aoe.strategy.source.v1</code>；manifest 原始字节、来源位置和运行时续算
+兼容身份分别记录，不能用续算摘要代替 manifest 哈希。<code>strategy_step</code> 与
+<code>strategy_audit</code> 的 <code>strategy_id</code> 追加在尾列，旧单来源为空字符串。</p>
+<p>矩阵 execution-plan 路径另可请求 <code>island_status</code> 与 <code>solve_attempt</code>；它们不属于普通
+<code>ds_pf</code> 或 QSTS 的公共结果集合，也不支持辐射状 execution 路径：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结果</th>
+<th>固定列</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>island_status</code></td>
+<td><code>epoch,step,time,island,outcome,energized,converged,reference_kind,reference_devices,reason,p_limited,q_limited,s_limited,i_limited,model_identity</code></td>
+</tr>
+<tr>
+<td><code>solve_attempt</code></td>
+<td><code>epoch,solve_event_sequence,step,time,outcome,electrical_rows,state_commit,continued,recovery_mode,continuation_source_epoch,continuation_source_step,reason,diagnostic_code</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>island_status</code> 使用上方 V14 同名权威状态 schema。<code>solve_attempt</code> 的 epoch、sequence、step
+与两个 continuation 标识为 <code>u64</code>（后两者可空），<code>time:f64</code>、<code>continued:bool</code>，其他列为 str。
+<code>electrical_rows=FULL</code> 与 <code>state_commit=NUMERIC_AND_DECLARATIVE</code> 表示该次求解的电气状态
+完成并接受，不承诺所有历史快照都被选中的结果投影保留。</p>
+<p><code>execution_trace</code> 不是逐时步电气结果，不追加 <code>time/load_multiplier/generation_multiplier</code>；
+它可以与 AOE 策略侧车同时请求。轨迹记录原生控制、保护、量测和求解动作，策略设点与
+取消动作以 <code>strategy_audit</code> 为准；故障期间策略扫描跳过时的空步不产生策略行。
+它的固定 30 列登记在机器目录的 <code>result_frames.execution_trace</code>。其中 <code>causes,state_before, state_after,profile_causes,controller_solve_causes</code> 是 JSON 字符串。执行计划为该表追加
+<code>epoch_index,solve_event_sequence</code>。</p>
+<p><code>study_facades.json</code> 使用 v2 条件合同：非空 <code>fault</code> 时，只有没有启用策略行才禁用
+<code>execution_trace</code>；<code>unless.anyEnabledRow</code> 明确声明策略例外和 <code>enabled</code> 缺省值。
+消费者必须支持 v2，不能忽略例外字段后继续按旧版禁止组合；语义与参考执行器见
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/catalog/README.md#aoe-%E7%AD%96%E7%95%A5%E5%90%88%E5%90%8C%E4%B8%8E%E5%B7%B2%E7%9F%A5%E8%BE%B9%E7%95%8C">机器目录格式</a>。</p>
+<p><code>cols(...)</code> 是选择器，不会返回列名。DataFrame 参数解析器保留 <code>frame_columns</code> 后缀，
+可把执行上下文中 <code>frame</code> 的列名转成单列 <code>columns:str</code> 表，但不返回 dtype，也不自动建立
+对图内 <code>frame</code> 声明的依赖。RSDss 没有完整运行期 schema 查询函数；脚本生成器仍须在执行前
+依据本参考和机器目录选择列。结果对照时，<code>bus_phase</code> 的稳定键为
+<code>lower(bus),phase</code>，支路表使用元件、terminal/端点和 phase 作为稳定键。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

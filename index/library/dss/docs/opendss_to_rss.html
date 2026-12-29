@@ -1,0 +1,799 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>从 OpenDSS Python 脚本迁移到 RSS | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#1-%E8%BF%81%E7%A7%BB%E5%90%8E%E7%9A%84%E6%89%A7%E8%A1%8C%E6%A8%A1%E5%9E%8B">1. 迁移后的执行模型</a></li><li class="level-2"><a href="#2-%E5%AE%89%E8%A3%85%E8%A6%81%E6%B1%82">2. 安装要求</a></li><li class="level-2"><a href="#3-%E6%95%B4%E7%90%86-dss-%E8%BE%93%E5%85%A5">3. 整理 DSS 输入</a></li><li class="level-3"><a href="#31-%E6%8A%8A%E6%A8%A1%E5%9E%8B%E5%A3%B0%E6%98%8E%E5%92%8C%E6%89%A7%E8%A1%8C%E5%91%BD%E4%BB%A4%E5%88%86%E5%BC%80">3.1 把模型声明和执行命令分开</a></li><li class="level-3"><a href="#32-%E5%AF%B9%E9%BD%90%E4%B8%A4%E8%BE%B9%E7%9A%84%E6%A8%A1%E5%9E%8B%E8%AF%AD%E4%B9%89">3.2 对齐两边的模型语义</a></li><li class="level-2"><a href="#4-import_dss-%E7%9A%84%E5%9B%BA%E5%AE%9A%E8%BF%94%E5%9B%9E%E5%80%BC">4. import_dss 的固定返回值</a></li><li class="level-2"><a href="#5-%E9%9D%99%E6%80%81%E6%BD%AE%E6%B5%81%E5%8F%AF%E7%9B%B4%E6%8E%A5%E5%A4%8D%E5%88%B6%E7%9A%84%E8%84%9A%E6%9C%AC">5. 静态潮流：可直接复制的脚本</a></li><li class="level-2"><a href="#6-opendss-%E7%BB%93%E6%9E%9C%E4%B8%8E-rsdss-%E7%BB%93%E6%9E%9C%E7%9A%84%E5%AF%B9%E5%BA%94">6. OpenDSS 结果与 RSDss 结果的对应</a></li><li class="level-3"><a href="#61-%E6%AF%8D%E7%BA%BF%E7%94%B5%E5%8E%8B">6.1 母线电压</a></li><li class="level-3"><a href="#62-%E6%94%AF%E8%B7%AF%E6%96%B9%E5%90%91%E5%92%8C%E5%8A%9F%E7%8E%87">6.2 支路方向和功率</a></li><li class="level-3"><a href="#63-%E5%90%8D%E7%A7%B0%E5%92%8C%E7%9B%B8%E5%BA%8F">6.3 名称和相序</a></li><li class="level-2"><a href="#7-%E8%B0%90%E6%B3%A2%E8%AE%A1%E7%AE%97">7. 谐波计算</a></li><li class="level-2"><a href="#8-%E7%9F%AD%E8%B7%AF%E8%AE%A1%E7%AE%97">8. 短路计算</a></li><li class="level-2"><a href="#9-qsts-%E5%92%8C%E5%85%B6%E4%BB%96%E5%88%86%E6%9E%90%E5%A6%82%E4%BD%95%E8%BF%81%E7%A7%BB">9. QSTS 和其他分析如何迁移</a></li><li class="level-2"><a href="#10-%E4%BD%BF%E7%94%A8-tensoreval-%E8%BF%90%E8%A1%8C%E5%92%8C%E8%BD%AC%E6%8D%A2">10. 使用 tensoreval 运行和转换</a></li><li class="level-2"><a href="#11-%E5%BB%BA%E7%AB%8B-opendss-%E5%AF%B9%E7%85%A7%E5%9F%BA%E5%87%86">11. 建立 OpenDSS 对照基准</a></li><li class="level-2"><a href="#12-%E4%BB%93%E5%BA%93%E4%B8%AD%E7%9A%84%E5%8F%AF%E5%A4%8D%E7%8E%B0%E8%AF%81%E6%8D%AE">12. 仓库中的可复现证据</a></li><li class="level-2"><a href="#13-%E5%B8%B8%E8%A7%81%E5%A4%B1%E8%B4%A5%E5%8F%8A%E5%A4%84%E7%90%86">13. 常见失败及处理</a></li><li class="level-2"><a href="#14-%E6%8E%A8%E8%8D%90%E8%BF%81%E7%A7%BB%E9%A1%BA%E5%BA%8F">14. 推荐迁移顺序</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/opendss_to_rss.md">GitHub 原文 ↗</a><span>dss/docs/opendss_to_rss.md</span></div><h1 id="从-opendss-python-脚本迁移到-rss">从 OpenDSS Python 脚本迁移到 RSS</h1>
+<p>本页描述 <a href="tensoreval.html">tensoreval</a> 的研究迁移路径。产出的完整 RSS 可按 <a href="tensoreval-hil.html">HIL</a>合同接外部控制器；联邦角色和联合时间推进按 <a href="tensoreval-helics.html">HELICS</a>案例组织。</p>
+<p>本文面向已经使用 OpenDSS 或 OpenDSSDirect.py 的配电网仿真用户，说明如何保留现有
+<code>.dss</code> 模型文件，并把“载入模型、执行分析、读取结果和后处理”迁移到 <code>tensoreval</code>
+执行的 RustScriptSimulation（RSS）脚本。</p>
+<p>当前最成熟的迁移路径是静态辐射状配电网潮流、Newton 潮流、谐波和短路计算。仓库中的对照
+测试已经用同一批 IEEE 13、34 和 123 节点模型分别运行 OpenDSS 与 RSDss，并比较
+复电压；IEEE 13 和 34 节点还比较了谐波复电压与短路复相量，4Bus-DY-Bal 案例比较了
+三时点 Daily QSTS 复电压。QSTS、状态估计、随机潮流、恢复重构、故障定位、电动机
+动态和保护配合也有 RSDss 入口。显式 DataFrame 工作流仍适合逐表控制；PSA
+ExecutionStudy 支持范围内的单个或多个 <code>Solve</code> 也可以由执行型入口直接导入和运行。</p>
+<h2 id="1-迁移后的执行模型">1. 迁移后的执行模型</h2>
+<p>OpenDSS 同时用一条命令流描述模型和执行过程。RSDss 把两者拆开：</p>
+<pre><code class="language-mermaid">flowchart LR
+    A[声明式 DSS 文件] --&gt;|import_dss| B[20 张网络表和 para]
+    B --&gt; C[RSDss 数据准备]
+    C --&gt; D[ds_pf / ds_radial_pf / ds_newton_raphson_pf]
+    C --&gt; E[ds_harmonic_study / ds_fault_study]
+    C --&gt; F[QSTS 和其他分析入口]
+    A --&gt;|ds_dss_execution_plan| F
+    D --&gt; G[具名 DataFrame 结果]
+    E --&gt; G
+    F --&gt; G
+    G --&gt; H[select / filter / join / 持久化]
+</code></pre>
+<p>对应关系如下。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>OpenDSS/OpenDSSDirect 操作</th>
+<th>RSDss 操作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Compile</code> 或 <code>Redirect</code> 主文件</td>
+<td><code>import_dss(&quot;path/to/Master.dss&quot;)</code></td>
+</tr>
+<tr>
+<td><code>Solution.Solve()</code></td>
+<td>通用 <code>ds_pf(...)</code>，或固定 <code>ds_radial_pf(...)</code> / <code>ds_newton_raphson_pf(...)</code></td>
+</tr>
+<tr>
+<td>一个或多个时序 <code>Solve</code></td>
+<td><code>ds_dss_execution_plan(source, para_or_results)</code>；<code>para.solver</code> 选择求解器</td>
+</tr>
+<tr>
+<td>原生 <code>Solve mode=harmonic/harmonict</code> 命令流</td>
+<td><code>ds_dss_harmonic_plan(path, para_or_results)</code></td>
+</tr>
+<tr>
+<td>已显式准备网络与频谱表的谐波研究</td>
+<td><code>ds_harmonic_study(...)</code></td>
+</tr>
+<tr>
+<td>原生 <code>Solve mode=autoadd</code></td>
+<td><code>ds_dss_auto_add(path, para_or_results)</code></td>
+</tr>
+<tr>
+<td>原生 Snapshot 后 <code>RelCalc</code></td>
+<td><code>ds_dss_relcalc(path, para_or_results)</code></td>
+</tr>
+<tr>
+<td>原生有界 <code>Dynamic/Dynamics</code></td>
+<td><code>ds_dss_dynamic_plan(path, para_or_results)</code></td>
+</tr>
+<tr>
+<td>原生 <code>mode=faultstudy</code> 命令流</td>
+<td><code>ds_dss_fault_study(path, para_or_results)</code></td>
+</tr>
+<tr>
+<td>已显式准备网络与故障表</td>
+<td><code>ds_fault_study(...)</code></td>
+</tr>
+<tr>
+<td>PSA 支持续接的多研究命令流</td>
+<td><code>ds_dss_study_sequence(...)</code>；DataFrame 形式为 <code>ds_study_sequence(...)</code></td>
+</tr>
+<tr>
+<td><code>Circuit.AllBusNames</code>、<code>Bus.Voltages</code></td>
+<td>请求 <code>bus_phase</code> 结果</td>
+</tr>
+<tr>
+<td><code>CktElement.Currents/Powers/Losses</code></td>
+<td>请求 <code>branch_flow</code>、<code>source_flow</code> 等结果</td>
+</tr>
+<tr>
+<td>Python 中的筛选、拼接和派生列</td>
+<td>RSDss 的 <code>select</code>、<code>filter</code>、<code>join</code>、<code>with_columns</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>import_dss</code> 是转换器，不是 OpenDSS 命令解释器。它使用
+<code>DssImportProfile::StaticPowerFlow</code>，把声明式模型转换为 PSA 的 DataFrame 网络契约；
+求解由后续 <code>ds_*</code> 函数完成。执行型 <code>import_dss_execution</code> 和 <code>ds_dss_execution_plan</code> 则使用
+PSA 的有界 ExecutionStudy 契约保留 <code>Solve</code>、控制、保护和计量状态。这个边界让脚本中的数据依赖和结果都能进入宿主流程图，
+也防止无法等价表示的 OpenDSS 命令被静默忽略。</p>
+<p>Harmonic/HarmonicT、AutoAdd、RelCalc 和有界 Dynamic/Dynamics 使用各自的 PSA 原生 adapter，不先降为通用 QSTS。
+这些函数的第二参数可传 <code>para</code> DataFrame，也可直接传逗号分隔结果字符串；字符串形式使用
+默认求解参数，适合 <code>tensoreval --dss-to-rss</code> 生成的自包含 linked RSS。完整结果 schema 和限制见
+<a href="dsa_function_reference.html#dss-%E5%8E%9F%E7%94%9F-faultstudyharmonicautoaddrelcalc-%E5%92%8C-dynamic">RSDss 函数参考</a>。</p>
+<h2 id="2-安装要求">2. 安装要求</h2>
+<p>工具构建命令和完整参数见
+<a href="tensoreval_cli_reference.html">CLI 参考</a>。</p>
+<p>安装的 <code>tensoreval</code> 必须包含 DSA 能力。标准 DSA 版本支持辐射状潮流、谐波和短路。
+Normal（<code>current_injection</code>）与 Newton 的静态潮流、QSTS 和状态估计需要包含 Native 稀疏线性代数后端（MUMPS 或 MKL）的版本；
+一个安装版本只使用其中一种后端。</p>
+<p>通用 <code>ds_pf</code> 接受完整 21 参数，<code>ds_qsts</code> 接受 33 参数或带策略表的 34 参数，均默认 Normal。
+<code>para.algorithm</code> 接受 <code>normal/current_injection/radial/newton</code>，去除首尾空白并忽略 ASCII 大小写；
+固定静态和固定 QSTS 门面忽略该字段。execution/mixed sequence 的 <code>solver=normal</code> 固定 Normal，
+<code>solver=radial</code> 固定辐射状，冲突算法被拒绝；旧 <code>solver=newton</code> 为矩阵路由，可搭配 Normal/Newton。
+无 <code>solver</code> 且 <code>algorithm=radial</code> 时走辐射状，其余按调用方算法、DSS 源算法、Normal 默认值依次选择。
+完整规则见<a href="dsa_function_reference.html#dss-execution-plan">函数参考</a>；受管产品限制见
+<a href="dsa_function_reference.html#%E7%9B%B4%E6%8E%A5%E8%B0%83%E7%94%A8%E4%B8%8E%E5%8F%97%E7%AE%A1%E7%9B%AE%E5%BD%95%E8%BE%B9%E7%95%8C">直接调用与受管目录边界</a>。</p>
+<h2 id="3-整理-dss-输入">3. 整理 DSS 输入</h2>
+<h3 id="31-把模型声明和执行命令分开">3.1 把模型声明和执行命令分开</h3>
+<p>提供给 <code>import_dss</code> 的入口文件应描述网络对象及其最终属性。它可以通过本地
+<code>Redirect</code>/<code>Compile</code> 引用其他 DSS 文件，也可以使用已经受支持的 <code>New</code>、<code>Edit</code>、
+<code>More</code>（<code>~</code>）和 <code>like=</code> 形成最终模型。</p>
+<p>静态入口会拒绝没有静态 DataFrame 语义的执行命令，例如：</p>
+<ul>
+<li><code>Solve</code>；</li>
+<li><code>CalcVoltageBases</code>/<code>CalcV</code>；</li>
+<li>除 <code>Set DefaultBaseFrequency=...</code> 外的运行时 <code>Set</code>；</li>
+<li><code>Export</code>、<code>Show</code> 等依赖 OpenDSS 运行状态的命令。</li>
+</ul>
+<p>仓库已验证模型允许在入口开头使用 <code>Clear</code> 重置 DSS 声明环境；它不会转换成运行期
+DataFrame 动作。需要保留多个 <code>Solve</code> 及其间的有序变更时，不能用静态 <code>import_dss</code>
+表达，应改用 <code>ds_dss_execution_plan</code>。无法无损进入 PSA typed
+continuation contract 的动作仍会 fail closed。</p>
+<p>推荐把旧文件拆成两层：</p>
+<pre><code class="language-text">case/
+├── model.dss       # Circuit、LineCode、Line、Load、Transformer 等声明
+├── lines.dss       # model.dss 可以 Redirect 这个文件
+├── loads.dss
+├── run_opendss.dss # 保留给 OpenDSS：Compile model.dss、Set、Solve、Export
+└── run.rss         # RSS 脚本：import_dss、ds_*、结果处理
+</code></pre>
+<p>这样同一份 <code>model.dss</code> 可以同时作为 OpenDSS 基准输入和 RSDss 输入。不要为了让导入
+成功而删除一个不认识的对象或属性；导入器采用 fail-closed 策略，错误通常表示该语义
+还不能无损转换，应先确认兼容范围或把相应设备改为显式 DataFrame 输入。</p>
+<p>RSS 中的入口相对路径以运行 <code>tensoreval</code> 的进程工作目录为基准；DSS 内的 <code>Redirect</code> 和数据
+依赖由导入器按所属 DSS 文件和允许的 acquisition root 解析，两者不是同一个路径基准。对于包含多个
+<code>Redirect</code> 文件的模型，优先使用本地 <code>import_dss</code>。<code>import_dss_url</code> 适合单个、自包含
+的 <code>.dss</code> 文件；它不会自动把一个远程目录打包为可解析的文件树。</p>
+<h3 id="32-对齐两边的模型语义">3.2 对齐两边的模型语义</h3>
+<p>数值对照必须比较同一个电气模型。常见差异包括：</p>
+<ul>
+<li>OpenDSS Vsource 的短路容量会形成内部阻抗，而 PSA 的理想电压源路径可能没有同一
+组阻抗参数；</li>
+<li>OpenDSS 负荷在 <code>Vminpu/Vmaxpu</code> 之外可能切换为阻抗模型；</li>
+<li>调压器、电容器和其他控制器会改变最终档位或状态；</li>
+<li>OpenDSS 的 switch line 可能带默认的小阻抗；</li>
+<li>变压器初始 tap、负荷模型、相序和端子方向可能不同；</li>
+<li>近似线路模型与完整相矩阵模型会产生不同结果。</li>
+</ul>
+<p>仓库基准为了比较相同模型，会按案例固定 tap、负荷电压范围、控制模式、开关阻抗和
+电源阻抗。迁移业务模型时也应先列出这些假设。若目标是逐项复现 OpenDSS，应保留
+真实参数并逐项核对；若目标是比较两个求解器，应先把双方输入归一化。</p>
+<h2 id="4-import_dss-的固定返回值">4. <code>import_dss</code> 的固定返回值</h2>
+<p><code>import_dss</code> 返回 21 个有序结果：20 张完整网络表，最后是一张参数表。多返回值必须
+使用方括号按位置绑定。</p>
+<pre><code class="language-text">[
+    bus,
+    line,
+    linecode,
+    load,
+    transformer,
+    voltage_source,
+    motor,
+    transformer_winding,
+    transformer_impedance,
+    current_source,
+    generator,
+    ibr,
+    switch,
+    shunt,
+    capacitor,
+    reactor,
+    spectrum,
+    control_profile,
+    xy_curve,
+    storage,
+    para
+] = import_dss(&quot;case/model.dss&quot;);
+</code></pre>
+<p>位置不能交换。没有相应对象的可选表仍然会返回，但行数为零。<code>para</code> 当前至少包含
+从 DSS 模型得到的 <code>base_frequency_hz</code>，后续用 <code>with_columns</code> 在这张单行表上增加
+求解参数，可以避免丢失模型基频。</p>
+<p>当前 DSS DataFrame 转换结果本身没有 Storage 表，因此上述 <code>storage</code> 是固定的零行表。
+需要储能时，可在解构中用 <code>_</code> 丢弃该位置，并把外部准备的 Storage DataFrame 作为
+第 20 个完整网络参数传给求解入口。不要把零行 <code>storage</code> 理解为 DSS Storage 已被导入。</p>
+<h2 id="5-静态潮流可直接复制的脚本">5. 静态潮流：可直接复制的脚本</h2>
+<p>下面的脚本使用完整网络形式，保留导入器已经支持的电机、多绕组变压器、Isource、
+Generator、IBR、显式开关、并联设备和控制曲线。</p>
+<pre><code class="language-text">[
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage, para
+] = import_dss(&quot;case/model.dss&quot;);
+
+pf_para = with_columns(
+    alias(exact, line_model),
+    alias(bus_phase, result),
+    para
+);
+
+[voltage] = ds_radial_pf(
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage,
+    pf_para
+);
+</code></pre>
+<p><code>line_model=exact</code> 使用完整相矩阵线路模型，是与不平衡 OpenDSS 馈线做对照时的推荐
+设置。<code>result=bus_phase</code> 请求每个母线相一行的复电压。若不指定 <code>result</code>，兼容默认值
+是每个母线一行、相量放在 List 列中的 <code>bus_voltage</code>。</p>
+<p>一次取得多类结果时，<code>result</code> 的逗号顺序必须与左值顺序一致：</p>
+<pre><code class="language-text">pf_para = with_columns(
+    alias(exact, line_model),
+    alias(&quot;bus_phase,branch_flow,source_flow,summary&quot;, result),
+    para
+);
+
+[voltage, branch, source, summary] = ds_radial_pf(
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage,
+    pf_para
+);
+</code></pre>
+<p>可请求的潮流结果为：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>结果名</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bus_voltage</code></td>
+<td>兼容格式；每个母线一行，<code>v_mag/v_ang</code> 为 List</td>
+</tr>
+<tr>
+<td><code>bus_phase</code></td>
+<td>逐母线逐相复电压，适合与 OpenDSS 对照和后处理</td>
+</tr>
+<tr>
+<td><code>load_state</code></td>
+<td>负荷请求值、实际供电 P/Q、最低标幺电压及失电状态</td>
+</tr>
+<tr>
+<td><code>branch_flow</code></td>
+<td>线路和两绕组变压器两端逐相 V/I/P/Q 与损耗</td>
+</tr>
+<tr>
+<td><code>source_flow</code></td>
+<td>Vsource/Isource 各端口逐相 V/I/P/Q</td>
+</tr>
+<tr>
+<td><code>transformer_winding_flow</code></td>
+<td>每个物理绕组和线圈的 V/I/tap</td>
+</tr>
+<tr>
+<td><code>conductor_flow</code></td>
+<td>中性线、同心中性线和带屏蔽导体结果</td>
+</tr>
+<tr>
+<td><code>regulator_state</code>、<code>capacitor_state</code>、<code>reactor_state</code></td>
+<td>控制设备最终状态</td>
+</tr>
+<tr>
+<td><code>ibr_state</code>、<code>gfm_state</code></td>
+<td>并网逆变器和构网逆变器状态</td>
+</tr>
+<tr>
+<td><code>violations</code></td>
+<td>电压、电流和容量越限</td>
+</tr>
+<tr>
+<td><code>summary</code></td>
+<td>收敛、控制动作、求解次数、损耗和越限汇总</td>
+</tr>
+</tbody>
+</table></div>
+<p>Newton 版本只需替换函数名，并启用 MUMPS 或 MKL：</p>
+<pre><code class="language-text">newton_para = with_columns(
+    alias(exact, line_model),
+    alias(&quot;bus_phase,branch_flow,summary&quot;, result),
+    para
+);
+
+[voltage, branch, summary] = ds_newton_raphson_pf(
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage,
+    newton_para
+);
+</code></pre>
+<h2 id="6-opendss-结果与-rsdss-结果的对应">6. OpenDSS 结果与 RSDss 结果的对应</h2>
+<h3 id="61-母线电压">6.1 母线电压</h3>
+<p>OpenDSSDirect 常见写法：</p>
+<pre><code class="language-python">import opendssdirect as dss
+
+dss.Text.Command(&quot;Clear&quot;)
+dss.Text.Command('Compile &quot;case/model.dss&quot;')
+dss.Text.Command(&quot;CalcVoltageBases&quot;)
+dss.Solution.Solve()
+
+for bus_name in dss.Circuit.AllBusNames():
+    dss.Circuit.SetActiveBus(bus_name)
+    nodes = dss.Bus.Nodes()
+    values = dss.Bus.Voltages()  # [re1, im1, re2, im2, ...]
+</code></pre>
+<p>RSDss 的 <code>bus_phase</code> 对应字段为：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>RSDss 列</th>
+<th>含义</th>
+<th>单位</th>
+<th>OpenDSSDirect 来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bus</code></td>
+<td>母线名</td>
+<td>—</td>
+<td><code>Circuit.AllBusNames()</code></td>
+</tr>
+<tr>
+<td><code>phase</code></td>
+<td>相/端子标签</td>
+<td>—</td>
+<td><code>Bus.Nodes()</code></td>
+</tr>
+<tr>
+<td><code>v_re</code>, <code>v_im</code></td>
+<td>相对地复电压实部、虚部</td>
+<td>V</td>
+<td><code>Bus.Voltages()</code></td>
+</tr>
+<tr>
+<td><code>v_mag</code></td>
+<td>电压幅值</td>
+<td>V</td>
+<td><code>hypot(v_re, v_im)</code></td>
+</tr>
+<tr>
+<td><code>v_ang</code></td>
+<td>电压相角</td>
+<td>rad</td>
+<td><code>atan2(v_im, v_re)</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>OpenDSS 的 <code>Bus.VMagAngle()</code> 和部分导出文件使用角度制；<code>bus_phase.v_ang</code> 使用弧度。
+比较前必须统一单位。谐波结果是一个例外：<code>ds_harmonic_study</code> 的
+<code>voltage_angle</code> 使用度。</p>
+<h3 id="62-支路方向和功率">6.2 支路方向和功率</h3>
+<p><code>branch_flow</code> 的正方向为 <code>bus_from → bus_to</code>：</p>
+<ul>
+<li><code>i_from</code> 从首端母线流入元件；</li>
+<li><code>i_to</code> 从元件流入末端母线；</li>
+<li><code>S_from = V_from × conj(I_from)</code>；</li>
+<li><code>S_to = V_to × conj(I_to)</code>；</li>
+<li><code>S_loss = S_from - S_to</code>。</li>
+</ul>
+<p>OpenDSS <code>CktElement.Currents()</code> 返回的各端口电流通常都以“从端口流入元件”为正，
+所以比较末端电流时需要根据上述约定处理符号。OpenDSS <code>CktElement.Powers()</code> 常用
+kW/kvar，RSDss 详细结果统一使用 W/var；电流为 A，电压为 V。</p>
+<h3 id="63-名称和相序">6.3 名称和相序</h3>
+<p>连接结果时使用稳定键，不要依赖两边的行顺序：</p>
+<ul>
+<li>母线电压：<code>lower(bus), phase</code>；</li>
+<li>支路结果：<code>lower(element), terminal 或端点, phase</code>；</li>
+<li>谐波电压：<code>harmonic, lower(bus), phase</code>。</li>
+</ul>
+<p>OpenDSS 名称匹配通常不区分大小写，而 DataFrame 字符串连接默认区分大小写。对照程序
+应先做大小写归一化。还应从 DSS 端子定义取得真实节点号，不要假设每个母线都有
+<code>1,2,3</code> 三相。</p>
+<h2 id="7-谐波计算">7. 谐波计算</h2>
+<p>谐波输入必须在 DSS 模型中声明受支持的 <code>Spectrum</code> 并让相关设备引用它。<code>h_max</code> 是
+必填正整数：</p>
+<pre><code class="language-text">[
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage, para
+] = import_dss(&quot;case/harmonic_model.dss&quot;);
+
+harmonic_para = with_columns(
+    alias(7, h_max),
+    alias(exact, line_model),
+    alias(bus_voltage, result),
+    para
+);
+
+[harmonic_voltage] = ds_harmonic_study(
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage,
+    storage,
+    harmonic_para
+);
+</code></pre>
+<p>完整网络的 20 个参数之后还要追加 <code>monitor</code> 和 <code>para</code>。示例没有 Monitor，因而复用
+导入得到的零行 <code>storage</code> 作为通用空 DataFrame 占位；第二次出现的 <code>storage</code> 实际占据
+<code>monitor</code> 参数位，并不表示传入第二张 Storage 表。有 Monitor 时应在该位置传入真实的
+Monitor DataFrame。可选结果包括
+<code>bus_voltage</code>、<code>branch_flow</code>、<code>conductor_flow</code>、<code>bus_sequence</code>、
+<code>branch_sequence</code>、<code>monitor</code> 和 <code>monitor_save</code>。</p>
+<p><code>bus_voltage</code> 的主要列为 <code>bus,phase,harmonic,voltage_mag,voltage_angle,thd</code>，单位分别
+为 V、度和百分比。OpenDSS 对照测试把幅值和角度重新组成复数后比较，避免相角跨越
+±180° 时出现假的大误差。</p>
+<h2 id="8-短路计算">8. 短路计算</h2>
+<p>DataFrame 短路入口 <code>ds_fault_study</code> 不解释 OpenDSS 命令流；已有原生 FaultStudy 时可用
+<code>ds_dss_fault_study</code> 或直接运行 <code>.dss</code>。显式 DataFrame 工作流应先构造 <code>fault</code> 表，
+再把它交给 <code>ds_fault_study</code>。下面从线路端子映射中选择母线 652 的第一组端子，创建
+0.1 Ω 的单相接地故障：</p>
+<pre><code class="language-text">selected_terminal = filter(
+    cols(bus_to, terminal_map_to),
+    cast(col(bus_to), i64) == 652,
+    line
+);
+
+fault = select(
+    alias(&quot;652&quot;, bus),
+    alias(head(col(terminal_map_to), 1), terminal_map),
+    alias(slg, kind),
+    alias(0.1, zf),
+    selected_terminal
+);
+
+fault_para = with_columns(alias(exact, line_model), para);
+
+[fault_result] = ds_fault_study(
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage,
+    fault,
+    fault_para
+);
+</code></pre>
+<p>故障类型支持入口实际接受的 <code>slg</code>、<code>ll</code>、<code>llg</code>、<code>2pg</code>、<code>3p</code> 和 <code>3pg</code>。默认结果
+<code>fault</code> 包含故障前开路电压、故障后电压和故障电流的幅值/相角列表；需要支路故障
+电流时，把 <code>fault_para.result</code> 设为 <code>&quot;fault,branch_flow&quot;</code> 并声明两个左值。</p>
+<h2 id="9-qsts-和其他分析如何迁移">9. QSTS 和其他分析如何迁移</h2>
+<p>OpenDSS 的 <code>mode=daily/yearly/duty</code>、LoadShape、Monitor、EnergyMeter 和保护控制不应
+放进静态 <code>import_dss</code> 后期待自动执行。RSDss 的 QSTS 入口在完整 20 张网络表后明确
+接收：</p>
+<pre><code class="language-text">solution, load_shape, shape_assignment, storage_controller,
+switch_control, tcc_curve, fuse, recloser, relay,
+monitor, energy_meter, fault, para
+</code></pre>
+<p>然后调用：</p>
+<pre><code class="language-text">qsts_para = with_columns(
+    alias(exact, line_model),
+    alias(&quot;bus_phase,summary,monitor,reliability&quot;, result),
+    para
+);
+
+[voltage, summary, monitor_result, reliability] = ds_radial_qsts(
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage,
+    solution, load_shape, shape_assignment, storage_controller,
+    switch_control, tcc_curve, fuse, recloser, relay,
+    monitor, energy_meter, fault, qsts_para
+);
+</code></pre>
+<p>这些表的 schema 和支持边界见 <a href="dataframe_schema_reference.html">DataFrame schema 参考</a>。
+迁移顺序建议是先用一个静态时点验证网络和单位，再加入曲线与时间轴，最后逐个加入
+控制、保护和计量对象。这样每一步都能定位差异来源。</p>
+<p>AOE 自定义策略是 PSA 扩展，不是 OpenDSS 对象。需要时在 <code>qsts_para</code> 之后追加第 34 个
+<code>strategy</code> 表，并显式设置 <code>solution.control_mode</code> 为 <code>TIME</code>、<code>STATIC</code> 或 <code>EVENT</code>；
+DSS 导入器不会根据 DLL 或
+控制器名称自动生成策略表。策略目录、多模型 manifest 和侧车结果见
+<a href="aoe_custom_strategy.html">AOE 自定义控制策略</a>。</p>
+<p>如果原 DSS 已经使用 PSA 支持的 ExecutionStudy 子集，可以保留命令流并直接执行：</p>
+<pre><code class="language-text">plan_para = df(
+    alias(exact, line_model),
+    alias(&quot;bus_phase,summary,execution_trace,diagnostics,events&quot;, result)
+);
+
+[voltage, summary, trace, diagnostics, events] = ds_dss_execution_plan(
+    &quot;case/run.dss&quot;,
+    plan_para
+);
+</code></pre>
+<p>上例用于支持这些结果的普通执行计划；DirectFault 与权威孤岛路径有各自的结果集合，不能
+无条件请求 <code>summary</code> 或 <code>execution_trace</code>。完整结果选择边界见
+<a href="dsa_function_reference.html#dss-execution-plan">执行计划参考</a>。</p>
+<p>单个 <code>Solve</code> 也可以用 <code>import_dss_execution</code> 展开成 QSTS 的 33 张输入表，另带
+<code>diagnostics</code> 和 <code>events</code>。多 <code>Solve</code> 计划的逐 epoch 结果增加 <code>epoch_index</code> 与
+<code>solve_event_sequence</code>；执行轨迹覆盖整个命令流，并可记录 fault-aware 保护过程。</p>
+<p>仓库中的 <a href="../../../../dss/basic/4bus_daily_qsts.rss"><code>4bus_daily_qsts.rss</code></a> 是可直接运行的
+最小 Daily QSTS 示例。它在脚本中构造三个一小时时步、0.5/1.0/1.5 的负荷倍数及其
+LoadShape 绑定，并请求逐母线逐相电压；测试将 36 行复电压与 OpenDSS 参考结果按
+<code>time + bus + phase</code> 对齐，复数相对误差容差为 <code>1e-3</code>。曲线在时步起点采样，结果以
+时步结束时刻标记。</p>
+<p>其他 OpenDSS 工作流与 RSDss 入口的选择如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工作目标</th>
+<th>RSDss 入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>辐射状/弱网静态潮流</td>
+<td><code>ds_radial_pf</code></td>
+</tr>
+<tr>
+<td>Normal/按参数选择算法的通用静态潮流</td>
+<td><code>ds_pf</code></td>
+</tr>
+<tr>
+<td>固定完整 Newton 静态潮流</td>
+<td><code>ds_newton_raphson_pf</code></td>
+</tr>
+<tr>
+<td>Daily/Yearly/Duty 时序</td>
+<td><code>ds_qsts</code> / <code>ds_radial_qsts</code> / <code>ds_newton_raphson_qsts</code></td>
+</tr>
+<tr>
+<td>保留原 DSS Daily/Yearly/Duty/PeakDay/LD1/LD2 命令流</td>
+<td><code>ds_dss_execution_plan</code>；`para.solver=normal</td>
+</tr>
+<tr>
+<td>谐波扫描</td>
+<td><code>ds_harmonic_study</code></td>
+</tr>
+<tr>
+<td>保留原 DSS Harmonic/HarmonicT 命令流</td>
+<td><code>ds_dss_harmonic_plan</code></td>
+</tr>
+<tr>
+<td>原生 AutoAdd / RelCalc</td>
+<td><code>ds_dss_auto_add</code> / <code>ds_dss_relcalc</code></td>
+</tr>
+<tr>
+<td>保留有界 DSS Dynamic/Dynamics 命令流</td>
+<td><code>ds_dss_dynamic_plan</code></td>
+</tr>
+<tr>
+<td>短路</td>
+<td><code>ds_fault_study</code></td>
+</tr>
+<tr>
+<td>WLS/鲁棒状态估计</td>
+<td><code>ds_wls_se</code> / <code>ds_mnmr_se</code> / <code>ds_mce_se</code></td>
+</tr>
+<tr>
+<td>Monte Carlo</td>
+<td><code>ds_monte_carlo</code></td>
+</tr>
+<tr>
+<td>故障恢复重构</td>
+<td><code>ds_restore</code></td>
+</tr>
+<tr>
+<td>故障定位</td>
+<td><code>ds_fault_location</code></td>
+</tr>
+<tr>
+<td>完整 RMS/phasor 网络动态</td>
+<td><code>ds_network_dynamics</code></td>
+</tr>
+<tr>
+<td>兼容电机网络动态</td>
+<td><code>ds_motor_dynamics</code></td>
+</tr>
+<tr>
+<td>保护配合审计</td>
+<td><code>ds_protection_coordination</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10-使用-tensoreval-运行和转换">10. 使用 tensoreval 运行和转换</h2>
+<p>先区分完整声明模型与已有研究命令的脚本。只有模型、无 Solve 时显式请求 Snapshot：</p>
+<pre><code class="language-bash">tensoreval --dss-to-rss --study snapshot --check path/to/model.dss
+tensoreval --dss-to-rss --study snapshot --mode bundle \
+  --output /tmp/model.rssbundle path/to/model.dss
+</code></pre>
+<p>该路由先试静态投影，需要执行语义时通过严格单步执行计划保留控制、曲线和量测。
+缺失 Circuit、外部数据或此前会话上下文仍会失败。已有研究命令优先按源分类，
+<code>--study snapshot</code> 不能把年度命令流变成单次快照；<code>--study execution</code> 本身不补 Solve。
+研究、求解算法和交付格式分别由 <code>--study</code>、<code>--solver</code>、<code>--mode</code> 指定，完整规则见
+<a href="dss_to_rss.html#study-selection">研究类型选择</a>。</p>
+<p>已有完整 OpenDSS 执行主文件时，可以先用严格转换器生成 RSS：</p>
+<pre><code class="language-bash">tensoreval --dss-to-rss --output path/to/run.rss path/to/run.dss
+</code></pre>
+<p>也可以直接计算 DSS 入口：</p>
+<pre><code class="language-bash">tensoreval path/to/run.dss
+</code></pre>
+<p>若只需生成同目录同名的 RSS 而不执行生成脚本，可使用：</p>
+<pre><code class="language-bash">tensoreval --dss-to-rss path/to/run.dss
+</code></pre>
+<p>该参数也可写成 <code>--dss2rss</code>、<code>--dsstorss</code> 或 <code>--dss_to_rss</code>。</p>
+<p>转换器解析完整命令流，分类为 Snapshot、ExecutionPlan、FaultStudy、Harmonic、AutoAdd、
+RelCalc、Dynamic 或受支持的 StudySequence。普通 linked 转换不运行生成脚本，需随后执行，
+或用 <code>--dss-to-rss --check</code> 做求解校验；bundle 构建在暂存目录中自执行校验后发布。
+导入诊断依据 PSA 的严重性合同处理：Warning 保留并提示，Error 阻断，不能把所有 Warning
+都解释为转换失败。ExecutionPlan 中已由 typed study 消费的 <code>READ.DSS.RETAINED_SOURCE_ONLY</code>
+仍作为提示返回。详细规则见<a href="dss_to_rss.html">DSS 转换参考</a>。</p>
+<p>需要保留完整依赖并导出结果时，可分两步运行：</p>
+<pre><code class="language-bash">tensoreval --dss-to-rss --mode bundle --output path/to/run.rssbundle path/to/run.dss
+tensoreval --result-dir /tmp/run-results --output-format parquet path/to/run.rssbundle
+</code></pre>
+<p><code>tensoreval</code> 命令行工具可以直接运行 RSS 文件。脚本使用 <code>import_dss</code> 等自包含入口时
+不需要外部 DataFrame：</p>
+<pre><code class="language-bash">tensoreval --dataframe sparrowzz/dss/basic/ieee13_power_flow.rss
+</code></pre>
+<p>脚本可以通过 <code>import_dss(&quot;path/to/network.dss&quot;)</code> 导入网络、执行潮流并生成具名结果。
+DSS 路径相对于命令运行时的工作目录解析。仓库中已由 OpenDSS 参考结果验证的潮流、
+谐波、短路和 QSTS 脚本见 <a href="../README.html"><code>sparrowzz/dss</code></a>。</p>
+<p>宿主也可重复使用 <code>--input NAME=FILE</code> 注入 CSV、XLS/XLSX 或 Parquet：</p>
+<pre><code class="language-bash">tensoreval --dataframe \
+  --input input=path/to/input.csv \
+  path/to/script.rss
+</code></pre>
+<p>这是与脚本内 <code>import_dss</code> 不同的模型来源：被注入的每个 <code>NAME</code> 已经是 DataFrame，脚本直接
+引用它，禁止再次调用 <code>import_dss</code> 读取同一模型；一个 <code>--input</code> 也不会自动展开 DSS 网络表。
+独立、自包含 RSS 脚本仍可正常使用 <code>import_dss</code>。</p>
+<p>命令会按声明顺序打印最大依赖层产生的具名 DataFrame；声明左侧绑定本身就是输出，禁止追加
+裸变量表达式。<code>--verbose</code> 还会打印 schema。RSDss 错误会写入标准错误并返回非零退出码。
+完整结果应使用 <code>--result-dir</code> 写为 CSV 或 Parquet；含 List 等嵌套列时 CSV 会拒绝导出，
+例如缺省 <code>bus_voltage</code>、短路相量列表或 <code>island_status.reference_devices</code>，应显式选择 Parquet。
+该参数只保存入口返回的表，不自动增加结果或保留全部中间变量；同名文件会覆盖，目录中的
+其他旧文件保留，写文件失败也可能留下部分文件。参数组合、文件命名和暂态输出见
+<a href="tensoreval_cli_reference.html">tensoreval 命令行与暂态仿真参考</a>，实际参数可用
+<code>tensoreval --help</code> 查看。</p>
+<p>在持久化流程中，把脚本放入 <code>TensorEval</code> 节点并设置 <code>TE_PARA_DF</code>。节点输入的别名会
+成为脚本中的 DataFrame 变量，最大依赖层声明产生节点输出。已有入边模型表时直接引用这些
+变量；<code>import_dss</code> 只在节点需要自行读取本地模型时作为零输入声明使用。</p>
+<p>对外执行入口是 <code>tensoreval --dataframe</code>（或 <code>--df</code>）。Rust 内部模块接口不作为
+RSDss 对外兼容契约；应用集成应通过脚本文件、命令行退出码和具名结果 DataFrame
+建立稳定边界。</p>
+<h2 id="11-建立-opendss-对照基准">11. 建立 OpenDSS 对照基准</h2>
+<p>迁移时应保留一套独立的 OpenDSS oracle。推荐流程如下：</p>
+<ol>
+<li>固定 OpenDSSDirect.py、DSS C-API、模型文件和所有外部曲线文件的版本。</li>
+<li>用 Python 只调用 OpenDSS，不导入 PSA，也不读取 RSDss 输出。</li>
+<li>记录复数原始量，例如 <code>v_re/v_im</code>、<code>i_re/i_im</code>，并保存为 CSV。</li>
+<li>RSDss 使用同一声明式模型，显式记录为对齐语义所做的投影。</li>
+<li>用规范化后的业务键连接两边结果，检查行覆盖完整性。</li>
+<li>比较复相量相对误差，而不是分别比较幅值和角度。</li>
+</ol>
+<p>仓库当前锁定基准使用 OpenDSSDirect.py 0.9.4 和 DSS C-API 0.14.5。业务项目可以采用
+自己的版本，但必须把版本和基准文件一起固定；升级 OpenDSS 后应重新生成参考结果并
+审查数值变化。</p>
+<p>仓库潮流对照使用：</p>
+<pre><code class="language-text">absolute_error = hypot(actual_re - expected_re, actual_im - expected_im)
+relative_error = absolute_error / max(hypot(expected_re, expected_im), 1.0)
+</code></pre>
+<p>IEEE 13、34、123 节点静态潮流当前使用 <code>1e-3</code> 最大相对误差门限。这个门限是现有
+固定案例的验收值，不应直接当作所有业务网络的通用容差。业务验收还应检查：</p>
+<ul>
+<li>两边是否覆盖完全相同的母线、相、支路和端口；</li>
+<li>求解是否收敛，控制动作是否符合预期；</li>
+<li>总有功/无功损耗；</li>
+<li>最大电压偏差和最大支路电流偏差；</li>
+<li>控制器最终 tap、级数、开关和保护状态；</li>
+<li>时序计算中每个时点的时间戳和倍率。</li>
+</ul>
+<h2 id="12-仓库中的可复现证据">12. 仓库中的可复现证据</h2>
+<p>关键文件：</p>
+<ul>
+<li><code>sparrowzz/dss/basic/*.rss</code>：可直接执行的 RSDss 案例；</li>
+<li><code>psa/tests/bmopf/generate_opendss_voltage.py</code>：独立 OpenDSSDirect 潮流基准生成器；</li>
+<li><code>psa/tests/bmopf/generate_opendss_ieee13_harmonics.py</code>、
+<code>generate_opendss_ieee34_harmonics.py</code>：独立谐波基准生成器；</li>
+<li><code>psa/tests/bmopf/generate_opendss_short_circuit.py</code>：独立短路基准生成器；</li>
+<li><code>psa/tests/bmopf/*_opendss_*.csv</code>：锁定的 OpenDSS 参考结果；</li>
+<li><code>psa/tests/bmopf/opendss_inputs/</code>：IEEE/CIGRE 原始 DSS 输入。</li>
+</ul>
+<p>运行迁移路径案例：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
+</code></pre>
+<p>运行 DSS 入口并直接查看结果：</p>
+<pre><code class="language-bash">tensoreval path/to/ieee13_run.dss
+</code></pre>
+<p>CIGRE-LV 谐波案例计算量较大，应使用发布版 <code>tensoreval</code>：</p>
+<pre><code class="language-bash">tensoreval --df path/to/cigre_lv_harmonic.rss
+</code></pre>
+<p>日常文档和 IEEE 迁移测试不需要运行这个慢用例。</p>
+<h2 id="13-常见失败及处理">13. 常见失败及处理</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>症状</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>unsupported DataFrame function: import_dss</code></td>
+<td>安装版本不包含 DSA 能力</td>
+<td>安装包含 DSA 或对应 Newton 后端的版本</td>
+</tr>
+<tr>
+<td><code>DSS command ... is outside the StaticPowerFlow...</code></td>
+<td>模型文件混入 <code>Solve</code> 或其他不具备静态语义的运行命令</td>
+<td>拆分模型与执行脚本，或选择执行型入口；开头的 <code>Clear</code> 可以接受</td>
+</tr>
+<tr>
+<td><code>Set ... has no StaticPowerFlow DataFrame semantic</code></td>
+<td>静态导入只接受基频设置</td>
+<td>把求解设置写入 <code>para</code> 或相应分析配置表</td>
+</tr>
+<tr>
+<td><code>expected a .dss file</code></td>
+<td>路径/URL 后缀不正确</td>
+<td>使用实际 <code>.dss</code> 入口文件</td>
+</tr>
+<tr>
+<td><code>cannot open</code> / include 错误</td>
+<td>工作目录、相对路径或远程附件不完整</td>
+<td>使用本地完整文件树并核对 <code>Redirect</code> 路径</td>
+</tr>
+<tr>
+<td><code>ResultCountMismatch</code></td>
+<td><code>para.result</code> 数量与左值数量不同</td>
+<td>按相同顺序逐个声明左值，可用 <code>_</code> 丢弃</td>
+</tr>
+<tr>
+<td><code>para.result ... unknown/duplicates</code></td>
+<td>结果名错误或重复</td>
+<td>使用对应 <code>ds_*</code> 入口支持的结果名</td>
+</tr>
+<tr>
+<td>辐射状配电网潮流失败</td>
+<td>网络并非辐射状、拓扑无效或设备超出入口能力</td>
+<td>检查诊断，必要时改用 Newton</td>
+</tr>
+<tr>
+<td>Newton 函数不可用或链接失败</td>
+<td>安装版本没有 MUMPS/MKL</td>
+<td>安装包含一种 Newton 后端的版本</td>
+</tr>
+<tr>
+<td>电压整体有固定偏差</td>
+<td>电源阻抗、tap、负荷电压模型或线路模型不同</td>
+<td>先对齐模型语义，再比较求解器</td>
+</tr>
+<tr>
+<td>相角差约 57.3 倍</td>
+<td>rad/deg 混用</td>
+<td>静态详细结果用 rad，谐波结果用 deg</td>
+</tr>
+<tr>
+<td>末端支路电流符号相反</td>
+<td>OpenDSS 与 <code>branch_flow.i_to</code> 方向不同</td>
+<td>按端口方向约定转换符号</td>
+</tr>
+<tr>
+<td>DSS 中有 Storage，导入后表为空</td>
+<td>当前 <code>import_dss</code> 不输出 Storage 表</td>
+<td>从外部 DataFrame 提供 Storage</td>
+</tr>
+<tr>
+<td>CSV 不能保存 List 等嵌套列</td>
+<td>结果包含列表或其他嵌套类型</td>
+<td><code>--result-dir DIR --output-format parquet</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="14-推荐迁移顺序">14. 推荐迁移顺序</h2>
+<ol>
+<li>固定一个小型代表性馈线和 OpenDSS 版本。</li>
+<li>从原脚本中分离声明式 <code>model.dss</code>。</li>
+<li>只请求 <code>bus_phase</code>，完成一个静态时点的复电压对照。</li>
+<li>增加 <code>branch_flow</code>、<code>source_flow</code> 和 <code>summary</code>，核对方向、单位和损耗。</li>
+<li>逐项恢复 Generator、IBR、开关、调压、电容和其他对象，并保留每一步基准。</li>
+<li>再迁移谐波、短路或 QSTS；每种分析建立独立 oracle 和容差。</li>
+<li>需要嵌入宿主流程时，把验证后的脚本放入 <code>TE_PARA_DF</code> 节点并配置输入、输出和持久化。</li>
+<li>在 CI 中运行聚焦对照测试；慢速 CIGRE-LV 谐波测试放到 release 测试任务。</li>
+</ol>
+<p>完成这些步骤后，OpenDSS 仍可作为独立基准生成器，而日常仿真、DataFrame 后处理和
+流程编排由 RSDss 承担。新增对象或属性时，应先扩展兼容性测试和独立参考结果，再把
+它加入生产模型。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

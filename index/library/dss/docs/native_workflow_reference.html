@@ -1,0 +1,272 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>原生 AOE 工作流与物理快照参考 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#1-%E6%9C%AC%E5%9C%B0%E8%BE%93%E5%85%A5%E4%B8%8E%E5%A4%9A%E7%BB%93%E6%9E%9C%E6%95%B4%E7%90%86">1. 本地输入与多结果整理</a></li><li class="level-2"><a href="#2-aoe_workflowinputs-spec">2. aoe_workflow(inputs, spec)</a></li><li class="level-2"><a href="#3-ds_pf_batch%E5%91%BD%E4%BB%A4%E7%BB%91%E5%AE%9A%E5%90%8E%E7%9A%84%E7%8B%AC%E7%AB%8B%E7%89%A9%E7%90%86%E5%BF%AB%E7%85%A7">3. ds_pf_batch：命令绑定后的独立物理快照</a></li><li class="level-2"><a href="#4-ds_aoe_snapshotinputs-spec%E5%80%99%E9%80%89%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%8A%B6%E6%80%81%E6%8F%90%E4%BA%A4">4. ds_aoe_snapshot(inputs, spec)：候选验证与状态提交</a></li><li class="level-2"><a href="#5-%E5%8F%AF%E8%BF%90%E8%A1%8C%E6%A1%88%E4%BE%8B%E4%B8%8E%E8%AF%81%E6%8D%AE">5. 可运行案例与证据</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/native_workflow_reference.md">GitHub 原文 ↗</a><span>dss/docs/native_workflow_reference.md</span></div><h1 id="原生-aoe-工作流与物理快照参考">原生 AOE 工作流与物理快照参考</h1>
+<p>本页属于同进程工作流与候选物理快照参考，使用入口见 <a href="tensoreval.html">tensoreval</a>。同一完整 RSS 的外部同步执行见 <a href="tensoreval-hil.html">HIL</a>，跨 federate 的联邦协同见 <a href="tensoreval-helics.html">HELICS</a>。</p>
+<p>本页记录当前 <code>tensoreval --df</code> 整表分派中的直接调用接口，用于已有策略案例的同进程业务计算、
+物理验证与事务推进。<code>aoe_workflow</code>、<code>ds_pf_batch</code>、<code>ds_aoe_snapshot</code> 要求 <code>aoe-strategy</code>；
+Normal/Newton 物理求解另需 Native 稀疏后端。构建命令见 <a href="tensoreval_cli_reference.html#1-%E6%9E%84%E5%BB%BA%E8%83%BD%E5%8A%9B">CLI 参考</a>。</p>
+<p><code>aoe-strategy</code> 只启用接口，不自动提供所有优化后端。模型含 MILP 时还需
+<code>eig-aoe/milp_highs-static</code>（或按部署选择 dynamic/CBC）；含 NLP 时需相应 Ipopt 后端。
+例如同时包含配网 MUMPS 潮流与 HiGHS MILP 的构建为：</p>
+<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy,eig-aoe/milp_highs-static \
+  --bin tensoreval
+</code></pre>
+<p>需要 Ipopt/MUMPS 的优化模型可启用 <code>eig-aoe/mumps-static</code>，其同时启用 HiGHS 和 NLP。
+物理潮流的 MUMPS feature 与 AOE 优化后端分别配置；缺少后端时会报告
+<code>SolverBackendUnavailable</code>，不能把接口已注册或一次纯算术模型成功解释为 MILP 已可运行。</p>
+<p>这些接口与 <code>--study snapshot</code> 的 DSS 转换路由、QSTS 第 34 个 <code>strategy</code> 参数分别有自己的合同。
+当前它们未登记为 <code>study_facades.json</code> 受管门面；不能仅凭直接调用可用就生成受管参数卡或
+rssbundle profile。本文不扩展现有机器目录版本，也不把 CLI 静态检查记作独立数值验收。</p>
+<p>同一完整 RSS 可以由 <code>tensoreval-hil --df</code> 执行。增加 <code>--hil-config</code> 后，指定研究中的同步 AOE 在 PLCC 运行，
+工作流和快照函数仍返回原有命令、扫描与真实求解器结果，后处理无需改成 HIL 专用格式。
+控制器和通信信息可保留在独立配置文件中，见 <a href="tensoreval-hil.html">HIL 使用说明</a>。</p>
+<h2 id="1-本地输入与多结果整理">1. 本地输入与多结果整理</h2>
+<pre><code class="language-text">inputs = import_df(&quot;path/to/inputs.csv&quot;);
+spec = import_df(&quot;path/to/spec.parquet&quot;);
+[out_inputs, out_spec] = collect_frames(inputs, spec);
+</code></pre>
+<p><code>import_df(path)</code> 固定一个参数，返回一张 DataFrame，复用 CLI 的本地文件读取器：
+CSV、Parquet，以及可转换成单张表的 <code>.xls/.xlsx</code>。路径相对进程当前工作目录，不相对 RSS 文件；
+失败时返回执行错误。解析出的 dtype 仍须满足消费者要求，CSV 不会自动补齐嵌套列或复杂 schema。</p>
+<p><code>collect_frames(frame...)</code> 按实参顺序返回各张表，不做 join、concat、求解或格式转换。
+左侧绑定数量须与返回表数一致；通常用于把多条工作流的最终结果整理为同层终端输出。
+这两个接口不要求 <code>aoe-strategy</code>。受管脚本应消费宿主注入的表，不能借本地文件导入绕过资源合同。</p>
+<h2 id="2-aoe_workflowinputs-spec">2. <code>aoe_workflow(inputs, spec)</code></h2>
+<pre><code class="language-text">[commands, audit, solvers] = aoe_workflow(inputs, spec);
+</code></pre>
+<p>固定两个 DataFrame 参数，固定返回三张表。每行 <code>inputs</code> 是一个请求；在同一次调用中复用
+<code>WorkflowSession</code>。它执行 AOE 模型及其工作流扫描，本身不调用配电网潮流；需要电气验证时
+将命令交给批量物理快照，或使用第 4 节的事务接口。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>列</th>
+<th>要求</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>inputs</code></td>
+<td><code>request_id</code></td>
+<td>非空、唯一 String</td>
+</tr>
+<tr>
+<td><code>inputs</code></td>
+<td>配置选中的输入列</td>
+<td>有限数值或 Boolean；Boolean 转为 0/1</td>
+</tr>
+<tr>
+<td>单行 <code>spec</code></td>
+<td><code>model_csv</code></td>
+<td>String；模型 CSV 路径，相对进程工作目录；旁置同名 <code>.points.json</code></td>
+</tr>
+<tr>
+<td>单行 <code>spec</code></td>
+<td><code>input_columns</code></td>
+<td>可省略或 null；逗号分隔输入列名，缺省为空列表</td>
+</tr>
+<tr>
+<td>单行 <code>spec</code></td>
+<td><code>max_scans</code></td>
+<td>缺省 10000，整数，范围 1～100000</td>
+</tr>
+<tr>
+<td>单行 <code>spec</code></td>
+<td><code>workflow</code></td>
+<td>缺省 1，Boolean 或精确 0/1</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>.points.json</code> 的 <code>outputs</code> 决定输出命令名。输入列不得与声明命令同名；每个请求必须产生
+完整、有限的命令集合。模型读取、扫描或输出校验失败时整次调用失败，不发布成功前缀。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>返回表</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>commands</code></td>
+<td>原输入列加各个命令列，命令为 Float64</td>
+</tr>
+<tr>
+<td><code>audit</code></td>
+<td><code>request_id,model_csv,inputs_json,response_json,model_sha256,points_sha256</code></td>
+</tr>
+<tr>
+<td><code>solvers</code></td>
+<td><code>request_id,model_csv,scan_index,now_ms,action_index,status,objective,wall_time_ms,variables,constraints,nonzeros</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>audit</code> 保存实际执行模型及点表身份；<code>solvers</code> 逐次记录真实优化求解，不用命令值代替优化证据。
+该 <code>.points.json</code> 合同不同于 QSTS 策略包的点绑定 CSV，不能互换。</p>
+<h2 id="3-ds_pf_batch命令绑定后的独立物理快照">3. <code>ds_pf_batch</code>：命令绑定后的独立物理快照</h2>
+<pre><code class="language-text">[summary, bus_phase, branch_flow, source_flow, load_state,
+ generator_state, transformer_winding_flow, port_audit] = ds_pf_batch(
+    bus, line, linecode, load, transformer, voltage_source,
+    motor, transformer_winding, transformer_impedance, current_source,
+    generator, ibr, switch, shunt, capacitor, reactor, spectrum,
+    control_profile, xy_curve, storage,
+    snapshots, bindings, para
+);
+</code></pre>
+<p>固定 23 个参数：20 张网络表，加 <code>snapshots,bindings,para</code>。固定返回上列八张表，不通过
+<code>para.result</code> 改变返回数量。每个请求从原网络独立 clone，再应用该行绑定并求解；
+前一个请求的设备状态不会自动传给下一行。它不是 QSTS，也不替调用方推进储能或业务状态。</p>
+<p><code>snapshots</code> 非空，每行含非空且唯一的 String <code>request_id</code> 及绑定引用的数据列。
+<code>bindings</code> 的列如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>table,element,column,source</code></td>
+<td>必需 String；目标表、唯一设备、目标列及 snapshots 中的源列</td>
+</tr>
+<tr>
+<td><code>request_id</code></td>
+<td>可省略或 null；空值、空字符串、<code>*</code> 应用于所有请求，其余只匹配同名请求</td>
+</tr>
+<tr>
+<td><code>index</code></td>
+<td>缺省 -1；-1 写标量或广播数值列表，非负整数写数值列表的指定位置</td>
+</tr>
+<tr>
+<td><code>scale,offset</code></td>
+<td>缺省 1、0；数值映射为 <code>source * scale + offset</code>，String/Boolean 不允许非平凡缩放</td>
+</tr>
+</tbody>
+</table></div>
+<p>母线以 <code>id</code>、其他表以 <code>name</code> 查目标，名称比较忽略 ASCII 大小写并允许匹配带类前缀的设备名。
+同一请求内重复或重叠目标拒绝；列表索引、整数、Boolean、非有限值和转换后 null 均检查。
+Boolean 接受布尔值或数值 0/1；String 不允许相索引；当前列表绑定只支持数值列表。
+若 <code>enabled</code> 列缺失，可先建立全 true 列再写入目标。</p>
+<p><code>para.batch_method</code> 精确接受小写 <code>normal</code>、<code>radial</code>、<code>newton</code>，缺省 <code>normal</code>。
+此列不是 CLI 的 <code>--solver</code>，不接受 <code>newton-raphson</code>；其余潮流参数按相应门面处理。
+其中 <code>normal</code> 分支调用通用潮流，仍可读取 <code>para.algorithm</code>；<code>radial/newton</code> 分支调用
+各自固定算法门面，不能只看 batch_method 名字推断通用分支的实际算法。
+对标 OpenDSS 时显式设置 <code>line_model=exact</code>。<code>batch_voltage_base_v</code> 缺省 0；大于 0 才生成
+非空的统一基准 <code>vmin_pu/vmax_pu</code>。多电压等级不能用这一标量替代逐母线基准。</p>
+<p>七张电气表均追加 <code>request_id</code>。<code>summary</code> 另含 <code>hv_p_w,hv_q_var,vmin_v,vmax_v,vmin_pu, vmax_pu,bus_count,line_count,network_sha256</code>；HV 功率按源端口功率总和取负号，电压范围统计
+有限且大于零的相电压。<code>port_audit</code> 固定为
+<code>request_id,table,element,column,source,index,requested_json,applied_json</code>。
+<code>network_sha256</code> 标识原始网络表，逐请求施加值以端口审计为准。任一请求失败、不收敛或无带电电压时整次失败。</p>
+<h2 id="4-ds_aoe_snapshotinputs-spec候选验证与状态提交">4. <code>ds_aoe_snapshot(inputs, spec)</code>：候选验证与状态提交</h2>
+<pre><code class="language-text">[steps, passes, solvers, voltage, ports, initialization] = ds_aoe_snapshot(inputs, spec);
+</code></pre>
+<p>固定两个参数，返回六张表。<code>inputs</code> 非空：<code>request_id</code> 为非空唯一 String；<code>now_ms,dt_ms</code>
+为有限、精确非负毫秒整数，最大为 <code>2^53-1</code>，时钟和步长另须满足驱动器的推进约束；
+其他列为有限数值或 Boolean。<code>spec</code> 恰好一行，含 String <code>config_json</code>。
+配置文件路径相对进程工作目录，配置内部文件引用相对 JSON 所在目录。</p>
+<p>该接口按初始化、命令提议、真实物理候选、反馈、接受后提交的事务运行：候选重试不重复提交
+跨步状态，失败不发布整次 RSDss 调用的成功前缀。它使用公共 <code>AoeSnapshotDriver</code> 与声明式
+设备适配器，不按微网案例名编排业务。</p>
+<p>配置 JSON 拒绝未知字段，主要字段为：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>字段组</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>templates,template_expression</code></td>
+<td>以表达式整数结果选择 DSS 模板；模板含 <code>path</code> 和可选 <code>acquisition_root</code>，必须精确命中</td>
+</tr>
+<tr>
+<td><code>points_json,models,commands,decision_alias</code></td>
+<td>点表、AOE 模型文件、完整命令集合及提交决策别名</td>
+</tr>
+<tr>
+<td><code>constants,initial_state,measurements</code></td>
+<td>常量、初态及顺序计算的采样量</td>
+</tr>
+<tr>
+<td><code>patches,bindings,reads</code></td>
+<td>静态模型修改、候选设备绑定、真实物理结果读取</td>
+</tr>
+<tr>
+<td><code>physical_expressions,candidate_expressions,state_updates</code></td>
+<td>物理派生量、候选派生量，以及从同一旧状态计算并在 commit 时写入的新状态</td>
+</tr>
+<tr>
+<td><code>candidate_guards,final_guards,initialization_guards</code></td>
+<td>候选、结束和初始化校验；每个表达式必须得到精确 1</td>
+</tr>
+<tr>
+<td><code>max_attempts,expected_initialization_solvers</code></td>
+<td>候选尝试预算（缺省 20）与可选初始化求解次数要求</td>
+</tr>
+<tr>
+<td><code>voltage_bases,para</code></td>
+<td>显式逐母线电压基准和物理求解参数</td>
+</tr>
+</tbody>
+</table></div>
+<p>每次物理候选独立复制模板、应用绑定，以 Newton 求解并读取真实端口和结果；线路模型缺省 exact，也接受显式 modified。
+配置表达式不代替物理反馈。<code>bindings</code> 的 <code>expression/value</code> 恰好一个；<code>element=&quot;*&quot;</code>
+只用于静态 patches。<code>reads</code> 通过名称、过滤、相索引及 <code>one/sum/min/max/count</code> 聚合取值，
+行数、缺失和条件不满足时的 <code>absent</code> 均按配置严格检查。完整字段、表达式顺序与适配细节见
+<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/docs/aoe-snapshot.md">声明式快照接口</a>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>返回表</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>steps</code></td>
+<td>每个接受步一行；请求、时钟、尝试次数、命令、物理派生值、提交前后状态</td>
+</tr>
+<tr>
+<td><code>passes</code></td>
+<td>每模型每阶段的实际 <code>pass_json</code>，含模型、配置、点表身份</td>
+</tr>
+<tr>
+<td><code>solvers</code></td>
+<td>每次真实优化的状态、目标、时间、规模及模型/阶段/尝试身份</td>
+</tr>
+<tr>
+<td><code>voltage</code></td>
+<td>每个接受步的真实 <code>bus_phase</code>，追加 <code>request_id</code></td>
+</tr>
+<tr>
+<td><code>ports</code></td>
+<td>每次 trial 的实际设备绑定请求值与施加值，追加 <code>request_id,attempt</code></td>
+</tr>
+<tr>
+<td><code>initialization</code></td>
+<td>初始化阶段的模型扫描证据，是 passes 中初始化记录的独立输出</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>steps/passes/solvers/ports/initialization</code> 由 JSON 行转表：数值列使用 Float64，结构化值
+保留为 JSON String；无行时可能是零列空表，不能把它们当成既有 QSTS 固定结果 schema。
+<code>voltage</code> 保留 PSA 列类型。文件导出仍遵循 <a href="tensoreval_cli_reference.html#3-%E8%BE%93%E5%87%BA%E5%8D%8F%E8%AE%AE">CLI 输出协议</a>。</p>
+<h2 id="5-可运行案例与证据">5. 可运行案例与证据</h2>
+<ul>
+<li><a href="../strategies/ieee123_microgrid_aoe/README.html">IEEE123 光储微网</a>：薄启动器注入 inputs/spec，
+原生 RSS 用 <code>ds_aoe_snapshot</code> 完成候选、反馈和状态推进。</li>
+<li><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_restoration_aoe/README.md">IEEE123 恢复重构</a>、
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/decc_admm_aoe/README.md">双层 ADMM</a>、
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee33_stochastic_aoe/README.md">IEEE33 随机优化</a>：<code>aoe_workflow</code> 生成命令，
+<code>ds_pf_batch</code> 验证真实网络端口；以各案例的独立验收和状态管理边界为准。</li>
+</ul>
+<p>基础 RSS、策略案例、HELICS 联邦及历史数值身份分别登记在
+<a href="example_entrypoints.html">示例入口目录</a>。重新生成入口索引不执行上述研究，也不刷新历史数值证据。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

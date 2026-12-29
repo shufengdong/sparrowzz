@@ -1,0 +1,694 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>配电网与 AOE 自定义策略仿真环境 TensorEval | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="../products/README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E7%9B%AE%E5%BD%95%E4%B8%8E%E8%B7%AF%E5%BE%84">目录与路径</a></li><li class="level-2"><a href="#%E5%AE%9A%E4%BD%8D">定位</a></li><li class="level-2"><a href="#%E6%A0%B8%E5%BF%83%E4%BC%98%E5%8A%BF">核心优势</a></li><li class="level-2"><a href="#tensoreval-%E5%8A%9F%E8%83%BD%E5%85%A5%E5%8F%A3">tensoreval 功能入口</a></li><li class="level-2"><a href="#%E6%9A%82%E6%80%81%E4%BB%BF%E7%9C%9F">暂态仿真</a></li><li class="level-2"><a href="#%E4%B8%8E-mems-dataframe-%E6%B5%81%E7%A8%8B%E5%BC%95%E6%93%8Edff%E7%BB%93%E5%90%88">与 mems DataFrame 流程引擎（DFF）结合</a></li><li class="level-2"><a href="#%E8%84%9A%E6%9C%AC">脚本</a></li><li class="level-2"><a href="#%E6%A1%88%E4%BE%8B%E8%AF%B4%E6%98%8E">案例说明</a></li><li class="level-3"><a href="#%E9%9D%99%E6%80%81%E6%BD%AE%E6%B5%81">静态潮流</a></li><li class="level-3"><a href="#%E8%B0%90%E6%B3%A2">谐波</a></li><li class="level-3"><a href="#%E7%9F%AD%E8%B7%AF">短路</a></li><li class="level-3"><a href="#qsts">QSTS</a></li><li class="level-3"><a href="#%E4%B8%BB%E4%BB%8E%E5%88%86%E8%A3%82">主从分裂</a></li><li class="level-3"><a href="#%E6%9A%82%E6%80%81-bundle">暂态 bundle</a></li><li class="level-2"><a href="#aoe-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%AD%96%E7%95%A5%E6%A1%88%E4%BE%8B">AOE 自定义策略案例</a></li><li class="level-3"><a href="#%E5%8F%AA%E8%AF%BB%E5%92%A8%E8%AF%A2aoe_low_voltage_cap_qstsrss">只读咨询：aoe_low_voltage_cap_qsts.rss</a></li><li class="level-3"><a href="#%E5%BC%80%E5%85%B3%E5%86%99%E6%8E%A7%E5%88%B6aoe_switch_control_qstsrss">开关写控制：aoe_switch_control_qsts.rss</a></li><li class="level-2"><a href="#opendss-%E7%AE%97%E4%BE%8B%E4%B8%8E%E8%BD%AC%E6%8D%A2%E7%BB%93%E6%9E%9C">OpenDSS 算例与转换结果</a></li><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C">运行</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/README.md">GitHub 原文 ↗</a><span>dss/README.md</span></div><h1 id="配电网与-aoe-自定义策略仿真环境-tensoreval">配电网与 AOE 自定义策略仿真环境 TensorEval</h1>
+<p><a href="https://github.com/shufengdong/sparrowzz/blob/master/README.md">资源首页</a> · <a href="../docs/README.html">技术文档与案例导航</a> · <a href="../products/simulation-validation.html">主配微一体化仿真产品</a> · <a href="../rspower/README.html">RSPower 输电网分析</a></p>
+<p><code>tensoreval</code> 将配电网物理仿真、AOE 自定义控制策略和优化求解放在统一的 Rust 运行环境中，
+支持策略开发、闭环验证与可复现实验。</p>
+<p>本目录提供配电网模型、RustScriptSimulation（RSS）脚本、AOE 自定义策略案例和便携仿真 bundle。
+当前仅 <code>rssbundle/</code> 要求固定 OpenDSS 数值对标；其他案例按声明检查运行与有效输出，HIL
+区分预期失败并核对动作与通信证据，HELICS 继续验收协议。候选 tensoreval 不绑定版本或 SHA，
+详见<a href="docs/example_acceptance.html">案例验收规则</a>。
+RSS 脚本统一使用 <code>.rss</code> 扩展名；各案例的运行入口与验证范围由对应说明和发布记录给出。
+本文中以 <code>sparrowzz/dss/</code> 开头的命令在 eig-rs 工作区根目录运行。
+普通 RSS 中的相对资源路径按进程工作目录解析；便携 bundle、HIL 场景和控制器配置各有自己的
+路径基准，进入案例目录运行前先核对对应 README，见<a href="#%E7%9B%AE%E5%BD%95%E4%B8%8E%E8%B7%AF%E5%BE%84">目录与路径</a>。</p>
+<p>从现有 OpenDSS 模型和 Python 仿真脚本迁移时，请参阅
+<a href="docs/opendss_to_rss.html">从 OpenDSS Python 脚本迁移到 RSS</a>。
+三种仿真需求分别从 <a href="docs/tensoreval.html">tensoreval</a>、<a href="docs/tensoreval-hil.html">tensoreval-hil</a>、
+<a href="docs/tensoreval-helics.html">tensoreval-helics</a>主指南进入，工具选择与共享参考见<a href="docs/README.html">文档总索引</a>。
+完整命令行模式和暂态入口见 <a href="docs/tensoreval_cli_reference.html">tensoreval 命令行与暂态仿真参考</a>；
+语法、函数、schema、兼容范围和智能体编写指南见 <a href="docs/README.html"><code>docs/README.md</code></a>。
+HELICS 分布式仿真案例与 API 文档见 <a href="helics/README.html"><code>helics/README.md</code></a> 和
+<a href="docs/tensoreval-helics.html#docs-overview">HELICS 主指南</a>。</p>
+<p>AOE 自定义策略的控制模型目录采用 <code>aoes/</code>，策略包清单字段采用 <code>control_models</code>；
+模型格式及配置要求见 <a href="docs/aoe_custom_strategy.html">AOE 自定义策略</a>。
+基础 RSS、策略等入口、离线工具、未支持项及证据等级见<a href="docs/example_entrypoints.html">示例入口目录</a>，可运行
+<code>python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check</code> 检查非 bundle 入口。
+官方源树 bundle 的当前数量、运行合同与独立验收证据见<a href="rssbundle/docs/README.html">发布清单</a>。
+生成物分类及重新生成入口见<a href="docs/documentation_maintenance.html#%E6%A1%88%E4%BE%8B%E8%B5%84%E6%BA%90%E4%B8%8E%E7%94%9F%E6%88%90%E7%89%A9">案例生成物与 Git 提交约定</a>。
+历史数值证据保留原身份；CLI 运行成功与独立数值对标分别说明。
+<code>basic/</code> 集中保存基础 RSS、配套 TXT 和 DSS 电气网络模型，AOE 控制模型放在策略包的 <code>aoes/</code> 中。</p>
+<h2 id="目录与路径">目录与路径</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目录</th>
+<th>内容与阅读入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>basic/</code></td>
+<td>静态潮流、短路、谐波、QSTS 等 RSS、共用 TXT 和 DSS 模型；从工作区根目录运行</td>
+</tr>
+<tr>
+<td><code>bmopf/</code></td>
+<td>BMOPF JSON 电气模型，由 <code>basic/bmopf_*_power_flow.rss</code> 调用</td>
+</tr>
+<tr>
+<td><a href="rssbundle/docs/README.html"><code>rssbundle/</code></a></td>
+<td>已发布的便携研究、固定输入及数值验收记录</td>
+</tr>
+<tr>
+<td><a href="strategies/README.html"><code>strategies/</code></a></td>
+<td>AOE 策略、场景与案例说明；按各案例要求准备优化后端</td>
+</tr>
+<tr>
+<td><a href="hil/README.html"><code>hil/</code></a></td>
+<td>标准动态、保护、通信、IEC104 与完整 RSS 外部控制案例</td>
+</tr>
+<tr>
+<td><a href="helics/README.html"><code>helics/</code></a></td>
+<td>HELICS 联合仿真的角色输入、运行和协议说明</td>
+</tr>
+<tr>
+<td><a href="docs/README.html"><code>docs/</code></a></td>
+<td>仿真工具、接口、输入输出和维护合同</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/dss/tools"><code>tools/</code></a></td>
+<td>离线资源准备、生成及验收工具</td>
+</tr>
+<tr>
+<td><a href="notes/README.html"><code>notes/</code></a></td>
+<td>配电网理论笔记、研究与教学课件</td>
+</tr>
+</tbody>
+</table></div>
+<p>输入路径与资源搬移规则分别见<a href="docs/tensoreval_cli_reference.html#2-%E8%BE%93%E5%85%A5%E6%A8%A1%E5%BC%8F">普通脚本与 bundle 输入</a>、
+<a href="docs/hil-input-reference.html#%E9%85%8D%E7%BD%AE%E5%85%A5%E5%8F%A3%E4%B8%8E%E8%B7%AF%E5%BE%84%E5%9F%BA%E5%87%86">HIL 配置与路径</a>和<a href="docs/tensoreval-helics.html#%E5%87%86%E5%A4%87%E7%A8%8B%E5%BA%8F%E4%B8%8E%E8%B5%84%E6%BA%90">HELICS 资源准备</a>。
+按所选案例 README 确定启动位置和需要一起复制的资源。</p>
+<p>标准保护和通信案例可以直接选择一份 TOML 运行，不需要 Python 生成步骤；
+完整 RSS 本地执行只需 <code>tensoreval-hil</code>，外部控制时再准备对应的 <code>plcc</code>。
+案例选择、报告模式和输出目录参数见<a href="docs/tensoreval-hil.html">HIL 使用说明</a>。</p>
+<h2 id="定位">定位</h2>
+<p><code>tensoreval</code> 是以 PSA 原生电力计算和 AOE 策略引擎为基础的配电网仿真与控制策略验证环境。
+它在同一个 Rust 进程中组织电气网络求解、时序与事件推进、自定义策略、优化求解及 DataFrame
+后处理，让用户在同一网络和场景下编写、替换、比较控制策略，观察设备动作及其电气反馈。</p>
+<p>AOE 自定义策略仿真是核心用途之一：策略以模型 CSV、点绑定及配置表达事件条件、控制动作和
+求解任务，仿真环境提供量测、设备端口、物理求解与审计，支持“量测—策略决策／优化—设备动作—物理反馈”
+闭环。既可做 QSTS 时序闭环控制，也可做带候选反馈的快照事务及多阶段调度、故障恢复实验，
+入口与案例见<a href="#aoe-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%AD%96%E7%95%A5%E6%A1%88%E4%BE%8B">AOE 自定义策略案例</a>。</p>
+<p>OpenDSS 模型接入是该环境的一条输入路径：静态 <code>import_dss</code> 返回 20 张网络表与一张参数表，
+执行型入口按各自合同保留研究命令及跨 Solve 状态；<code>ds_*</code> 使用 PSA 求解，<code>--dss-to-rss</code>
+生成 RSS 或 <code>.rssbundle</code>。适用案例以 OpenDSS 或其他独立参考验证数值；GFM 近似模型及
+<code>numerical_parity=false</code> 发布项按各自有界合同说明，运行成功不等于完整数值等价。</p>
+<h2 id="核心优势">核心优势</h2>
+<ul>
+<li><strong>AOE 自定义策略的闭环仿真环境</strong>：策略逻辑与电气模型独立配置，支持量测采样、事件判断、
+优化求解、设点与延时动作，再通过网络重求解检验控制效果。可用于光伏调压、储能调度、
+多策略协调和故障恢复；多来源策略、命令所有权及执行审计由通用运行时管理。</li>
+<li><strong>控制、优化与物理计算在同一进程运行</strong>：AOE 可执行 <code>MILP</code>、<code>SIMPLE_MILP</code>、<code>SOLVE</code>、
+<code>NLSOLVE</code>、<code>NLP</code> 等动作，并把结果通过显式设点用于设备控制。策略扫描、求解与原生电气
+仿真由 tensoreval 执行，运行期无需 Python 业务循环或 OpenDSS 进程；所需数值后端按构建选择。</li>
+<li><strong>模型复用与多种分析组合</strong>：同一份受支持的 DSS 模型可用于独立参考和 PSA 仿真；
+RSS 将潮流、QSTS、短路、谐波、暂态及状态估计、故障定位、恢复重构等已公开入口与
+DataFrame 处理组合，便于组织场景、基线与策略对比实验。</li>
+<li><strong>类型化输入、结果与过程审计</strong>：DataFrame 的列、类型、单位和结果选择由接口合同定义；
+策略扫描、命令生命周期和实际求解记录按请求输出，可把控制效果追溯到输入、模型及动作。</li>
+<li><strong>可复现运行与便携部署</strong>：受支持的 DSS 研究可将模型、脚本、参数及数据资产冻结为
+<code>.rssbundle</code>，在包含相应功能和数值后端的 tensoreval 中搬移运行；AOE 策略实验另保留
+各入口规定的策略包、绑定和配置身份，具体复现步骤见案例说明。</li>
+<li><strong>明确的兼容与失败诊断</strong>：DSS 导入和执行只接纳能够表达的对象及生命周期；超出合同的
+输入返回明确诊断。策略命令还受设备能力、所有权、执行队列和事务边界校验。</li>
+</ul>
+<p>AOE 能力需要构建启用 <code>aoe-strategy</code>，求解动作还需对应后端；设备可写范围及模式组合以
+各接口合同为准。受支持的 DSS 研究可直接执行，接入自定义策略须显式选择下述策略入口，
+DSS 导入不会自动加载策略。性能数据按各自模型、算法、后端与输出范围解读，
+实测口径见<a href="../rspower/bench/PF_PERFORMANCE.html">PF/OPF 性能记录</a>。</p>
+<h2 id="tensoreval-功能入口">tensoreval 功能入口</h2>
+<p>按运行方式选择命令行工具：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>用途</th>
+<th>输入入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tensoreval</code></td>
+<td>单进程网络分析与 AOE 策略仿真</td>
+<td>RSS、DSS 或 <code>.rssbundle</code></td>
+</tr>
+<tr>
+<td><code>tensoreval-helics</code></td>
+<td>HELICS 联合仿真</td>
+<td>角色与案例配置，见 <a href="docs/tensoreval-helics.html">HELICS 主指南</a></td>
+</tr>
+<tr>
+<td><code>tensoreval-hil</code></td>
+<td>保护策略场景、实时循环与外部 PLCC 闭环</td>
+<td>完整 RSS/DSS/rssbundle，或显式 <code>--scenario</code>／<code>controller --config</code>；见 <a href="docs/tensoreval-hil.html">HIL 使用说明</a></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>tensoreval-hil</code> 是 eig-rs 中 <code>psa-hil</code> crate 的可执行文件名，完整脚本路径与 tensoreval 共用执行库。
+同一脚本保留模型、求解、AOE 与后处理；<code>--hil-config</code> 只补充外部控制器和通信分配，不重复声明物理研究。
+场景 TOML、完整脚本同步配置与 IEC104 配置分别由对应入口解析，不能按文件名互换。</p>
+<p><code>tensoreval</code> 按输入类型选择功能：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>输入与参数</th>
+<th>功能</th>
+<th>主要输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tensoreval --df FILE.rss</code></td>
+<td>执行 RSDss DataFrame 图；调用构建已启用的分析和 AOE 策略入口</td>
+<td>脚本最深依赖层的具名 DataFrame</td>
+</tr>
+<tr>
+<td><code>tensoreval FILE.dss</code></td>
+<td>自动分类并直接执行受支持的 DSS 研究</td>
+<td>研究对应的规范结果表</td>
+</tr>
+<tr>
+<td><code>tensoreval FILE.rssbundle</code></td>
+<td>校验并执行便携 bundle</td>
+<td>bundle <code>main.rss</code> 声明的结果表</td>
+</tr>
+<tr>
+<td><code>tensoreval --dss-to-rss FILE.dss</code></td>
+<td>只转换为 linked RSS 或 bundle</td>
+<td><code>.rss</code> 文件或 <code>.rssbundle</code> 目录</td>
+</tr>
+<tr>
+<td><code>tensoreval FILE.rss</code></td>
+<td>普通 Tensor 表达式图或 RustScript VM</td>
+<td>Tensor/标量调试文本</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--result-dir DIR --output-format csv|parquet</code> 将每张具名 DataFrame 完整落盘；终端表格仅供查看，
+可能截断。输入组合、参数约束、退出码和结果文件命名见
+<a href="docs/tensoreval_cli_reference.html">tensoreval 命令行参考</a>。</p>
+<p>普通 linked RSS 转换默认不求解，<code>--check</code> 增加求解校验；bundle 构建会在暂存目录自执行。</p>
+<h2 id="暂态仿真">暂态仿真</h2>
+<p>暂态能力为有界 RMS/phasor 网络动态，提供 V12/V13/V14 合同，主要使用路径为：</p>
+<ul>
+<li>已有 OpenDSS Dynamic/Dynamics 入口时，直接运行 <code>.dss</code>，或先用
+<code>tensoreval --dss-to-rss --study dynamic</code> 生成可审查的 RSS/bundle；</li>
+<li>已有类型化网络和事件表时，在 <code>--df</code> 脚本中调用 <code>ds_network_dynamics</code>；29/30/35 参数
+分别对应 V12/V13/V14，按研究需要选择。</li>
+</ul>
+<p>DSS 命令流必须保持固定正步长和连续时钟。显式表入口必须提供严格递增的 <code>timeline.time_s</code>，
+并按固定位置传入网络、事件、保护、故障、spec 和 para 表。各合同分别提供最多 15/16/18 项
+结果，覆盖电压、支路电流、电源功率、设备状态、事件、求解轨迹、故障、保护与连接审计；
+V13 追加受支持的 DER Monitor，V14 追加有界 Snapshot/GFM 交接，具体准入见参考文档。
+同一 <code>time_s</code> 可出现多个 <code>sequence</code>，
+动作前后状态不能只按时间去重。</p>
+<p>这是 PSA 已取证的有界暂态子集，不是 EMT，也不代表完整 OpenDSS Dynamic Mode。逐项输入、输出、
+单位和失败条件见 <a href="docs/tensoreval_cli_reference.html#5-%E6%9A%82%E6%80%81%E4%BB%BF%E7%9C%9F%E7%9A%84%E4%B8%89%E7%A7%8D%E5%85%A5%E5%8F%A3">暂态仿真参考</a>。</p>
+<h2 id="与-mems-dataframe-流程引擎dff结合">与 mems DataFrame 流程引擎（DFF）结合</h2>
+<p><a href="https://github.com/shufengdong/eig-rc/blob/master/mems/README.md"><code>mems</code></a> 的 DFF 是 eig-rs 工作区的 DataFrame 流程引擎：
+<code>DffModel</code> 定义可持久化流程（节点、边、触发方式、保存策略），编译为 <code>DfFlow</code> 运行时
+计划，由调度器触发、执行器执行，结果落库或走 Web 服务。RSS/RSDss 脚本通过
+<code>DfNodeType::TensorEval</code> 节点 + <code>TE_PARA_DF</code> 参数位作为流程中的一个节点嵌入：节点输入
+边的别名成为脚本变量，脚本末层变量成为节点输出。由此获得：</p>
+<ul>
+<li><strong>配网分析成为流程编排的一等节点</strong>：DSA 脚本与 <code>Source</code>/<code>Transform</code>/<code>Sql</code>/<code>Solve</code>/
+<code>NLP</code>/<code>MILP</code>/<code>Wasm</code> 节点混编成一条流水线，而不是孤立的命令行计算。</li>
+<li><strong>类型化 DataFrame 在节点间显式流动</strong>：潮流输出的 <code>bus_phase</code> 等结果直接沿边进入
+下游变换、优化或持久化，无需 CSV/pickle 中转。</li>
+<li><strong>共享原生 DataFrame 运行时</strong>：DSA、DataFrame 变换与优化使用 polars 与 <code>eig_expr</code>/<code>eig_aoe</code>，
+结果沿流程以 DataFrame 交接，减少跨语言数据转换。</li>
+<li><strong>触发与持久化</strong>：<code>DfTriggerType</code>（定时/手动/依赖）让 QSTS/时序潮流成为可周期性重跑
+的持续仿真任务，结果按 <code>DfSaveMode</code> 落库。</li>
+<li><strong>与优化/求解混编闭环</strong>：潮流或状态估计结果可作为 <code>NLP</code>/<code>MILP</code> 节点的初值与约束
+输入，形成从电气分析到调度决策的计算流程。</li>
+</ul>
+<h2 id="脚本">脚本</h2>
+<p>下表脚本均位于 <code>basic/</code>；命令仍从 eig-rs 工作区根目录运行，文件内的仓库相对路径保持这一基准。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>脚本</th>
+<th>计算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bmopf_4bus_power_flow.rss</code></td>
+<td>BMOPF JSON 4Bus-DY-Bal 辐射状配电网潮流</td>
+</tr>
+<tr>
+<td><code>bmopf_ieee13_power_flow.rss</code></td>
+<td>BMOPF JSON IEEE13 辐射状配电网潮流</td>
+</tr>
+<tr>
+<td><code>bmopf_ieee34_power_flow.rss</code></td>
+<td>BMOPF JSON IEEE34 辐射状配电网潮流</td>
+</tr>
+<tr>
+<td><code>ieee13_power_flow.rss</code></td>
+<td>IEEE13 辐射状配电网潮流</td>
+</tr>
+<tr>
+<td><code>ieee34_power_flow.rss</code></td>
+<td>IEEE34 辐射状配电网潮流</td>
+</tr>
+<tr>
+<td><code>ieee123_power_flow.rss</code></td>
+<td>IEEE123 辐射状配电网潮流</td>
+</tr>
+<tr>
+<td><code>ieee13_harmonic.rss</code></td>
+<td>IEEE13 1/3/5/7 次谐波</td>
+</tr>
+<tr>
+<td><code>ieee34_harmonic.rss</code></td>
+<td>IEEE34 1/3/5/7 次谐波</td>
+</tr>
+<tr>
+<td><code>IEEE13Nodeckt_harmonic_run.rss</code></td>
+<td>从完整 IEEE13 谐波 DSS 入口生成的链接脚本</td>
+</tr>
+<tr>
+<td><code>ieee34Mod1_harmonic_run.rss</code></td>
+<td>从完整 IEEE34 谐波 DSS 入口生成的链接脚本</td>
+</tr>
+<tr>
+<td><code>ieee13_short_circuit.rss</code></td>
+<td>IEEE13 母线 652 单相接地短路</td>
+</tr>
+<tr>
+<td><code>ieee34_short_circuit.rss</code></td>
+<td>IEEE34 母线 810 单相接地短路</td>
+</tr>
+<tr>
+<td><code>4bus_daily_qsts.rss</code></td>
+<td>4Bus-DY-Bal 三时点 Daily QSTS</td>
+</tr>
+<tr>
+<td><code>4bus_dy_run.rss</code></td>
+<td>从完整 4Bus-DY-Bal Daily DSS 入口生成的链接脚本</td>
+</tr>
+<tr>
+<td><code>ieee13_daily_qsts.rss</code></td>
+<td>IEEE13 全负荷三时点 Daily QSTS</td>
+</tr>
+<tr>
+<td><code>aoe_low_voltage_cap_qsts.rss</code></td>
+<td>230 V 两母线 TIME QSTS + AOE 只读策略示例</td>
+</tr>
+<tr>
+<td><code>aoe_switch_control_qsts.rss</code></td>
+<td>230 V 两母线 TIME QSTS + AOE 开关写控制示例（Newton）</td>
+</tr>
+<tr>
+<td><code>case14_4bus_master_slave_pf.rss</code></td>
+<td>IEEE case14 主网与 4Bus-DY-Bal 配网显式展开三轮的单 PCC 主从分裂案例</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="案例说明">案例说明</h2>
+<p>以下案例均可从 eig-rs 工作区根目录用 <code>tensoreval --df</code> 运行；除特别说明外，
+<code>--result-dir DIR --output-format csv|parquet</code> 可把每张具名结果表完整落盘。独立数值对照范围以各案例发布记录为准；实际CLI运行成功与独立OpenDSS复相量门禁不是同一证据。</p>
+<h3 id="静态潮流">静态潮流</h3>
+<p><strong>目的</strong>：用 <code>import_dss</code> / <code>import_bmopf</code> 载入标准测试馈线，验证辐射状前推回代潮流和
+<code>bus_phase</code> 投影。</p>
+<p><strong>如何使用</strong>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>脚本</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ieee13_power_flow.rss</code></td>
+<td><code>basic/ieee13_static/IEEE13Nodeckt.dss</code></td>
+</tr>
+<tr>
+<td><code>ieee34_power_flow.rss</code></td>
+<td><code>basic/ieee34_static/ieee34Mod1.dss</code></td>
+</tr>
+<tr>
+<td><code>ieee123_power_flow.rss</code></td>
+<td><code>basic/ieee123_static/IEEE123Master.dss</code></td>
+</tr>
+<tr>
+<td><code>bmopf_4bus_power_flow.rss</code></td>
+<td><code>sparrowzz/dss/bmopf/4bus_dy.json</code></td>
+</tr>
+<tr>
+<td><code>bmopf_ieee13_power_flow.rss</code></td>
+<td><code>sparrowzz/dss/bmopf/ieee13.json</code></td>
+</tr>
+<tr>
+<td><code>bmopf_ieee34_power_flow.rss</code></td>
+<td><code>sparrowzz/dss/bmopf/ieee34.json</code></td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
+</code></pre>
+<p>脚本统一设置 <code>line_model=exact</code>，结果请求 <code>bus_phase</code>；无需 MUMPS/MKL 后端。</p>
+<p><strong>预期结果</strong>：<code>bus_phase</code> 为按母线×相展开的复电压，可与 OpenDSS 复电压逐点对照；
+<code>voltage</code> 是可直接交给后续 RSDss 处理的 DataFrame。</p>
+<h3 id="谐波">谐波</h3>
+<p><strong>目的</strong>：在电源频谱和负荷基波频谱上计算 1/3/5/7 次谐波母线电压。</p>
+<p><strong>如何使用</strong>：</p>
+<ul>
+<li><code>ieee13_harmonic.rss</code> / <code>ieee34_harmonic.rss</code>：显式构造 <code>source_shape</code>
+（3/5/7 次幅值 5%/3%/2%，相角 30°/-20°/15°）和 <code>load_flat</code>（100% 基波），绑定到电源
+和负荷，设置 <code>h_max=7</code>，调用 <code>ds_harmonic_study</code>；</li>
+<li><code>IEEE13Nodeckt_harmonic_run.rss</code> / <code>ieee34Mod1_harmonic_run.rss</code>：由 <code>dss2rss</code> 生成，
+调用 <code>ds_dss_harmonic_plan</code>，返回 <code>bus_voltage</code>、<code>branch_flow</code>、<code>conductor_flow</code>、
+<code>bus_sequence</code>、<code>branch_sequence</code>、<code>monitor</code> 六张表。</li>
+</ul>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss
+</code></pre>
+<p>谐波计算应使用发布版 <code>tensoreval</code>。</p>
+<p><strong>预期结果</strong>：<code>harmonic_voltage</code> / <code>bus_voltage</code> 覆盖母线、相和谐波次数；与 OpenDSS
+谐波复电压逐点对照。</p>
+<h3 id="短路">短路</h3>
+<p><strong>目的</strong>：在 IEEE13 母线 652 / IEEE34 母线 810 施加单相接地故障（<code>zf=0.1</code>），验证短路
+电流和故障点电压。</p>
+<p><strong>如何使用</strong>：<code>ieee13_short_circuit.rss</code> / <code>ieee34_short_circuit.rss</code> 从线路表取故障
+母线的终端相映射，显式构造 <code>fault</code> 表，设置 <code>line_model=exact</code>，调用 <code>ds_fault_study</code>。</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_short_circuit.rss --output-format parquet --result-dir /tmp/ieee13-sc
+</code></pre>
+<p><code>fault_result</code> 包含 List 嵌套列，落盘须用 Parquet；CSV 导出会明确拒绝，不能将其误判为仿真失败。</p>
+<p><strong>预期结果</strong>：<code>fault_result</code> 包含故障电流、故障点电压及相关结果；与 OpenDSS 复相量
+逐点对照。</p>
+<h3 id="qsts">QSTS</h3>
+<p><strong>目的</strong>：在显式时间轴和负荷曲线上验证多时步潮流和结果投影。</p>
+<p><strong>如何使用</strong>：</p>
+<ul>
+<li><code>4bus_daily_qsts.rss</code>：Daily 3 时点，步长 3600 s，曲线倍率 0.5/1.0/1.5，<code>OFF</code> 控制；
+曲线在 0/3600/7200 s 采样，结果时间为 3600/7200/10800 s，请求 <code>bus_phase</code>。</li>
+<li><code>ieee13_daily_qsts.rss</code>：IEEE13 全部负荷共享 Daily 曲线，倍率 0.8/1.0/1.1，请求
+<code>bus_phase,load_state,summary</code>。</li>
+<li><code>4bus_dy_run.rss</code>：<code>dss2rss</code> 生成的执行计划脚本，调用 <code>ds_dss_execution_plan</code>，
+以 <code>basic/4bus_daily_qsts/4bus_dy_run.dss</code> 为权威输入。</li>
+</ul>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/4bus_daily_qsts.rss
+</code></pre>
+<p><strong>当前默认输出</strong>：<code>4bus_daily_qsts</code> 求解3个时点，<code>qsts_voltage</code> 仅导出末态12行；
+<code>ieee13_daily_qsts</code> 的电压、负荷与摘要分别为41、15、1行；链接执行计划 <code>4bus_dy_run</code> 也导出末态12行。
+结果带 <code>time</code>、<code>load_multiplier</code>、<code>generation_multiplier</code>，不应把求解过的时步数当作已导出的时步数。</p>
+<p>需要原生QSTS全部时步时，在已有参数表上显式加入 <code>alias(&quot;all&quot;, result_steps)</code>，例如
+<code>qsts_para = with_columns(alias(&quot;all&quot;, result_steps), qsts_para);</code> 后再传入求解函数。
+这不改变时间轴、控制条件或默认行为；DSS执行计划门面应按其输入/输出合同配置。</p>
+<h3 id="主从分裂">主从分裂</h3>
+<p><strong>目的</strong>：IEEE14 输电网与 4Bus-DY-Bal 配电网通过 PCC 交换功率和电压，验证三轮显式
+主从计算流程。</p>
+<p><strong>如何使用</strong>：<code>case14_4bus_master_slave_pf.rss</code> 显式展开三轮：配网潮流 → 将 PCC 等值
+功率叠加到母线 14 负荷后调用 <code>runpf_case</code> → 把 PCC 电压回写配网电源再求解。需要主网
+数值求解器和配网后端。</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss
+</code></pre>
+<p><strong>当前默认输出</strong>：脚本最深依赖层只导出 <code>td_iteration_report</code>（4行）；中间 <code>bus0..3</code>、
+<code>gen</code>、<code>branch</code> 等参与三轮计算，不会自动全部落盘。前三行是主网输入/求解，第四行仅为第三轮配网反馈；第三轮显式展开，不表示已经收敛。</p>
+<h3 id="暂态-bundle">暂态 bundle</h3>
+<p><strong>目的</strong>：验证 10 ms Distance Relay / 1 ms TD21 Relay 网络暂态 V12（RMS/phasor）。</p>
+<p><strong>如何使用</strong>：</p>
+<pre><code class="language-bash">tensoreval --result-dir /tmp/distance-dynamic \
+  sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
+</code></pre>
+<p>TD21 案例把路径换成 <code>TD21RelayTest.rssbundle</code>。</p>
+<p><strong>预期结果</strong>：输出目录包含 <code>bus_voltage.csv</code>、<code>branch_current.csv</code>、<code>event.csv</code>、
+<code>protection_state.csv</code>、<code>device_protection_connection.csv</code> 等 15 张 V12 结果表；数值与
+OpenDSS 对照，Distance 案例含 29 个事件、9 组 Relay 终态。</p>
+<p>通用 <code>ds_pf</code> / <code>ds_qsts</code> 缺省 Normal，通过 <code>para.algorithm</code> 选择 Normal、辐射状或 Newton；
+固定算法入口仍固定算法。机器目录已同步；直接引擎能力、execution/sequence 路由及受管 snapshot 加载边界见
+<a href="docs/dsa_function_reference.html#%E7%9B%B4%E6%8E%A5%E8%B0%83%E7%94%A8%E4%B8%8E%E5%8F%97%E7%AE%A1%E7%9B%AE%E5%BD%95%E8%BE%B9%E7%95%8C">DSA 函数参考</a>。</p>
+<h2 id="aoe-自定义策略案例">AOE 自定义策略案例</h2>
+<p>策略由 AOE 模型描述事件、表达式、求解动作和局部状态；网络求解、量测与设备绑定由仿真环境提供。
+根据需要把策略嵌入时序仿真，或组织候选试算、反馈与接受提交，当前入口如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>策略与物理计算的配合</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ds_qsts</code> / <code>ds_radial_qsts</code> / <code>ds_newton_raphson_qsts</code> + 第 34 个 <code>strategy</code> 表</td>
+<td>按时钟和控制模式采样量测、扫描策略、应用设备命令并重求解</td>
+<td>电压控制、开关与储能时序控制、多来源策略对比</td>
+</tr>
+<tr>
+<td><code>ds_aoe_snapshot(inputs, spec)</code></td>
+<td>初始化、候选试算、物理反馈与接受提交；未接受的试算不推进已提交状态</td>
+<td>双 AOE 微网等需要多轮反馈的策略实验</td>
+</tr>
+<tr>
+<td><code>aoe_workflow(inputs, spec)</code> + <code>ds_pf_batch</code></td>
+<td>AOE 执行业务阶段图与求解，实际输出命令映射到批量物理快照</td>
+<td>故障恢复、分布式调度、随机协调与场景对比</td>
+</tr>
+</tbody>
+</table></div>
+<p>QSTS 的包格式、绑定和审计见<a href="docs/aoe_custom_strategy.html">AOE 自定义控制策略</a>；
+快照事务配置见<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/docs/aoe-snapshot.md">声明式 AOE 快照接口</a>；
+光伏电压控制、双 AOE 微网、恢复和调度的完整实验见<a href="strategies/README.html">策略案例目录</a>。
+以下两个入门案例演示只读咨询和开关写控制，均通过可选第 34 个 <code>strategy</code> DataFrame 加载策略包。
+所有命令从 eig-rs 工作区根目录执行。</p>
+<h3 id="只读咨询aoe_low_voltage_cap_qstsrss">只读咨询：<code>aoe_low_voltage_cap_qsts.rss</code></h3>
+<p><strong>目的</strong>：验证从策略包加载、<code>strategy</code> 表启用、AOE 模型解析、每步系统状态采样、
+表达式/事件求值到侧车输出的完整只读链路；动作类型为 <code>NONE</code>，不修改设备。</p>
+<p><strong>如何使用</strong>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../dss/basic/aoe_low_voltage_cap_qsts.rss"><code>aoe_low_voltage_cap_qsts.rss</code></a></td>
+<td>TIME QSTS + 第 34 个策略表</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/basic/aoe_low_voltage_cap/two_bus.dss"><code>basic/aoe_low_voltage_cap/two_bus.dss</code></a></td>
+<td>230 V 单相两母线模型</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/dss/strategies/low_voltage_cap"><code>strategies/low_voltage_cap/</code></a></td>
+<td>策略包</td>
+</tr>
+</tbody>
+</table></div>
+<p>需要带 <code>aoe-strategy</code> 的构建（<code>--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy</code>）：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
+</code></pre>
+<p><strong>预期结果</strong>：</p>
+<ul>
+<li><code>qsts_voltage</code> (2, 9)（末态）、<code>strategy_summary</code> (1, 2)、<code>strategy_step</code> (16, 16)；</li>
+<li><code>scan_count=4</code>、<code>skipped_count=0</code>；</li>
+<li>30/60/90/120 s 每步 model=sampled、事件 1（<code>load_v &lt; 228</code>）和事件 2（<code>done</code>）均
+happened=true、<code>NONE</code> 动作 action_status=success、command_count=0；</li>
+<li><code>loadbus</code> 在四个求解时步均为 226.209936 V（无设备变化），常规电压表默认仅导出120 s末态；策略审计累计保留全部扫描。</li>
+</ul>
+<h3 id="开关写控制aoe_switch_control_qstsrss">开关写控制：<code>aoe_switch_control_qsts.rss</code></h3>
+<p><strong>目的</strong>：验证 AOE 写设备链路：<code>line_state</code> 命令、30 s 延时挂起、到期执行、断开并联
+辅助支路后的重求解与电压变化。网络存在并联路径，必须使用 Newton 法。</p>
+<p><strong>如何使用</strong>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../dss/basic/aoe_switch_control_qsts.rss"><code>aoe_switch_control_qsts.rss</code></a></td>
+<td>TIME QSTS + 第 34 个策略表</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/basic/aoe_switch_control/two_bus.dss"><code>basic/aoe_switch_control/two_bus.dss</code></a></td>
+<td>含并联辅助支路和开关 <code>sw1</code> 的模型</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/dss/strategies/switch_control"><code>strategies/switch_control/</code></a></td>
+<td>策略包（写目标 <code>Line.sw1</code>）</td>
+</tr>
+</tbody>
+</table></div>
+<p>DSS 中的 <code>Line.sw1 switch=yes</code> 按有限阻抗和并联电容导入为可开断线路，因此点表使用
+<code>line_state,Line.sw1</code>。<code>switch_state,Switch.sw1</code> 仅匹配显式 PSA 开关表，不能绑定这里的线路。</p>
+<p>需要 MUMPS 后端（<code>--no-default-features --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy</code>）：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
+</code></pre>
+<p><strong>预期结果</strong>：</p>
+<ul>
+<li>30 s：<code>loadbus</code> 电压 228.941772 V &gt; 228.5，事件 1 触发，<code>sw_states:0</code> 延时 30 s
+挂起（command_count=1）；</li>
+<li>60 s：命令到期执行，开关 <code>sw1</code> 断开，电压降到 224.650188 V；事件 1 变为 false；</li>
+<li>90/120 s：电压保持 224.650188 V，不再动作；</li>
+<li><code>qsts_voltage</code> (3, 9)（末态）、<code>strategy_summary</code> 为 <code>scan_count=5, skipped_count=0</code>、
+<code>strategy_step</code> (10, 16)；30 s 的动作行 action_status=success，60 s 起无新 action 行。</li>
+</ul>
+<p>真实 CLI 集成回归同时检查原脚本的末态交付，以及显式请求全部时步和 <code>strategy_audit</code> 后的
+命令到期、支路电流、控制动作计数与重求解；从工作区根目录执行：</p>
+<pre><code class="language-bash">TENSOREVAL_BIN=&quot;$PWD/target/release/tensoreval&quot; \
+  python3 -B sparrowzz/dss/tests/test_switch_control_runtime.py
+</code></pre>
+<p>主从分裂案例的每轮主网计算都是独立 Prog，通过
+<a href="../../../dss/basic/runpf_bundle.txt"><code>runpf_bundle.txt</code></a> 递归装入相同的 RSPower 依赖，避免在案例中重复维护
+函数清单。共享清单仍需写在每个 <code>{ ... }</code> 内，使对应 VM 获得完整函数定义。</p>
+<p><code>basic/*_static</code>、<code>basic/*_harmonic</code> 和 <code>basic/4bus_daily_qsts</code> 保存测试所用的
+OpenDSS 模型。基础模型保留网络定义，<code>*_run.dss</code> 是可由 OpenDSS 直接执行的完整入口，
+包含计算模式、必要参数和 <code>Solve</code>。模型同时补齐 PSA 严格导入所需的线路额定值。</p>
+<h2 id="opendss-算例与转换结果">OpenDSS 算例与转换结果</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>OpenDSS 执行入口</th>
+<th>RSS 结果</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>basic/ieee13_static/IEEE13Nodeckt_run.dss</code></td>
+<td><code>ieee13_power_flow.rss</code></td>
+<td>IEEE13 Snapshot 潮流；已有脚本与生成结果等价，不重复保存 <code>_run.rss</code></td>
+</tr>
+<tr>
+<td><code>basic/ieee34_static/ieee34Mod1_run.dss</code></td>
+<td><code>ieee34_power_flow.rss</code></td>
+<td>IEEE34 Snapshot 潮流；已有脚本与生成结果等价，不重复保存 <code>_run.rss</code></td>
+</tr>
+<tr>
+<td><code>basic/ieee123_static/IEEE123Master_run.dss</code></td>
+<td><code>ieee123_power_flow.rss</code></td>
+<td>IEEE123 Snapshot 潮流；已有脚本与生成结果等价，不重复保存 <code>_run.rss</code></td>
+</tr>
+<tr>
+<td><code>basic/4bus_daily_qsts/4bus_dy_run.dss</code></td>
+<td><code>4bus_dy_run.rss</code></td>
+<td>三个一小时时步的 Daily 执行计划；RSS 调用 DSS 执行计划门面</td>
+</tr>
+<tr>
+<td><code>basic/ieee13_harmonic/IEEE13Nodeckt_harmonic_run.dss</code></td>
+<td><code>IEEE13Nodeckt_harmonic_run.rss</code></td>
+<td>完整内联 IEEE13 模型，先求解基频，再计算 1/3/5/7 次谐波</td>
+</tr>
+<tr>
+<td><code>basic/ieee34_harmonic/ieee34Mod1_harmonic_run.dss</code></td>
+<td><code>ieee34Mod1_harmonic_run.rss</code></td>
+<td>完整内联 IEEE34 模型，先求解基频，再计算 1/3/5/7 次谐波</td>
+</tr>
+</tbody>
+</table></div>
+<p>三个生成的链接 RSS 保留 DSS 入口路径和源树摘要，运行时以表中 <code>.dss</code> 文件为权威输入。
+<code>4bus_daily_qsts.rss</code>、<code>ieee13_harmonic.rss</code> 和 <code>ieee34_harmonic.rss</code> 则显式组装
+DataFrame，便于查看和修改每张输入表。</p>
+<p>回归测试会重新转换静态入口，并将静态潮流、Daily QSTS 和谐波结果逐节点、逐相、
+逐时点或逐谐波与 OpenDSS 复电压基准比较，最大允许相对误差为 <code>1e-3</code>。</p>
+<p>官方 OpenDSS 发行文件的便携转换结果集中在 <a href="rssbundle/docs/README.html"><code>rssbundle</code></a>，
+其中列出 261 个已发布入口、尚未支持文件的原因和各自的独立数值验收范围。官方
+<code>Examples/FreqScan/Run_Scan.dss</code> 已转换为可搬移 bundle，完整重放 188 个非整数频点并以
+564 行 Monitor 数据与 OpenDSS 逐点比较。
+WindGen模型及两个完整研究入口当前暂不支持：独立原生参考尚未建立，原因、版本核验现状及恢复条件
+见<a href="rssbundle/docs/README.html#windgen-deferred">WindGen暂缓说明</a>。该决定不影响既有发布包，运行仍只需 <code>tensoreval</code>。
+此前一批候选的定向分析见
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/capability-coverage-audit.md">历史能力覆盖审计</a>：IEEE34 的两个入口、
+三个 IEEE123 入口和 IEEE37 已补齐 <code>LoadShape.default</code>、RegControl <code>Like</code> 有序回放、<code>Mode=F</code>
+规范化、Mode 时钟/控制队列和 DSS 母线名大小写语义，完成 OpenDSS 数值门禁并发布 bundle。
+YYD 已按有序多研究合同发布；InductionMachine 的 <code>Run.dss</code> 也已按有界 Dynamic 合同发布，
+初始化、保护动作和数值验证范围见发布记录。
+<code>Examples/DistanceRelays</code> 的 4 个固定步长 Distance/TD21 入口已经完成上述门禁并发布 bundle。</p>
+<p>2026-12-21 另将 InductionMachine 的完整 <code>Master.DSS</code> 以显式调用方 Snapshot 发布，
+复用既有电机模型，包含普通稳态 22 状态监测；保留全部控制保护与定时 Fault 原文，
+并对 36 节点完整电气快照和补充监测值按固定 <code>1e-3</code> 验收，不扩大动态模型合同。</p>
+<p>同日新增 Kundur 的原样稳态入口，通用校验并保留未执行的 DynamicExp 元数据，复用 Model=1；
+9 节点完整电气量通过固定 <code>1e-3</code>，40 表离线及搬移一致，不扩大自定义动态方程执行能力。</p>
+<p>原样 DG_Prot_Fdr 的完整9600步、12个Monitor及整端Voltage Relay动作已通过高精度原生验收：
+7,307,391项零失败，最大归一化误差 <code>4.219980826e-6</code>；30输入/16结果的四种运行方式逐字节一致。
+用户仅授权两侧幅值均≤<code>1e-3 A</code>的I0/I2按复数实虚部及幅值验收，原始相角5750项失败与默认原生975项失败保留；
+其他角度、功率和近零Q不放宽，详见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication">本次发布记录</a>。</p>
+<p>原样 HWDyn 的 Snapshot→125 步波形动态已发布，保留 2ms 外部步长、10kHz 内部采样、临时 Fault 和全部 4 个 Monitor。
+18,974 项逐分量检查按固定 <code>1e-3</code> 全部通过，最大归一化误差 <code>7.0263270667e-8</code>；原生默认参考也通过。
+30 输入与 16 结果的四种运行方式逐字节一致，业务运行仅需 tensoreval；详见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication">波形发布记录</a>。</p>
+<p>原样 Kundur 的 Generator DynamicExp 已发布：完整5000步与7个Monitor，通用表达式绑定和两阶段积分，
+1720242项授权口径检查零失败。仅按用户授权处理近零V0/V2及I0/I2/中性I4相角，
+保留24996项原始角度失败和默认原生精度偏差审计；其他角度及P/Q不放宽。
+运行只需tensoreval，详见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#generator-dynamic-expression-publication">表达式发布记录</a>。
+原样 IEEE123 GFL Daily DynExp 现已独立验收并发布：完整470步、6个Monitor，PVSystem/Storage
+逐相电流、PI调制器及单DynOut表达式，含Daily与Snapshot运行点交接。2,155,220项检查按原<code>1e-3</code>门槛
+零失败，无近零量豁免；原始API精度误差与独立70位无源参考分别保留，运行仍只需tensoreval。
+详见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#inverter-dynamic-expression-publication">逆变器表达式发布记录</a>。</p>
+<p>2026-12-21新增HWPLL、HWPLL3原样RMS动态入口；完整时间点、真实端口、六状态与监测通道均通过固定<code>1e-3</code>，30表/16结果的四种运行方式一致，仅需tensoreval。</p>
+<p>新增官方 <code>Test/PVSystemTest-Duty.dss</code>：原样两次 Snapshot 与 288 个 5 秒时步，复用既有模型。
+官方 EPRI C++ 10.1.0.1 严格参考下 18,238 项检查通过固定 <code>1e-3</code>，保留与 CAPI 的半间隔取样差异；
+40 表离线、搬移运行一致，仅需 tensoreval，详见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#pv-duty-publication">光伏 Duty 发布记录</a>。</p>
+<p>当前转换报告含 261 个已发布入口、46 个未支持入口和 545 个模型或片段，总记录 852。
+最新三个官方 Test 模型/调压入口已完成原生、完整端口及离线门禁；培训 PV 两候选继续未发布，
+详见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#official-four-candidates">本轮发布范围与通用性边界</a>。
+其中原发行树 848 条保持身份，另补充四个官方 Test 来源，不表示扩大范围后的全树扫描。
+三类为互斥来源分类，模型中仍可有适合显式研究请求的完整电路，未发布项也不都需要新设备模型。
+当前统计及每批分类迁移以<a href="rssbundle/docs/README.html#%E7%BB%93%E6%9E%9C">发布清单</a>为准。
+同日继续接入 PST 原样完整模型，由调用方显式请求单次 Snapshot；复用既有 Isource 和恒阻抗 Load，
+补齐通用电流驱动分量、电压基准和 Load 端口监测，90 项数值检查通过固定 <code>1e-3</code>。
+官方波形仅增加同字节大小写别名，40 表受管、搬移和隐藏 DSS 来源的离线运行一致，仅需 tensoreval；
+不声明 Matlab 编排、闪变时间序列、自动采样或原生时间戳等价。发布后同步整理通用实现及现有文档。
+PST 发布后的 54 条历史复扫保留；新增模型获授权后继续发布原样 HWtest 唯一 Snapshot，新增通用 VCCS 各相电压跟随恒幅值稳态本构。
+收紧精度原生、独立声明解析解及补充 VI/PQ 均通过固定 <code>1e-3</code>；原生默认精度约 <code>0.00922 VAR</code> 的近零 Q 残差失败单列保留。
+原位、搬移、40 表受管及隐藏 DSS 来源的离线结果一致，仅需 tensoreval；上述为稳态发布口径；本轮另按真实RMS动态模型接入HWPLL/HWPLL3，短路、谐波仍不套用稳态规律。
+当前默认候选 10 条，主要受并行编排和年度储能控制合同阻塞；NCIM、GIC、VSConverter、UPFC 及 WindGen 按范围决定跳过。
+另已逐项核实并排除 25 条非独立来源及 4 条缺必要曲线／波形输入的来源，连同后续范围决定合计排除 581 条；
+原分类、主案例依赖和历史证据保留，原生重试选项不会恢复这些片段或缺输入来源。
+CIM IEEE13 两阶段及北美低压网 Master／SecPar 均固定完整 Newton
+和精确线路模型，通过独立原生数值门禁及原位／改名搬移验证。CIM 各阶段覆盖57个原生节点；
+低压网每例覆盖1170个节点及420个变压器物理相端口。证据见
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/evidence/feeders.md#cim-ieee13">CIM 发布记录</a>和
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/evidence/feeders.md#lv-north-american">北美低压网发布记录</a>。
+当前 256 个发布入口均启用运行时投影；同一最终冻结 CLI 在 <code>PATH=/nonexistent</code> 下完成既有255包及新增Kundur发布目录实跑，合计256通过、0失败，16份语义审计通过；
+完整范围和冻结构建见<a href="rssbundle/docs/README.html">发布清单</a>。
+2026-12-20 的两项 Manual 历史发布包含原样 2400 步 Duty，以及全局导纳 Snapshot 的
+完整电气量和补充监测验收；这些记录保留各自范围，不改写为新增研究模式的支持声明。
+此前十五个 GFM 案例的独立历史证据继续见
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/evidence/gfm.md#gfm-fifteen-final-audit-completion">GFM 十五例最终统一审计</a>。</p>
+<h2 id="运行">运行</h2>
+<p>完整 OpenDSS 执行文件可先严格转换为 RSS；详细边界见
+<a href="docs/dss_to_rss.html">DSS 到 RSS 严格转换</a>：</p>
+<pre><code class="language-bash">tensoreval --dss-to-rss \
+  --output sparrowzz/dss/basic/4bus_dy_run.rss \
+  sparrowzz/dss/basic/4bus_daily_qsts/4bus_dy_run.dss
+</code></pre>
+<p>潮流或短路脚本可直接运行：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
+</code></pre>
+<p>BMOPF JSON 潮流脚本同样从工作区根目录运行：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss
+</code></pre>
+<p>QSTS 脚本也可直接运行：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/4bus_daily_qsts.rss
+</code></pre>
+<p>该脚本用0、3600和7200秒负荷曲线样本求解三个一小时时步；对应结束时刻为3600、7200和10800秒。
+当前默认只导出10800秒末态；全部时点输出须显式请求 <code>result_steps=&quot;all&quot;</code>。</p>
+<p>已发布的 Distance 暂态保护 bundle 可直接运行并完整落盘：</p>
+<pre><code class="language-bash">tensoreval --result-dir /tmp/distance-dynamic \
+  sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
+</code></pre>
+<p>输出目录包含 <code>bus_voltage.csv</code>、<code>branch_current.csv</code>、<code>event.csv</code>、<code>protection_state.csv</code>、
+<code>device_protection_connection.csv</code> 等 15 张 V12 结果表。直接运行受支持的 Dynamic <code>.dss</code> 使用相同
+结果合同。</p>
+<p>联合潮流案例需要主网数值求解器和配网后端：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss
+</code></pre>
+<p>谐波计算应使用 release 构建：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss
+</code></pre>
+<p>普通工具的功能和数值后端按<a href="docs/tensoreval_cli_reference.html#1-%E6%9E%84%E5%BB%BA%E8%83%BD%E5%8A%9B">构建参考</a>选择，
+HIL 与 HELICS 的要求分别见<a href="docs/tensoreval-hil.html#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%83%BD%E5%8A%9B%E4%B8%8E%E5%BC%80%E5%8F%91%E6%9E%84%E5%BB%BA">HIL 构建</a>和<a href="docs/tensoreval-helics.html#%E7%89%88%E6%9C%AC%E4%B8%8E%E8%BF%90%E8%A1%8C%E8%BE%B9%E7%95%8C">HELICS 兼容合同</a>。
+准备好相应二进制后，按各案例命令运行。</p>
+<p>HIL 运行案例统一位于 <a href="hil/README.html"><code>hil/</code></a>，包含全部运行文件，使用 <code>tensoreval-hil</code> 与必要的 <code>plcc</code> 即可运行，无需 Rust example 或 Python 生成步骤。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

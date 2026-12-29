@@ -1,0 +1,198 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>微电网控制器软件产品体系 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E4%BA%A7%E5%93%81%E7%BB%84%E5%90%88">产品组合</a></li><li class="level-2"><a href="#%E4%BA%A7%E5%93%81%E4%BD%93%E7%B3%BB%E4%BC%98%E5%8A%BF">产品体系优势</a></li><li class="level-2"><a href="#%E8%BD%AF%E4%BB%B6%E6%9E%B6%E6%9E%84">软件架构</a></li><li class="level-2"><a href="#%E5%85%B8%E5%9E%8B%E5%BA%94%E7%94%A8">典型应用</a></li><li class="level-2"><a href="#%E5%8F%82%E8%80%83%E9%AA%8C%E8%AF%81%E5%B9%B3%E5%8F%B0">参考验证平台</a></li><li class="level-2"><a href="#%E8%BD%AF%E4%BB%B6%E4%BA%A4%E4%BB%98%E4%B8%8E%E5%90%88%E4%BD%9C%E6%96%B9%E5%BC%8F">软件交付与合作方式</a></li><li class="level-2"><a href="#%E4%BA%A7%E5%93%81%E4%BA%A4%E4%BB%98%E4%BD%93%E7%B3%BB">产品交付体系</a></li><li class="level-2"><a href="#%E6%8A%80%E6%9C%AF%E6%96%87%E6%A1%A3%E4%B8%8E%E6%A1%88%E4%BE%8B">技术文档与案例</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/products/README.md">GitHub 原文 ↗</a><span>products/README.md</span></div><h1 id="微电网控制器软件产品体系">微电网控制器软件产品体系</h1>
+<blockquote>
+<p>本目录描述软件产品体系的最终愿景及目标形态，供产品规划、客户技术交流和合作方案设计使用。</p>
+</blockquote>
+<p><a href="https://github.com/shufengdong/sparrowzz/blob/master/README.md">资源首页</a> · <a href="../docs/README.html">技术文档与案例导航</a></p>
+<p>面向微电网协调控制器、园区能源管理控制器、光储充控制器、配电自动化终端及电力设备厂商，提供可嵌入、可配置、可移植的控制运行时、电力系统计算引擎、工业通信组件和仿真验证工具。</p>
+<p>厂商可基于自己的核心板、整机硬件、品牌和业务应用，集成所需软件产品，缩短控制器研发、算法验证和设备联调周期。我们提供软件授权、技术集成、算法开发、平台适配及验证服务，参考硬件承担软件演示、移植验证和客户联合调试的职责。</p>
+<h2 id="产品组合">产品组合</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>产品</th>
+<th>核心技术</th>
+<th>客户价值</th>
+<th>产品与技术入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>嵌入式控制运行时</td>
+<td>PLCC、DPU、AOE、MEMS</td>
+<td>快速构建可编程、多设备协调控制器</td>
+<td><a href="control-runtime.html">产品介绍</a> · <a href="../docs/controller-integration.html">集成技术</a></td>
+</tr>
+<tr>
+<td>电力系统计算引擎</td>
+<td>RSPower、PSA TSA/DSA、eig-expr、AOE 数值求解器</td>
+<td>将主网潮流与优化、三相配微网模型及物理约束引入控制与分析应用</td>
+<td><a href="power-system-engine.html">产品介绍</a> · <a href="../docs/grid-simulation.html">计算技术</a></td>
+</tr>
+<tr>
+<td>工业通信与数据接入组件</td>
+<td>NIO、DPU</td>
+<td>统一接入现场设备、测点和控制命令</td>
+<td><a href="industrial-communication.html">产品介绍</a> · <a href="../docs/controller-integration.html#%E5%B7%A5%E4%B8%9A%E9%80%9A%E4%BF%A1%E4%B8%8E%E8%AE%BE%E5%A4%87%E6%8E%A5%E5%85%A5">通信技术</a></td>
+</tr>
+<tr>
+<td>主配微一体化电网仿真与验证平台</td>
+<td>RSPower、PSA、TensorEval、TensorEval-HIL、TensorEval-HELICS</td>
+<td>覆盖输电主网、三相配电网、微电网的独立分析、联合仿真与半实物验证</td>
+<td><a href="simulation-validation.html">产品介绍</a> · <a href="../docs/grid-simulation.html">仿真技术与案例</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="产品体系优势">产品体系优势</h2>
+<ul>
+<li><strong>完整的模型计算能力</strong>：从数学求解、主网分析到三相配微网物理仿真，控制策略能够结合网络约束与实际量测。</li>
+<li><strong>软件可组合与硬件开放</strong>：厂商可以按自身产品定位选择运行时、算法、通信和验证能力，复用客户现有核心板及上层应用。</li>
+<li><strong>研发验证与实机部署贯通</strong>：控制模型和场景在软件仿真、协议闭环及半实物实验中持续复用。</li>
+<li><strong>主配微协同</strong>：在统一研究环境中评估主网优化、配网运行约束、多微网调节及多控制器协调。</li>
+</ul>
+<p>以上产品可以按模块独立集成，也可以组合形成完整控制器软件平台。控制器厂商能够在统一的技术体系内选择所需能力，并根据设备定位、业务规模和计算资源配置产品组合。</p>
+<h2 id="软件架构">软件架构</h2>
+<pre><code class="language-mermaid">flowchart TB
+    subgraph Customer[客户控制器产品]
+        UI[客户业务应用与界面]
+        Runtime[嵌入式控制运行时 PLCC / AOE / MEMS]
+        Solver[电力系统计算引擎 RSPower / PSA / 数值求解器]
+        IO[工业通信与数据接入 NIO / DPU]
+        HW[客户硬件与操作系统]
+        UI --&gt; Runtime
+        Runtime --&gt; Solver
+        Runtime --&gt; IO
+        IO --&gt; HW
+    end
+    IO &lt;--&gt;|量测与控制| Assets[光伏、储能、电表、负荷与开关]
+    Sim[主配微一体化仿真与验证平台] &lt;--&gt;|模型与实验结果| Runtime
+    Sim &lt;--&gt;|通信与物理 I/O 闭环| IO
+</code></pre>
+<p>控制器应用从现场量测获取设备状态，通过 AOE 运行控制策略；需要网络约束或优化时调用数值计算能力，由 DPU 和对应通信组件下发控制命令。仿真验证工具为策略开发、回归验证及客户控制器测试提供统一的网络模型与实验场景。</p>
+<p>电网仿真平台将 RSPower 主网潮流与优化能力、PSA 三相配电网和微电网计算能力、主配微协同及 HELICS 联合仿真融为统一的研究体系。客户可以从全网运行条件出发评估微网控制策略对各级网络的影响，将局部设备控制、分布式能源协调与系统级优化联系起来，并通过半实物实验检验真实控制器的执行效果。</p>
+<h2 id="典型应用">典型应用</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>应用</th>
+<th>可展示的技术能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>光储充协调控制</td>
+<td>光伏预测输入、储能 SOC 约束、充电负荷及 PCC 功率协调</td>
+</tr>
+<tr>
+<td>微网经济运行</td>
+<td>计划制定、约束优化、实际量测反馈与策略滚动执行</td>
+</tr>
+<tr>
+<td>防逆流与电压无功控制</td>
+<td>PCC 功率约束、设备功率分配及配电网物理模型计算</td>
+</tr>
+<tr>
+<td>多微网协调</td>
+<td>多角色通信、边界交换、时序耦合及协调策略验证</td>
+</tr>
+<tr>
+<td>主配微协同运行</td>
+<td>RSPower 主网潮流与 OPF、配网三相潮流、微网运行优化及 PCC 多层级反馈</td>
+</tr>
+<tr>
+<td>配电自动化</td>
+<td>开关控制、故障隔离、负荷转供、保护策略和虚实终端配合</td>
+</tr>
+<tr>
+<td>控制器异常处理</td>
+<td>通信中断、量测异常、设备限幅、命令反馈及恢复过程测试</td>
+</tr>
+</tbody>
+</table></div>
+<p>应用采用组合式架构。简单规则控制使用控制运行时与通信组件，需要网络模型的应用增加计算引擎，多控制器和真实装置联调使用仿真验证工具。厂商可以持续扩展策略模型、设备类型与应用功能，形成适合自身市场的控制器产品系列。</p>
+<h2 id="参考验证平台">参考验证平台</h2>
+<p>平台采用 ARM64 核心板、Linux 仿真服务器、工业网络与可扩展 I/O 台架。通过真实核心板运行控制软件，再将软件仿真设备逐步替换为真实设备或客户控制器，形成统一的实验环境。</p>
+<p>参考平台覆盖经济型、中档和高性能 ARM64 控制器，以及高性能 x86_64 仿真计算环境。客户可通过标准实验对比不同处理器的计算能力、运行资源、算法性能、设备兼容性及控制效果，并将客户自有核心板纳入同一套验证体系。</p>
+<p>详细客户价值见<a href="reference-platform.html">核心板参考与半实物验证平台</a>，硬件选型、实验方式与验证证据见<a href="../docs/reference-platform.html">参考平台技术说明</a>。</p>
+<h2 id="软件交付与合作方式">软件交付与合作方式</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>合作方式</th>
+<th>交付内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件产品授权</td>
+<td>按目标平台构建的运行时、求解器、通信组件或仿真工具及对应使用许可</td>
+</tr>
+<tr>
+<td>SDK 集成</td>
+<td>稳定的 Rust、C/C++ 及服务调用接口、数据模型、配置说明、调用示例和集成验证用例</td>
+</tr>
+<tr>
+<td>硬件平台适配</td>
+<td>客户 Linux 环境、CPU 架构、数值后端及通信接口适配</td>
+</tr>
+<tr>
+<td>应用算法开发</td>
+<td>客户业务约束、策略模型、控制流程及仿真验证</td>
+</tr>
+<tr>
+<td>联合验证服务</td>
+<td>标准与项目案例、运行记录、数值对比、故障试验及验证报告</td>
+</tr>
+</tbody>
+</table></div>
+<p>软件产品支持独立进程、动态库、静态库及服务化集成方式，按照不同目标平台提供标准发行包、版本兼容规范、授权管理、技术支持与升级服务。厂商可自主开发业务应用和品牌界面，将所需底层技术集成至自己的产品中。</p>
+<h2 id="产品交付体系">产品交付体系</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>交付体系</th>
+<th>产品目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准软件发行</td>
+<td>面向 ARM64、x86_64 等目标平台提供一致的软件接口、配置合同、发行包和依赖清单</td>
+</tr>
+<tr>
+<td>开发与集成</td>
+<td>提供 SDK、头文件或绑定、调用示例、设备接入指南、错误诊断及版本迁移说明</td>
+</tr>
+<tr>
+<td>硬件适配</td>
+<td>提供参考核心板的软件部署方案、算力档次报告及客户硬件适配服务</td>
+</tr>
+<tr>
+<td>算法与场景资产</td>
+<td>提供可组合的控制模型、标准电网、虚拟设备、实验场景和验证用例</td>
+</tr>
+<tr>
+<td>质量验证</td>
+<td>建立接口兼容、数值精度、目标机资源、通信可靠性和实物闭环的交付验证体系</td>
+</tr>
+<tr>
+<td>授权与支持</td>
+<td>提供模块化软件授权、版本升级、长期维护、技术咨询和客户联合开发</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="技术文档与案例">技术文档与案例</h2>
+<ul>
+<li><a href="../docs/README.html">按产品、技术和案例探索完整导航</a></li>
+<li><a href="../dss/docs/README.html">TensorEval 仿真工具文档总览</a></li>
+<li><a href="../rspower/docs/OPF.html">RSPower 最优潮流算法说明</a></li>
+<li><a href="../dss/helics/transmission_distribution_microgrid/README.html">主配微一体化仿真参考案例</a></li>
+<li><a href="../dss/docs/aoe_custom_strategy.html">AOE 自定义策略与工作流</a></li>
+<li><a href="../dss/hil/README.html">HIL 控制器与保护案例</a></li>
+<li><a href="../dss/helics/README.html">HELICS 联合仿真案例</a></li>
+</ul>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

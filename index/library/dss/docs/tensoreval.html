@@ -1,0 +1,99 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>tensoreval：单进程分析与策略仿真 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E9%80%82%E7%94%A8%E9%9C%80%E6%B1%82%E4%B8%8E%E5%85%A5%E5%8F%A3">适用需求与入口</a></li><li class="level-2"><a href="#%E6%9C%80%E5%B0%8F%E8%BF%90%E8%A1%8C%E6%B5%81%E7%A8%8B">最小运行流程</a></li><li class="level-2"><a href="#%E9%80%89%E6%8B%A9%E5%88%86%E6%9E%90%E4%B8%8E%E6%9C%AC%E5%9C%B0%E7%AD%96%E7%95%A5">选择分析与本地策略</a></li><li class="level-2"><a href="#%E7%BB%93%E6%9E%9C%E4%B8%8E%E9%AA%8C%E6%94%B6">结果与验收</a></li><li class="level-2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%83%BD%E5%8A%9B">二进制能力</a></li><li class="level-2"><a href="#%E4%B8%8B%E4%B8%80%E6%AD%A5">下一步</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/tensoreval.md">GitHub 原文 ↗</a><span>dss/docs/tensoreval.md</span></div><h1 id="tensoreval单进程分析与策略仿真">tensoreval：单进程分析与策略仿真</h1>
+<p><a href="README.html">三个工具总索引</a> · <a href="tensoreval-hil.html">HIL</a> · <a href="tensoreval-helics.html">HELICS 联合仿真</a></p>
+<p><a href="../../rspower/README.html">RSPower 主网算法与调用入口</a> · <a href="../../products/power-system-engine.html">电力系统计算引擎产品</a></p>
+<p><code>tensoreval</code> 在同一进程中执行网络分析、时序或事件推进、AOE 策略与结果后处理。
+需要独立运行潮流、QSTS、短路、谐波、RMS 暂态，或比较本地策略时，从本页开始。</p>
+<h2 id="适用需求与入口">适用需求与入口</h2>
+<p>主网潮流、最优潮流与时序研究使用 RSPower 数值脚本或 TSA DataFrame 入口，具体见<a href="../../rspower/README.html">RSPower 技术索引</a>。主配微联合研究见<a href="../../docs/grid-simulation.html">主配微技术导航</a>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>需求</th>
+<th>输入与入口</th>
+<th>继续阅读</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行仓库已有分析或编写自己的研究</td>
+<td><code>--df FILE.rss</code></td>
+<td><a href="rss_language_reference.html">RSS 语言</a>、<a href="simulation_recipes.html">仿真配方</a></td>
+</tr>
+<tr>
+<td>执行受支持的原始 OpenDSS 研究</td>
+<td><code>FILE.dss</code></td>
+<td><a href="opendss_compatibility_matrix.html">兼容矩阵</a>、<a href="tensoreval_cli_reference.html">CLI 参考</a></td>
+</tr>
+<tr>
+<td>搬移已冻结的完整研究与资源</td>
+<td><code>FILE.rssbundle</code></td>
+<td><a href="../rssbundle/docs/README.html">发布案例</a></td>
+</tr>
+<tr>
+<td>编写或替换 AOE 控制与优化策略</td>
+<td>完整 RSS，显式调用策略入口</td>
+<td><a href="aoe_custom_strategy.html">AOE 策略</a>、<a href="native_workflow_reference.html">工作流与物理快照</a></td>
+</tr>
+<tr>
+<td>将 DSS 转换为 RSS 或便携包</td>
+<td><code>--dss-to-rss</code></td>
+<td><a href="dss_to_rss.html">严格转换</a></td>
+</tr>
+<tr>
+<td>从 OpenDSS Python 业务循环迁移</td>
+<td>先整理研究与状态，再编写 RSS</td>
+<td><a href="opendss_to_rss.html">迁移指南</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>普通 Tensor/VM 脚本不加 <code>--df</code>，按相应语言路径执行；表格研究使用 DataFrame 模式。
+完整命令行、支持的参数组合与失败条件见<a href="tensoreval_cli_reference.html">CLI 参考</a>。</p>
+<h2 id="最小运行流程">最小运行流程</h2>
+<p>以下命令在 eig-rs 根目录执行，假定 <code>tensoreval</code> 已在 <code>PATH</code> 中。
+先运行 IEEE13 静态潮流并完整保存结果：</p>
+<pre><code class="language-bash">tensoreval --df --result-dir /tmp/ieee13-pf \
+  sparrowzz/dss/basic/ieee13_power_flow.rss
+</code></pre>
+<p>需要便携暂态研究时，可直接运行已发布的 Distance 保护包：</p>
+<pre><code class="language-bash">tensoreval --result-dir /tmp/distance-dynamic --output-format parquet \
+  sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
+</code></pre>
+<p>普通 RSS 内的相对资源及本地 <code>#include</code> 按启动工作目录解析；只复制脚本不保证资源完整。
+便携包需复制整个 <code>.rssbundle</code> 目录，执行器按包合同校验、重定位并装载资源。
+不要只取出 <code>main.rss</code> 后把它当成可独立搬移的全部输入。</p>
+<p>需要绑定外部表时，使用 <code>--input NAME=FILE</code>；多个不同名称可重复指定。
+绑定名称与脚本变量一致，CSV、Parquet、Excel 的装载与类型规则见
+<a href="tensoreval_cli_reference.html#21-%E5%91%BD%E4%BB%A4%E8%A1%8C-dataframe-%E8%BE%93%E5%85%A5">命令行 DataFrame 输入</a>。</p>
+<h2 id="选择分析与本地策略">选择分析与本地策略</h2>
+<p>同一份电气模型可以用于不同分析，具体研究由 RSS 函数、参数表或受支持的 DSS 命令流声明。
+Normal/电流注入法、辐射状和 Newton 是算法选择；策略、短路与暂态是研究内容，不能相互替代。
+独立 RMS 暂态可由本工具执行，不要求先进入 HIL 或 HELICS。</p>
+<ul>
+<li>静态、QSTS、短路、谐波等按<a href="simulation_recipes.html">仿真配方</a>与<a href="dsa_function_reference.html">DSA 函数</a>组织。</li>
+<li>直接保留 DSS 研究命令时，先核对<a href="dss_to_rss.html">转换与执行合同</a>，不要给模型片段随意补造研究。</li>
+<li>同进程 AOE 使用模型、点绑定和显式策略表；优化动作还需相应后端。</li>
+<li>需要外部 PLCC 真正执行策略时，转到 <a href="tensoreval-hil.html#%E5%AE%8C%E6%95%B4-rss-%E4%B8%8E%E5%A4%96%E9%83%A8%E5%90%8C%E6%AD%A5-plcc">HIL 完整脚本</a>，物理研究仍可沿用同一份 RSS。</li>
+<li>需要拆为 federate 交换数据并协调时间时，使用 <a href="tensoreval-helics.html">HELICS 案例</a>，按角色配置准备研究。</li>
+</ul>
+<h2 id="结果与验收">结果与验收</h2>
+<p>通过 <code>--result-dir</code> 保存脚本实际请求的具名结果，按表名、稳定键、时间轴和行覆盖检查输出。
+文件格式、嵌套列、覆盖与失败规则统一见<a href="tensoreval_cli_reference.html#3-%E8%BE%93%E5%87%BA%E5%8D%8F%E8%AE%AE">输出协议</a>。
+普通运行、有效物理输出与固定 OpenDSS 对标按<a href="example_acceptance.html">案例验收规则</a>分别判断；
+具体数值范围以案例证据为准。</p>
+<h2 id="二进制能力">二进制能力</h2>
+<p>按案例选择分析功能、物理稀疏与优化后端，再准备相应程序。
+常规、辐射状及优化后端的完整构建命令统一见<a href="tensoreval_cli_reference.html#1-%E6%9E%84%E5%BB%BA%E8%83%BD%E5%8A%9B">构建参考</a>；
+策略工作流的后端需求见<a href="native_workflow_reference.html">原生工作流</a>。</p>
+<h2 id="下一步">下一步</h2>
+<ul>
+<li>按需求生成脚本：<a href="agent_quickstart.html">智能体指南</a>。</li>
+<li>核对表、单位与结果：<a href="dataframe_schema_reference.html">DataFrame schema</a>和<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/catalog/README.md">机器目录</a>。</li>
+<li>排查解析、求解与输出：<a href="validation_and_troubleshooting.html">验证与故障排查</a>。</li>
+<li>查看已维护资源：<a href="../README.html#%E6%A1%88%E4%BE%8B%E8%AF%B4%E6%98%8E">根案例</a>、<a href="../strategies/README.html">策略案例</a>、<a href="../rssbundle/docs/README.html">便携包</a>。</li>
+</ul>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>IEEE123 双 AOE 的 IEC104 微网闭环 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C">运行</a></li><li class="level-2"><a href="#%E8%BE%93%E5%85%A5%E4%B8%8E%E5%9C%BA%E6%99%AF">输入与场景</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/plcc_ieee123/README.md">GitHub 原文 ↗</a><span>dss/hil/plcc_ieee123/README.md</span></div><h1 id="ieee123-双-aoe-的-iec104-微网闭环">IEEE123 双 AOE 的 IEC104 微网闭环</h1>
+<p>本目录已包含网络、模板、物理声明、12 场景分钟输入、AOE、测点及通道，可以整体复制运行。
+只需要含 <code>plcc-iec104</code> 和原生稀疏后端（KLU 或 MUMPS）的 <code>tensoreval-hil</code>，以及含内置 MQTT
+和 HiGHS 的 <code>plcc</code>；不需要 Rust example、Python 生成器或原策略目录。</p>
+<h2 id="运行">运行</h2>
+<p>终端一进入本目录执行：</p>
+<pre><code class="language-bash">tensoreval-hil controller --config hil.toml --out /tmp/hil-ieee123-run
+</code></pre>
+<p>终端二进入同一目录执行：</p>
+<pre><code class="language-bash">EIG_CONFIG_PATH=&quot;$PWD/plcc.conf&quot; plcc
+</code></pre>
+<p>HIL 等待身份 <code>plcc-ieee123</code>，部署两个 AOE 70001/70002、原生测点和 IEC104 通道，reset 后推进
+初始化、提案、反馈和提交。PLCC 在 <code>plcc-ieee123-runtime/</code> 保存自身运行数据，MQTT 由其内置提供。
+HIL 结束后由运行者停止 PLCC；输出目录须不存在或为空。</p>
+<p>默认使用 <code>tou__normal/optimized.json</code> 的 1440 个一分钟步，完整日结束时刻为 86400000 毫秒。
+<code>--max-steps N</code> 可进行显式短程试运行，不改变完整物理模型或终点，结果记录为 <code>partial</code>。
+初始化含日前优化，使用配置中的 150000 毫秒等待上限；控制器必须具备 HiGHS。</p>
+<h2 id="输入与场景">输入与场景</h2>
+<p><code>hil.toml</code> 绑定 AOE、<code>wire.json</code>、场景配置和输入 CSV。
+<code>plant/study.json</code> 是共享物理规范，场景 JSON 引用各自常量及初始化守卫；模板、DSS 源文件和逻辑
+测点相对物理规范目录解析。<code>models/</code> 保留 IEC104 三段 float32 精度适配和每模型阶段回执。
+这些运行资产保持迁移前的原始字节和业务语义。</p>
+<p>切换规则策略时，将 <code>snapshot.config_file</code> 改为同场景的 <code>rule.json</code>，并把
+<code>snapshot.constants.policy_optimized</code> 改为 0；切换场景时同时调整配置和输入 CSV。
+所有 12 场景均已在 <code>scenarios/</code>，运行不调用生成器。</p>
+<p><code>steps.csv</code> 保存物理步、命令和已提交状态，其他 CSV 保存原生物理表，<code>ports.ndjson</code> 保存实际绑定，
+<code>run.log</code> 和 <code>run.json</code> 记录过程与终态。历史 <code>source.json</code>、<code>derivation.json</code> 和 <code>reference/</code> 保留原记录，
+不作为运行条件，不把旧来源路径改成新的数值证据。</p>
+<p>目录索引及二进制能力见 <a href="../README.html">HIL 案例总览</a>。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

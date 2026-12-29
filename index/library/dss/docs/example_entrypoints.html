@@ -1,0 +1,297 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>示例入口与证据目录 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%BD%93%E5%89%8D%E9%AA%8C%E6%94%B6%E8%A7%84%E5%88%99">当前验收规则</a></li><li class="level-2"><a href="#%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%AD%E7%8B%AC%E7%AB%8B%E8%BF%90%E8%A1%8C">如何判断“独立运行”</a></li><li class="level-2"><a href="#%E5%AE%98%E6%96%B9%E5%8F%91%E8%A1%8C%E6%B8%85%E5%8D%95%E6%AD%A4%E5%89%8D%E5%B7%B2%E6%A3%80%E6%9F%A5">官方发行清单（此前已检查）</a></li><li class="level-2"><a href="#basic-%E5%9F%BA%E7%A1%80%E6%A1%88%E4%BE%8B">basic 基础案例</a></li><li class="level-2"><a href="#%E4%B8%83%E4%B8%AA%E5%BD%93%E5%89%8D%E7%AD%96%E7%95%A5%E6%A1%88%E4%BE%8B">七个当前策略案例</a></li><li class="level-2"><a href="#helics-%E5%8D%8F%E5%90%8C%E9%9B%86%E6%88%90">HELICS 协同集成</a></li><li class="level-2"><a href="#psa-rust-cargo-%E7%A4%BA%E4%BE%8B%E4%B8%8E%E8%BE%93%E5%85%A5">PSA Rust Cargo 示例与输入</a></li><li class="level-2"><a href="#%E5%8E%86%E5%8F%B2%E8%AF%BE%E4%BB%B6%E4%B8%8E%E5%B7%B2%E7%A7%BB%E9%99%A4%E6%95%99%E5%AD%A6%E5%BF%AB%E7%85%A7">历史课件与已移除教学快照</a></li><li class="level-2"><a href="#%E5%B7%B2%E7%99%BB%E8%AE%B0%E7%9A%84%E5%AE%9E%E9%99%85%E9%AA%8C%E8%AF%81%E8%AE%B0%E5%BD%95">已登记的实际验证记录</a></li><li class="level-2"><a href="#%E6%9B%B4%E6%96%B0%E7%9B%AE%E5%BD%95">更新目录</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/example_entrypoints.md">GitHub 原文 ↗</a><span>dss/docs/example_entrypoints.md</span></div><h1 id="示例入口与证据目录">示例入口与证据目录</h1>
+<p>本文件由 <code>dss/tools/audit_example_entrypoints.py --write</code> 生成，机器清单见 <a href="../../../../dss/docs/example_entrypoints.json">example_entrypoints.json</a>。从 eig-rs 根目录执行：</p>
+<pre><code class="language-bash">python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
+</code></pre>
+<p>工具不构建、不执行仿真。261 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。46 个未支持入口和 545 个模型或片段仅分类，不自动运行或修复。</p>
+<h2 id="当前验收规则">当前验收规则</h2>
+<p>只有 <code>rssbundle/</code> 要求固定 OpenDSS 参考数值对标；基础 RSS、策略等现有案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见<a href="example_acceptance.html">案例验收规则</a>。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。</p>
+<p><a href="../hil/README.html">HIL 案例</a>由独立索引维护，按声明检查退出码、动作与通信证据，不计入本 JSON 的基础 RSS 数量。预期保护失败与实际保护通过分别记录；重新生成本目录不会运行 HIL 案例。</p>
+<h2 id="如何判断独立运行">如何判断“独立运行”</h2>
+<p>一个 tensoreval 进程须完成该案例的业务判断、求解、物理反馈和状态推进。Python 离线生成、身份冻结与独立验收分别登记；零 <code>dssprocess</code> 不能推导零 Python 业务宿主。真实 HELICS 实验单列协同集成，不能以单体潮流替代。</p>
+<p>静态依赖检查、历史完整数值验收、已登记 CLI 运行及真实协同协议验收是不同证据。JSON 的 <code>execution_evidence</code> 保留原运行身份；重新生成目录不执行这些研究，不据 <code>/tmp</code> 是否仍在而伪造新验收。下文“已登记”均不表示本次按最新源码重新运行。</p>
+<h2 id="官方发行清单此前已检查">官方发行清单（此前已检查）</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>分类</th>
+<th style="text-align:right">数量</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已发布 bundle</td>
+<td style="text-align:right">261</td>
+<td><a href="../../../../dss/rssbundle/conversion_report.csv">既有转换报告</a></td>
+</tr>
+<tr>
+<td>未支持入口</td>
+<td style="text-align:right">46</td>
+<td><a href="../../../../dss/rssbundle/conversion_report.csv">既有转换报告</a></td>
+</tr>
+<tr>
+<td>模型或片段</td>
+<td style="text-align:right">545</td>
+<td><a href="../../../../dss/rssbundle/conversion_report.csv">既有转换报告</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>JSON 的兼容字段 <code>standalone_count</code> 为 converted 与 unsupported 桶之和（307），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 <a href="dss_to_rss.html#study-selection">研究类型选择</a>。最新发布依据见 <a href="../rssbundle/docs/README.html">rssbundle 发布清单</a>。</p>
+<p>既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。</p>
+<h2 id="basic-基础案例">basic 基础案例</h2>
+<p>命令均从 eig-rs 根目录运行；运行前准备显式列出的资产和所需数值后端。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>类型</th>
+<th>CLI</th>
+<th>证据/边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../../dss/basic/4bus_daily_qsts.rss">4bus_daily_qsts.rss</a></td>
+<td>QSTS</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/4bus_daily_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps=&quot;all&quot;，策略累计审计按各表合同</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/4bus_dy_run.rss">4bus_dy_run.rss</a></td>
+<td>QSTS</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/4bus_dy_run.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps=&quot;all&quot;，策略累计审计按各表合同</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/IEEE13Nodeckt_harmonic_run.rss">IEEE13Nodeckt_harmonic_run.rss</a></td>
+<td>谐波</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/IEEE13Nodeckt_harmonic_run.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/aoe_low_voltage_cap_qsts.rss">aoe_low_voltage_cap_qsts.rss</a></td>
+<td>QSTS</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps=&quot;all&quot;，策略累计审计按各表合同</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/aoe_switch_control_qsts.rss">aoe_switch_control_qsts.rss</a></td>
+<td>QSTS</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps=&quot;all&quot;，策略累计审计按各表合同</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/bmopf_4bus_power_flow.rss">bmopf_4bus_power_flow.rss</a></td>
+<td>静态潮流</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/bmopf_4bus_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/bmopf_ieee13_power_flow.rss">bmopf_ieee13_power_flow.rss</a></td>
+<td>静态潮流</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/bmopf_ieee34_power_flow.rss">bmopf_ieee34_power_flow.rss</a></td>
+<td>静态潮流</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/bmopf_ieee34_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/case14_4bus_master_slave_pf.rss">case14_4bus_master_slave_pf.rss</a></td>
+<td>主从分裂</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；显式三轮数据交换，不保证第三轮收敛；不是 HELICS 联邦</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/ieee123_power_flow.rss">ieee123_power_flow.rss</a></td>
+<td>静态潮流</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/ieee123_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/ieee13_daily_qsts.rss">ieee13_daily_qsts.rss</a></td>
+<td>QSTS</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/ieee13_daily_qsts.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；原生 QSTS 默认导出末态；全部时步须显式 result_steps=&quot;all&quot;，策略累计审计按各表合同</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/ieee13_harmonic.rss">ieee13_harmonic.rss</a></td>
+<td>谐波</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/ieee13_power_flow.rss">ieee13_power_flow.rss</a></td>
+<td>静态潮流</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/ieee13_short_circuit.rss">ieee13_short_circuit.rss</a></td>
+<td>短路</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/ieee13_short_circuit.rss --result-dir /tmp/NEW_RESULT_DIR --output-format parquet</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/ieee34Mod1_harmonic_run.rss">ieee34Mod1_harmonic_run.rss</a></td>
+<td>谐波</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/ieee34Mod1_harmonic_run.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/ieee34_harmonic.rss">ieee34_harmonic.rss</a></td>
+<td>谐波</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/ieee34_harmonic.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/ieee34_power_flow.rss">ieee34_power_flow.rss</a></td>
+<td>静态潮流</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/ieee34_power_flow.rss --result-dir /tmp/NEW_RESULT_DIR --output-format csv</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/ieee34_short_circuit.rss">ieee34_short_circuit.rss</a></td>
+<td>短路</td>
+<td><code>tensoreval --df sparrowzz/dss/basic/ieee34_short_circuit.rss --result-dir /tmp/NEW_RESULT_DIR --output-format parquet</code></td>
+<td>已登记CLI成功（原运行身份与独立数值证据另列）；仅脚本声明的研究/输出</td>
+</tr>
+</tbody>
+</table></div>
+<p>原生 QSTS 的常规电气表默认仅导出末态。若要全部时步，在脚本参数表显式设置 <code>result_steps=&quot;all&quot;</code>；这不是命令行全局开关，也不改变原时间轴或策略门槛。DSS 执行计划门面遵循其独立输出合同。</p>
+<h2 id="七个当前策略案例">七个当前策略案例</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>当前入口</th>
+<th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../../dss/strategies/low_voltage_cap/model.csv">low_voltage_cap</a></td>
+<td><code>tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss --result-dir /tmp/NEW_RESULT_DIR</code></td>
+<td>当前验收仅要求运行与有效输出；本轮检查入口</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/strategies/switch_control/model.csv">switch_control</a></td>
+<td><code>tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss --result-dir /tmp/NEW_RESULT_DIR</code></td>
+<td>当前验收仅要求运行与有效输出；本轮检查入口</td>
+</tr>
+<tr>
+<td><a href="../strategies/ieee13_pv_voltage_control/README.html">ieee13_pv_voltage_control</a></td>
+<td><code>tensoreval --df sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss --result-dir /tmp/NEW_RESULT_DIR</code></td>
+<td>当前验收仅要求运行与有效输出；本轮检查入口</td>
+</tr>
+<tr>
+<td><a href="../strategies/ieee123_microgrid_aoe/README.html">ieee123_microgrid_aoe</a></td>
+<td><code>bash sparrowzz/dss/strategies/ieee123_microgrid_aoe/native/run.sh TENSOREVAL tou__normal optimized /tmp/NEW_RESULT_DIR</code></td>
+<td>当前验收仅要求运行与有效输出；本轮检查入口</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_restoration_aoe/README.md">ieee123_restoration_aoe</a></td>
+<td><code>tensoreval --df sparrowzz/dss/strategies/ieee123_restoration_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR</code></td>
+<td>当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/decc_admm_aoe/README.md">decc_admm_aoe</a></td>
+<td><code>tensoreval --df sparrowzz/dss/strategies/decc_admm_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR</code></td>
+<td>当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee33_stochastic_aoe/README.md">ieee33_stochastic_aoe</a></td>
+<td><code>tensoreval --df sparrowzz/dss/strategies/ieee33_stochastic_aoe/native/main.rss --result-dir /tmp/NEW_RESULT_DIR</code></td>
+<td>当前验收仅要求运行与有效输出；历史OpenDSS验收保留原身份</td>
+</tr>
+</tbody>
+</table></div>
+<p>低电压观察与开关分别复用基础 RSS；其余由各自 <code>native/main.rss</code> 进入同进程 AOE/原生物理。IEEE123 双 AOE 的薄启动器仅冻结身份并注入 <code>inputs/spec</code>，无 Python 业务宿主。当前只要求运行成功并产出有效结果；运行身份继续记录，独立参考为历史研究证据。历史登记的独立验收：ieee123_restoration_aoe、decc_admm_aoe、ieee33_stochastic_aoe，原运行身份及报告见JSON。IEEE13和双AOE完整轨迹保留前次数值证据身份。具体范围与二进制 SHA-256 见 JSON。</p>
+<h2 id="helics-协同集成">HELICS 协同集成</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>原目标入口</th>
+<th>单体替代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../helics/README.html">ieee34_one_microgrid</a></td>
+<td><code>tensoreval-helics cosim run --case ieee34_one_microgrid --result-dir /tmp/NEW_RESULT_DIR</code></td>
+<td>不等价；保留 broker/federates</td>
+</tr>
+<tr>
+<td><a href="../helics/README.html">ieee34_three_microgrids</a></td>
+<td><code>tensoreval-helics cosim run --case ieee34_three_microgrids --result-dir /tmp/NEW_RESULT_DIR</code></td>
+<td>不等价；保留 broker/federates</td>
+</tr>
+</tbody>
+</table></div>
+<p>本轮检查案例文件闭包及 catalog 哈希；既有发布 validate/run/replay 是前次协议证据。本轮未重新启动联邦。</p>
+<h2 id="psa-rust-cargo-示例与输入">PSA Rust Cargo 示例与输入</h2>
+<p><a href="https://github.com/shufengdong/eig-rc/blob/master/psa/examples/README.md">PSA 示例索引</a>维护原生 RSS、API/流式回调和独立参考的具体边界。下表动态读取 Cargo 与根 <code>.rs</code> 入口，不将离线工具或历史对照计入“全部仿真案例通过”。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>Cargo 入口</th>
+<th>类别</th>
+<th>required-features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aoe_strategy_qsts</code></td>
+<td>库 API 示例；原生 RSS 见 PSA 索引</td>
+<td><code>aoe-strategy</code></td>
+</tr>
+<tr>
+<td><code>build_rspower_package</code></td>
+<td>离线软件包生成工具</td>
+<td><code>tsa</code></td>
+</tr>
+<tr>
+<td><code>codex_aoe_voltage_case</code></td>
+<td>库 API 示例及 IEEE13 独立参考</td>
+<td><code>aoe-strategy</code></td>
+</tr>
+<tr>
+<td><code>dss_to_bmopf</code></td>
+<td>离线模型转换工具</td>
+<td><code>dsa</code></td>
+</tr>
+<tr>
+<td><code>ieee123_microgrid_aoe</code></td>
+<td>库 API 示例及双 AOE 独立参考</td>
+<td><code>aoe-strategy,mumps</code></td>
+</tr>
+<tr>
+<td><code>transmission_timeseries</code></td>
+<td>库 API/流式回调示例；原生 RSS 边界见 PSA 索引</td>
+<td><code>tsa</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="历史课件与已移除教学快照">历史课件与已移除教学快照</h2>
+<p>notes教学副本属于本地历史资料；重复的受控教学快照目录已移除，完整日使用策略案例的原生入口。原 ignored 文件不改写。</p>
+<p>旧教学快照的<a href="../../../../dss/docs/history/teaching_snapshots/source_identity.json">来源身份</a>和<a href="../../../../dss/docs/history/teaching_snapshots/execution.json">八项实际运行记录</a>已归档；其中的文件路径、哈希、命令和结果属于删除前的历史身份，不作为当前可运行入口或本轮验证。原案例可从删除前的 sparrowzz 提交 <code>c7d7fcc</code> 查阅。</p>
+<p>当前完整日使用<a href="../strategies/ieee123_microgrid_aoe/README.html">IEEE123 双 AOE 原生入口</a>；它与旧单工作点快照的研究范围不同。课件第三版数值与实验保留原身份，重新生成此索引不重建 PPTX，也不重跑课件实验。</p>
+<h2 id="已登记的实际验证记录">已登记的实际验证记录</h2>
+<p>基础案例迁移前的十八项<a href="../../../../dss/docs/history/basic_examples/execution-before-move.json">旧运行记录</a>保留原路径、哈希和结果；它们不作为新目录的运行证据。机器清单格式为 <code>dss.example-entrypoints/2</code>，基础入口使用 <code>basic_rss</code> 字段。</p>
+<p>目录迁移时的<a href="../../../../dss/docs/history/basic_examples/migration-runtime.json">旧二进制点检</a>共运行十八项：十七项成功，开关控制一项报告 <code>aoe_strategy_unknown_target</code>。同一二进制在隔离目录运行迁移前原文件复现相同拒绝；这份历史报告保留失败原貌，与后续修复验收分别登记。</p>
+<p>基础案例 CLI 运行登记在 <code>execution_evidence.basic_rss</code>：18 个基础 RSS 运行成功并通过输出检查。另有 2 项真实 CLI 回归验证末态交付和延时开断、支路电流与重求解。具体二进制、输入身份及验证范围见 JSON；CLI 成功不扩张为新增 OpenDSS 数值对标。</p>
+<p>JSON 的 <code>execution_evidence</code> 还登记PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试；已移除教学快照的旧运行记录单独归档。已登记的历史回归：MEMS库236项及dss_script 39项通过，跳过 <code>audit_all_rssbundle_dataframe_projections</code>；不代表本次更新重新执行。入口的CLI成功不扩张为新增OpenDSS逐点对标。</p>
+<h2 id="更新目录">更新目录</h2>
+<pre><code class="language-bash">python3 sparrowzz/dss/tools/audit_example_entrypoints.py --write
+python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
+</code></pre>
+<p>仅在已有实际运行报告时用 <code>--execution-report FILE</code> 登记其 JSON 元数据，再执行 <code>--write</code>。工具不运行该报告中的命令，不将报告登记解释为重新数值验证。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

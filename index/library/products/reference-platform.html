@@ -1,0 +1,126 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>核心板参考与半实物验证平台 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%B9%B3%E5%8F%B0%E8%83%BD%E5%8A%9B">平台能力</a></li><li class="level-2"><a href="#%E5%B9%B3%E5%8F%B0%E4%BC%98%E5%8A%BF">平台优势</a></li><li class="level-2"><a href="#%E6%A0%87%E5%87%86%E6%BC%94%E7%A4%BA%E5%9C%BA%E6%99%AF">标准演示场景</a></li><li class="level-2"><a href="#%E9%9D%A2%E5%90%91%E6%8E%A7%E5%88%B6%E5%99%A8%E5%8E%82%E5%95%86%E7%9A%84%E6%9C%8D%E5%8A%A1">面向控制器厂商的服务</a></li><li class="level-2"><a href="#%E8%BF%9B%E4%B8%80%E6%AD%A5%E6%8E%A2%E7%B4%A2">进一步探索</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/products/reference-platform.md">GitHub 原文 ↗</a><span>products/reference-platform.md</span></div><h1 id="核心板参考与半实物验证平台">核心板参考与半实物验证平台</h1>
+<blockquote>
+<p>产品愿景与目标形态</p>
+</blockquote>
+<p>参考平台服务于嵌入式软件研发、处理器移植、客户技术演示及联合验证。采用采购的工业核心板、开发底板和工业 I/O 模块，以实际运行数据向控制器厂商展示软件能力，并支持将参考控制器替换为客户自有硬件。</p>
+<h2 id="平台能力">平台能力</h2>
+<ul>
+<li>多算力档次的核心板适配，评估客户控制器的运行资源、算法性能及软件兼容性。</li>
+<li>主配微一体化电网仿真，支持标准网络与客户工程模型，用于控制策略和系统协调验证。</li>
+<li>网络通信及真实工业 I/O 接入，使参考控制器、实物设备和客户自有控制器可以在统一实验环境中交互。</li>
+<li>可复现的实验、性能测量、异常测试与结果报告，用于客户研发集成和产品版本升级。</li>
+</ul>
+<h2 id="平台优势">平台优势</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>优势</th>
+<th>客户价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>硬件开放</td>
+<td>支持不同处理器与客户自有核心板，便于评估软件适配后的硬件选型</td>
+</tr>
+<tr>
+<td>从算法到实物贯通</td>
+<td>同一模型、业务策略与场景可贯穿软件仿真、通信闭环和物理 I/O 在环</td>
+</tr>
+<tr>
+<td>联合验证</td>
+<td>支持多个控制器、虚拟设备和真实设备协同，评价系统级运行效果</td>
+</tr>
+<tr>
+<td>可复核交付</td>
+<td>以配置、版本、物理结果、运行时序及异常记录形成可重复的验证证据</td>
+</tr>
+</tbody>
+</table></div>
+<p>参考平台覆盖 ARM64 核心板、Linux 仿真工作站及可扩展工业 I/O。具体 RK3588、RK3576、RK3568 参考配置、网络连接、I/O 选型和验证报告要求见<a href="../docs/reference-platform.html">参考平台技术说明</a>。</p>
+<h2 id="标准演示场景">标准演示场景</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>参考案例</th>
+<th>客户演示内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEEE123 微网规则与优化策略</td>
+<td><a href="../dss/hil/plcc_ieee123/README.html">双 AOE IEC104 闭环</a></td>
+<td>将控制运行时部署到核心板，比较策略、功率、SOC 及执行时序</td>
+</tr>
+<tr>
+<td>完整 RSS 物理与策略研究</td>
+<td><a href="../dss/hil/rss_controller/README.html">原生与外部同步策略案例</a></td>
+<td>同一研究下的本地策略与外部控制器执行结果</td>
+</tr>
+<tr>
+<td>IEEE34 配网与多微网</td>
+<td><a href="../dss/helics/ieee34_three_microgrids/README.html">配网与三个微网案例</a></td>
+<td>PCC 边界协调、多角色研究及真实控制器接入</td>
+</tr>
+<tr>
+<td>IEEE118／IEEE123 主配协同</td>
+<td><a href="../dss/helics/td_tsa_dsa/README.html">主配联合仿真案例</a></td>
+<td>RSPower 主网周期 OPF、配网三相潮流与跨层级功率电压反馈</td>
+</tr>
+<tr>
+<td>IEEE118／IEEE34／ISource 主配微协同</td>
+<td><a href="../dss/helics/transmission_distribution_microgrid/README.html">主配微联合仿真案例</a></td>
+<td>主网、配网、微网联合计算及真实控制器的多层级协调验证</td>
+</tr>
+<tr>
+<td>通信异常与物理回环</td>
+<td><a href="../dss/hil/communication/README.html">通信异常场景</a></td>
+<td>命令超时、量测延迟、连接中断及物理 I/O 响应</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="面向控制器厂商的服务">面向控制器厂商的服务</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>服务</th>
+<th>交付价值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>控制器软件技术评估</td>
+<td>使用参考核心板完成客户应用场景演示，对比控制策略、计算性能和软硬件资源</td>
+</tr>
+<tr>
+<td>客户硬件适配</td>
+<td>在客户自有核心板、Linux 系统和工业接口上部署软件产品，提供适配与验证报告</td>
+</tr>
+<tr>
+<td>联合算法开发</td>
+<td>将客户业务目标、设备约束及控制策略纳入统一仿真环境，对比候选算法的实际运行效果</td>
+</tr>
+<tr>
+<td>控制器验证</td>
+<td>使用标准模型和客户工程模型开展协议闭环、物理 I/O 在环及多控制器协调测试</td>
+</tr>
+<tr>
+<td>参考设计交付</td>
+<td>提供软件、模型、SDK 示例、硬件资料、部署指南和可复现验证场景</td>
+</tr>
+</tbody>
+</table></div>
+<p>平台为客户提供贯穿选型、研发集成、算法验证与版本升级的实验条件。在统一的仿真与测试环境下，可比较不同厂商的硬件配置和软件组合，并以客观、可复核的实验数据支撑控制器产品研发。</p>
+<h2 id="进一步探索">进一步探索</h2>
+<ul>
+<li><a href="../docs/README.html">技术导航</a>，从需求选择技术资料及参考案例。</li>
+<li><a href="../docs/reference-platform.html">参考平台技术说明</a>，了解硬件配置、实验模式与验证证据。</li>
+<li><a href="../docs/controller-integration.html">控制器集成与通信</a>，了解软件部署与客户设备接入。</li>
+</ul>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

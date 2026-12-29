@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>嵌入式控制运行时 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%A0%B8%E5%BF%83%E8%83%BD%E5%8A%9B">核心能力</a></li><li class="level-2"><a href="#%E5%85%B8%E5%9E%8B%E6%8E%A7%E5%88%B6%E6%B5%81%E7%A8%8B">典型控制流程</a></li><li class="level-2"><a href="#%E5%BA%94%E7%94%A8%E5%9C%BA%E6%99%AF">应用场景</a></li><li class="level-2"><a href="#%E9%9B%86%E6%88%90%E5%8F%8A%E9%83%A8%E7%BD%B2">集成及部署</a></li><li class="level-2"><a href="#%E4%BA%A7%E5%93%81%E4%BC%98%E5%8A%BF">产品优势</a></li><li class="level-2"><a href="#%E5%85%B8%E5%9E%8B%E5%8F%82%E8%80%83%E6%A1%88%E4%BE%8B">典型参考案例</a></li><li class="level-2"><a href="#%E8%BF%9B%E4%B8%80%E6%AD%A5%E6%8E%A2%E7%B4%A2">进一步探索</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/products/control-runtime.md">GitHub 原文 ↗</a><span>products/control-runtime.md</span></div><h1 id="嵌入式控制运行时">嵌入式控制运行时</h1>
+<blockquote>
+<p>产品愿景与目标形态</p>
+</blockquote>
+<p>面向微电网协调控制器和电力自动化设备厂商，提供从测点采集、可编程策略、优化任务调度到设备命令执行的一体化软件运行环境。客户可在自己的 Linux 硬件上部署运行时，并通过业务模型、配置和应用接口构建差异化控制功能。</p>
+<h2 id="核心能力">核心能力</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>实时量测运行时</td>
+<td>DPU 统一维护测点、协议通道、量测更新和设备设值</td>
+</tr>
+<tr>
+<td>可编程控制策略</td>
+<td>AOE 按量测变化或配置的执行方式调度模型，支持多个策略协调</td>
+</tr>
+<tr>
+<td>数值优化</td>
+<td>按构建组合使用线性、非线性和混合整数等优化能力，表达业务目标及设备约束</td>
+</tr>
+<tr>
+<td>数据与流程执行</td>
+<td>MEMS 提供 DataFrame、张量、脚本执行及流程调度能力，可按部署需求独立集成</td>
+</tr>
+<tr>
+<td>运行管理</td>
+<td>PLCC 提供配置加载、策略启停、状态恢复、历史量测、告警和双机主备机制</td>
+</tr>
+<tr>
+<td>应用集成</td>
+<td>通过 HTTP、MQTT、WebSocket 和请求响应等标准化接口连接客户应用</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="典型控制流程">典型控制流程</h2>
+<pre><code class="language-mermaid">flowchart LR
+    A[现场量测] --&gt; B[DPU 测点运行时]
+    B --&gt; C[AOE 策略与优化]
+    C --&gt; D[功率或开关命令]
+    D --&gt; E[设备执行]
+    E --&gt; A
+    C &lt;--&gt;|按需计算| F[PSA 电网计算]
+</code></pre>
+<p>控制策略通过测点和设备命令表达。不同行业场景可以共享同一运行时，根据项目需求更换控制模型，并通过量测与执行反馈持续闭环。当现场操作需要评估全网潮流、设备容量、网络拓扑或电压约束时，可组合电力系统计算引擎。</p>
+<h2 id="应用场景">应用场景</h2>
+<ul>
+<li>光储充协同、削峰填谷、需量控制、储能 SOC 管理和防逆流。</li>
+<li>日前计划与滚动优化、设备功率分配及并离网协调业务的策略编排。</li>
+<li>配电自动化控制、多个控制器之间的数据交换与协调。</li>
+<li>规则策略与优化策略使用相同的参考场景对照验证。</li>
+</ul>
+<h2 id="集成及部署">集成及部署</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>方式</th>
+<th>适用情况</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>独立进程</td>
+<td>在客户 Linux 系统中运行 PLCC，客户应用通过接口访问测点、模型和控制服务</td>
+</tr>
+<tr>
+<td>功能组件</td>
+<td>客户已有运行时，需要选择 DPU、AOE 或 MEMS 等组件集成</td>
+</tr>
+<tr>
+<td>策略模型交付</td>
+<td>客户已有通信与设备模型，需要增加特定控制策略及优化功能</td>
+</tr>
+</tbody>
+</table></div>
+<p>运行时以 ARM64 嵌入式 Linux 和 x86_64 Linux 为主要部署平台，按控制器算力与业务规模选择运行组件及数值后端。SDK 提供稳定的跨语言调用接口、配置与数据模型、独立组件发行和版本兼容规范。</p>
+<h2 id="产品优势">产品优势</h2>
+<ul>
+<li>支持控制策略的配置、部署、在线更新、启停及版本管理，使业务策略能够与硬件平台独立演进。</li>
+<li>支持规则、优化和模型驱动策略组合运行，统一处理触发、量测状态、控制命令与执行反馈。</li>
+<li>支持现场运行管理、故障诊断、策略超时与设备通信异常处理，面向重要应用提供主备部署方案。</li>
+<li>提供目标平台资源配置及运行诊断接口，便于客户按设备算力选择功能组合，并开展长期运行测试。</li>
+</ul>
+<h2 id="典型参考案例">典型参考案例</h2>
+<ul>
+<li><a href="../dss/hil/plcc_ieee123/README.html">IEEE123 双 AOE 微网闭环</a> — 使用 IEC104 量测与控制连接，支持规则与优化策略比较。</li>
+<li><a href="../dss/hil/rss_controller/README.html">完整 RSS 同步控制</a> — 在同一电网物理研究中执行本地或外部控制策略。</li>
+<li><a href="../dss/docs/aoe_custom_strategy.html">AOE 自定义策略</a> — 控制模型、策略工作流和审计接口。</li>
+</ul>
+<h2 id="进一步探索">进一步探索</h2>
+<p><a href="../docs/controller-integration.html">控制器集成与策略开发</a> · <a href="industrial-communication.html">工业通信产品</a> · <a href="../docs/README.html">技术导航</a> · <a href="README.html">产品总览</a></p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

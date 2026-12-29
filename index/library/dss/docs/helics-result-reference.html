@@ -1,0 +1,2757 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>结果参考 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#qsts-%E7%BB%93%E6%9E%9C">qsts 结果</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-bus_voltage">结果 bus_voltage</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-pcc_exchange">结果 pcc_exchange</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-coupling_status">结果 coupling_status</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-event">结果 event</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-summary">结果 summary</a></li><li class="level-2"><a href="#rms-%E7%BB%93%E6%9E%9C">rms 结果</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-bus_voltage-1">结果 bus_voltage</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-branch_current">结果 branch_current</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-source_flow">结果 source_flow</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-pvsystem_state">结果 pvsystem_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-storage_state">结果 storage_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-motor_state">结果 motor_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-event-1">结果 event</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-solver_trace">结果 solver_trace</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-fault_state">结果 fault_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-protection_state">结果 protection_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-frt_state">结果 frt_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-control_state">结果 control_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-device_state">结果 device_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-generator_state">结果 generator_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-device_protection_connection">结果 device_protection_connection</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-switch_state">结果 switch_state</a></li><li class="level-3"><a href="#%E7%BB%93%E6%9E%9C-summary-1">结果 summary</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/helics-result-reference.md">GitHub 原文 ↗</a><span>dss/docs/helics-result-reference.md</span></div><h1 id="结果参考">结果参考</h1>
+<p>结果文件为 Snappy Parquet，文件名为 <code>&lt;dataset&gt;.parquet</code>；列顺序即合同顺序。</p>
+<p>只发布选择的结果；没有对应设备或事件时保留完整空 schema。分析或比较使用完整复合主键；RMS 还需保留 time_s/sequence，以区分段内边界与同刻动作。</p>
+<p>QSTS 的 <code>event</code> 当前为空表，损耗摘要为空值；RMS 保留真实已接受事件、设备状态和原生 sequence。不同研究的同名 dataset 必须使用各自 schema。</p>
+<p><code>report-dir/result-manifest.json</code> 记录运行/案例身份、程序与案例哈希，以及每个结果文件的 schema、行数、字节数和 SHA-256；RMS 的可选 result_dir 只保存在私有报告中，供正式 Parquet 重放核验。失败或取消不提交部分 Parquet；报告目录可保留诊断。</p>
+<h2 id="qsts-结果">qsts 结果</h2>
+<p>状态：可用。</p>
+<h3 id="结果-bus_voltage">结果 bus_voltage</h3>
+<ul>
+<li>schema：<code>psa-helics.result.bus_voltage/1</code></li>
+<li>主键：federate_id, tick, bus, phase</li>
+<li>最小行数：1</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>网络/联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>tick 对应物理时间</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>母线身份</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>相别身份，例如 1/2/3</td>
+</tr>
+<tr>
+<td>v_re_v</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>电压实部</td>
+</tr>
+<tr>
+<td>v_im_v</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>电压虚部</td>
+</tr>
+<tr>
+<td>v_mag_v</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>电压幅值</td>
+</tr>
+<tr>
+<td>v_angle_deg</td>
+<td><code>f64</code></td>
+<td>deg</td>
+<td>否</td>
+<td>电压相角</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-pcc_exchange">结果 pcc_exchange</h3>
+<ul>
+<li>schema：<code>psa-helics.result.pcc_exchange/1</code></li>
+<li>主键：tick, pcc_id, phase</li>
+<li>最小行数：1</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>tick 对应物理时间</td>
+</tr>
+<tr>
+<td>pcc_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>PCC 稳定身份</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>相别身份</td>
+</tr>
+<tr>
+<td>from_federate</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>配网侧联邦成员</td>
+</tr>
+<tr>
+<td>to_federate</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>微电网侧联邦成员</td>
+</tr>
+<tr>
+<td>v_re_v</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>PCC 电压实部</td>
+</tr>
+<tr>
+<td>v_im_v</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>PCC 电压虚部</td>
+</tr>
+<tr>
+<td>i_re_a</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>PCC 电流实部</td>
+</tr>
+<tr>
+<td>i_im_a</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>PCC 电流虚部</td>
+</tr>
+<tr>
+<td>p_import_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>流入 PCC 的有功，反送为负</td>
+</tr>
+<tr>
+<td>q_import_var</td>
+<td><code>f64</code></td>
+<td>var</td>
+<td>否</td>
+<td>流入 PCC 的无功</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-coupling_status">结果 coupling_status</h3>
+<ul>
+<li>schema：<code>psa-helics.result.coupling_status/1</code></li>
+<li>主键：tick</li>
+<li>最小行数：1</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>tick 对应物理时间</td>
+</tr>
+<tr>
+<td>accepted</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>该 tick 是否已接受</td>
+</tr>
+<tr>
+<td>outer_iterations</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>外层固定点轮次</td>
+</tr>
+<tr>
+<td>voltage_residual_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>电压边界残差</td>
+</tr>
+<tr>
+<td>power_residual</td>
+<td><code>f64</code></td>
+<td>-</td>
+<td>否</td>
+<td>功率残差</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-event">结果 event</h3>
+<ul>
+<li>schema：<code>psa-helics.result.event/1</code></li>
+<li>主键：federate_id, event_id, sequence</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>作用联邦成员</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>事件接纳 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>事件接纳时间</td>
+</tr>
+<tr>
+<td>event_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>事件稳定身份</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>同 tick 内序号</td>
+</tr>
+<tr>
+<td>action</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>受控动作名</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-summary">结果 summary</h3>
+<ul>
+<li>schema：<code>psa-helics.result.summary/1</code></li>
+<li>主键：run_id</li>
+<li>最小行数：1</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>run_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行身份</td>
+</tr>
+<tr>
+<td>case_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>案例身份</td>
+</tr>
+<tr>
+<td>study</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>研究类型</td>
+</tr>
+<tr>
+<td>status</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>终态状态</td>
+</tr>
+<tr>
+<td>last_accepted_tick</td>
+<td><code>i64</code></td>
+<td>-</td>
+<td>否</td>
+<td>最后接受 tick；无接受时为 -1</td>
+</tr>
+<tr>
+<td>accepted_ticks</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受 tick 数</td>
+</tr>
+<tr>
+<td>tick_count</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>计划 tick 总数</td>
+</tr>
+<tr>
+<td>role_count</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>角色数</td>
+</tr>
+<tr>
+<td>bus_count</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>结果涉及母线数</td>
+</tr>
+<tr>
+<td>pcc_count</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>PCC 数</td>
+</tr>
+<tr>
+<td>total_p_loss_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>是</td>
+<td>汇总有功损耗</td>
+</tr>
+<tr>
+<td>total_q_loss_var</td>
+<td><code>f64</code></td>
+<td>var</td>
+<td>是</td>
+<td>汇总无功损耗</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="rms-结果">rms 结果</h2>
+<p>状态：可用。</p>
+<h3 id="结果-bus_voltage-1">结果 bus_voltage</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.bus_voltage/1</code></li>
+<li>主键：federate_id, time_s, sequence, bus, phase</li>
+<li>最小行数：1</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 bus 字段</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 phase 字段</td>
+</tr>
+<tr>
+<td>v_re</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 v_re 字段</td>
+</tr>
+<tr>
+<td>v_im</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 v_im 字段</td>
+</tr>
+<tr>
+<td>v_mag</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 v_mag 字段</td>
+</tr>
+<tr>
+<td>v_angle_deg</td>
+<td><code>f64</code></td>
+<td>deg</td>
+<td>否</td>
+<td>沿用 tensoreval 的 v_angle_deg 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-branch_current">结果 branch_current</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.branch_current/1</code></li>
+<li>主键：federate_id, time_s, sequence, element, terminal, phase</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>element</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 element 字段</td>
+</tr>
+<tr>
+<td>kind</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 kind 字段</td>
+</tr>
+<tr>
+<td>terminal</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 terminal 字段</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 bus 字段</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 phase 字段</td>
+</tr>
+<tr>
+<td>i_re</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 i_re 字段</td>
+</tr>
+<tr>
+<td>i_im</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 i_im 字段</td>
+</tr>
+<tr>
+<td>i_mag</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 i_mag 字段</td>
+</tr>
+<tr>
+<td>i_angle_deg</td>
+<td><code>f64</code></td>
+<td>deg</td>
+<td>否</td>
+<td>沿用 tensoreval 的 i_angle_deg 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-source_flow">结果 source_flow</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.source_flow/1</code></li>
+<li>主键：federate_id, time_s, sequence, source, terminal, phase</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>source</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 source 字段</td>
+</tr>
+<tr>
+<td>terminal</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 terminal 字段</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 bus 字段</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 phase 字段</td>
+</tr>
+<tr>
+<td>v_re</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 v_re 字段</td>
+</tr>
+<tr>
+<td>v_im</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 v_im 字段</td>
+</tr>
+<tr>
+<td>i_re</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 i_re 字段</td>
+</tr>
+<tr>
+<td>i_im</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 i_im 字段</td>
+</tr>
+<tr>
+<td>p_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 p_w 字段</td>
+</tr>
+<tr>
+<td>q_var</td>
+<td><code>f64</code></td>
+<td>var</td>
+<td>否</td>
+<td>沿用 tensoreval 的 q_var 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-pvsystem_state">结果 pvsystem_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.pvsystem_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, pvsystem, phase</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>pvsystem</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 pvsystem 字段</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 bus 字段</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 phase 字段</td>
+</tr>
+<tr>
+<td>voltage_re</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_re 字段</td>
+</tr>
+<tr>
+<td>voltage_im</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_im 字段</td>
+</tr>
+<tr>
+<td>current_re</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_re 字段</td>
+</tr>
+<tr>
+<td>current_im</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_im 字段</td>
+</tr>
+<tr>
+<td>p_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 p_w 字段</td>
+</tr>
+<tr>
+<td>q_var</td>
+<td><code>f64</code></td>
+<td>var</td>
+<td>否</td>
+<td>沿用 tensoreval 的 q_var 字段</td>
+</tr>
+<tr>
+<td>modulation</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 modulation 字段</td>
+</tr>
+<tr>
+<td>control_error</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 control_error 字段</td>
+</tr>
+<tr>
+<td>safe_mode</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 safe_mode 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-storage_state">结果 storage_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.storage_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, storage, phase</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>storage</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 storage 字段</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 bus 字段</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 phase 字段</td>
+</tr>
+<tr>
+<td>voltage_re</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_re 字段</td>
+</tr>
+<tr>
+<td>voltage_im</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_im 字段</td>
+</tr>
+<tr>
+<td>current_re</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_re 字段</td>
+</tr>
+<tr>
+<td>current_im</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_im 字段</td>
+</tr>
+<tr>
+<td>p_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 p_w 字段</td>
+</tr>
+<tr>
+<td>q_var</td>
+<td><code>f64</code></td>
+<td>var</td>
+<td>否</td>
+<td>沿用 tensoreval 的 q_var 字段</td>
+</tr>
+<tr>
+<td>modulation</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 modulation 字段</td>
+</tr>
+<tr>
+<td>control_error</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 control_error 字段</td>
+</tr>
+<tr>
+<td>command_state</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 command_state 字段</td>
+</tr>
+<tr>
+<td>safe_mode</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 safe_mode 字段</td>
+</tr>
+<tr>
+<td>stored_kwh</td>
+<td><code>f64</code></td>
+<td>kWh</td>
+<td>否</td>
+<td>沿用 tensoreval 的 stored_kwh 字段</td>
+</tr>
+<tr>
+<td>soc_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 soc_pu 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-motor_state">结果 motor_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.motor_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, motor, phase</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>motor</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 motor 字段</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 phase 字段</td>
+</tr>
+<tr>
+<td>voltage_re</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_re 字段</td>
+</tr>
+<tr>
+<td>voltage_im</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_im 字段</td>
+</tr>
+<tr>
+<td>current_re</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_re 字段</td>
+</tr>
+<tr>
+<td>current_im</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_im 字段</td>
+</tr>
+<tr>
+<td>current_mag</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_mag 字段</td>
+</tr>
+<tr>
+<td>current_angle_deg</td>
+<td><code>f64</code></td>
+<td>deg</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_angle_deg 字段</td>
+</tr>
+<tr>
+<td>slip</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 slip 字段</td>
+</tr>
+<tr>
+<td>speed_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 speed_pu 字段</td>
+</tr>
+<tr>
+<td>relative_speed_rad_s</td>
+<td><code>f64</code></td>
+<td>rad/s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 relative_speed_rad_s 字段</td>
+</tr>
+<tr>
+<td>rotor_angle_deg</td>
+<td><code>f64</code></td>
+<td>deg</td>
+<td>否</td>
+<td>沿用 tensoreval 的 rotor_angle_deg 字段</td>
+</tr>
+<tr>
+<td>p_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 p_w 字段</td>
+</tr>
+<tr>
+<td>q_var</td>
+<td><code>f64</code></td>
+<td>var</td>
+<td>否</td>
+<td>沿用 tensoreval 的 q_var 字段</td>
+</tr>
+<tr>
+<td>electromagnetic_torque_nm</td>
+<td><code>f64</code></td>
+<td>N*m</td>
+<td>否</td>
+<td>沿用 tensoreval 的 electromagnetic_torque_nm 字段</td>
+</tr>
+<tr>
+<td>shaft_power_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 shaft_power_w 字段</td>
+</tr>
+<tr>
+<td>stalled</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 stalled 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-event-1">结果 event</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.event/1</code></li>
+<li>主键：federate_id, tick, row_id</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>event_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 event_id 字段</td>
+</tr>
+<tr>
+<td>kind</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 kind 字段</td>
+</tr>
+<tr>
+<td>target</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 target 字段</td>
+</tr>
+<tr>
+<td>action</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 action 字段</td>
+</tr>
+<tr>
+<td>applied</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 applied 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>source</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 source 字段</td>
+</tr>
+<tr>
+<td>reason</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 reason 字段</td>
+</tr>
+<tr>
+<td>row_id</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>PSA 原生接受段内事件行号，区分同刻同 sequence 的多条动作</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-solver_trace">结果 solver_trace</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.solver_trace/1</code></li>
+<li>主键：federate_id, time_s, sequence</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>predictor_iterations</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 predictor_iterations 字段</td>
+</tr>
+<tr>
+<td>corrector_iterations</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 corrector_iterations 字段</td>
+</tr>
+<tr>
+<td>voltage_residual</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_residual 字段</td>
+</tr>
+<tr>
+<td>current_residual</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_residual 字段</td>
+</tr>
+<tr>
+<td>kcl_residual</td>
+<td><code>f64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 kcl_residual 字段</td>
+</tr>
+<tr>
+<td>converged</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 converged 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-fault_state">结果 fault_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.fault_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, name</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>name</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 name 字段</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 bus 字段</td>
+</tr>
+<tr>
+<td>kind</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 kind 字段</td>
+</tr>
+<tr>
+<td>enabled</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 enabled 字段</td>
+</tr>
+<tr>
+<td>active</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 active 字段</td>
+</tr>
+<tr>
+<td>cleared</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 cleared 字段</td>
+</tr>
+<tr>
+<td>current_a</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_a 字段</td>
+</tr>
+<tr>
+<td>transition_reason</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 transition_reason 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-protection_state">结果 protection_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.protection_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, name, channel</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>name</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 name 字段</td>
+</tr>
+<tr>
+<td>device_type</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 device_type 字段</td>
+</tr>
+<tr>
+<td>monitored_obj</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 monitored_obj 字段</td>
+</tr>
+<tr>
+<td>monitored_term</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 monitored_term 字段</td>
+</tr>
+<tr>
+<td>channel</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 channel 字段</td>
+</tr>
+<tr>
+<td>current_a</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>是</td>
+<td>沿用 tensoreval 的 current_a 字段</td>
+</tr>
+<tr>
+<td>pickup</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 pickup 字段</td>
+</tr>
+<tr>
+<td>timer_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>是</td>
+<td>沿用 tensoreval 的 timer_s 字段</td>
+</tr>
+<tr>
+<td>operation</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 operation 字段</td>
+</tr>
+<tr>
+<td>state</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 state 字段</td>
+</tr>
+<tr>
+<td>pending_action</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 pending_action 字段</td>
+</tr>
+<tr>
+<td>next_due_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>是</td>
+<td>沿用 tensoreval 的 next_due_s 字段</td>
+</tr>
+<tr>
+<td>relay_type</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 relay_type 字段</td>
+</tr>
+<tr>
+<td>measurement_kind</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 measurement_kind 字段</td>
+</tr>
+<tr>
+<td>min_voltage_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>是</td>
+<td>沿用 tensoreval 的 min_voltage_pu 字段</td>
+</tr>
+<tr>
+<td>max_voltage_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>是</td>
+<td>沿用 tensoreval 的 max_voltage_pu 字段</td>
+</tr>
+<tr>
+<td>trip_source</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 trip_source 字段</td>
+</tr>
+<tr>
+<td>locked_out</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 locked_out 字段</td>
+</tr>
+<tr>
+<td>doc_control_power_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>是</td>
+<td>沿用 tensoreval 的 doc_control_power_w 字段</td>
+</tr>
+<tr>
+<td>doc_current_a</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>是</td>
+<td>沿用 tensoreval 的 doc_current_a 字段</td>
+</tr>
+<tr>
+<td>doc_current_angle_deg</td>
+<td><code>f64</code></td>
+<td>deg</td>
+<td>是</td>
+<td>沿用 tensoreval 的 doc_current_angle_deg 字段</td>
+</tr>
+<tr>
+<td>directional_blocked</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 directional_blocked 字段</td>
+</tr>
+<tr>
+<td>doc_region</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 doc_region 字段</td>
+</tr>
+<tr>
+<td>negative_sequence_current_a</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>是</td>
+<td>沿用 tensoreval 的 negative_sequence_current_a 字段</td>
+</tr>
+<tr>
+<td>negative_sequence_voltage_v</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>是</td>
+<td>沿用 tensoreval 的 negative_sequence_voltage_v 字段</td>
+</tr>
+<tr>
+<td>reverse_power_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>是</td>
+<td>沿用 tensoreval 的 reverse_power_w 字段</td>
+</tr>
+<tr>
+<td>monitored_conductor</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 monitored_conductor 字段</td>
+</tr>
+<tr>
+<td>pickup_phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 pickup_phase 字段</td>
+</tr>
+<tr>
+<td>switched_obj</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 switched_obj 字段</td>
+</tr>
+<tr>
+<td>switched_term</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 switched_term 字段</td>
+</tr>
+<tr>
+<td>switched_conductor</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 switched_conductor 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-frt_state">结果 frt_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.frt_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, name</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>name</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 name 字段</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 bus 字段</td>
+</tr>
+<tr>
+<td>voltage_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_pu 字段</td>
+</tr>
+<tr>
+<td>frequency_hz</td>
+<td><code>f64</code></td>
+<td>Hz</td>
+<td>否</td>
+<td>沿用 tensoreval 的 frequency_hz 字段</td>
+</tr>
+<tr>
+<td>voltage_zone</td>
+<td><code>string</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_zone 字段</td>
+</tr>
+<tr>
+<td>frequency_zone</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 frequency_zone 字段</td>
+</tr>
+<tr>
+<td>violation_time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 violation_time_s 字段</td>
+</tr>
+<tr>
+<td>connection_state</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 connection_state 字段</td>
+</tr>
+<tr>
+<td>recovery_fraction</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 recovery_fraction 字段</td>
+</tr>
+<tr>
+<td>p_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 p_w 字段</td>
+</tr>
+<tr>
+<td>q_var</td>
+<td><code>f64</code></td>
+<td>var</td>
+<td>否</td>
+<td>沿用 tensoreval 的 q_var 字段</td>
+</tr>
+<tr>
+<td>stored_kwh</td>
+<td><code>f64</code></td>
+<td>kWh</td>
+<td>是</td>
+<td>沿用 tensoreval 的 stored_kwh 字段</td>
+</tr>
+<tr>
+<td>min_voltage_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 min_voltage_pu 字段</td>
+</tr>
+<tr>
+<td>max_voltage_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 max_voltage_pu 字段</td>
+</tr>
+<tr>
+<td>governing_voltage_side</td>
+<td><code>string</code></td>
+<td>V</td>
+<td>是</td>
+<td>沿用 tensoreval 的 governing_voltage_side 字段</td>
+</tr>
+<tr>
+<td>operating_mode</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 operating_mode 字段</td>
+</tr>
+<tr>
+<td>zone_response</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 zone_response 字段</td>
+</tr>
+<tr>
+<td>policy</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 policy 字段</td>
+</tr>
+<tr>
+<td>connection_kind</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 connection_kind 字段</td>
+</tr>
+<tr>
+<td>measurement_phase_from</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 measurement_phase_from 字段</td>
+</tr>
+<tr>
+<td>measurement_phase_to</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 measurement_phase_to 字段</td>
+</tr>
+<tr>
+<td>device_voltage_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 device_voltage_pu 字段</td>
+</tr>
+<tr>
+<td>port_available</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 port_available 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-control_state">结果 control_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.control_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, name</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>name</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 name 字段</td>
+</tr>
+<tr>
+<td>control_type</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 control_type 字段</td>
+</tr>
+<tr>
+<td>monitored_obj</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 monitored_obj 字段</td>
+</tr>
+<tr>
+<td>monitored_term</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 monitored_term 字段</td>
+</tr>
+<tr>
+<td>controlled_obj</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 controlled_obj 字段</td>
+</tr>
+<tr>
+<td>mode</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 mode 字段</td>
+</tr>
+<tr>
+<td>measurement_kind</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 measurement_kind 字段</td>
+</tr>
+<tr>
+<td>measurement_value</td>
+<td><code>f64</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 measurement_value 字段</td>
+</tr>
+<tr>
+<td>setpoint_value</td>
+<td><code>f64</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 setpoint_value 字段</td>
+</tr>
+<tr>
+<td>deadband_value</td>
+<td><code>f64</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 deadband_value 字段</td>
+</tr>
+<tr>
+<td>state</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 state 字段</td>
+</tr>
+<tr>
+<td>pending_action</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 pending_action 字段</td>
+</tr>
+<tr>
+<td>next_due_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>是</td>
+<td>沿用 tensoreval 的 next_due_s 字段</td>
+</tr>
+<tr>
+<td>source_ordinal</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 source_ordinal 字段</td>
+</tr>
+<tr>
+<td>tap_position</td>
+<td><code>i32</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 tap_position 字段</td>
+</tr>
+<tr>
+<td>tap_ratio</td>
+<td><code>f64</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 tap_ratio 字段</td>
+</tr>
+<tr>
+<td>regulator_direction</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 regulator_direction 字段</td>
+</tr>
+<tr>
+<td>capacitor_step</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 capacitor_step 字段</td>
+</tr>
+<tr>
+<td>capacitor_steps</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 capacitor_steps 字段</td>
+</tr>
+<tr>
+<td>last_open_s</td>
+<td><code>f64</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 last_open_s 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-device_state">结果 device_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.device_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, class, name</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>class</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 class 字段</td>
+</tr>
+<tr>
+<td>name</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 name 字段</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 bus 字段</td>
+</tr>
+<tr>
+<td>enabled</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 enabled 字段</td>
+</tr>
+<tr>
+<td>p_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 p_w 字段</td>
+</tr>
+<tr>
+<td>q_var</td>
+<td><code>f64</code></td>
+<td>var</td>
+<td>否</td>
+<td>沿用 tensoreval 的 q_var 字段</td>
+</tr>
+<tr>
+<td>protection_connected</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 protection_connected 字段</td>
+</tr>
+<tr>
+<td>protection_owner</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 protection_owner 字段</td>
+</tr>
+<tr>
+<td>frt_connected</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 frt_connected 字段</td>
+</tr>
+<tr>
+<td>effective_connected</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 effective_connected 字段</td>
+</tr>
+<tr>
+<td>disconnect_reason</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 disconnect_reason 字段</td>
+</tr>
+<tr>
+<td>protection_owner_count</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 protection_owner_count 字段</td>
+</tr>
+<tr>
+<td>protection_connected_phase_count</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 protection_connected_phase_count 字段</td>
+</tr>
+<tr>
+<td>protection_required_phase_count</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 protection_required_phase_count 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-generator_state">结果 generator_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.generator_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, generator, phase</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>generator</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 generator 字段</td>
+</tr>
+<tr>
+<td>bus</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>是</td>
+<td>沿用 tensoreval 的 bus 字段</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 phase 字段</td>
+</tr>
+<tr>
+<td>enabled</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 enabled 字段</td>
+</tr>
+<tr>
+<td>energized</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 energized 字段</td>
+</tr>
+<tr>
+<td>voltage_re</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_re 字段</td>
+</tr>
+<tr>
+<td>voltage_im</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 voltage_im 字段</td>
+</tr>
+<tr>
+<td>current_re</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_re 字段</td>
+</tr>
+<tr>
+<td>current_im</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_im 字段</td>
+</tr>
+<tr>
+<td>current_mag</td>
+<td><code>f64</code></td>
+<td>A</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_mag 字段</td>
+</tr>
+<tr>
+<td>current_angle_deg</td>
+<td><code>f64</code></td>
+<td>deg</td>
+<td>否</td>
+<td>沿用 tensoreval 的 current_angle_deg 字段</td>
+</tr>
+<tr>
+<td>p_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 p_w 字段</td>
+</tr>
+<tr>
+<td>q_var</td>
+<td><code>f64</code></td>
+<td>var</td>
+<td>否</td>
+<td>沿用 tensoreval 的 q_var 字段</td>
+</tr>
+<tr>
+<td>e1_mag_v</td>
+<td><code>f64</code></td>
+<td>V</td>
+<td>否</td>
+<td>沿用 tensoreval 的 e1_mag_v 字段</td>
+</tr>
+<tr>
+<td>rotor_angle_deg</td>
+<td><code>f64</code></td>
+<td>deg</td>
+<td>否</td>
+<td>沿用 tensoreval 的 rotor_angle_deg 字段</td>
+</tr>
+<tr>
+<td>relative_speed_rad_s</td>
+<td><code>f64</code></td>
+<td>rad/s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 relative_speed_rad_s 字段</td>
+</tr>
+<tr>
+<td>speed_pu</td>
+<td><code>f64</code></td>
+<td>pu</td>
+<td>否</td>
+<td>沿用 tensoreval 的 speed_pu 字段</td>
+</tr>
+<tr>
+<td>shaft_power_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 shaft_power_w 字段</td>
+</tr>
+<tr>
+<td>electrical_power_w</td>
+<td><code>f64</code></td>
+<td>W</td>
+<td>否</td>
+<td>沿用 tensoreval 的 electrical_power_w 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-device_protection_connection">结果 device_protection_connection</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.device_protection_connection/1</code></li>
+<li>主键：federate_id, time_s, sequence, class, name, terminal, conductor, owner_type, owner</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>s</td>
+<td>否</td>
+<td>沿用 tensoreval 的 time_s 字段</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 sequence 字段</td>
+</tr>
+<tr>
+<td>class</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 class 字段</td>
+</tr>
+<tr>
+<td>name</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 name 字段</td>
+</tr>
+<tr>
+<td>terminal</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 terminal 字段</td>
+</tr>
+<tr>
+<td>conductor</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 conductor 字段</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 phase 字段</td>
+</tr>
+<tr>
+<td>owner_type</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 owner_type 字段</td>
+</tr>
+<tr>
+<td>owner</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 owner 字段</td>
+</tr>
+<tr>
+<td>owner_connected</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 owner_connected 字段</td>
+</tr>
+<tr>
+<td>effective_conductor_connected</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 effective_conductor_connected 字段</td>
+</tr>
+<tr>
+<td>aggregate_device_connected</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>沿用 tensoreval 的 aggregate_device_connected 字段</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-switch_state">结果 switch_state</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.switch_state/1</code></li>
+<li>主键：federate_id, time_s, sequence, element, terminal, phase</li>
+<li>最小行数：0</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>federate_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>联邦成员身份</td>
+</tr>
+<tr>
+<td>tick</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>接受该结果段的物理 tick</td>
+</tr>
+<tr>
+<td>time_s</td>
+<td><code>f64</code></td>
+<td>-</td>
+<td>否</td>
+<td>开断状态的time_s</td>
+</tr>
+<tr>
+<td>sequence</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>PSA Prepared 动态结果的sequence</td>
+</tr>
+<tr>
+<td>element</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>开断状态的element</td>
+</tr>
+<tr>
+<td>terminal</td>
+<td><code>u32</code></td>
+<td>-</td>
+<td>否</td>
+<td>开断状态的terminal</td>
+</tr>
+<tr>
+<td>phase</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>开断状态的phase</td>
+</tr>
+<tr>
+<td>closed</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>开断状态的closed</td>
+</tr>
+<tr>
+<td>energized</td>
+<td><code>bool</code></td>
+<td>-</td>
+<td>否</td>
+<td>开断状态的energized</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="结果-summary-1">结果 summary</h3>
+<ul>
+<li>schema：<code>psa-helics.result.rms.summary/1</code></li>
+<li>主键：run_id</li>
+<li>最小行数：1</li>
+</ul>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>类型</th>
+<th>单位</th>
+<th>可空</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>run_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的run_id</td>
+</tr>
+<tr>
+<td>case_id</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的case_id</td>
+</tr>
+<tr>
+<td>study</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的study</td>
+</tr>
+<tr>
+<td>status</td>
+<td><code>string</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的status</td>
+</tr>
+<tr>
+<td>last_accepted_tick</td>
+<td><code>i64</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的last_accepted_tick</td>
+</tr>
+<tr>
+<td>accepted_ticks</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的accepted_ticks</td>
+</tr>
+<tr>
+<td>tick_count</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的tick_count</td>
+</tr>
+<tr>
+<td>role_count</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的role_count</td>
+</tr>
+<tr>
+<td>trials</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的trials</td>
+</tr>
+<tr>
+<td>retrials</td>
+<td><code>u64</code></td>
+<td>-</td>
+<td>否</td>
+<td>运行摘要的retrials</td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

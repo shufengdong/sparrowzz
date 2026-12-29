@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>EV 充电协同 · voltage_dip | SparrowZz</title><link rel="icon" href="../../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../../index.html#products">软件产品</a><a href="../../../../../../index.html#grid">主配微仿真</a><a href="../../../../../../index.html#cases">应用案例</a><a href="../../../../../../index.html#reference">参考平台</a><a href="../../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../../index.html">← 文档中心</a><a href="../../../../products/README.html">产品体系</a><a href="../../../../docs/README.html">技术与案例导航</a></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/helics/ev_grid_control/voltage_dip/README.md">GitHub 原文 ↗</a><span>dss/helics/ev_grid_control/voltage_dip/README.md</span></div><h1 id="ev-充电协同--voltage_dip">EV 充电协同 · voltage_dip</h1>
+<p>从包含本目录的父目录运行。工具须提供 <code>native_helics</code>、<code>rms</code> 和 <code>data_control</code> 角色，自动管理本地 broker。输出目录应位于案例外。</p>
+<pre><code class="language-bash">tensoreval-helics cosim validate --case voltage_dip
+tensoreval-helics cosim run --case voltage_dip --result-dir ../results/ev_grid_control_voltage_dip
+tensoreval-helics cosim replay --run-dir ../results/ev_grid_control_voltage_dip
+</code></pre>
+<p>三相 480 V、60 Hz 网络包含 20 kW/5 kvar 基荷、三台分别启停的 7.2 kW Load 和 IDLING Storage 动态锚点。原 1 kW 光伏锚点在该强源模型上长时间推进不收敛，空闲储能保留动态准入且不向车辆供电。</p>
+<p><code>[charging]</code> 将网侧、控制器和车辆模型绑定到对应角色，给出观测母线、线电压基准和逐车事件。事件区间含到达、不含离站，电量按网侧实测有功左端积分。可选 <code>capacity</code> 按生效拍限制同时充电数，<code>guard</code> 控制欠压停充与恢复。许可和命令各需一拍，控制进程在 1000 个 10 ms 物理步后再排空 3 拍。最终能量及峰值见 <code>ev-model.report.json</code>，最低标幺电压见 <code>ev-controller.report.json</code>。</p>
+<p><code>case.toml</code> 绑定进程身份与相对配置，<code>control.toml</code> 的 <code>[[timeline]]</code> 用完整发布键和按生效 tick 递增的点列描述分段常值。复数写成实部、虚部数组，标量写成浮点数。第 0 拍从模型初始化，第 1 拍起使用前一拍发布的值。修改文件后须同步更新 <code>manifest.json</code> 中的字节数与 SHA-256。</p>
+<p><code>run-report.json</code> 记录各进程和物理终点，<code>&lt;角色名&gt;.report.json</code> 提供各角色摘要，<code>recorder.recorder.json</code> 按发布 tick 保存带类型的通道值。控制器在 tick k 发布的电源倍率对应网侧 tick k+1。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../../index.html">文档中心</a><a href="../../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

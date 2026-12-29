@@ -1,0 +1,113 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>电力系统计算引擎 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%A0%B8%E5%BF%83%E8%83%BD%E5%8A%9B">核心能力</a></li><li class="level-2"><a href="#%E4%B8%BA%E7%8E%B0%E5%9C%BA%E6%8E%A7%E5%88%B6%E6%8F%90%E4%BE%9B%E7%BD%91%E7%BB%9C%E8%AE%A1%E7%AE%97">为现场控制提供网络计算</a></li><li class="level-2"><a href="#%E8%B0%83%E7%94%A8%E5%8F%8A%E9%83%A8%E7%BD%B2%E6%96%B9%E5%BC%8F">调用及部署方式</a></li><li class="level-2"><a href="#%E8%AE%A1%E7%AE%97-sdk">计算 SDK</a></li><li class="level-2"><a href="#%E4%BA%A7%E5%93%81%E4%BC%98%E5%8A%BF">产品优势</a></li><li class="level-2"><a href="#%E6%8A%80%E6%9C%AF%E8%B5%84%E6%96%99">技术资料</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/products/power-system-engine.md">GitHub 原文 ↗</a><span>products/power-system-engine.md</span></div><h1 id="电力系统计算引擎">电力系统计算引擎</h1>
+<blockquote>
+<p>产品愿景与目标形态</p>
+</blockquote>
+<p>面向需要网络约束优化、模型驱动控制和电力系统分析的控制器及应用软件厂商，提供覆盖输电主网、配电网、微电网的电力系统计算引擎。引擎以 RSPower 输电网算法包、PSA 网络模型和数值求解组件为核心，支持独立网络研究及主配微协同计算。计算引擎可以部署在控制器侧按需调用，也可作为独立计算服务提供复杂分析。</p>
+<h2 id="核心能力">核心能力</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>主要用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主网分析</td>
+<td>RSPower 平衡交流网络建模、潮流（PF）、最优潮流（OPF）及状态估计算法，MATPOWER 风格数据接口</td>
+</tr>
+<tr>
+<td>配网与微网分析</td>
+<td>PSA 三相不平衡建模、辐射状及矩阵潮流求解、母线电压与支路功率计算</td>
+</tr>
+<tr>
+<td>QSTS</td>
+<td>主网独立准静态时序与周期 OPF，配微网结合负荷、光伏、储能、开关和控制模型进行时序研究</td>
+</tr>
+<tr>
+<td>主配微协同计算</td>
+<td>通过显式 PCC 连接、边界电压与功率交换实现多层级网络的耦合与联合运行评价</td>
+</tr>
+<tr>
+<td>电力系统分析</td>
+<td>短路、谐波、状态估计等研究能力，具体模型与算法范围依技术参考确定</td>
+</tr>
+<tr>
+<td>RMS 动态仿真</td>
+<td>基于设备动态模型和事件序列评估相量动态响应</td>
+</tr>
+<tr>
+<td>数值优化</td>
+<td>通过 eig-expr、AOE 及可选数值后端表达数学目标和约束并求解</td>
+</tr>
+<tr>
+<td>模型及数据处理</td>
+<td>通过 Rust 数据表接口和 TensorEval 工具处理 MATPOWER 风格主网数据、RSPower 算法包及 RSS、DSS、rssbundle、Parquet 等配微网输入</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="为现场控制提供网络计算">为现场控制提供网络计算</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>应用</th>
+<th>计算引擎提供的能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电压无功协调</td>
+<td>计算光伏、储能有功和无功调整后的电压变化与线路约束</td>
+</tr>
+<tr>
+<td>微网功率分配</td>
+<td>评估设备容量、网络损耗、PCC 功率及支路负载率</td>
+</tr>
+<tr>
+<td>开关操作与负荷转供</td>
+<td>评估拓扑变化后的供电能力和运行约束</td>
+</tr>
+<tr>
+<td>运行方案评估</td>
+<td>对备选调度或控制方案执行潮流、时序或适用的动态计算</td>
+</tr>
+<tr>
+<td>主配微协调优化</td>
+<td>结合主网运行计划、配电网电压及容量约束、微网资源可调节范围，评估多层级协调方案</td>
+</tr>
+</tbody>
+</table></div>
+<p>控制运行时负责接收量测、触发计算、处理结果和命令执行。计算引擎负责其输入模型对应的物理计算和数值诊断。外部量测质量、模型一致性、指令时效和故障降级由集成应用按业务要求处理。</p>
+<h2 id="调用及部署方式">调用及部署方式</h2>
+<ul>
+<li>在嵌入式运行时中按需调用适用的计算组件，支持小型网络和在线决策研究。</li>
+<li>通过独立进程执行 TensorEval 模型和脚本，将复杂计算与现场控制任务分开调度。</li>
+<li>将较大规模优化、动态研究和批量仿真部署在工作站或计算服务器。</li>
+</ul>
+<h2 id="计算-sdk">计算 SDK</h2>
+<p>SDK 面向 Rust、C/C++ 和服务调用方式提供统一模型及数据合同，支持网络模型加载、模型更新、计算任务提交、结果访问和结构化诊断。客户可选择适用的求解算法、数值后端及结果投影方式，在嵌入式 CPU 上运行按需计算，或将同一计算任务迁移至独立计算节点。</p>
+<p>计算引擎提供可重复利用的网络模型、数值工作区和求解会话，并通过标准模型对标、性能报告、内存预算与部署配置形成选型依据。控制器厂商可根据计算规模、控制周期和硬件资源选择对应的软件产品规格。</p>
+<h2 id="产品优势">产品优势</h2>
+<ul>
+<li>将主网潮流与优化、配微网三相计算及数值优化组合为面向控制和分析的通用计算能力。</li>
+<li>同一物理模型可服务于方案设计、实时决策、仿真与控制器验证，便于复用模型及算法。</li>
+<li>支持根据计算规模选择嵌入式调用或独立计算节点，方便客户形成不同算力档次的产品。</li>
+</ul>
+<h2 id="技术资料">技术资料</h2>
+<ul>
+<li><a href="../dss/docs/tensoreval.html">TensorEval 主指南</a></li>
+<li><a href="../rspower/docs/OPF.html">RSPower 最优潮流算法说明</a></li>
+<li><a href="../dss/helics/td_tsa_dsa/README.html">主配协同参考案例</a>及<a href="../dss/helics/transmission_distribution_microgrid/README.html">主配微协同参考案例</a></li>
+<li><a href="../dss/docs/dsa_function_reference.html">配电网函数与数据表参考</a></li>
+<li><a href="../dss/docs/native_workflow_reference.html">原生工作流与物理快照</a></li>
+<li><a href="../dss/docs/opendss_compatibility_matrix.html">模型兼容范围</a></li>
+<li><a href="../dss/docs/simulation_recipes.html">仿真配方</a></li>
+<li><a href="../rspower/README.html">RSPower 算法与案例导航</a></li>
+<li><a href="../docs/grid-simulation.html">主配微仿真技术导航</a>及<a href="README.html">产品总览</a></li>
+</ul>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

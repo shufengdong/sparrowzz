@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>策略案例与AOE业务控制归属 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%BD%93%E5%89%8D%E7%BB%9F%E4%B8%80%E5%85%A5%E5%8F%A3">当前统一入口</a></li><li class="level-2"><a href="#%E5%89%8D%E4%B8%89%E4%B8%AA%E8%AE%BA%E6%96%87%E6%A1%88%E4%BE%8B%E8%BF%81%E7%A7%BB%E8%AE%B0%E5%BD%95">前三个论文案例迁移记录</a></li><li class="level-3"><a href="#%E8%BF%81%E7%A7%BB%E5%89%8D%E8%87%AA%E4%B8%BB%E6%8E%A7%E5%88%B6%E8%AE%B0%E5%BD%95">迁移前自主控制记录</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/README.md">GitHub 原文 ↗</a><span>dss/strategies/README.md</span></div><h1 id="策略案例与aoe业务控制归属">策略案例与AOE业务控制归属</h1>
+<p>当前案例按运行成功与有效输出验收，OpenDSS 独立对标工具及下述既有数值作为可选研究和历史记录；详见<a href="../docs/example_acceptance.html">案例验收规则</a>。</p>
+<p>本目录包含七个案例和共享工具。运行中的策略判断、求解顺序、协调状态、反馈修正、重试和停止条件由真实AOE事件、表达式、求解动作及局部状态完成。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>当前业务控制入口</th>
+<th>外部程序职责</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../../dss/strategies/low_voltage_cap/model.csv">低电压观察</a></td>
+<td>AOE判定电压，仅<code>NONE</code>观察动作</td>
+<td>原生QSTS推进与量测；此例不主动投切电容</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/strategies/switch_control/model.csv">开关控制</a></td>
+<td>AOE电压条件和开关设点</td>
+<td>原生设备绑定、执行延时及QSTS</td>
+</tr>
+<tr>
+<td><a href="ieee13_pv_voltage_control/README.html">IEEE13光伏电压控制</a></td>
+<td><code>native/main.rss</code>在tensoreval原生QSTS执行AOE三相无功控制与20秒延时</td>
+<td>离线派生输入、启动前身份及独立逐时逐相验收</td>
+</tr>
+<tr>
+<td><a href="ieee123_microgrid_aoe/README.html">IEEE123双AOE微网</a></td>
+<td><code>native/main.rss</code>经<code>ds_aoe_snapshot</code>在tensoreval执行双CSV、分钟物理反馈和唯一能量提交</td>
+<td>离线配置、运行前冻结、独立验收；不调用专用示例程序</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_restoration_aoe/README.md">IEEE123故障恢复</a></td>
+<td><code>native/main.rss</code>在tensoreval内运行AOE恢复MILP及原生PSA物理；发布完整拓扑/参考源/资源命令</td>
+<td>离线生成与独立OpenDSS验收；薄启动器仅记录身份并启动一次CLI</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/decc_admm_aoe/README.md">DECC分布式调度</a></td>
+<td><code>native/main.rss</code>在tensoreval内运行完整控制CSV和96个原生物理快照</td>
+<td>离线生成与独立验收，无外部协调、求解或物理运行</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee33_stochastic_aoe/README.md">IEEE33随机协调</a></td>
+<td><code>native/main.rss</code>在tensoreval内完成训练、三策略回放、4503个物理快照及结算</td>
+<td>离线场景生成与独立验收，无外部AOE或物理进程</td>
+</tr>
+</tbody>
+</table></div>
+<p>七个案例的当前入口均可由tensoreval独立运行。低电压与开关使用目录外已有RSS；其余五例由各自<code>native/main.rss</code>进入原生仿真。专用Rust示例与旧桥接入口保留为历史对照，当前主链不依赖它们。批量工具只枚举独立实验，不承担运行期业务判断。</p>
+<p><code>paper_reproductions</code>是<a href="paper_reproductions/README.html">共享运行工具</a>，不是第八个案例。后三例现在由同一个tensoreval进程通过<code>aoe_workflow</code>执行AOE，再通过<code>ds_pf_batch</code>把真实命令绑定到原生网络；没有桥接子进程或Python业务/物理循环。通用工作流库只扫描AOE、传递失败、落实资源上限并交付最终状态，不按案例名、微网、价格或残差选择下一业务步骤。失败请求完整回滚，不交付旧命令。</p>
+<p>物理仿真、设备端口映射、单位换算和运行日志由tensoreval及原生库完成，独立拒绝性验收由验收工具完成。完整实验的场景/基线枚举属于输入配置。开关的30秒、IEEE13的20秒点表延时保留为通用设备执行配置，由原生队列实现；该队列没有案例专属控制分支，不是额外的业务调度器。</p>
+<p>实现边界、数学与事务约束、论文来源及历史验证经验见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/paper_reproductions/docs/technical-contract.md">论文案例技术契约</a>。</p>
+<h2 id="当前统一入口">当前统一入口</h2>
+<p>IEEE13 光伏调压与 IEEE123 双 AOE 微网的完整原生脚本也可以由 <code>tensoreval-hil --df</code> 执行；
+<code>--hil-config</code> 只分配外部控制器、研究和模型，保留必要的独立配置文件，不复制网络或物理时间轴。
+构建、真实扫描记录和案例命令见 <a href="../docs/tensoreval-hil.html">HIL 使用说明</a>。</p>
+<p>IEEE123双AOE采用声明式设备映射，复用公开快照事务；没有候选时不推进能量，AOE接受后才提交。IEEE13使用原BMOPF网络派生输入与原V3策略，全时步结果通过<code>result_steps=&quot;all&quot;</code>显式请求。通用接口见<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/docs/aoe-snapshot.md">配置合同</a>，实施契约与结论见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/PSA_IMPORT_AND_RELEASE.md">PSA 导入与发布契约</a>及两个案例目录的 README。</p>
+<p>前一批<a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">七案例统一入口验收索引</a>保留该批运行与身份记录；原始结果不提交Git。</p>
+<p>离线 AOE 事件图构造和求解模型导出统一由 <code>dss/tools/aoe_build.py</code> 提供。2026-12-11 的入口整理删除了旧 Python 桥接客户端、宿主及专用 <code>workflow.py</code>，三例实际重生成的 58 份 CSV 与点表保持原字节；该版本的运行与独立验收见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/paper_reproductions/entrypoint-cleanup-verification.md">入口整理验证</a>。历史冻结身份保留原运行范围。全域入口、输出格式、证据范围及 HELICS 边界见<a href="../docs/example_entrypoints.html">示例目录</a>。</p>
+<h2 id="前三个论文案例迁移记录">前三个论文案例迁移记录</h2>
+<p>2026-12-11完成三例原生迁移：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>正式原生结果</th>
+<th>实际控制效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEEE123恢复</td>
+<td><a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">正式验收</a>；两模式及7项负例通过</td>
+<td>恢复价值631.0→860.7；3个独立参考源与1个协同参考源均正确求解</td>
+</tr>
+<tr>
+<td>DECC</td>
+<td><a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">正式验收</a>；96个快照与13项trace检查通过</td>
+<td>并/离网28/19轮，目标差0.312679%/0.0335635%，离网聚合残差0.0923533kW</td>
+</tr>
+<tr>
+<td>IEEE33</td>
+<td><a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">正式验收</a>；4501工作流、7521 MILP、4503物理快照及身份/依赖篡改检查通过</td>
+<td>随机协调平均成本降低6.47%，再调度及偏差成本降低52.25%</td>
+</tr>
+</tbody>
+</table></div>
+<p>三例均逐快照独立对标OpenDSS，原数学、冻结场景、设备容量与安全门槛保留。薄启动器只在执行前保存源/输入及实际二进制身份，然后运行一次CLI；直接执行RSS也能完成仿真，但无运行前身份的数据只能显式作为探测验收，不能冒充正式结果。历史桥接代码仅在明确归档或旧结果快照中保留。</p>
+<p>共享执行迁移通过MEMS完整227项测试、3项原生接口合同（已包含于227项）、1项单次请求事务回归及旧协议9项兼容合同。入口、边界与本地证据索引见<a href="paper_reproductions/README.html">共享说明</a>及<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/PSA_IMPORT_AND_RELEASE.md">PSA 导入与发布契约</a>。</p>
+<h3 id="迁移前自主控制记录">迁移前自主控制记录</h3>
+<p>共享真实求解合同9项、恢复命令集成7项、DECC工作流9项、IEEE33工作流3项及防篡改6项，共34项测试通过。三例独立验收通过，未改场景输入或放宽验收门槛。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>完整运行结果</th>
+<th>本地证据目录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEEE123恢复</td>
+<td>924项检查；独立/协同恢复价值631.0/860.7，与原结果一致</td>
+<td><a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">结果</a></td>
+</tr>
+<tr>
+<td>DECC</td>
+<td>并网28轮、离网19轮；目标差0.312679%/0.0335635%；离网聚合残差0.0923533kW，96个交流工作点通过</td>
+<td><a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">结果</a></td>
+</tr>
+<tr>
+<td>IEEE33</td>
+<td>1500个共同场景、4500个交流快照、7521次真实MILP；迁移前后计划及成本仅有浮点舍入差</td>
+<td><a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">结果</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>DECC本次完整运行没有触发冷启，冷启选择与失败回滚由共享真实求解合同覆盖；案例测试另核对原问题和冷热缓存隔离。前三例迁移时，其余四例仅做入口与控制归属审计；后续双AOE与IEEE13的完整原生验证以上面的当前统一入口记录为准。本地结果与逐扫描日志不提交Git，汇总见<a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">自主控制验收总表</a>。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

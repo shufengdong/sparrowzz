@@ -1,0 +1,103 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>主配微一体化仿真技术导航 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="../products/README.html">产品体系</a><a href="README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%A8%A1%E5%9E%8B%E7%AE%97%E6%B3%95%E4%B8%8E%E6%89%A7%E8%A1%8C%E5%85%A5%E5%8F%A3">模型、算法与执行入口</a></li><li class="level-2"><a href="#%E4%B8%BB%E9%85%8D%E5%BE%AE%E8%BE%B9%E7%95%8C%E4%B8%8E%E6%97%B6%E9%97%B4%E7%BB%84%E7%BB%87">主配微边界与时间组织</a></li><li class="level-2"><a href="#%E5%8F%82%E8%80%83%E6%A1%88%E4%BE%8B%E8%B7%AF%E7%BA%BF">参考案例路线</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/docs/grid-simulation.md">GitHub 原文 ↗</a><span>docs/grid-simulation.md</span></div><h1 id="主配微一体化仿真技术导航">主配微一体化仿真技术导航</h1>
+<p><a href="README.html">技术导航</a> · <a href="../products/simulation-validation.html">电网仿真产品</a> · <a href="../products/power-system-engine.html">电力计算引擎产品</a></p>
+<p>主网平衡交流模型与配电网、微电网三相模型采用各自适合的计算方法。仿真工具通过明确的接口物理量、时间轴和运行配置组织独立研究及联合仿真。</p>
+<h2 id="模型算法与执行入口">模型、算法与执行入口</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>研究类型</th>
+<th>计算核心</th>
+<th>数据入口及技术资料</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输电网 PF、OPF、状态估计算法</td>
+<td>RSPower</td>
+<td><a href="../rspower/README.html">RSPower 算法及运行入口</a>，TSA 公开会话提供 PF、OPF 与时序研究；状态估计另见算法脚本</td>
+</tr>
+<tr>
+<td>输电网时序及周期 OPF</td>
+<td>PSA TSA、RSPower</td>
+<td><a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/rspower_transmission_timeseries.md">输电网时序与 DataFrame 合同</a></td>
+</tr>
+<tr>
+<td>独立配微网、三相设备与控制</td>
+<td>PSA DSA、AOE</td>
+<td><a href="../dss/docs/dsa_function_reference.html">DSA 函数</a>、<a href="../dss/docs/tensoreval.html">TensorEval</a></td>
+</tr>
+<tr>
+<td>主配协同</td>
+<td>PSA TD、TSA、DSA</td>
+<td><a href="https://github.com/shufengdong/eig-rc/blob/master/psa/schemas/td/v1/README.md">主配机器合同</a>、<a href="../dss/helics/td_tsa_dsa/README.html">IEEE118／123 案例</a></td>
+</tr>
+<tr>
+<td>配微与主配微联合 QSTS</td>
+<td>TensorEval-HELICS</td>
+<td><a href="../dss/docs/tensoreval-helics.html">HELICS 指南</a>、<a href="../dss/docs/helics-input-reference.html">输入</a>、<a href="../dss/docs/helics-result-reference.html">结果</a></td>
+</tr>
+<tr>
+<td>外部控制器及策略闭环</td>
+<td>TensorEval-HIL</td>
+<td><a href="../dss/docs/tensoreval-hil.html">HIL 指南</a>、<a href="controller-integration.html">控制器集成</a>、<a href="reference-platform.html">参考平台</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="主配微边界与时间组织">主配微边界与时间组织</h2>
+<p>在主配接口中，主网使用平衡交流电压作为配网边界的来源，经声明的变比和相角处理生成三相电压。馈线功率转换为主网接口负荷，按照案例规范组合背景负荷。配微接口使用 PCC 三相电压与有功、无功进行耦合，基准电压、功率方向、单位、接口损耗和连接母线由模型与案例显式定义。</p>
+<p>现有主配案例使用跨步显式交换，主配微层级案例在主配边界使用跨步交换、在配微边界使用同一时点固定点迭代。主网周期 OPF、配微 QSTS、RMS 事件推进及设备控制分别遵循对应工具声明的时间合同。</p>
+<p>输入格式、接口相量、固定点收敛、结果主键、时间同步与失败条件由<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/schemas/td/v1/README.md">主配协同合同</a>、<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-helics/docs/hierarchical-qsts.md">层级 QSTS 合同</a>及<a href="../dss/docs/helics-input-reference.html">HELICS 输入参考</a>维护。上级 <code>eig-rs</code> 模块链接用于完整工作区的开发集成。</p>
+<h2 id="参考案例路线">参考案例路线</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>研究重点</th>
+<th>运行入口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../rspower/examples/runpf_case30.txt">IEEE30 主网</a></td>
+<td>RSPower 交流潮流</td>
+<td>TensorEval 数值脚本模式</td>
+</tr>
+<tr>
+<td><a href="../../../dss/basic/ieee13_power_flow.rss">IEEE13 配网</a></td>
+<td>三相潮流</td>
+<td><code>tensoreval --df</code></td>
+</tr>
+<tr>
+<td><a href="../dss/helics/ieee34_one_microgrid/README.html">IEEE34 加一个微网</a></td>
+<td>配微 PCC 耦合</td>
+<td><code>tensoreval-helics cosim run</code></td>
+</tr>
+<tr>
+<td><a href="../dss/helics/ieee34_three_microgrids/README.html">IEEE34 加三个微网</a></td>
+<td>多微网协同</td>
+<td><code>tensoreval-helics cosim run</code></td>
+</tr>
+<tr>
+<td><a href="../dss/helics/td_tsa_dsa/README.html">IEEE118／IEEE123</a></td>
+<td>主网周期 OPF、配网时序与跨步协同</td>
+<td><code>tensoreval-helics qsts td-run</code></td>
+</tr>
+<tr>
+<td><a href="../dss/helics/transmission_distribution_microgrid/README.html">IEEE118／IEEE34／ISource</a></td>
+<td>三层模型及联合 QSTS</td>
+<td><code>tensoreval-helics qsts hierarchical-run</code></td>
+</tr>
+<tr>
+<td><a href="../dss/hil/plcc_ieee123/README.html">IEEE123 微网双 AOE</a></td>
+<td>外部控制器通信与策略比较</td>
+<td><code>tensoreval-hil controller</code> 和 <code>plcc</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>各案例说明、<a href="../../../dss/helics/examples.json">HELICS 原生清单</a>与<a href="../dss/docs/example_acceptance.html">仿真案例验收规则</a>定义实际运行命令、适用范围、参考数据和验收要求。外部实物依据实际协议和实验接口接入。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

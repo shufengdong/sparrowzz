@@ -1,0 +1,653 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>验证与故障排查 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#1-%E6%9C%80%E5%B0%8F%E9%AA%8C%E8%AF%81%E6%B5%81%E7%A8%8B">1. 最小验证流程</a></li><li class="level-3"><a href="#bundle-%E9%AA%8C%E8%AF%81">Bundle 验证</a></li><li class="level-2"><a href="#2-%E5%BD%93%E5%89%8D%E6%A1%88%E4%BE%8B%E7%9A%84%E5%AF%B9%E7%85%A7%E8%A7%84%E5%88%99">2. 当前案例的对照规则</a></li><li class="level-2"><a href="#3-%E7%94%9F%E6%88%90%E5%8F%AF%E9%9D%A0-opendss-%E5%9F%BA%E5%87%86">3. 生成可靠 OpenDSS 基准</a></li><li class="level-2"><a href="#4-%E8%A7%A3%E6%9E%90%E5%92%8C%E7%BC%96%E8%AF%91%E9%94%99%E8%AF%AF">4. 解析和编译错误</a></li><li class="level-3"><a href="#expected-%E8%AF%AD%E5%8F%A5%E6%97%A0%E6%B3%95%E8%A7%A3%E6%9E%90">expected ...、语句无法解析</a></li><li class="level-3"><a href="#dataframe-mixed-graph-only-accepts-variable-declarations">DataFrame mixed graph only accepts variable declarations</a></li><li class="level-3"><a href="#unknown-variable--frame">unknown variable / frame</a></li><li class="level-3"><a href="#%E8%BF%94%E5%9B%9E%E6%95%B0%E9%87%8F%E4%B8%8D%E5%8C%B9%E9%85%8D">返回数量不匹配</a></li><li class="level-2"><a href="#5-dataframe-schema-%E9%94%99%E8%AF%AF">5. DataFrame schema 错误</a></li><li class="level-3"><a href="#missing-column--invalid-rowcolumn">missing column / invalid row,column</a></li><li class="level-3"><a href="#%E7%B1%BB%E5%9E%8B%E6%97%A0%E6%B3%95%E8%BD%AC%E6%8D%A2">类型无法转换</a></li><li class="level-3"><a href="#csv-%E6%97%A0%E6%B3%95%E4%BF%9D%E5%AD%98-liststruct-%E7%AD%89%E5%B5%8C%E5%A5%97%E5%88%97">CSV 无法保存 List/Struct 等嵌套列</a></li><li class="level-3"><a href="#unknownduplicate-result">unknown/duplicate result</a></li><li class="level-2"><a href="#6-dss-%E5%AF%BC%E5%85%A5%E9%94%99%E8%AF%AF">6. DSS 导入错误</a></li><li class="level-3"><a href="#--study-%E4%B8%8E-snapshot-%E8%B7%AF%E7%94%B1">--study 与 Snapshot 路由</a></li><li class="level-2"><a href="#7-%E6%B1%82%E8%A7%A3%E5%92%8C%E6%95%B0%E5%80%BC%E5%B7%AE%E5%BC%82">7. 求解和数值差异</a></li><li class="level-3"><a href="#%E5%8E%9F%E5%A7%8B-api-%E4%B8%8E%E9%AB%98%E7%B2%BE%E5%BA%A6%E7%8B%AC%E7%AB%8B%E5%8F%82%E8%80%83">原始 API 与高精度独立参考</a></li><li class="level-3"><a href="#%E5%8E%9F%E7%94%9F-aoe-%E6%8E%A5%E5%8F%A3%E9%94%99%E8%AF%AF">原生 AOE 接口错误</a></li><li class="level-3"><a href="#%E6%B7%B7%E5%90%88%E7%A0%94%E7%A9%B6-selector--%E9%98%B6%E6%AE%B5%E9%94%99%E8%AF%AF">混合研究 selector / 阶段错误</a></li><li class="level-3"><a href="#%E4%B8%8D%E6%94%B6%E6%95%9B">不收敛</a></li><li class="level-3"><a href="#%E7%94%B5%E5%8E%8B%E6%95%B4%E4%BD%93%E5%81%8F%E5%B7%AE">电压整体偏差</a></li><li class="level-3"><a href="#%E4%B8%AA%E5%88%AB%E7%9B%B8%E6%88%96%E6%9C%AB%E7%AB%AF%E7%AC%A6%E5%8F%B7%E7%9B%B8%E5%8F%8D">个别相或末端符号相反</a></li><li class="level-3"><a href="#qsts-%E7%AC%AC%E4%B8%80%E4%B8%AA%E7%82%B9%E9%94%99%E4%BD%8D">QSTS 第一个点错位</a></li><li class="level-3"><a href="#aoe-%E7%AD%96%E7%95%A5%E5%90%AF%E7%94%A8%E5%A4%B1%E8%B4%A5">AOE 策略启用失败</a></li><li class="level-3"><a href="#%E8%B0%90%E6%B3%A2%E5%BE%88%E6%85%A2">谐波很慢</a></li><li class="level-2"><a href="#8-%E6%9A%82%E6%80%81%E4%BB%BF%E7%9C%9F%E6%8E%92%E6%9F%A5">8. 暂态仿真排查</a></li><li class="level-3"><a href="#timeline-%E6%88%96-dynamic-%E6%97%B6%E9%92%9F%E5%A4%B1%E8%B4%A5">timeline 或 Dynamic 时钟失败</a></li><li class="level-3"><a href="#%E5%90%8C%E4%B8%80%E6%97%B6%E5%88%BB%E5%87%BA%E7%8E%B0%E9%87%8D%E5%A4%8D%E7%BB%93%E6%9E%9C">同一时刻出现重复结果</a></li><li class="level-3"><a href="#%E6%9A%82%E6%80%81%E8%BF%90%E8%A1%8C%E6%88%90%E5%8A%9F%E4%BD%86%E4%BF%9D%E6%8A%A4%E7%BB%93%E6%9E%9C%E4%B8%8D%E5%AF%B9">暂态运行成功但保护结果不对</a></li><li class="level-3"><a href="#vccs-%E6%B3%A2%E5%BD%A2%E5%8F%82%E6%95%B0%E6%88%96%E7%8A%B6%E6%80%81%E5%A4%B1%E8%B4%A5">VCCS 波形参数或状态失败</a></li><li class="level-3"><a href="#v13-monitor-%E6%88%96-v14-%E5%88%9D%E5%A7%8B%E5%8C%96%E4%BA%A4%E6%8E%A5%E5%A4%B1%E8%B4%A5">V13 Monitor 或 V14 初始化交接失败</a></li><li class="level-3"><a href="#%E6%9A%82%E6%80%81%E6%95%B0%E5%80%BC%E6%AF%94%E8%BE%83%E5%9C%A8%E4%BA%8B%E4%BB%B6%E9%99%84%E8%BF%91%E6%94%BE%E5%A4%A7">暂态数值比较在事件附近放大</a></li><li class="level-2"><a href="#9-%E6%96%B0%E8%84%9A%E6%9C%AC%E5%90%88%E5%85%A5%E5%89%8D%E6%A3%80%E6%9F%A5%E8%A1%A8">9. 新脚本合入前检查表</a></li><li class="level-2"><a href="#hil-%E5%85%A5%E5%8F%A3%E4%B8%8E%E7%BB%93%E6%9E%9C%E6%8E%92%E6%9F%A5">HIL 入口与结果排查</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/validation_and_troubleshooting.md">GitHub 原文 ↗</a><span>dss/docs/validation_and_troubleshooting.md</span></div><h1 id="验证与故障排查">验证与故障排查</h1>
+<p>先按<a href="README.html">工具总索引</a>确定当前执行路径，避免在不同输入和结果合同之间套用参数：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>先检查</th>
+<th>继续排查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tensoreval</code></td>
+<td>RSS/DSS/bundle、功能与后端、具名表和导出</td>
+<td>本页的解析、schema、求解与暂态章节；<a href="tensoreval.html">主指南</a></td>
+</tr>
+<tr>
+<td><code>tensoreval-hil</code></td>
+<td><code>--scenario</code>、完整 RSS 或 <code>controller</code> 配置，策略报告与退出码</td>
+<td><a href="#hil-%E5%85%A5%E5%8F%A3%E4%B8%8E%E7%BB%93%E6%9E%9C%E6%8E%92%E6%9F%A5">HIL 入口与结果</a>、<a href="tensoreval-hil.html">主指南</a></td>
+</tr>
+<tr>
+<td><code>tensoreval-helics</code></td>
+<td>capabilities/contract、案例资源、角色日志与联邦时间</td>
+<td><a href="tensoreval-helics.html">主指南</a>、<a href="../../../../dss/docs/catalog/helics-errors.json">稳定错误码</a>和<a href="tensoreval-helics.html#version-matching">兼容合同</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>RSS 脚本的验证分三层：语法和依赖图、DataFrame/分析契约、与独立基准的数值一致性。
+“脚本能运行”只覆盖前两层；需要声明 OpenDSS 数值等价时，还必须完成第三层。
+当前目录要求按<a href="example_acceptance.html">案例验收规则</a>确定，不能把运行成功直接写成数值对标通过。
+文档和目录的静态一致性检查不代替这三层实际执行；维护命令见<a href="README.html#%E6%96%87%E6%A1%A3%E7%BB%B4%E6%8A%A4%E4%B8%8E%E7%94%9F%E6%88%90%E8%BE%B9%E7%95%8C">文档维护</a>。</p>
+<h2 id="1-最小验证流程">1. 最小验证流程</h2>
+<p>先运行脚本：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
+</code></pre>
+<p>再运行使用相同网络和分析类型的对照脚本：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_daily_qsts.rss
+</code></pre>
+<p>谐波整网计算应使用发布版 <code>tensoreval</code>：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss
+</code></pre>
+<p>Normal（<code>current_injection</code>）与 Newton 的静态潮流、QSTS 和状态估计需要包含 Native 稀疏后端
+（MUMPS 或 MKL）的安装版本。算法选择异常时先区分通用 <code>ds_pf</code> / <code>ds_qsts</code> 的
+<code>para.algorithm</code>、固定门面的忽略字段，以及 execution/mixed sequence 的 <code>para.solver</code>；
+<code>solver=normal</code> 已有效并固定 Normal，显式路由的冲突算法会被拒绝。详见
+<a href="dsa_function_reference.html#3-%E9%9D%99%E6%80%81%E6%BD%AE%E6%B5%81">潮流参考</a>及<a href="dsa_function_reference.html#%E7%9B%B4%E6%8E%A5%E8%B0%83%E7%94%A8%E4%B8%8E%E5%8F%97%E7%AE%A1%E7%9B%AE%E5%BD%95%E8%BE%B9%E7%95%8C">直接调用与受管目录边界</a>。</p>
+<h3 id="bundle-验证">Bundle 验证</h3>
+<p>便携 <code>.rssbundle</code> 直接作为 <code>tensoreval</code> 的唯一输入：</p>
+<pre><code class="language-bash">tensoreval path/to/case.rssbundle
+</code></pre>
+<p>运行器依次校验 manifest schema、规范化相对路径与文件存在性、文件哈希、外部输入 schema，
+然后才解析和执行 <code>main.rss</code>，最后核对结果名称与顺序。因此被修改的脚本或 DSS 文件会以
+<code>TENSOREVAL.RSS.BUNDLE.HASH_MISMATCH</code> 失败，不会先进入解析器。不要手工修改已发布 bundle；应从
+源 DSS 重新构建。移动整个 bundle 不影响运行；删除原始 DSS 文件树也不影响运行。若转换时
+依赖根目录推断不符合项目布局，应使用
+<code>tensoreval --dss-to-rss --mode bundle --source-root DIR INPUT.dss</code> 重新生成。</p>
+<p>manifest schema v2/v3 还会校验 <code>projection</code> 和 <code>managed.rss</code> 的哈希；v3 用于有序研究序列，
+不能把多个阶段拆成彼此无状态的独立调用。命令行直接复放 bundle 时
+执行 <code>main.rss</code>；zjudss V4 应读取 <code>projection.profile</code>、导入 DataFrame 资源后执行
+<code>managed.rss</code>。受管入口出现 <code>.dss</code>、<code>import_dss</code>、<code>source_root</code> 或 URL 表示 bundle 合同损坏，
+必须重新生成，禁止在服务器上补路径。</p>
+<h2 id="2-当前案例的对照规则">2. 当前案例的对照规则</h2>
+<p>发布前集成测试直接执行 <code>sparrowzz/dss/basic/*.rss</code>，并复用
+<code>psa/tests/bmopf</code> 的 OpenDSS CSV 基准。当前规则为：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>比较量</th>
+<th>误差定义</th>
+<th style="text-align:right">容差</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEEE13/34/123 静态潮流</td>
+<td>每个 bus/phase 的复电压</td>
+<td><code>abs(actual-reference) / max(abs(reference), 1)</code></td>
+<td style="text-align:right"><code>1e-3</code></td>
+</tr>
+<tr>
+<td>IEEE13/34 谐波</td>
+<td>每个 harmonic/bus/phase 的复电压</td>
+<td>同上</td>
+<td style="text-align:right"><code>&lt; 1e-3</code></td>
+</tr>
+<tr>
+<td>IEEE13 短路</td>
+<td><code>voc</code>, <code>v_f</code>, <code>i_f</code> 的第一参与相复相量</td>
+<td>同上</td>
+<td style="text-align:right"><code>&lt; 5e-3</code></td>
+</tr>
+<tr>
+<td>IEEE34 短路</td>
+<td>同上</td>
+<td>同上</td>
+<td style="text-align:right"><code>&lt; 1e-4</code></td>
+</tr>
+<tr>
+<td>4Bus Daily QSTS</td>
+<td>每个 sample-time/bus/phase 的复电压</td>
+<td>同上</td>
+<td style="text-align:right"><code>&lt; 1e-3</code></td>
+</tr>
+<tr>
+<td>Distance Relay Dynamic</td>
+<td>稳态窗口的母线复电压/支路复电流、事件和 9 组 Relay 终态</td>
+<td>数值按缩放误差；事件按顺序和时刻</td>
+<td style="text-align:right">数值 <code>&lt; 3.4e-8</code>，事件最大差 1 个 10 ms 样本</td>
+</tr>
+<tr>
+<td>TD21 Relay Dynamic</td>
+<td>稳态窗口的母线复电压/支路复电流、29 个事件和 9 组 Relay 终态</td>
+<td>数值按缩放误差；动作按顺序、次数和时刻</td>
+<td style="text-align:right">数值 <code>&lt; 5.7e-8</code>，累计动作时钟差最大 4 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此 dff_script 与 PSA 使用同一批 OpenDSS fixture，但“所有 PSA 测试共用一个容差”并不
+成立。PSA 不同对象族和量测有各自的 <code>QuantitySpec</code> 与 tolerance。新增 RSS 案例时，应复用
+它所对应的 PSA 基准和误差定义，而不是复制某个无关案例的阈值。</p>
+<p>QSTS 的结果时间是步末，曲线在步首采样。4Bus 对照把输出 <code>time</code> 减去 <code>step_size_s</code> 后再
+与 OpenDSS 的 sample time 连接。这是当前时间契约，不应通过平移 CSV 来掩盖 off-by-one。</p>
+<h2 id="3-生成可靠-opendss-基准">3. 生成可靠 OpenDSS 基准</h2>
+<ol>
+<li>保留同一份 <code>.dss</code> 网络与需要验证的有序命令流；独立 Python/driver 按相同源顺序运行，
+不通过删除保护、计量或开关命令把未支持案例改成成功。</li>
+<li>固定 OpenDSS 版本、control mode、tap/state、负荷电压模型和求解模式；
+PSA 显式设 <code>line_model=exact</code>，默认 Modified 忽略线路两端并联导纳，不能用于原生一致性断言。</li>
+<li>以复数实部/虚部导出原始量，避免先舍入幅值和角度。</li>
+<li>保存稳定键：母线为 <code>lower(bus), phase</code>，谐波再加 <code>harmonic</code>，时间序列再加采样时刻。</li>
+<li>对所有预期键做一一覆盖检查；不能只比较两个结果的交集。</li>
+<li>在误差报告中保存最大误差键、actual、reference、误差公式和阈值。</li>
+</ol>
+<p>角度比较前要统一单位。PF <code>bus_phase.v_ang</code> 使用 rad；谐波输出
+<code>voltage_angle</code> 使用 degree。OpenDSS 的端口电流通常以流入元件为正，比较线路末端电流前
+要按 <code>branch_flow</code> 的方向约定转换符号。</p>
+<h2 id="4-解析和编译错误">4. 解析和编译错误</h2>
+<h3 id="expected-语句无法解析"><code>expected ...</code>、语句无法解析</h3>
+<ul>
+<li>每条赋值/调用以 <code>;</code> 结束；</li>
+<li>多返回值写成 <code>[a, b] = function(...)</code>；</li>
+<li>注释使用 <code>//</code> 或 <code>/* ... */</code>；</li>
+<li><code>#include</code> 是预处理指令，不是普通函数调用。</li>
+</ul>
+<h3 id="dataframe-mixed-graph-only-accepts-variable-declarations"><code>DataFrame mixed graph only accepts variable declarations</code></h3>
+<p><strong>触发条件</strong>：<code>tensoreval --df</code> 的顶层程序中出现了变量声明以外的语句。最常见原因是在结果
+声明后追加裸变量，试图显式选择输出：</p>
+<pre><code class="language-text">// 错误：第二行的 result; 是裸表达式
+result = select(col(value), input);
+result;
+</code></pre>
+<p>正确修改是删除裸表达式，只保留产生结果的具名声明：</p>
+<pre><code class="language-text">// 正确：最大依赖层的 result 绑定会自动成为输出
+result = select(col(value), input);
+</code></pre>
+<p>函数结果的左侧绑定已经建立依赖图节点。<code>if</code>、<code>for</code>、<code>return</code> 等普通 RustScript 语句也不能
+直接放在 <code>--df</code> 顶层；需要数值控制流时，把它放在 <code>name = { ... };</code> 声明右侧。<strong>不要把给
+裸变量补分号写成修复方法</strong>：<code>result</code> 和 <code>result;</code> 都不是变量声明，只有 <code>NAME = RHS;</code> 或
+<code>[NAME1, NAME2] = RHS;</code> 才合法。</p>
+<h3 id="unknown-variable--frame">unknown variable / frame</h3>
+<p>RSS 图按变量依赖求值。裸标识符在表达式参数中常被翻译为字符串字面量；DataFrame 位置的
+名称则必须已由输入或前一条语句定义。列引用使用 <code>col(name)</code>，多列选择使用 <code>cols(a,b)</code>。</p>
+<h3 id="返回数量不匹配">返回数量不匹配</h3>
+<p><code>para.result</code> 决定 DSA 多返回值的数量和顺序。若写入
+<code>&quot;bus_phase,summary&quot;</code>，左侧必须正好有两个绑定：</p>
+<pre><code class="language-text">[voltage, summary] = ds_radial_pf(..., para);
+</code></pre>
+<h2 id="5-dataframe-schema-错误">5. DataFrame schema 错误</h2>
+<h3 id="missing-column--invalid-rowcolumn">missing column / invalid row,column</h3>
+<p>先定位函数的位置参数，再对照 <a href="dataframe_schema_reference.html">DataFrame schema 参考</a>。完整
+网络形式的前 20 张表是固定顺序；QSTS 另外 13 张研究表也是固定顺序，启用 AOE 策略时再在
+末尾追加第 34 个 <code>strategy</code> 表。零行表可以占可选位置，非空的错误表会进入解析器并在具体
+行列失败。</p>
+<h3 id="类型无法转换">类型无法转换</h3>
+<p>常见原因包括：</p>
+<ul>
+<li>本应是 <code>list&lt;str&gt;</code> 的 <code>terminal_map</code> 被构造成单个字符串；</li>
+<li><code>tcc_curve.c_array/t_array</code> 不是列表或长度与 <code>npts</code> 不等；</li>
+<li><code>number</code>, <code>shots</code>, <code>terminal</code> 等整数语义由浮点或字符串产生了非整数值；</li>
+<li>同一 <code>load_shape</code> 的 <code>period_s/interpolation/use_actual</code> 不一致；</li>
+<li>用 null 表示缺省，但该列的解析器要求有限数值。</li>
+</ul>
+<h3 id="csv-无法保存-liststruct-等嵌套列">CSV 无法保存 List/Struct 等嵌套列</h3>
+<p><code>--result-dir</code> 默认使用 CSV。任一所选结果含嵌套 dtype 时，运行器在创建结果目录和文件前
+返回“CSV 不能保存 List 等嵌套列”，求解成功也不会自动转成字符串。使用：</p>
+<pre><code class="language-bash">tensoreval --df --result-dir results --output-format parquet path/to/case.rss
+</code></pre>
+<p>命令行 <code>.dss/.rssbundle</code> 执行使用相同规则。也可先在 RSS 中显式投影成平坦标量列，
+但不能通过丢弃物理身份或相信息来掩盖 schema 差异。</p>
+<h3 id="unknownduplicate-result">unknown/duplicate result</h3>
+<p><code>para.result</code> 会转为小写并按逗号拆分。空项、未知名和重复名都会失败。可用结果必须从
+<a href="dsa_function_reference.html">DSA 函数参考</a> 选择。</p>
+<h2 id="6-dss-导入错误">6. DSS 导入错误</h2>
+<p>导入器采用 fail-closed：有错误诊断时不返回部分网络。优先查看稳定 code 和 category，
+不要依赖 message 文本。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>category/code 类型</th>
+<th>含义</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>UnknownCommand</code></td>
+<td>上游 parser 未识别语句</td>
+<td>检查拼写、版本或拆出执行命令</td>
+</tr>
+<tr>
+<td><code>UnsupportedCommand</code></td>
+<td>命令存在但不属于当前 profile</td>
+<td>把 Solve/Export 等改为 RSS <code>ds_*</code> 和后处理</td>
+</tr>
+<tr>
+<td><code>UnsupportedObject/Property</code></td>
+<td>无无损 DataFrame 映射</td>
+<td>查兼容矩阵，显式构造表或缩小模型</td>
+</tr>
+<tr>
+<td><code>InvalidTopology</code></td>
+<td>引用、端子或几何无法组成网络</td>
+<td>检查对象名、相数和端子映射</td>
+</tr>
+<tr>
+<td><code>IncludeError</code></td>
+<td>include 路径、深度或预算失败</td>
+<td>使用本地入口，检查相对路径和循环引用</td>
+</tr>
+<tr>
+<td><code>UnresolvedReference</code></td>
+<td>曲线、设备或控制目标不唯一/不存在</td>
+<td>使用完整对象名并消除大小写后重名</td>
+</tr>
+<tr>
+<td><code>UnrepresentableStateTransition</code></td>
+<td>有序运行时动作无法映射</td>
+<td>改用显式 QSTS 表或等待对应 adapter 公开</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>import_dss_url</code> 只获取一个远程 source，不能假定它拥有本地目录中的 Redirect 文件树。</p>
+<p>2026-12-09 开关排序与快照修复后的排查边界：</p>
+<ul>
+<li><code>PSA.DSS.EXECUTION.STATE_REPLAY_ORDER_UNREPRESENTABLE</code>：动作后改写同目标的布局或Like等定义，
+当前不能无损重放。初始动作后声明无关对象已支持，不能再把所有后继New/Set都归为不支持。</li>
+<li><code>PSA.DSS.LINE.SWITCH_IMPEDANCE_INVALID</code>：先检查引用及参数；仅由开关引用、无单位的纯序分量
+LineCode 已保留赋值时快照。矩阵、显式Code单位、复制或几何历史不能套用该保留规则，
+也不能用最终raw值替换历史快照来消除诊断。</li>
+<li>IEEE9500 的零导体额定电流准入已补齐，Normal/Emergency 额定值分别保留为无运行限额语义；
+不能再把早期非正载流量诊断当作当前唯一阻塞。现仍有 Generator kVA 映射缺口；完整官方
+入口在锁定原生版本的 Normal/Newton 严格设置下运行 1000 次仍不收敛，不能将其输出当有效参考。</li>
+<li>DOCTechNote 的旧首诊断已被后续实现与发布覆盖：1_1、1_2、2_1 已按有界 Snapshot 合同发布，
+2_2 也已按单个永久相间故障与保护后重算合同发布。2_1 保留原始省略端子的开关动作和 9 个 DOC 保护开断；只在被动矩阵 Snapshot
+与未采样 <code>native_snapshot</code> 区域合同内接纳，Take/Save/自动能量采样等仍拒绝。
+当前边界见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/evidence/protection.md#doc-2-1">DOC 2_1 证据</a>，
+<a href="../../../../dss/rssbundle/evidence/remaining_ordered_parity_2026-12-09.json">旧逐入口证据</a> 只代表当时首诊断。</li>
+</ul>
+<h3 id="--study-与-snapshot-路由"><code>--study</code> 与 Snapshot 路由</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>现象或诊断</th>
+<th>排查与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TENSOREVAL.DSS.CLASSIFY.STUDY_REQUIRED</code></td>
+<td>源只有模型，未指定研究；完整模型可先用 <code>--dss-to-rss --study snapshot --check</code></td>
+</tr>
+<tr>
+<td>无 Solve 模型加 <code>--study execution</code> 仍报缺 Solve</td>
+<td>execution 不追加求解；需要单步稳态研究时使用 snapshot</td>
+</tr>
+<tr>
+<td><code>PSA.DSS.SNAPSHOT_EXECUTION.MODEL_REQUIRED</code></td>
+<td>检查唯一 Circuit、原始无 Solve，以及最终单 epoch、Snapshot、Number=1；不能覆盖已有非 Snapshot 模式</td>
+</tr>
+<tr>
+<td>传入 <code>--study snapshot</code> 却仍生成年度执行计划</td>
+<td>源已有研究命令，当前实现优先按源分类；该参数不是强制覆盖开关</td>
+</tr>
+<tr>
+<td><code>--study auto</code> 或 <code>--study yearly</code> 被拒绝</td>
+<td>这两个值不存在；省略表示自动分类，年度方式由 DSS 命令或显式研究表定义</td>
+</tr>
+<tr>
+<td>运行已有 bundle 时 <code>--study</code> 报联用错误</td>
+<td>它只用于 <code>--dss-to-rss</code> 转换；重新构建符合目标研究的包</td>
+</tr>
+</tbody>
+</table></div>
+<p>静态导入失败后转交执行计划不是忽略诊断；后者仍独立验证依赖、模型和状态语义。
+先查看最终错误族，避免用删除控制/计量声明来强制静态导入。完整规则与例子见
+<a href="dss_to_rss.html#study-selection">研究类型选择</a>。</p>
+<h2 id="7-求解和数值差异">7. 求解和数值差异</h2>
+<h3 id="原始-api-与高精度独立参考">原始 API 与高精度独立参考</h3>
+<p>发布状态须连同参考类型阅读。部分显式 Snapshot 使用 <code>psa/ci/refine_dss_reference.py</code>
+基于原生元件导纳及声明参数计算高精度独立参考，保持固定 <code>1e-3</code> 完整端口门槛；
+原始 OpenDSS API 的近零功率差异及原生算法不收敛证据另外保存。验收阈值未放宽不表示
+参考数据未变化，也不表示原始 API 比较已经全部通过。</p>
+<p>Celso 后续已按该口径发布；早期停止记录是历史证据。检查全部预期物理端口、绕组及控制
+终态的覆盖，不只比较节点电压。高精度参考和 Python 属于离线验收工具，不是运行 bundle
+的依赖。具体范围、原始限制和可重放证据以<a href="../rssbundle/docs/README.html#%E7%BB%93%E6%9E%9C">发布清单</a>为准。</p>
+<h3 id="原生-aoe-接口错误">原生 AOE 接口错误</h3>
+<p><code>SolverBackendUnavailable</code> 表示实际 AOE 模型需要的优化后端未编入。<code>aoe-strategy</code> 与
+<code>with_dsa_mumps</code> 不会自动启用 HiGHS；按模型需要补充 <code>eig-aoe/milp_highs-static</code> 或其他
+已实现后端，构建示例见<a href="native_workflow_reference.html">原生工作流参考</a>。</p>
+<p><code>aoe_workflow</code> 要求单行 spec、唯一非空 request_id、完整命令集合及有限数值；
+<code>ds_pf_batch</code> 还检查绑定重叠、索引、目标类型和逐请求收敛；<code>ds_aoe_snapshot</code> 检查配置、
+时钟、候选预算、真实物理反馈及提交约束。<code>batch_method</code> 使用 <code>normal|radial|newton</code>，
+不能直接填 CLI 值 <code>newton-raphson</code>。这些接口尚无受管 schema，不要套用 QSTS 策略包参数。
+输入与返回表详见<a href="native_workflow_reference.html">原生工作流参考</a>。</p>
+<h3 id="混合研究-selector--阶段错误">混合研究 selector / 阶段错误</h3>
+<p><code>ds_dss_study_sequence</code> 使用 <code>&lt;index&gt;.&lt;result&gt;</code>；<code>study_status</code> 是唯一不带阶段前缀的
+全局结果，且必须显式请求。索引必须非递减，不能重复、缺失或请求初始化专用阶段的电气结果。
+受管 <code>ds_study_sequence</code> 固定 48 参数，<code>sequence_request</code> 必须精确匹配
+<code>study_index:u64,result:str</code>；每行只写一个不带阶段前缀的结果，不能把逗号列表塞进一格。</p>
+<p>当前只注册 Snapshot→Direct/FaultStudy/Harmonic、FaultStudy→Harmonic；未注册的 Daily、
+Yearly、Dynamic 等跨模式组合仍失败关闭。转换器的 <code>--study study-sequence</code> 要求至少两个
+导入阶段，不会给纯模型补齐研究命令。任一阶段失败时不返回成功前缀，先检查阶段转换诊断，
+再检查该阶段本身的对象/求解边界。</p>
+<h3 id="不收敛">不收敛</h3>
+<p>先请求 <code>summary</code> 并缩小到静态潮流。检查电源、孤岛、开关状态、变压器 tap、负荷功率和
+line model。Radial 与 Newton 都失败时，优先检查模型；只有一种失败时，再检查该算法的
+拓扑假设和后端。</p>
+<h3 id="电压整体偏差">电压整体偏差</h3>
+<p>依次检查：源电压/相角、变压器连接和额定基准、线路单位、负荷 W/var 换算、tap 与
+控制器初态。不要先扩大容差。</p>
+<h3 id="个别相或末端符号相反">个别相或末端符号相反</h3>
+<p>检查 <code>terminal_map_*</code> 和 delta/wye 连接。结果连接必须使用 bus/phase 或
+element/terminal/phase 稳定键，不能按行号比较。</p>
+<h3 id="qsts-第一个点错位">QSTS 第一个点错位</h3>
+<p><code>solution.hour/seconds</code> 是步进前的时钟，曲线在这个时刻采样，首个结果标记为
+<code>start + step_size_s</code>。检查曲线 <code>time_s</code>、period/interpolation 和测试中的时刻映射。</p>
+<h3 id="aoe-策略启用失败">AOE 策略启用失败</h3>
+<p>先确认第 34 个 <code>strategy</code> 表的行数和列：零行表示不启用；非空时每行选择一个来源，允许
+<code>strategy_dir</code>、<code>strategy_url</code>、<code>strategy_root</code>、<code>enabled</code>、<code>strategy_id</code> 五列。本地行
+必须有非空安全相对 <code>strategy_dir</code>，本地行要么全部不指定根，要么共享同一个非空
+<code>strategy_root</code>；无显式根时相对进程当前工作目录，不相对 <code>.rss</code> 文件目录。
+远程行使用 HTTPS <code>strategy_url</code>，<code>strategy_dir</code> 与 <code>strategy_root</code> 为 null；未使用的
+来源列可以缺省或为 null，不能用空字符串代替。单行 ID 可省略或为 null；多行 ID 必须
+非空且唯一。<code>enabled=false</code> 仍校验表结构与路径字面值，但不会读取文件或发起网络请求。
+多来源还要求点别名和 AOE 模型 ID 在整个研究内唯一，可写物理目标不能跨策略重复声明。</p>
+<p>远程行还需构建启用 <code>aoe-strategy-remote</code> 并设置 <code>PSA_AOE_ALLOW_REMOTE=1</code>；本地行
+不要求远程门禁。包必须使用 <code>psa.aoe.strategy.bundle</code> / <code>schema_version=1</code>，旧 v1/v2
+不能直接加载。迁移步骤及当前远程验收边界见 <a href="aoe_custom_strategy.html">AOE 自定义控制策略</a>。</p>
+<p>常见错误与处理：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>错误族</th>
+<th>原因</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aoe_strategy_feature_disabled</code></td>
+<td>当前 <code>tensoreval</code> 构建未启用 <code>aoe-strategy</code></td>
+<td>用 <code>--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy</code> 构建</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_not_enabled</code></td>
+<td>未启用策略却请求了 <code>strategy_summary</code>/<code>strategy_step</code>/<code>strategy_audit</code></td>
+<td>去掉运行时侧车，或追加启用的第 34 个策略表；<code>strategy_source</code> 无启用策略时为空表</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_unsupported_mode</code></td>
+<td><code>solution.control_mode</code> 不是显式 <code>TIME</code>/<code>STATIC</code>/<code>EVENT</code></td>
+<td>设置 <code>TIME</code>/<code>STATIC</code>/<code>EVENT</code>；<code>OFF</code> 仍拒绝</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_unsupported_combination</code></td>
+<td>启用策略却走全量落地缓冲路径</td>
+<td>使用支持的流式/收集式门面路径</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_path_invalid</code></td>
+<td>本地目录或声明路径越界，或显式根非法</td>
+<td><code>strategy_root</code> 可为存在的绝对目录；<code>strategy_dir</code> 和声明文件仍须安全相对路径，符号链接不能越界</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_bundle_missing</code></td>
+<td>策略目录、manifest 或声明文件缺失</td>
+<td>按 manifest 声明补齐文件</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_hash_mismatch</code></td>
+<td>文件 SHA-256 与 manifest 声明不符</td>
+<td>重算并更新声明，不要跳过校验</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_manifest_invalid</code></td>
+<td>schema、<code>schema_version</code>、<code>policy_version</code>、字段或声明不合法</td>
+<td>按单一 <code>psa.aoe.strategy.bundle</code> 结构修正</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_disabled</code></td>
+<td>远程源未在构建/运行环境启用</td>
+<td>启用 <code>aoe-strategy-remote</code> 并设置 <code>PSA_AOE_ALLOW_REMOTE=1</code></td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_url_invalid</code></td>
+<td>HTTPS URL 或地址不安全</td>
+<td>使用无凭据/查询的 HTTPS 包地址</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_unreachable</code></td>
+<td>DNS/TLS/连接/HTTP 状态失败</td>
+<td>检查来源可达性和证书</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_redirect</code></td>
+<td>来源返回重定向</td>
+<td>改为最终 HTTPS 地址</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_limit</code></td>
+<td>大小/超时预算超限</td>
+<td>缩小包或拆分策略</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_path_invalid</code></td>
+<td>声明路径越界或非安全 ASCII 相对路径</td>
+<td>修正 manifest 路径</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_invalid_input</code></td>
+<td>strategy 表结构、CSV、绑定、只读写入或时间输入错误</td>
+<td>按错误中的行列、kind 和位置修正</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_unknown_target</code></td>
+<td>目标设备不存在</td>
+<td>核对 <code>element</code> 的设备类前缀和名称</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_ownership_conflict</code></td>
+<td>与原生控制或其他策略争用同一写字段</td>
+<td>移除重叠写目标</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_evaluation_failed</code></td>
+<td>策略表达式或扫描运行失败</td>
+<td>按位置、时步和候选版本信息检查模型</td>
+</tr>
+<tr>
+<td><code>native_time_series_failure</code></td>
+<td>原生 QSTS 失败</td>
+<td>按原生后端诊断处理，不归因于策略</td>
+</tr>
+</tbody>
+</table></div>
+<p>排查复现身份时请求 <code>strategy_source</code>，比较实际 manifest 哈希和来源位置摘要；
+<code>strategy_summary</code> 的扫描次数及 continuation 的兼容摘要不能代替包身份。排查实际命令
+是否应用、取消或保持时查看 <code>strategy_audit</code>；原生控制和保护动作查看 <code>execution_trace</code>。
+启用策略时 <code>fault</code> 与轨迹可以组合，未启用策略的原生 QSTS 路径仍拒绝该组合。</p>
+<p>当前只有单一 schema <code>psa.aoe.strategy.bundle</code>：<code>points</code>/可选 <code>case</code> 对象和有序
+<code>models</code> 数组，<code>schema_version</code> 必须为 1，旧 <code>files</code> 映射不再接受。
+<code>models</code> 顺序就是模型文件加载顺序，AOE ID 跨文件必须唯一。目录加载器只读取声明文件，
+不会自动扫描或加载其他文件；调用公共包校验器时，显式传入的文件映射不能包含未声明项。
+错误必须按稳定文本和 manifest 字段定位，不要通过跳过哈希或改写文件来“修复”。</p>
+<h3 id="谐波很慢">谐波很慢</h3>
+<p>使用 release；只计算需要的 <code>h_max</code>；先在 IEEE13 验证频谱和输出，再扩到更大馈线。
+debug 下 CIGRE-LV 整网谐波可能需要约 30 分钟，不应据此判断死锁。</p>
+<h2 id="8-暂态仿真排查">8. 暂态仿真排查</h2>
+<h3 id="timeline-或-dynamic-时钟失败">timeline 或 Dynamic 时钟失败</h3>
+<p>显式表入口检查 <code>timeline.time_s</code> 是否有限、非空并严格递增。DSS 入口检查 <code>h/step/stepsize</code>
+是否始终为同一个正数，以及多个 <code>Solve</code> 的 <code>hour/sec/seconds</code> 是否连续。不要用非零
+<code>Time=(hour,sec)</code> 重置掩盖回拨；当前 adapter 会 fail closed。</p>
+<p>DSS Dynamic 的时钟按秒字段逐拍累加并按小时进位，连续多个 <code>Solve</code> 共用累计时钟。
+对标时使用实际输出时间与序号，不用 <code>start + tick * step</code> 重建保护到期时刻；
+含 RMS 或波形 VCCS 的设备集对声明式 Fault 的正 <code>OnTime</code>，在实际采样时间严格越过后投入；零 <code>OnTime</code> 初始投入。
+原样 HWDyn 在 Snapshot 后运行 125 步、步长 <code>0.002 s</code>、内部采样 <code>10000 Hz</code>，保留 4 个 Monitor；
+<code>OnTime=0.1 s</code> 的首次投入采样为 <code>t=0.10000000000000007 s</code>，不能按理想十进制边界提前投入。</p>
+<h3 id="同一时刻出现重复结果">同一时刻出现重复结果</h3>
+<p>V12 基础结果中这通常是正确的动作边界，不是重复计算。故障投入/切除、保护到期、普通控制和 FRT 状态变化
+可以在同一个 <code>time_s</code> 形成动作前后多个 <code>sequence</code>。按 <code>(time_s,sequence,身份列)</code> 排序和
+连接，不要只保留每个时间的第一行或最后一行。</p>
+<p>V13 <code>monitor</code> 是例外：它沿用 QSTS Monitor 的 <code>time</code>（秒）和
+<code>monitor,element,terminal,phase,channel</code> 等身份列，不带 <code>sequence</code>；只在外部时点
+（不含初始点）投影同刻最小 <code>sequence</code> 的设备状态。不能把该投影当成完整边界轨迹。
+V14 <code>gfm_state</code> 使用 <code>time_s</code> 和 owner 身份，<code>island_status</code> 使用 <code>epoch,step,island</code>；
+应按各自 schema 连接，不能为扩展表臆造 <code>sequence</code>。</p>
+<h3 id="暂态运行成功但保护结果不对">暂态运行成功但保护结果不对</h3>
+<p>同时检查：</p>
+<ol>
+<li><code>event.applied</code> 和 <code>reason</code> 是否表明输入动作真正执行；</li>
+<li><code>protection_state</code> 的量测、pickup、timer、operation、pending action 和 locked-out；</li>
+<li><code>device_state</code> 的保护 owner、有效连接和断开原因；</li>
+<li><code>device_protection_connection</code> 的 terminal/conductor/phase、owner 连接和聚合连接；</li>
+<li><code>solver_trace.converged</code> 以及残差是否在动作前后都有效。</li>
+</ol>
+<p>Distance/TD21只接纳完整三相端口和整端动作的有界子集。逐导体保护、未验证的VCCS保护/失电/孤岛、
+用户DLL、EMT及未映射Monitor不会退化运行。Generator的有界Time域DynamicEq/DynOut已接纳，
+出错时检查声明顺序、变量唯一绑定、两个DynOut顺序及原始RPN；PVSystem/Storage自定义方程仍拒绝。
+表达式Monitor mode 3必须读取接受态变量／导数，不能拿重新求值结果或最终端流幅值替代。
+严格精度下遇到初始化／耦合不收敛，应先核实显式数值预算进入<code>spec.max_network_iterations</code>，
+不能把预算耗尽的残差直接判为浮点精度下限。配置方法见<a href="tensoreval_cli_reference.html#6-dss-dynamicdynamics-%E8%BE%93%E5%85%A5%E8%A6%81%E6%B1%82">动态CLI输入要求</a>。
+RMS VCCS 应检查严格 JSON <code>rms_dynamics</code>、正电流基值、单相标签或三相 <code>1,2,3</code> 顺序，以及外部参考电源连通性。
+无前置 Snapshot 时，首预测阶段使用 CalcV 串联冷种子；有 Snapshot 时使用已收敛的交接电压，
+对标时应保留原始求解顺序。RMS VCCS 的三相整端单次 Voltage Relay 读取真实相对地电压，动作后在同拍检查
+实际端流、连接状态与六个动态状态；滤波后的 <code>Vrms</code> 用于设备动态状态观测。
+DG_Prot_Fdr 的高精度原生正式门禁覆盖完整 9600 步、7,307,391 项，零失败，最大归一化误差 <code>4.219980826e-6</code>。
+用户明确授权：仅当两侧 I0/I2 幅值均不超过 <code>1e-3 A</code>，以复数实部/虚部及幅值按原 <code>1e-3</code> 门槛验收；
+原始相角的 5750 项失败仍留审计。其他角度、功率和近零 Q 门槛不放宽。
+原生默认精度参考的 975 项失败另行保留，不能宣称默认精度全部通过；证据见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication">发布记录</a>。</p>
+<h3 id="vccs-波形参数或状态失败">VCCS 波形参数或状态失败</h3>
+<p>检查 <code>current_source.waveform_dynamics</code> 是否为严格 JSON、绑定 <code>model=&quot;voltage_controlled&quot;</code>，
+并与 <code>rms_dynamics</code> 互斥。<code>base_voltage_v</code>、<code>sample_frequency_hz</code> 必须有限且为正；
+<code>input_x/input_y</code>、<code>output_x/output_y</code> 必须分别非空等长且有限，两组横坐标严格递增，
+用于 bp2 初始化反查的 <code>output_y</code> 严格递增或严格递减。单点保留原生常量语义；
+<code>denominator/numerator</code> 非空等长且有限，分母首项严格为 1。</p>
+<p>运行时窗口为内部采样频率除以设备基频的截断整数；窗口与每阶段样本均不得超过 <code>1e6</code>，
+滤波器长度不得超过窗口，系数与样本运算预算不得超过 <code>1e8</code>，每步至少一次内部采样。
+原生 PWL 顺序扫描中的近点 <code>1e-5</code> 是数学语义，不能用它放宽数值验收门槛。
+参数 JSON 通过仅表示设备常数合法；基频、窗口及阶段预算仍由独立数学层复核，
+端口与组合准入由网络适配层复核。不要为绕过运行错误而删除这些分层校验。
+检查设备是否为单个波形 VCCS、单相标签 1/2/3，且具有强外部参考与正运行电流基值；
+Independent 混用、DSS bp1/bp2 同引用的共享游标、多波形设备、三相波形、波形保护、
+失电/孤岛/短路/谐波组合均未开放。typed 独立数组允许数值相同。</p>
+<p>波形六状态依次为 <code>Vwave,Iwave,Irms,Ipeak,BP1out,Hout</code>；
+仅出现波形时，<code>device_state</code> 增加可选 <code>vccs_model</code>（<code>rms</code>/<code>waveform</code>）区分六项数组，RMS-only 不增列。
+Monitor 0/1/3 与既有 VI 投影使用真实端口；网络注入使用 <code>Irms*BaseCurr</code> 和实际端电压角，
+不直接注入 <code>Iwave</code>。内部波形采样仍驱动相量网络，不表示 EMT。
+排查预测／校正差异时，分别核对平方窗口及曲线游标、滤波历史及环形索引：前者在两个阶段均接纳，
+后者仅由校正提交；波形初始化使用被动电流相角，RMS 初始化只读取第一相幅值。
+开发维护的模块分工与候选缓冲约束见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/opendss_electromechanical_transient.md#vccs-waveform-dynamics">波形动态合同</a>。
+两个动态字段均为空时旧稳态、RMS 列序及 serde 不变；40 表入口、30 张动态输入位置及 29/30/35 参数不变。
+HWDyn 完整 125 步的 18,974 项固定 <code>1e-3</code> 检查已通过，默认原生参考也通过；
+正式参考、负控制与离线运行证据见 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication">rssbundle 发布记录</a>及其原生归档。</p>
+<h3 id="v13-monitor-或-v14-初始化交接失败">V13 Monitor 或 V14 初始化交接失败</h3>
+<p><code>ds_network_dynamics</code> 接受 29/30/35 参数。29 参数不能请求 <code>monitor</code>，30 参数的末尾是
+<code>monitor</code>，35 参数再追加五张 Snapshot/GFM 交接表；不能把它们插到 <code>para</code> 之前。
+动态 Monitor 对 PVSystem/Storage/VCCS terminal 1 的 mode 0/1/3 及 Fault terminal 1 的 mode 0
+生成单独长表；VCCS 与普通 Line/Transformer 的 VI mode 16/32/48 和 residual 也可物化。
+AutoTrans/Switch 的新增组合、action、显式采样及运行期修改等未表示的缓冲区生命周期继续拒绝。
+新生成的 V13 受管入口须保留完整 16 表，并通过 <code>para.result</code> 显式选择全部结果；不能只按默认值返回电压。</p>
+<p>V14 必须提供完整、身份匹配的 Snapshot 前序和交接，不能拿空表绕过校验。DSS 有界 GFM
+生命周期要求恰好两次 Snapshot、其间一次已声明开关 Line terminal 1 动作、之后一次三相
+Storage/PVSystem 的 GFM 激活再进入一次 Dynamic；其他组合会返回
+<code>PSA.DSS.GFM.DYNAMIC_LIFECYCLE_UNSUPPORTED</code> 或相应拓扑诊断。发布 V14 bundle 还必须
+提供正确的 <code>--locked-source-revision</code>；缺失或不匹配分别报
+<code>GFM_LOCKED_REVISION_MISSING</code> / <code>GFM_LOCKED_REVISION_MISMATCH</code>。</p>
+<p>求解成功后仍检查 <code>gfm_state</code> 与 <code>island_status</code> 的有效性、owner 和分类结果；
+<code>psa_gfm_approx_v1</code> 是有界近似，不能将所有未收敛或限流状态重标为普通收敛。</p>
+<h3 id="暂态数值比较在事件附近放大">暂态数值比较在事件附近放大</h3>
+<p>先用 OpenDSS/PSA 两侧事件的并集确定排除窗口，再比较其余稳态采样。当前已发布 Distance 案例
+排除任一事件前后 1 个外部步长，TD21 排除任一事件前后 5 ms；窗口只用于数值统计，事件顺序、
+次数、动作时刻和最终状态仍须单独比较。完整命令和各版本结果解释见
+<a href="tensoreval_cli_reference.html">tensoreval 暂态参考</a>。</p>
+<h2 id="9-新脚本合入前检查表">9. 新脚本合入前检查表</h2>
+<ul>
+<li><code>.rss</code> 中解释了模型、分析、关键参数和输出；</li>
+<li><code>--df</code> 顶层只有以分号结束的具名声明，结果绑定后没有追加裸变量表达式；</li>
+<li>模型来源明确：独立脚本使用 <code>import_dss</code>，宿主 <code>--input</code> 注入时直接引用绑定名且不重复导入；</li>
+<li>使用完整网络参数，没有依赖含糊的 legacy 短形式；</li>
+<li>所有位置参数与 DSA reference 一致；</li>
+<li>使用 AOE 策略时确认第 34 个 <code>strategy</code> 表、<code>TIME</code>/<code>STATIC</code>/<code>EVENT</code> 模式、目录 manifest 和侧车请求一致；</li>
+<li>OpenDSS 与 RSS 使用同一电气假设和单位；</li>
+<li>基准按稳定键覆盖全部预期行；</li>
+<li>容差来自同类 PSA 测试或有明确的数值依据；</li>
+<li>直接 <code>tensoreval --df</code> 运行通过；</li>
+<li>对应发布前集成测试通过；</li>
+<li>大型谐波测试在 release 下运行；</li>
+<li>暂态基础结果按 <code>time_s,sequence</code> 和设备身份列连接，V13/V14 扩展表按各自 schema 连接，
+并检查 solver/event/终态三类证据；</li>
+<li>混合研究保留阶段身份，嵌套结果显式使用 Parquet 落盘；</li>
+<li>文档、案例和机器可读 catalog 同步更新。</li>
+</ul>
+<h2 id="hil-入口与结果排查">HIL 入口与结果排查</h2>
+<p>先确定执行的是完整脚本、场景 TOML，还是 IEC104 文件试验。
+同名 <code>hil.toml</code> 不保证结构相同；参数与路径基准见<a href="hil-input-reference.html">HIL 输入参考</a>，
+输出、退出码与复核范围见<a href="hil-result-reference.html">HIL 结果参考</a>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>检查方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>完整脚本输入需要启用 tensoreval-input feature</code></td>
+<td>换用包含 <code>tensoreval-input</code> 的 HIL；标准场景的最小构建不包含完整 RSS 执行库</td>
+</tr>
+<tr>
+<td><code>未知参数 --case</code></td>
+<td>当前没有通用案例名选择器；单项案例用 <code>--scenario FILE.toml</code>，IEC104 用对应的 <code>controller --config</code></td>
+</tr>
+<tr>
+<td>完整 RSS 不接受 <code>--out</code></td>
+<td>完整脚本导出使用 <code>--result-dir</code>；场景和 IEC104 文件试验使用 <code>--out</code></td>
+</tr>
+<tr>
+<td>场景找不到 DSS</td>
+<td>检查 TOML 所在目录到 <code>../models/</code> 的相对关系，不要把 <code>models</code> 复制进错误的层级</td>
+</tr>
+<tr>
+<td>RSS 的模型、曲线或策略资源找不到</td>
+<td>按案例 README 进入正确的工作目录；<code>--hil-config</code> 不会改变脚本资源的解析基准</td>
+</tr>
+<tr>
+<td>两份 <code>hil.toml</code> 不能互换</td>
+<td>完整脚本同步配置、IEC104 配置和场景 TOML 分别由不同入口解析，按声明职责选择文件</td>
+</tr>
+<tr>
+<td>运行退出 2</td>
+<td>先看策略报告中的具体断言；通信丢包案例可能预期失败，其他未通过断言不能自动改记为通过</td>
+</tr>
+<tr>
+<td><code>strategy</code> 输出中没有逐拍 CSV</td>
+<td>该模式只累计指标并输出策略报告；单馈线离线普通运行可改用 <code>strategy-trace</code></td>
+</tr>
+<tr>
+<td>扫描目录没有逐案例 CSV</td>
+<td>扫描在根目录输出 <code>sweep_report.json/.md</code>，不承诺逐拍原始表；不要给扫描加 <code>strategy-trace</code></td>
+</tr>
+<tr>
+<td>没有终端或通道审计 JSON</td>
+<td>在支持的单馈线离线普通运行或离线扫描中显式加 <code>--audit</code>，并保留 <code>Event</code>、<code>SwitchState</code> 结果表</td>
+</tr>
+<tr>
+<td>同步 PLCC 注册超时</td>
+<td>核对 HIL 的监听地址、PLCC 的 <code>--sync-peer</code>、<code>--bee-id</code> 及研究/模型绑定；该模式不使用 MQTT</td>
+</tr>
+<tr>
+<td>IEC104 无法完成部署或 reset</td>
+<td>按案例目录启动配置指定的 PLCC，确认包含 <code>with_mqttd</code>；按 <code>run.log</code> 定位连接、配置、reset 或阶段回执失败</td>
+</tr>
+<tr>
+<td>退出 0 但 <code>run.json</code> 是 <code>partial</code></td>
+<td>检查是否指定 <code>--max-steps</code>；步数限制后的正常退出不等于完成全部时域</td>
+</tr>
+</tbody>
+</table></div>
+<p>标准通信案例的 <code>matched_expectation</code> 与 <code>protection_passed</code> 必须分别解读。
+通用 IEEE37 扫描的原有未通过断言见<a href="../hil/scenarios/README.html">场景现状</a>，
+不要通过降低定值、缩短时域或关闭断言把它们改称通过。</p>
+<p>开发目录检查出现 <code>study sequence physical schema differs</code> 时，比较
+<a href="../../../../dss/docs/catalog/dataframes.json"><code>catalog/dataframes.json</code></a> 的 <code>sequence_inputs</code> 与生产代码中的固定列序；
+补齐已支持字段、dtype、单位和普通输入的继承合同，再运行目录校验与正反例。
+不得通过放开未知列或跳过物理 schema 对照消除错误，也不能以目录校验代替真实数值回归。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

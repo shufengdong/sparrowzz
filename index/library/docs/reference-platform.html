@@ -1,0 +1,165 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>核心板参考与半实物验证平台技术说明 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="../products/README.html">产品体系</a><a href="README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84">平台架构</a></li><li class="level-2"><a href="#%E7%A1%AC%E4%BB%B6%E9%80%89%E5%9E%8B">硬件选型</a></li><li class="level-2"><a href="#%E5%AE%9E%E9%AA%8C%E6%A8%A1%E5%BC%8F">实验模式</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%AF%81%E6%8D%AE">验证与交付证据</a></li><li class="level-2"><a href="#%E9%83%A8%E7%BD%B2%E4%B8%8E%E5%AE%9E%E9%AA%8C%E5%85%A5%E5%8F%A3">部署与实验入口</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/docs/reference-platform.md">GitHub 原文 ↗</a><span>docs/reference-platform.md</span></div><h1 id="核心板参考与半实物验证平台技术说明">核心板参考与半实物验证平台技术说明</h1>
+<p><a href="README.html">技术导航</a> · <a href="../products/reference-platform.html">核心板参考与半实物验证平台产品</a></p>
+<p>本页描述参考平台的技术架构、建议配置、实验组织及验证记录。具体板卡为选型参考，实际部署、接口匹配与验收依据目标设备和实验方案确定。</p>
+<h2 id="平台架构">平台架构</h2>
+<pre><code class="language-mermaid">flowchart TB
+    WS[Linux 仿真工作站&lt;br/&gt;RSPower / PSA / TensorEval / HIL / HELICS]
+    LAN[工业以太网与设备通信]
+    A[RK3588 参考控制器&lt;br/&gt;PLCC / AOE / 按需 PSA]
+    B[RK3568 参考控制器&lt;br/&gt;PLCC / DPU / 通信与轻量策略]
+    DUT[客户控制器&lt;br/&gt;待集成或待测设备]
+    IO[EtherCAT 主站及 AI / AO / DI / DO]
+    Signal[匹配的低压信号与隔离调理]
+    Assets[电表、开关、继电器及其他实物终端]
+    WS &lt;--&gt; LAN
+    LAN &lt;--&gt; A
+    LAN &lt;--&gt; B
+    LAN &lt;--&gt; DUT
+    WS &lt;--&gt;|专用网口| IO
+    IO &lt;--&gt; Signal
+    Signal &lt;--&gt; DUT
+    LAN &lt;--&gt; Assets
+</code></pre>
+<p>仿真工作站承担 RSPower 输电主网计算、PSA 三相配微网计算、主配微一体化仿真、场景推进、虚拟设备、实验编排和结果记录。ARM 核心板运行现场控制软件，用于评估嵌入式运行资源及控制策略。EtherCAT 支路用于适用的物理信号交换，工业通信网络用于量测、命令和设备接入。各支路按照实际实验选择。</p>
+<h2 id="硬件选型">硬件选型</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>硬件</th>
+<th>建议配置</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>高性能参考控制器</td>
+<td>RK3588，8～16 GB 内存，建议 64 GB 或以上 eMMC，配套开发底板</td>
+<td>复杂优化、网络模型计算、多策略协调</td>
+</tr>
+<tr>
+<td>经济型参考控制器</td>
+<td>RK3568，4 GB 内存，建议 32 GB 或以上 eMMC，配套开发底板</td>
+<td>常规控制、协议接入及较低算力适配</td>
+</tr>
+<tr>
+<td>中档扩展控制器</td>
+<td>RK3576，4～8 GB 内存，按需求引入</td>
+<td>中档硬件的移植和性能比较</td>
+</tr>
+<tr>
+<td>仿真工作站</td>
+<td>x86_64 Linux 服务器，独立管理网口与 EtherCAT 网口</td>
+<td>电网求解、实时 HIL、多角色联合仿真和批量运行</td>
+</tr>
+<tr>
+<td>工业网络与通信</td>
+<td>工业以太网交换机、隔离 RS485 适配器、串口线缆等</td>
+<td>连接核心板和客户设备，开展协议测试</td>
+</tr>
+<tr>
+<td>物理 I/O</td>
+<td>EtherCAT 耦合器、高速 AI/AO、DI/DO 及配套信号调理模块</td>
+<td>物理回环、真实控制器和装置在环</td>
+</tr>
+<tr>
+<td>实物设备</td>
+<td>电能表、继电器、低压开关等</td>
+<td>真实设备量测与命令反馈</td>
+</tr>
+</tbody>
+</table></div>
+<p>上述平台规格覆盖不同算力的参考控制器，支持客户自有核心板或工控机接入。参考平台按实验要求配置内存、存储、通信接口、信号量程、隔离、供电和散热能力。</p>
+<p>参考硬件采用通用核心板和模块化工业 I/O。客户可以选择不同核心板厂家的产品，通过统一的软件接口和适配层接入平台。以下为具有代表性的核心板与开发套件：</p>
+<ul>
+<li><a href="https://www.forlinx.com/product/rk3588-158.html">OK3588-C 开发板</a></li>
+<li><a href="https://www.forlinx.com/index.php?f=view&amp;m=product&amp;productID=146">FET3568-C 核心板</a></li>
+<li><a href="https://www.forlinx.com/product/184.html">FET3576-C 核心板</a></li>
+</ul>
+<p>软件参考设计由核心板、配套底板、Linux 运行环境、驱动适配和软件产品发行包组成。通用验证底板提供以太网、隔离串口、CAN、调试、电源及 I/O 扩展接口，为不同核心板和客户设备提供标准联调条件。与核心板供应商及控制器厂商合作形成软件移植指南、典型部署配置和可复现的性能数据。</p>
+<h2 id="实验模式">实验模式</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>模式</th>
+<th>组成</th>
+<th>验证目标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件仿真</td>
+<td>工作站运行 TensorEval</td>
+<td>策略正确性、物理数值与优化结果</td>
+</tr>
+<tr>
+<td>核心板协议闭环</td>
+<td>工作站 HIL 与 ARM64 PLCC 通过真实网络交互</td>
+<td>ARM64 软件移植、测点一致性、策略执行、设备反馈与资源消耗</td>
+</tr>
+<tr>
+<td>多控制器协同</td>
+<td>多块核心板与仿真网络</td>
+<td>控制器之间的协调、功率分配、通信延迟与异常处理</td>
+</tr>
+<tr>
+<td>物理 I/O 回环</td>
+<td>EtherCAT 端子真实接线</td>
+<td>通道映射、量程与极性、物理输入输出及故障行为</td>
+</tr>
+<tr>
+<td>客户控制器在环</td>
+<td>客户设备接入已验收的通信或 I/O 接口</td>
+<td>使用统一场景验证厂商控制策略及接口兼容性</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="验证与交付证据">验证与交付证据</h2>
+<p>不同类型的实验分别保留配置、模型、软件版本、核心板与操作系统身份、执行时间轴及原始结果，并按实验目标设定判据。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>验证维度</th>
+<th>验证报告内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>软件移植</td>
+<td>构建目标、依赖、数值后端、启动与接口回归结果</td>
+</tr>
+<tr>
+<td>嵌入式资源</td>
+<td>CPU 占用、内存峰值、计算与控制周期耗时、长时间运行稳定性</td>
+</tr>
+<tr>
+<td>控制策略</td>
+<td>电气约束、SOC、PCC 功率、策略执行、命令与实际反馈一致性</td>
+</tr>
+<tr>
+<td>通信质量</td>
+<td>更新率、时延、超时、断线重连、量测完整性与控制命令确认</td>
+</tr>
+<tr>
+<td>物理 I/O</td>
+<td>实际设备身份、通道映射、标定、输出回读、截止时间及故障状态</td>
+</tr>
+<tr>
+<td>复现性</td>
+<td>输入与版本摘要、原始数据、实验步骤、预先规定的判据与结果</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="部署与实验入口">部署与实验入口</h2>
+<ul>
+<li><a href="controller-integration.html">控制器集成与策略开发</a>，选择 PLCC、DPU、AOE 及现场协议的集成方式。</li>
+<li><a href="../dss/docs/hil-input-reference.html">HIL 输入参考</a>和<a href="../dss/docs/hil-result-reference.html">结果参考</a>，查找场景、通信和实时参数。</li>
+<li><a href="../dss/hil/plcc_ieee123/README.html">IEEE123 双 AOE IEC104 闭环</a>，复用一套模型进行软件仿真和外部控制器联调。</li>
+<li><a href="grid-simulation.html">主配微仿真技术导航</a>，选择不同网络层级的计算与联合仿真场景。</li>
+</ul>
+<p>完整 <code>eig-rs</code> 工作区中的硬件详细方案及实际状态见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/beckhoff-io-loopback-bench.md">倍福端子物理回环台架</a>、<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/realtime-compact-consumers.md">紧凑实时循环接线</a>和<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/PSA_HIL_AND_CONTROLLER.md">实时性及阶段验收</a>。这些资料规定目标硬件核验、过程映像和实际实验判据；运行与验收结果应按具体配置保存。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

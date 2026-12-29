@@ -1,0 +1,78 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>PSA HELICS 自包含案例 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/helics/README.md">GitHub 原文 ↗</a><span>dss/helics/README.md</span></div><h1 id="psa-helics-自包含案例">PSA HELICS 自包含案例</h1>
+<p><a href="../docs/README.html">仿真工具文档</a> · <a href="../../docs/grid-simulation.html">主配微仿真技术</a> · <a href="../../products/simulation-validation.html">主配微一体化仿真产品</a></p>
+<p>本目录是 <code>tensoreval-helics</code> 的案例资源根，含完整模型、角色配置、控制曲线与算法包。使用具备相应能力的工具及其发行运行库即可运行，无需 Python、PYPOWER、Cargo、源码或外部 broker 程序。</p>
+<p><code>examples.json</code> 是全部原生运行变体的清单，<code>catalog.json</code> 继续记录已通过原发布门禁的两个 QSTS 案例；新增运行案例不借用其 published 声明。开发配方在 <code>distribution_microgrids/</code>，离线准备与参考审计在 <code>tools/</code>。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例目录</th>
+<th>运行入口</th>
+<th>特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="single_feeder/README.html">single_feeder</a></td>
+<td><code>cosim run</code></td>
+<td>单馈线、声明式连续输入</td>
+</tr>
+<tr>
+<td><a href="two_feeders/README.html">two_feeders</a></td>
+<td><code>cosim run</code></td>
+<td>双馈线、同拍迭代控制</td>
+</tr>
+<tr>
+<td><a href="ev_grid_control/unmanaged/README.html">ev_grid_control/unmanaged</a></td>
+<td><code>cosim run</code></td>
+<td>三车无管理充电</td>
+</tr>
+<tr>
+<td><a href="ev_grid_control/managed/README.html">ev_grid_control/managed</a></td>
+<td><code>cosim run</code></td>
+<td>FIFO 容量控制</td>
+</tr>
+<tr>
+<td><a href="ev_grid_control/voltage_dip/README.html">ev_grid_control/voltage_dip</a></td>
+<td><code>cosim run</code></td>
+<td>低压停充与恢复</td>
+</tr>
+<tr>
+<td><a href="ieee34_one_microgrid/README.html">ieee34_one_microgrid</a></td>
+<td><code>cosim run</code></td>
+<td>IEEE34＋一个 ISource 微网</td>
+</tr>
+<tr>
+<td><a href="ieee34_three_microgrids/README.html">ieee34_three_microgrids</a></td>
+<td><code>cosim run</code></td>
+<td>IEEE34＋三个 ISource 微网</td>
+</tr>
+<tr>
+<td><a href="td_tsa_dsa/README.html">td_tsa_dsa</a></td>
+<td><code>qsts td-run</code></td>
+<td>IEEE118／123，288 PF、96 OPF</td>
+</tr>
+<tr>
+<td><a href="transmission_distribution_microgrid/README.html">transmission_distribution_microgrid</a></td>
+<td><code>qsts hierarchical-run</code></td>
+<td>IEEE118／34／ISource，三个数值进程</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-bash">tensoreval-helics capabilities --json
+tensoreval-helics cosim run --case /data/helics/single_feeder --result-dir /data/runs/single
+tensoreval-helics cosim run --case /data/helics/ev_grid_control/managed --result-dir /data/runs/ev
+tensoreval-helics qsts td-run --case /data/helics/td_tsa_dsa --output /data/runs/td --deadline-s 600
+tensoreval-helics qsts hierarchical-run --case /data/helics/transmission_distribution_microgrid --output /data/runs/tdm --deadline-s 600
+</code></pre>
+<p>通用 QSTS 也可使用 <code>qsts run --assets DIR --variant NAME --output-dir OUT</code>，或 <code>qsts run --model-config FILE --variant NAME --output-dir OUT</code>。单变体可省略 <code>--variant</code>，多变体必须显式选择；名称及微网数量由清单决定。仅准备模型时使用 <code>qsts prepare --model-config FILE --out NEWDIR [--cache-dir DIR]</code>，不会启动联邦。</p>
+<p>所有案例可整体移动或改名、只读挂载；每次使用案例外的新输出目录。每个案例 README 给出步长、终点、报告和数值含义。<code>cosim</code> 还支持 <code>validate</code> 与 <code>replay</code>。</p>
+<p>基础 RMS 需要 <code>native-helics</code>；QSTS 另需 数值求解后端；主配和主配微另需 主配研究能力。完整发行默认组合为 <code>native-helics,mumps</code>，HELICS 版本为 3.7.1，当前验收平台为 Linux x86_64。</p>
+<p><code>td_pypower</code> 运行时使用 Python/PYPOWER 求解主网，按约定保留在 eig-rs 的 <code>psa-helics/examples/td_pypower</code>，不纳入本次迁移。原生 TSA 案例仅开发准备／独立参考可能使用 PYPOWER，正常运行消费已随附资产。</p>
+<p>生产运行保存联邦结果、全部 PCC／时点的反送电证据和通用逐负荷曲线记录；一体化参考对照与故障注入由开发测试／CI 显式执行，维持原验收门槛。资产与模型配置使用第 2 版，层级 <code>case.json</code> 使用第 2 版；RMS、<code>cosim</code> 外层案例和 TD 共同案例仍为第 1 版。</p>
+<p>API 与表合同见 <a href="../docs/tensoreval-helics.html#docs-overview">应用 API</a>，完整运行清单见 <a href="../../../../dss/helics/examples.json">examples.json</a>。真实隔离验收由 eig-rs 的 <code>psa-helics/ci/accept-clean-env.sh</code> 执行：只挂工具、运行库、本次只读案例和输出，隐藏源码、Python、Cargo及其他案例。<code>env -i</code> 仅为环境预检，不替代文件系统隔离。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

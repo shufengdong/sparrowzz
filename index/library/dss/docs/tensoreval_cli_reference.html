@@ -1,0 +1,876 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>tensoreval 命令行使用与暂态仿真参考 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#0-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B%E8%BF%90%E8%A1%8C%E4%BB%93%E5%BA%93%E4%B8%AD%E7%9A%84-bundle-%E5%B9%B6%E4%BF%9D%E5%AD%98%E7%BB%93%E6%9E%9C">0. 快速开始：运行仓库中的 bundle 并保存结果</a></li><li class="level-2"><a href="#1-%E6%9E%84%E5%BB%BA%E8%83%BD%E5%8A%9B">1. 构建能力</a></li><li class="level-3"><a href="#11-%E9%85%8D%E7%94%B5%E4%BB%BF%E7%9C%9F%E5%8A%9F%E8%83%BD">1.1 配电仿真功能</a></li><li class="level-2"><a href="#2-%E8%BE%93%E5%85%A5%E6%A8%A1%E5%BC%8F">2. 输入模式</a></li><li class="level-3"><a href="#21-%E5%91%BD%E4%BB%A4%E8%A1%8C-dataframe-%E8%BE%93%E5%85%A5">2.1 命令行 DataFrame 输入</a></li><li class="level-3"><a href="#22-%E5%B8%B8%E7%94%A8%E6%89%A7%E8%A1%8C%E5%8F%82%E6%95%B0%E9%80%9F%E6%9F%A5">2.2 常用执行参数速查</a></li><li class="level-2"><a href="#3-%E8%BE%93%E5%87%BA%E5%8D%8F%E8%AE%AE">3. 输出协议</a></li><li class="level-3"><a href="#31-%E7%BB%88%E7%AB%AF%E6%98%BE%E7%A4%BA%E4%B8%8E%E6%96%87%E4%BB%B6%E8%BE%93%E5%87%BA">3.1 终端显示与文件输出</a></li><li class="level-3"><a href="#32-%E5%85%A8%E9%83%A8%E7%BB%93%E6%9E%9C%E7%9A%84%E8%8C%83%E5%9B%B4">3.2 “全部结果”的范围</a></li><li class="level-3"><a href="#33-%E4%BF%9D%E5%AD%98%E6%A0%BC%E5%BC%8F">3.3 保存格式</a></li><li class="level-3"><a href="#34-%E7%9B%AE%E5%BD%95%E8%A6%86%E7%9B%96%E5%92%8C%E5%A4%B1%E8%B4%A5%E8%A1%8C%E4%B8%BA">3.4 目录、覆盖和失败行为</a></li><li class="level-2"><a href="#4-dssrss-%E8%BD%AC%E6%8D%A2">4. DSS→RSS 转换</a></li><li class="level-2"><a href="#5-%E6%9A%82%E6%80%81%E4%BB%BF%E7%9C%9F%E7%9A%84%E4%B8%89%E7%A7%8D%E5%85%A5%E5%8F%A3">5. 暂态仿真的三种入口</a></li><li class="level-2"><a href="#6-dss-dynamicdynamics-%E8%BE%93%E5%85%A5%E8%A6%81%E6%B1%82">6. DSS Dynamic/Dynamics 输入要求</a></li><li class="level-2"><a href="#7-%E6%98%BE%E5%BC%8F-dataframe-%E6%9A%82%E6%80%81%E8%BE%93%E5%85%A5">7. 显式 DataFrame 暂态输入</a></li><li class="level-2"><a href="#8-%E6%9A%82%E6%80%81%E8%BE%93%E5%87%BA%E5%8F%8A%E7%89%88%E6%9C%AC%E6%89%A9%E5%B1%95">8. 暂态输出及版本扩展</a></li><li class="level-2"><a href="#9-%E6%9A%82%E6%80%81%E7%BB%93%E6%9E%9C%E9%80%89%E6%8B%A9%E4%B8%8E%E9%AA%8C%E6%94%B6">9. 暂态结果选择与验收</a></li><li class="level-2"><a href="#10-%E5%B7%B2%E5%AF%BC%E5%87%BA-dss-%E7%BB%93%E6%9E%9C%E7%9A%84%E8%AF%AD%E4%B9%89%E5%AE%A1%E8%AE%A1">10. 已导出 DSS 结果的语义审计</a></li><li class="level-2"><a href="#11-%E5%B8%B8%E8%A7%81%E7%94%A8%E6%B3%95%E9%97%AE%E9%A2%98">11. 常见用法问题</a></li><li class="level-2"><a href="#12-%E6%9C%AC%E9%A1%B5%E5%AF%B9%E5%BA%94%E5%AE%9E%E7%8E%B0">12. 本页对应实现</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/tensoreval_cli_reference.md">GitHub 原文 ↗</a><span>dss/docs/tensoreval_cli_reference.md</span></div><h1 id="tensoreval-命令行使用与暂态仿真参考">tensoreval 命令行使用与暂态仿真参考</h1>
+<p>本文描述单进程仿真工具 <code>tensoreval</code>。外部 PLCC 闭环、保护策略场景及实时循环使用
+<a href="tensoreval-hil.html"><code>tensoreval-hil</code></a>，HELICS 联合仿真使用 <a href="tensoreval-helics.html"><code>tensoreval-helics</code></a>。
+初次使用先看<a href="tensoreval.html">场景与运行主指南</a>；跨工具的选择见<a href="README.html">三个工具总索引</a>。
+<code>tensoreval</code> 命令格式统一写为：</p>
+<pre><code class="language-text">tensoreval [参数] 输入
+</code></pre>
+<p>本文负责选择执行模式、准备命令行输入和解释输出。RSS 语法、函数签名和逐列 schema 分别见
+<a href="rss_language_reference.html">RSS 语言参考</a>、<a href="dsa_function_reference.html">DSA 函数参考</a>和
+<a href="dataframe_schema_reference.html">DataFrame schema 参考</a>。</p>
+<p><code>tensoreval-hil</code> 的完整脚本入口兼容执行所需的基本参数，不承接普通工具的全部子功能。
+例如 <code>--dss-to-rss</code>、<code>--audit-dss-results</code> 继续使用 <code>tensoreval</code>；HIL 的 <code>--study</code> 则表示
+服务研究 JSON，不能把普通转换命令中的研究选择参数直接移植过去。
+<code>--result-dir</code> 用于完整脚本的具名表导出；HIL 场景和 IEC104 文件试验使用 <code>--out</code>，
+具体入口选择见<a href="tensoreval-hil.html#%E9%80%89%E6%8B%A9%E8%BE%93%E5%85%A5%E5%85%A5%E5%8F%A3">HIL 使用说明</a>。</p>
+<h2 id="0-快速开始运行仓库中的-bundle-并保存结果">0. 快速开始：运行仓库中的 bundle 并保存结果</h2>
+<p>获取相应版本的程序及运行库后，按照本页的构建和功能说明核对所需能力。
+首次选择输入、运行示例与结果判读统一见 <a href="tensoreval.html">tensoreval 主指南</a>。
+本页维护参数组合、构建功能和输出合同；结果范围、格式与覆盖规则见<a href="#3-%E8%BE%93%E5%87%BA%E5%8D%8F%E8%AE%AE">输出协议</a>。</p>
+<h2 id="1-构建能力">1. 构建能力</h2>
+<p>配电网分析、DSS 直接执行、DSS→RSS 转换和 <code>.rssbundle</code> 运行要求发布版包含 <code>with_dsa</code>。
+Normal（<code>current_injection</code>）与 Newton 的静态潮流、QSTS 和状态估计还要求 Native 稀疏后端
+（MUMPS 或 Intel MKL）。没有所需 feature
+时工具明确失败，不会改用另一种算法。</p>
+<p>在仓库根目录构建常用的 MUMPS 发布版：</p>
+<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
+</code></pre>
+<p>仅使用辐射状求解器、不需要 Native 稀疏后端时：</p>
+<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy --bin tensoreval
+</code></pre>
+<p>所有 <code>tensoreval</code> 构建都必须显式关闭默认 features；常规构建同时启用 <code>with_tsa</code>、
+<code>with_dsa</code> 和 <code>aoe-strategy</code>。无 Native 后端的构建仍须让案例明确选择辐射状求解器；
+<code>--solver</code> 是转换参数，不能直接加在运行已有 bundle 的命令上来覆盖算法。
+用 <code>tensoreval --help</code> 查看当前二进制实际提供的参数；feature 不同，可用参数和能力也可能不同。</p>
+<p>上述常规构建启用 AOE 接口，不保证包含模型所需的 MILP/NLP 优化后端。
+MILP 可额外启用 <code>eig-aoe/milp_highs-static</code>，Ipopt/MUMPS 可用 <code>eig-aoe/mumps-static</code>；
+与物理潮流 MUMPS 的区别及完整构建例子见<a href="native_workflow_reference.html">原生工作流参考</a>。</p>
+<p><code>--dir</code> 和 <code>--url</code> 当前不参与 RSDss 执行；本地脚本使用位置参数和 <code>#include</code>，远程脚本片段
+使用 <code>#include_url</code>。<code>--complex</code> 是普通 Tensor/VM 模式的兼容参数，当前不改变实数、复数或
+RSDss DataFrame 的执行路径。</p>
+<h3 id="11-配电仿真功能">1.1 配电仿真功能</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>能力</th>
+<th>RSDss 入口</th>
+<th>输入核心</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSS/BMOPF 导入</td>
+<td><code>import_dss*</code>、<code>import_bmopf*</code></td>
+<td>本地文件或单 URL source</td>
+</tr>
+<tr>
+<td>通用/固定辐射状/固定 Newton 静态潮流</td>
+<td><code>ds_pf</code>、<code>ds_radial_pf</code>、<code>ds_newton_raphson_pf</code></td>
+<td>20 张网络表和 para；通用入口缺省 Normal</td>
+</tr>
+<tr>
+<td>通用/固定辐射状/固定 Newton QSTS</td>
+<td><code>ds_qsts</code>、<code>ds_radial_qsts</code>、<code>ds_newton_raphson_qsts</code></td>
+<td>网络、solution、曲线、控制、保护、计量和 para；可选第 34 个 AOE <code>strategy</code> 表</td>
+</tr>
+<tr>
+<td>DSS 单/多 Solve 执行计划</td>
+<td><code>ds_dss_execution_plan</code>、<code>ds_execution_plan</code></td>
+<td>自动识别本地路径/文件 URI/HTTPS；<code>para.solver</code> 选择求解器</td>
+</tr>
+<tr>
+<td>谐波与 DSS Harmonic/HarmonicT</td>
+<td><code>ds_harmonic_study</code>、<code>ds_dss_harmonic_plan</code></td>
+<td>Spectrum、Monitor 和研究参数</td>
+</tr>
+<tr>
+<td>短路与 DSS FaultStudy</td>
+<td><code>ds_fault_study</code>、<code>ds_dss_fault_study</code></td>
+<td>网络、故障表或 DSS 生命周期</td>
+</tr>
+<tr>
+<td>WLS/MNMR/MCE 状态估计</td>
+<td><code>ds_wls_se</code>、<code>ds_mnmr_se</code>、<code>ds_mce_se</code></td>
+<td>网络、量测和参数</td>
+</tr>
+<tr>
+<td>Monte Carlo</td>
+<td><code>ds_monte_carlo</code></td>
+<td>网络、场景 spec、multipliers 和参数</td>
+</tr>
+<tr>
+<td>供电恢复重构</td>
+<td><code>ds_restore</code></td>
+<td>网络、开关、故障和优化参数</td>
+</tr>
+<tr>
+<td>保护配合审计</td>
+<td><code>ds_protection_coordination</code></td>
+<td>保护设备、故障/电流样本、配合对和现场动作</td>
+</tr>
+<tr>
+<td>故障定位</td>
+<td><code>ds_fault_location</code></td>
+<td>网络、量测和拓扑/线路假设</td>
+</tr>
+<tr>
+<td>网络暂态 V12/V13/V14</td>
+<td><code>ds_network_dynamics</code>、<code>ds_dss_dynamic_plan</code></td>
+<td>网络/timeline/事件/保护表及可选 Monitor、GFM 交接，或 DSS Dynamic 命令流</td>
+</tr>
+<tr>
+<td>DSS 专项研究</td>
+<td><code>ds_dss_auto_add</code>、<code>ds_dss_relcalc</code></td>
+<td>有界 AutoAdd 或 RelCalc 生命周期</td>
+</tr>
+<tr>
+<td>原生 AOE 工作流、批量物理及候选事务</td>
+<td><code>aoe_workflow</code>、<code>ds_pf_batch</code>、<code>ds_aoe_snapshot</code></td>
+<td>要求 <code>aoe-strategy</code>；直接 RSS 调用，尚未登记受管门面</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有函数的参数数量、固定位置、默认结果和完整结果集合见
+<a href="dsa_function_reference.html">DSA 函数参考</a>。DataFrame 的 <code>select/filter/join/aggregate/sort</code>、
+列表达式和脚本内数值 Prog 见 <a href="rsdss_function_reference.html">RSDss 函数参考</a>。
+原生 AOE 三个入口及 <code>import_df/collect_frames</code> 的输入输出见
+<a href="native_workflow_reference.html">原生工作流参考</a>。</p>
+<h2 id="2-输入模式">2. 输入模式</h2>
+<p><code>tensoreval</code> 根据参数和输入后缀选择模式。不要在一次命令中混用下表的输入类型。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>命令</th>
+<th>输入要求</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>运行 RSDss DataFrame 脚本</td>
+<td><code>tensoreval --df FILE.rss</code></td>
+<td>一至多个 UTF-8 RSS 文件</td>
+<td>输出依赖图最深层的具名 DataFrame</td>
+</tr>
+<tr>
+<td>运行普通 Tensor/VM 程序</td>
+<td><code>tensoreval FILE.rss</code></td>
+<td>一至多个普通 RustScript 文件</td>
+<td>Tensor/标量调试文本</td>
+</tr>
+<tr>
+<td>直接执行 DSS 入口</td>
+<td><code>tensoreval FILE.dss</code></td>
+<td>恰好一个本地 <code>.dss</code> 入口</td>
+<td>自动分类研究并输出该研究的具名 DataFrame</td>
+</tr>
+<tr>
+<td>运行便携 bundle</td>
+<td><code>tensoreval FILE.rssbundle</code></td>
+<td>恰好一个小写 <code>.rssbundle</code> 目录</td>
+<td>校验 manifest 和资产后执行 <code>main.rss</code></td>
+</tr>
+<tr>
+<td>转换 DSS</td>
+<td><code>tensoreval --dss-to-rss FILE.dss</code></td>
+<td>恰好一个本地 <code>.dss</code> 入口</td>
+<td>缺省生成 linked <code>.rss</code>；bundle 模式还执行自校验，见第 4 节</td>
+</tr>
+<tr>
+<td>审计已导出的 DSS 结果</td>
+<td><code>tensoreval --audit-dss-results DIR</code></td>
+<td>指定合同的 Parquet 结果目录，无须位置参数</td>
+<td>标准输出打印一行 JSON，见第 10 节</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>--dataframe</code> 与 <code>--df</code> 等价。多个 RSS 文件按命令行顺序拼接后解析；局部 <code>#include</code> 在解析前
+展开。<code>.dss</code> 和 <code>.rssbundle</code> 必须独占位置参数，不能和其他脚本一起执行。</p>
+<p>分支选择依次为：结果目录审计、bundle、DSS、普通脚本；脚本再根据 <code>--df</code> 选择 DataFrame
+或 Tensor/VM 模式。<code>.dss</code> 后缀不区分大小写；bundle 必须是实际存在且后缀恰为小写
+<code>.rssbundle</code> 的目录。直接 DSS 和 bundle 自动走 DataFrame 结果路径，无须添加 <code>--df</code>；
+普通 <code>.rss</code> 即使调用 DSA 函数，也必须显式加 <code>--df</code>。</p>
+<p>位置参数、<code>--input</code>、<code>--result-dir</code> 和局部 <code>#include</code> 中的相对路径均以进程当前工作目录为
+基准。嵌套 <code>#include</code> 也不会改为相对被包含文件的目录；本地展开拒绝循环引用、超过 32 层
+嵌套和超过 16 MiB 的展开文本。bundle 内部路径由已校验的 bundle 根目录定位，因而可搬移运行。</p>
+<p><code>main.rss</code> 是 CLI 的原始 DSS 生命周期复放入口。schema v2 bundle 另含只接收 DataFrame 的
+<code>managed.rss</code>，供 V4 宿主按 <code>manifest.projection</code> 注入资源后运行；CLI 不把它误当作原始入口。</p>
+<p><code>--df</code> 的顶层程序必须只包含以分号结束的具名声明。声明绑定本身参与依赖图和输出选择，禁止
+追加裸变量表达式；完整规则和正反例见
+<a href="rss_language_reference.html#11-%E9%A1%B6%E5%B1%82%E7%A8%8B%E5%BA%8F%E7%BA%A6%E6%9D%9Fmust">RSDss 顶层程序约束</a>。</p>
+<h3 id="21-命令行-dataframe-输入">2.1 命令行 DataFrame 输入</h3>
+<pre><code class="language-text">tensoreval --df --input NAME=FILE [--input NAME2=FILE2] SCRIPT.rss
+</code></pre>
+<p>每个 <code>NAME</code> 在本次命令中必须唯一且非空，并成为 RSS 求值开始前已有的 DataFrame 变量；
+脚本直接引用该 <code>NAME</code>，不需要且禁止在脚本末尾追加裸变量表达式。<code>.xls/.xlsx</code> 必须只有一个
+工作表，<code>.parquet</code> 按 Parquet 读取，其他后缀按带表头 CSV 读取；所有行参与 schema 推断。
+任一文件读取或解析失败时，在脚本求值前终止整个命令。</p>
+<p>模型输入有两种不同场景：独立 RSS 脚本自行读取 DSS 时使用 <code>import_dss(...)</code>；宿主通过
+<code>--input NAME=FILE</code> 注入模型表时，脚本直接引用这些 <code>NAME</code>，禁止再次调用 <code>import_dss</code>
+读取同一模型。每个 <code>--input</code> 只产生一张 DataFrame，不会自动展开 DSS 文件。</p>
+<p><code>--input</code> 只适用于 <code>--df</code>；处理 <code>.dss</code> 时仅可与 <code>--dss-to-rss --mode bundle</code> 一起使用，
+此时输入文件及 schema 被写入 bundle 清单。运行已有 bundle 时禁止 <code>--input</code>，不能用它
+覆盖 bundle 冻结的输入。<code>--check</code> 路径也不接受 <code>--input</code>，即使同时指定 <code>--mode bundle</code>。
+输入文件后缀按小写匹配，其他大小写会落入 CSV 读取分支。</p>
+<p>例如，<code>/tmp/input.csv</code> 内容为：</p>
+<pre><code class="language-csv">value
+1
+2
+</code></pre>
+<p><code>/tmp/select.rss</code> 内容为：</p>
+<pre><code class="language-text">result = select(col(value), input);
+</code></pre>
+<p>执行后会生成 <code>/tmp/selected/result.csv</code>：</p>
+<pre><code class="language-bash">tensoreval --df --input input=/tmp/input.csv --result-dir /tmp/selected /tmp/select.rss
+</code></pre>
+<h3 id="22-常用执行参数速查">2.2 常用执行参数速查</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>用途与适用条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-h</code>、<code>--help</code></td>
+<td>查看当前二进制帮助，无须输入文件</td>
+</tr>
+<tr>
+<td><code>--dataframe</code>、<code>--df</code></td>
+<td>将普通脚本作为 DataFrame 程序执行</td>
+</tr>
+<tr>
+<td><code>--input NAME=FILE</code></td>
+<td>可重复；为 <code>--df</code> 注入表，或在 bundle 转换时冻结输入</td>
+</tr>
+<tr>
+<td><code>--verbose</code></td>
+<td>为结果表打印 schema；VM 路径结束后打印统计</td>
+</tr>
+<tr>
+<td><code>--result-dir DIR</code></td>
+<td>为 DataFrame、直接 DSS 或 bundle 的返回表创建结果文件</td>
+</tr>
+<tr>
+<td><code>--output-format csv|parquet</code></td>
+<td>缺省 <code>csv</code>；显式指定时必须同时提供 <code>--result-dir</code></td>
+</tr>
+<tr>
+<td><code>--audit-dss-results DIR</code></td>
+<td>读取指定 Parquet 结果合同并打印 JSON；不执行仿真</td>
+</tr>
+<tr>
+<td><code>--dir DIR</code>、<code>--url URL</code></td>
+<td>当前主函数没有使用这两个参数，不会扫描目录或执行 URL</td>
+</tr>
+<tr>
+<td><code>--complex</code></td>
+<td>当前两个 VM 执行分支相同，不能据此选择 DSA 算法或结果格式</td>
+</tr>
+</tbody>
+</table></div>
+<p>转换专用参数见第 4 节。内部性能分析构建启用 <code>qsts-performance</code> 后，额外提供隐藏参数
+<code>--qsts-profile-output FILE</code>；它要求 <code>--df</code>，在普通 DataFrame 脚本成功后写出 QSTS 性能
+JSON，不是仿真结果表。父目录须预先存在；直接 <code>.dss</code> 和 bundle 分支不会执行该性能输出逻辑。</p>
+<h2 id="3-输出协议">3. 输出协议</h2>
+<h3 id="31-终端显示与文件输出">3.1 终端显示与文件输出</h3>
+<p>不指定 <code>--result-dir</code> 时，CLI 不主动导出结果表文件，也不会自动写入 bundle 目录；
+它在标准输出中依次打印成功提示、<code>result NAME:</code> 和供人查看的 DataFrame 文本。表格显示
+可能省略行、列或缩短数值文本，不能用它做完整数值对照。完整结果使用：</p>
+<pre><code class="language-text">tensoreval --result-dir DIR [--output-format csv|parquet] 输入
+</code></pre>
+<p>指定目录后仍会打印终端表格；<code>--verbose</code> 只增加 schema，不会自动写文件，也不会扩大结果集合。
+如需分别保存终端输出和日志，可使用 shell 重定向：</p>
+<pre><code class="language-bash">tensoreval --result-dir /tmp/ieee13-run --output-format parquet \
+  sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle \
+  &gt; /tmp/ieee13.stdout.log 2&gt; /tmp/ieee13.stderr.log
+</code></pre>
+<h3 id="32-全部结果的范围">3.2 “全部结果”的范围</h3>
+<p><code>--result-dir</code> 对已经返回的每张表保存全部行和列，保持原列名和列顺序，不受终端截断影响。
+它不改变函数的 <code>para.result</code>，也不自动返回中间表或引擎支持的所有物理量：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>执行方式</th>
+<th>输出表由什么决定</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>普通 <code>--df</code> 脚本</td>
+<td>依赖图最大层节点的 DataFrame 左侧绑定；不是所有声明，也不等于所有没有下游的节点</td>
+</tr>
+<tr>
+<td>直接 <code>.dss</code></td>
+<td>自动分类和执行后得到的具名结果集合</td>
+</tr>
+<tr>
+<td><code>.rssbundle</code></td>
+<td><code>manifest.entry</code> 指定的入口（当前发布案例为 <code>main.rss</code>）；返回名称和顺序必须与 <code>manifest.study.results</code> 完全一致</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此，读取 bundle 的 <code>manifest.json</code> 中 <code>study.results</code> 就能确认会写出哪些文件。
+不要用 <code>projection.results</code> 推断 CLI 输出名；它描述宿主的受管投影映射。</p>
+<p>例如，当前 IEEE13 bundle 只有 <code>voltage</code>，只生成一个文件；<code>Examples/FreqScan/Run_Scan.rssbundle</code>
+声明 <code>bus_voltage</code>、<code>branch_flow</code>、<code>conductor_flow</code>、<code>bus_sequence</code>、<code>branch_sequence</code>、
+<code>monitor</code>、<code>monitor_save</code>，会分别生成七个文件，即使某张表为零行也会导出。
+不同执行入口的名称可能不同，例如 execution plan 的 linked RSS/bundle 常把母线结果绑定为
+<code>voltage</code>，直接 DSS 则使用实际返回名；自动化程序应检查对应入口的合同。</p>
+<p>若需要更多物理量，应在独立 RSS 中调用支持这些结果的函数，并正确设置结果选择和左侧绑定；
+不能在脚本末尾追加 <code>NAME;</code>。bundle 执行前会校验清单和文件哈希，修改已有 <code>main.rss</code> 或
+冻结输入会触发完整性校验失败，应通过转换流程重新生成。</p>
+<h3 id="33-保存格式">3.3 保存格式</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>格式</th>
+<th>文件</th>
+<th>保存规则</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>csv</code>（缺省）</td>
+<td><code>DIR/NAME.csv</code></td>
+<td>逗号分隔文本，首行列名；数据类型不单独记录，读取时重新推断</td>
+<td>查看平面表、交换简单数据</td>
+</tr>
+<tr>
+<td><code>parquet</code></td>
+<td><code>DIR/NAME.parquet</code></td>
+<td>Snappy 压缩的列式二进制，保留字段类型、空值和嵌套结构</td>
+<td>完整归档、程序读取、含嵌套列的结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>CSV 不是终端表格截图或 OpenDSS 原生报告，文件使用返回 DataFrame 的 schema，不添加日志、
+说明行、独立 schema 文件或额外单位转换。CSV 的数字文本也不带终端显示的截断格式。
+若<strong>任一返回表</strong>含 List 等嵌套列，CSV 会在创建结果目录和写表之前拒绝整个导出，提示：</p>
+<pre><code class="language-text">CSV 不能保存 List 等嵌套列，请显式使用 --output-format parquet。
+</code></pre>
+<p>此时应改用 <code>--output-format parquet</code>，例如带 <code>reference_devices:List(String)</code> 的
+<code>island_status</code> 结果。Parquet 还可以避免 CSV 回读时把字符串编号、整数宽度或空值误判成
+其他类型；后续 schema 校验和第 10 节的审计应使用 Parquet。</p>
+<h3 id="34-目录覆盖和失败行为">3.4 目录、覆盖和失败行为</h3>
+<ul>
+<li><code>DIR</code> 不存在时递归创建；相对路径以当前工作目录为基准，一张表对应一个文件。</li>
+<li>结果名只能包含 Unicode 字母、数字、<code>_</code>、<code>-</code>、<code>.</code>，不能为空，也不能是 <code>.</code> 或 <code>..</code>。</li>
+<li>同名结果文件直接覆盖，无须 <code>--force</code>；目录中的其他文件不会被清理。不同案例应使用不同
+结果目录，避免覆盖或把旧文件误当成本次结果。</li>
+<li>求值成功后先打印成功提示和表格，再顺序写出全部文件；不是边求解边增量落盘。</li>
+<li>多文件导出没有原子提交或失败回滚。写到一半失败时，已写出的文件和当前部分文件可能保留；
+看到 <code>Run RSS bundle successfully</code> 也不能保证导出已成功，必须检查最终进程退出码。</li>
+<li><code>--result-dir</code> 适用于 <code>--df</code>、直接 <code>.dss</code> 和 <code>.rssbundle</code>，不能与 <code>--dss-to-rss</code> 同用；
+显式 <code>--output-format</code> 必须同时指定 <code>--result-dir</code>。</li>
+</ul>
+<p>RSDss、直接 DSS、bundle 和转换模式成功退出码为 0；输入、解析、schema、结果选择、求解或
+写文件失败返回非零退出码。普通 Tensor/VM 模式的 VM 运行期错误当前只打印
+<code>Failed to run prog</code>，调用方不能把它的进程退出码当作 DSA 成功门禁。诊断文本可能写入标准
+错误、标准输出或日志；配电网自动化调用应同时检查退出码、预期结果名和本次结果文件。</p>
+<h2 id="4-dssrss-转换">4. DSS→RSS 转换</h2>
+<pre><code class="language-text">tensoreval --dss-to-rss [选项] INPUT.dss
+</code></pre>
+<p><code>--dss2rss</code>、<code>--dsstorss</code> 和 <code>--dss_to_rss</code> 是等价别名。常用参数：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>约束与效果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--mode linked|bundle</code></td>
+<td>缺省 <code>linked</code>；bundle 冻结 DSS 文件树、外部输入和 manifest</td>
+</tr>
+<tr>
+<td><code>--output PATH</code></td>
+<td>缺省为同名 <code>.rss</code> 或 <code>.rssbundle</code></td>
+</tr>
+<tr>
+<td><code>--source-root DIR</code></td>
+<td>DSS 允许访问的依赖根；缺省为入口父目录</td>
+</tr>
+<tr>
+<td><code>--solver auto|normal|radial|newton-raphson</code></td>
+<td>生成脚本的算法选择；Normal 与 Newton 需要 Native 稀疏后端</td>
+</tr>
+<tr>
+<td><code>--study KIND</code></td>
+<td>可选 <code>snapshot</code>、<code>execution</code>、<code>fault-study</code>、<code>harmonic</code>、<code>study-sequence</code>、<code>auto-add</code>、<code>relcalc</code>、<code>dynamic</code>；省略时按源命令分类，无 <code>auto</code> 取值</td>
+</tr>
+<tr>
+<td><code>--check</code></td>
+<td>完成导入和求解校验，但不写输出</td>
+</tr>
+<tr>
+<td><code>--force</code></td>
+<td>覆盖已有转换输出</td>
+</tr>
+<tr>
+<td><code>--locked-source-revision REVISION</code></td>
+<td>仅允许 <code>--mode bundle</code>；发布 GFM <code>island_status</code> 或 V14 bundle 时提供锁定来源版本</td>
+</tr>
+</tbody>
+</table></div>
+<p>上述转换参数均要求同时指定 <code>--dss-to-rss</code>。<code>--output</code> 选择生成的脚本或 bundle 路径；
+<code>--result-dir</code> 才是计算结果目录，二者不能混用。转换校验与正式运行的区别如下：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>命令形式</th>
+<th>是否执行求解</th>
+<th>是否写转换产物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--dss-to-rss</code>（linked）</td>
+<td>不执行；解析和转换检查仍会进行</td>
+<td>写 <code>.rss</code>，保留对原 DSS 源树的引用</td>
+</tr>
+<tr>
+<td><code>--dss-to-rss --mode bundle</code></td>
+<td>在暂存 bundle 中自执行求解校验</td>
+<td>校验成功后发布 <code>.rssbundle</code> 目录</td>
+</tr>
+<tr>
+<td><code>--dss-to-rss --check</code>（包括指定 bundle 模式）</td>
+<td>执行求解校验</td>
+<td>不写脚本或 bundle，也不导出结果表</td>
+</tr>
+<tr>
+<td>随后 <code>--df CASE.rss</code> 或 <code>CASE.rssbundle</code></td>
+<td>重新执行</td>
+<td>仅加 <code>--result-dir</code> 时导出结果表</td>
+</tr>
+</tbody>
+</table></div>
+<p>生成 linked RSS 成功不等于求解成功；缺少 Native 后端等问题可能到运行脚本时才暴露。
+bundle 转换可能耗时较长，因为它包含自执行求解；它不会自动把校验结果保存到结果目录。</p>
+<pre><code class="language-bash">tensoreval --dss-to-rss --output /tmp/case.rss path/to/case.dss
+tensoreval --df --result-dir /tmp/case-results --output-format parquet /tmp/case.rss
+</code></pre>
+<p>依赖跨出入口父目录时，转换可显式传 <code>--source-root</code> 指定允许的源树；这个参数不适用于直接
+<code>.dss</code> 运行。已有 bundle 执行也不接受 <code>--solver</code> 或 <code>--study</code> 覆盖。
+GFM bundle 缺少锁定版本会报 <code>GFM_LOCKED_REVISION_MISSING</code>；当前 V14 还要求版本为
+<code>3b208397160213cae4a9e2d0a7d1aa3528ce26e1</code>，否则报 <code>GFM_LOCKED_REVISION_MISMATCH</code>。</p>
+<p><code>--solver auto</code> 保留源算法，未指定时默认 Normal（<code>current_injection</code>）；固定算法的边界见
+<a href="dss_to_rss.html">DSS 转换参考</a>。execution/mixed sequence 的 <code>para.solver</code> 接受
+<code>normal|radial|newton</code>；前两者固定算法并拒绝冲突，旧 <code>newton</code> 为矩阵路由，可搭配
+Normal/Newton。无 <code>solver</code> 且 <code>algorithm=radial</code> 时走辐射状，其它按显式算法、源设置、Normal
+默认值依次选择。完整规则见<a href="dsa_function_reference.html#dss-execution-plan">函数参考</a>。
+本页入口表描述直接引擎能力，受管 Agent/参数卡限制见<a href="dsa_function_reference.html#%E7%9B%B4%E6%8E%A5%E8%B0%83%E7%94%A8%E4%B8%8E%E5%8F%97%E7%AE%A1%E7%9B%AE%E5%BD%95%E8%BE%B9%E7%95%8C">直接调用与受管目录边界</a>。</p>
+<p>转换器先解析完整 DSS 命令流再分类。对 PSA 已支持续接合同的混合研究，当前可自动生成
+<code>study_sequence</code>；没有续接合同的组合仍返回 <code>TENSOREVAL.DSS.TRANSLATE.MIXED_STUDY_UNSUPPORTED</code>，
+不能理解为任意研究都能拼接。<code>--study study-sequence</code> 还可将符合条件的多个阶段显式提升为
+序列，要求至少两个导入阶段；它不是给纯模型自动补齐研究命令的通用开关。
+只有模型定义、没有研究命令的入口仍必须用合适的 <code>--study</code> 指定研究。schema v3 bundle
+可记录研究序列及阶段信息，CLI 仍执行清单中的入口并校验完整结果列表。详细诊断码、bundle
+清单和其他语义边界见 <a href="dss_to_rss.html">DSS 到 RSS 严格转换</a>；本文的执行与导出行为以当前
+CLI 代码为准。</p>
+<p><code>--study</code>、<code>--solver</code>、<code>--mode</code> 分别选择研究、求解方法、交付格式。已有命令流先分类，
+例如源中已有 Yearly Solve 时，<code>--study snapshot</code> 不会截取或改写为 Snapshot，也不保证
+报参数冲突。无 Solve 的完整模型应使用 <code>--study snapshot</code>；<code>--study execution</code> 不追加 Solve。
+八种取值的输入前提、源命令优先级、调用方 Snapshot 检查及完整命令组合集中见
+<a href="dss_to_rss.html#study-selection">研究类型选择</a>。</p>
+<h2 id="5-暂态仿真的三种入口">5. 暂态仿真的三种入口</h2>
+<p><code>tensoreval</code> 当前公开的是有界 RMS/phasor 网络动态，不是 EMT，也不表示完整兼容
+OpenDSS Dynamic Mode。三种入口使用 PSA V12 基础合同及相应的 V13/V14 扩展：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>入口</th>
+<th>何时使用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>已有可执行 DSS Dynamic/Dynamics 命令流</td>
+<td><code>tensoreval CASE.dss</code> 或 RSS 中的 <code>ds_dss_dynamic_plan</code></td>
+<td>保留 DSS 时间步、故障和保护配置</td>
+</tr>
+<tr>
+<td>需要便携交付或先审查转换</td>
+<td><code>--dss-to-rss --study dynamic</code> 后运行 <code>.rss/.rssbundle</code></td>
+<td>冻结依赖、先 <code>--check</code>、部署到其他目录</td>
+</tr>
+<tr>
+<td>上游已经产生类型化 DataFrame</td>
+<td>RSS 中的 <code>ds_network_dynamics</code></td>
+<td>显式控制网络、timeline、事件、保护和结果</td>
+</tr>
+</tbody>
+</table></div>
+<p>旧的 <code>ds_motor_dynamics</code> 仅保留兼容：它固定 28 个参数，只返回 <code>bus_voltage,motor_state,event</code>，
+并拒绝非空 Storage。新脚本需要 Storage、PVSystem、Generator、故障、完整保护状态或设备连接
+审计时使用 <code>ds_network_dynamics</code>。</p>
+<h2 id="6-dss-dynamicdynamics-输入要求">6. DSS Dynamic/Dynamics 输入要求</h2>
+<p>直接执行：</p>
+<pre><code class="language-text">tensoreval --result-dir results CASE.dss
+</code></pre>
+<p>转换并执行 bundle：</p>
+<pre><code class="language-text">tensoreval --dss-to-rss --mode bundle --study dynamic --output CASE.rssbundle CASE.dss
+tensoreval --result-dir results CASE.rssbundle
+</code></pre>
+<p>如果 DSS 已包含 Dynamic/Dynamics <code>Solve</code>，通常省略 <code>--study dynamic</code>；该参数主要用于没有研究
+命令的模型入口。上例第一条命令会执行 bundle 构建校验和自执行，第二条重新运行并导出结果。</p>
+<p>DSS 动态入口必须满足：</p>
+<ul>
+<li>可选 Snapshot 初始化之后只能进入一个有界 Dynamic/Dynamics 生命周期；</li>
+<li><code>h/step/stepsize</code> 必须形成有限、严格为正且固定的外部步长；</li>
+<li><code>number</code>、<code>hour</code>、<code>sec/seconds</code> 必须形成连续、不能回拨的时钟；多个 Dynamic <code>Solve</code> 可累计，
+但不能在中途改变步长；</li>
+<li><code>MaxControlIter</code> 映射到 PSA 潮流控制参数；<code>Tolerance</code> 同时映射到潮流参数与动态网络耦合
+容差，省略时 native Dynamic 门面使用 OpenDSS 默认值 <code>1e-4</code>。<code>MaxIterations</code> 映射到基础
+潮流参数；对算法不同的 PSA 动态网络迭代，它只能提高、不能降低默认的 40 次预算。调用方
+可显式提供 <code>para.max_network_iterations</code>，缺列或 null 时再读 <code>para.max_iter</code>；预算须为有限正整数；</li>
+<li>前置 Snapshot 使用 DSS <code>Vsource</code> 的实际 <code>pu</code>/电压幅值收敛 STATIC RegControl/CapControl，
+再从最终 tap/step 初始化 t=0 动态设备；进入 Dynamic 后普通控制按 Time 延时队列继续运行；</li>
+<li><code>ControlMode=Time</code> 和零时钟 <code>Time=(0,0)</code> 可导入；其他控制模式或非零时钟重置失败；</li>
+<li>Fault、TCC_Curve、Fuse、Recloser 和受支持 Relay 按有界合同导入；无曲线 Voltage Relay 作为
+永不拾取的保护对象保留；</li>
+<li>只读观察按能力使用 V12 表投影或 V13 <code>monitor</code> 长表。PVSystem/Storage/VCCS 的
+mode 0/1/3 和 Fault mode 0 可保留声明式定义；Generator的电气模式为 terminal=1 的
+mode 0/1/16/17，绑定自定义程序时才支持mode 3读取变量及导数的接受快照。规范Line mode 0及Line/Transformer已验证
+adders可物化，旧受控或未适配 Line mode 0 仍保留保守观察诊断，不能伪造端流。
+Monitor action、显式采样及运行期修改等未表示的缓冲区生命周期继续拒绝；</li>
+<li>IndMach012 的 Daily/Yearly/Duty 曲线会完整校验并保留，但原生动态运行时不采样；其他设备的
+Dynamic 曲线消费者仍失败关闭；</li>
+<li>VCCS 的显式 RMS 参数支持一相或规范三相模型，保留真实端口及六状态；显式波形模型
+仅限已验证的单设备、单相、强外部参考，与 RMS 模型互斥。未验证保护、失电、孤岛
+及 Independent 混用仍拒绝；RMS 保护仅开放三相整端单次 Voltage Relay，
+VI 另支持 mode 16/32/48 和 residual，详见<a href="dataframe_schema_reference.html#voltage_source-%E4%B8%8E-current_source">电源输入合同</a>；
+原样 DG_Prot_Fdr 已完成 9600 步、12 个 Monitor 的完整验收，30 张输入与16张结果在原位、改名搬移、受管及隐藏 DSS 离线运行逐字节相等；</li>
+<li>Generator Model=1 可使用有界 Time 域 <code>DynamicEq/DynOut</code>：四则标量 RPN、唯一显式绑定，
+两个有序输出依次表示速度偏差和转角；PVSystem/Storage 自定义方程、其他域及用户 DLL 仍拒绝。
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/history/publication-2026-12.md#generator-dynamic-expression-publication">原样 Kundur 发布记录</a>说明5000步、7个Monitor的验收范围；</li>
+<li>运行期有界 <code>New Fault</code> 及该身份后续的 <code>enabled</code> 编辑或 Enable/Disable，在 Solve 屏障后
+下放为下一实际样本的故障事件；启停不能引用此前未由运行期 <code>New Fault</code> 创建的身份；</li>
+<li>运行期 <code>Open/Close</code> 只接纳单个 Line/Switch 目标，不接受额外端子／导体参数。
+Line 下放为第一端全部导体动作，Switch 保留整开关拓扑动作。其他未映射设置、对象编辑和启停、
+逐导体保护及 EMT 继续失败关闭；上述限制属于 DSS 命令适配，不替代类型化事件 API 的独立合同。</li>
+</ul>
+<p>需要显式收紧数值精度和提高预算时，可用单行 CSV 冻结动态 bundle 的参数，例如 <code>numeric.csv</code>：</p>
+<pre><code class="language-csv">tol,max_iter
+1e-12,1000
+</code></pre>
+<pre><code class="language-text">tensoreval --dss-to-rss --mode bundle --input para=numeric.csv --output CASE.rssbundle CASE.dss
+</code></pre>
+<p>此入口只允许 <code>tol</code>、<code>max_iter</code>、<code>max_network_iterations</code>，结果集合仍由生成器冻结。
+源中的显式 <code>Tolerance</code> 优先；源码 <code>MaxIterations</code> 仍可提高动态预算。
+<code>project_dss_dynamic_plan(path, para)</code> 把这些设置写入受管 <code>spec</code>；直接使用
+<code>ds_network_dynamics</code> 时仍须通过显式 <code>spec.max_network_iterations</code> 配置动态网络预算。</p>
+<p>Distance/TD21 当前只覆盖完整三相端口、整端动作的已验证子集。对象和属性的详细边界见
+<a href="opendss_compatibility_matrix.html">OpenDSS 兼容矩阵</a>。</p>
+<p>RSS 函数形式为：</p>
+<pre><code class="language-text">[results...] = ds_dss_dynamic_plan(&quot;CASE.dss&quot;, &quot;result1,result2&quot;);
+[results...] = ds_dss_dynamic_plan(&quot;CASE.dss&quot;, para);
+[results...] = ds_dss_dynamic_plan(&quot;CASE.dss&quot;, &quot;SOURCE_ROOT&quot;, para_or_results);
+</code></pre>
+<p>第一个参数必须是本地路径。三参数形式只用于限定依赖根。第二或第三参数必须是逗号分隔的结果
+字符串，或一张由 <code>para.result</code> 选择结果的 DataFrame；省略 <code>para</code> 的字符串形式固定采用
+<code>line_model=exact</code>。未知、重复或空结果名，以及左值数量不匹配都会失败。</p>
+<h2 id="7-显式-dataframe-暂态输入">7. 显式 DataFrame 暂态输入</h2>
+<pre><code class="language-text">[results...] = ds_network_dynamics(
+    network_1, ..., network_20,
+    timeline, event, tcc_curve, fuse, recloser, relay, fault, spec, para
+);
+</code></pre>
+<p>上例为 V12 的 29 参数形式，任何位置都不能省略：</p>
+<ol>
+<li>前 20 张表按完整网络顺序传入；<code>storage</code> 是第 20 张，可非空；</li>
+<li><code>timeline</code> 必须非空，必需 <code>time_s:f64</code>，可选
+<code>source_scale_re:f64=1</code>、<code>source_scale_im:f64=0</code>；所有值有限，<code>time_s</code> 严格递增；</li>
+<li><code>event</code>、<code>tcc_curve</code>、<code>fuse</code>、<code>recloser</code>、<code>relay</code>、<code>fault</code> 和 <code>spec</code> 没有配置时仍传零行
+DataFrame；非空时必须满足各自 schema；</li>
+<li><code>event</code> 用于明确时刻的 fault/topology/protection/storage/availability 操作；<code>fault</code> 用于带
+<code>on_time/off_time</code> 生命周期的受保护故障对象，不能互换；</li>
+<li><code>spec</code> 只能为零行或一行，控制电机机械负载、网络校正迭代、容差、松弛和同刻动作轮数；</li>
+<li><code>para</code> 必须占据第 29 个位置，可为零行；<code>result</code> 选择输出，<code>base_frequency_hz</code> 若存在必须是
+有限正数，公共潮流参数按 <code>PfParams</code> 解析。</li>
+</ol>
+<p>同一个 <code>ds_network_dynamics</code> 入口还接受 30 和 35 参数形式；其他参数数量会失败：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th style="text-align:right">参数数量</th>
+<th>在前 29 张表之后追加的输入</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V12</td>
+<td style="text-align:right">29</td>
+<td>无</td>
+</tr>
+<tr>
+<td>V13</td>
+<td style="text-align:right">30</td>
+<td><code>monitor</code></td>
+</tr>
+<tr>
+<td>V14</td>
+<td style="text-align:right">35</td>
+<td><code>monitor</code>、<code>handoff_bus_phase</code>、<code>handoff_storage_state</code>、<code>handoff_control_state</code>、<code>prelude_island_status</code>、<code>dynamic_handoff</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>V14 的交接表用于已支持的 Snapshot/GFM 初始化续接，需要匹配对应合同；不能以任意零行表
+拼凑通过检查。当前 V14 交接消费端只接受 Storage owner，导入器能识别 PVSystem 激活不代表
+端到端动态求解已支持 PV owner。参数与结果版本应一致，基础 29 参数调用不能请求扩展版本独有的结果。</p>
+<p>逐列类型、事件 <code>kind</code> 对应的条件必需列、spec 默认值和完整网络顺序见
+<a href="dataframe_schema_reference.html">网络动态输入与结果</a>。零行表只表示
+子系统未配置，不会绕过对非空表的校验。</p>
+<h2 id="8-暂态输出及版本扩展">8. 暂态输出及版本扩展</h2>
+<p>V12 函数缺省只返回 <code>bus_voltage</code>。直接执行 Dynamic <code>.dss</code> 以及转换器生成的基础 Dynamic
+RSS/bundle 会请求以下 15 张表；若导入识别为 V13 Monitor 扩展，会再增加 <code>monitor</code>；若包含
+V14 Snapshot/GFM 初始化交接，还会增加 <code>gfm_state</code>、<code>island_status</code>，共 18 张。
+这些扩展不会让旧 bundle 自动增加输出，具体集合仍以该入口及 <code>study.results</code> 为准。
+下面列出基础 V12 表：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>类别</th>
+<th>结果名</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>网络电气量</td>
+<td><code>bus_voltage</code></td>
+<td>母线逐相复电压、幅值和角度</td>
+</tr>
+<tr>
+<td>网络电气量</td>
+<td><code>branch_current</code></td>
+<td>元件各端子逐相复电流、幅值和角度</td>
+</tr>
+<tr>
+<td>网络电气量</td>
+<td><code>source_flow</code></td>
+<td>电源端电压、电流和 P/Q</td>
+</tr>
+<tr>
+<td>动态设备</td>
+<td><code>pvsystem_state</code></td>
+<td>PV 电流、P/Q、调制、控制误差和 SafeMode</td>
+</tr>
+<tr>
+<td>动态设备</td>
+<td><code>storage_state</code></td>
+<td>Storage 电流、P/Q、命令、能量和 SOC</td>
+</tr>
+<tr>
+<td>动态设备</td>
+<td><code>motor_state</code></td>
+<td>电机滑差、转速、转角、P/Q 和电磁转矩</td>
+</tr>
+<tr>
+<td>动态设备</td>
+<td><code>generator_state</code></td>
+<td>Generator 电气量、内部电势、转角、转速和功率</td>
+</tr>
+<tr>
+<td>求解审计</td>
+<td><code>solver_trace</code></td>
+<td>预测/校正迭代、残差和收敛标志</td>
+</tr>
+<tr>
+<td>事件与保护</td>
+<td><code>event</code></td>
+<td>输入、故障、控制和保护事件是否应用及原因</td>
+</tr>
+<tr>
+<td>事件与保护</td>
+<td><code>fault_state</code></td>
+<td>故障投退、清除、电流和状态变化原因</td>
+</tr>
+<tr>
+<td>事件与保护</td>
+<td><code>protection_state</code></td>
+<td>Fuse/Recloser/Relay 量测、计时、动作和锁定状态</td>
+</tr>
+<tr>
+<td>事件与保护</td>
+<td><code>frt_state</code></td>
+<td>电压/频率穿越区、连接状态和功率状态</td>
+</tr>
+<tr>
+<td>控制</td>
+<td><code>control_state</code></td>
+<td>调压器、电容器等普通控制的量测、到期动作和终态</td>
+</tr>
+<tr>
+<td>设备汇总</td>
+<td><code>device_state</code></td>
+<td>Load/PV/Storage/Generator 的 enabled、P/Q 和连接原因</td>
+</tr>
+<tr>
+<td>连接审计</td>
+<td><code>device_protection_connection</code></td>
+<td>owner、端子/导体连接及设备聚合连接状态</td>
+</tr>
+</tbody>
+</table></div>
+<p>以上 15 张 V12 表均包含 <code>time_s</code> 和 <code>sequence</code>。除 <code>event</code> 的 <code>sequence</code> 位于事件身份列之后外，
+其余结果以二者开头。引擎会在外部样本之间插入故障切换、保护到期、普通控制和 FRT 边界；同一个
+<code>time_s</code> 可以有多个动作前后状态，必须用 <code>(time_s,sequence,设备身份列)</code> 连接和排序，不能只按
+时间去重。</p>
+<p>扩展表有独立键合同：V13 <code>monitor</code> 沿用监视器长表的 <code>time,monitor,element,terminal,phase,channel</code>
+等字段，不含 V12 的 <code>time_s,sequence</code>；它按外部样本物化，跳过初始 timeline 点，同刻多个内部
+状态选取最小 <code>sequence</code>。V14 <code>gfm_state</code> 含 <code>time_s</code> 但没有 <code>sequence</code>，<code>island_status</code>
+使用 <code>epoch,step,time,island</code>。连接这些表时应分别使用其 schema，不能套用基础15表的键。</p>
+<p>电压、电流、有功、无功和角度单位分别为 V、A、W、var 和 degree。PV/Storage 的 P/Q 正值表示
+向网络注入，Storage 充电有功为负；电机 P/Q 正值表示流入电机。未配置的设备族返回带固定 schema
+的零行表。15 张表的精确列顺序见
+<a href="dataframe_schema_reference.html">DataFrame schema 参考</a>，不能从
+OpenDSS Monitor 列名推断。</p>
+<h2 id="9-暂态结果选择与验收">9. 暂态结果选择与验收</h2>
+<p>建议按问题选择最小结果集合：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目标</th>
+<th>建议结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电压和收敛</td>
+<td><code>bus_voltage,solver_trace</code></td>
+</tr>
+<tr>
+<td>故障电流和开断顺序</td>
+<td><code>branch_current,event,fault_state,protection_state</code></td>
+</tr>
+<tr>
+<td>Distance/TD21 动作</td>
+<td><code>branch_current,event,protection_state,device_protection_connection</code></td>
+</tr>
+<tr>
+<td>PV/Storage/FRT</td>
+<td><code>pvsystem_state,storage_state,frt_state,device_state</code></td>
+</tr>
+<tr>
+<td>Generator/电机机电响应</td>
+<td><code>generator_state,motor_state,bus_voltage,solver_trace</code></td>
+</tr>
+<tr>
+<td>调压器和电容器动作</td>
+<td><code>control_state,event,bus_voltage</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>至少检查：退出码为 0；<code>solver_trace.converged</code> 全部为 true；残差有限且满足研究容差；时间和
+sequence 非递减；输入事件在 <code>event</code> 中有明确的 applied/reason；保护终态同时核对
+<code>protection_state</code>、<code>device_state</code> 和 <code>device_protection_connection</code>。与 OpenDSS 比较时排除双方
+离散事件边界的约定窗口，再按稳定键比较复数电压和电流。详见
+<a href="validation_and_troubleshooting.html">验证与故障排查</a>。</p>
+<p>仓库内可直接执行的暂态保护案例：</p>
+<pre><code class="language-text">tensoreval --result-dir /tmp/dynamic-results \
+  sparrowzz/dss/rssbundle/Examples/DistanceRelays/DistanceRelayTest.rssbundle
+</code></pre>
+<p>同目录的 <code>ReverseDistanceRelayTest</code>、<code>TD21RelayTest</code> 和 <code>ReverseTD21RelayTest</code> bundle 也已完成
+OpenDSS 数值、动作顺序、动作次数、终态和独立目录自执行门禁。</p>
+<h2 id="10-已导出-dss-结果的语义审计">10. 已导出 DSS 结果的语义审计</h2>
+<pre><code class="language-bash">tensoreval --audit-dss-results /tmp/gfm-results &gt; /tmp/gfm-audit.json
+</code></pre>
+<p>该模式读取已有结果，不运行 DSS 或 RSS，不要求位置参数，也不需要再指定 <code>--result-dir</code>。
+成功时标准输出是一行确定性的 JSON；检查失败时返回非零退出码，并在标准错误打印
+<code>Failed to audit DSS results</code>。参数解析后审计分支最先执行，建议单独调用，避免与运行参数混用。</p>
+<p>它只支持以下两类严格 schema 合同，不是任意 CSV/Parquet 目录的通用审计工具：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>路径</th>
+<th>必需文件</th>
+<th>可选文件</th>
+<th>JSON 主要内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>execution/QSTS 岛状态</td>
+<td><code>bus_phase.parquet</code>、<code>island_status.parquet</code></td>
+<td><code>solve_attempt.parquet</code></td>
+<td>求解尝试数、岛状态计数、owner 序列、限流行及逐尝试状态</td>
+</tr>
+<tr>
+<td>Dynamic GFM</td>
+<td><code>bus_voltage.parquet</code>、<code>gfm_state.parquet</code>、<code>island_status.parquet</code></td>
+<td>无</td>
+<td>动态 epoch、样本数、岛状态、owner、锁定版本和容量终止信息</td>
+</tr>
+</tbody>
+</table></div>
+<p>目录中只要存在 <code>bus_voltage.parquet</code> 或 <code>gfm_state.parquet</code>，就选择 Dynamic GFM 路径，
+并要求上述三张表全部存在且 schema 匹配。因此，只有 <code>voltage.parquet</code> 的 IEEE13 bundle、
+只有 V12 结果的普通暂态案例，不能直接用于该审计。不要把不同案例的结果混到同一目录。
+审计校验字段类型、状态组合、稳定键和跨表关联，不重新求解，也不完成 OpenDSS 数值对标；
+合法的失电或容量不足状态也可能通过合同审计，应继续检查 JSON 中的 <code>outcome_counts</code>。</p>
+<h2 id="11-常见用法问题">11. 常见用法问题</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>原因与处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>终端显示有省略号</td>
+<td>人类可读的 DataFrame 显示被截断；使用 <code>--result-dir</code> 导出完整表</td>
+</tr>
+<tr>
+<td>只有 <code>voltage</code>，没有电流/损耗文件</td>
+<td>入口只返回这一张表；先核对 <code>study.results</code> 或函数的结果选择</td>
+</tr>
+<tr>
+<td>CSV 导出提示不能保存 List</td>
+<td>返回集合包含嵌套列；改用 <code>--output-format parquet</code></td>
+</tr>
+<tr>
+<td><code>.rss</code> 调用 DSA 函数却未按表执行</td>
+<td>普通脚本需要 <code>--df</code>；bundle 和直接 DSS 才自动选择结果路径</td>
+</tr>
+<tr>
+<td><code>--output-format</code> 报缺少参数依赖</td>
+<td>还需要 <code>--result-dir DIR</code></td>
+</tr>
+<tr>
+<td><code>--solver</code>、<code>--study</code> 报要求转换参数</td>
+<td>它们只与 <code>--dss-to-rss</code> 联用；运行时选择在脚本参数或 bundle 中确定</td>
+</tr>
+<tr>
+<td>bundle 拒绝 <code>--input</code></td>
+<td>输入已冻结，重新转换 bundle，或使用独立 <code>--df</code> 脚本</td>
+</tr>
+<tr>
+<td>bundle 报 <code>HASH_MISMATCH</code></td>
+<td>清单记录的文件被修改；恢复原文件或重新生成 bundle</td>
+</tr>
+<tr>
+<td>已有结果目录中混有旧文件</td>
+<td>导出只覆盖同名文件，不清理目录；为每次案例运行选择独立目录</td>
+</tr>
+<tr>
+<td>打印成功提示后仍非零退出</td>
+<td>可能在写文件阶段失败；检查标准错误，不能只匹配成功提示</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-本页对应实现">12. 本页对应实现</h2>
+<p>本页按以下代码核对；实际使用时也应确认二进制来自对应源码版本：</p>
+<ul>
+<li><a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/bin/tensoreval.rs">CLI 参数、模式分派、结果写出及审计</a></li>
+<li><a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/dss2rss.rs">转换参数与 linked/bundle/check 分支</a></li>
+<li><a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/dss2rss/classify.rs">研究分类</a>与<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/dss2rss/compiler.rs">转换执行选项</a></li>
+<li><a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/dss2rss/bundle.rs">bundle 校验、自执行及结果合同</a>与<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/dss2rss/emit.rs">生成脚本的结果选择</a></li>
+<li><a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/ml/expr_df.rs">DataFrame 最大依赖层输出</a>、<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/ml/query/input.rs">输入文件读取</a>与<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/ml/parse/includes.rs">局部 include 展开</a></li>
+</ul>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

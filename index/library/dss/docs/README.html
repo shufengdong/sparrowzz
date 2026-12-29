@@ -1,0 +1,178 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>TensorEval 仿真工具文档 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E9%80%89%E6%8B%A9%E5%B7%A5%E5%85%B7">选择工具</a></li><li class="level-2"><a href="#%E6%8C%89%E5%B7%A5%E5%85%B7%E9%98%85%E8%AF%BB">按工具阅读</a></li><li class="level-3"><a href="#tensoreval%E5%8D%95%E8%BF%9B%E7%A8%8B%E5%88%86%E6%9E%90%E4%B8%8E%E7%AD%96%E7%95%A5%E4%BB%BF%E7%9C%9F">tensoreval：单进程分析与策略仿真</a></li><li class="level-3"><a href="#tensoreval-hil%E4%BF%9D%E6%8A%A4%E5%A4%96%E9%83%A8%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%AE%9E%E6%97%B6">tensoreval-hil：保护、外部控制与实时</a></li><li class="level-3"><a href="#tensoreval-helics%E5%A4%9A%E8%A7%92%E8%89%B2%E8%81%94%E5%90%88%E4%BB%BF%E7%9C%9F">tensoreval-helics：多角色联合仿真</a></li><li class="level-2"><a href="#%E5%85%B1%E4%BA%AB%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%8F%82%E8%80%83">共享语言、模型与接口参考</a></li><li class="level-2"><a href="#%E8%BE%93%E5%85%A5%E9%80%89%E6%8B%A9%E4%B8%8E%E8%BE%93%E5%87%BA%E5%8F%82%E6%95%B0">输入选择与输出参数</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%BB%B4%E6%8A%A4">验证与维护</a></li><li class="level-2"><a href="#%E5%8F%AF%E4%BF%A1%E6%9D%A5%E6%BA%90">可信来源</a></li><li class="level-2"><a href="#%E5%B7%B2%E9%AA%8C%E8%AF%81%E6%A1%88%E4%BE%8B">已验证案例</a></li><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C%E5%85%A5%E5%8F%A3">运行入口</a></li><li class="level-2"><a href="#%E6%96%87%E6%A1%A3%E7%BB%B4%E6%8A%A4%E4%B8%8E%E7%94%9F%E6%88%90%E8%BE%B9%E7%95%8C">文档维护与生成边界</a></li><li class="level-2"><a href="#%E5%8E%86%E5%8F%B2%E5%A4%8D%E6%A0%B8%E8%AE%B0%E5%BD%95">历史复核记录</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/README.md">GitHub 原文 ↗</a><span>dss/docs/README.md</span></div><h1 id="tensoreval-仿真工具文档">TensorEval 仿真工具文档</h1>
+<p><a href="../../docs/README.html">技术文档与案例导航</a> · <a href="../../products/simulation-validation.html">主配微一体化仿真产品</a> · <a href="../../products/power-system-engine.html">电力系统计算引擎产品</a></p>
+<p>本目录围绕三个命令行工具组织：<code>tensoreval</code> 负责单进程分析与策略仿真，
+<code>tensoreval-hil</code> 负责保护场景、外部控制器和实时循环，<code>tensoreval-helics</code> 负责多角色联合仿真。
+先按研究需要选择工具，再阅读对应输入、运行与结果合同。</p>
+<h2 id="选择工具">选择工具</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>仿真需求</th>
+<th>工具</th>
+<th>主指南</th>
+<th>案例资源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>主网潮流、最优潮流与独立时序</td>
+<td><code>tensoreval</code> / PSA TSA</td>
+<td><a href="../../rspower/README.html">RSPower 算法及计算入口</a></td>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/rspower/examples">主网案例</a></td>
+</tr>
+<tr>
+<td>潮流、QSTS、短路、谐波、RMS 暂态，或在同一进程运行物理与 AOE 策略</td>
+<td><code>tensoreval</code></td>
+<td><a href="tensoreval.html">单进程分析与策略仿真</a></td>
+<td><a href="../README.html#%E6%A1%88%E4%BE%8B%E8%AF%B4%E6%98%8E">基础 RSS 与策略目录</a>、<a href="../rssbundle/docs/README.html">便携包</a></td>
+</tr>
+<tr>
+<td>终端保护、通信异常、PLCC/IEC104 闭环，或 I/O 与实时循环</td>
+<td><code>tensoreval-hil</code></td>
+<td><a href="tensoreval-hil.html">保护、外部控制与实时</a></td>
+<td><a href="../hil/README.html">HIL 案例</a></td>
+</tr>
+<tr>
+<td>将馈线、微网、控制器或主配系统拆成角色，按 HELICS 时间和消息合同联合推进</td>
+<td><code>tensoreval-helics</code></td>
+<td><a href="tensoreval-helics.html">多角色联合仿真</a></td>
+<td><a href="../helics/README.html">HELICS 案例</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>“暂态”或“多个网络”本身不决定工具：独立网络动态可使用 <code>tensoreval</code>；
+同一求解会话中的多馈线与联络开关可使用 HIL 场景；需要不同 federate 交换量测并协调时间时选择 HELICS。
+AOE 策略在同一进程运行时用 <code>tensoreval</code>，委派给外部 PLCC 时用 <code>tensoreval-hil</code>。</p>
+<p>主网平衡交流计算与配微网三相分析之间的接口及协同案例见<a href="../../docs/grid-simulation.html">主配微仿真技术导航</a>。</p>
+<h2 id="按工具阅读">按工具阅读</h2>
+<h3 id="tensoreval单进程分析与策略仿真">tensoreval：单进程分析与策略仿真</h3>
+<p>从<a href="tensoreval.html">主指南</a>选择 RSS、DSS 或 rssbundle，完成输入准备、求解与结果落盘。</p>
+<ul>
+<li><a href="tensoreval_cli_reference.html">命令行与暂态参考</a>：执行模式、导出、转换、研究选择与暂态结果。</li>
+<li><a href="simulation_recipes.html">仿真配方</a>：静态潮流、QSTS、短路、谐波、储能、保护与混合研究。</li>
+<li><a href="aoe_custom_strategy.html">AOE 自定义策略</a>与<a href="native_workflow_reference.html">原生工作流和物理快照</a>：策略接入、命令与候选事务。</li>
+<li><a href="opendss_to_rss.html">OpenDSS 脚本迁移</a>与<a href="dss_to_rss.html">DSS→RSS 转换</a>：从来源模型建立可执行研究或便携包。</li>
+</ul>
+<h3 id="tensoreval-hil保护外部控制与实时">tensoreval-hil：保护、外部控制与实时</h3>
+<p>从<a href="tensoreval-hil.html">主指南</a>选择场景 TOML、完整 RSS、IEC104 文件试验或服务研究。
+完整 RSS 路径与 <code>tensoreval</code> 共用执行库；<code>--hil-config</code> 补充外部控制器分配。</p>
+<ul>
+<li><a href="hil-input-reference.html">输入参考</a>：入口参数、场景 TOML、完整脚本兼容、同步配置、IEC104 与实时选项。</li>
+<li><a href="hil-result-reference.html">结果参考</a>：目录规则、逐拍表、策略报告、运行状态、退出码与服务复核。</li>
+<li><a href="../hil/scenarios/README.html">通用动态场景</a>：独立多馈线、强耦合与扫描。</li>
+<li><a href="../hil/protection/README.html">保护案例</a>和<a href="../hil/communication/README.html">通信异常</a>：动作、确认、预期失败及逐拍证据。</li>
+<li><a href="../hil/rss_controller/README.html">完整 RSS 同步 PLCC</a>：本地与远端 AOE 使用同一物理研究。</li>
+<li><a href="../hil/plcc_ieee13_input_change/README.html">IEEE13 IEC104</a>与<a href="../hil/plcc_ieee123/README.html">IEEE123 IEC104</a>：部署、reset 与闭环推进。</li>
+</ul>
+<p>PLCC 是对应案例中的外部控制器，启动与连接命令随案例说明给出。
+硬件接线、服务 API 和开发回归从主指南末尾进入代码模块的长期合同。</p>
+<h3 id="tensoreval-helics多角色联合仿真">tensoreval-helics：多角色联合仿真</h3>
+<p>从<a href="tensoreval-helics.html">主指南</a>选择案例、核对运行能力、校验输入并启动联邦。
+工具负责启动 broker 和原生角色；正常运行消费已准备好的案例资源。</p>
+<ul>
+<li><a href="../helics/README.html">完整案例目录</a>：基础馈线、EV、IEEE34 微网以及主配/主配微入口。</li>
+<li><a href="tensoreval-helics.html#capabilities">主指南中的 CLI 参考</a>：目标程序的应用合同。</li>
+<li><a href="helics-input-reference.html">输入表</a>、<a href="helics-result-reference.html">结果表</a>与<a href="tensoreval-helics.html#version-matching">兼容边界</a>：角色、时间、PCC、曲线和交付格式。</li>
+<li><a href="tensoreval-helics.html#qsts-published-cases">生成案例命令</a>与<a href="tensoreval-helics.html#select-template">服务端集成流程</a>：CLI 操作及其与服务端管理职责的边界。</li>
+</ul>
+<h2 id="共享语言模型与接口参考">共享语言、模型与接口参考</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>文档</th>
+<th>适用范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="rss_language_reference.html">RSS 语言</a>、<a href="rsdss_function_reference.html">RSDss 函数</a></td>
+<td><code>tensoreval</code> 与 HIL 完整脚本路径；HELICS 正常运行按案例合同装载角色输入</td>
+</tr>
+<tr>
+<td><a href="dsa_function_reference.html">DSA 函数</a>、<a href="dataframe_schema_reference.html">DataFrame schema</a></td>
+<td>PSA 数据与研究合同；HELICS 命名投影还须满足其专用输入/结果注册表</td>
+</tr>
+<tr>
+<td><a href="opendss_compatibility_matrix.html">OpenDSS 兼容矩阵</a></td>
+<td>对象、命令、分析与生命周期的有界支持范围</td>
+</tr>
+<tr>
+<td><a href="agent_quickstart.html">智能体指南</a></td>
+<td>先选工具，再按目标入口编写 RSS 或使用已有案例</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/catalog/README.md">机器目录</a></td>
+<td>RSS 受管门面、输入类别、参数卡与结果条件；HELICS 使用独立的 <code>catalog/helics-*</code> 合同</td>
+</tr>
+</tbody>
+</table></div>
+<p>同一 PSA 求解能力可以被不同工具调用，命令行参数、案例配置和结果协议仍遵循各工具自己的合同。
+例如 <code>tensoreval</code> 转换参数中的 <code>--study</code> 选择研究，HIL 的 <code>--study</code> 指服务研究 JSON。</p>
+<h2 id="输入选择与输出参数">输入选择与输出参数</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>工具或路径</th>
+<th>选择输入</th>
+<th>输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tensoreval</code></td>
+<td>RSS/DSS/rssbundle 位置参数；RSS DataFrame 模式用 <code>--df</code></td>
+<td><code>--result-dir</code>，`--output-format csv</td>
+</tr>
+<tr>
+<td>HIL 完整脚本</td>
+<td>与普通完整输入共用执行，按需加 <code>--hil-config</code></td>
+<td><code>--result-dir</code>，具名结果表</td>
+</tr>
+<tr>
+<td>HIL 场景 / IEC104</td>
+<td><code>--scenario</code> / <code>controller --config</code>；单项场景直接选文件</td>
+<td><code>--out</code>，策略或物理运行产物</td>
+</tr>
+<tr>
+<td>HELICS <code>cosim</code></td>
+<td><code>--case</code> 选择案例；覆盖表按专用合同提供</td>
+<td>原始运行用 <code>--result-dir</code>；应用 Parquet 模式同时提供 <code>--report-dir</code>、<code>--output-format parquet</code></td>
+</tr>
+<tr>
+<td>HELICS 主配 / 主配微</td>
+<td><code>qsts td-run</code> / <code>qsts hierarchical-run --case</code></td>
+<td><code>--output</code>，完整联邦报告</td>
+</tr>
+</tbody>
+</table></div>
+<p>运行目录、相对路径和资源复制见<a href="../README.html#%E7%9B%AE%E5%BD%95%E4%B8%8E%E8%B7%AF%E5%BE%84">总览的目录与路径</a>。
+输出参数同名时，目录内容也须按对应协议读取；详细格式和覆盖规则在各工具主指南中说明。</p>
+<h2 id="验证与维护">验证与维护</h2>
+<ul>
+<li><a href="example_acceptance.html">案例验收规则</a>：区分普通运行、固定数值参考、HIL 预期失败与 HELICS 协议验收。</li>
+<li><a href="validation_and_troubleshooting.html">验证与故障排查</a>：先按工具检查入口，再检查模型、参数和输出。</li>
+<li><a href="documentation_maintenance.html">维护与发布</a>：文档与机器合同、案例资源、生成物、发布证据和 Git 边界。</li>
+<li><a href="example_entrypoints.html">生成示例索引</a>：基础 RSS、策略等入口及历史教学记录；HIL、HELICS 的运行资源由各自案例索引维护。</li>
+</ul>
+<p>普通工具指南、总索引及 HIL 的主指南、输入和结果参考为手写文档；HELICS 对应的三份文档由
+生产模板及注册表生成。修改生成内容须同步模板、章节索引和文件哈希清单。</p>
+<h2 id="可信来源">可信来源</h2>
+<p>各工具的参数分派、生产解析器和执行结果优先于说明文字；完整优先级及发布约束见
+<a href="documentation_maintenance.html#%E5%8F%AF%E4%BF%A1%E6%9D%A5%E6%BA%90">可信来源</a>。</p>
+<h2 id="已验证案例">已验证案例</h2>
+<p>当前范围由<a href="#%E9%80%89%E6%8B%A9%E5%B7%A5%E5%85%B7">各工具的案例索引</a>和实际运行证据定义。
+数值参考与发布依据统一从<a href="documentation_maintenance.html#%E5%B7%B2%E9%AA%8C%E8%AF%81%E6%A1%88%E4%BE%8B">验收索引</a>查阅。</p>
+<h2 id="运行入口">运行入口</h2>
+<p>按上方三工具主指南准备输入并运行；构建、参数和输出细则由相应参考页维护。</p>
+<h2 id="文档维护与生成边界">文档维护与生成边界</h2>
+<p>文档、机器合同与生成清单分别维护，具体命令见
+<a href="documentation_maintenance.html#%E6%96%87%E6%A1%A3%E7%BB%B4%E6%8A%A4%E4%B8%8E%E7%94%9F%E6%88%90%E8%BE%B9%E7%95%8C">文档维护与生成边界</a>。</p>
+<h2 id="历史复核记录">历史复核记录</h2>
+<p>历史计数、停止原因与后续发布状态见
+<a href="documentation_maintenance.html#%E5%8E%86%E5%8F%B2%E5%A4%8D%E6%A0%B8%E8%AE%B0%E5%BD%95">历史复核记录</a>，不覆盖当前案例清单。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

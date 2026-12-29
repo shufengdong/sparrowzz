@@ -1,0 +1,139 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>PF/OPF 性能记录 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%B5%8B%E9%87%8F%E5%8F%A3%E5%BE%84">测量口径</a></li><li class="level-2"><a href="#%E5%BD%93%E5%89%8Dpf">当前PF</a></li><li class="level-2"><a href="#%E5%BD%93%E5%89%8Dopf%E4%B8%8E%E5%86%85%E5%AD%98">当前OPF与内存</a></li><li class="level-2"><a href="#%E5%A4%8D%E7%8E%B0%E4%B8%8E%E6%96%87%E4%BB%B6">复现与文件</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/PF_PERFORMANCE.md">GitHub 原文 ↗</a><span>rspower/bench/PF_PERFORMANCE.md</span></div><h1 id="pfopf-性能记录">PF/OPF 性能记录</h1>
+<p>2026-10-27～28，读取相同的 <code>rspower/data/*.txt</code>。现有<a href="../../../../rspower/bench/pf_performance_tensoreval_vs_matpower.csv">汇总CSV</a>的表头、列顺序保持原样。</p>
+<h2 id="测量口径">测量口径</h2>
+<p>i9-14900的CPU0 P-core（最高5.8GHz），Rust release、MUMPS/OpenBLAS；MATLAB R2022a Update1、MATPOWER7.1。固定同一核心，RAYON/OPENBLAS/OMP/MKL/BLIS/POLARS六个线程变量均为1，MATLAB使用 <code>-singleCompThread</code>。每个成功算例20次预热、21次正式样本，取中位数；原始样本全部保留。正式计时期间没有并行构建、测试或其他测量。</p>
+<ul>
+<li>PF：NR极坐标，误差阈值1e-6标幺，最多100次迭代，无Q限切换；读取、编译和输入初始化在计时外，计时覆盖生产runpf的建模、求解与结果还原。</li>
+<li>OPF：通用AC极坐标、双端S²限额，主要最优性/可行性容差1e-9，最多300次迭代。CSV的MATPOWER runopf列为MIPS，最后一列为Rust脚本/IPOPT3.14.20；两者均包含建模、求解、还原，排除源码编译和文件读取。Rust执行还包含输入字面量初始化。</li>
+<li>NLP/MKL列保留2026-09-14的符号模型、Ipopt+MKL/PARDISO历史数据，未在本轮重测；case13659有5个样本，其余21个。“无算例”也是历史记录。该列与当前脚本OPF使用不同入口和后端。</li>
+</ul>
+<h2 id="当前pf">当前PF</h2>
+<p>单位ms，单元格为中位数/P90（21个样本的90百分位）。Rust改前/后使用相同新benchmark、相同输入和正确的发电机行映射；只切换本轮通用计算实现。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>算例</th>
+<th style="text-align:right">Rust改前</th>
+<th style="text-align:right">Rust当前/P90</th>
+<th style="text-align:right">MATPOWER当前/P90</th>
+<th style="text-align:right">NR迭代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>case5</td>
+<td style="text-align:right">0.558</td>
+<td style="text-align:right">0.556 / 0.568</td>
+<td style="text-align:right">0.566 / 0.827</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>case9</td>
+<td style="text-align:right">0.571</td>
+<td style="text-align:right">0.551 / 0.574</td>
+<td style="text-align:right">0.614 / 3.739</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>case14</td>
+<td style="text-align:right">0.521</td>
+<td style="text-align:right">0.522 / 0.537</td>
+<td style="text-align:right">0.551 / 0.713</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>case30</td>
+<td style="text-align:right">0.754</td>
+<td style="text-align:right">0.715 / 0.731</td>
+<td style="text-align:right">0.775 / 6.878</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>case39</td>
+<td style="text-align:right">0.531</td>
+<td style="text-align:right">0.511 / 0.529</td>
+<td style="text-align:right">0.559 / 6.600</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>case57</td>
+<td style="text-align:right">0.878</td>
+<td style="text-align:right">0.870 / 0.880</td>
+<td style="text-align:right">0.897 / 3.982</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>case118</td>
+<td style="text-align:right">1.197</td>
+<td style="text-align:right">1.175 / 1.183</td>
+<td style="text-align:right">1.219 / 5.988</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>case118zh</td>
+<td style="text-align:right">0.957</td>
+<td style="text-align:right">0.956 / 0.977</td>
+<td style="text-align:right">0.935 / 0.954</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>case300</td>
+<td style="text-align:right">3.223</td>
+<td style="text-align:right">3.193 / 3.212</td>
+<td style="text-align:right">7.069 / 12.528</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>case1354pegase</td>
+<td style="text-align:right">9.482</td>
+<td style="text-align:right">9.375 / 9.424</td>
+<td style="text-align:right">10.346 / 23.549</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>case2736sp</td>
+<td style="text-align:right">17.861</td>
+<td style="text-align:right">17.757 / 18.134</td>
+<td style="text-align:right">18.846 / 18.989</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>case2737sop</td>
+<td style="text-align:right">18.719</td>
+<td style="text-align:right">17.811 / 18.168</td>
+<td style="text-align:right">18.976 / 37.532</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>case13659pegase</td>
+<td style="text-align:right">127.340</td>
+<td style="text-align:right">126.282 / 127.221</td>
+<td style="text-align:right">124.921 / 132.334</td>
+<td style="text-align:right">5</td>
+</tr>
+</tbody>
+</table></div>
+<p>13项PF均成功，两端迭代数相同；Rust独立节点功率平衡最大误差3.43e-7标幺。当前Rust中位数11项低于MATPOWER，case118zh及case13659略高；小差值不足以认定稳定优势。</p>
+<p>MATLAB第一轮case300由3.4ms波动至16.9ms，追加完整13算例同协议复测。第一轮/复测的case300中位数为9.421/7.069ms，复测P90仍为12.528ms；本表统一采用整轮复测，未逐项挑选较小值。两轮都留档，这项差距不能解释为稳定的语言速度优势。MATLAB函数来源已核对为安装目录中的MATPOWER7.1。</p>
+<p>本轮还修复了 <code>pfsoln</code> 对停运发电机的行映射：原代码把“在线列表中的位置”当作“原发电机行号”，case2736虽然返回成功，输出平衡误差却达0.569标幺。现已修复，并增加在在线机组前插入停运机组的回归；改前/后性能均使用修正后的有效结果。</p>
+<h2 id="当前opf与内存">当前OPF与内存</h2>
+<p>11项两端均成功，目标值绝对差小于2e-6。case118zh：MIPS第3次迭代失败，Rust第23次返回-2；case13659：MIPS第46次失败，Rust达到300次上限。失败状态不能当作成功耗时，也不据此断言模型不可行。逐项耗时已填写CSV末列，数值、P90、阶段和内存见<a href="https://github.com/shufengdong/eig-rc/blob/master/eig-aoe/benches/opf_performance.md">OPF记录</a>。</p>
+<p>本轮普通稀疏乘法去掉一次已拥有结果的深复制，4096阶算子快约11%～14%，累计申请少约13%～15%，峰值不变；tensor Jacobian中间数值仅在一次调用内复用。PSA单次F/J因此增加约0.3%～1.4%的释放成本。具体时间和内存见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/benches/pf_stage_benchmark.md#%E8%87%AA%E5%8A%A8%E5%BE%AE%E5%88%86">通用算子记录</a>。</p>
+<h2 id="复现与文件">复现与文件</h2>
+<pre><code class="language-sh">export RAYON_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 POLARS_MAX_THREADS=1
+taskset -c 0 cargo bench -p eig-expr --locked --features mumps-static --bench rspower_pf_benchmark -- all
+taskset -c 0 cargo bench -p eig-aoe --locked --features mumps-static --bench opf_benchmark -- case300 --normal-only
+taskset -c 0 matlab -singleCompThread -batch &quot;addpath('sparrowzz/rspower/bench'); benchmark_matpower_pf();&quot;
+</code></pre>
+<p>MATLAB的<a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/benchmark_matpower_pf.m">PF</a>/<a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/benchmark_matpower_opf.m">OPF</a>共用<a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/read_rspower_case.m">TXT读取</a>。Rust基准分别为<a href="https://github.com/shufengdong/eig-rc/blob/master/eig-expr/benches/rspower_pf_benchmark.rs">rspower_pf_benchmark</a>、<a href="https://github.com/shufengdong/eig-rc/blob/master/eig-aoe/benches/opf_benchmark.rs">opf_benchmark</a>。命令中的数据名可替换；缩短检查用 <code>--warmups 1 --samples 1</code>，正式20/21为默认值。</p>
+<p><code>pf_case30/141/145/1354pegase/13659pegase.txt</code>共用<a href="../../../../rspower/bench/pf_bench_common.txt">函数清单</a>和<a href="../../../../rspower/bench/pf_bench_run.txt">预热/计时循环</a>，直接调用生产runpf；删除了复制算法的旧诊断程序。
+<a href="../../../../rspower/bench/pf_stage_performance_tensoreval_vs_matpower.csv">PF阶段CSV</a>和<a href="../../../../rspower/bench/pf_linear_solver_performance_mumps_vs_matpower.csv">线性求解CSV</a>保留2026-09-14归档数据，未作为本轮重测结果。</p>
+<p>本轮相关回归：eig-expr/eig-aoe682通过，PSA单元1384通过/2忽略、power_flow268通过。更广DSS导入仍有5项已确认改前也失败的测试，详见OPF记录；未删失败测试。
+证据：<code>/tmp/eig-generic-cleanup-20261027.ciga8gcp/</code>，before/after保存程序、样本和独立内存数据；matlab-formal.log、matlab-pf-repeat.log保存MATLAB两轮原始样本，summary.json为临时汇总。原始产物不提交。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

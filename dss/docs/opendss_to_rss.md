@@ -63,7 +63,7 @@ Harmonic/HarmonicT、AutoAdd、RelCalc 和有界 Dynamic/Dynamics 使用各自�
 
 ## 2. 安装要求
 
-获取工具见[下载地址](https://sgool.zju.edu.cn/zh-CN/solutions/calculator/)；构建命令和完整参数见
+工具构建命令和完整参数见
 [CLI 参考](tensoreval_cli_reference.md)。
 
 安装的 `tensoreval` 必须包含 DSA 能力。标准 DSA 版本支持辐射状潮流、谐波和短路。

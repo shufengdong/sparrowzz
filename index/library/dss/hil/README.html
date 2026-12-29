@@ -1,0 +1,172 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>HIL 案例 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%A0%87%E5%87%86%E5%8A%A8%E6%80%81%E5%9C%BA%E6%99%AF">标准动态场景</a></li><li class="level-2"><a href="#iec104-%E6%A1%88%E4%BE%8B">IEC104 案例</a></li><li class="level-2"><a href="#%E5%AE%8C%E6%95%B4-rss-%E6%A1%88%E4%BE%8B">完整 RSS 案例</a></li><li class="level-2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%83%BD%E5%8A%9B%E4%B8%8E%E8%BF%90%E8%A1%8C%E7%9B%AE%E5%BD%95">二进制能力与运行目录</a></li><li class="level-2"><a href="#%E8%BF%81%E7%A7%BB%E9%AA%8C%E8%AF%81">迁移验证</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/README.md">GitHub 原文 ↗</a><span>dss/hil/README.md</span></div><h1 id="hil-案例">HIL 案例</h1>
+<p><a href="../docs/README.html">仿真工具文档</a> · <a href="../../docs/controller-integration.html">控制器集成技术</a> · <a href="../../products/reference-platform.html">参考平台产品</a> · <a href="../../products/simulation-validation.html">仿真验证产品</a></p>
+<p>本目录集中保存 <code>tensoreval-hil</code> 的运行案例。准备好对应功能的 <code>tensoreval-hil</code> 和必要的
+<code>plcc</code> 二进制后即可运行；不需要 Rust example、Python 生成器或旧 <code>psa-hil/examples</code> 目录。
+建议把两个程序加入 <code>PATH</code>。IEC104 和 RSS 命令在各案例目录执行；标准动态场景的命令在本目录执行。输入路径按对应配置合同解析。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例目录</th>
+<th>执行方式</th>
+<th>默认时域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="scenarios/README.html">scenarios</a></td>
+<td>11 个动态场景，含单馈线、独立多馈线、强耦合与扫描</td>
+<td>配置内声明</td>
+</tr>
+<tr>
+<td><a href="protection/README.html">protection</a></td>
+<td>IEEE13/34/37/123 各六类保护策略，共 24 项</td>
+<td>160 步，每步 1 ms</td>
+</tr>
+<tr>
+<td><a href="communication/README.html">communication</a></td>
+<td>四系统各六类通信异常，共 24 项，含预期失败</td>
+<td>160 步，每步 1 ms</td>
+</tr>
+<tr>
+<td><a href="plcc_ieee13_input_change/README.html">plcc_ieee13_input_change</a></td>
+<td>原生部署/reset + IEC104 时序闭环</td>
+<td>120 步，每步 10 秒，设备延时 20 秒</td>
+</tr>
+<tr>
+<td><a href="plcc_ieee123/README.html">plcc_ieee123</a></td>
+<td>双 AOE、IEC104 阶段回执与声明式物理快照</td>
+<td>1440 个一分钟步，保留原 12 场景输入</td>
+</tr>
+<tr>
+<td><a href="rss_controller/README.html">rss_controller</a></td>
+<td>完整 RSS，可本地 AOE 或外部同步 PLCC</td>
+<td>IEEE13 120 步；IEEE123 1440 步</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="标准动态场景">标准动态场景</h2>
+<p>在本目录执行，只需要 <code>tensoreval-hil</code>：</p>
+<pre><code class="language-bash">tensoreval-hil --scenario scenarios/coupled_ieee4.toml --out /tmp/hil-coupled
+tensoreval-hil --scenario protection/ieee37_fa_isolate.toml --report strategy-trace --out /tmp/hil-protection
+tensoreval-hil --scenario communication/ieee13_latency.toml --report strategy-trace --audit --out /tmp/hil-communication
+</code></pre>
+<p>模型放在 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/models/README.md">models</a>，由 TOML 通过 <code>../models/</code> 引用。复制标准案例时保留
+<code>models</code> 与所需的 <code>scenarios</code>、<code>protection</code>、<code>communication</code> 子目录并列关系，即可在仓库外运行，
+无须 Cargo、Python、原始标准系统目录或来源清单。各 README 说明扫描参数、预期退出码及结果文件。
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/docs/standard-cases.md">标准来源与覆盖层</a>随资源维护；生成与开发回归见
+<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/tests/README.md">模块测试说明</a>。</p>
+<h2 id="iec104-案例">IEC104 案例</h2>
+<p>以 IEEE13 为例，终端一进入案例目录后执行：</p>
+<pre><code class="language-bash">tensoreval-hil controller --config hil.toml --out /tmp/hil-ieee13-run
+</code></pre>
+<p>终端二进入同一案例目录后执行：</p>
+<pre><code class="language-bash">EIG_CONFIG_PATH=&quot;$PWD/plcc.conf&quot; plcc
+</code></pre>
+<p>IEEE123 使用其目录内相同的两个命令，并选择新的输出目录，例如 <code>/tmp/hil-ieee123-run</code>。
+完整运行使用原配置时间轴；需要明确的短程试运行时可加 <code>--max-steps N</code>，结果记录为 <code>partial</code>。
+HIL 等待控制器连接、部署和 reset 后开始求解；结束后 PLCC 进程由运行者停止。</p>
+<h2 id="完整-rss-案例">完整 RSS 案例</h2>
+<p>进入 <code>rss_controller</code> 后，本地执行只需要一个程序：</p>
+<pre><code class="language-bash">tensoreval-hil --df ieee13.rss --result-dir /tmp/rss-ieee13
+</code></pre>
+<p>外部同步控制使用两终端：</p>
+<pre><code class="language-bash"># 终端一。
+tensoreval-hil --df --hil-config ieee13.toml ieee13.rss --result-dir /tmp/rss-ieee13-remote
+
+# 终端二。
+plcc --sync-peer 127.0.0.1:24040 --bee-id plcc-pv-675
+</code></pre>
+<p>IEEE123 的入口为 <code>ieee123.rss</code>，配置为 <code>ieee123.toml</code>，具体命令见对应 README。
+RSS 目录包含运行所需的冻结资源，复制该目录后不需要再取得原策略目录。</p>
+<h2 id="二进制能力与运行目录">二进制能力与运行目录</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th><code>tensoreval-hil</code> 需要的功能</th>
+<th><code>plcc</code> 需要的功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准动态、保护与通信场景</td>
+<td>基础场景入口</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>IEC104 文件案例</td>
+<td><code>plcc-iec104</code>；IEEE123 额外需要原生稀疏后端</td>
+<td><code>with_mqttd</code>；IEEE123 优化额外需要 HiGHS</td>
+</tr>
+<tr>
+<td>完整 RSS 本地执行</td>
+<td><code>tensoreval-input</code>；IEEE123 需要原生稀疏与本地 HiGHS</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>完整 RSS 外部同步</td>
+<td><code>tensoreval-input,plcc-sync</code>；IEEE123 需要原生稀疏后端</td>
+<td>同步模式；IEEE123 优化额外需要 HiGHS</td>
+</tr>
+</tbody>
+</table></div>
+<p>原生稀疏后端可选择 KLU 或 MUMPS。IEC104 配置中的 MQTT 由 PLCC 内置提供，不需要第三个
+broker 进程。同步模式不启动 MQTT、数据库或 HTTP 服务。
+HIL 输出目录按对应入口规则使用；IEC104 的 <code>--out</code> 须不存在或为空。
+PLCC 在案例目录下创建其配置指定的独立运行目录，不应覆盖案例输入。
+各组默认端口有重叠，同一时刻运行一组；并行实验应在各自复制的配置中调整地址和端口。</p>
+<p>模型、曲线、物理时间轴和策略保持原案例语义。必要的独立 <code>hil.toml</code> 继续描述通信与控制器分配，
+不要求把这些信息塞进 RSS 表。历史 <code>source.json</code>、<code>derivation.json</code> 和 <code>reference/</code> 仅用于追溯，
+其中原来源路径与摘要保持原样，不参与正常启动。</p>
+<p>工具选择和开发构建见<a href="../docs/tensoreval-hil.html">HIL 主指南</a>，配置字段与路径见
+<a href="../docs/hil-input-reference.html">输入参考</a>，报告、退出码与复核见<a href="../docs/hil-result-reference.html">结果参考</a>。</p>
+<h2 id="迁移验证">迁移验证</h2>
+<p>2026-12-27 将 11 个标准动态场景复制到仓库外，仅保留 TOML/DSS，通过正式 CLI 与迁移前配置
+逐项对照。全部退出码一致：9 项退出 0，<code>ieee37_sweep</code> 与 <code>three_ieee37_virtual</code> 扫描退出 2，
+保留原有未通过断言。59 份配置除模型相对路径外语义一致，16 个 DSS 与来源清单字节保持不变。</p>
+<p>2026-12-25 将各案例复制到仓库外目录，使用 KLU 后端的 <code>tensoreval-hil</code> 与启用 HiGHS、
+内置 MQTT 的 <code>plcc</code> 进行真实进程验证，运行时未调用 Cargo、Python 或原策略目录。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>已验证范围</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEEE13 完整 RSS，本地执行</td>
+<td>120 步，仅使用 <code>tensoreval-hil</code></td>
+<td>完整导出原生结果</td>
+</tr>
+<tr>
+<td>IEEE13 完整 RSS，外部同步 PLCC</td>
+<td>120 步</td>
+<td>双方正常退出，导出十表</td>
+</tr>
+<tr>
+<td>IEEE13 IEC104 文件案例</td>
+<td>120 步，含部署、reset 与实际无功响应</td>
+<td><code>completed</code></td>
+</tr>
+<tr>
+<td>IEEE123 完整 RSS，外部同步 PLCC</td>
+<td>1440 步，最终提交计数 1440</td>
+<td>双方正常退出，导出六表与真实优化记录</td>
+</tr>
+<tr>
+<td>IEEE123 IEC104 文件案例</td>
+<td>初始化及 2 步短程运行</td>
+<td><code>partial</code>，不代表全日验收</td>
+</tr>
+</tbody>
+</table></div>
+<p>迁移相关 Rust 回归 67 项、开发工具测试 19 项通过。20 个 RSS 冻结资源与原来源的字节摘要一致；
+IEC104 案例的原运行输入和历史参照保持原样。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

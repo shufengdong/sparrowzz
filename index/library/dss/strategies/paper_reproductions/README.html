@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>三个独立的配微协同AOE案例 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C">运行</a></li><li class="level-2"><a href="#%E7%A6%BB%E7%BA%BF%E7%94%9F%E6%88%90%E4%B8%8E%E5%9B%9E%E5%BD%92">离线生成与回归</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/paper_reproductions/README.md">GitHub 原文 ↗</a><span>dss/strategies/paper_reproductions/README.md</span></div><h1 id="三个独立的配微协同aoe案例">三个独立的配微协同AOE案例</h1>
+<p><a href="../README.html">策略案例总览</a> · <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/paper_reproductions/docs/technical-contract.md">技术边界与验证契约</a> · <a href="../../../docs/controller-integration.html">控制器集成</a></p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>复现的主要效果</th>
+<th>历史研究验收工具（可选）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_restoration_aoe/README.md">IEEE123多源恢复</a></td>
+<td>微网互联协同恢复更多重要负荷</td>
+<td><code>ieee123_restoration_aoe/scripts/verify_native.py</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/decc_admm_aoe/README.md">DECC分布式调度</a></td>
+<td>ADMM残差收敛，调度目标接近集中式</td>
+<td><code>decc_admm_aoe/verify_native.py</code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee33_stochastic_aoe/README.md">IEEE33随机协调</a></td>
+<td>同一实际扰动下平均综合成本与偏差费用降低</td>
+<td><code>ieee33_stochastic_aoe/verify_native.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>三个案例独立维护网络、设备、AOE及场景。当前入口均为各自<code>native/main.rss</code>，由一个tensoreval进程执行真实SyncAoe的MILP／NLP、PSA交流物理和结果输出。Python仅用于离线生成、运行前身份记录或独立OpenDSS验收，不参与运行期控制和物理计算。原论文与实现的差异在各目录单独说明；结果表示主要控制效果复现，不表示原文全部数值、算法和硬件实验的等价复现。</p>
+<p>业务控制由AOE阶段图决定：DECC使用完整控制图，IEEE33使用训练/回放工作流，恢复案例发布全部电气拓扑与资源命令。<code>aoe_workflow</code>是同进程通用扫描接口，<code>ds_pf_batch</code>按声明式端口绑定执行原生物理，<code>collect_frames</code>保留各阶段结果。不使用外部桥接进程，见<a href="../README.html">全目录控制归属表</a>。</p>
+<p>这些案例验证准稳态恢复和能量调度，不计算频率、同步并网暂态或硬件在环过程。AOE审计中的<code>now_ms</code>是扫描顺序时钟；物理时段由各案例场景定义，求解耗时单独审计。</p>
+<p>以下为历史独立研究结果，保留原运行身份，不作为当前案例运行门禁：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IEEE123</td>
+<td>加权恢复价值631.0→860.7，提高36.40%；一级重要负荷6→8</td>
+</tr>
+<tr>
+<td>DECC</td>
+<td>并网28步、离网19步；调度目标与集中式相差0.313%、0.033%；离网合计功率残差0.092kW</td>
+</tr>
+<tr>
+<td>IEEE33</td>
+<td>1500个共同实际扰动，随机协调平均综合成本降低6.47%，综合再调度及偏差费用降低52.25%</td>
+</tr>
+</tbody>
+</table></div>
+<p>清理前的本地<a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">原生迁移验收总表</a>索引当前正式结果；<a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">原始总表</a>和<a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">自主控制总表</a>保留历史索引。<a href="../README.html">全目录说明</a>列出验证范围。IEEE33没有复现每个微网利润均增加，且MT移动费用单项上升；DECC比较的是同一近似数学问题的调度目标。详细边界见各案例说明。</p>
+<p>2026-12-11 入口整理后的三例正式验收见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/paper_reproductions/entrypoint-cleanup-verification.md">入口整理验收</a>，包含二进制身份、生成字节证明与原生负例结果。</p>
+<h2 id="运行">运行</h2>
+<p>在 eig-rs 根目录构建 tensoreval，按运行成功与有效 CSV 输出验收，无需安装 OpenDSS：</p>
+<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
+python3 sparrowzz/dss/strategies/paper_reproductions/run_all.py \
+  --tensoreval-bin target/release/tensoreval \
+  --output /tmp/three-native-paper-cases
+</code></pre>
+<p>输出目录必须为空或不存在。批量工具启动每例的一次 CLI，检查 CSV 表头、列数、非空结果与数值有限性；不调用独立 OpenDSS 验收工具。薄启动器执行前保存输入/源码/实际二进制身份，随后一次CLI交付真实调度、AOE审计、全部物理端口回读与原生结果。启动前身份记录供追溯，不限制候选二进制版本；裸 CLI 也可直接执行 RSS。旧 <code>verify_native.py</code> 保留为可选研究工具，其严格身份与参考要求只适用于该工具。已有静态输入与CSV可直接运行，修改输入时才重新离线生成。结果及运行副本不提交Git。</p>
+<h2 id="离线生成与回归">离线生成与回归</h2>
+<p>公共离线构造工具为 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/tools/aoe_build.py">aoe_build.py</a>：统一提供单求解模型写出、局部变量命名空间、阶段展开和失败分支构造。它只生成 AOE CSV 与点表，不执行扫描、求解、控制或物理。DECC 的 <code>generate.py</code>、IEEE33 的 <code>build_models.py</code> / <code>build_workflows.py</code> 和恢复案例的 <code>scripts/build.py</code> 使用同一工具。各例旧研究工具仍保留原始数学与安全门槛，不纳入默认运行验收。</p>
+<p><code>common.py</code> 只提供独立 OpenDSS 验收与 SHA 身份辅助。旧 Python 桥接客户端、旧宿主与专属测试已从当前源删除，可从 Git 历史和历史结果冻结副本追溯；当前回归不再要求构建 JSON 行协议薄入口。公共离线合同可运行：</p>
+<pre><code class="language-bash">python3 -B -m unittest discover \
+  -s sparrowzz/dss/strategies/paper_reproductions -p 'test_*.py' -v
+</code></pre>
+<p>通用扫描与请求事务由 eig-aoe 公共库执行，tensoreval 直接调用。<code>workflow.trace</code> 保存扫描、动作、命令与失败身份；失败请求不交付旧命令。NLP 审计报告局部最优，不据此宣称非凸问题全局最优。公共 Rust 模型/CSV 导出 API 目前没有等价的业务阶段构造器；此次归位保留必要的离线构造逻辑，没有增加另一套运行调度器。</p>
+<p>本轮清理在临时目录从冻结输入重新生成三例，共 58 份 AOE CSV / points 文件；迁移前、迁移后与受控原文件逐字一致，逐文件 SHA 见 <a href="../../../../../dss/strategies/paper_reproductions/aoe-build-regeneration-check.json">再生成核验记录</a>。历史正式结果对应旧源码身份；清理后的源与共享工具使用新运行目录和新身份清单，不能通过改写历史哈希声称重跑通过。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

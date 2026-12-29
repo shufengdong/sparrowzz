@@ -6,7 +6,7 @@
 
 RustScript 面向数值计算，支持实数、复数、稠密张量、二维稀疏矩阵、控制流和用户函数。它借用了 Rust 与 MATLAB 的部分外观，但不兼容任一门语言。
 
-RSDss 的 `{ ... }` 内嵌块只开放 RustScript 的受限计算子集，范围见 [RSDss 语言参考](../../dss/docs/rss_language_reference.md#8-内嵌-rustscript-数值程序)。
+RSDss 的 `{ ... }` 内嵌块只开放 RustScript 的受限计算子集，范围见 [RSDss 语言参考](../../dss/docs/rss_language_reference.md#9-内嵌-rustscript-数值程序)。
 
 ## 1. 运行方式
 

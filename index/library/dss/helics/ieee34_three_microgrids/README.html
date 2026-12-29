@@ -1,0 +1,14 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>ieee34_three_microgrids | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/helics/ieee34_three_microgrids/README.md">GitHub 原文 ↗</a><span>dss/helics/ieee34_three_microgrids/README.md</span></div><h1 id="ieee34_three_microgrids">ieee34_three_microgrids</h1>
+<p>IEEE34 配电网 + <code>three_mg</code> 微电网 QSTS 案例，共 61 个 tick，每 tick 60 s。</p>
+<p>运行：</p>
+<pre><code class="language-bash">bin/tensoreval-helics cosim validate --case ieee34_three_microgrids
+bin/tensoreval-helics cosim run --case ieee34_three_microgrids --result-dir /data/runs/ieee34_three_microgrids
+bin/tensoreval-helics cosim replay --run-dir /data/runs/ieee34_three_microgrids
+</code></pre>
+<p>结果目录包含 <code>manifest.json</code>、<code>roles/</code>、<code>recorder/messages.ndjson</code>、<code>comparison.json</code>、<code>replay.json</code> 与 <code>report/</code> 下的 Snappy Parquet。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

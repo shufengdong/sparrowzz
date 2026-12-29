@@ -1,0 +1,761 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>AOE 自定义控制策略（PSA Rust API） | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%89%A9%E5%B1%95%E8%83%BD%E5%8A%9B%E4%B8%8E%E9%AA%8C%E6%94%B6%E7%8A%B6%E6%80%81">扩展能力与验收状态</a></li><li class="level-2"><a href="#%E5%BD%93%E5%89%8D%E5%8F%AF%E7%94%A8%E5%85%A5%E5%8F%A3">当前可用入口</a></li><li class="level-3"><a href="#%E6%8A%95%E5%BD%B1%E6%B5%81%E4%B8%8E%E6%A3%80%E6%9F%A5%E7%82%B9">投影流与检查点</a></li><li class="level-2"><a href="#%E8%B0%83%E7%94%A8%E6%A0%B9strategy-%E8%A1%A8%E4%B8%8E%E6%9C%80%E5%B0%8F%E7%A4%BA%E4%BE%8B">调用根、strategy 表与最小示例</a></li><li class="level-3"><a href="#%E8%B0%83%E7%94%A8%E6%A0%B9">调用根</a></li><li class="level-3"><a href="#strategy-%E8%A1%A8">strategy 表</a></li><li class="level-3"><a href="#%E5%8F%AF%E8%BF%90%E8%A1%8C%E6%A1%88%E4%BE%8B">可运行案例</a></li><li class="level-2"><a href="#psa-%E5%8E%9F%E7%94%9F%E7%A4%BA%E4%BE%8B">PSA 原生示例</a></li><li class="level-2"><a href="#%E4%B8%8E-tensorevalrsdss-%E7%9A%84%E5%85%B3%E7%B3%BB">与 tensoreval/RSDss 的关系</a></li><li class="level-2"><a href="#%E4%B8%8E-plcc-aoe-%E8%BF%90%E8%A1%8C%E6%97%B6%E7%9A%84%E5%8C%BA%E5%88%AB">与 PLCC AOE 运行时的区别</a></li><li class="level-2"><a href="#%E7%AD%96%E7%95%A5%E5%8C%85%E6%A0%BC%E5%BC%8F">策略包格式</a></li><li class="level-3"><a href="#pointscsv">points.csv</a></li><li class="level-3"><a href="#modelcsv">model.csv</a></li><li class="level-3"><a href="#casejson-%E4%B8%8E%E5%AE%8C%E6%95%B4%E6%80%A7">case.json 与完整性</a></li><li class="level-2"><a href="#%E9%94%99%E8%AF%AF%E6%97%8F">错误族</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81">验证</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/aoe_custom_strategy.md">GitHub 原文 ↗</a><span>dss/docs/aoe_custom_strategy.md</span></div><h1 id="aoe-自定义控制策略psa-rust-api">AOE 自定义控制策略（PSA Rust API）</h1>
+<p>本地物理与 AOE 策略从 <a href="tensoreval.html">tensoreval</a>进入；需要外部 PLCC 实际执行策略时从 <a href="tensoreval-hil.html">tensoreval-hil</a>进入。三种仿真入口的选择见<a href="README.html">总索引</a>。</p>
+<p>本页说明 <code>tensoreval</code> / RSDss 文档与 PSA AOE 自定义策略的当前边界。AOE 策略已在
+PSA Rust API、示例和 <code>ds_qsts</code> / <code>ds_radial_qsts</code> / <code>ds_newton_raphson_qsts</code> 的可选第 34 个
+<code>strategy</code> DataFrame 中接入；不新增 <code>ds_*_aoe_strategy</code> 函数名。旧 33 参数调用保持
+原行为。通用 <code>ds_qsts</code> 缺省 Normal，可按 <code>para.algorithm</code> 选择三种算法，
+固定两入口忽略该字段。机器目录已登记通用 QSTS 和两种固定门面的忽略声明，受管 snapshot 加载边界见<a href="dsa_function_reference.html#%E7%9B%B4%E6%8E%A5%E8%B0%83%E7%94%A8%E4%B8%8E%E5%8F%97%E7%AE%A1%E7%9B%AE%E5%BD%95%E8%BE%B9%E7%95%8C">直接调用与受管目录边界</a>。</p>
+<h2 id="扩展能力与验收状态">扩展能力与验收状态</h2>
+<p>以下列出当前能力；既有验收记录包含基于主仓库 <code>dde30f5a4</code> 的 push 前审核修复，
+通用算法与 group stream 行为按当前引擎描述。功能门禁与全库严格静态门禁分别记账。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>扩展项</th>
+<th>已公开能力</th>
+<th>验收边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.1 命令生命周期审计</td>
+<td>Rust <code>AoeStrategyReport.audits</code>、RSDss <code>strategy_audit</code></td>
+<td>已有验收记录；RSDss 仅在请求时返回审计表</td>
+</tr>
+<tr>
+<td>3.2 原生结果投影流</td>
+<td>Rust projected stream，返回投影统计</td>
+<td>RSDss 三种 QSTS 入口均使用携带结果投影的 group stream</td>
+</tr>
+<tr>
+<td>3.3 多来源与所有权</td>
+<td>多行策略表、<code>strategy_id</code>、跨策略写冲突校验</td>
+<td>已有验收记录；点别名和模型 ID 在研究内唯一</td>
+</tr>
+<tr>
+<td>3.4 检查点生命周期</td>
+<td>身份摘要、克隆、释放与整数毫秒回退</td>
+<td>已有验收记录；仅进程内，不支持磁盘/跨进程序列化</td>
+</tr>
+<tr>
+<td>3.5 故障与轨迹组合</td>
+<td>策略启用时可组合 <code>fault</code> 与 <code>execution_trace</code></td>
+<td>已有验收记录；原生路径仍拒绝非空 fault 与轨迹组合</td>
+</tr>
+<tr>
+<td>3.6 STATIC/EVENT 门面</td>
+<td><code>TIME</code>、<code>STATIC</code>、<code>EVENT</code></td>
+<td>已有验收记录；<code>OFF</code>、缺省和非法模式拒绝</td>
+</tr>
+<tr>
+<td>3.7 通用包、显式根、远程源</td>
+<td>单一包 schema、本地/远程混合来源、加载收据</td>
+<td>受控 HTTPS、哈希失败关闭、DNS/传输超时与本地包等价性回归通过</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>7985031c1</code> 已补入研究共享预算、全部声明预校验和 manifest 异常的来源脱敏；push 前
+修复进一步加入逐文件立即核验、DNS 调用等待、分段正文总时限和远程路径错误族回归。系统 DNS 线程不能
+强制取消，超时后仍占有槽位直到完成，后台解析全进程最多 8 个，迟到结果不发起 HTTP。
+受控 HTTPS 测试显式信任测试 CA，生产信任链、地址限制和代理规则不变。
+当前验证边界与历史审核结论见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/aoe_custom_strategy.md#aoe-implementation-contracts">实现约束、调度事务与安全边界</a>，
+前期快照见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/aoe_custom_strategy_acceptance.md">验收记录</a>。</p>
+<p>完整 RSS 中的同步策略也可通过 <code>tensoreval-hil --df --hil-config hil.toml</code> 委派给外部 PLCC，
+保留原物理算法、点绑定、设备延时、检查点和真实执行结果。配置按研究输出名与模型 ID 分配控制器，
+必要的独立通信配置不强制转成 RSS 表，见 <a href="tensoreval-hil.html">HIL 使用说明</a>。</p>
+<h2 id="当前可用入口">当前可用入口</h2>
+<p>本页主体描述 QSTS 控制注入及 PSA Rust API。当前整表分派器还提供
+<code>aoe_workflow(inputs,spec)</code>、23 参数 <code>ds_pf_batch</code> 和两参数 <code>ds_aoe_snapshot</code>，分别承担
+AOE 业务工作流、独立批量物理验证和候选反馈事务；完整输入输出见
+<a href="native_workflow_reference.html">原生工作流参考</a>。它们同样要求 <code>aoe-strategy</code>，但不使用
+QSTS 第 34 个策略来源表，也没有对应的受管 catalog 门面。</p>
+<p>AOE 策略由 <code>psa</code> crate 的 <code>aoe-strategy</code> feature 提供，输入是独立的七列模型 CSV 与
+点绑定 CSV，不修改原生 QSTS 输入表。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>入口</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>try_pf_time_series_study_with_aoe_strategy_from_tables</code> / <code>..._stream_from_tables</code></td>
+<td>通用算法 study / stream；缺省 Normal</td>
+</tr>
+<tr>
+<td><code>try_pf_time_series_study_with_aoe_strategy_group_stream_from_tables</code></td>
+<td>通用算法、多来源、故障/轨迹选项与结果投影</td>
+</tr>
+<tr>
+<td><code>try_radial_pf_time_series_study_with_aoe_strategy_from_tables</code></td>
+<td>辐射状 study + 策略报告</td>
+</tr>
+<tr>
+<td><code>try_radial_pf_time_series_study_with_aoe_strategy_stream_from_tables</code></td>
+<td>辐射状 stream + 组合 step 回调</td>
+</tr>
+<tr>
+<td><code>try_newton_raphson_pf_time_series_study_with_aoe_strategy_from_tables</code></td>
+<td>Newton study</td>
+</tr>
+<tr>
+<td><code>try_newton_raphson_pf_time_series_study_with_aoe_strategy_stream_from_tables</code></td>
+<td>Newton stream</td>
+</tr>
+<tr>
+<td><code>try_*_with_aoe_strategy_bundle_from_tables</code> / <code>..._bundle_stream_from_tables</code></td>
+<td>一份点表、多模型文件的 study / stream</td>
+</tr>
+<tr>
+<td><code>try_*_with_aoe_strategy_group_from_tables</code> / <code>..._group_stream_from_tables</code></td>
+<td>多份带身份策略包的 study / stream</td>
+</tr>
+<tr>
+<td><code>try_*_with_aoe_strategy_group_options_from_tables</code></td>
+<td>多来源策略与故障、执行轨迹组合</td>
+</tr>
+<tr>
+<td><code>try_*_with_aoe_strategy_projected_stream_from_tables</code></td>
+<td>单模型策略与原生结果投影、统计</td>
+</tr>
+<tr>
+<td>单模型 study / stream / projected stream 的 <code>..._with_continuation</code> 变体</td>
+<td>带检查点的进程内续算</td>
+</tr>
+</tbody>
+</table></div>
+<p>单文件输入为 <code>AoeStrategyInput { model_csv, points_csv }</code>；多模型文件使用
+<code>AoeStrategyBundleInput { model_csvs, points_csv }</code>，<code>model_csvs</code> 顺序即 manifest
+<code>control_models</code> 数组顺序。每个模型文件独立解析，AOE ID 跨文件必须唯一。
+多来源输入使用 <code>AoeStrategyNamedBundleInput { strategy_id, model_csvs, points_csv }</code>
+与 <code>AoeStrategyGroupInput { bundles }</code>；故障和轨迹选项使用
+<code>AoeStrategyStudyOptions { fault, execution_trace }</code>，组合结果为
+<code>AoeStrategyTracedStudyResult</code>。Rust API 接收已读取内容，不执行目录或 URL 加载。</p>
+<p>结果使用 feature-only 的 <code>AoeStrategyStudyResult</code> / <code>AoeStrategyStreamResult</code> /
+<code>AoeStrategyStepResult</code>，不改变既有 <code>TimeSeriesPowerFlowResult</code> 或
+<code>TimeSeriesStreamResult</code>。完整 API 合同见
+<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/aoe_custom_strategy.md"><code>../../../psa/docs/aoe_custom_strategy.md</code></a>。</p>
+<h3 id="投影流与检查点">投影流与检查点</h3>
+<p>projected stream 接收 <code>TimeSeriesResultProjection</code>，只裁剪原生结果，策略汇总仍是固定
+大小的 <code>AoeStrategySummary</code>，并返回 <code>TimeSeriesProjectionStats</code>。
+RSDss 的 <code>ds_qsts</code>、<code>ds_radial_qsts</code> 和 <code>ds_newton_raphson_qsts</code> 均使用带原生结果投影的
+AOE group stream：按请求构造投影，逐步累积原生输出，支持故障和执行轨迹选项；仅请求
+<code>strategy_step</code> 时才累积跨步策略详情，<code>strategy_audit</code> 与 <code>execution_trace</code> 按请求返回。
+这种流式接入不表示全部结果占用恒定内存：所请求的长表、审计和轨迹仍需在研究结束前保留。
+Rust stream 回调已交付的成功时步不会因后续时步失败而撤回；RSDss 门面在整次研究成功后
+才发布累积输出，失败时不交付成功前缀。</p>
+<p><code>AoeStrategyContinuation::identity()</code> 提供兼容身份，其 <code>policy_version()</code> 和 <code>digest()</code>
+不包含当前可变状态；恢复时仍重新校验模型、绑定、求解配置与所有权。<code>release()</code> 幂等
+释放该句柄状态，<code>is_released()</code> 可查询释放状态；释放后 <code>clock_time_s()</code> 返回 <code>None</code>，
+恢复返回 <code>InvalidTime</code>。释放一个克隆不影响其他分支。
+回退参数仍遵守非负、整毫秒合同；身份摘要既不是可序列化检查点，也不能代替包来源收据。</p>
+<h2 id="调用根strategy-表与最小示例">调用根、strategy 表与最小示例</h2>
+<h3 id="调用根">调用根</h3>
+<p>未提供显式 <code>strategy_root</code> 时，<code>strategy_dir</code> 的调用根是该次 <code>ds_*</code> 门面求值开始时捕获的
+进程当前工作目录（规范化后），与 <code>.rss</code> 文件所在位置无关；提供显式根时以该根为边界。
+门面不会在求值中改变工作目录。<code>strategy_dir</code> 必须是非空
+相对目录，拒绝绝对路径、URI/<code>file:</code> 和 <code>..</code> 分量；解析后的目录必须仍位于调用根内，
+所有声明的策略文件也不能通过符号链接越出策略目录。</p>
+<h3 id="strategy-表">strategy 表</h3>
+<p>第 34 个 <code>strategy</code> 表为零行、一行或多行。零行表示未启用（可以没有列）；非空表允许
+<code>strategy_dir</code>、<code>strategy_url</code>、<code>strategy_root</code>、<code>enabled</code>、<code>strategy_id</code> 列。
+每行必须且只能提供 <code>strategy_dir</code>（本地目录）或 <code>strategy_url</code>（远程包），未使用的
+来源列可以缺省或为 null。<code>enabled</code> 可选布尔列，默认 <code>true</code>；列存在时每行必须是非 null
+布尔值。单行时可省略
+<code>strategy_id</code> 或提供 null，结果侧车中的 <code>strategy_id</code> 为空字符串；多行时 <code>strategy_id</code> 必填、
+非空且唯一。完整 34 参数调用必须给出第 34 个位置；旧 33 参数调用整体省略该位置。</p>
+<p>本地行可共享一个可选 <code>strategy_root</code>：缺省使用进程当前工作目录；指定时所有本地行
+必须给出同一个非空路径，根 canonicalize 后作为目录/文件包含边界。远程行必须把
+<code>strategy_root</code> 留空。<code>enabled=false</code> 仍校验列类型、来源互斥、路径字面值和共享根
+一致性，但不访问文件系统或网络。</p>
+<p>RSS 中构造单行、启用策略的表：</p>
+<pre><code class="language-text">strategy = select(
+    alias(&quot;sparrowzz/dss/strategies/low_voltage_cap&quot;, strategy_dir),
+    para
+);
+</code></pre>
+<p>省略 <code>enabled</code> 即默认启用。需要显式写入布尔列时，RSS 没有布尔字面量，可用比较表达式
+生成：<code>alias(gt(1.0, 0.0), enabled)</code> 为 <code>true</code>，<code>alias(gt(0.0, 1.0), enabled)</code> 为
+<code>false</code>。</p>
+<p>多目录时每行一个目录，并用 <code>strategy_id</code> 区分：</p>
+<pre><code class="language-text">strategy_alpha = select(
+    alias(&quot;alpha&quot;, strategy_id),
+    alias(&quot;sparrowzz/dss/strategies/low_voltage_cap&quot;, strategy_dir),
+    para
+);
+strategy_beta = select(
+    alias(&quot;beta&quot;, strategy_id),
+    alias(&quot;sparrowzz/dss/strategies/switch_control&quot;, strategy_dir),
+    para
+);
+strategy = concat(&quot;vertical&quot;, strategy_alpha, strategy_beta);
+</code></pre>
+<p>多目录要求所有点别名（大小写不敏感）和 AOE 模型 ID 在整个研究内唯一；不同策略可以
+观测同一只读物理量，但不能声明同一个可写目标，否则以
+<code>aoe_strategy_ownership_conflict</code> 拒绝。旧单目录脚本不需要增加 <code>strategy_id</code>。</p>
+<p>显式根示例：</p>
+<pre><code class="language-text">strategy = select(
+    alias(&quot;/srv/aoe/strategies&quot;, strategy_root),
+    alias(&quot;low_voltage_cap&quot;, strategy_dir),
+    para
+);
+</code></pre>
+<p>远程包示例（必须构建启用 <code>aoe-strategy-remote</code>，并显式设置
+<code>PSA_AOE_ALLOW_REMOTE=1</code>）：</p>
+<pre><code class="language-text">strategy = select(
+    alias(&quot;https://example.test/aoe/low_voltage_cap/&quot;, strategy_url),
+    para
+);
+</code></pre>
+<p>远程 URL 只允许 HTTPS、无 userinfo/query/fragment，结尾必须是 <code>/</code> 或
+<code>/manifest.json</code>；代理、重定向和私有/回环地址均拒绝。远程与本地行可以在同一张表
+混合，但每行只能选择一种来源。</p>
+<p>需要审计包身份时在 <code>para.result</code> 显式请求 <code>strategy_source</code>。它返回固定列
+<code>strategy_index,strategy_id,source_kind,source_locator,source_location_sha256,manifest_sha256,bundle_schema,policy_version</code>：
+本地来源写安全相对目录，远程来源只写脱敏 origin，不输出 URL 路径原文。未启用策略时
+该结果是保留列类型的零行表；不请求该结果时不产生额外读取或收据输出。
+收据合同标识为 <code>psa.aoe.strategy.source.v1</code>；包字节身份、来源身份与运行时续算兼容
+身份分别比较，不能用 continuation 摘要代替 manifest 哈希。</p>
+<p>远程来源的未闭合项见上文扩展状态；示例 URL 只说明表结构，不表示该外部地址可用或已完成验收。</p>
+<h3 id="可运行案例">可运行案例</h3>
+<p>RSDss 门面提供两个可运行案例，目的、运行方式和预期结果见
+<a href="../README.html#aoe-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%AD%96%E7%95%A5%E6%A1%88%E4%BE%8B"><code>../README.md</code></a>：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>案例</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../../../../dss/basic/aoe_low_voltage_cap_qsts.rss"><code>../basic/aoe_low_voltage_cap_qsts.rss</code></a></td>
+<td>只读咨询：策略包加载、状态采样、表达式/事件求值、侧车输出</td>
+</tr>
+<tr>
+<td><a href="../../../../dss/basic/aoe_switch_control_qsts.rss"><code>../basic/aoe_switch_control_qsts.rss</code></a></td>
+<td>开关线路写控制：<code>line_state</code> 延时命令、重求解与电压变化（Newton）</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个示例都从 eig-rs 工作区根目录运行；若在 sparrowzz 独立仓库根运行，去掉
+<code>sparrowzz/</code> 前缀，并把 <code>strategy_dir</code> 改为 <code>dss/strategies/...</code>。写设备的完整约束见
+上文 <code>points.csv</code> 的 <code>command=true</code> 与 PSA 使用指南。</p>
+<h2 id="psa-原生示例">PSA 原生示例</h2>
+<p><strong>目的</strong>：验证 AOE 与 PSA Rust API 的写控制闭环：电容投切、延时、挂起、幂等和续算前行为。
+与 RSDss 示例不同，这里直接构造网络和策略输入，不经过 DSS 导入或 DataFrame 门面。</p>
+<p><strong>如何使用</strong>：</p>
+<pre><code class="language-bash">cargo run -p psa --locked --no-default-features --features aoe-strategy \
+  --example aoe_strategy_qsts
+</code></pre>
+<p>示例模型和点表在
+<a href="https://github.com/shufengdong/eig-rc/tree/master/psa/examples/data/aoe_strategy"><code>../../../psa/examples/data/aoe_strategy</code></a>，包括
+<code>model.csv</code>、<code>points.csv</code>、<code>case.json</code> 和 <code>manifest.json</code>。<code>--steps 1</code> 只跑一个时步查看
+挂起；<code>--native</code> 对比无策略结果；<code>--bundle-dir</code> 指定完整包。七列 CSV、单位/方向、
+动作生命周期和续算限制见
+<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/aoe_custom_strategy.md"><code>../../../psa/docs/aoe_custom_strategy.md</code></a>。</p>
+<p><strong>预期结果</strong>：</p>
+<ul>
+<li>t=30/60 s：<code>load/1</code> 电压 224.651501 V，电容级数 0；</li>
+<li>t=90 s：延时命令到期，电容级数 1，电压 226.210860 V，本步实际动作 1；</li>
+<li>t=120 s：电压保持 226.210860 V，不再动作，末态挂起 0；</li>
+<li><code>--steps 1</code> 时末态挂起数为 1。</li>
+</ul>
+<h2 id="与-tensorevalrsdss-的关系">与 tensoreval/RSDss 的关系</h2>
+<p><code>ds_qsts</code> / <code>ds_radial_qsts</code> / <code>ds_newton_raphson_qsts</code> 的完整 arity 为 34：</p>
+<ul>
+<li>33 参数：原有 QSTS；</li>
+<li>第 34 个 <code>strategy</code> DataFrame：列为 <code>strategy_dir</code>、<code>strategy_url</code>、<code>strategy_root</code>、
+<code>enabled</code>、<code>strategy_id</code>；每行只选择一种来源，本地行共享根，多行按表行顺序加载；</li>
+<li>策略包使用 <code>manifest.json</code>、<code>points</code>、有序 <code>control_models</code> 和可选 <code>case</code>；</li>
+<li><code>control_models</code> 数组顺序即模型文件加载顺序，一个目录可以包含多个 AOE 模型文件；</li>
+<li>启用策略时 <code>control_mode</code> 必须显式为 <code>TIME</code>、<code>STATIC</code> 或 <code>EVENT</code>；<code>OFF</code>、缺省和
+非法值拒绝；</li>
+<li>启用策略时可以同时使用非空 <code>fault</code> 和 <code>execution_trace</code>。故障期间保护优先；
+若当前故障候选没有可验证的已解侧车，策略扫描跳过并取消旧解上的挂起命令，审计
+记录 <code>canceled</code>/<code>reason=fault</code>；故障消除或保护结束后重新咨询。<code>execution_trace</code>
+与策略侧车同时返回，轨迹记录原生控制/保护动作，策略命令仍以 <code>strategy_audit</code> 为准；</li>
+<li><code>strategy_summary</code> / <code>strategy_step</code> / <code>strategy_audit</code> 只在策略启用且 <code>para.result</code>
+请求时出现。</li>
+<li><code>strategy_source</code> 同样按需请求，但无启用策略时返回具有固定列类型的空表，不报
+<code>aoe_strategy_not_enabled</code>；它不与前三张运行时侧车混用启用条件。</li>
+</ul>
+<p><code>strategy_audit</code> 是命令生命周期固定长表：
+<code>step_index,alias,command_id,aoe_id,action_index,candidate_version,due_time_s,applied_time_s,state,reason,strategy_id</code>。
+<code>strategy_step</code> 同样在末尾追加 <code>strategy_id</code>；旧单目录调用的该列为空字符串。
+<code>state</code> 为 <code>requested</code>、<code>pending</code>、<code>applied</code>、<code>unchanged</code>、<code>canceled</code>、<code>failed</code> 或
+<code>skipped</code>；同一 <code>command_id</code> 跨时步稳定；失败时整次研究失败，不交付部分审计。</p>
+<p>不要把 <code>model_csv</code>/<code>points_csv</code> 拼进 <code>para</code>；不要假设存在新的 <code>ds_*aoe_strategy*</code>
+函数名。目录、manifest、模型/点表和所有权冲突均 fail closed。完整调用合同见
+<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/aoe_custom_strategy.md"><code>../../../psa/docs/aoe_custom_strategy.md</code></a>。</p>
+<h2 id="与-plcc-aoe-运行时的区别">与 PLCC AOE 运行时的区别</h2>
+<p>PSA 使用严格同步的 <code>SyncAoe</code>：在 QSTS 求解循环内按仿真时步执行，不等待真实时钟，
+拒绝非零 <code>timeout</code>、cron/日历触发、带确认动作、可写局部变量/动态目标和全局状态；
+任一步失败即整步回滚。</p>
+<p>PLCC 使用异步 <code>Dispatcher</code>：常驻进程、量测驱动，支持事件超时、cron、确认链、
+共享 <code>GlobalContext</code>、暂停/恢复和主备切换。</p>
+<p>因此 PLCC 中常见的带超时、确认或 cron 的 AOE 模型不能直接交给 PSA；完整对比见
+<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/aoe_custom_strategy.md#%E4%B8%8E-plcc-aoe-%E8%BF%90%E8%A1%8C%E6%97%B6%E7%9A%84%E5%8C%BA%E5%88%AB">PSA 使用指南</a>。</p>
+<h2 id="策略包格式">策略包格式</h2>
+<p>策略目录由 <code>manifest.json</code> 声明。当前只有一种包 schema，没有旧版本兼容分支：</p>
+<pre><code class="language-json">{
+  &quot;schema&quot;: &quot;psa.aoe.strategy.bundle&quot;,
+  &quot;schema_version&quot;: 1,
+  &quot;policy_version&quot;: 1,
+  &quot;points&quot;: { &quot;path&quot;: &quot;points.csv&quot;, &quot;sha256&quot;: &quot;&lt;sha256&gt;&quot; },
+  &quot;case&quot;: { &quot;path&quot;: &quot;case.json&quot;, &quot;sha256&quot;: &quot;&lt;sha256&gt;&quot; },
+  &quot;control_models&quot;: [
+    { &quot;path&quot;: &quot;aoes/model_1.csv&quot;, &quot;sha256&quot;: &quot;&lt;sha256&gt;&quot; },
+    { &quot;path&quot;: &quot;aoes/model_2.csv&quot;, &quot;sha256&quot;: &quot;&lt;sha256&gt;&quot; }
+  ]
+}
+</code></pre>
+<ul>
+<li><code>schema</code> 必须为 <code>psa.aoe.strategy.bundle</code>，<code>schema_version</code> 必须为 <code>1</code>；</li>
+<li><code>policy_version</code> 必须等于发布常量 <code>AOE_STRATEGY_POLICY_VERSION</code>（当前为 <code>1</code>）；</li>
+<li><code>points</code> 和 <code>control_models</code> 必需；<code>control_models</code> 非空，按数组顺序加载，AOE ID 跨文件必须唯一；</li>
+<li>旧字段 <code>models</code> 不再接受，也不能同时提供新旧字段；控制模型子目录统一使用 <code>aoes/</code>；</li>
+<li><code>case</code> 可选，只参与包身份和复现记录，不覆盖调用方网络、<code>solution</code> 或 <code>para</code>；</li>
+<li>所有声明路径必须是安全相对路径，不能是绝对路径、URI 或含 <code>..</code>；模型路径必须以
+<code>.csv</code> 结尾；</li>
+<li>不允许旧 <code>files</code> 映射、旧 schema 名称或未知字段；缺失文件报
+<code>aoe_strategy_bundle_missing</code>，公共校验器的文件映射含未声明项时报
+<code>aoe_strategy_manifest_invalid</code>。目录加载器只读取声明文件，不自动加载目录中的其他文件。</li>
+</ul>
+<p>旧 v1/v2 包均需改用上述 schema 与 <code>schema_version=1</code>，具体迁移区别为：</p>
+<ul>
+<li>v1：把 <code>files</code> 映射中的点表转换为 <code>points</code> 对象，模型转换为 <code>control_models</code> 数组，
+需要保留的复现文件转换为可选 <code>case</code> 对象。</li>
+<li>v2：保留原 <code>points</code>、<code>case</code> 对象，把原 <code>models</code> 数组改名为 <code>control_models</code>，再改 schema 并增加格式版本；
+必须保留模型数组顺序，也可以按新合同省略 case。</li>
+</ul>
+<p>文件字节未变时可沿用原 SHA-256，修改文件后才更新对应摘要；manifest 自身已改变，
+需更新其审计记录。<code>policy_version</code> 是引擎政策版本，不能代替包格式版本。</p>
+<h3 id="pointscsv">points.csv</h3>
+<p>点表每行一个测点或写目标；<code>kind</code>、<code>element</code> 两列必须存在，其余列按名匹配、顺序不限：</p>
+<pre><code class="language-csv">alias,kind,element,phase,command,delay_s
+load_v,bus_vmag,loadbus,avg,false,
+cap_states,capacitor_states,Capacitor.cap1,,true,60
+</code></pre>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>列</th>
+<th>必需</th>
+<th>默认</th>
+<th>规则</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>alias</code></td>
+<td>否</td>
+<td>自动生成</td>
+<td>ASCII 字母或 <code>_</code> 开头，后接 ASCII 字母、数字或 <code>_</code>，最长 128 字节；大小写不敏感唯一，拒绝数字寻址与保留后缀；省略时按物理目标生成并检测碰撞</td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>是</td>
+<td>—</td>
+<td>24 种点种类之一，见下表</td>
+</tr>
+<tr>
+<td><code>element</code></td>
+<td>是</td>
+<td>—</td>
+<td>设备或母线名称；可带 <code>Class.</code> 前缀，短名跨设备类歧义会拒绝</td>
+</tr>
+<tr>
+<td><code>phase</code></td>
+<td>否</td>
+<td>视 <code>kind</code></td>
+<td><code>avg</code>、<code>max</code>、<code>total</code>、<code>all</code> 或单相标签 <code>a/b/c/n/1/2/3</code></td>
+</tr>
+<tr>
+<td><code>terminal</code></td>
+<td>否</td>
+<td>支路为 1，其余省略</td>
+<td>bus 点禁止；支路点只能 1 或 2；其他设备从 1 开始</td>
+</tr>
+<tr>
+<td><code>winding</code></td>
+<td>否</td>
+<td>省略</td>
+<td>仅 <code>regulator_tap</code> 允许，从 1 开始</td>
+</tr>
+<tr>
+<td><code>command</code></td>
+<td>否</td>
+<td><code>false</code></td>
+<td>接受 <code>true/false</code>、<code>1/0</code>、<code>yes/no</code>；<code>true</code> 仅限可写 kind</td>
+</tr>
+<tr>
+<td><code>delay_s</code></td>
+<td>否</td>
+<td><code>0</code></td>
+<td>秒，有限非负；非 command 行只接受空值或数值 <code>0</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="kind单位与-phase">kind、单位与 phase</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>kind</th>
+<th>单位 / 方向</th>
+<th>phase 允许值</th>
+<th>可写</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bus_vmag</code></td>
+<td>V</td>
+<td>空/<code>avg</code> 或单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>bus_vang_deg</code></td>
+<td>度，相对参考相角</td>
+<td>必须单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>branch_p</code> / <code>branch_q</code></td>
+<td>W / var，正值从所选端口母线流入元件</td>
+<td>空/<code>total</code> 或单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>branch_i</code></td>
+<td>A，所选端口电流幅值</td>
+<td>空/<code>max</code> 或单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>branch_p_loss</code> / <code>branch_q_loss</code></td>
+<td>W / var，两端流入功率之和</td>
+<td>空/<code>total</code> 或单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>load_p</code> / <code>load_q</code></td>
+<td>W / var，实际已供负荷</td>
+<td>空/<code>total</code> 或单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>generator_p</code> / <code>generator_q</code></td>
+<td>W / var，设备向网络注入</td>
+<td>空/<code>total</code> 或单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>ibr_p</code> / <code>ibr_q</code></td>
+<td>W / var</td>
+<td>空/<code>total</code> 或单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>source_p</code> / <code>source_q</code></td>
+<td>W / var，正值为源向网络供电</td>
+<td>空/<code>total</code> 或单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>storage_p</code></td>
+<td>W，正放电、负充电</td>
+<td>空/<code>total</code> 或单相</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>storage_soc</code></td>
+<td>0..1</td>
+<td>必须为空</td>
+<td>否</td>
+</tr>
+<tr>
+<td><code>capacitor_states</code></td>
+<td>投入级数</td>
+<td>必须为空</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>regulator_tap</code></td>
+<td>实际变比 pu</td>
+<td>必须为空</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>switch_state</code> / <code>line_state</code></td>
+<td>0 分、1 合</td>
+<td>空/<code>all</code> 或单相</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>storage_p_cmd</code></td>
+<td>接受的整机 W</td>
+<td>空/<code>total</code> 或单相</td>
+<td>是</td>
+</tr>
+<tr>
+<td><code>ibr_p_cmd</code> / <code>ibr_q_cmd</code></td>
+<td>接受的整机 W / var</td>
+<td>空/<code>total</code> 或单相</td>
+<td>是</td>
+</tr>
+</tbody>
+</table></div>
+<p>单相标签为 <code>a</code>、<code>b</code>、<code>c</code>、<code>n</code>、<code>1</code>、<code>2</code>、<code>3</code>；<code>avg</code>/<code>max</code>/<code>total</code>/<code>all</code> 为聚合值。
+<code>command=true</code> 只允许用于上表标为可写的 7 种 kind；其余 kind 标记 command 会被拒绝。</p>
+<h4 id="element-前缀">element 前缀</h4>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>kind</th>
+<th>允许的 <code>Class.</code> 前缀</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bus_vmag</code> / <code>bus_vang_deg</code></td>
+<td><code>Bus.</code></td>
+</tr>
+<tr>
+<td><code>branch_*</code></td>
+<td><code>Line.</code>、<code>Switch.</code>、<code>Transformer.</code></td>
+</tr>
+<tr>
+<td><code>line_state</code></td>
+<td><code>Line.</code></td>
+</tr>
+<tr>
+<td><code>switch_state</code></td>
+<td><code>Switch.</code></td>
+</tr>
+<tr>
+<td><code>load_p/q</code></td>
+<td><code>Load.</code></td>
+</tr>
+<tr>
+<td><code>generator_p/q</code></td>
+<td><code>Generator.</code></td>
+</tr>
+<tr>
+<td><code>ibr_*</code></td>
+<td><code>Ibr.</code>、<code>PvSystem.</code></td>
+</tr>
+<tr>
+<td><code>source_p/q</code></td>
+<td><code>Source.</code>、<code>Vsource.</code></td>
+</tr>
+<tr>
+<td><code>storage_*</code></td>
+<td><code>Storage.</code></td>
+</tr>
+<tr>
+<td><code>capacitor_states</code></td>
+<td><code>Capacitor.</code></td>
+</tr>
+<tr>
+<td><code>regulator_tap</code></td>
+<td><code>Regulator.</code>、<code>Transformer.</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>点种类按导入后的 PSA 设备类别选择。DSS 的 <code>Line switch=yes</code> 保留有限阻抗与并联电容，
+导入后属于 <code>line</code> 表，应绑定 <code>line_state,Line.&lt;name&gt;</code>；<code>switch_state,Switch.&lt;name&gt;</code>
+用于显式 <code>switch</code> 表。二者都以 0 表示断开、1 表示闭合，但目标集合和类前缀不能混用。
+更改点表后须同步 <code>manifest.json</code> 中 <code>points.sha256</code>，保持策略包身份校验有效。</p>
+<p>省略前缀时按名称直接匹配；同一短名出现在多个设备类时会拒绝，需写成 <code>Class.name</code>。
+本仓库只读示例的 <code>points.csv</code> 只保留 <code>load_v</code>。测量单位、端口方向与写入约束的完整说明见
+<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/aoe_custom_strategy.md"><code>../../../psa/docs/aoe_custom_strategy.md</code></a>。</p>
+<h3 id="modelcsv">model.csv</h3>
+<p>七列、四块，空字段和最后的保留列也占列数：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>块</th>
+<th>七列含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模型</td>
+<td>AOE ID、Enabled、名称、Trigger Type、Trigger Parameter、Variable Definition、保留空列</td>
+</tr>
+<tr>
+<td>局部定义</td>
+<td>AOE ID、Variable Definition、其余五个空列</td>
+</tr>
+<tr>
+<td>事件</td>
+<td>AOE ID、event ID、Name、Type、Timeout(ms)、Expression、保留空列</td>
+</tr>
+<tr>
+<td>动作</td>
+<td>AOE ID、Source and Target Node、Name、Fail Mode、Type、Action Parameters1、Action Parameters2</td>
+</tr>
+</tbody>
+</table></div>
+<p>模板见
+<a href="../../../../dss/strategies/low_voltage_cap/model.csv"><code>../strategies/low_voltage_cap/model.csv</code></a>。</p>
+<h3 id="casejson-与完整性">case.json 与完整性</h3>
+<p><code>case.json</code> 可选，只作为复现身份参与哈希校验，不覆盖调用方的网络、<code>solution</code> 或
+<code>para</code>。每次读取声明文件后都会核对 SHA-256，不一致报
+<code>aoe_strategy_hash_mismatch</code>。重算清单中的哈希：</p>
+<pre><code class="language-bash">python3 - &lt;&lt;'PY'
+from pathlib import Path
+import hashlib, json
+d = Path('sparrowzz/dss/strategies/low_voltage_cap')
+m = json.loads((d / 'manifest.json').read_text())
+h = lambda p: hashlib.sha256((d / p).read_bytes()).hexdigest()
+m['points']['sha256'] = h(m['points']['path'])
+if 'case' in m:
+    m['case']['sha256'] = h(m['case']['path'])
+for model in m['control_models']:
+    model['sha256'] = h(model['path'])
+(d / 'manifest.json').write_text(json.dumps(m, indent=2) + '\n')
+PY
+</code></pre>
+<h2 id="错误族">错误族</h2>
+<p>门面稳定错误族（错误文本还包含调用根、策略目录、manifest 身份、文件位置和时步信息）：</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>错误族</th>
+<th>含义</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aoe_strategy_feature_disabled</code></td>
+<td>构建未启用 <code>aoe-strategy</code></td>
+<td>用 <code>--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy</code> 构建</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_not_enabled</code></td>
+<td>未启用策略却请求运行时侧车</td>
+<td>去掉 <code>strategy_summary</code>/<code>strategy_step</code>/<code>strategy_audit</code>，或提供启用的第 34 表；<code>strategy_source</code> 无启用策略时为空表</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_unsupported_mode</code></td>
+<td><code>control_mode</code> 不是显式 <code>TIME</code>/<code>STATIC</code>/<code>EVENT</code></td>
+<td>设置 <code>TIME</code>/<code>STATIC</code>/<code>EVENT</code>；<code>OFF</code> 仍拒绝</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_unsupported_combination</code></td>
+<td>启用策略却走全量落地缓冲路径</td>
+<td>使用支持的流式/收集式门面路径</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_path_invalid</code></td>
+<td>目录或声明路径不安全、越界</td>
+<td><code>strategy_root</code> 可为存在的绝对目录；<code>strategy_dir</code> 和声明文件必须是边界内的安全相对路径，不含 URI、<code>..</code></td>
+</tr>
+<tr>
+<td><code>aoe_strategy_bundle_missing</code></td>
+<td>目录、manifest 或声明文件缺失</td>
+<td>检查策略目录和声明文件名</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_hash_mismatch</code></td>
+<td>文件 SHA-256 与声明不符</td>
+<td>重算清单，不要跳过校验</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_manifest_invalid</code></td>
+<td>schema、schema_version、policy_version、字段或声明不合法</td>
+<td>按单一 schema 结构修正 manifest</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_disabled</code></td>
+<td>远程源未在构建或运行环境启用</td>
+<td>构建启用 <code>aoe-strategy-remote</code>，并设置 <code>PSA_AOE_ALLOW_REMOTE=1</code></td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_url_invalid</code></td>
+<td>URL scheme、userinfo、query、fragment、主机或路径非法</td>
+<td>使用无凭据、无查询的 HTTPS 包 URL</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_unreachable</code></td>
+<td>DNS、TLS、连接或 HTTP 状态失败</td>
+<td>检查来源可达性和证书</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_redirect</code></td>
+<td>来源返回重定向</td>
+<td>改为直接指向最终 HTTPS 包地址</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_limit</code></td>
+<td>文件/总大小、超时或重试预算超限</td>
+<td>缩小包或拆分策略</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_remote_path_invalid</code></td>
+<td>声明路径越出 base URL 或不是安全 ASCII 相对路径</td>
+<td>修正 manifest 路径，不要做编码修复</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_invalid_input</code></td>
+<td>strategy 表结构、CSV、绑定、只读写入或时间输入错误</td>
+<td>按错误中的行列、kind 和位置修正</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_unknown_target</code></td>
+<td>目标设备不存在</td>
+<td>核对 <code>element</code> 的设备类前缀和名称</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_ownership_conflict</code></td>
+<td>与原生控制或其他策略争用写字段</td>
+<td>移除重叠写目标</td>
+</tr>
+<tr>
+<td><code>aoe_strategy_evaluation_failed</code></td>
+<td>策略表达式或扫描运行失败</td>
+<td>按位置和时步信息检查模型</td>
+</tr>
+<tr>
+<td><code>native_time_series_failure</code></td>
+<td>原生 QSTS 失败</td>
+<td>按原生后端诊断处理</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="验证">验证</h2>
+<pre><code class="language-bash">cargo test -p psa --locked --no-default-features --features aoe-strategy \
+  --test aoe_strategy
+cargo test -p psa --locked --no-default-features --features aoe-strategy \
+  --lib aoe_strategy::tests::
+cargo run -p psa --locked --no-default-features --features aoe-strategy \
+  --example aoe_strategy_qsts
+</code></pre>
+<p>Normal 与 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
+构建 CLI 的完整示例：</p>
+<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
+  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
+</code></pre>
+<p>远程来源在上述列表中额外启用 <code>aoe-strategy-remote</code>；该 feature 不能代替运行时的
+<code>PSA_AOE_ALLOW_REMOTE=1</code>。</p>
+<p>两个 RSDss 示例（从仓库根执行）：</p>
+<pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
+tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
+</code></pre>
+<p>只读示例的构建需显式使用 <code>--no-default-features</code> 与
+<code>--features tensoreval-cli,with_tsa,with_dsa,aoe-strategy</code>；开关写控制使用 Newton 法，
+还需启用 <code>with_dsa_mumps</code> 或 <code>with_dsa_mkl</code>。</p>
+<p>实测结果：只读示例 <code>qsts_voltage</code> (8, 9)、<code>strategy_summary</code> (1, 2)、<code>strategy_step</code>
+(16, 16)，<code>scan_count=4</code>；开关示例 <code>qsts_voltage</code> (12, 9)、<code>strategy_summary</code> (1, 2)、
+<code>strategy_step</code> (10, 16)，<code>scan_count=5</code>，30 s 电压 228.941772 V，60 s 断开后
+224.650188 V。</p>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

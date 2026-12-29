@@ -1,0 +1,58 @@
+<!doctype html>
+<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>RSPower 电力系统分析算法与案例 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="../products/README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E7%9B%AE%E5%BD%95%E4%B8%8E%E6%8A%80%E6%9C%AF%E5%85%A5%E5%8F%A3">目录与技术入口</a></li><li class="level-2"><a href="#%E9%80%89%E6%8B%A9%E8%AE%A1%E7%AE%97%E5%85%A5%E5%8F%A3">选择计算入口</a></li><li class="level-2"><a href="#%E4%BB%8E%E4%B8%BB%E7%BD%91%E6%89%A9%E5%B1%95%E8%87%B3%E4%B8%BB%E9%85%8D%E5%BE%AE%E8%81%94%E5%90%88%E7%A0%94%E7%A9%B6">从主网扩展至主配微联合研究</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/README.md">GitHub 原文 ↗</a><span>rspower/README.md</span></div><h1 id="rspower-电力系统分析算法与案例">RSPower 电力系统分析算法与案例</h1>
+<p><a href="../docs/README.html">技术导航</a> · <a href="../products/power-system-engine.html">电力系统计算引擎产品</a> · <a href="../products/simulation-validation.html">主配微仿真产品</a></p>
+<p>RSPower 采用 MATPOWER 风格的电网数据结构，以 RustScript 表达交流潮流、最优潮流、状态估计及相关数学算法。PSA TSA 使用经过身份校验的算法包组织主网求解会话、独立时序及周期最优潮流研究。</p>
+<h2 id="目录与技术入口">目录与技术入口</h2>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>目录或文档</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/rspower/data">data/</a></td>
+<td>母线、发电机、支路、成本等网络数据脚本，含 IEEE 和较大规模电网案例</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/rspower/lib">lib/</a></td>
+<td>导纳、潮流、状态估计及最优潮流等算法函数</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/rspower/adapters">adapters/</a></td>
+<td>PSA TSA 调用 RSPower 的算法包适配入口</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/rspower/examples">examples/</a></td>
+<td>独立算法调用例子，如 <a href="../../../rspower/examples/runpf_case30.txt">IEEE30 潮流</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/rspower/tests">tests/</a></td>
+<td>算法与端到端测试脚本及参考比较工具</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shufengdong/sparrowzz/tree/master/rspower/bench">bench/</a></td>
+<td>性能比较及基准数据，见<a href="bench/PF_PERFORMANCE.html">潮流性能记录</a></td>
+</tr>
+<tr>
+<td><a href="docs/README.html">docs/</a></td>
+<td>技术文档索引，含<a href="docs/OPF.html">最优潮流算法说明</a>、输电网时序与主配微技术入口</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="选择计算入口">选择计算入口</h2>
+<p>TensorEval 数值脚本模式用于执行适用的 RSPower 脚本，语法见 <a href="../rustscript/docs/RustScript%E6%89%8B%E5%86%8C.html">RustScript 手册</a>。需要版本化的主网会话、模型导入、单断面计算和时序结果时，使用 PSA TSA 或 TensorEval 的 <code>ts_import_case</code>、<code>ts_runpf</code>、<code>ts_runopf</code> 和 <code>ts_time_series</code> DataFrame 入口。</p>
+<p>算法包构建、输入输出五表、时间规则与数值后端要求见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/rspower_transmission_timeseries.md">输电网独立时序技术文档</a>，该链接需要完整 <code>eig-rs</code> 工作区。状态估计算法的独立入口见 <a href="../../../rspower/lib/runse.txt">runse.txt</a> 与<a href="../../../rspower/tests/test_runse.txt">状态估计测试</a>。</p>
+<h2 id="从主网扩展至主配微联合研究">从主网扩展至主配微联合研究</h2>
+<p>RSPower 为主网计算提供算法基础，PSA DSA 提供配网及微网的三相设备模型和求解能力。各网络通过母线、PCC、变比与功率电压映射建立耦合关系，见<a href="../docs/grid-simulation.html">主配微仿真技术导航</a>。</p>
+<ul>
+<li><a href="../dss/helics/td_tsa_dsa/README.html">IEEE118／IEEE123 主配协同</a>，观察主网周期 OPF 与配网反馈。</li>
+<li><a href="../dss/helics/transmission_distribution_microgrid/README.html">IEEE118／IEEE34／ISource 主配微协同</a>，观察三层联合潮流及 PCC 交换。</li>
+<li><a href="../dss/docs/tensoreval-helics.html">TensorEval-HELICS 指南</a>，了解运行方式、输入和结果。</li>
+</ul>
+</article></main>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
