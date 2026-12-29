@@ -13,7 +13,7 @@
 | 产品 | 核心技术 | 客户价值 | 产品与技术入口 |
 | --- | --- | --- | --- |
 | 嵌入式控制运行时 | PLCC、DPU、AOE、MEMS | 快速构建可编程、多设备协调控制器 | [产品介绍](control-runtime.md) · [集成技术](../docs/controller-integration.md) |
-| 电力系统计算引擎 | RSPower、PSA TSA/DSA、eig-expr、AOE 数值求解器 | 将主网潮流与优化、三相配微网模型及物理约束引入控制与分析应用 | [产品介绍](power-system-engine.md) · [计算技术](../docs/grid-simulation.md) |
+| 电力系统计算引擎 | RSPower、PSA TSA/DSA、嵌入式高性能优化求解器（Embedded-Solver） | 将主网潮流与优化、三相配微网模型及物理约束引入控制与分析应用 | [产品介绍](power-system-engine.md) · [计算技术](../docs/grid-simulation.md) |
 | 工业通信与数据接入组件 | NIO、DPU | 统一接入现场设备、测点和控制命令 | [产品介绍](industrial-communication.md) · [通信技术](../docs/controller-integration.md#工业通信与设备接入) |
 | 主配微一体化电网仿真与验证平台 | RSPower、PSA、TensorEval、TensorEval-HIL、TensorEval-HELICS | 覆盖输电主网、三相配电网、微电网的独立分析、联合仿真与半实物验证 | [产品介绍](simulation-validation.md) · [仿真技术与案例](../docs/grid-simulation.md) |
 
@@ -51,7 +51,7 @@ flowchart TB
     subgraph Customer[客户控制器产品]
         UI[客户业务应用与界面]
         Runtime[嵌入式控制运行时 PLCC / AOE / MEMS]
-        Solver[电力系统计算引擎 RSPower / PSA / 数值求解器]
+        Solver[电力系统计算引擎 RSPower / PSA / Embedded-Solver]
         IO[工业通信与数据接入 NIO / DPU]
         HW[客户硬件与操作系统]
         UI --> Runtime

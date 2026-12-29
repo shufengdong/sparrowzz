@@ -2,7 +2,7 @@
 
 [技术文档导航](../../docs/README.md) · [数学求解案例](../../math/README.md) · [RSPower 算法](../../rspower/README.md) · [电力系统计算引擎产品](../../products/power-system-engine.md)
 
-本文按当前 `eig-expr` 解析器、表达式求值器、脚本 VM 和 `tensoreval` 实现编写。带 feature 条件的能力只有在相应构建中可用。
+本文按嵌入式高性能优化求解器（Embedded-Solver）的 RustScript 解析器、表达式求值器、脚本 VM 和 `tensoreval` 实现编写。带 feature 条件的能力只有在相应构建中可用。
 
 RustScript 面向数值计算，支持实数、复数、稠密张量、二维稀疏矩阵、控制流和用户函数。它借用了 Rust 与 MATLAB 的部分外观，但不兼容任一门语言。
 
@@ -355,7 +355,7 @@ assert_eq(total, 45);
 
 ## 8. `tensoreval` 原生函数
 
-这些函数由 `mems` 的普通 `tensoreval` VM 注册，不属于独立 `eig-expr` API。
+这些函数由 `mems` 的普通 `tensoreval` VM 注册，独立求解器核心 API 的范围以实际实现为准。
 
 ### 8.1 输出、日志和计时
 

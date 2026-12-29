@@ -1,8 +1,8 @@
-# 数学求解案例
+# Embedded-Solver 数学求解案例
 
 [技术导航](../docs/README.md) · [电力系统计算引擎产品](../products/power-system-engine.md) · [RustScript 手册](../rustscript/docs/RustScript手册.md) · [RSPower 最优潮流](../rspower/docs/OPF.md)
 
-本目录按模型类型组织供外部求解器使用的案例，涵盖方程求解、连续优化与混合整数优化。
+本目录按模型类型组织嵌入式高性能优化求解器（Embedded-Solver）的数学案例，涵盖方程求解、连续优化与混合整数优化。案例格式和外部求解器的实际调用方式见下文。
 
 | 类型 | 说明 | 基础案例 |
 |---|---|---|

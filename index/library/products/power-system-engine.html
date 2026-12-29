@@ -2,11 +2,11 @@
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>电力系统计算引擎 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
 <body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
-<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%A0%B8%E5%BF%83%E8%83%BD%E5%8A%9B">核心能力</a></li><li class="level-2"><a href="#%E4%B8%BA%E7%8E%B0%E5%9C%BA%E6%8E%A7%E5%88%B6%E6%8F%90%E4%BE%9B%E7%BD%91%E7%BB%9C%E8%AE%A1%E7%AE%97">为现场控制提供网络计算</a></li><li class="level-2"><a href="#%E8%B0%83%E7%94%A8%E5%8F%8A%E9%83%A8%E7%BD%B2%E6%96%B9%E5%BC%8F">调用及部署方式</a></li><li class="level-2"><a href="#%E8%AE%A1%E7%AE%97-sdk">计算 SDK</a></li><li class="level-2"><a href="#%E4%BA%A7%E5%93%81%E4%BC%98%E5%8A%BF">产品优势</a></li><li class="level-2"><a href="#%E6%8A%80%E6%9C%AF%E8%B5%84%E6%96%99">技术资料</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/products/power-system-engine.md">GitHub 原文 ↗</a><span>products/power-system-engine.md</span></div><h1 id="电力系统计算引擎">电力系统计算引擎</h1>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%A0%B8%E5%BF%83%E8%83%BD%E5%8A%9B">核心能力</a></li><li class="level-3"><a href="#%E5%B5%8C%E5%85%A5%E5%BC%8F%E9%AB%98%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96%E6%B1%82%E8%A7%A3%E5%99%A8embedded-solver">嵌入式高性能优化求解器（Embedded-Solver）</a></li><li class="level-2"><a href="#%E4%B8%BA%E7%8E%B0%E5%9C%BA%E6%8E%A7%E5%88%B6%E6%8F%90%E4%BE%9B%E7%BD%91%E7%BB%9C%E8%AE%A1%E7%AE%97">为现场控制提供网络计算</a></li><li class="level-2"><a href="#%E8%B0%83%E7%94%A8%E5%8F%8A%E9%83%A8%E7%BD%B2%E6%96%B9%E5%BC%8F">调用及部署方式</a></li><li class="level-2"><a href="#%E8%AE%A1%E7%AE%97-sdk">计算 SDK</a></li><li class="level-2"><a href="#%E4%BA%A7%E5%93%81%E4%BC%98%E5%8A%BF">产品优势</a></li><li class="level-2"><a href="#%E6%8A%80%E6%9C%AF%E8%B5%84%E6%96%99">技术资料</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/products/power-system-engine.md">GitHub 原文 ↗</a><span>products/power-system-engine.md</span></div><h1 id="电力系统计算引擎">电力系统计算引擎</h1>
 <blockquote>
 <p>产品愿景与目标形态</p>
 </blockquote>
-<p>面向需要网络约束优化、模型驱动控制和电力系统分析的控制器及应用软件厂商，提供覆盖输电主网、配电网、微电网的电力系统计算引擎。引擎以 RSPower 输电网算法包、PSA 网络模型和数值求解组件为核心，支持独立网络研究及主配微协同计算。计算引擎可以部署在控制器侧按需调用，也可作为独立计算服务提供复杂分析。</p>
+<p>面向需要网络约束优化、模型驱动控制和电力系统分析的控制器及应用软件厂商，提供覆盖输电主网、配电网、微电网的电力系统计算引擎。引擎以 RSPower 输电网算法包、PSA 网络模型和嵌入式高性能优化求解器（Embedded-Solver）为核心，支持独立网络研究及主配微协同计算。计算引擎可以部署在控制器侧按需调用，也可作为独立计算服务提供复杂分析。</p>
 <h2 id="核心能力">核心能力</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -42,7 +42,7 @@
 </tr>
 <tr>
 <td>数值优化</td>
-<td>通过 eig-expr、AOE 及可选数值后端表达数学目标和约束并求解</td>
+<td>通过 Embedded-Solver 嵌入式高性能优化求解器与 AOE 控制模型表达数学目标、约束及求解任务</td>
 </tr>
 <tr>
 <td>模型及数据处理</td>
@@ -50,6 +50,8 @@
 </tr>
 </tbody>
 </table></div>
+<h3 id="嵌入式高性能优化求解器embedded-solver">嵌入式高性能优化求解器（Embedded-Solver）</h3>
+<p>Embedded-Solver 面向嵌入式控制器和高性能计算环境，提供数学表达式与数值模型求值、线性与非线性方程求解、非线性规划及混合整数优化等能力。通过可选稀疏矩阵及优化后端，与 AOE 控制运行时、RSPower 和 PSA 物理计算协同，为设备功率分配、储能调度、最优潮流和系统运行优化提供数学求解基础。数学模型格式与独立运行案例见<a href="../math/README.html">数学求解案例</a>。</p>
 <h2 id="为现场控制提供网络计算">为现场控制提供网络计算</h2>
 <div class="table-scroll"><table>
 <thead>
