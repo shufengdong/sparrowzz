@@ -1,12 +1,9 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>示例入口与证据目录 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
-<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%BD%93%E5%89%8D%E9%AA%8C%E6%94%B6%E8%A7%84%E5%88%99">当前验收规则</a></li><li class="level-2"><a href="#%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%AD%E7%8B%AC%E7%AB%8B%E8%BF%90%E8%A1%8C">如何判断“独立运行”</a></li><li class="level-2"><a href="#%E5%AE%98%E6%96%B9%E5%8F%91%E8%A1%8C%E6%B8%85%E5%8D%95%E6%AD%A4%E5%89%8D%E5%B7%B2%E6%A3%80%E6%9F%A5">官方发行清单（此前已检查）</a></li><li class="level-2"><a href="#basic-%E5%9F%BA%E7%A1%80%E6%A1%88%E4%BE%8B">basic 基础案例</a></li><li class="level-2"><a href="#%E4%B8%83%E4%B8%AA%E5%BD%93%E5%89%8D%E7%AD%96%E7%95%A5%E6%A1%88%E4%BE%8B">七个当前策略案例</a></li><li class="level-2"><a href="#helics-%E5%8D%8F%E5%90%8C%E9%9B%86%E6%88%90">HELICS 协同集成</a></li><li class="level-2"><a href="#psa-rust-cargo-%E7%A4%BA%E4%BE%8B%E4%B8%8E%E8%BE%93%E5%85%A5">PSA Rust Cargo 示例与输入</a></li><li class="level-2"><a href="#%E5%8E%86%E5%8F%B2%E8%AF%BE%E4%BB%B6%E4%B8%8E%E5%B7%B2%E7%A7%BB%E9%99%A4%E6%95%99%E5%AD%A6%E5%BF%AB%E7%85%A7">历史课件与已移除教学快照</a></li><li class="level-2"><a href="#%E5%B7%B2%E7%99%BB%E8%AE%B0%E7%9A%84%E5%AE%9E%E9%99%85%E9%AA%8C%E8%AF%81%E8%AE%B0%E5%BD%95">已登记的实际验证记录</a></li><li class="level-2"><a href="#%E6%9B%B4%E6%96%B0%E7%9B%AE%E5%BD%95">更新目录</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/example_entrypoints.md">GitHub 原文 ↗</a><span>dss/docs/example_entrypoints.md</span></div><h1 id="示例入口与证据目录">示例入口与证据目录</h1>
-<p>本文件由 <code>dss/tools/audit_example_entrypoints.py --write</code> 生成，机器清单见 <a href="../../../../dss/docs/example_entrypoints.json">example_entrypoints.json</a>。从 eig-rs 根目录执行：</p>
-<pre><code class="language-bash">python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
-</code></pre>
-<p>工具不构建、不执行仿真。261 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。46 个未支持入口和 545 个模型或片段仅分类，不自动运行或修复。</p>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%BD%93%E5%89%8D%E9%AA%8C%E6%94%B6%E8%A7%84%E5%88%99">当前验收规则</a></li><li class="level-2"><a href="#%E5%A6%82%E4%BD%95%E5%88%A4%E6%96%AD%E7%8B%AC%E7%AB%8B%E8%BF%90%E8%A1%8C">如何判断“独立运行”</a></li><li class="level-2"><a href="#%E5%AE%98%E6%96%B9%E5%8F%91%E8%A1%8C%E6%B8%85%E5%8D%95%E6%AD%A4%E5%89%8D%E5%B7%B2%E6%A3%80%E6%9F%A5">官方发行清单（此前已检查）</a></li><li class="level-2"><a href="#basic-%E5%9F%BA%E7%A1%80%E6%A1%88%E4%BE%8B">basic 基础案例</a></li><li class="level-2"><a href="#%E4%B8%83%E4%B8%AA%E5%BD%93%E5%89%8D%E7%AD%96%E7%95%A5%E6%A1%88%E4%BE%8B">七个当前策略案例</a></li><li class="level-2"><a href="#helics-%E5%8D%8F%E5%90%8C%E9%9B%86%E6%88%90">HELICS 协同集成</a></li><li class="level-2"><a href="#%E5%BA%93%E6%8E%A5%E5%8F%A3%E4%B8%8E%E5%8F%82%E8%80%83%E9%AA%8C%E8%AF%81">库接口与参考验证</a></li><li class="level-2"><a href="#%E5%8E%86%E5%8F%B2%E8%AF%BE%E4%BB%B6%E4%B8%8E%E5%B7%B2%E7%A7%BB%E9%99%A4%E6%95%99%E5%AD%A6%E5%BF%AB%E7%85%A7">历史课件与已移除教学快照</a></li><li class="level-2"><a href="#%E5%B7%B2%E7%99%BB%E8%AE%B0%E7%9A%84%E5%AE%9E%E9%99%85%E9%AA%8C%E8%AF%81%E8%AE%B0%E5%BD%95">已登记的实际验证记录</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/example_entrypoints.md">GitHub 原文 ↗</a><span>dss/docs/example_entrypoints.md</span></div><h1 id="示例入口与证据目录">示例入口与证据目录</h1>
+<p>案例入口及既有证据见 <a href="../../../../dss/docs/example_entrypoints.json">example_entrypoints.json</a>。</p>
 <h2 id="当前验收规则">当前验收规则</h2>
 <p>只有 <code>rssbundle/</code> 要求固定 OpenDSS 参考数值对标；基础 RSS、策略等现有案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见<a href="example_acceptance.html">案例验收规则</a>。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。</p>
 <p><a href="../hil/README.html">HIL 案例</a>由独立索引维护，按声明检查退出码、动作与通信证据，不计入本 JSON 的基础 RSS 数量。预期保护失败与实际保护通过分别记录；重新生成本目录不会运行 HIL 案例。</p>
@@ -43,7 +40,7 @@
 <p>JSON 的兼容字段 <code>standalone_count</code> 为 converted 与 unsupported 桶之和（307），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 <a href="dss_to_rss.html#study-selection">研究类型选择</a>。最新发布依据见 <a href="../rssbundle/docs/README.html">rssbundle 发布清单</a>。</p>
 <p>既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。</p>
 <h2 id="basic-基础案例">basic 基础案例</h2>
-<p>命令均从 eig-rs 根目录运行；运行前准备显式列出的资产和所需数值后端。</p>
+<p>命令均从名为 <code>sparrowzz</code> 的资源目录的上一级运行；运行前准备显式列出的资产和所需数值后端。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -236,49 +233,8 @@
 </tbody>
 </table></div>
 <p>本轮检查案例文件闭包及 catalog 哈希；既有发布 validate/run/replay 是前次协议证据。本轮未重新启动联邦。</p>
-<h2 id="psa-rust-cargo-示例与输入">PSA Rust Cargo 示例与输入</h2>
-<p><a href="https://github.com/shufengdong/eig-rc/blob/master/psa/examples/README.md">PSA 示例索引</a>维护原生 RSS、API/流式回调和独立参考的具体边界。下表动态读取 Cargo 与根 <code>.rs</code> 入口，不将离线工具或历史对照计入“全部仿真案例通过”。</p>
-<div class="table-scroll"><table>
-<thead>
-<tr>
-<th>Cargo 入口</th>
-<th>类别</th>
-<th>required-features</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><code>aoe_strategy_qsts</code></td>
-<td>库 API 示例；原生 RSS 见 PSA 索引</td>
-<td><code>aoe-strategy</code></td>
-</tr>
-<tr>
-<td><code>build_rspower_package</code></td>
-<td>离线软件包生成工具</td>
-<td><code>tsa</code></td>
-</tr>
-<tr>
-<td><code>codex_aoe_voltage_case</code></td>
-<td>库 API 示例及 IEEE13 独立参考</td>
-<td><code>aoe-strategy</code></td>
-</tr>
-<tr>
-<td><code>dss_to_bmopf</code></td>
-<td>离线模型转换工具</td>
-<td><code>dsa</code></td>
-</tr>
-<tr>
-<td><code>ieee123_microgrid_aoe</code></td>
-<td>库 API 示例及双 AOE 独立参考</td>
-<td><code>aoe-strategy,mumps</code></td>
-</tr>
-<tr>
-<td><code>transmission_timeseries</code></td>
-<td>库 API/流式回调示例；原生 RSS 边界见 PSA 索引</td>
-<td><code>tsa</code></td>
-</tr>
-</tbody>
-</table></div>
+<h2 id="库接口与参考验证">库接口与参考验证</h2>
+<p><a href="https://github.com/shufengdong/eig-rc/blob/master/psa/examples/README.md">PSA 示例索引</a>记录库级 API、离线工具及独立参考研究。普通仿真使用上述 RSS 或相应联邦案例入口。</p>
 <h2 id="历史课件与已移除教学快照">历史课件与已移除教学快照</h2>
 <p>notes教学副本属于本地历史资料；重复的受控教学快照目录已移除，完整日使用策略案例的原生入口。原 ignored 文件不改写。</p>
 <p>旧教学快照的<a href="../../../../dss/docs/history/teaching_snapshots/source_identity.json">来源身份</a>和<a href="../../../../dss/docs/history/teaching_snapshots/execution.json">八项实际运行记录</a>已归档；其中的文件路径、哈希、命令和结果属于删除前的历史身份，不作为当前可运行入口或本轮验证。原案例可从删除前的 sparrowzz 提交 <code>c7d7fcc</code> 查阅。</p>
@@ -288,10 +244,5 @@
 <p>目录迁移时的<a href="../../../../dss/docs/history/basic_examples/migration-runtime.json">旧二进制点检</a>共运行十八项：十七项成功，开关控制一项报告 <code>aoe_strategy_unknown_target</code>。同一二进制在隔离目录运行迁移前原文件复现相同拒绝；这份历史报告保留失败原貌，与后续修复验收分别登记。</p>
 <p>基础案例 CLI 运行登记在 <code>execution_evidence.basic_rss</code>：18 个基础 RSS 运行成功并通过输出检查。另有 2 项真实 CLI 回归验证末态交付和延时开断、支路电流与重求解。具体二进制、输入身份及验证范围见 JSON；CLI 成功不扩张为新增 OpenDSS 数值对标。</p>
 <p>JSON 的 <code>execution_evidence</code> 还登记PSA新RSS与重建Rust例程对照、论文案例正式验收及拒绝性测试；已移除教学快照的旧运行记录单独归档。已登记的历史回归：MEMS库236项及dss_script 39项通过，跳过 <code>audit_all_rssbundle_dataframe_projections</code>；不代表本次更新重新执行。入口的CLI成功不扩张为新增OpenDSS逐点对标。</p>
-<h2 id="更新目录">更新目录</h2>
-<pre><code class="language-bash">python3 sparrowzz/dss/tools/audit_example_entrypoints.py --write
-python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
-</code></pre>
-<p>仅在已有实际运行报告时用 <code>--execution-report FILE</code> 登记其 JSON 元数据，再执行 <code>--write</code>。工具不运行该报告中的命令，不将报告登记解释为重新数值验证。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

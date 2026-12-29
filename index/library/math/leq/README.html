@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>线性方程组案例（LEQ） | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E8%BE%93%E5%85%A5%E4%B8%8E%E7%BB%93%E6%9E%9C">输入与结果</a></li><li class="level-2"><a href="#%E8%B0%83%E7%94%A8%E7%A4%BA%E4%BE%8B">调用示例</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/math/leq/README.md">GitHub 原文 ↗</a><span>math/leq/README.md</span></div><h1 id="线性方程组案例leq">线性方程组案例（LEQ）</h1>
 <p><a href="https://github.com/shufengdong/sparrowzz/tree/master/math/leq/examples/basic">基础案例</a> 包含单变量、二元与三元线性方程组，用于验证模型解析和线性求解。
 通用接口约定见<a href="../README.html">数学求解案例说明</a>。</p>
@@ -11,9 +11,9 @@
 <p>对应 <code>.solution</code> 以 <code>Variable values:</code> 开头，随后每行以 <code>name: value</code> 记录一个变量。
 比对时应结合模型中的变量声明识别变量，而非把整份结果直接解析为数值行。</p>
 <h2 id="调用示例">调用示例</h2>
-<p>具备支持该接口的外部求解器后，在 <code>eig-rs</code> 仓库根目录运行：</p>
+<p>具备支持该接口的外部求解器后，在 名为 <code>sparrowzz</code> 的资源目录的上一级运行：</p>
 <pre><code class="language-bash">solver_embedded --leq sparrowzz/math/leq/examples/basic/linear_2x2.model
 </code></pre>
 <p>将输出与同目录的 <code>linear_2x2.solution</code> 比较。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

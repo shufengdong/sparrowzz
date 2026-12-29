@@ -13,7 +13,7 @@
 
 ## 调用示例
 
-具备支持该接口的外部求解器后，在 `eig-rs` 仓库根目录运行：
+具备支持该接口的外部求解器后，在 名为 `sparrowzz` 的资源目录的上一级运行：
 
 ```bash
 solver_embedded --leq sparrowzz/math/leq/examples/basic/linear_2x2.model

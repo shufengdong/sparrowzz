@@ -1,33 +1,32 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>IEEE123 光储微网双 AOE 原生 RSDss 案例 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
-<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%9E%84%E5%BB%BA%E4%B8%8E%E8%BF%90%E8%A1%8C">构建与运行</a></li><li class="level-2"><a href="#%E8%BE%93%E5%87%BA%E4%B8%8E%E7%8B%AC%E7%AB%8B%E9%AA%8C%E6%94%B6">输出与独立验收</a></li><li class="level-2"><a href="#%E7%94%B5%E6%B0%94%E6%A8%A1%E5%9E%8B%E4%B8%8E%E4%B8%A4%E4%B8%AA%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%9E%8B">电气模型与两个控制模型</a></li><li class="level-2"><a href="#%E6%A1%88%E4%BE%8B%E6%8B%93%E6%89%91%E5%9B%BE">案例拓扑图</a></li><li class="level-2"><a href="#%E6%A8%A1%E5%9E%8B%E8%BE%B9%E7%95%8C">模型边界</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/README.md">GitHub 原文 ↗</a><span>dss/strategies/ieee123_microgrid_aoe/README.md</span></div><h1 id="ieee123-光储微网双-aoe-原生-rsdss-案例">IEEE123 光储微网双 AOE 原生 RSDss 案例</h1>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a><a href="../../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C">运行</a></li><li class="level-2"><a href="#%E8%BE%93%E5%87%BA%E4%B8%8E%E7%8B%AC%E7%AB%8B%E9%AA%8C%E6%94%B6">输出与独立验收</a></li><li class="level-2"><a href="#%E7%94%B5%E6%B0%94%E6%A8%A1%E5%9E%8B%E4%B8%8E%E4%B8%A4%E4%B8%AA%E6%8E%A7%E5%88%B6%E6%A8%A1%E5%9E%8B">电气模型与两个控制模型</a></li><li class="level-2"><a href="#%E6%A1%88%E4%BE%8B%E6%8B%93%E6%89%91%E5%9B%BE">案例拓扑图</a></li><li class="level-2"><a href="#%E6%A8%A1%E5%9E%8B%E8%BE%B9%E7%95%8C">模型边界</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/README.md">GitHub 原文 ↗</a><span>dss/strategies/ieee123_microgrid_aoe/README.md</span></div><h1 id="ieee123-光储微网双-aoe-原生-rsdss-案例">IEEE123 光储微网双 AOE 原生 RSDss 案例</h1>
 <p>当前案例按运行成功与有效输出验收，OpenDSS 独立对标工具及下述既有数值作为可选研究和历史记录；详见<a href="../../docs/example_acceptance.html">案例验收规则</a>。</p>
 <p>当前入口是 <a href="../../../../../dss/strategies/ieee123_microgrid_aoe/native/main.rss"><code>native/main.rss</code></a>：一次 <code>tensoreval</code> 进程调用通用 <code>ds_aoe_snapshot(inputs, spec)</code>，加载原来的 <code>aoes/grid.csv</code>、<code>aoes/island.csv</code>，继续使用 PSA 的 <code>AoeSnapshotDriver</code> 完成初始化、提案、反馈、提交。并离网、日前优化、规则对照和切复负荷均由原双 AOE 决定；Rust 公共函数不包含本案例设备名或策略分支。</p>
 <p><a href="https://github.com/shufengdong/sparrowzz/tree/master/dss/strategies/ieee123_microgrid_aoe/native/cases"><code>native/cases/</code></a> 保存12场景的分钟CSV和每场景两种策略的声明式配置。配置指定原电气模板、字段绑定、逐相物理读数、候选SOC、同时状态更新及最终硬约束。分钟求解沿用原生 Storage GFL/GFM 与 PV 门槛；SOC只在接受后提交一次。运行期间不调用案例专用 Rust 示例或 Python 业务计算。</p>
 <p>本轮12场景×2策略的24条完整日轨迹已通过独立验收：34,560次唯一能量提交、43,815次真实物理试算，以及9,815,040个母线相电压样本均已与本次重新运行的原示例逐分钟核对。身份、数学、逐相安全与quota重试证据见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/experiments/native-migration/verification.md">原生迁移验证</a>。</p>
 <p>双模型与电气背景见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/docs/aoe-control-explained.md">控制策略</a>、<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/docs/technical-guide.md">技术说明</a>、<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/docs/milp-walkthrough.md">日前数学</a>。此前专用示例入口、第三版数字和产物说明保存在<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee123_microgrid_aoe/docs/history/README-before-native.md">迁移前入口归档</a>；旧 <code>results/v1</code>、<code>results/v2</code>、<code>results/v3</code> 保留原位。历史结果不代表本次检出已经通过原生迁移验证。</p>
-<h2 id="构建与运行">构建与运行</h2>
+<h2 id="运行">运行</h2>
 <p>独立 HIL 案例已包含全部运行资源。在 <code>dss/hil/rss_controller</code> 目录执行
 <code>tensoreval-hil --df --hil-config ieee123.toml ieee123.rss</code>，即可在外部 PLCC 执行 AOE；
 物理求解与后处理继续沿用原 RSS。独立 HIL 配置只描述控制器与通信，
 命令、后端和真实运行记录见 <a href="../../docs/tensoreval-hil.html">HIL 使用说明</a>及 <a href="../../hil/rss_controller/README.html">完整 RSS 控制器案例</a>。</p>
-<p>以下命令从 eig-rs 根目录执行。MUMPS用于不平衡完整网络的 Newton 求解：</p>
-<pre><code class="language-bash">cargo +1.99.0 build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy \
-  --bin tensoreval --target-dir target/psa-full-regression-cache-20261204
-
-CASE=sparrowzz/dss/strategies/ieee123_microgrid_aoe
-BIN=target/psa-full-regression-cache-20261204/release/tensoreval
-
-# 输出目录必须不存在。脚本冻结完整案例、核心源码、可执行文件及哈希，然后exec一次冻结的tensoreval。
-&quot;$CASE/native/run.sh&quot; &quot;$BIN&quot; tou__normal optimized /tmp/ieee123-native-one
-
-# 12场景×2策略，每次运行各自拥有独立的双AOE状态和能量事务。
-&quot;$CASE/native/run_suite.sh&quot; &quot;$BIN&quot; /tmp/ieee123-native-suite 2
+<p>选择支持 AOE 策略、MUMPS 物理求解及 HiGHS MILP 的 TensorEval 版本。
+从 SparrowZz 资源目录的上一级执行以下命令，直接使用已展开的场景与策略配置。</p>
+<pre><code class="language-bash">CASE=sparrowzz/dss/strategies/ieee123_microgrid_aoe
+SCENARIO=tou__normal
+POLICY=optimized
+SPEC=$(mktemp --suffix=.csv)
+printf 'config_json\n%s\n' &quot;$CASE/native/cases/$SCENARIO/$POLICY.json&quot; &gt; &quot;$SPEC&quot;
+tensoreval --df \
+  --input &quot;inputs=$CASE/native/cases/$SCENARIO/inputs.csv&quot; \
+  --input &quot;spec=$SPEC&quot; \
+  --result-dir /tmp/ieee123-native-one &quot;$CASE/native/main.rss&quot;
 </code></pre>
-<p><code>run.sh</code> 不重建双AOE、不重新生成场景、不计算命令或SOC。直接使用仓库已展开的配置即可运行。只有修改离线配置映射时才运行 <code>python3 &quot;$CASE/scripts/build_native_config.py&quot;</code>；它读取原场景，展开与原 <code>optimizer::forecast_values</code> 一致的常量和96段初始化约束，不改写原模板、原CSV模型、点表或场景。</p>
+<p>修改场景及策略名称可运行其他组合，结果目录须为空或不存在。
+完整开发工作区中的批量取证和冻结源码说明见本页 GitHub 原文。</p>
 <h2 id="输出与独立验收">输出与独立验收</h2>
 <div class="table-scroll"><table>
 <thead>
@@ -96,4 +95,4 @@ python3 &quot;$CASE/scripts/verify_native_migration.py&quot; /tmp/ieee123-native
 <p>储能GFL逐相P/Q沿用原示例的导体端口回算，GFM沿用原生逐电气支路结果；Delta接线下两者的逐相口径不同。PV逐相功率也是Delta线间支路量，不能与PCC对地导体功率逐项相减。边界损耗使用微网PCC、实际光储端口及实际负荷核算，不混入上游完整馈线损耗。电压质量、动态稳定性与经济优势需另按研究要求判断，不由上述安全验收推断。</p>
 <p>切复负荷的300秒保持门槛按五个连续合格分钟样本计量。原生配置点表由当前快照函数解析，不是 <code>ds_qsts</code> 传统策略目录；两个入口不能互换。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html#personal-editions">软件获取</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

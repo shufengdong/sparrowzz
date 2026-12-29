@@ -30,7 +30,7 @@ OPF 目标通常为发电机有功功率的多项式成本。
 
 ## 调用示例
 
-具备支持该接口的外部求解器后，在 `eig-rs` 仓库根目录运行：
+具备支持该接口的外部求解器后，在 名为 `sparrowzz` 的资源目录的上一级运行：
 
 ```bash
 solver_embedded --nlp sparrowzz/math/nlp/examples/basic/quad_unconstrained.model

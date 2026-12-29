@@ -75,9 +75,9 @@ RSS 目录包含运行所需的冻结资源，复制该目录后不需要再取�
 | 用途 | `tensoreval-hil` 需要的功能 | `plcc` 需要的功能 |
 |---|---|---|
 | 标准动态、保护与通信场景 | 基础场景入口 | 不需要 |
-| IEC104 文件案例 | `plcc-iec104`；IEEE123 额外需要原生稀疏后端 | `with_mqttd`；IEEE123 优化额外需要 HiGHS |
-| 完整 RSS 本地执行 | `tensoreval-input`；IEEE123 需要原生稀疏与本地 HiGHS | 不需要 |
-| 完整 RSS 外部同步 | `tensoreval-input,plcc-sync`；IEEE123 需要原生稀疏后端 | 同步模式；IEEE123 优化额外需要 HiGHS |
+| IEC104 文件案例 | IEC104 文件入口；IEEE123 额外需要原生稀疏后端 | 内置 MQTT；IEEE123 优化额外需要 HiGHS |
+| 完整 RSS 本地执行 | 完整脚本输入；IEEE123 需要原生稀疏与本地 HiGHS | 不需要 |
+| 完整 RSS 外部同步 | 完整脚本输入与外部同步；IEEE123 需要原生稀疏后端 | 同步模式；IEEE123 优化额外需要 HiGHS |
 
 原生稀疏后端可选择 KLU 或 MUMPS。IEC104 配置中的 MQTT 由 PLCC 内置提供，不需要第三个
 broker 进程。同步模式不启动 MQTT、数据库或 HTTP 服务。

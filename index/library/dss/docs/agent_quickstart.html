@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>智能体选择仿真入口与编写 RSS 指南 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#1-%E5%85%88%E6%8A%8A%E9%9C%80%E6%B1%82%E5%BD%92%E5%85%A5%E5%88%86%E6%9E%90%E7%B1%BB%E5%9E%8B">1. 先把需求归入分析类型</a></li><li class="level-2"><a href="#2-%E4%BC%98%E5%85%88%E5%A4%8D%E7%94%A8-dss-%E9%9D%99%E6%80%81%E6%A8%A1%E5%9E%8B">2. 优先复用 DSS 静态模型</a></li><li class="level-2"><a href="#3-%E6%98%BE%E5%BC%8F%E6%9E%84%E9%80%A0%E5%88%86%E6%9E%90%E9%85%8D%E7%BD%AE">3. 显式构造分析配置</a></li><li class="level-2"><a href="#4-qsts-%E4%BD%BF%E7%94%A8-33-%E4%B8%AA%E5%9B%BA%E5%AE%9A%E7%A0%94%E7%A9%B6%E5%8F%82%E6%95%B0%E5%8F%AF%E9%80%89%E7%AC%AC-34-%E4%B8%AA%E7%AD%96%E7%95%A5%E8%A1%A8">4. QSTS 使用 33 个固定研究参数，可选第 34 个策略表</a></li><li class="level-2"><a href="#5-%E5%8F%AA%E8%AF%B7%E6%B1%82%E4%BB%BB%E5%8A%A1%E6%89%80%E9%9C%80%E7%BB%93%E6%9E%9C">5. 只请求任务所需结果</a></li><li class="level-2"><a href="#6-%E6%9A%82%E6%80%81%E8%BE%93%E5%85%A5%E5%92%8C%E8%BE%93%E5%87%BA%E6%A3%80%E6%9F%A5">6. 暂态输入和输出检查</a></li><li class="level-2"><a href="#7-%E7%94%9F%E6%88%90%E8%84%9A%E6%9C%AC%E7%9A%84%E6%9C%80%E5%B0%8F%E8%AF%AD%E6%B3%95%E6%A3%80%E6%9F%A5">7. 生成脚本的最小语法检查</a></li><li class="level-2"><a href="#8-%E8%BF%90%E8%A1%8C%E5%B9%B6%E6%A3%80%E6%9F%A5">8. 运行并检查</a></li><li class="level-2"><a href="#9-%E7%94%9F%E6%88%90%E8%84%9A%E6%9C%AC%E6%97%B6%E7%9A%84%E7%A6%81%E6%AD%A2%E6%8E%A8%E6%96%AD">9. 生成脚本时的禁止推断</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/agent_quickstart.md">GitHub 原文 ↗</a><span>dss/docs/agent_quickstart.md</span></div><h1 id="智能体选择仿真入口与编写-rss-指南">智能体选择仿真入口与编写 RSS 指南</h1>
 <p>先按<a href="README.html">三个工具总索引</a>选择入口，再决定是否需要编写 RSS：</p>
 <div class="table-scroll"><table>
@@ -75,7 +75,7 @@ HIL 可直接运行同一完整 <code>.rss</code> 或 <code>.rssbundle</code>；
 <tr>
 <td>明确要求完整 Newton 的静态潮流</td>
 <td><code>ds_newton_raphson_pf</code></td>
-<td>固定算法，需要 MUMPS 或 MKL feature</td>
+<td>固定算法，需要 MUMPS 或 MKL 数值后端</td>
 </tr>
 <tr>
 <td>按参数选择算法的通用时序</td>
@@ -90,7 +90,7 @@ HIL 可直接运行同一完整 <code>.rss</code> 或 <code>.rssbundle</code>；
 <tr>
 <td>通用网络时序</td>
 <td><code>ds_newton_raphson_qsts</code></td>
-<td>需要 MUMPS 或 MKL feature</td>
+<td>需要 MUMPS 或 MKL 数值后端</td>
 </tr>
 <tr>
 <td>保留 DSS 单/多 <code>Solve</code> 命令流</td>
@@ -417,4 +417,4 @@ tensoreval --df --verbose --result-dir results path/to/case.rss
 <li>不按 <code>time_s</code> 单列去重暂态输出；同刻的不同 <code>sequence</code> 表示确定的动作前后边界。</li>
 </ul>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

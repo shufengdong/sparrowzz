@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>AOE 自定义控制策略（PSA Rust API） | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%89%A9%E5%B1%95%E8%83%BD%E5%8A%9B%E4%B8%8E%E9%AA%8C%E6%94%B6%E7%8A%B6%E6%80%81">扩展能力与验收状态</a></li><li class="level-2"><a href="#%E5%BD%93%E5%89%8D%E5%8F%AF%E7%94%A8%E5%85%A5%E5%8F%A3">当前可用入口</a></li><li class="level-3"><a href="#%E6%8A%95%E5%BD%B1%E6%B5%81%E4%B8%8E%E6%A3%80%E6%9F%A5%E7%82%B9">投影流与检查点</a></li><li class="level-2"><a href="#%E8%B0%83%E7%94%A8%E6%A0%B9strategy-%E8%A1%A8%E4%B8%8E%E6%9C%80%E5%B0%8F%E7%A4%BA%E4%BE%8B">调用根、strategy 表与最小示例</a></li><li class="level-3"><a href="#%E8%B0%83%E7%94%A8%E6%A0%B9">调用根</a></li><li class="level-3"><a href="#strategy-%E8%A1%A8">strategy 表</a></li><li class="level-3"><a href="#%E5%8F%AF%E8%BF%90%E8%A1%8C%E6%A1%88%E4%BE%8B">可运行案例</a></li><li class="level-2"><a href="#psa-%E5%8E%9F%E7%94%9F%E7%A4%BA%E4%BE%8B">PSA 原生示例</a></li><li class="level-2"><a href="#%E4%B8%8E-tensorevalrsdss-%E7%9A%84%E5%85%B3%E7%B3%BB">与 tensoreval/RSDss 的关系</a></li><li class="level-2"><a href="#%E4%B8%8E-plcc-aoe-%E8%BF%90%E8%A1%8C%E6%97%B6%E7%9A%84%E5%8C%BA%E5%88%AB">与 PLCC AOE 运行时的区别</a></li><li class="level-2"><a href="#%E7%AD%96%E7%95%A5%E5%8C%85%E6%A0%BC%E5%BC%8F">策略包格式</a></li><li class="level-3"><a href="#pointscsv">points.csv</a></li><li class="level-3"><a href="#modelcsv">model.csv</a></li><li class="level-3"><a href="#casejson-%E4%B8%8E%E5%AE%8C%E6%95%B4%E6%80%A7">case.json 与完整性</a></li><li class="level-2"><a href="#%E9%94%99%E8%AF%AF%E6%97%8F">错误族</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81">验证</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/aoe_custom_strategy.md">GitHub 原文 ↗</a><span>dss/docs/aoe_custom_strategy.md</span></div><h1 id="aoe-自定义控制策略psa-rust-api">AOE 自定义控制策略（PSA Rust API）</h1>
 <p>本地物理与 AOE 策略从 <a href="tensoreval.html">tensoreval</a>进入；需要外部 PLCC 实际执行策略时从 <a href="tensoreval-hil.html">tensoreval-hil</a>进入。三种仿真入口的选择见<a href="README.html">总索引</a>。</p>
 <p>本页说明 <code>tensoreval</code> / RSDss 文档与 PSA AOE 自定义策略的当前边界。AOE 策略已在
@@ -71,9 +71,9 @@ PSA Rust API、示例和 <code>ds_qsts</code> / <code>ds_radial_qsts</code> / <c
 <p>本页主体描述 QSTS 控制注入及 PSA Rust API。当前整表分派器还提供
 <code>aoe_workflow(inputs,spec)</code>、23 参数 <code>ds_pf_batch</code> 和两参数 <code>ds_aoe_snapshot</code>，分别承担
 AOE 业务工作流、独立批量物理验证和候选反馈事务；完整输入输出见
-<a href="native_workflow_reference.html">原生工作流参考</a>。它们同样要求 <code>aoe-strategy</code>，但不使用
+<a href="native_workflow_reference.html">原生工作流参考</a>。它们同样需要 AOE 策略能力，但不使用
 QSTS 第 34 个策略来源表，也没有对应的受管 catalog 门面。</p>
-<p>AOE 策略由 <code>psa</code> crate 的 <code>aoe-strategy</code> feature 提供，输入是独立的七列模型 CSV 与
+<p>AOE 策略由 PSA 的 AOE 策略接口提供，输入是独立的七列模型 CSV 与
 点绑定 CSV，不修改原生 QSTS 输入表。</p>
 <div class="table-scroll"><table>
 <thead>
@@ -136,7 +136,7 @@ QSTS 第 34 个策略来源表，也没有对应的受管 catalog 门面。</p>
 与 <code>AoeStrategyGroupInput { bundles }</code>；故障和轨迹选项使用
 <code>AoeStrategyStudyOptions { fault, execution_trace }</code>，组合结果为
 <code>AoeStrategyTracedStudyResult</code>。Rust API 接收已读取内容，不执行目录或 URL 加载。</p>
-<p>结果使用 feature-only 的 <code>AoeStrategyStudyResult</code> / <code>AoeStrategyStreamResult</code> /
+<p>结果使用 AOE 专用的 <code>AoeStrategyStudyResult</code> / <code>AoeStrategyStreamResult</code> /
 <code>AoeStrategyStepResult</code>，不改变既有 <code>TimeSeriesPowerFlowResult</code> 或
 <code>TimeSeriesStreamResult</code>。完整 API 合同见
 <a href="https://github.com/shufengdong/eig-rc/blob/master/psa/docs/aoe_custom_strategy.md"><code>../../../psa/docs/aoe_custom_strategy.md</code></a>。</p>
@@ -205,7 +205,7 @@ strategy = concat(&quot;vertical&quot;, strategy_alpha, strategy_beta);
     para
 );
 </code></pre>
-<p>远程包示例（必须构建启用 <code>aoe-strategy-remote</code>，并显式设置
+<p>远程包示例（需要支持远程策略包的版本，并显式设置
 <code>PSA_AOE_ALLOW_REMOTE=1</code>）：</p>
 <pre><code class="language-text">strategy = select(
     alias(&quot;https://example.test/aoe/low_voltage_cap/&quot;, strategy_url),
@@ -243,16 +243,13 @@ strategy = concat(&quot;vertical&quot;, strategy_alpha, strategy_beta);
 </tr>
 </tbody>
 </table></div>
-<p>两个示例都从 eig-rs 工作区根目录运行；若在 sparrowzz 独立仓库根运行，去掉
+<p>两个示例都从 名为 <code>sparrowzz</code> 的资源目录的上一级运行；若在 sparrowzz 独立仓库根运行，去掉
 <code>sparrowzz/</code> 前缀，并把 <code>strategy_dir</code> 改为 <code>dss/strategies/...</code>。写设备的完整约束见
 上文 <code>points.csv</code> 的 <code>command=true</code> 与 PSA 使用指南。</p>
 <h2 id="psa-原生示例">PSA 原生示例</h2>
 <p><strong>目的</strong>：验证 AOE 与 PSA Rust API 的写控制闭环：电容投切、延时、挂起、幂等和续算前行为。
 与 RSDss 示例不同，这里直接构造网络和策略输入，不经过 DSS 导入或 DataFrame 门面。</p>
-<p><strong>如何使用</strong>：</p>
-<pre><code class="language-bash">cargo run -p psa --locked --no-default-features --features aoe-strategy \
-  --example aoe_strategy_qsts
-</code></pre>
+<p>该 API 示例的实现与验证方法见 <a href="https://github.com/shufengdong/eig-rc/blob/master/psa/examples/README.md">PSA 原生示例索引</a>。</p>
 <p>示例模型和点表在
 <a href="https://github.com/shufengdong/eig-rc/tree/master/psa/examples/data/aoe_strategy"><code>../../../psa/examples/data/aoe_strategy</code></a>，包括
 <code>model.csv</code>、<code>points.csv</code>、<code>case.json</code> 和 <code>manifest.json</code>。<code>--steps 1</code> 只跑一个时步查看
@@ -636,8 +633,8 @@ PY
 <tbody>
 <tr>
 <td><code>aoe_strategy_feature_disabled</code></td>
-<td>构建未启用 <code>aoe-strategy</code></td>
-<td>用 <code>--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy</code> 构建</td>
+<td>当前版本缺少 AOE 策略能力</td>
+<td>获取支持 AOE 策略的版本</td>
 </tr>
 <tr>
 <td><code>aoe_strategy_not_enabled</code></td>
@@ -676,8 +673,8 @@ PY
 </tr>
 <tr>
 <td><code>aoe_strategy_remote_disabled</code></td>
-<td>远程源未在构建或运行环境启用</td>
-<td>构建启用 <code>aoe-strategy-remote</code>，并设置 <code>PSA_AOE_ALLOW_REMOTE=1</code></td>
+<td>远程来源功能未启用</td>
+<td>使用支持远程策略包的版本，并设置 <code>PSA_AOE_ALLOW_REMOTE=1</code></td>
 </tr>
 <tr>
 <td><code>aoe_strategy_remote_url_invalid</code></td>
@@ -732,30 +729,16 @@ PY
 </tbody>
 </table></div>
 <h2 id="验证">验证</h2>
-<pre><code class="language-bash">cargo test -p psa --locked --no-default-features --features aoe-strategy \
-  --test aoe_strategy
-cargo test -p psa --locked --no-default-features --features aoe-strategy \
-  --lib aoe_strategy::tests::
-cargo run -p psa --locked --no-default-features --features aoe-strategy \
-  --example aoe_strategy_qsts
-</code></pre>
-<p>Normal 与 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
-构建 CLI 的完整示例：</p>
-<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
-</code></pre>
-<p>远程来源在上述列表中额外启用 <code>aoe-strategy-remote</code>；该 feature 不能代替运行时的
-<code>PSA_AOE_ALLOW_REMOTE=1</code>。</p>
-<p>两个 RSDss 示例（从仓库根执行）：</p>
+<p>Normal 与 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例使用相应的辐射状求解能力。
+使用远程策略包时，所安装程序还须支持远程来源，并设置 <code>PSA_AOE_ALLOW_REMOTE=1</code>。</p>
+<p>两个 RSDss 示例（从资源目录的上一级执行）：</p>
 <pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
 tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
 </code></pre>
-<p>只读示例的构建需显式使用 <code>--no-default-features</code> 与
-<code>--features tensoreval-cli,with_tsa,with_dsa,aoe-strategy</code>；开关写控制使用 Newton 法，
-还需启用 <code>with_dsa_mumps</code> 或 <code>with_dsa_mkl</code>。</p>
+<p>只读示例需要 AOE 策略能力；开关写控制使用 Newton 法，还需要 MUMPS 或 MKL 后端。</p>
 <p>实测结果：只读示例 <code>qsts_voltage</code> (8, 9)、<code>strategy_summary</code> (1, 2)、<code>strategy_step</code>
 (16, 16)，<code>scan_count=4</code>；开关示例 <code>qsts_voltage</code> (12, 9)、<code>strategy_summary</code> (1, 2)、
 <code>strategy_step</code> (10, 16)，<code>scan_count=5</code>，30 s 电压 228.941772 V，60 s 断开后
 224.650188 V。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

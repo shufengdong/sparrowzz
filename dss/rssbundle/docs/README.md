@@ -29,7 +29,7 @@
 
 ## 运行一个包
 
-以下命令从 eig-rs 根目录执行，程序已加入 `PATH`：
+以下命令从 名为 `sparrowzz` 的资源目录的上一级执行，程序已加入 `PATH`：
 
 ```bash
 tensoreval --result-dir /tmp/ieee13-bundle --output-format parquet   sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle

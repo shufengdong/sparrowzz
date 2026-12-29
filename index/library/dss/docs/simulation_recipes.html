@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>tensoreval 仿真配方 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#1-%E5%9B%BA%E5%AE%9A%E8%BE%90%E5%B0%84%E7%8A%B6%E9%9D%99%E6%80%81%E6%BD%AE%E6%B5%81">1. 固定辐射状静态潮流</a></li><li class="level-2"><a href="#2-newton-%E6%BD%AE%E6%B5%81">2. Newton 潮流</a></li><li class="level-3"><a href="#normal-%E4%B8%8E%E9%80%9A%E7%94%A8%E7%AE%97%E6%B3%95%E9%80%89%E6%8B%A9">Normal 与通用算法选择</a></li><li class="level-2"><a href="#3-daily-qsts">3. Daily QSTS</a></li><li class="level-2"><a href="#4-%E8%B0%90%E6%B3%A2">4. 谐波</a></li><li class="level-2"><a href="#5-%E5%8D%95%E7%9B%B8%E6%8E%A5%E5%9C%B0%E7%9F%AD%E8%B7%AF">5. 单相接地短路</a></li><li class="level-2"><a href="#6-%E5%82%A8%E8%83%BD%E4%B8%8E-storagecontroller-qsts">6. 储能与 StorageController QSTS</a></li><li class="level-2"><a href="#7-%E5%BC%80%E5%85%B3%E6%8E%A7%E5%88%B6%E4%BF%9D%E6%8A%A4%E4%B8%8E%E8%AE%A1%E9%87%8F-qsts">7. 开关控制、保护与计量 QSTS</a></li><li class="level-2"><a href="#8-monte-carlo-replay">8. Monte Carlo replay</a></li><li class="level-2"><a href="#9-%E7%BD%91%E7%BB%9C%E6%9A%82%E6%80%81-v12v13v14">9. 网络暂态 V12/V13/V14</a></li><li class="level-2"><a href="#10-%E6%9C%89%E5%BA%8F%E6%B7%B7%E5%90%88%E7%A0%94%E7%A9%B6">10. 有序混合研究</a></li><li class="level-2"><a href="#11-%E5%A4%96%E9%83%A8%E6%95%B0%E6%8D%AE%E4%B8%8E%E7%BB%93%E6%9E%9C%E5%90%8E%E5%A4%84%E7%90%86">11. 外部数据与结果后处理</a></li><li class="level-2"><a href="#12-%E8%BF%90%E8%A1%8C%E5%91%BD%E4%BB%A4">12. 运行命令</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/simulation_recipes.md">GitHub 原文 ↗</a><span>dss/docs/simulation_recipes.md</span></div><h1 id="tensoreval-仿真配方">tensoreval 仿真配方</h1>
 <p>本页提供单进程分析与本地策略的 RSS 配方，从<a href="tensoreval.html">主指南</a>进入具体研究。
 保护/外部控制与联邦协同分别见 <a href="tensoreval-hil.html">HIL</a>和<a href="tensoreval-helics.html">HELICS</a>，
@@ -54,7 +54,7 @@ pf_para = with_columns(
     control_profile, xy_curve, storage, pf_para
 );
 </code></pre>
-<p>构建时启用 <code>with_dsa_mumps</code> 或 <code>with_dsa_mkl</code>。输入表和结果契约与 radial 版本相同，
+<p>需要支持 MUMPS 或 MKL 数值后端的软件版本。输入表和结果契约与 radial 版本相同，
 因此同一份 RSS 数据准备可以复用。两种算法的迭代路径和收敛域不同，不应要求迭代次数完全
 一致。</p>
 <h3 id="normal-与通用算法选择">Normal 与通用算法选择</h3>
@@ -148,7 +148,7 @@ harmonic_para = with_columns(
 </code></pre>
 <p>倒数第二个 <code>storage</code> 是空 <code>monitor</code> 占位。完整例子见
 <a href="../../../../dss/basic/ieee13_harmonic.rss"><code>../basic/ieee13_harmonic.rss</code></a> 和
-<a href="../../../../dss/basic/ieee34_harmonic.rss"><code>../basic/ieee34_harmonic.rss</code></a>。整网谐波应使用 release 构建。</p>
+<a href="../../../../dss/basic/ieee34_harmonic.rss"><code>../basic/ieee34_harmonic.rss</code></a>。整网谐波应使用正式发行的优化版本。</p>
 <h2 id="5-单相接地短路">5. 单相接地短路</h2>
 <p>从网络表取真实端子映射，避免硬编码不存在的相：</p>
 <pre><code class="language-text">selected = filter(
@@ -319,10 +319,6 @@ tensoreval --result-dir path/to/results path/to/case.rssbundle
 </code></pre>
 <p><code>--result-dir</code> 默认写 CSV；任一所选结果含 List/Struct 等嵌套列时必须显式加
 <code>--output-format parquet</code>，不支持自动把嵌套值转字符串。</p>
-<p>Normal（<code>current_injection</code>）、Newton 和状态估计需要安装包含 Native 稀疏后端（MUMPS 或 MKL）的版本。谐波和大模型使用发布版
-<code>tensoreval</code>。构建发布 CLI 时显式关闭默认 features：</p>
-<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
-</code></pre>
+<p>Normal（<code>current_injection</code>）、Newton 和状态估计需要安装包含 Native 稀疏后端（MUMPS 或 MKL）的版本。谐波和大模型使用相应的 TensorEval 发布版。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

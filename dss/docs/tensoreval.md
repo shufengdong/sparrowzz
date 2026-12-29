@@ -25,7 +25,7 @@
 
 ## 最小运行流程
 
-以下命令在 eig-rs 根目录执行，假定 `tensoreval` 已在 `PATH` 中。
+以下命令在 名为 `sparrowzz` 的资源目录的上一级执行，假定 `tensoreval` 已在 `PATH` 中。
 先运行 IEEE13 静态潮流并完整保存结果：
 
 ```bash
@@ -70,7 +70,7 @@ Normal/电流注入法、辐射状和 Newton 是算法选择；策略、短路�
 ## 二进制能力
 
 按案例选择分析功能、物理稀疏与优化后端，再准备相应程序。
-常规、辐射状及优化后端的完整构建命令统一见[构建参考](tensoreval_cli_reference.md#1-构建能力)；
+常规、辐射状及优化后端的版本要求见[运行能力](tensoreval_cli_reference.md#1-运行能力)；
 策略工作流的后端需求见[原生工作流](native_workflow_reference.md)。
 
 ## 下一步

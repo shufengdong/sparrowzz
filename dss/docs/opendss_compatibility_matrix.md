@@ -130,7 +130,7 @@ Civanlar显式调用方Snapshot已发布：普通线路SwtControl的Snapshot队�
 |---|---|---|---|
 | Snapshot 辐射状潮流 | `ds_radial_pf` | 直接/有界 | 适合满足单电源、连通、无环等辐射状校验的网络，支持完整 20 表 |
 | Snapshot Normal/通用潮流 | `ds_pf` | 直接 | 完整 21 参数；默认 Normal（`current_injection`），需要 Native 稀疏后端（MUMPS 或 MKL） |
-| Snapshot Newton 潮流 | `ds_newton_raphson_pf` | 直接 | 需要 MUMPS 或 MKL feature |
+| Snapshot Newton 潮流 | `ds_newton_raphson_pf` | 直接 | 需要 MUMPS 或 MKL 数值后端 |
 | Daily/Yearly/Duty/PeakDay/LD1/LD2 | `ds_qsts`, `ds_radial_qsts`, `ds_newton_raphson_qsts` | 显式表 | 固定 33 个研究参数，可选第 34 个 AOE `strategy` 表；时间、曲线、控制和计量独立成表 |
 | Harmonic / HarmonicT | `ds_harmonic_study`, `ds_dss_harmonic_plan`, `ds_harmonic_execution_plan` | 直接/有界 | 支持显式频谱、整数谐波和 Spectrum 驱动的非整数频率集合；DataFrame 执行计划保留基波初始化、逐 Solve 网络快照、跨 Solve mutation、Monitor 和 MonitorSave |
 | FaultStudy / 单故障求解 | `ds_fault_study` | 显式表 | 故障位置、类型和阻抗放在 `fault` |

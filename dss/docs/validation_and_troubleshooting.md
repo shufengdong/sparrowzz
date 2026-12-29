@@ -242,9 +242,8 @@ Celso 后续已按该口径发布；早期停止记录是历史证据。检查�
 
 ### 原生 AOE 接口错误
 
-`SolverBackendUnavailable` 表示实际 AOE 模型需要的优化后端未编入。`aoe-strategy` 与
-`with_dsa_mumps` 不会自动启用 HiGHS；按模型需要补充 `eig-aoe/milp_highs-static` 或其他
-已实现后端，构建示例见[原生工作流参考](native_workflow_reference.md)。
+`SolverBackendUnavailable` 表示所使用的软件版本缺少实际 AOE 模型需要的优化后端。
+按模型选择支持 HiGHS 或其他相应优化后端的版本，运行条件见[原生工作流参考](native_workflow_reference.md)。
 
 `aoe_workflow` 要求单行 spec、唯一非空 request_id、完整命令集合及有限数值；
 `ds_pf_batch` 还检查绑定重叠、索引、目标类型和逐请求收敛；`ds_aoe_snapshot` 检查配置、
@@ -296,7 +295,7 @@ element/terminal/phase 稳定键，不能按行号比较。
 非空且唯一。`enabled=false` 仍校验表结构与路径字面值，但不会读取文件或发起网络请求。
 多来源还要求点别名和 AOE 模型 ID 在整个研究内唯一，可写物理目标不能跨策略重复声明。
 
-远程行还需构建启用 `aoe-strategy-remote` 并设置 `PSA_AOE_ALLOW_REMOTE=1`；本地行
+远程行还需使用支持远程策略包的版本 并设置 `PSA_AOE_ALLOW_REMOTE=1`；本地行
 不要求远程门禁。包必须使用 `psa.aoe.strategy.bundle` / `schema_version=1`，旧 v1/v2
 不能直接加载。迁移步骤及当前远程验收边界见 [AOE 自定义控制策略](aoe_custom_strategy.md)。
 
@@ -304,7 +303,7 @@ element/terminal/phase 稳定键，不能按行号比较。
 
 | 错误族 | 原因 | 处理 |
 |---|---|---|
-| `aoe_strategy_feature_disabled` | 当前 `tensoreval` 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy` 构建 |
+| `aoe_strategy_feature_disabled` | 当前版本缺少 AOE 策略能力 | 获取支持 AOE 策略的 TensorEval 版本 |
 | `aoe_strategy_not_enabled` | 未启用策略却请求了 `strategy_summary`/`strategy_step`/`strategy_audit` | 去掉运行时侧车，或追加启用的第 34 个策略表；`strategy_source` 无启用策略时为空表 |
 | `aoe_strategy_unsupported_mode` | `solution.control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
 | `aoe_strategy_unsupported_combination` | 启用策略却走全量落地缓冲路径 | 使用支持的流式/收集式门面路径 |
@@ -312,7 +311,7 @@ element/terminal/phase 稳定键，不能按行号比较。
 | `aoe_strategy_bundle_missing` | 策略目录、manifest 或声明文件缺失 | 按 manifest 声明补齐文件 |
 | `aoe_strategy_hash_mismatch` | 文件 SHA-256 与 manifest 声明不符 | 重算并更新声明，不要跳过校验 |
 | `aoe_strategy_manifest_invalid` | schema、`schema_version`、`policy_version`、字段或声明不合法 | 按单一 `psa.aoe.strategy.bundle` 结构修正 |
-| `aoe_strategy_remote_disabled` | 远程源未在构建/运行环境启用 | 启用 `aoe-strategy-remote` 并设置 `PSA_AOE_ALLOW_REMOTE=1` |
+| `aoe_strategy_remote_disabled` | 远程来源功能未启用 | 使用支持远程策略包的版本 并设置 `PSA_AOE_ALLOW_REMOTE=1` |
 | `aoe_strategy_remote_url_invalid` | HTTPS URL 或地址不安全 | 使用无凭据/查询的 HTTPS 包地址 |
 | `aoe_strategy_remote_unreachable` | DNS/TLS/连接/HTTP 状态失败 | 检查来源可达性和证书 |
 | `aoe_strategy_remote_redirect` | 来源返回重定向 | 改为最终 HTTPS 地址 |
@@ -472,7 +471,7 @@ Storage/PVSystem 的 GFM 激活再进入一次 Dynamic；其他组合会返回
 
 | 现象 | 检查方法 |
 |---|---|
-| `完整脚本输入需要启用 tensoreval-input feature` | 换用包含 `tensoreval-input` 的 HIL；标准场景的最小构建不包含完整 RSS 执行库 |
+| `完整脚本输入需要启用 tensoreval-input feature` | 换用支持完整 RSS 输入的 TensorEval-HIL |
 | `未知参数 --case` | 当前没有通用案例名选择器；单项案例用 `--scenario FILE.toml`，IEC104 用对应的 `controller --config` |
 | 完整 RSS 不接受 `--out` | 完整脚本导出使用 `--result-dir`；场景和 IEC104 文件试验使用 `--out` |
 | 场景找不到 DSS | 检查 TOML 所在目录到 `../models/` 的相对关系，不要把 `models` 复制进错误的层级 |
@@ -483,7 +482,7 @@ Storage/PVSystem 的 GFM 激活再进入一次 Dynamic；其他组合会返回
 | 扫描目录没有逐案例 CSV | 扫描在根目录输出 `sweep_report.json/.md`，不承诺逐拍原始表；不要给扫描加 `strategy-trace` |
 | 没有终端或通道审计 JSON | 在支持的单馈线离线普通运行或离线扫描中显式加 `--audit`，并保留 `Event`、`SwitchState` 结果表 |
 | 同步 PLCC 注册超时 | 核对 HIL 的监听地址、PLCC 的 `--sync-peer`、`--bee-id` 及研究/模型绑定；该模式不使用 MQTT |
-| IEC104 无法完成部署或 reset | 按案例目录启动配置指定的 PLCC，确认包含 `with_mqttd`；按 `run.log` 定位连接、配置、reset 或阶段回执失败 |
+| IEC104 无法完成部署或 reset | 按案例目录启动配置指定的 PLCC，确认具备内置 MQTT 能力；按 `run.log` 定位连接、配置、reset 或阶段回执失败 |
 | 退出 0 但 `run.json` 是 `partial` | 检查是否指定 `--max-steps`；步数限制后的正常退出不等于完成全部时域 |
 
 标准通信案例的 `matched_expectation` 与 `protection_passed` 必须分别解读。

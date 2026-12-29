@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>TensorEval 仿真工具文档 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E9%80%89%E6%8B%A9%E5%B7%A5%E5%85%B7">选择工具</a></li><li class="level-2"><a href="#%E6%8C%89%E5%B7%A5%E5%85%B7%E9%98%85%E8%AF%BB">按工具阅读</a></li><li class="level-3"><a href="#tensoreval%E5%8D%95%E8%BF%9B%E7%A8%8B%E5%88%86%E6%9E%90%E4%B8%8E%E7%AD%96%E7%95%A5%E4%BB%BF%E7%9C%9F">tensoreval：单进程分析与策略仿真</a></li><li class="level-3"><a href="#tensoreval-hil%E4%BF%9D%E6%8A%A4%E5%A4%96%E9%83%A8%E6%8E%A7%E5%88%B6%E4%B8%8E%E5%AE%9E%E6%97%B6">tensoreval-hil：保护、外部控制与实时</a></li><li class="level-3"><a href="#tensoreval-helics%E5%A4%9A%E8%A7%92%E8%89%B2%E8%81%94%E5%90%88%E4%BB%BF%E7%9C%9F">tensoreval-helics：多角色联合仿真</a></li><li class="level-2"><a href="#%E5%85%B1%E4%BA%AB%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E4%B8%8E%E6%8E%A5%E5%8F%A3%E5%8F%82%E8%80%83">共享语言、模型与接口参考</a></li><li class="level-2"><a href="#%E8%BE%93%E5%85%A5%E9%80%89%E6%8B%A9%E4%B8%8E%E8%BE%93%E5%87%BA%E5%8F%82%E6%95%B0">输入选择与输出参数</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%BB%B4%E6%8A%A4">验证与维护</a></li><li class="level-2"><a href="#%E5%8F%AF%E4%BF%A1%E6%9D%A5%E6%BA%90">可信来源</a></li><li class="level-2"><a href="#%E5%B7%B2%E9%AA%8C%E8%AF%81%E6%A1%88%E4%BE%8B">已验证案例</a></li><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C%E5%85%A5%E5%8F%A3">运行入口</a></li><li class="level-2"><a href="#%E6%96%87%E6%A1%A3%E7%BB%B4%E6%8A%A4%E4%B8%8E%E7%94%9F%E6%88%90%E8%BE%B9%E7%95%8C">文档维护与生成边界</a></li><li class="level-2"><a href="#%E5%8E%86%E5%8F%B2%E5%A4%8D%E6%A0%B8%E8%AE%B0%E5%BD%95">历史复核记录</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/README.md">GitHub 原文 ↗</a><span>dss/docs/README.md</span></div><h1 id="tensoreval-仿真工具文档">TensorEval 仿真工具文档</h1>
 <p><a href="../../docs/README.html">技术文档与案例导航</a> · <a href="../../products/simulation-validation.html">主配微一体化仿真产品</a> · <a href="../../products/power-system-engine.html">电力系统计算引擎产品</a></p>
 <p>本目录围绕三个命令行工具组织：<code>tensoreval</code> 负责单进程分析与策略仿真，
@@ -155,24 +155,24 @@ AOE 策略在同一进程运行时用 <code>tensoreval</code>，委派给外部 
 <ul>
 <li><a href="example_acceptance.html">案例验收规则</a>：区分普通运行、固定数值参考、HIL 预期失败与 HELICS 协议验收。</li>
 <li><a href="validation_and_troubleshooting.html">验证与故障排查</a>：先按工具检查入口，再检查模型、参数和输出。</li>
-<li><a href="documentation_maintenance.html">维护与发布</a>：文档与机器合同、案例资源、生成物、发布证据和 Git 边界。</li>
+<li><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/documentation_maintenance.md">维护与发布</a>：文档与机器合同、案例资源、生成物、发布证据和 Git 边界。</li>
 <li><a href="example_entrypoints.html">生成示例索引</a>：基础 RSS、策略等入口及历史教学记录；HIL、HELICS 的运行资源由各自案例索引维护。</li>
 </ul>
 <p>普通工具指南、总索引及 HIL 的主指南、输入和结果参考为手写文档；HELICS 对应的三份文档由
 生产模板及注册表生成。修改生成内容须同步模板、章节索引和文件哈希清单。</p>
 <h2 id="可信来源">可信来源</h2>
 <p>各工具的参数分派、生产解析器和执行结果优先于说明文字；完整优先级及发布约束见
-<a href="documentation_maintenance.html#%E5%8F%AF%E4%BF%A1%E6%9D%A5%E6%BA%90">可信来源</a>。</p>
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/documentation_maintenance.md#%E5%8F%AF%E4%BF%A1%E6%9D%A5%E6%BA%90">可信来源</a>。</p>
 <h2 id="已验证案例">已验证案例</h2>
 <p>当前范围由<a href="#%E9%80%89%E6%8B%A9%E5%B7%A5%E5%85%B7">各工具的案例索引</a>和实际运行证据定义。
-数值参考与发布依据统一从<a href="documentation_maintenance.html#%E5%B7%B2%E9%AA%8C%E8%AF%81%E6%A1%88%E4%BE%8B">验收索引</a>查阅。</p>
+数值参考与发布依据统一从<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/documentation_maintenance.md#%E5%B7%B2%E9%AA%8C%E8%AF%81%E6%A1%88%E4%BE%8B">验收索引</a>查阅。</p>
 <h2 id="运行入口">运行入口</h2>
-<p>按上方三工具主指南准备输入并运行；构建、参数和输出细则由相应参考页维护。</p>
+<p>按上方三工具主指南准备输入并运行；版本能力、参数和输出细则由相应参考页维护。</p>
 <h2 id="文档维护与生成边界">文档维护与生成边界</h2>
 <p>文档、机器合同与生成清单分别维护，具体命令见
-<a href="documentation_maintenance.html#%E6%96%87%E6%A1%A3%E7%BB%B4%E6%8A%A4%E4%B8%8E%E7%94%9F%E6%88%90%E8%BE%B9%E7%95%8C">文档维护与生成边界</a>。</p>
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/documentation_maintenance.md#%E6%96%87%E6%A1%A3%E7%BB%B4%E6%8A%A4%E4%B8%8E%E7%94%9F%E6%88%90%E8%BE%B9%E7%95%8C">文档维护与生成边界</a>。</p>
 <h2 id="历史复核记录">历史复核记录</h2>
 <p>历史计数、停止原因与后续发布状态见
-<a href="documentation_maintenance.html#%E5%8E%86%E5%8F%B2%E5%A4%8D%E6%A0%B8%E8%AE%B0%E5%BD%95">历史复核记录</a>，不覆盖当前案例清单。</p>
+<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/documentation_maintenance.md#%E5%8E%86%E5%8F%B2%E5%A4%8D%E6%A0%B8%E8%AE%B0%E5%BD%95">历史复核记录</a>，不覆盖当前案例清单。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

@@ -2,7 +2,7 @@
 
 [技术文档导航](../../docs/README.md) · [数学求解案例](../../math/README.md) · [RSPower 算法](../../rspower/README.md) · [电力系统计算引擎产品](../../products/power-system-engine.md)
 
-本文按嵌入式高性能优化求解器（Embedded-Solver）的 RustScript 解析器、表达式求值器、脚本 VM 和 `tensoreval` 实现编写。带 feature 条件的能力只有在相应构建中可用。
+本文按嵌入式高性能优化求解器（Embedded-Solver）的 RustScript 解析器、表达式求值器、脚本 VM 和 `tensoreval` 实现编写。函数可用范围取决于所使用的软件版本与数值后端。
 
 RustScript 面向数值计算，支持实数、复数、稠密张量、二维稀疏矩阵、控制流和用户函数。它借用了 Rust 与 MATLAB 的部分外观，但不兼容任一门语言。
 
@@ -222,7 +222,7 @@ loop {
 
 幂右结合，其他二元运算符左结合。前缀正负号优先级低于幂，所以 `-x^2` 是 `-(x^2)`。
 
-`*` 在两个非标量值间执行矩阵乘法，标量参与时执行缩放。`.*`、`./`、`.^` 逐元素计算。`/` 在标量参与时为普通除法；矩阵间求解 `X * right = left`。`\` 求解 `left * X = right`。矩阵除法、矩阵负一次幂和线性代数函数需要 MKL 或 MUMPS/OpenBLAS 构建。矩阵求逆写成 `a ^ -1`，没有 `inv(a)`。
+`*` 在两个非标量值间执行矩阵乘法，标量参与时执行缩放。`.*`、`./`、`.^` 逐元素计算。`/` 在标量参与时为普通除法；矩阵间求解 `X * right = left`。`\` 求解 `left * X = right`。矩阵除法、矩阵负一次幂和线性代数函数需要 MKL 或 MUMPS/OpenBLAS 数值后端。矩阵求逆写成 `a ^ -1`，没有 `inv(a)`。
 
 比较和逻辑运算返回实数结果；复数比较使用实部。逻辑规则是“大于零为真”。二元位运算只接受可表示为 `i64` 的标量，复数取实部；`~` 可逐元素处理张量和稀疏值。
 
@@ -245,7 +245,7 @@ loop {
 
 `c(real, imag)` 用实部和虚部构造复数；`c1(magnitude, radians)` 使用弧度；`c2(magnitude, degrees)` 使用角度。`power(base, exponent)` 逐元素计算。
 
-启用 `with_rand` 后提供 `rand()` 和 `rand2(lower, upper)`。默认 `tools` feature 会启用 `with_rand`，精简构建不一定包含。
+支持随机数生成的版本提供 `rand()` 和 `rand2(lower, upper)`。
 
 ### 7.2 创建、拼接与形状
 
@@ -306,7 +306,7 @@ picked = get_multi(a, [0, 4, 8]);
 
 ### 7.5 条件线性代数函数
 
-MKL 或 MUMPS/OpenBLAS feature 启用时注册：
+支持 MKL 或 MUMPS/OpenBLAS 数值后端的版本提供：
 
 ```text
 trace norm_l1 norm_l2 norm_max det svd rank eig
@@ -397,7 +397,7 @@ RSDss 内嵌块不注册这些 I/O 函数。
 
 ### 8.4 求解器原生函数
 
-启用 `mems/with_allsolvers` 后，编译器允许 `sp_linsolve`、`fsolve`、`fmincon`、`intlinprog`；实际注册仍取决于 `eig-aoe` 的 solver、NLP 和 MILP backend feature。它们接收尚未代入未知量的表达式，因此未知量名称通常用反引号传递。
+支持数值求解的版本可提供 `sp_linsolve`、`fsolve`、`fmincon`、`intlinprog`；具体函数取决于线性、非线性和混合整数求解后端。它们接收尚未代入未知量的表达式，因此未知量名称通常用反引号传递。
 
 | 函数 | 调用协议 | 返回值 |
 |---|---|---|

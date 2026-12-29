@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>配电网与 AOE 自定义策略仿真环境 TensorEval | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a><a href="../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="../products/README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E7%9B%AE%E5%BD%95%E4%B8%8E%E8%B7%AF%E5%BE%84">目录与路径</a></li><li class="level-2"><a href="#%E5%AE%9A%E4%BD%8D">定位</a></li><li class="level-2"><a href="#%E6%A0%B8%E5%BF%83%E4%BC%98%E5%8A%BF">核心优势</a></li><li class="level-2"><a href="#tensoreval-%E5%8A%9F%E8%83%BD%E5%85%A5%E5%8F%A3">tensoreval 功能入口</a></li><li class="level-2"><a href="#%E6%9A%82%E6%80%81%E4%BB%BF%E7%9C%9F">暂态仿真</a></li><li class="level-2"><a href="#%E4%B8%8E-mems-dataframe-%E6%B5%81%E7%A8%8B%E5%BC%95%E6%93%8Edff%E7%BB%93%E5%90%88">与 mems DataFrame 流程引擎（DFF）结合</a></li><li class="level-2"><a href="#%E8%84%9A%E6%9C%AC">脚本</a></li><li class="level-2"><a href="#%E6%A1%88%E4%BE%8B%E8%AF%B4%E6%98%8E">案例说明</a></li><li class="level-3"><a href="#%E9%9D%99%E6%80%81%E6%BD%AE%E6%B5%81">静态潮流</a></li><li class="level-3"><a href="#%E8%B0%90%E6%B3%A2">谐波</a></li><li class="level-3"><a href="#%E7%9F%AD%E8%B7%AF">短路</a></li><li class="level-3"><a href="#qsts">QSTS</a></li><li class="level-3"><a href="#%E4%B8%BB%E4%BB%8E%E5%88%86%E8%A3%82">主从分裂</a></li><li class="level-3"><a href="#%E6%9A%82%E6%80%81-bundle">暂态 bundle</a></li><li class="level-2"><a href="#aoe-%E8%87%AA%E5%AE%9A%E4%B9%89%E7%AD%96%E7%95%A5%E6%A1%88%E4%BE%8B">AOE 自定义策略案例</a></li><li class="level-3"><a href="#%E5%8F%AA%E8%AF%BB%E5%92%A8%E8%AF%A2aoe_low_voltage_cap_qstsrss">只读咨询：aoe_low_voltage_cap_qsts.rss</a></li><li class="level-3"><a href="#%E5%BC%80%E5%85%B3%E5%86%99%E6%8E%A7%E5%88%B6aoe_switch_control_qstsrss">开关写控制：aoe_switch_control_qsts.rss</a></li><li class="level-2"><a href="#opendss-%E7%AE%97%E4%BE%8B%E4%B8%8E%E8%BD%AC%E6%8D%A2%E7%BB%93%E6%9E%9C">OpenDSS 算例与转换结果</a></li><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C">运行</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/README.md">GitHub 原文 ↗</a><span>dss/README.md</span></div><h1 id="配电网与-aoe-自定义策略仿真环境-tensoreval">配电网与 AOE 自定义策略仿真环境 TensorEval</h1>
 <p><a href="https://github.com/shufengdong/sparrowzz/blob/master/README.md">资源首页</a> · <a href="../docs/README.html">技术文档与案例导航</a> · <a href="../products/simulation-validation.html">主配微一体化仿真产品</a> · <a href="../rspower/README.html">RSPower 输电网分析</a></p>
 <p><code>tensoreval</code> 将配电网物理仿真、AOE 自定义控制策略和优化求解放在统一的 Rust 运行环境中，
@@ -11,7 +11,7 @@
 区分预期失败并核对动作与通信证据，HELICS 继续验收协议。候选 tensoreval 不绑定版本或 SHA，
 详见<a href="docs/example_acceptance.html">案例验收规则</a>。
 RSS 脚本统一使用 <code>.rss</code> 扩展名；各案例的运行入口与验证范围由对应说明和发布记录给出。
-本文中以 <code>sparrowzz/dss/</code> 开头的命令在 eig-rs 工作区根目录运行。
+本文中以 <code>sparrowzz/dss/</code> 开头的命令在 名为 <code>sparrowzz</code> 的资源目录的上一级运行。
 普通 RSS 中的相对资源路径按进程工作目录解析；便携 bundle、HIL 场景和控制器配置各有自己的
 路径基准，进入案例目录运行前先核对对应 README，见<a href="#%E7%9B%AE%E5%BD%95%E4%B8%8E%E8%B7%AF%E5%BE%84">目录与路径</a>。</p>
 <p>从现有 OpenDSS 模型和 Python 仿真脚本迁移时，请参阅
@@ -24,10 +24,9 @@ HELICS 分布式仿真案例与 API 文档见 <a href="helics/README.html"><code
 <a href="docs/tensoreval-helics.html#docs-overview">HELICS 主指南</a>。</p>
 <p>AOE 自定义策略的控制模型目录采用 <code>aoes/</code>，策略包清单字段采用 <code>control_models</code>；
 模型格式及配置要求见 <a href="docs/aoe_custom_strategy.html">AOE 自定义策略</a>。
-基础 RSS、策略等入口、离线工具、未支持项及证据等级见<a href="docs/example_entrypoints.html">示例入口目录</a>，可运行
-<code>python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check</code> 检查非 bundle 入口。
+基础 RSS、策略等入口、离线工具、未支持项及证据等级见<a href="docs/example_entrypoints.html">示例入口目录</a>。
 官方源树 bundle 的当前数量、运行合同与独立验收证据见<a href="rssbundle/docs/README.html">发布清单</a>。
-生成物分类及重新生成入口见<a href="docs/documentation_maintenance.html#%E6%A1%88%E4%BE%8B%E8%B5%84%E6%BA%90%E4%B8%8E%E7%94%9F%E6%88%90%E7%89%A9">案例生成物与 Git 提交约定</a>。
+生成物分类及重新生成入口见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/documentation_maintenance.md#%E6%A1%88%E4%BE%8B%E8%B5%84%E6%BA%90%E4%B8%8E%E7%94%9F%E6%88%90%E7%89%A9">案例生成物与 Git 提交约定</a>。
 历史数值证据保留原身份；CLI 运行成功与独立数值对标分别说明。
 <code>basic/</code> 集中保存基础 RSS、配套 TXT 和 DSS 电气网络模型，AOE 控制模型放在策略包的 <code>aoes/</code> 中。</p>
 <h2 id="目录与路径">目录与路径</h2>
@@ -41,7 +40,7 @@ HELICS 分布式仿真案例与 API 文档见 <a href="helics/README.html"><code
 <tbody>
 <tr>
 <td><code>basic/</code></td>
-<td>静态潮流、短路、谐波、QSTS 等 RSS、共用 TXT 和 DSS 模型；从工作区根目录运行</td>
+<td>静态潮流、短路、谐波、QSTS 等 RSS、共用 TXT 和 DSS 模型；从资源目录的上一级运行</td>
 </tr>
 <tr>
 <td><code>bmopf/</code></td>
@@ -225,7 +224,7 @@ V13 追加受支持的 DER Monitor，V14 追加有界 Snapshot/GFM 交接，具�
 输入，形成从电气分析到调度决策的计算流程。</li>
 </ul>
 <h2 id="脚本">脚本</h2>
-<p>下表脚本均位于 <code>basic/</code>；命令仍从 eig-rs 工作区根目录运行，文件内的仓库相对路径保持这一基准。</p>
+<p>下表脚本均位于 <code>basic/</code>；命令仍从 名为 <code>sparrowzz</code> 的资源目录的上一级运行，文件内的仓库相对路径保持这一基准。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -309,7 +308,7 @@ V13 追加受支持的 DER Monitor，V14 追加有界 Snapshot/GFM 交接，具�
 </tbody>
 </table></div>
 <h2 id="案例说明">案例说明</h2>
-<p>以下案例均可从 eig-rs 工作区根目录用 <code>tensoreval --df</code> 运行；除特别说明外，
+<p>以下案例均可从 名为 <code>sparrowzz</code> 的资源目录的上一级用 <code>tensoreval --df</code> 运行；除特别说明外，
 <code>--result-dir DIR --output-format csv|parquet</code> 可把每张具名结果表完整落盘。独立数值对照范围以各案例发布记录为准；实际CLI运行成功与独立OpenDSS复相量门禁不是同一证据。</p>
 <h3 id="静态潮流">静态潮流</h3>
 <p><strong>目的</strong>：用 <code>import_dss</code> / <code>import_bmopf</code> 载入标准测试馈线，验证辐射状前推回代潮流和
@@ -455,7 +454,7 @@ OpenDSS 对照，Distance 案例含 29 个事件、9 组 Relay 终态。</p>
 快照事务配置见<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/docs/aoe-snapshot.md">声明式 AOE 快照接口</a>；
 光伏电压控制、双 AOE 微网、恢复和调度的完整实验见<a href="strategies/README.html">策略案例目录</a>。
 以下两个入门案例演示只读咨询和开关写控制，均通过可选第 34 个 <code>strategy</code> DataFrame 加载策略包。
-所有命令从 eig-rs 工作区根目录执行。</p>
+所有命令从 名为 <code>sparrowzz</code> 的资源目录的上一级执行。</p>
 <h3 id="只读咨询aoe_low_voltage_cap_qstsrss">只读咨询：<code>aoe_low_voltage_cap_qsts.rss</code></h3>
 <p><strong>目的</strong>：验证从策略包加载、<code>strategy</code> 表启用、AOE 模型解析、每步系统状态采样、
 表达式/事件求值到侧车输出的完整只读链路；动作类型为 <code>NONE</code>，不修改设备。</p>
@@ -482,7 +481,7 @@ OpenDSS 对照，Distance 案例含 29 个事件、9 组 Relay 终态。</p>
 </tr>
 </tbody>
 </table></div>
-<p>需要带 <code>aoe-strategy</code> 的构建（<code>--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy</code>）：</p>
+<p>需要支持 AOE 策略的 TensorEval：</p>
 <pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
 </code></pre>
 <p><strong>预期结果</strong>：</p>
@@ -521,7 +520,7 @@ happened=true、<code>NONE</code> 动作 action_status=success、command_count=0
 </table></div>
 <p>DSS 中的 <code>Line.sw1 switch=yes</code> 按有限阻抗和并联电容导入为可开断线路，因此点表使用
 <code>line_state,Line.sw1</code>。<code>switch_state,Switch.sw1</code> 仅匹配显式 PSA 开关表，不能绑定这里的线路。</p>
-<p>需要 MUMPS 后端（<code>--no-default-features --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy</code>）：</p>
+<p>需要支持 AOE 策略和 MUMPS 后端的 TensorEval：</p>
 <pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
 </code></pre>
 <p><strong>预期结果</strong>：</p>
@@ -533,11 +532,7 @@ happened=true、<code>NONE</code> 动作 action_status=success、command_count=0
 <li><code>qsts_voltage</code> (3, 9)（末态）、<code>strategy_summary</code> 为 <code>scan_count=5, skipped_count=0</code>、
 <code>strategy_step</code> (10, 16)；30 s 的动作行 action_status=success，60 s 起无新 action 行。</li>
 </ul>
-<p>真实 CLI 集成回归同时检查原脚本的末态交付，以及显式请求全部时步和 <code>strategy_audit</code> 后的
-命令到期、支路电流、控制动作计数与重求解；从工作区根目录执行：</p>
-<pre><code class="language-bash">TENSOREVAL_BIN=&quot;$PWD/target/release/tensoreval&quot; \
-  python3 -B sparrowzz/dss/tests/test_switch_control_runtime.py
-</code></pre>
+<p>通过全部时步与 <code>strategy_audit</code> 可检查命令到期、支路电流、控制动作计数与重求解过程。</p>
 <p>主从分裂案例的每轮主网计算都是独立 Prog，通过
 <a href="../../../dss/basic/runpf_bundle.txt"><code>runpf_bundle.txt</code></a> 递归装入相同的 RSPower 依赖，避免在案例中重复维护
 函数清单。共享清单仍需写在每个 <code>{ ... }</code> 内，使对应 VM 获得完整函数定义。</p>
@@ -665,7 +660,7 @@ CIM IEEE13 两阶段及北美低压网 Master／SecPar 均固定完整 Newton
 <p>潮流或短路脚本可直接运行：</p>
 <pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
 </code></pre>
-<p>BMOPF JSON 潮流脚本同样从工作区根目录运行：</p>
+<p>BMOPF JSON 潮流脚本同样从资源目录的上一级运行：</p>
 <pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss
 </code></pre>
 <p>QSTS 脚本也可直接运行：</p>
@@ -686,9 +681,9 @@ CIM IEEE13 两阶段及北美低压网 Master／SecPar 均固定完整 Newton
 <p>谐波计算应使用 release 构建：</p>
 <pre><code class="language-bash">tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss
 </code></pre>
-<p>普通工具的功能和数值后端按<a href="docs/tensoreval_cli_reference.html#1-%E6%9E%84%E5%BB%BA%E8%83%BD%E5%8A%9B">构建参考</a>选择，
-HIL 与 HELICS 的要求分别见<a href="docs/tensoreval-hil.html#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%83%BD%E5%8A%9B%E4%B8%8E%E5%BC%80%E5%8F%91%E6%9E%84%E5%BB%BA">HIL 构建</a>和<a href="docs/tensoreval-helics.html#%E7%89%88%E6%9C%AC%E4%B8%8E%E8%BF%90%E8%A1%8C%E8%BE%B9%E7%95%8C">HELICS 兼容合同</a>。
+<p>普通工具的功能和数值后端按<a href="docs/tensoreval_cli_reference.html#1-%E8%BF%90%E8%A1%8C%E8%83%BD%E5%8A%9B">运行能力</a>选择，
+HIL 与 HELICS 的要求分别见<a href="docs/tensoreval-hil.html#%E8%BD%AF%E4%BB%B6%E8%BF%90%E8%A1%8C%E8%83%BD%E5%8A%9B">HIL 运行能力</a>和<a href="docs/tensoreval-helics.html#%E7%89%88%E6%9C%AC%E4%B8%8E%E8%BF%90%E8%A1%8C%E8%BE%B9%E7%95%8C">HELICS 兼容合同</a>。
 准备好相应二进制后，按各案例命令运行。</p>
 <p>HIL 运行案例统一位于 <a href="hil/README.html"><code>hil/</code></a>，包含全部运行文件，使用 <code>tensoreval-hil</code> 与必要的 <code>plcc</code> 即可运行，无需 Rust example 或 Python 生成步骤。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html#personal-editions">软件获取</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

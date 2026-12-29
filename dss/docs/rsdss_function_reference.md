@@ -191,7 +191,7 @@ URL scheme 只能是 HTTP/HTTPS；解析格式取 URL path 的扩展名：`.xls/
 工作表，`.parquet` 读取 Parquet，其他扩展名按 CSV 读取。下载使用当前公共 30 秒、
 64 MiB 上限。
 
-### 输电网入口（`with_tsa`）
+### 输电网入口
 
 当前引擎还通过 `frame_ops/tsa.rs` 注册以下入口。它们使用独立 TSA 表结构，不接受 DSA
 的 20 张网络表；这组直接调用能力尚未登记到本目录的 DSA 受管 catalog，不能据此推断受管

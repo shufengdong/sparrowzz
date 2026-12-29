@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>标准网络通信异常案例 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a><a href="../../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/communication/README.md">GitHub 原文 ↗</a><span>dss/hil/communication/README.md</span></div><h1 id="标准网络通信异常案例">标准网络通信异常案例</h1>
 <p>IEEE13、IEEE34、IEEE37、IEEE123 各六类共24项，网络继承已验收保护案例的标准动态投影。由 generate_cases.py 从 protection 配置派生；与24项保护试验包共享同一批标准输入，不引入合成电气系统。所有动作确认均为软件确认。</p>
 <div class="table-scroll"><table>
@@ -51,7 +51,7 @@
 # 负向案例预期退出 2，表示检测到了隔离确认失败。
 tensoreval-hil --scenario ieee13_drop_open.toml --report strategy-trace --audit --out /tmp/hil-drop-open
 </code></pre>
-<p>单项运行无须 Cargo 或 Python。结果根目录包含 <code>strategy_report.json/.md</code>、<code>terminal_state.json</code>、
+<p>单项运行无须 Python。结果根目录包含 <code>strategy_report.json/.md</code>、<code>terminal_state.json</code>、
 <code>channel_trace.json</code>；<code>standard/</code> 保存逐拍物理表。批量运行及配置核验见
 <a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/tests/README.md#%E6%A0%87%E5%87%86%E6%A1%88%E4%BE%8B%E8%B5%84%E6%BA%90%E7%BB%B4%E6%8A%A4">模块测试说明</a>。</p>
 <p>结果目录必须不存在。运行器冻结24份配置和4份DSS输入，执行私有二进制副本，记录源提交、脏状态、运行环境、二进制和全部输入摘要。结束后核对冻结输入及二进制是否变化；中途失败保留日志和已生成证据。</p>
@@ -59,4 +59,4 @@ tensoreval-hil --scenario ieee13_drop_open.toml --report strategy-trace --audit 
 <p>独立校验器核对：完整160拍标准采样键和有限数值、故障身份、发送/排期/到达时刻、丢包/超时标志、逐命令唯一事件关联、已应用动作、全网开关位置和变位时刻、终端快照归属与完整性、完整操作序列与原始事件逐行对照、快照必需字段/状态/定值、报告确认行号与正负判定。测试还重复四系统抖动案例并逐字节对照证据，故意篡改事件、开关、审计及报告以验证拒绝。</p>
 <p>完整字段、API保留策略、旧判据兼容与边界见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/docs/command-evidence.md">动作确认说明</a>。此矩阵不承担性能或硬件门禁。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html#personal-editions">软件获取</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

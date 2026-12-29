@@ -19,7 +19,7 @@
 
 `.solution` 以 `Variable values:` 开头，随后每行记录 `name: value`，比对时对应模型中的变量声明。
 
-具备支持该接口的外部求解器后，在 `eig-rs` 仓库根目录运行：
+具备支持该接口的外部求解器后，在 名为 `sparrowzz` 的资源目录的上一级运行：
 
 ```bash
 solver_embedded --neq sparrowzz/math/neq/examples/pf_polar/case5_pf_polar.model

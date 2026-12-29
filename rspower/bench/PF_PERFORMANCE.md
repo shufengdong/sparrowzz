@@ -44,7 +44,7 @@ MATLAB第一轮case300由3.4ms波动至16.9ms，追加完整13算例同协议复
 
 ## 复现与文件
 
-Embedded-Solver 的 PF 与 OPF 基准使用相同的数据和计时协议。完整的开发构建命令、实际基准程序与运行参数见[开发复现说明](REPRODUCTION.md)；正式测量默认使用 20 次预热和 21 次样本。
+Embedded-Solver 的 PF 与 OPF 基准使用相同的数据和计时协议。完整的测量协议与开发复现资料见[开发复现说明](REPRODUCTION.md)；正式测量默认使用 20 次预热和 21 次样本。
 
 MATLAB 的 [PF](benchmark_matpower_pf.m) 和 [OPF](benchmark_matpower_opf.m) 基准共用 [TXT 数据读取](read_rspower_case.m)。
 

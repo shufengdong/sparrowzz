@@ -3,22 +3,11 @@
 本页属于同进程工作流与候选物理快照参考，使用入口见 [tensoreval](tensoreval.md)。同一完整 RSS 的外部同步执行见 [HIL](tensoreval-hil.md)，跨 federate 的联邦协同见 [HELICS](tensoreval-helics.md)。
 
 本页记录当前 `tensoreval --df` 整表分派中的直接调用接口，用于已有策略案例的同进程业务计算、
-物理验证与事务推进。`aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot` 要求 `aoe-strategy`；
-Normal/Newton 物理求解另需 Native 稀疏后端。构建命令见 [CLI 参考](tensoreval_cli_reference.md#1-构建能力)。
+物理验证与事务推进。`aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot` 需要 AOE 策略能力；
+Normal/Newton 物理求解另需 MUMPS 或 MKL 稀疏后端。运行条件见 [CLI 参考](tensoreval_cli_reference.md#1-运行能力)。
 
-`aoe-strategy` 只启用接口，不自动提供所有优化后端。模型含 MILP 时还需
-`eig-aoe/milp_highs-static`（或按部署选择 dynamic/CBC）；含 NLP 时需相应 Ipopt 后端。
-例如同时包含配网 MUMPS 潮流与 HiGHS MILP 的构建为：
-
-```bash
-cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy,eig-aoe/milp_highs-static \
-  --bin tensoreval
-```
-
-需要 Ipopt/MUMPS 的优化模型可启用 `eig-aoe/mumps-static`，其同时启用 HiGHS 和 NLP。
-物理潮流的 MUMPS feature 与 AOE 优化后端分别配置；缺少后端时会报告
-`SolverBackendUnavailable`，不能把接口已注册或一次纯算术模型成功解释为 MILP 已可运行。
+模型含 MILP 时选择支持 HiGHS 或相应整数优化后端的版本；含 NLP 时选择支持 Ipopt 等相应非线性优化后端的版本。
+物理潮流和 AOE 优化的后端分别需要满足模型要求；缺少优化后端时会报告 `SolverBackendUnavailable`。
 
 这些接口与 `--study snapshot` 的 DSS 转换路由、QSTS 第 34 个 `strategy` 参数分别有自己的合同。
 当前它们未登记为 `study_facades.json` 受管门面；不能仅凭直接调用可用就生成受管参数卡或

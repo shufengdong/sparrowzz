@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>tensoreval-hil：保护、外部控制与实时 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
-<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E9%80%82%E7%94%A8%E9%9C%80%E6%B1%82">适用需求</a></li><li class="level-2"><a href="#%E9%80%89%E6%8B%A9%E8%BE%93%E5%85%A5%E5%85%A5%E5%8F%A3">选择输入入口</a></li><li class="level-3"><a href="#%E5%8F%AA%E8%BF%90%E8%A1%8C%E4%B8%80%E4%B8%AA%E6%A1%88%E4%BE%8B">只运行一个案例</a></li><li class="level-2"><a href="#%E9%85%8D%E7%BD%AE%E8%81%8C%E8%B4%A3%E4%B8%8E%E8%B7%AF%E5%BE%84%E5%9F%BA%E5%87%86">配置职责与路径基准</a></li><li class="level-2"><a href="#%E5%AE%8C%E6%95%B4-rss-%E4%B8%8E%E5%A4%96%E9%83%A8%E5%90%8C%E6%AD%A5-plcc">完整 RSS 与外部同步 PLCC</a></li><li class="level-2"><a href="#%E6%8A%A5%E5%91%8A%E6%A8%A1%E5%BC%8F%E4%B8%8E%E9%80%80%E5%87%BA%E7%A0%81">报告模式与退出码</a></li><li class="level-2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%83%BD%E5%8A%9B%E4%B8%8E%E5%BC%80%E5%8F%91%E6%9E%84%E5%BB%BA">二进制能力与开发构建</a></li><li class="level-2"><a href="#%E5%AE%9E%E6%97%B6%E6%9C%8D%E5%8A%A1%E4%B8%8E%E5%BC%80%E5%8F%91%E7%BB%B4%E6%8A%A4">实时、服务与开发维护</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/tensoreval-hil.md">GitHub 原文 ↗</a><span>dss/docs/tensoreval-hil.md</span></div><h1 id="tensoreval-hil保护外部控制与实时">tensoreval-hil：保护、外部控制与实时</h1>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E9%80%82%E7%94%A8%E9%9C%80%E6%B1%82">适用需求</a></li><li class="level-2"><a href="#%E9%80%89%E6%8B%A9%E8%BE%93%E5%85%A5%E5%85%A5%E5%8F%A3">选择输入入口</a></li><li class="level-3"><a href="#%E5%8F%AA%E8%BF%90%E8%A1%8C%E4%B8%80%E4%B8%AA%E6%A1%88%E4%BE%8B">只运行一个案例</a></li><li class="level-2"><a href="#%E9%85%8D%E7%BD%AE%E8%81%8C%E8%B4%A3%E4%B8%8E%E8%B7%AF%E5%BE%84%E5%9F%BA%E5%87%86">配置职责与路径基准</a></li><li class="level-2"><a href="#%E5%AE%8C%E6%95%B4-rss-%E4%B8%8E%E5%A4%96%E9%83%A8%E5%90%8C%E6%AD%A5-plcc">完整 RSS 与外部同步 PLCC</a></li><li class="level-2"><a href="#%E6%8A%A5%E5%91%8A%E6%A8%A1%E5%BC%8F%E4%B8%8E%E9%80%80%E5%87%BA%E7%A0%81">报告模式与退出码</a></li><li class="level-2"><a href="#%E8%BD%AF%E4%BB%B6%E8%BF%90%E8%A1%8C%E8%83%BD%E5%8A%9B">软件运行能力</a></li><li class="level-2"><a href="#%E5%AE%9E%E6%97%B6%E6%9C%8D%E5%8A%A1%E4%B8%8E%E5%BC%80%E5%8F%91%E7%BB%B4%E6%8A%A4">实时、服务与开发维护</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/tensoreval-hil.md">GitHub 原文 ↗</a><span>dss/docs/tensoreval-hil.md</span></div><h1 id="tensoreval-hil保护外部控制与实时">tensoreval-hil：保护、外部控制与实时</h1>
 <p><a href="README.html">三个工具总索引</a> · <a href="hil-input-reference.html">输入参考</a> · <a href="hil-result-reference.html">结果参考</a></p>
 <p><code>tensoreval-hil</code> 是 eig-rs 中 <code>psa-hil</code> crate 的命令行程序，支持标准动态与保护场景、
 完整脚本、外部 PLCC 闭环和实时循环。完整 RSS、DSS、rssbundle 与 <code>tensoreval</code> 共用执行库，
@@ -128,60 +128,44 @@ IEC104 的部署、reset 与阶段回执采用另一份合同，命令见
 单馈线离线运行需要同时保留判定与原始证据时用 <code>--report strategy-trace</code>，需要终端/通信审计再加 <code>--audit</code>。
 完整报告矩阵、退出码、预期失败、<code>partial</code> 与服务复核统一见<a href="hil-result-reference.html">结果参考</a>。
 运行完成、策略通过和数值对标分别记录；普通逐拍输出本身不执行策略断言判定。</p>
-<h2 id="二进制能力与开发构建">二进制能力与开发构建</h2>
-<p>准备好相应二进制后即可运行案例；用户正常运行不需要执行生成器或本地构建。
-下列开发构建命令在 eig-rs 根目录执行：</p>
-<pre><code class="language-bash"># 标准动态、保护与通信场景；不编入完整 RSS 和外部控制器入口。
-cargo build -p psa-hil --release --no-default-features \
-  --features psa/suitesparse-static --bin tensoreval-hil
-# 完整脚本、同步 PLCC 与 IEC104 文件入口，使用 KLU 物理后端。
-cargo build -p psa-hil --release --no-default-features \
-  --features tensoreval-input,plcc-iec104,psa/suitesparse-static --bin tensoreval-hil
-</code></pre>
+<h2 id="软件运行能力">软件运行能力</h2>
+<p>根据案例选择支持相应功能的 TensorEval-HIL、PLCC 及配套运行库。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
-<th>功能</th>
-<th>构建时需要</th>
+<th>研究需求</th>
+<th>软件运行条件</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>完整 RSS/DSS/rssbundle</td>
-<td><code>tensoreval-input</code></td>
+<td>支持完整脚本输入的 TensorEval-HIL</td>
 </tr>
 <tr>
 <td>完整脚本的外部同步</td>
-<td>再加 <code>plcc-sync</code>；<code>plcc-iec104</code> 已包含它</td>
+<td>支持 PLCC 同步执行的 TensorEval-HIL 和 PLCC</td>
 </tr>
 <tr>
 <td>IEC104 文件试验</td>
-<td><code>plcc-iec104</code>；对应 PLCC 需要 <code>with_mqttd</code> 提供内置 MQTT</td>
+<td>支持 IEC104 的 TensorEval-HIL，以及具备内置 MQTT 能力的 PLCC</td>
 </tr>
 <tr>
 <td>EtherCAT 配置与实物主站</td>
-<td><code>ethercat</code>，并准备真实设备的冻结配置</td>
+<td>支持 EtherCAT 的版本及真实设备配置</td>
 </tr>
 <tr>
 <td>物理稀疏求解</td>
-<td>按案例选择 KLU <code>psa/suitesparse-static</code> 或 MUMPS <code>psa/mumps-static</code></td>
+<td>按案例选择 KLU 或 MUMPS 数值后端</td>
 </tr>
 <tr>
 <td>AOE 的 MILP 优化动作</td>
-<td>在实际执行该动作的进程启用 HiGHS，如 <code>eig-aoe/milp_highs-static</code></td>
+<td>执行动作的进程具备 HiGHS 等相应优化能力</td>
 </tr>
 </tbody>
 </table></div>
-<p>完整 RSS 在本地执行 MILP 时，HIL 本身需要优化后端；委派给 PLCC 后则由 PLCC 执行优化。
-普通 <code>tensoreval</code> 的构建要求和物理/优化后端区分见<a href="tensoreval_cli_reference.html#1-%E6%9E%84%E5%BB%BA%E8%83%BD%E5%8A%9B">命令行参考</a>。
-PLCC 按运行方式选择构建，例如：</p>
-<pre><code class="language-bash"># 同步模式，含 MILP；不要求 MQTT。
-cargo build -p plcc --release --no-default-features \
-  --features eig-aoe/milp_highs-static --bin plcc
-# IEC104 案例，包含内置 MQTT 与 MILP。
-cargo build -p plcc --release --no-default-features \
-  --features with_mqttd,eig-aoe/milp_highs-static --bin plcc
-</code></pre>
+<p>完整 RSS 在本地执行 MILP 时，TensorEval-HIL 本身需要优化后端；委派给 PLCC 后则由 PLCC 执行优化。
+TensorEval 的运行能力和物理/优化后端区分见<a href="tensoreval_cli_reference.html#1-%E8%BF%90%E8%A1%8C%E8%83%BD%E5%8A%9B">命令行参考</a>。</p>
 <h2 id="实时服务与开发维护">实时、服务与开发维护</h2>
 <p>实时入口使用 <code>--scenario FILE --realtime</code>，只支持单馈线；无 EtherCAT 配置时使用墙钟软件环回。
 服务批量使用 <code>--study SPEC.json --data DIR</code>，HTTP/SSE 服务使用 <code>serve --config SERVICE.toml</code>。
@@ -198,4 +182,4 @@ cargo build -p plcc --release --no-default-features \
 </ul>
 <p>输入和结果的常见错误见<a href="validation_and_troubleshooting.html#hil-%E5%85%A5%E5%8F%A3%E4%B8%8E%E7%BB%93%E6%9E%9C%E6%8E%92%E6%9F%A5">验证与故障排查</a>。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

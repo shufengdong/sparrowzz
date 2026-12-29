@@ -440,14 +440,14 @@ combined = concat("vertical", first, second, third);
 签名、字面量要求、默认值和特殊限制见
 [RSDss 函数参考的列表达式章节](rsdss_function_reference.md#3-列表达式函数)。
 
-启用 `with_tsa` 的构建还注册 `ts_import_case`、`ts_runpf`、`ts_runopf` 和
+支持输电网分析的版本还提供 `ts_import_case`、`ts_runpf`、`ts_runopf` 和
 `ts_time_series`，使用独立的输电网模型、曲线、事件与算法包参数。签名和固定五表输出见
-[函数参考](rsdss_function_reference.md#输电网入口with_tsa)。它们不属于本目录的 DSA
+[函数参考](rsdss_function_reference.md#输电网入口)。它们不属于本目录的 DSA
 受管目录，不能替换 `ds_*` 的网络或参数表。
 
 ### 5.5 DSA 函数
 
-启用 `with_dsa` 或相应求解器 feature 后，RSDss 还提供：
+支持配电网分析及相应求解器的 RSDss 还提供：
 
 这些名称描述直接引擎调用能力；目录驱动 Agent 和 ZJUDSS 仍须遵循
 [直接调用与受管目录边界](dsa_function_reference.md#直接调用与受管目录边界)。
@@ -465,7 +465,7 @@ ds_monte_carlo ds_restore ds_protection_coordination
 ds_fault_location ds_motor_dynamics
 ```
 
-这些函数的位置参数、返回表和 feature 要求见 [DSA 函数参考](dsa_function_reference.md)。
+这些函数的位置参数、返回表和运行能力要求见 [DSA 函数参考](dsa_function_reference.md)。
 
 ## 6. DataFrame 名称与表达式上下文
 
@@ -760,7 +760,7 @@ VM，返回值再转换回 DataFrame。内嵌代码块可以使用：
 ### 9.5 运行入口和 I/O 限制
 
 内嵌代码块可由独立 `tensoreval --df` 和宿主流程的 `TE_PARA_DF` 节点执行。两者都只注册
-日志函数和构建中启用的求解器函数，不注册 `read_tensor`、`read_tensor_url`、
+日志函数和当前版本支持的求解器函数，不注册 `read_tensor`、`read_tensor_url`、
 `write_tensor` 或断言函数。数据和文件 I/O 必须放在代码块外部的 RSDss 节点或流程节点。
 
 ## 10. 嵌入式 `TensorEval` 节点契约
@@ -846,7 +846,7 @@ Tensor 表达式和 VM 执行还可通过运行时上下文读取流程变量和
 RSDss 保留以下错误类别：
 
 - `InvalidExpression`：声明、依赖或表达式结构不合法；
-- `UnsupportedFunction`：当前 feature 没有该函数；
+- `UnsupportedFunction`：当前软件版本未提供该函数；
 - `InvalidArgumentCount`：参数不足或数量不匹配；
 - `ResultCountMismatch`：多返回值绑定数量错误；
 - `MissingDataFrame`：引用的表不存在；

@@ -29,7 +29,7 @@ def source_groups():
         '软件产品': ['products/README.md', *sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'products').glob('*.md') if p.name != 'README.md')],
         '技术导航与集成': ['docs/README.md', 'docs/controller-integration.md', 'docs/grid-simulation.md', 'docs/reference-platform.md'],
         '电网计算与数值工具': ['rspower/README.md', 'rspower/docs/README.md', 'rspower/docs/OPF.md', 'rspower/bench/PF_PERFORMANCE.md', 'rustscript/README.md', 'rustscript/docs/RustScript手册.md', 'math/README.md', 'math/leq/README.md', 'math/neq/README.md', 'math/nlp/README.md', 'math/milp/README.md'],
-        '仿真工具与接口': ['dss/README.md', 'dss/docs/README.md', *sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'dss/docs').glob('*.md') if p.name != 'README.md')],
+        '仿真工具与接口': ['dss/README.md', 'dss/docs/README.md', *sorted(str(p.relative_to(ROOT)) for p in (ROOT / 'dss/docs').glob('*.md') if p.name not in ('README.md', 'documentation_maintenance.md'))],
         '联合仿真与控制器案例': ['dss/helics/README.md', 'dss/helics/single_feeder/README.md', 'dss/helics/two_feeders/README.md', 'dss/helics/ieee34_one_microgrid/README.md', 'dss/helics/ieee34_three_microgrids/README.md', 'dss/helics/td_tsa_dsa/README.md', 'dss/helics/transmission_distribution_microgrid/README.md', 'dss/helics/ev_grid_control/README.md', 'dss/helics/ev_grid_control/unmanaged/README.md', 'dss/helics/ev_grid_control/managed/README.md', 'dss/helics/ev_grid_control/voltage_dip/README.md', 'dss/hil/README.md', 'dss/hil/plcc_ieee13_input_change/README.md', 'dss/hil/plcc_ieee123/README.md', 'dss/hil/rss_controller/README.md', 'dss/hil/protection/README.md', 'dss/hil/communication/README.md', 'dss/hil/scenarios/README.md', 'dss/strategies/README.md', 'dss/strategies/ieee123_microgrid_aoe/README.md', 'dss/strategies/ieee13_pv_voltage_control/README.md', 'dss/strategies/paper_reproductions/README.md', 'dss/rssbundle/docs/README.md'],
         '专题与数据': ['dss/notes/README.md', 'data/README.md'],
     }
@@ -49,6 +49,81 @@ def slug(text):
 
 def heading_text(token):
     return ''.join(t.content for t in token.children or [] if t.type in ('text', 'code_inline', 'image')).strip() or token.content.strip()
+
+
+def public_markdown(source):
+    """从生成文档和冻结案例中提取用户侧运行说明，保留原始资料身份。"""
+    document = source.read_text(encoding='utf-8')
+    name = source.relative_to(ROOT).as_posix()
+
+    def replace_section(start, end, replacement):
+        # 明确段落边界；上游结构变化时应重新核对公开说明。
+        first = document.index(start)
+        last = document.index(end, first + len(start))
+        return document[:first] + replacement + document[last:]
+
+    if name == 'dss/docs/tensoreval-helics.md':
+        document = replace_section(
+            '本 crate 默认连接原生 HELICS', 'QSTS 运行器自动选择',
+            'TensorEval-HELICS 提供 TSA、DSA、主配耦合、Parquet 和 RSS 准备能力。'
+            '选择包含 HELICS 及所需 MUMPS 或 MKL 后端的软件版本，并准备配套运行库。'
+            '研究类型与角色由案例配置决定。\n\n',
+        )
+        document = document.replace('安装与构建要求', '运行要求').replace('原生能力与构建条件', '原生运行能力')
+        document = document.replace('以下命令从 eig-rs 根目录执行', '以下命令从名为 `sparrowzz` 的资源目录的上一级执行')
+    elif name == 'dss/strategies/ieee123_microgrid_aoe/README.md':
+        document = document.replace('## 构建与运行', '## 运行')
+        document = replace_section(
+            '以下命令从 eig-rs 根目录执行。', '## 输出与独立验收',
+            r'''选择支持 AOE 策略、MUMPS 物理求解及 HiGHS MILP 的 TensorEval 版本。
+从 SparrowZz 资源目录的上一级执行以下命令，直接使用已展开的场景与策略配置。
+
+~~~bash
+CASE=sparrowzz/dss/strategies/ieee123_microgrid_aoe
+SCENARIO=tou__normal
+POLICY=optimized
+SPEC=$(mktemp --suffix=.csv)
+printf 'config_json\n%s\n' "$CASE/native/cases/$SCENARIO/$POLICY.json" > "$SPEC"
+tensoreval --df \
+  --input "inputs=$CASE/native/cases/$SCENARIO/inputs.csv" \
+  --input "spec=$SPEC" \
+  --result-dir /tmp/ieee123-native-one "$CASE/native/main.rss"
+~~~
+
+修改场景及策略名称可运行其他组合，结果目录须为空或不存在。
+完整开发工作区中的批量取证和冻结源码说明见本页 GitHub 原文。
+
+''',
+        )
+    elif name == 'dss/docs/example_entrypoints.md':
+        document = replace_section(
+            '本文件由', '## 当前验收规则',
+            '案例入口及既有证据见 [example_entrypoints.json](example_entrypoints.json)。\n\n',
+        )
+        document = replace_section(
+            '## PSA Rust Cargo 示例与输入', '## 历史课件与已移除教学快照',
+            '## 库接口与参考验证\n\n'
+            '[PSA 示例索引](../../../psa/examples/README.md)记录库级 API、离线工具及独立参考研究。'
+            '普通仿真使用上述 RSS 或相应联邦案例入口。\n\n',
+        )
+        document = document.split('## 更新目录', 1)[0]
+        document = document.replace('命令均从 eig-rs 根目录运行', '命令均从名为 `sparrowzz` 的资源目录的上一级运行')
+
+    # 冻结的案例说明中保留历史描述，公开页面仅展示实际运行依赖。
+    document = document.replace('Python、Cargo、', 'Python、').replace('PYPOWER、Cargo、', 'PYPOWER、')
+    document = document.replace('PYPOWER、Cargo 或 eig-rs 源码', 'PYPOWER 或源码')
+    document = document.replace('Cargo、Python、', 'Python、').replace('Cargo、Python 或', 'Python 或')
+    document = document.replace('Python 或 Cargo', 'Python').replace('Cargo 或 Python', 'Python')
+    document = document.replace('Python、Cargo 或源码', 'Python 或源码')
+    document = document.replace('需要 `native-helics,mumps`。', '需要支持原生 HELICS 及 MUMPS 后端的版本。')
+    document = document.replace('工具需要 `native-helics,mumps`；', '工具需要原生 HELICS 和 MUMPS 后端；')
+    document = document.replace(
+        '基础 RMS 需要 `native-helics`；QSTS 另需 数值求解后端；主配和主配微另需 主配研究能力。完整发行默认组合为 `native-helics,mumps`，HELICS 版本为 3.7.1，当前验收平台为 Linux x86_64。',
+        '基础 RMS 需要原生 HELICS 支持；QSTS 另需数值求解后端；主配和主配微需要相应联合研究能力。当前完整发行使用 HELICS 3.7.1 和 MUMPS 后端，既有验收平台为 Linux x86_64。',
+    )
+    document = document.replace('含 `plcc-iec104` 的 `tensoreval-hil` 和含内置 MQTT（`with_mqttd`）的 `plcc`',
+                                '支持 IEC104 的 `tensoreval-hil` 和具有内置 MQTT 的 `plcc`')
+    return document
 
 
 def render_source(source, current, selected, published):
@@ -73,7 +148,7 @@ def render_source(source, current, selected, published):
     md.renderer.rules['html_inline'] = safe_html
     md.renderer.rules['table_open'] = lambda *args: '<div class="table-scroll"><table>\n'
     md.renderer.rules['table_close'] = lambda *args: '</table></div>\n'
-    tokens = md.parse(source.read_text(encoding='utf-8'))
+    tokens = md.parse(public_markdown(source))
     headings = []
     seen = {}
     title = source.stem
@@ -139,9 +214,9 @@ def page_frame(title, current, body, use_search=False):
     return f'''<!doctype html>
 {MARKER}
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>{esc(title)} | SparrowZz</title><link rel="icon" href="{logo}"><link rel="stylesheet" href="{css}">{script}</head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="{home}"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="{home}#products">软件产品</a><a href="{home}#grid">主配微仿真</a><a href="{home}#cases">应用案例</a><a href="{home}#reference">参考平台</a><a href="{library}">技术文档</a></nav><a class="github-link" href="{REPO_URL}">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="{home}"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="{home}#products">软件产品</a><a href="{home}#grid">主配微仿真</a><a href="{home}#cases">应用案例</a><a href="{home}#reference">参考平台</a><a href="{library}">技术文档</a><a href="{start}#personal-editions">软件获取</a></nav><a class="github-link" href="{REPO_URL}">GitHub ↗</a></div></header>
 {body}
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="{home}"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="{library}">文档中心</a><a href="{start}">开始使用</a><a href="{REPO_URL}">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="{home}"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="{library}">文档中心</a><a href="{start}#personal-editions">软件获取</a><a href="{start}">开始使用</a><a href="{REPO_URL}">GitHub ↗</a></div></div></footer></body></html>
 '''
 
 
@@ -171,9 +246,25 @@ def build():
             source = ROOT / name
             items.append(f'<li><a href="{relative(page_path(source), current)}">{html.escape(titles[source])}<small>{html.escape(name)}</small></a></li>')
         sections.append(f'<section class="library-group"><h2>{html.escape(group)}</h2><ul class="library-list">{"".join(items)}</ul></section>')
-    content = f'''<main id="main"><section class="library-hero"><div class="shell"><p class="eyebrow">SparrowZz 技术资源</p><h1>文档与案例中心</h1><p>从软件产品、开发技术到电网仿真与控制器闭环。技术文档由仓库 Markdown 原文生成。</p></div></section><div class="shell library-layout"><div class="library-filter"><label for="doc-search">搜索文档</label><input type="search" id="doc-search" placeholder="例如：RSPower、IEC104、主配微"><span id="search-status" role="status"></span></div>{''.join(sections)}</div></main>'''
+    content = f'''<main id="main"><section class="library-hero"><div class="shell"><p class="eyebrow">SparrowZz 技术资源</p><h1>文档与案例中心</h1><p>从软件产品、开发技术到电网仿真与控制器闭环。技术文档包含软件运行说明、输入输出参考及案例资料。</p></div></section><div class="shell library-layout"><div class="library-filter"><label for="doc-search">搜索文档</label><input type="search" id="doc-search" placeholder="例如：RSPower、IEC104、主配微"><span id="search-status" role="status"></span></div>{''.join(sections)}</div></main>'''
     output[current] = page_frame('文档与案例中心', current, content, True)
     return output
+
+
+def check_public_commands(output):
+    """阻止内部编译命令、编译选项及构建目录进入公开网站。"""
+    pattern = re.compile(
+        r'(?i)\bcargo(?:\s+\+\S+)?\s+(?:build|test|run|bench|install|check|clippy|rustc)\b'
+        r'|\brustup\s|--no-default-features|--features\b|--target-dir\b'
+        r'|\btarget/[^\s<"]*(?:release|debug)/'
+    )
+    pages = dict(output)
+    for path in [ROOT / 'index.html', *(ROOT / 'index').glob('*.html')]:
+        pages[path] = path.read_text(encoding='utf-8')
+    for path, content in pages.items():
+        match = pattern.search(html.unescape(content))
+        if match:
+            raise RuntimeError(f'公开文档含内部编译指令: {path.relative_to(ROOT)}: {match.group()}')
 
 
 def main():
@@ -181,6 +272,7 @@ def main():
     parser.add_argument('--check', action='store_true', help='校验已生成页面是否与 Markdown 一致')
     args = parser.parse_args()
     output = build()
+    check_public_commands(output)
     stale = [p for p in SITE.rglob('*.html') if p not in output and MARKER in p.read_text()]
     if args.check:
         mismatches = [p for p, text in output.items() if not p.exists() or p.read_text() != text]

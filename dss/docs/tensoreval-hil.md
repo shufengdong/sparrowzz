@@ -108,41 +108,21 @@ IEC104 的部署、reset 与阶段回执采用另一份合同，命令见
 完整报告矩阵、退出码、预期失败、`partial` 与服务复核统一见[结果参考](hil-result-reference.md)。
 运行完成、策略通过和数值对标分别记录；普通逐拍输出本身不执行策略断言判定。
 
-## 二进制能力与开发构建
+## 软件运行能力
 
-准备好相应二进制后即可运行案例；用户正常运行不需要执行生成器或本地构建。
-下列开发构建命令在 eig-rs 根目录执行：
+根据案例选择支持相应功能的 TensorEval-HIL、PLCC 及配套运行库。
 
-```bash
-# 标准动态、保护与通信场景；不编入完整 RSS 和外部控制器入口。
-cargo build -p psa-hil --release --no-default-features \
-  --features psa/suitesparse-static --bin tensoreval-hil
-# 完整脚本、同步 PLCC 与 IEC104 文件入口，使用 KLU 物理后端。
-cargo build -p psa-hil --release --no-default-features \
-  --features tensoreval-input,plcc-iec104,psa/suitesparse-static --bin tensoreval-hil
-```
-
-| 功能 | 构建时需要 |
+| 研究需求 | 软件运行条件 |
 |---|---|
-| 完整 RSS/DSS/rssbundle | `tensoreval-input` |
-| 完整脚本的外部同步 | 再加 `plcc-sync`；`plcc-iec104` 已包含它 |
-| IEC104 文件试验 | `plcc-iec104`；对应 PLCC 需要 `with_mqttd` 提供内置 MQTT |
-| EtherCAT 配置与实物主站 | `ethercat`，并准备真实设备的冻结配置 |
-| 物理稀疏求解 | 按案例选择 KLU `psa/suitesparse-static` 或 MUMPS `psa/mumps-static` |
-| AOE 的 MILP 优化动作 | 在实际执行该动作的进程启用 HiGHS，如 `eig-aoe/milp_highs-static` |
+| 完整 RSS/DSS/rssbundle | 支持完整脚本输入的 TensorEval-HIL |
+| 完整脚本的外部同步 | 支持 PLCC 同步执行的 TensorEval-HIL 和 PLCC |
+| IEC104 文件试验 | 支持 IEC104 的 TensorEval-HIL，以及具备内置 MQTT 能力的 PLCC |
+| EtherCAT 配置与实物主站 | 支持 EtherCAT 的版本及真实设备配置 |
+| 物理稀疏求解 | 按案例选择 KLU 或 MUMPS 数值后端 |
+| AOE 的 MILP 优化动作 | 执行动作的进程具备 HiGHS 等相应优化能力 |
 
-完整 RSS 在本地执行 MILP 时，HIL 本身需要优化后端；委派给 PLCC 后则由 PLCC 执行优化。
-普通 `tensoreval` 的构建要求和物理/优化后端区分见[命令行参考](tensoreval_cli_reference.md#1-构建能力)。
-PLCC 按运行方式选择构建，例如：
-
-```bash
-# 同步模式，含 MILP；不要求 MQTT。
-cargo build -p plcc --release --no-default-features \
-  --features eig-aoe/milp_highs-static --bin plcc
-# IEC104 案例，包含内置 MQTT 与 MILP。
-cargo build -p plcc --release --no-default-features \
-  --features with_mqttd,eig-aoe/milp_highs-static --bin plcc
-```
+完整 RSS 在本地执行 MILP 时，TensorEval-HIL 本身需要优化后端；委派给 PLCC 后则由 PLCC 执行优化。
+TensorEval 的运行能力和物理/优化后端区分见[命令行参考](tensoreval_cli_reference.md#1-运行能力)。
 
 ## 实时、服务与开发维护
 

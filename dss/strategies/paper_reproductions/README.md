@@ -28,13 +28,19 @@
 
 ## 运行
 
-在 eig-rs 根目录构建 tensoreval，按运行成功与有效 CSV 输出验收，无需安装 OpenDSS：
+使用支持 AOE、所需稀疏数值后端及 MILP/NLP 优化的 TensorEval。从名为 `sparrowzz` 的资源目录的上一级执行单项案例：
 
 ```bash
-cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
+tensoreval --df sparrowzz/dss/strategies/ieee123_restoration_aoe/native/main.rss --result-dir /tmp/ieee123-restoration
+tensoreval --df sparrowzz/dss/strategies/decc_admm_aoe/native/main.rss --result-dir /tmp/decc-admm
+tensoreval --df sparrowzz/dss/strategies/ieee33_stochastic_aoe/native/main.rss --result-dir /tmp/ieee33-stochastic
+```
+
+完整开发工作区中也可使用批量取证脚本检查 CSV 输出。
+
+```bash
 python3 sparrowzz/dss/strategies/paper_reproductions/run_all.py \
-  --tensoreval-bin target/release/tensoreval \
+  --tensoreval-bin "$(command -v tensoreval)" \
   --output /tmp/three-native-paper-cases
 ```
 

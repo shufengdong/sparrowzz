@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>HIL 案例 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%A0%87%E5%87%86%E5%8A%A8%E6%80%81%E5%9C%BA%E6%99%AF">标准动态场景</a></li><li class="level-2"><a href="#iec104-%E6%A1%88%E4%BE%8B">IEC104 案例</a></li><li class="level-2"><a href="#%E5%AE%8C%E6%95%B4-rss-%E6%A1%88%E4%BE%8B">完整 RSS 案例</a></li><li class="level-2"><a href="#%E4%BA%8C%E8%BF%9B%E5%88%B6%E8%83%BD%E5%8A%9B%E4%B8%8E%E8%BF%90%E8%A1%8C%E7%9B%AE%E5%BD%95">二进制能力与运行目录</a></li><li class="level-2"><a href="#%E8%BF%81%E7%A7%BB%E9%AA%8C%E8%AF%81">迁移验证</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/README.md">GitHub 原文 ↗</a><span>dss/hil/README.md</span></div><h1 id="hil-案例">HIL 案例</h1>
 <p><a href="../docs/README.html">仿真工具文档</a> · <a href="../../docs/controller-integration.html">控制器集成技术</a> · <a href="../../products/reference-platform.html">参考平台产品</a> · <a href="../../products/simulation-validation.html">仿真验证产品</a></p>
 <p>本目录集中保存 <code>tensoreval-hil</code> 的运行案例。准备好对应功能的 <code>tensoreval-hil</code> 和必要的
@@ -56,7 +56,7 @@ tensoreval-hil --scenario communication/ieee13_latency.toml --report strategy-tr
 </code></pre>
 <p>模型放在 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/models/README.md">models</a>，由 TOML 通过 <code>../models/</code> 引用。复制标准案例时保留
 <code>models</code> 与所需的 <code>scenarios</code>、<code>protection</code>、<code>communication</code> 子目录并列关系，即可在仓库外运行，
-无须 Cargo、Python、原始标准系统目录或来源清单。各 README 说明扫描参数、预期退出码及结果文件。
+无须 Python、原始标准系统目录或来源清单。各 README 说明扫描参数、预期退出码及结果文件。
 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/docs/standard-cases.md">标准来源与覆盖层</a>随资源维护；生成与开发回归见
 <a href="https://github.com/shufengdong/eig-rc/blob/master/psa-hil/tests/README.md">模块测试说明</a>。</p>
 <h2 id="iec104-案例">IEC104 案例</h2>
@@ -99,17 +99,17 @@ RSS 目录包含运行所需的冻结资源，复制该目录后不需要再取�
 </tr>
 <tr>
 <td>IEC104 文件案例</td>
-<td><code>plcc-iec104</code>；IEEE123 额外需要原生稀疏后端</td>
-<td><code>with_mqttd</code>；IEEE123 优化额外需要 HiGHS</td>
+<td>IEC104 文件入口；IEEE123 额外需要原生稀疏后端</td>
+<td>内置 MQTT；IEEE123 优化额外需要 HiGHS</td>
 </tr>
 <tr>
 <td>完整 RSS 本地执行</td>
-<td><code>tensoreval-input</code>；IEEE123 需要原生稀疏与本地 HiGHS</td>
+<td>完整脚本输入；IEEE123 需要原生稀疏与本地 HiGHS</td>
 <td>不需要</td>
 </tr>
 <tr>
 <td>完整 RSS 外部同步</td>
-<td><code>tensoreval-input,plcc-sync</code>；IEEE123 需要原生稀疏后端</td>
+<td>完整脚本输入与外部同步；IEEE123 需要原生稀疏后端</td>
 <td>同步模式；IEEE123 优化额外需要 HiGHS</td>
 </tr>
 </tbody>
@@ -129,7 +129,7 @@ PLCC 在案例目录下创建其配置指定的独立运行目录，不应覆盖
 逐项对照。全部退出码一致：9 项退出 0，<code>ieee37_sweep</code> 与 <code>three_ieee37_virtual</code> 扫描退出 2，
 保留原有未通过断言。59 份配置除模型相对路径外语义一致，16 个 DSS 与来源清单字节保持不变。</p>
 <p>2026-12-25 将各案例复制到仓库外目录，使用 KLU 后端的 <code>tensoreval-hil</code> 与启用 HiGHS、
-内置 MQTT 的 <code>plcc</code> 进行真实进程验证，运行时未调用 Cargo、Python 或原策略目录。</p>
+内置 MQTT 的 <code>plcc</code> 进行真实进程验证，运行时未调用 Python 或原策略目录。</p>
 <div class="table-scroll"><table>
 <thead>
 <tr>
@@ -169,4 +169,4 @@ PLCC 在案例目录下创建其配置指定的独立运行目录，不应覆盖
 <p>迁移相关 Rust 回归 67 项、开发工具测试 19 项通过。20 个 RSS 冻结资源与原来源的字节摘要一致；
 IEC104 案例的原运行输入和历史参照保持原样。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

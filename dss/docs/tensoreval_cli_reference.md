@@ -21,39 +21,23 @@ tensoreval [参数] 输入
 
 ## 0. 快速开始：运行仓库中的 bundle 并保存结果
 
-获取相应版本的程序及运行库后，按照本页的构建和功能说明核对所需能力。
+获取相应版本的程序及运行库后，按照本页的功能说明核对所需能力。
 首次选择输入、运行示例与结果判读统一见 [tensoreval 主指南](tensoreval.md)。
-本页维护参数组合、构建功能和输出合同；结果范围、格式与覆盖规则见[输出协议](#3-输出协议)。
+本页维护参数组合、运行能力和输出合同；结果范围、格式与覆盖规则见[输出协议](#3-输出协议)。
 
-## 1. 构建能力
+## 1. 运行能力
 
-配电网分析、DSS 直接执行、DSS→RSS 转换和 `.rssbundle` 运行要求发布版包含 `with_dsa`。
-Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计还要求 Native 稀疏后端
-（MUMPS 或 Intel MKL）。没有所需 feature
-时工具明确失败，不会改用另一种算法。
+获取适合所用操作系统、CPU 架构和研究需求的 TensorEval 软件及配套运行库。
+配电网分析、DSS 直接执行、DSS→RSS 转换和 `.rssbundle` 运行需要 DSA 能力。
+Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计需要
+MUMPS 或 Intel MKL 稀疏数值后端。仅包含辐射状求解能力的版本须由案例明确选择辐射状算法。
+缺少所需能力时工具明确失败。
 
-在仓库根目录构建常用的 MUMPS 发布版：
-
-```bash
-cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
-```
-
-仅使用辐射状求解器、不需要 Native 稀疏后端时：
-
-```bash
-cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy --bin tensoreval
-```
-
-所有 `tensoreval` 构建都必须显式关闭默认 features；常规构建同时启用 `with_tsa`、
-`with_dsa` 和 `aoe-strategy`。无 Native 后端的构建仍须让案例明确选择辐射状求解器；
-`--solver` 是转换参数，不能直接加在运行已有 bundle 的命令上来覆盖算法。
-用 `tensoreval --help` 查看当前二进制实际提供的参数；feature 不同，可用参数和能力也可能不同。
-
-上述常规构建启用 AOE 接口，不保证包含模型所需的 MILP/NLP 优化后端。
-MILP 可额外启用 `eig-aoe/milp_highs-static`，Ipopt/MUMPS 可用 `eig-aoe/mumps-static`；
-与物理潮流 MUMPS 的区别及完整构建例子见[原生工作流参考](native_workflow_reference.md)。
+`--solver` 是转换参数，已有 bundle 使用其中声明的算法；
+用 `tensoreval --help` 查看所安装版本的实际可用参数。
+AOE 策略接口、物理潮流和 MILP/NLP 优化分别有能力要求。
+MILP 模型需要 HiGHS 或相应整数优化后端，NLP 模型需要相应非线性优化后端，
+详见[原生工作流参考](native_workflow_reference.md)。
 
 `--dir` 和 `--url` 当前不参与 RSDss 执行；本地脚本使用位置参数和 `#include`，远程脚本片段
 使用 `#include_url`。`--complex` 是普通 Tensor/VM 模式的兼容参数，当前不改变实数、复数或
@@ -76,7 +60,7 @@ RSDss DataFrame 的执行路径。
 | 故障定位 | `ds_fault_location` | 网络、量测和拓扑/线路假设 |
 | 网络暂态 V12/V13/V14 | `ds_network_dynamics`、`ds_dss_dynamic_plan` | 网络/timeline/事件/保护表及可选 Monitor、GFM 交接，或 DSS Dynamic 命令流 |
 | DSS 专项研究 | `ds_dss_auto_add`、`ds_dss_relcalc` | 有界 AutoAdd 或 RelCalc 生命周期 |
-| 原生 AOE 工作流、批量物理及候选事务 | `aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot` | 要求 `aoe-strategy`；直接 RSS 调用，尚未登记受管门面 |
+| 原生 AOE 工作流、批量物理及候选事务 | `aoe_workflow`、`ds_pf_batch`、`ds_aoe_snapshot` | 要求 AOE 策略能力；直接 RSS 调用，尚未登记受管门面 |
 
 所有函数的参数数量、固定位置、默认结果和完整结果集合见
 [DSA 函数参考](dsa_function_reference.md)。DataFrame 的 `select/filter/join/aggregate/sort`、
@@ -170,9 +154,7 @@ tensoreval --df --input input=/tmp/input.csv --result-dir /tmp/selected /tmp/sel
 | `--dir DIR`、`--url URL` | 当前主函数没有使用这两个参数，不会扫描目录或执行 URL |
 | `--complex` | 当前两个 VM 执行分支相同，不能据此选择 DSA 算法或结果格式 |
 
-转换专用参数见第 4 节。内部性能分析构建启用 `qsts-performance` 后，额外提供隐藏参数
-`--qsts-profile-output FILE`；它要求 `--df`，在普通 DataFrame 脚本成功后写出 QSTS 性能
-JSON，不是仿真结果表。父目录须预先存在；直接 `.dss` 和 bundle 分支不会执行该性能输出逻辑。
+转换专用参数见第 4 节。
 
 ## 3. 输出协议
 

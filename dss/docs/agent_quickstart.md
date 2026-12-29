@@ -40,10 +40,10 @@ HIL 可直接运行同一完整 `.rss` 或 `.rssbundle`；有必要时用 `--hil
 |---|---|---|
 | 单电源、连通、无环配电网静态潮流 | `ds_radial_pf` | 前推回代，无稀疏后端要求 |
 | Normal/电流注入法或按参数选择算法的通用静态潮流 | `ds_pf` | 固定 21 参数；缺省 Normal，`para.algorithm=normal/current_injection/radial/newton`；Normal/Newton 需要 Native 稀疏后端 |
-| 明确要求完整 Newton 的静态潮流 | `ds_newton_raphson_pf` | 固定算法，需要 MUMPS 或 MKL feature |
+| 明确要求完整 Newton 的静态潮流 | `ds_newton_raphson_pf` | 固定算法，需要 MUMPS 或 MKL 数值后端 |
 | 按参数选择算法的通用时序 | `ds_qsts` | 33 参数、可选第 34 个策略表；缺省 Normal；门面 `id=qsts` |
 | Daily/Yearly/Duty/PeakDay/LoadDuration 时序 | `ds_radial_qsts` | 网络满足 Radial 边界 |
-| 通用网络时序 | `ds_newton_raphson_qsts` | 需要 MUMPS 或 MKL feature |
+| 通用网络时序 | `ds_newton_raphson_qsts` | 需要 MUMPS 或 MKL 数值后端 |
 | 保留 DSS 单/多 `Solve` 命令流 | `ds_dss_execution_plan` | 输入满足 PSA ExecutionStudy 有界合同；由 `para.solver=normal|radial|newton` 选择求解器 |
 | 谐波扫频 | `ds_harmonic_study` | 需要 Spectrum 和 `h_max` |
 | 故障/短路 | `ds_fault_study` | 显式构造 `fault` 表 |

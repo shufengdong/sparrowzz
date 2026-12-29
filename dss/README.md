@@ -10,7 +10,7 @@
 区分预期失败并核对动作与通信证据，HELICS 继续验收协议。候选 tensoreval 不绑定版本或 SHA，
 详见[案例验收规则](docs/example_acceptance.md)。
 RSS 脚本统一使用 `.rss` 扩展名；各案例的运行入口与验证范围由对应说明和发布记录给出。
-本文中以 `sparrowzz/dss/` 开头的命令在 eig-rs 工作区根目录运行。
+本文中以 `sparrowzz/dss/` 开头的命令在 名为 `sparrowzz` 的资源目录的上一级运行。
 普通 RSS 中的相对资源路径按进程工作目录解析；便携 bundle、HIL 场景和控制器配置各有自己的
 路径基准，进入案例目录运行前先核对对应 README，见[目录与路径](#目录与路径)。
 
@@ -25,8 +25,7 @@ HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README
 
 AOE 自定义策略的控制模型目录采用 `aoes/`，策略包清单字段采用 `control_models`；
 模型格式及配置要求见 [AOE 自定义策略](docs/aoe_custom_strategy.md)。
-基础 RSS、策略等入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)，可运行
-`python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check` 检查非 bundle 入口。
+基础 RSS、策略等入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)。
 官方源树 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/docs/README.md)。
 生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/documentation_maintenance.md#案例资源与生成物)。
 历史数值证据保留原身份；CLI 运行成功与独立数值对标分别说明。
@@ -36,7 +35,7 @@ AOE 自定义策略的控制模型目录采用 `aoes/`，策略包清单字段�
 
 | 目录 | 内容与阅读入口 |
 |---|---|
-| `basic/` | 静态潮流、短路、谐波、QSTS 等 RSS、共用 TXT 和 DSS 模型；从工作区根目录运行 |
+| `basic/` | 静态潮流、短路、谐波、QSTS 等 RSS、共用 TXT 和 DSS 模型；从资源目录的上一级运行 |
 | `bmopf/` | BMOPF JSON 电气模型，由 `basic/bmopf_*_power_flow.rss` 调用 |
 | [`rssbundle/`](rssbundle/docs/README.md) | 已发布的便携研究、固定输入及数值验收记录 |
 | [`strategies/`](strategies/README.md) | AOE 策略、场景与案例说明；按各案例要求准备优化后端 |
@@ -164,7 +163,7 @@ V13 追加受支持的 DER Monitor，V14 追加有界 Snapshot/GFM 交接，具�
 
 ## 脚本
 
-下表脚本均位于 `basic/`；命令仍从 eig-rs 工作区根目录运行，文件内的仓库相对路径保持这一基准。
+下表脚本均位于 `basic/`；命令仍从 名为 `sparrowzz` 的资源目录的上一级运行，文件内的仓库相对路径保持这一基准。
 
 | 脚本 | 计算 |
 | --- | --- |
@@ -189,7 +188,7 @@ V13 追加受支持的 DER Monitor，V14 追加有界 Snapshot/GFM 交接，具�
 
 ## 案例说明
 
-以下案例均可从 eig-rs 工作区根目录用 `tensoreval --df` 运行；除特别说明外，
+以下案例均可从 名为 `sparrowzz` 的资源目录的上一级用 `tensoreval --df` 运行；除特别说明外，
 `--result-dir DIR --output-format csv|parquet` 可把每张具名结果表完整落盘。独立数值对照范围以各案例发布记录为准；实际CLI运行成功与独立OpenDSS复相量门禁不是同一证据。
 
 ### 静态潮流
@@ -333,7 +332,7 @@ QSTS 的包格式、绑定和审计见[AOE 自定义控制策略](docs/aoe_custo
 快照事务配置见[声明式 AOE 快照接口](../../mems/docs/aoe-snapshot.md)；
 光伏电压控制、双 AOE 微网、恢复和调度的完整实验见[策略案例目录](strategies/README.md)。
 以下两个入门案例演示只读咨询和开关写控制，均通过可选第 34 个 `strategy` DataFrame 加载策略包。
-所有命令从 eig-rs 工作区根目录执行。
+所有命令从 名为 `sparrowzz` 的资源目录的上一级执行。
 
 ### 只读咨询：`aoe_low_voltage_cap_qsts.rss`
 
@@ -348,7 +347,7 @@ QSTS 的包格式、绑定和审计见[AOE 自定义控制策略](docs/aoe_custo
 | [`basic/aoe_low_voltage_cap/two_bus.dss`](basic/aoe_low_voltage_cap/two_bus.dss) | 230 V 单相两母线模型 |
 | [`strategies/low_voltage_cap/`](strategies/low_voltage_cap/) | 策略包 |
 
-需要带 `aoe-strategy` 的构建（`--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy`）：
+需要支持 AOE 策略的 TensorEval：
 
 ```bash
 tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
@@ -378,7 +377,7 @@ tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
 DSS 中的 `Line.sw1 switch=yes` 按有限阻抗和并联电容导入为可开断线路，因此点表使用
 `line_state,Line.sw1`。`switch_state,Switch.sw1` 仅匹配显式 PSA 开关表，不能绑定这里的线路。
 
-需要 MUMPS 后端（`--no-default-features --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy`）：
+需要支持 AOE 策略和 MUMPS 后端的 TensorEval：
 
 ```bash
 tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
@@ -393,13 +392,7 @@ tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
 - `qsts_voltage` (3, 9)（末态）、`strategy_summary` 为 `scan_count=5, skipped_count=0`、
   `strategy_step` (10, 16)；30 s 的动作行 action_status=success，60 s 起无新 action 行。
 
-真实 CLI 集成回归同时检查原脚本的末态交付，以及显式请求全部时步和 `strategy_audit` 后的
-命令到期、支路电流、控制动作计数与重求解；从工作区根目录执行：
-
-```bash
-TENSOREVAL_BIN="$PWD/target/release/tensoreval" \
-  python3 -B sparrowzz/dss/tests/test_switch_control_runtime.py
-```
+通过全部时步与 `strategy_audit` 可检查命令到期、支路电流、控制动作计数与重求解过程。
 
 主从分裂案例的每轮主网计算都是独立 Prog，通过
 [`runpf_bundle.txt`](basic/runpf_bundle.txt) 递归装入相同的 RSPower 依赖，避免在案例中重复维护
@@ -518,7 +511,7 @@ tensoreval --dss-to-rss \
 tensoreval --df sparrowzz/dss/basic/ieee13_power_flow.rss
 ```
 
-BMOPF JSON 潮流脚本同样从工作区根目录运行：
+BMOPF JSON 潮流脚本同样从资源目录的上一级运行：
 
 ```bash
 tensoreval --df sparrowzz/dss/basic/bmopf_ieee13_power_flow.rss
@@ -556,8 +549,8 @@ tensoreval --df sparrowzz/dss/basic/case14_4bus_master_slave_pf.rss
 tensoreval --df sparrowzz/dss/basic/ieee13_harmonic.rss
 ```
 
-普通工具的功能和数值后端按[构建参考](docs/tensoreval_cli_reference.md#1-构建能力)选择，
-HIL 与 HELICS 的要求分别见[HIL 构建](docs/tensoreval-hil.md#二进制能力与开发构建)和[HELICS 兼容合同](docs/tensoreval-helics.md#版本与运行边界)。
+普通工具的功能和数值后端按[运行能力](docs/tensoreval_cli_reference.md#1-运行能力)选择，
+HIL 与 HELICS 的要求分别见[HIL 运行能力](docs/tensoreval-hil.md#软件运行能力)和[HELICS 兼容合同](docs/tensoreval-helics.md#版本与运行边界)。
 准备好相应二进制后，按各案例命令运行。
 
 HIL 运行案例统一位于 [`hil/`](hil/README.md)，包含全部运行文件，使用 `tensoreval-hil` 与必要的 `plcc` 即可运行，无需 Rust example 或 Python 生成步骤。

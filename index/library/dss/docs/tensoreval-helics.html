@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>tensoreval-helics：多角色联合仿真 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%96%87%E6%A1%A3%E6%80%BB%E8%A7%88">文档总览</a></li><li class="level-2"><a href="#%E9%80%89%E6%8B%A9%E5%9C%BA%E6%99%AF">选择场景</a></li><li class="level-2"><a href="#%E5%87%86%E5%A4%87%E7%A8%8B%E5%BA%8F%E4%B8%8E%E8%B5%84%E6%BA%90">准备程序与资源</a></li><li class="level-2"><a href="#%E4%BB%8E%E4%B8%80%E4%B8%AA%E6%A1%88%E4%BE%8B%E5%BC%80%E5%A7%8B">从一个案例开始</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81%E4%B8%8E%E9%87%8D%E6%94%BE">验证与重放</a></li><li class="level-2"><a href="#%E5%8F%82%E8%80%83%E4%B8%8E%E7%BB%B4%E6%8A%A4">参考与维护</a></li><li class="level-2"><a href="#cli-%E6%8E%A5%E5%8F%A3%E5%8F%82%E8%80%83">CLI 接口参考</a></li><li class="level-3"><a href="#capabilities">capabilities</a></li><li class="level-3"><a href="#cosim-validate">cosim validate</a></li><li class="level-3"><a href="#cosim-project">cosim project</a></li><li class="level-3"><a href="#cosim-run">cosim run</a></li><li class="level-3"><a href="#cosim-replay">cosim replay</a></li><li class="level-3"><a href="#cosim-contract">cosim contract</a></li><li class="level-3"><a href="#%E9%80%80%E5%87%BA%E7%A0%81%E4%B8%8E%E9%94%99%E8%AF%AF">退出码与错误</a></li><li class="level-2"><a href="#%E5%B7%A5%E4%BD%9C%E6%B5%81%E7%A8%8B">工作流程</a></li><li class="level-3"><a href="#%E9%80%89%E6%8B%A9%E6%A8%A1%E6%9D%BF">选择模板</a></li><li class="level-3"><a href="#%E7%BC%96%E8%BE%91%E8%BE%93%E5%85%A5">编辑输入</a></li><li class="level-3"><a href="#%E7%A1%AE%E8%AE%A4%E4%B8%8E%E5%86%BB%E7%BB%93">确认与冻结</a></li><li class="level-3"><a href="#%E8%BF%90%E8%A1%8C%E4%B8%8E%E5%8F%91%E5%B8%83">运行与发布</a></li><li class="level-3"><a href="#%E5%8F%96%E6%B6%88%E4%B8%8E%E5%8E%86%E5%8F%B2">取消与历史</a></li><li class="level-3"><a href="#%E9%87%8D%E6%94%BE">重放</a></li><li class="level-2"><a href="#%E6%A1%88%E4%BE%8B%E8%BF%90%E8%A1%8C%E7%A4%BA%E4%BE%8B">案例运行示例</a></li><li class="level-3"><a href="#%E5%B7%B2%E5%8F%91%E5%B8%83-qsts-%E6%A1%88%E4%BE%8B">已发布 QSTS 案例</a></li><li class="level-3"><a href="#%E5%85%A8%E9%83%A8%E5%8E%9F%E7%94%9F%E6%A1%88%E4%BE%8B">全部原生案例</a></li><li class="level-2"><a href="#%E5%85%BC%E5%AE%B9%E6%80%A7%E4%B8%8E%E9%AA%8C%E6%94%B6%E8%BE%B9%E7%95%8C">兼容性与验收边界</a></li><li class="level-3"><a href="#%E7%89%88%E6%9C%AC%E4%B8%8E%E8%BF%90%E8%A1%8C%E8%BE%B9%E7%95%8C">版本与运行边界</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/tensoreval-helics.md">GitHub 原文 ↗</a><span>dss/docs/tensoreval-helics.md</span></div><h1 id="tensoreval-helics多角色联合仿真">tensoreval-helics：多角色联合仿真</h1>
 <p><a id="docs-overview"></a></p>
 <h2 id="文档总览">文档总览</h2>
@@ -59,13 +59,13 @@
 <h2 id="准备程序与资源">准备程序与资源</h2>
 <p>先用 <code>capabilities --json</code> 核对运行能力，再用 <code>cosim contract --json</code> 取得同一程序的输入与结果合同。
 生成文档与目标程序使用一致功能集合；发布时与机器目录 <code>catalog/helics-engine.json</code> 对照。
-原生 HELICS、数值后端、安装与构建要求见<a href="tensoreval-helics.html#version-matching">版本与运行边界</a>。</p>
+原生 HELICS、数值后端、运行要求见<a href="tensoreval-helics.html#version-matching">版本与运行边界</a>。</p>
 <p>工具自动启动 broker 和原生角色，正常运行消费案例内的模型、配置、曲线与算法包。
 案例可以整体复制、改名或只读挂载；输出放在案例外的新目录。
-原生运行不需要 Python、Cargo、源码或外部 broker 程序；运行期使用 Python/PYPOWER 的
+原生运行不需要 Python、源码或外部 broker 程序；运行期使用 Python/PYPOWER 的
 <code>td_pypower</code> 仍属于主仓库开发案例，不混入这些自包含资源。</p>
 <h2 id="从一个案例开始">从一个案例开始</h2>
-<p>以下命令从 eig-rs 根目录执行，程序已加入 <code>PATH</code>。校验只检查资源、能力、角色和时间合同，
+<p>以下命令从名为 <code>sparrowzz</code> 的资源目录的上一级执行，程序已加入 <code>PATH</code>。校验只检查资源、能力、角色和时间合同，
 不启动联邦；成功后再运行相同案例：</p>
 <pre><code class="language-bash">CASE_DIR=&quot;$PWD/sparrowzz/dss/helics/ieee34_one_microgrid&quot;
 tensoreval-helics cosim validate --case &quot;$CASE_DIR&quot;
@@ -92,7 +92,7 @@ tensoreval-helics cosim run --case &quot;$CASE_DIR&quot; \
 <ul>
 <li><a href="tensoreval-helics.html#capabilities">CLI API</a>：校验、投影、运行、重放与稳定错误码。</li>
 <li><a href="helics-input-reference.html">输入参考</a>、<a href="helics-result-reference.html">结果参考</a>：角色、PCC、曲线、schema 与结果选择。</li>
-<li><a href="tensoreval-helics.html#version-matching">版本与运行边界</a>：协议匹配、原生能力与构建条件。</li>
+<li><a href="tensoreval-helics.html#version-matching">版本与运行边界</a>：协议匹配、原生运行能力。</li>
 <li>下方服务端工作流程说明 REST/UI、revision、队列、CAS 与历史管理的集成边界，实际能力由服务端验收。</li>
 </ul>
 <p>修改说明时同步 <code>psa-helics/src/app_contract/docs.rs</code> 或本模板，再生成暂存文档并核验后同步清单文件。
@@ -199,7 +199,7 @@ tensoreval-helics cosim run --case &quot;$CASE_DIR&quot; \
 tensoreval-helics qsts td-run --case /data/helics/td_tsa_dsa --output /data/runs/td --deadline-s 600
 tensoreval-helics qsts hierarchical-run --case /data/helics/transmission_distribution_microgrid --output /data/runs/tdm --deadline-s 600
 </code></pre>
-<p>工具自动启动 broker 与所有原生角色。主配／主配微需要原生 HELICS 及 MUMPS 或 MKL 数值后端；案例内含模型和算法包，运行无需 Python、Cargo、RSS bundle 或源码。资源可移动和只读挂载，输出必须在案例外。运行时需要 Python/PYPOWER 的 <code>td_pypower</code> 按约定保留在 eig-rs 的 examples 中。</p>
+<p>工具自动启动 broker 与所有原生角色。主配／主配微需要原生 HELICS 及 MUMPS 或 MKL 数值后端；案例内含模型和算法包，运行无需 Python、RSS bundle 或源码。资源可移动和只读挂载，输出必须在案例外。运行时需要 Python/PYPOWER 的 <code>td_pypower</code> 按约定保留在 eig-rs 的 examples 中。</p>
 <h2 id="兼容性与验收边界">兼容性与验收边界</h2>
 <p><a id="version-matching"></a></p>
 <h3 id="版本与运行边界">版本与运行边界</h3>
@@ -211,14 +211,10 @@ tensoreval-helics qsts hierarchical-run --case /data/helics/transmission_distrib
 </ul>
 <p>任意一项不匹配必须在启动求解前失败。tensoreval 的 <code>tensoreval-parquet-v3</code> 是独立协议，不得与 <code>psa-helics-parquet-v1</code> 混用或静默切换求解器。</p>
 <p>运行能力由目标程序的 <code>capabilities --json</code> 确认，输入/结果语义由同一程序的 <code>cosim contract --json</code> 确认。QSTS 需要 HELICS 3.7.1 和 MUMPS 或 MKL 数值后端；其他研究按机器目录的真实可用状态处理。</p>
-<p>本 crate 默认连接原生 HELICS，始终包含 TSA、DSA、主配耦合、Parquet 和 RSS 准备。构建时选择 <code>mumps</code> 或 <code>intel-mkl</code>（静态简写），也可选择对应动态后端；研究类型与角色由案例配置决定。离线库测试用 <code>--no-default-features</code> 关闭 HELICS 链接。</p>
-<p>构建应用程序及文档生成器时使用一致 features，并把 <code>HELICS_ROOT</code> 指向包含头文件与共享库的 HELICS 安装前缀；数值研究使用所选的 MUMPS 或 MKL 后端。以下以 MUMPS 为例，从仓库根构建：</p>
-<pre><code class="language-bash">cargo build -p psa-helics --release --locked \
-  --features mumps --bin tensoreval-helics
-</code></pre>
+<p>TensorEval-HELICS 提供 TSA、DSA、主配耦合、Parquet 和 RSS 准备能力。选择包含 HELICS 及所需 MUMPS 或 MKL 后端的软件版本，并准备配套运行库。研究类型与角色由案例配置决定。</p>
 <p>QSTS 运行器自动选择 broker 主端口并检查两个相邻端口，最多尝试 100 个候选。启动或连接失败时读取本次报告和角色日志，不把失败运行记成成功。</p>
 <p>旧成功结果首次读取时校验路径、Parquet 和记录 hash，再计量迁入 CAS 并补齐普通数据集索引；已经迁入的旧记录由增量迁移补齐索引，不增加第二份引用。配额不足时保留原结果供调整配额后重试。</p>
 <p>上述 CAS 迁移与配额行为属于 zjudss 服务端集成，不能用 CLI 文档校验代替服务端验收。</p>
 <p>文档同步、案例技术验证、真实 LLM 旅程及正式包发布分别验收。文档生成不会设置 <code>publishable=true</code>，也不表示真实 LLM 旅程或 Z8 全量交付完成。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

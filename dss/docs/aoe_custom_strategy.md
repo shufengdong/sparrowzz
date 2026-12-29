@@ -39,10 +39,10 @@ PSA Rust API、示例和 `ds_qsts` / `ds_radial_qsts` / `ds_newton_raphson_qsts`
 本页主体描述 QSTS 控制注入及 PSA Rust API。当前整表分派器还提供
 `aoe_workflow(inputs,spec)`、23 参数 `ds_pf_batch` 和两参数 `ds_aoe_snapshot`，分别承担
 AOE 业务工作流、独立批量物理验证和候选反馈事务；完整输入输出见
-[原生工作流参考](native_workflow_reference.md)。它们同样要求 `aoe-strategy`，但不使用
+[原生工作流参考](native_workflow_reference.md)。它们同样需要 AOE 策略能力，但不使用
 QSTS 第 34 个策略来源表，也没有对应的受管 catalog 门面。
 
-AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的七列模型 CSV 与
+AOE 策略由 PSA 的 AOE 策略接口提供，输入是独立的七列模型 CSV 与
 点绑定 CSV，不修改原生 QSTS 输入表。
 
 | 入口 | 用途 |
@@ -67,7 +67,7 @@ AOE 策略由 `psa` crate 的 `aoe-strategy` feature 提供，输入是独立的
 `AoeStrategyStudyOptions { fault, execution_trace }`，组合结果为
 `AoeStrategyTracedStudyResult`。Rust API 接收已读取内容，不执行目录或 URL 加载。
 
-结果使用 feature-only 的 `AoeStrategyStudyResult` / `AoeStrategyStreamResult` /
+结果使用 AOE 专用的 `AoeStrategyStudyResult` / `AoeStrategyStreamResult` /
 `AoeStrategyStepResult`，不改变既有 `TimeSeriesPowerFlowResult` 或
 `TimeSeriesStreamResult`。完整 API 合同见
 [`../../../psa/docs/aoe_custom_strategy.md`](../../../psa/docs/aoe_custom_strategy.md)。
@@ -157,7 +157,7 @@ strategy = select(
 );
 ```
 
-远程包示例（必须构建启用 `aoe-strategy-remote`，并显式设置
+远程包示例（需要支持远程策略包的版本，并显式设置
 `PSA_AOE_ALLOW_REMOTE=1`）：
 
 ```text
@@ -190,7 +190,7 @@ RSDss 门面提供两个可运行案例，目的、运行方式和预期结果�
 | [`../basic/aoe_low_voltage_cap_qsts.rss`](../basic/aoe_low_voltage_cap_qsts.rss) | 只读咨询：策略包加载、状态采样、表达式/事件求值、侧车输出 |
 | [`../basic/aoe_switch_control_qsts.rss`](../basic/aoe_switch_control_qsts.rss) | 开关线路写控制：`line_state` 延时命令、重求解与电压变化（Newton） |
 
-两个示例都从 eig-rs 工作区根目录运行；若在 sparrowzz 独立仓库根运行，去掉
+两个示例都从 名为 `sparrowzz` 的资源目录的上一级运行；若在 sparrowzz 独立仓库根运行，去掉
 `sparrowzz/` 前缀，并把 `strategy_dir` 改为 `dss/strategies/...`。写设备的完整约束见
 上文 `points.csv` 的 `command=true` 与 PSA 使用指南。
 
@@ -199,12 +199,7 @@ RSDss 门面提供两个可运行案例，目的、运行方式和预期结果�
 **目的**：验证 AOE 与 PSA Rust API 的写控制闭环：电容投切、延时、挂起、幂等和续算前行为。
 与 RSDss 示例不同，这里直接构造网络和策略输入，不经过 DSS 导入或 DataFrame 门面。
 
-**如何使用**：
-
-```bash
-cargo run -p psa --locked --no-default-features --features aoe-strategy \
-  --example aoe_strategy_qsts
-```
+该 API 示例的实现与验证方法见 [PSA 原生示例索引](../../../psa/examples/README.md)。
 
 示例模型和点表在
 [`../../../psa/examples/data/aoe_strategy`](../../../psa/examples/data/aoe_strategy)，包括
@@ -413,7 +408,7 @@ PY
 
 | 错误族 | 含义 | 处理 |
 |---|---|---|
-| `aoe_strategy_feature_disabled` | 构建未启用 `aoe-strategy` | 用 `--no-default-features --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy` 构建 |
+| `aoe_strategy_feature_disabled` | 当前版本缺少 AOE 策略能力 | 获取支持 AOE 策略的版本 |
 | `aoe_strategy_not_enabled` | 未启用策略却请求运行时侧车 | 去掉 `strategy_summary`/`strategy_step`/`strategy_audit`，或提供启用的第 34 表；`strategy_source` 无启用策略时为空表 |
 | `aoe_strategy_unsupported_mode` | `control_mode` 不是显式 `TIME`/`STATIC`/`EVENT` | 设置 `TIME`/`STATIC`/`EVENT`；`OFF` 仍拒绝 |
 | `aoe_strategy_unsupported_combination` | 启用策略却走全量落地缓冲路径 | 使用支持的流式/收集式门面路径 |
@@ -421,7 +416,7 @@ PY
 | `aoe_strategy_bundle_missing` | 目录、manifest 或声明文件缺失 | 检查策略目录和声明文件名 |
 | `aoe_strategy_hash_mismatch` | 文件 SHA-256 与声明不符 | 重算清单，不要跳过校验 |
 | `aoe_strategy_manifest_invalid` | schema、schema_version、policy_version、字段或声明不合法 | 按单一 schema 结构修正 manifest |
-| `aoe_strategy_remote_disabled` | 远程源未在构建或运行环境启用 | 构建启用 `aoe-strategy-remote`，并设置 `PSA_AOE_ALLOW_REMOTE=1` |
+| `aoe_strategy_remote_disabled` | 远程来源功能未启用 | 使用支持远程策略包的版本，并设置 `PSA_AOE_ALLOW_REMOTE=1` |
 | `aoe_strategy_remote_url_invalid` | URL scheme、userinfo、query、fragment、主机或路径非法 | 使用无凭据、无查询的 HTTPS 包 URL |
 | `aoe_strategy_remote_unreachable` | DNS、TLS、连接或 HTTP 状态失败 | 检查来源可达性和证书 |
 | `aoe_strategy_remote_redirect` | 来源返回重定向 | 改为直接指向最终 HTTPS 包地址 |
@@ -435,36 +430,17 @@ PY
 
 ## 验证
 
-```bash
-cargo test -p psa --locked --no-default-features --features aoe-strategy \
-  --test aoe_strategy
-cargo test -p psa --locked --no-default-features --features aoe-strategy \
-  --lib aoe_strategy::tests::
-cargo run -p psa --locked --no-default-features --features aoe-strategy \
-  --example aoe_strategy_qsts
-```
+Normal 与 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例使用相应的辐射状求解能力。
+使用远程策略包时，所安装程序还须支持远程来源，并设置 `PSA_AOE_ALLOW_REMOTE=1`。
 
-Normal 与 Newton 策略入口需要可用的 MUMPS 或 MKL 后端；辐射状示例不需要原生线性代数后端。
-构建 CLI 的完整示例：
-
-```bash
-cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
-```
-
-远程来源在上述列表中额外启用 `aoe-strategy-remote`；该 feature 不能代替运行时的
-`PSA_AOE_ALLOW_REMOTE=1`。
-
-两个 RSDss 示例（从仓库根执行）：
+两个 RSDss 示例（从资源目录的上一级执行）：
 
 ```bash
 tensoreval --df sparrowzz/dss/basic/aoe_low_voltage_cap_qsts.rss
 tensoreval --df sparrowzz/dss/basic/aoe_switch_control_qsts.rss
 ```
 
-只读示例的构建需显式使用 `--no-default-features` 与
-`--features tensoreval-cli,with_tsa,with_dsa,aoe-strategy`；开关写控制使用 Newton 法，
-还需启用 `with_dsa_mumps` 或 `with_dsa_mkl`。
+只读示例需要 AOE 策略能力；开关写控制使用 Newton 法，还需要 MUMPS 或 MKL 后端。
 
 实测结果：只读示例 `qsts_voltage` (8, 9)、`strategy_summary` (1, 2)、`strategy_step`
 (16, 16)，`scan_count=4`；开关示例 `qsts_voltage` (12, 9)、`strategy_summary` (1, 2)、

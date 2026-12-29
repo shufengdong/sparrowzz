@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>Embedded-Solver 数学求解案例 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a><a href="../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="../products/README.html">产品体系</a><a href="../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%A4%96%E9%83%A8%E6%B1%82%E8%A7%A3%E5%99%A8%E8%B0%83%E7%94%A8">外部求解器调用</a></li><li class="level-2"><a href="#%E9%80%9A%E7%94%A8%E6%A8%A1%E5%9E%8B%E6%A0%BC%E5%BC%8F">通用模型格式</a></li><li class="level-3"><a href="#leq-%E4%B8%8E-neq">LEQ 与 NEQ</a></li><li class="level-3"><a href="#nlp">NLP</a></li><li class="level-3"><a href="#milp">MILP</a></li><li class="level-2"><a href="#%E7%BB%93%E6%9E%9C%E6%AF%94%E5%AF%B9">结果比对</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/math/README.md">GitHub 原文 ↗</a><span>math/README.md</span></div><h1 id="embedded-solver-数学求解案例">Embedded-Solver 数学求解案例</h1>
 <p><a href="../docs/README.html">技术导航</a> · <a href="../products/power-system-engine.html">电力系统计算引擎产品</a> · <a href="../rustscript/docs/RustScript%E6%89%8B%E5%86%8C.html">RustScript 手册</a> · <a href="../rspower/docs/OPF.html">RSPower 最优潮流</a></p>
 <p>本目录按模型类型组织嵌入式高性能优化求解器（Embedded-Solver）的数学案例，涵盖方程求解、连续优化与混合整数优化。案例格式和外部求解器的实际调用方式见下文。</p>
@@ -43,7 +43,7 @@
 <h2 id="外部求解器调用">外部求解器调用</h2>
 <p>原有 <code>solver_embedded</code> 接口约定支持 <code>--leq</code>、<code>--neq</code>、<code>--nlp</code>、<code>--milp</code> 四种模式，每次至多选择一种。
 参数可以是模型文件路径，也可以是内联模型字符串。本目录只提供案例与格式说明，不提供该可执行文件；具体接口以使用的求解器为准。</p>
-<p>已具备相应外部求解器时，可在 <code>eig-rs</code> 仓库根目录运行：</p>
+<p>已具备相应外部求解器时，可在 名为 <code>sparrowzz</code> 的资源目录的上一级运行：</p>
 <pre><code class="language-bash">solver_embedded --leq sparrowzz/math/leq/examples/basic/linear_2x2.model
 solver_embedded --neq sparrowzz/math/neq/examples/basic/sqrt2.model
 solver_embedded --nlp sparrowzz/math/nlp/examples/basic/quad_unconstrained.model
@@ -72,4 +72,4 @@ solver_embedded --milp sparrowzz/math/milp/examples/basic/knapsack_3.model
 不同模型的变量顺序可能不同，应结合对应 <code>.model</code> 的变量声明比对；不要将整份 <code>.solution</code> 当作纯数值向量读取。
 各类型 README 进一步说明模型含义与案例目录。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../index.html">文档中心</a><a href="../../start.html#personal-editions">软件获取</a><a href="../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

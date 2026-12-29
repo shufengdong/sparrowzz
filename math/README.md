@@ -21,7 +21,7 @@
 原有 `solver_embedded` 接口约定支持 `--leq`、`--neq`、`--nlp`、`--milp` 四种模式，每次至多选择一种。
 参数可以是模型文件路径，也可以是内联模型字符串。本目录只提供案例与格式说明，不提供该可执行文件；具体接口以使用的求解器为准。
 
-已具备相应外部求解器时，可在 `eig-rs` 仓库根目录运行：
+已具备相应外部求解器时，可在 名为 `sparrowzz` 的资源目录的上一级运行：
 
 ```bash
 solver_embedded --leq sparrowzz/math/leq/examples/basic/linear_2x2.model

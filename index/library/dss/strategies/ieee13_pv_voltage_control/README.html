@@ -1,12 +1,12 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>IEEE13 光伏电压控制策略 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a><a href="../../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%8E%A7%E5%88%B6%E5%AF%B9%E8%B1%A1%E4%B8%8E%E7%AD%96%E7%95%A5">控制对象与策略</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81%E5%B7%A5%E5%86%B5%E4%B8%8E%E7%BB%93%E6%9E%9C">验证工况与结果</a></li><li class="level-2"><a href="#%E6%96%87%E4%BB%B6">文件</a></li><li class="level-2"><a href="#%E5%BD%93%E5%89%8D%E5%8E%9F%E7%94%9F%E5%85%A5%E5%8F%A3">当前原生入口</a></li><li class="level-2"><a href="#%E7%8B%AC%E7%AB%8B%E9%AA%8C%E6%94%B6">独立验收</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee13_pv_voltage_control/README.md">GitHub 原文 ↗</a><span>dss/strategies/ieee13_pv_voltage_control/README.md</span></div><h1 id="ieee13-光伏电压控制策略">IEEE13 光伏电压控制策略</h1>
 <p>当前案例按运行成功与有效输出验收，OpenDSS 独立对标工具及下述既有数值作为可选研究和历史记录；详见<a href="../../docs/example_acceptance.html">案例验收规则</a>。</p>
 <p>本目录保存 AI Agent 根据 ZJUDSS 仿真反馈生成并验证的最终 V3 AOE 策略及完整实验档案。<code>points.csv</code>、<code>model.csv</code> 与案例中冻结的 V3 逐字节一致；当前 <code>manifest.json</code> 的模型列表已统一改为 <code>control_models</code>。
 字段更名会改变清单字节及其 SHA-256，已有复验记录的清单引用已同步更新。这次格式迁移没有重新执行历史数值仿真。</p>
-<p>Git 保留维护的策略、场景、程序、说明及文档引用的 SVG；原始运行结果、迁移记录和冻结证据只在本地保留，见<a href="../../docs/documentation_maintenance.html#%E6%A1%88%E4%BE%8B%E8%B5%84%E6%BA%90%E4%B8%8E%E7%94%9F%E6%88%90%E7%89%A9">生成物约定</a>。本文的验证数据来自历史实验；原始结果及身份记录的链接需要本地资料。干净检出可以运行新的仿真，完整历史对照另需历史结果与身份记录。</p>
+<p>Git 保留维护的策略、场景、程序、说明及文档引用的 SVG；原始运行结果、迁移记录和冻结证据只在本地保留，见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/documentation_maintenance.md#%E6%A1%88%E4%BE%8B%E8%B5%84%E6%BA%90%E4%B8%8E%E7%94%9F%E6%88%90%E7%89%A9">生成物约定</a>。本文的验证数据来自历史实验；原始结果及身份记录的链接需要本地资料。干净检出可以运行新的仿真，完整历史对照另需历史结果与身份记录。</p>
 <p>生成、部署、评估及两次修订的完整记录见 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee13_pv_voltage_control/experiment_archive/Codex%E4%B8%8EAOE%E6%8E%A7%E5%88%B6%E7%AD%96%E7%95%A5%E9%97%AD%E7%8E%AF%E9%AA%8C%E8%AF%81%E6%A1%88%E4%BE%8B.md">案例过程</a>。V1～V3、校准与失败记录、全部场景和原始验证结果已集中迁入 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee13_pv_voltage_control/experiment_archive/README.md">完整实验档案</a>。迁移文件身份与检查结果见 <a class="unavailable" title="本地实验产物或未发布资源，请查看原文中的生成与验收说明。">档案迁移记录</a>。</p>
 <h2 id="控制对象与策略">控制对象与策略</h2>
 <ul>
@@ -72,35 +72,22 @@
 <code>tensoreval-hil --df --hil-config ieee13.toml ieee13.rss</code>，即可在外部 PLCC 执行 AOE；
 物理求解与后处理继续沿用原 RSS。独立 HIL 配置只描述控制器与通信，
 命令、后端和真实运行记录见 <a href="../../docs/tensoreval-hil.html">HIL 使用说明</a>及 <a href="../../hil/rss_controller/README.html">完整 RSS 控制器案例</a>。</p>
-<p>当前入口为 <a href="../../../../../dss/strategies/ieee13_pv_voltage_control/native/main.rss"><code>native/main.rss</code></a>，从 eig-rs 根目录由 <code>tensoreval</code> 直接执行。网络来自原 Rust 案例的 <code>psa/tests/bmopf/ieee13.json</code>，离线只将源幅值乘以 1.025，并新增同参数的 675 三相通用 GFL 光伏。<code>native/load_shape.csv</code> 逐项投影原 <code>validation_final.json</code>；V3 模型、点表与 20 s 命令延时保持原样。运行使用精确线路模型、<code>DUTY</code> / <code>TIME</code>、10 s 外部步长、120 步，并通过 <code>result_steps=&quot;all&quot;</code> 导出全部时步。</p>
-<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
-
-target/release/tensoreval --dataframe \
+<p>当前入口为 <a href="../../../../../dss/strategies/ieee13_pv_voltage_control/native/main.rss"><code>native/main.rss</code></a>，使用支持 AOE 策略和辐射状配网求解的 <code>tensoreval</code> 直接执行。网络来自原 Rust 案例的 <code>psa/tests/bmopf/ieee13.json</code>，离线只将源幅值乘以 1.025，并新增同参数的 675 三相通用 GFL 光伏。<code>native/load_shape.csv</code> 逐项投影原 <code>validation_final.json</code>；V3 模型、点表与 20 s 命令延时保持原样。以下命令从名为 <code>sparrowzz</code> 的资源目录的上一级执行。运行使用精确线路模型、<code>DUTY</code> / <code>TIME</code>、10 s 外部步长、120 步，并通过 <code>result_steps=&quot;all&quot;</code> 导出全部时步。</p>
+<pre><code class="language-bash">tensoreval --dataframe \
   sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss \
   --result-dir /tmp/ieee13-native-direct
 </code></pre>
 <p>检出后可直接运行，不需要先执行 Python。<code>import_bmopf</code> 会附加 PV 默认字段，RSS 显式选取原运行器使用的八列 IBR 数据，避免改变通用 PQ 模型。负荷扰动、AOE 扫描、候选值、队列延时、命令应用和交流潮流均在原生进程内执行；Python 只用于离线生成、运行身份检查及事后独立验收，不参与控制。</p>
-<p>正式取证使用薄启动脚本，运行目录必须不存在。脚本在原生 CLI 前后检查实际二进制及输入 SHA-256，并保存输入副本；不会把历史仿真结果用作运行输入：</p>
+<p>完整开发工作区中的正式取证使用薄启动脚本，运行目录必须不存在。脚本在原生 CLI 前后检查实际二进制及输入 SHA-256，并保存输入副本；不会把历史仿真结果用作运行输入：</p>
 <pre><code class="language-bash">CASE=sparrowzz/dss/strategies/ieee13_pv_voltage_control
-bash &quot;$CASE/run_native.sh&quot; target/release/tensoreval &quot;$CASE/results_native_validation_final&quot;
+bash &quot;$CASE/run_native.sh&quot; &quot;$(command -v tensoreval)&quot; &quot;$CASE/results_native_validation_final&quot;
 </code></pre>
 <p>主要输出为 <code>native_bus_phase.csv</code>、<code>native_ibr_state.csv</code>、<code>native_load_state.csv</code>、<code>native_summary.csv</code> 及 <code>native_strategy_*.csv</code>，包括全部时步的母线相、逆变器逐相设备状态、负荷请求、求解与动作审计。运行清单 <code>native_run_manifest.json</code> 冻结实际可执行文件、输入和原生产物身份，<code>input_snapshot/</code> 保存本轮输入副本。所有 <code>results_native_*/</code> 都是本地忽略的生成物。</p>
 <h2 id="独立验收">独立验收</h2>
-<p>编译当前 Rust 例程作为本轮独立对照，再运行验收。对照结果由当前原运行器重新计算，验收不读取历史运行数据：</p>
-<pre><code class="language-bash">cargo build -p psa --release --no-default-features \
-  --features aoe-strategy,tsa,mumps --example codex_aoe_voltage_case
-
-CASE=sparrowzz/dss/strategies/ieee13_pv_voltage_control
-python3 &quot;$CASE/scripts/verify_native.py&quot; &quot;$CASE/results_native_validation_final&quot; \
-  --runner target/release/examples/codex_aoe_voltage_case \
-  --reference &quot;$CASE/results_native_reference_validation_final&quot;
-python3 &quot;$CASE/scripts/test_native.py&quot; &quot;$CASE/results_native_validation_final&quot; \
-  --reference &quot;$CASE/results_native_reference_validation_final&quot;
-</code></pre>
+<p>独立对照采用原生 PSA 参考运行器重新计算结果，按以下物理量进行验收。开发复现方式见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee13_pv_voltage_control/experiment_archive/README.md">实验档案</a>。</p>
 <p>验收按物理身份核对120步全部有效母线相电压、逐相 IBR 有功和无功、总设备命令、损耗、控制动作计数、15个负荷请求回读、完整动作审计与两次20 s延时命令。负例包括错误策略哈希、非法测点相别、非空输出目录拒绝及逐时相电压篡改。验收报告记录原生二进制与本轮独立运行器的真实身份。</p>
 <p>2026-12-11 的当前原生入口验收已实际完成120步：4920条母线相电压、360条逆变器逐相状态、1800条负荷状态、240条电容状态及124条动作审计。与本轮重新运行的 Rust 例程相比，最大电压差为 $9.10\times10^{-13}$ V，动作审计逐字段一致；两次无功动作分别在30 s与270 s执行，均经历20 s延时。四项负例均按预期拒绝。该记录对应二进制 SHA-256 <code>3fa8bcd032935e71f8902fd976d0ac2d133f48fb7ba3810e516e63423aa9729e</code>，完整身份与报告保存在本地 <code>results_native_validation_final_20261211/</code>。上方历史实验表格继续保留原历史口径；当前入口验收以本轮原运行器重新计算的数据为准。</p>
 <p><a href="../../../../../dss/strategies/ieee13_pv_voltage_control/native/input_manifest.json"><code>native/input_manifest.json</code></a> 登记源网络及输入哈希；<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee13_pv_voltage_control/scripts/prepare_native.py"><code>scripts/prepare_native.py</code></a> 只在有意更新派生静态输入时离线执行。原始场景、最终策略或源网络发生变化时，应重新生成输入、运行完整验收，并检查实际物理结果。</p>
 <p>旧 Rust 运行器及历史实验重放说明仍保留在 <a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/strategies/ieee13_pv_voltage_control/experiment_archive/README.md">实验档案</a>。接口说明见 <a href="../../docs/aoe_custom_strategy.html">AOE 自定义策略指南</a>。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html#personal-editions">软件获取</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

@@ -20,7 +20,7 @@
 显式场景、服务、控制器入口各自解析参数，不共享一套通用选项。
 `--study` 在 HIL 中指定 `hil-study-v1` JSON，不是普通 `tensoreval` 的研究选择器。
 转换、DSS 审计等工具命令继续使用普通 `tensoreval`。`--help` 可查看当前程序的入口与选项，
-实际可用能力还须与[构建功能](tensoreval-hil.md#二进制能力与开发构建)一致。
+实际可用能力还须与[运行能力](tensoreval-hil.md#软件运行能力)一致。
 
 ## 配置入口与路径基准
 
@@ -91,7 +91,7 @@ DI 映射元件须由实物终端在 `owns` 中认领。纯虚拟终端场景使
 
 ### 直接运行原输入
 
-从 eig-rs 根目录执行，脚本的普通相对路径与 tensoreval 一样基于当前工作目录：
+从 名为 `sparrowzz` 的资源目录的上一级执行，脚本的普通相对路径与 tensoreval 一样基于当前工作目录：
 
 ```bash
 tensoreval-hil --df sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss \
@@ -288,6 +288,6 @@ HTTP 与 CLI 批量执行共用服务合同；完整 spec、模型登记、端�
 ## 维护依据
 
 本页是手写用户参考。参数变化须对照正式 CLI、`script::cli`、`kernel::scenario`、
-`service::controller_study::simulation` 与服务 schema 同步更新；不从默认 feature 或案例名称推导能力。
+`service::controller_study::simulation` 与服务 schema 同步更新；以实际软件能力为准。
 执行库线程与远端状态协议见[模块合同](../../../psa-hil/docs/tensoreval-input.md)，
 开发回归与资源维护见[测试说明](../../../psa-hil/tests/README.md)。

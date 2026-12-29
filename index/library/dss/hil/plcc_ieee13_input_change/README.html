@@ -1,11 +1,11 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>IEEE13 输入变化触发的 IEC104 闭环 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a><a href="../../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C">运行</a></li><li class="level-2"><a href="#%E8%BE%93%E5%85%A5%E4%B8%8E%E7%BB%93%E6%9E%9C">输入与结果</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/hil/plcc_ieee13_input_change/README.md">GitHub 原文 ↗</a><span>dss/hil/plcc_ieee13_input_change/README.md</span></div><h1 id="ieee13-输入变化触发的-iec104-闭环">IEEE13 输入变化触发的 IEC104 闭环</h1>
 <p>本案例目录包含全部网络、曲线、AOE、测点和通道输入，可以整体复制到任意目录。
-运行只需要含 <code>plcc-iec104</code> 的 <code>tensoreval-hil</code> 和含内置 MQTT（<code>with_mqttd</code>）的 <code>plcc</code>。
-无需 Cargo、Python、原仓库目录或输入生成步骤。</p>
+运行只需要支持 IEC104 的 <code>tensoreval-hil</code> 和具有内置 MQTT 的 <code>plcc</code>。
+无需 Python、原仓库目录或输入生成步骤。</p>
 <h2 id="运行">运行</h2>
 <p>终端一进入本目录执行：</p>
 <pre><code class="language-bash">tensoreval-hil controller --config hil.toml --out /tmp/hil-ieee13-run
@@ -26,4 +26,4 @@
 其中原路径和摘要没有改写，正常启动不读取这些记录或执行参照比较。</p>
 <p>目录索引及二进制能力见 <a href="../README.html">HIL 案例总览</a>。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html#personal-editions">软件获取</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

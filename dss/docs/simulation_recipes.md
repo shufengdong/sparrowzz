@@ -65,7 +65,7 @@ pf_para = with_columns(
 );
 ```
 
-构建时启用 `with_dsa_mumps` 或 `with_dsa_mkl`。输入表和结果契约与 radial 版本相同，
+需要支持 MUMPS 或 MKL 数值后端的软件版本。输入表和结果契约与 radial 版本相同，
 因此同一份 RSS 数据准备可以复用。两种算法的迭代路径和收敛域不同，不应要求迭代次数完全
 一致。
 
@@ -177,7 +177,7 @@ harmonic_para = with_columns(
 
 倒数第二个 `storage` 是空 `monitor` 占位。完整例子见
 [`../basic/ieee13_harmonic.rss`](../basic/ieee13_harmonic.rss) 和
-[`../basic/ieee34_harmonic.rss`](../basic/ieee34_harmonic.rss)。整网谐波应使用 release 构建。
+[`../basic/ieee34_harmonic.rss`](../basic/ieee34_harmonic.rss)。整网谐波应使用正式发行的优化版本。
 
 ## 5. 单相接地短路
 
@@ -402,10 +402,4 @@ tensoreval --result-dir path/to/results path/to/case.rssbundle
 `--result-dir` 默认写 CSV；任一所选结果含 List/Struct 等嵌套列时必须显式加
 `--output-format parquet`，不支持自动把嵌套值转字符串。
 
-Normal（`current_injection`）、Newton 和状态估计需要安装包含 Native 稀疏后端（MUMPS 或 MKL）的版本。谐波和大模型使用发布版
-`tensoreval`。构建发布 CLI 时显式关闭默认 features：
-
-```bash
-cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
-```
+Normal（`current_injection`）、Newton 和状态估计需要安装包含 Native 稀疏后端（MUMPS 或 MKL）的版本。谐波和大模型使用相应的 TensorEval 发布版。

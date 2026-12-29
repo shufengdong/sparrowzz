@@ -3,7 +3,7 @@
 本页是 PSA 分析函数与 RSS 门面的共享参考，实际可调用范围还取决于目标程序的功能集合。普通脚本见 [tensoreval](tensoreval.md)，外部控制见 [HIL](tensoreval-hil.md)；HELICS 按其[角色与输入合同](tensoreval-helics.md)组织联合研究。
 
 本参考对应 `tensoreval --dataframe` 当前公开的 RSDss DSA 分派。所有函数都
-需要 `with_dsa`；Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计
+需要配电网分析能力；Normal（`current_injection`）与 Newton 的静态潮流、QSTS 和状态估计
 还需要 Native 稀疏后端（MUMPS 或 Intel MKL）。
 
 ## 阅读规则
@@ -192,7 +192,7 @@ URL 形式仍只下载一个 source，不能解析远程目录中的相对 inclu
 `newton` 为完整 Newton。字段缺失、零行或首行 null 时默认 Normal。字符串会去除首尾空白并
 按 ASCII 大小写不敏感规则匹配，例如 ` Normal `、`RADIAL` 和 `Newton` 均有效；空字符串、
 未知值和非字符串会被通用入口拒绝。Normal 与 Newton 都需要 Native 稀疏后端
-（`with_dsa_mumps` 或 `with_dsa_mkl`），辐射状算法不需要该后端。
+（MUMPS 或 MKL），辐射状算法不需要该后端。
 
 `ds_radial_pf` 固定前推回代法，`ds_newton_raphson_pf` 固定完整 Newton，均忽略
 `para.algorithm`，即使它与函数名冲突也不能切换算法。已登记门面的参数卡须读取

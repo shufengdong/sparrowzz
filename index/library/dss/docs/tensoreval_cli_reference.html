@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>tensoreval 命令行使用与暂态仿真参考 | SparrowZz</title><link rel="icon" href="../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
-<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#0-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B%E8%BF%90%E8%A1%8C%E4%BB%93%E5%BA%93%E4%B8%AD%E7%9A%84-bundle-%E5%B9%B6%E4%BF%9D%E5%AD%98%E7%BB%93%E6%9E%9C">0. 快速开始：运行仓库中的 bundle 并保存结果</a></li><li class="level-2"><a href="#1-%E6%9E%84%E5%BB%BA%E8%83%BD%E5%8A%9B">1. 构建能力</a></li><li class="level-3"><a href="#11-%E9%85%8D%E7%94%B5%E4%BB%BF%E7%9C%9F%E5%8A%9F%E8%83%BD">1.1 配电仿真功能</a></li><li class="level-2"><a href="#2-%E8%BE%93%E5%85%A5%E6%A8%A1%E5%BC%8F">2. 输入模式</a></li><li class="level-3"><a href="#21-%E5%91%BD%E4%BB%A4%E8%A1%8C-dataframe-%E8%BE%93%E5%85%A5">2.1 命令行 DataFrame 输入</a></li><li class="level-3"><a href="#22-%E5%B8%B8%E7%94%A8%E6%89%A7%E8%A1%8C%E5%8F%82%E6%95%B0%E9%80%9F%E6%9F%A5">2.2 常用执行参数速查</a></li><li class="level-2"><a href="#3-%E8%BE%93%E5%87%BA%E5%8D%8F%E8%AE%AE">3. 输出协议</a></li><li class="level-3"><a href="#31-%E7%BB%88%E7%AB%AF%E6%98%BE%E7%A4%BA%E4%B8%8E%E6%96%87%E4%BB%B6%E8%BE%93%E5%87%BA">3.1 终端显示与文件输出</a></li><li class="level-3"><a href="#32-%E5%85%A8%E9%83%A8%E7%BB%93%E6%9E%9C%E7%9A%84%E8%8C%83%E5%9B%B4">3.2 “全部结果”的范围</a></li><li class="level-3"><a href="#33-%E4%BF%9D%E5%AD%98%E6%A0%BC%E5%BC%8F">3.3 保存格式</a></li><li class="level-3"><a href="#34-%E7%9B%AE%E5%BD%95%E8%A6%86%E7%9B%96%E5%92%8C%E5%A4%B1%E8%B4%A5%E8%A1%8C%E4%B8%BA">3.4 目录、覆盖和失败行为</a></li><li class="level-2"><a href="#4-dssrss-%E8%BD%AC%E6%8D%A2">4. DSS→RSS 转换</a></li><li class="level-2"><a href="#5-%E6%9A%82%E6%80%81%E4%BB%BF%E7%9C%9F%E7%9A%84%E4%B8%89%E7%A7%8D%E5%85%A5%E5%8F%A3">5. 暂态仿真的三种入口</a></li><li class="level-2"><a href="#6-dss-dynamicdynamics-%E8%BE%93%E5%85%A5%E8%A6%81%E6%B1%82">6. DSS Dynamic/Dynamics 输入要求</a></li><li class="level-2"><a href="#7-%E6%98%BE%E5%BC%8F-dataframe-%E6%9A%82%E6%80%81%E8%BE%93%E5%85%A5">7. 显式 DataFrame 暂态输入</a></li><li class="level-2"><a href="#8-%E6%9A%82%E6%80%81%E8%BE%93%E5%87%BA%E5%8F%8A%E7%89%88%E6%9C%AC%E6%89%A9%E5%B1%95">8. 暂态输出及版本扩展</a></li><li class="level-2"><a href="#9-%E6%9A%82%E6%80%81%E7%BB%93%E6%9E%9C%E9%80%89%E6%8B%A9%E4%B8%8E%E9%AA%8C%E6%94%B6">9. 暂态结果选择与验收</a></li><li class="level-2"><a href="#10-%E5%B7%B2%E5%AF%BC%E5%87%BA-dss-%E7%BB%93%E6%9E%9C%E7%9A%84%E8%AF%AD%E4%B9%89%E5%AE%A1%E8%AE%A1">10. 已导出 DSS 结果的语义审计</a></li><li class="level-2"><a href="#11-%E5%B8%B8%E8%A7%81%E7%94%A8%E6%B3%95%E9%97%AE%E9%A2%98">11. 常见用法问题</a></li><li class="level-2"><a href="#12-%E6%9C%AC%E9%A1%B5%E5%AF%B9%E5%BA%94%E5%AE%9E%E7%8E%B0">12. 本页对应实现</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/tensoreval_cli_reference.md">GitHub 原文 ↗</a><span>dss/docs/tensoreval_cli_reference.md</span></div><h1 id="tensoreval-命令行使用与暂态仿真参考">tensoreval 命令行使用与暂态仿真参考</h1>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../index.html#products">软件产品</a><a href="../../../../index.html#grid">主配微仿真</a><a href="../../../../index.html#cases">应用案例</a><a href="../../../../index.html#reference">参考平台</a><a href="../../index.html">技术文档</a><a href="../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../index.html">← 文档中心</a><a href="../../products/README.html">产品体系</a><a href="../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#0-%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B%E8%BF%90%E8%A1%8C%E4%BB%93%E5%BA%93%E4%B8%AD%E7%9A%84-bundle-%E5%B9%B6%E4%BF%9D%E5%AD%98%E7%BB%93%E6%9E%9C">0. 快速开始：运行仓库中的 bundle 并保存结果</a></li><li class="level-2"><a href="#1-%E8%BF%90%E8%A1%8C%E8%83%BD%E5%8A%9B">1. 运行能力</a></li><li class="level-3"><a href="#11-%E9%85%8D%E7%94%B5%E4%BB%BF%E7%9C%9F%E5%8A%9F%E8%83%BD">1.1 配电仿真功能</a></li><li class="level-2"><a href="#2-%E8%BE%93%E5%85%A5%E6%A8%A1%E5%BC%8F">2. 输入模式</a></li><li class="level-3"><a href="#21-%E5%91%BD%E4%BB%A4%E8%A1%8C-dataframe-%E8%BE%93%E5%85%A5">2.1 命令行 DataFrame 输入</a></li><li class="level-3"><a href="#22-%E5%B8%B8%E7%94%A8%E6%89%A7%E8%A1%8C%E5%8F%82%E6%95%B0%E9%80%9F%E6%9F%A5">2.2 常用执行参数速查</a></li><li class="level-2"><a href="#3-%E8%BE%93%E5%87%BA%E5%8D%8F%E8%AE%AE">3. 输出协议</a></li><li class="level-3"><a href="#31-%E7%BB%88%E7%AB%AF%E6%98%BE%E7%A4%BA%E4%B8%8E%E6%96%87%E4%BB%B6%E8%BE%93%E5%87%BA">3.1 终端显示与文件输出</a></li><li class="level-3"><a href="#32-%E5%85%A8%E9%83%A8%E7%BB%93%E6%9E%9C%E7%9A%84%E8%8C%83%E5%9B%B4">3.2 “全部结果”的范围</a></li><li class="level-3"><a href="#33-%E4%BF%9D%E5%AD%98%E6%A0%BC%E5%BC%8F">3.3 保存格式</a></li><li class="level-3"><a href="#34-%E7%9B%AE%E5%BD%95%E8%A6%86%E7%9B%96%E5%92%8C%E5%A4%B1%E8%B4%A5%E8%A1%8C%E4%B8%BA">3.4 目录、覆盖和失败行为</a></li><li class="level-2"><a href="#4-dssrss-%E8%BD%AC%E6%8D%A2">4. DSS→RSS 转换</a></li><li class="level-2"><a href="#5-%E6%9A%82%E6%80%81%E4%BB%BF%E7%9C%9F%E7%9A%84%E4%B8%89%E7%A7%8D%E5%85%A5%E5%8F%A3">5. 暂态仿真的三种入口</a></li><li class="level-2"><a href="#6-dss-dynamicdynamics-%E8%BE%93%E5%85%A5%E8%A6%81%E6%B1%82">6. DSS Dynamic/Dynamics 输入要求</a></li><li class="level-2"><a href="#7-%E6%98%BE%E5%BC%8F-dataframe-%E6%9A%82%E6%80%81%E8%BE%93%E5%85%A5">7. 显式 DataFrame 暂态输入</a></li><li class="level-2"><a href="#8-%E6%9A%82%E6%80%81%E8%BE%93%E5%87%BA%E5%8F%8A%E7%89%88%E6%9C%AC%E6%89%A9%E5%B1%95">8. 暂态输出及版本扩展</a></li><li class="level-2"><a href="#9-%E6%9A%82%E6%80%81%E7%BB%93%E6%9E%9C%E9%80%89%E6%8B%A9%E4%B8%8E%E9%AA%8C%E6%94%B6">9. 暂态结果选择与验收</a></li><li class="level-2"><a href="#10-%E5%B7%B2%E5%AF%BC%E5%87%BA-dss-%E7%BB%93%E6%9E%9C%E7%9A%84%E8%AF%AD%E4%B9%89%E5%AE%A1%E8%AE%A1">10. 已导出 DSS 结果的语义审计</a></li><li class="level-2"><a href="#11-%E5%B8%B8%E8%A7%81%E7%94%A8%E6%B3%95%E9%97%AE%E9%A2%98">11. 常见用法问题</a></li><li class="level-2"><a href="#12-%E6%9C%AC%E9%A1%B5%E5%AF%B9%E5%BA%94%E5%AE%9E%E7%8E%B0">12. 本页对应实现</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/tensoreval_cli_reference.md">GitHub 原文 ↗</a><span>dss/docs/tensoreval_cli_reference.md</span></div><h1 id="tensoreval-命令行使用与暂态仿真参考">tensoreval 命令行使用与暂态仿真参考</h1>
 <p>本文描述单进程仿真工具 <code>tensoreval</code>。外部 PLCC 闭环、保护策略场景及实时循环使用
 <a href="tensoreval-hil.html"><code>tensoreval-hil</code></a>，HELICS 联合仿真使用 <a href="tensoreval-helics.html"><code>tensoreval-helics</code></a>。
 初次使用先看<a href="tensoreval.html">场景与运行主指南</a>；跨工具的选择见<a href="README.html">三个工具总索引</a>。
@@ -18,29 +18,20 @@
 <code>--result-dir</code> 用于完整脚本的具名表导出；HIL 场景和 IEC104 文件试验使用 <code>--out</code>，
 具体入口选择见<a href="tensoreval-hil.html#%E9%80%89%E6%8B%A9%E8%BE%93%E5%85%A5%E5%85%A5%E5%8F%A3">HIL 使用说明</a>。</p>
 <h2 id="0-快速开始运行仓库中的-bundle-并保存结果">0. 快速开始：运行仓库中的 bundle 并保存结果</h2>
-<p>获取相应版本的程序及运行库后，按照本页的构建和功能说明核对所需能力。
+<p>获取相应版本的程序及运行库后，按照本页的功能说明核对所需能力。
 首次选择输入、运行示例与结果判读统一见 <a href="tensoreval.html">tensoreval 主指南</a>。
-本页维护参数组合、构建功能和输出合同；结果范围、格式与覆盖规则见<a href="#3-%E8%BE%93%E5%87%BA%E5%8D%8F%E8%AE%AE">输出协议</a>。</p>
-<h2 id="1-构建能力">1. 构建能力</h2>
-<p>配电网分析、DSS 直接执行、DSS→RSS 转换和 <code>.rssbundle</code> 运行要求发布版包含 <code>with_dsa</code>。
-Normal（<code>current_injection</code>）与 Newton 的静态潮流、QSTS 和状态估计还要求 Native 稀疏后端
-（MUMPS 或 Intel MKL）。没有所需 feature
-时工具明确失败，不会改用另一种算法。</p>
-<p>在仓库根目录构建常用的 MUMPS 发布版：</p>
-<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
-</code></pre>
-<p>仅使用辐射状求解器、不需要 Native 稀疏后端时：</p>
-<pre><code class="language-bash">cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,aoe-strategy --bin tensoreval
-</code></pre>
-<p>所有 <code>tensoreval</code> 构建都必须显式关闭默认 features；常规构建同时启用 <code>with_tsa</code>、
-<code>with_dsa</code> 和 <code>aoe-strategy</code>。无 Native 后端的构建仍须让案例明确选择辐射状求解器；
-<code>--solver</code> 是转换参数，不能直接加在运行已有 bundle 的命令上来覆盖算法。
-用 <code>tensoreval --help</code> 查看当前二进制实际提供的参数；feature 不同，可用参数和能力也可能不同。</p>
-<p>上述常规构建启用 AOE 接口，不保证包含模型所需的 MILP/NLP 优化后端。
-MILP 可额外启用 <code>eig-aoe/milp_highs-static</code>，Ipopt/MUMPS 可用 <code>eig-aoe/mumps-static</code>；
-与物理潮流 MUMPS 的区别及完整构建例子见<a href="native_workflow_reference.html">原生工作流参考</a>。</p>
+本页维护参数组合、运行能力和输出合同；结果范围、格式与覆盖规则见<a href="#3-%E8%BE%93%E5%87%BA%E5%8D%8F%E8%AE%AE">输出协议</a>。</p>
+<h2 id="1-运行能力">1. 运行能力</h2>
+<p>获取适合所用操作系统、CPU 架构和研究需求的 TensorEval 软件及配套运行库。
+配电网分析、DSS 直接执行、DSS→RSS 转换和 <code>.rssbundle</code> 运行需要 DSA 能力。
+Normal（<code>current_injection</code>）与 Newton 的静态潮流、QSTS 和状态估计需要
+MUMPS 或 Intel MKL 稀疏数值后端。仅包含辐射状求解能力的版本须由案例明确选择辐射状算法。
+缺少所需能力时工具明确失败。</p>
+<p><code>--solver</code> 是转换参数，已有 bundle 使用其中声明的算法；
+用 <code>tensoreval --help</code> 查看所安装版本的实际可用参数。
+AOE 策略接口、物理潮流和 MILP/NLP 优化分别有能力要求。
+MILP 模型需要 HiGHS 或相应整数优化后端，NLP 模型需要相应非线性优化后端，
+详见<a href="native_workflow_reference.html">原生工作流参考</a>。</p>
 <p><code>--dir</code> 和 <code>--url</code> 当前不参与 RSDss 执行；本地脚本使用位置参数和 <code>#include</code>，远程脚本片段
 使用 <code>#include_url</code>。<code>--complex</code> 是普通 Tensor/VM 模式的兼容参数，当前不改变实数、复数或
 RSDss DataFrame 的执行路径。</p>
@@ -122,7 +113,7 @@ RSDss DataFrame 的执行路径。</p>
 <tr>
 <td>原生 AOE 工作流、批量物理及候选事务</td>
 <td><code>aoe_workflow</code>、<code>ds_pf_batch</code>、<code>ds_aoe_snapshot</code></td>
-<td>要求 <code>aoe-strategy</code>；直接 RSS 调用，尚未登记受管门面</td>
+<td>要求 AOE 策略能力；直接 RSS 调用，尚未登记受管门面</td>
 </tr>
 </tbody>
 </table></div>
@@ -267,9 +258,7 @@ RSDss DataFrame 的执行路径。</p>
 </tr>
 </tbody>
 </table></div>
-<p>转换专用参数见第 4 节。内部性能分析构建启用 <code>qsts-performance</code> 后，额外提供隐藏参数
-<code>--qsts-profile-output FILE</code>；它要求 <code>--df</code>，在普通 DataFrame 脚本成功后写出 QSTS 性能
-JSON，不是仿真结果表。父目录须预先存在；直接 <code>.dss</code> 和 bundle 分支不会执行该性能输出逻辑。</p>
+<p>转换专用参数见第 4 节。</p>
 <h2 id="3-输出协议">3. 输出协议</h2>
 <h3 id="31-终端显示与文件输出">3.1 终端显示与文件输出</h3>
 <p>不指定 <code>--result-dir</code> 时，CLI 不主动导出结果表文件，也不会自动写入 bundle 目录；
@@ -873,4 +862,4 @@ OpenDSS 数值、动作顺序、动作次数、终态和独立目录自执行门
 <li><a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/ml/expr_df.rs">DataFrame 最大依赖层输出</a>、<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/ml/query/input.rs">输入文件读取</a>与<a href="https://github.com/shufengdong/eig-rc/blob/master/mems/src/ml/parse/includes.rs">局部 include 展开</a></li>
 </ul>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html#personal-editions">软件获取</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

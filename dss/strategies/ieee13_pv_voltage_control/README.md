@@ -61,43 +61,28 @@ IEEE13 改造馈线，675 接入 3 MW 光伏，逆变器容量 3.6 MVA，原始�
 物理求解与后处理继续沿用原 RSS。独立 HIL 配置只描述控制器与通信，
 命令、后端和真实运行记录见 [HIL 使用说明](../../docs/tensoreval-hil.md)及 [完整 RSS 控制器案例](../../hil/rss_controller/README.md)。
 
-当前入口为 [`native/main.rss`](native/main.rss)，从 eig-rs 根目录由 `tensoreval` 直接执行。网络来自原 Rust 案例的 `psa/tests/bmopf/ieee13.json`，离线只将源幅值乘以 1.025，并新增同参数的 675 三相通用 GFL 光伏。`native/load_shape.csv` 逐项投影原 `validation_final.json`；V3 模型、点表与 20 s 命令延时保持原样。运行使用精确线路模型、`DUTY` / `TIME`、10 s 外部步长、120 步，并通过 `result_steps="all"` 导出全部时步。
+当前入口为 [`native/main.rss`](native/main.rss)，使用支持 AOE 策略和辐射状配网求解的 `tensoreval` 直接执行。网络来自原 Rust 案例的 `psa/tests/bmopf/ieee13.json`，离线只将源幅值乘以 1.025，并新增同参数的 675 三相通用 GFL 光伏。`native/load_shape.csv` 逐项投影原 `validation_final.json`；V3 模型、点表与 20 s 命令延时保持原样。以下命令从名为 `sparrowzz` 的资源目录的上一级执行。运行使用精确线路模型、`DUTY` / `TIME`、10 s 外部步长、120 步，并通过 `result_steps="all"` 导出全部时步。
 
 ```bash
-cargo build -p mems --release --no-default-features \
-  --features tensoreval-cli,with_tsa,with_dsa,with_dsa_mumps,aoe-strategy --bin tensoreval
-
-target/release/tensoreval --dataframe \
+tensoreval --dataframe \
   sparrowzz/dss/strategies/ieee13_pv_voltage_control/native/main.rss \
   --result-dir /tmp/ieee13-native-direct
 ```
 
 检出后可直接运行，不需要先执行 Python。`import_bmopf` 会附加 PV 默认字段，RSS 显式选取原运行器使用的八列 IBR 数据，避免改变通用 PQ 模型。负荷扰动、AOE 扫描、候选值、队列延时、命令应用和交流潮流均在原生进程内执行；Python 只用于离线生成、运行身份检查及事后独立验收，不参与控制。
 
-正式取证使用薄启动脚本，运行目录必须不存在。脚本在原生 CLI 前后检查实际二进制及输入 SHA-256，并保存输入副本；不会把历史仿真结果用作运行输入：
+完整开发工作区中的正式取证使用薄启动脚本，运行目录必须不存在。脚本在原生 CLI 前后检查实际二进制及输入 SHA-256，并保存输入副本；不会把历史仿真结果用作运行输入：
 
 ```bash
 CASE=sparrowzz/dss/strategies/ieee13_pv_voltage_control
-bash "$CASE/run_native.sh" target/release/tensoreval "$CASE/results_native_validation_final"
+bash "$CASE/run_native.sh" "$(command -v tensoreval)" "$CASE/results_native_validation_final"
 ```
 
 主要输出为 `native_bus_phase.csv`、`native_ibr_state.csv`、`native_load_state.csv`、`native_summary.csv` 及 `native_strategy_*.csv`，包括全部时步的母线相、逆变器逐相设备状态、负荷请求、求解与动作审计。运行清单 `native_run_manifest.json` 冻结实际可执行文件、输入和原生产物身份，`input_snapshot/` 保存本轮输入副本。所有 `results_native_*/` 都是本地忽略的生成物。
 
 ## 独立验收
 
-编译当前 Rust 例程作为本轮独立对照，再运行验收。对照结果由当前原运行器重新计算，验收不读取历史运行数据：
-
-```bash
-cargo build -p psa --release --no-default-features \
-  --features aoe-strategy,tsa,mumps --example codex_aoe_voltage_case
-
-CASE=sparrowzz/dss/strategies/ieee13_pv_voltage_control
-python3 "$CASE/scripts/verify_native.py" "$CASE/results_native_validation_final" \
-  --runner target/release/examples/codex_aoe_voltage_case \
-  --reference "$CASE/results_native_reference_validation_final"
-python3 "$CASE/scripts/test_native.py" "$CASE/results_native_validation_final" \
-  --reference "$CASE/results_native_reference_validation_final"
-```
+独立对照采用原生 PSA 参考运行器重新计算结果，按以下物理量进行验收。开发复现方式见[实验档案](experiment_archive/README.md)。
 
 验收按物理身份核对120步全部有效母线相电压、逐相 IBR 有功和无功、总设备命令、损耗、控制动作计数、15个负荷请求回读、完整动作审计与两次20 s延时命令。负例包括错误策略哈希、非法测点相别、非空输出目录拒绝及逐时相电压篡改。验收报告记录原生二进制与本轮独立运行器的真实身份。
 

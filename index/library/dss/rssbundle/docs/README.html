@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>OpenDSS 官方发行文件转换清单 | SparrowZz</title><link rel="icon" href="../../../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../../../index.html#products">软件产品</a><a href="../../../../../index.html#grid">主配微仿真</a><a href="../../../../../index.html#cases">应用案例</a><a href="../../../../../index.html#reference">参考平台</a><a href="../../../index.html">技术文档</a><a href="../../../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
 <main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../../../index.html">← 文档中心</a><a href="../../../products/README.html">产品体系</a><a href="../../../docs/README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E6%9D%A5%E6%BA%90%E5%92%8C%E8%8C%83%E5%9B%B4">来源和范围</a></li><li class="level-2"><a href="#%E7%BB%93%E6%9E%9C">结果</a></li><li class="level-2"><a href="#%E8%BF%90%E8%A1%8C%E4%B8%80%E4%B8%AA%E5%8C%85">运行一个包</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81%E4%B8%8E%E7%A0%94%E7%A9%B6%E8%BE%B9%E7%95%8C">验证与研究边界</a></li><li class="level-2"><a href="#%E6%94%AF%E6%8C%81%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%89%AB%E6%8F%8F">支持范围与扫描</a></li><li class="level-3"><a href="#%E9%A1%B9%E7%9B%AE%E6%94%AF%E6%8C%81%E8%8C%83%E5%9B%B4%E6%8E%92%E9%99%A4">项目支持范围排除</a></li><li class="level-3"><a href="#ncim-%E6%9A%82%E7%BC%93">NCIM 暂缓</a></li><li class="level-3"><a href="#windgen-%E6%9A%82%E7%BC%93">WindGen 暂缓</a></li><li class="level-2"><a href="#%E6%96%87%E6%A1%A3%E4%B8%8E%E8%AF%81%E6%8D%AE%E7%BB%B4%E6%8A%A4">文档与证据维护</a></li><li class="level-2"><a href="#%E6%96%87%E6%A1%A3%E4%B8%8E%E8%AF%81%E6%8D%AE%E7%B4%A2%E5%BC%95">文档与证据索引</a></li><li class="level-2"><a href="#%E6%8C%89%E4%B8%BB%E9%A2%98%E6%9F%A5%E8%AF%81%E6%8D%AE">按主题查证据</a></li><li class="level-2"><a href="#%E6%8C%89%E9%98%B6%E6%AE%B5%E6%9F%A5%E5%8E%86%E5%8F%B2">按阶段查历史</a></li><li class="level-2"><a href="#%E7%BB%B4%E6%8A%A4%E7%BA%A6%E5%AE%9A">维护约定</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/README.md">GitHub 原文 ↗</a><span>dss/rssbundle/docs/README.md</span></div><h1 id="opendss-官方发行文件转换清单">OpenDSS 官方发行文件转换清单</h1>
 <p>父目录 <code>rssbundle/</code> 保存 <code>tensoreval</code> 严格转换并按各自合同验收的便携 <code>rssbundle</code>、来源清单与固定参考证据。
 正常运行使用已发布包；转换、参考采集与发布扫描属于开发维护。</p>
@@ -50,7 +50,7 @@
 完整模型只有在调用方明确研究、依赖闭合且语义可表达时才能继续评估，不能给任意片段补 Solve 凑数。
 详细字段、首诊断解释和筛选规则见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/publication-reference.md">发布与扫描参考</a>。</p>
 <h2 id="运行一个包">运行一个包</h2>
-<p>以下命令从 eig-rs 根目录执行，程序已加入 <code>PATH</code>：</p>
+<p>以下命令从 名为 <code>sparrowzz</code> 的资源目录的上一级执行，程序已加入 <code>PATH</code>：</p>
 <pre><code class="language-bash">tensoreval --result-dir /tmp/ieee13-bundle --output-format parquet   sparrowzz/dss/rssbundle/IEEETestCases/13Bus/IEEE13Nodeckt.rssbundle
 </code></pre>
 <p>选择其他案例时，替换为相应 <code>.rssbundle</code> 目录。复制时保留整包，不能只取其中的 RSS 或输入表。
@@ -94,7 +94,7 @@ CLI 省略 <code>--scope</code> 时只检查 <code>unsupported</code>，重试�
 <li><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/publication-reference.md">发布与扫描参考</a>：清单字段、筛选、研究范围与维护入口。</li>
 <li><a href="#%E6%8C%89%E4%B8%BB%E9%A2%98%E6%9F%A5%E8%AF%81%E6%8D%AE">主题证据和历史进展索引</a>：按研究主题查发布记录，按轮次查过程与旧审计。</li>
 <li><a href="../../docs/dss_to_rss.html">转换参考</a>、<a href="../../docs/opendss_compatibility_matrix.html">兼容矩阵</a>：长期可用的转换合同和能力边界。</li>
-<li><a href="../../docs/documentation_maintenance.html">资源与发布维护</a>：输入、生成物、证据与 Git 边界。</li>
+<li><a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/documentation_maintenance.md">资源与发布维护</a>：输入、生成物、证据与 Git 边界。</li>
 </ul>
 <p>机器证据集中于 <code>rssbundle/evidence/</code>；分类、旧文件名映射和 gzip 身份见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/rssbundle/docs/evidence-files.md">机器证据索引</a>。
 JSON 解压内容、CSV、参考归档与 bundle 内容分别保留原身份，不改写旧数值或发布结论。</p>
@@ -192,6 +192,6 @@ CSV 与参考归档仍保留在 <code>rssbundle/</code> 根目录；裸文件名
 <h2 id="维护约定">维护约定</h2>
 <p>新增证据并入相应主题，保留独立记录锚点、研究范围和原始资源链接；主题发生实质分化时再新增页面。
 当前数量更新清单和目录入口，不逐页回填历史发布计数。长期规则维护在发布参考及共享转换/验收合同，
-历史报告不继续充当现行待办。操作、生成物和提交检查见<a href="../../docs/documentation_maintenance.html">资源维护</a>。</p>
+历史报告不继续充当现行待办。操作、生成物和提交检查见<a href="https://github.com/shufengdong/sparrowzz/blob/master/dss/docs/documentation_maintenance.md">资源维护</a>。</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
+<footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../../index.html">文档中心</a><a href="../../../../start.html#personal-editions">软件获取</a><a href="../../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>
