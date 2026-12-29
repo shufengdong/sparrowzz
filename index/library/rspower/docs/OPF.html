@@ -65,17 +65,17 @@ options = optimoptions('fmincon', 'SpecifyObjectiveGradient', true);
 <td>抽取可复用的求解器适配逻辑</td>
 </tr>
 <tr>
-<td><code>eig-expr/src/scipt/vm.rs</code></td>
+<td>Embedded-Solver 脚本虚拟机（<code>vm.rs</code>）</td>
 <td>脚本执行、函数调用</td>
 <td>安全地从原生求解器调用脚本回调</td>
 </tr>
 <tr>
-<td><code>eig-expr/src/scipt/gc.rs</code></td>
+<td>Embedded-Solver 运行时对象管理（<code>gc.rs</code>）</td>
 <td>函数对象、上值等运行时对象</td>
 <td>保证回调及其捕获数据在求解期间有效</td>
 </tr>
 <tr>
-<td><code>eig-expr/src/scipt/parse.rs</code>、<code>codegen.rs</code></td>
+<td>Embedded-Solver 脚本解析与代码生成（<code>parse.rs</code>、<code>codegen.rs</code>）</td>
 <td>脚本解析与编译</td>
 <td>核实并补齐函数引用、传参与兼容语法</td>
 </tr>

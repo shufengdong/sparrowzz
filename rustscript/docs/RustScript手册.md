@@ -228,7 +228,7 @@ loop {
 
 ## 7. 内置数值函数
 
-以下名称来自 `eig-expr/src/expr_tensor.rs` 当前分发表。
+以下名称来自 Embedded-Solver 的张量运算分发表（`expr_tensor.rs`）。
 
 ### 7.1 数学与复数
 

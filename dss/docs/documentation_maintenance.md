@@ -209,7 +209,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 "$CASE/scripts/test_case.py"
 - 保留教学 `teaching-*.dss`、`teaching-*.rss`，以及它们依赖的 `assets/case-v2/source/`、`templates/`、`IEEELineCodes.DSS`，即使这些文件从案例复制而来。其他复制资料、`assets/reference/`、`source_snapshot.json` 和运行快照结果只在本地保留。
 - 保留构建与检查程序、草拟大纲、人工手册和风格源素材。重建课件前必须单独准备所需版本的案例结果与资料快照，单独检出课件源码不足以恢复历史图表。
 
-主仓库还排除本地 `.venv-opendss/`、复制到 `eig-expr/tests/tensoreval` 的可执行文件、OpenDSS 的 `c_SavedVoltages.dbl` 和 `IEEE13Nodeckt_CIM100x.xml`。两个仓库均排除 Python 缓存；Rust 构建目录继续按原规则忽略。
+主仓库还排除本地 `.venv-opendss/`、复制到 Embedded-Solver 测试目录的 `tensoreval` 可执行文件、OpenDSS 的 `c_SavedVoltages.dbl` 和 `IEEE13Nodeckt_CIM100x.xml`。精确匹配规则见主仓库的 [.gitignore](../../../.gitignore)。两个仓库均排除 Python 缓存；Rust 构建目录继续按原规则忽略。
 
 ## 提交前检查
 

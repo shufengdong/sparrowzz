@@ -249,7 +249,7 @@ loop {
 <p><code>*</code> 在两个非标量值间执行矩阵乘法，标量参与时执行缩放。<code>.*</code>、<code>./</code>、<code>.^</code> 逐元素计算。<code>/</code> 在标量参与时为普通除法；矩阵间求解 <code>X * right = left</code>。<code>\</code> 求解 <code>left * X = right</code>。矩阵除法、矩阵负一次幂和线性代数函数需要 MKL 或 MUMPS/OpenBLAS 构建。矩阵求逆写成 <code>a ^ -1</code>，没有 <code>inv(a)</code>。</p>
 <p>比较和逻辑运算返回实数结果；复数比较使用实部。逻辑规则是“大于零为真”。二元位运算只接受可表示为 <code>i64</code> 的标量，复数取实部；<code>~</code> 可逐元素处理张量和稀疏值。</p>
 <h2 id="7-内置数值函数">7. 内置数值函数</h2>
-<p>以下名称来自 <code>eig-expr/src/expr_tensor.rs</code> 当前分发表。</p>
+<p>以下名称来自 Embedded-Solver 的张量运算分发表（<code>expr_tensor.rs</code>）。</p>
 <h3 id="71-数学与复数">7.1 数学与复数</h3>
 <div class="table-scroll"><table>
 <thead>

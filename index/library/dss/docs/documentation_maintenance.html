@@ -291,7 +291,7 @@ PYTHONDONTWRITEBYTECODE=1 python3 &quot;$CASE/scripts/test_case.py&quot;
 <li>保留教学 <code>teaching-*.dss</code>、<code>teaching-*.rss</code>，以及它们依赖的 <code>assets/case-v2/source/</code>、<code>templates/</code>、<code>IEEELineCodes.DSS</code>，即使这些文件从案例复制而来。其他复制资料、<code>assets/reference/</code>、<code>source_snapshot.json</code> 和运行快照结果只在本地保留。</li>
 <li>保留构建与检查程序、草拟大纲、人工手册和风格源素材。重建课件前必须单独准备所需版本的案例结果与资料快照，单独检出课件源码不足以恢复历史图表。</li>
 </ul>
-<p>主仓库还排除本地 <code>.venv-opendss/</code>、复制到 <code>eig-expr/tests/tensoreval</code> 的可执行文件、OpenDSS 的 <code>c_SavedVoltages.dbl</code> 和 <code>IEEE13Nodeckt_CIM100x.xml</code>。两个仓库均排除 Python 缓存；Rust 构建目录继续按原规则忽略。</p>
+<p>主仓库还排除本地 <code>.venv-opendss/</code>、复制到 Embedded-Solver 测试目录的 <code>tensoreval</code> 可执行文件、OpenDSS 的 <code>c_SavedVoltages.dbl</code> 和 <code>IEEE13Nodeckt_CIM100x.xml</code>。精确匹配规则见主仓库的 <a href="https://github.com/shufengdong/eig-rc/blob/master/.gitignore">.gitignore</a>。两个仓库均排除 Python 缓存；Rust 构建目录继续按原规则忽略。</p>
 <h2 id="提交前检查">提交前检查</h2>
 <p>分别检查主仓库和 <code>sparrowzz</code> 子模块；父仓库的忽略规则不能代替子模块自身的规则。</p>
 <pre><code class="language-bash">git status --short

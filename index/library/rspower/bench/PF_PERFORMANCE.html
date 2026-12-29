@@ -124,16 +124,11 @@
 <p>11项两端均成功，目标值绝对差小于2e-6。case118zh：MIPS第3次迭代失败，Rust第23次返回-2；case13659：MIPS第46次失败，Rust达到300次上限。失败状态不能当作成功耗时，也不据此断言模型不可行。逐项耗时已填写CSV末列，数值、P90、阶段和内存见<a href="https://github.com/shufengdong/eig-rc/blob/master/eig-aoe/benches/opf_performance.md">OPF记录</a>。</p>
 <p>本轮普通稀疏乘法去掉一次已拥有结果的深复制，4096阶算子快约11%～14%，累计申请少约13%～15%，峰值不变；tensor Jacobian中间数值仅在一次调用内复用。PSA单次F/J因此增加约0.3%～1.4%的释放成本。具体时间和内存见<a href="https://github.com/shufengdong/eig-rc/blob/master/psa/benches/pf_stage_benchmark.md#%E8%87%AA%E5%8A%A8%E5%BE%AE%E5%88%86">通用算子记录</a>。</p>
 <h2 id="复现与文件">复现与文件</h2>
-<pre><code class="language-sh">export RAYON_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-export MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 POLARS_MAX_THREADS=1
-taskset -c 0 cargo bench -p eig-expr --locked --features mumps-static --bench rspower_pf_benchmark -- all
-taskset -c 0 cargo bench -p eig-aoe --locked --features mumps-static --bench opf_benchmark -- case300 --normal-only
-taskset -c 0 matlab -singleCompThread -batch &quot;addpath('sparrowzz/rspower/bench'); benchmark_matpower_pf();&quot;
-</code></pre>
-<p>MATLAB的<a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/benchmark_matpower_pf.m">PF</a>/<a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/benchmark_matpower_opf.m">OPF</a>共用<a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/read_rspower_case.m">TXT读取</a>。Rust基准分别为<a href="https://github.com/shufengdong/eig-rc/blob/master/eig-expr/benches/rspower_pf_benchmark.rs">rspower_pf_benchmark</a>、<a href="https://github.com/shufengdong/eig-rc/blob/master/eig-aoe/benches/opf_benchmark.rs">opf_benchmark</a>。命令中的数据名可替换；缩短检查用 <code>--warmups 1 --samples 1</code>，正式20/21为默认值。</p>
+<p>Embedded-Solver 的 PF 与 OPF 基准使用相同的数据和计时协议。完整的开发构建命令、实际基准程序与运行参数见<a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/REPRODUCTION.md">开发复现说明</a>；正式测量默认使用 20 次预热和 21 次样本。</p>
+<p>MATLAB 的 <a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/benchmark_matpower_pf.m">PF</a> 和 <a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/benchmark_matpower_opf.m">OPF</a> 基准共用 <a href="https://github.com/shufengdong/sparrowzz/blob/master/rspower/bench/read_rspower_case.m">TXT 数据读取</a>。</p>
 <p><code>pf_case30/141/145/1354pegase/13659pegase.txt</code>共用<a href="../../../../rspower/bench/pf_bench_common.txt">函数清单</a>和<a href="../../../../rspower/bench/pf_bench_run.txt">预热/计时循环</a>，直接调用生产runpf；删除了复制算法的旧诊断程序。
 <a href="../../../../rspower/bench/pf_stage_performance_tensoreval_vs_matpower.csv">PF阶段CSV</a>和<a href="../../../../rspower/bench/pf_linear_solver_performance_mumps_vs_matpower.csv">线性求解CSV</a>保留2026-09-14归档数据，未作为本轮重测结果。</p>
-<p>本轮相关回归：eig-expr/eig-aoe682通过，PSA单元1384通过/2忽略、power_flow268通过。更广DSS导入仍有5项已确认改前也失败的测试，详见OPF记录；未删失败测试。
+<p>本轮相关回归：Embedded-Solver 与 AOE 相关测试 682 项通过，PSA 单元测试 1384 项通过、2 项忽略，潮流测试 268 项通过。更广 DSS 导入仍有 5 项已确认改前也失败的测试，详见 OPF 记录；原失败测试继续保留。
 证据：<code>/tmp/eig-generic-cleanup-20261027.ciga8gcp/</code>，before/after保存程序、样本和独立内存数据；matlab-formal.log、matlab-pf-repeat.log保存MATLAB两轮原始样本，summary.json为临时汇总。原始产物不提交。</p>
 </article></main>
 <footer class="site-footer"><div class="shell footer-inner"><div><a class="brand" href="../../../../index.html"><strong>Sparrow<span>Zz</span></strong></a><p>杭州极简物控科技有限公司</p></div><div class="footer-links"><a href="../../index.html">文档中心</a><a href="../../../start.html">开始使用</a><a href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></div></footer></body></html>

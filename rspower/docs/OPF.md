@@ -63,9 +63,9 @@ options = optimoptions('fmincon', 'SpecifyObjectiveGradient', true);
 | --- | --- | --- |
 | `eig-aoe/src/solvers/mod.rs` | 注册 `fmincon`，解析表达式模型 | 识别回调模式并规范化输入 |
 | `eig-aoe/src/solvers/nlp_with_vm.rs` | 表达式自动微分与 IPOPT 对接 | 抽取可复用的求解器适配逻辑 |
-| `eig-expr/src/scipt/vm.rs` | 脚本执行、函数调用 | 安全地从原生求解器调用脚本回调 |
-| `eig-expr/src/scipt/gc.rs` | 函数对象、上值等运行时对象 | 保证回调及其捕获数据在求解期间有效 |
-| `eig-expr/src/scipt/parse.rs`、`codegen.rs` | 脚本解析与编译 | 核实并补齐函数引用、传参与兼容语法 |
+| Embedded-Solver 脚本虚拟机（`vm.rs`） | 脚本执行、函数调用 | 安全地从原生求解器调用脚本回调 |
+| Embedded-Solver 运行时对象管理（`gc.rs`） | 函数对象、上值等运行时对象 | 保证回调及其捕获数据在求解期间有效 |
+| Embedded-Solver 脚本解析与代码生成（`parse.rs`、`codegen.rs`） | 脚本解析与编译 | 核实并补齐函数引用、传参与兼容语法 |
 
 VM 已有函数对象、闭包和多返回值相关基础，但这不表示 MATLAB 的 `@fun`、匿名函数或
 原生求解器回调脚本已经完整可用。需要以端到端小例子验证。

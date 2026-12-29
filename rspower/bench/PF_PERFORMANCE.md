@@ -44,18 +44,12 @@ MATLAB第一轮case300由3.4ms波动至16.9ms，追加完整13算例同协议复
 
 ## 复现与文件
 
-```sh
-export RAYON_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-export MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 POLARS_MAX_THREADS=1
-taskset -c 0 cargo bench -p eig-expr --locked --features mumps-static --bench rspower_pf_benchmark -- all
-taskset -c 0 cargo bench -p eig-aoe --locked --features mumps-static --bench opf_benchmark -- case300 --normal-only
-taskset -c 0 matlab -singleCompThread -batch "addpath('sparrowzz/rspower/bench'); benchmark_matpower_pf();"
-```
+Embedded-Solver 的 PF 与 OPF 基准使用相同的数据和计时协议。完整的开发构建命令、实际基准程序与运行参数见[开发复现说明](REPRODUCTION.md)；正式测量默认使用 20 次预热和 21 次样本。
 
-MATLAB的[PF](benchmark_matpower_pf.m)/[OPF](benchmark_matpower_opf.m)共用[TXT读取](read_rspower_case.m)。Rust基准分别为[rspower_pf_benchmark](../../../eig-expr/benches/rspower_pf_benchmark.rs)、[opf_benchmark](../../../eig-aoe/benches/opf_benchmark.rs)。命令中的数据名可替换；缩短检查用 `--warmups 1 --samples 1`，正式20/21为默认值。
+MATLAB 的 [PF](benchmark_matpower_pf.m) 和 [OPF](benchmark_matpower_opf.m) 基准共用 [TXT 数据读取](read_rspower_case.m)。
 
 `pf_case30/141/145/1354pegase/13659pegase.txt`共用[函数清单](pf_bench_common.txt)和[预热/计时循环](pf_bench_run.txt)，直接调用生产runpf；删除了复制算法的旧诊断程序。
 [PF阶段CSV](pf_stage_performance_tensoreval_vs_matpower.csv)和[线性求解CSV](pf_linear_solver_performance_mumps_vs_matpower.csv)保留2026-09-14归档数据，未作为本轮重测结果。
 
-本轮相关回归：eig-expr/eig-aoe682通过，PSA单元1384通过/2忽略、power_flow268通过。更广DSS导入仍有5项已确认改前也失败的测试，详见OPF记录；未删失败测试。
+本轮相关回归：Embedded-Solver 与 AOE 相关测试 682 项通过，PSA 单元测试 1384 项通过、2 项忽略，潮流测试 268 项通过。更广 DSS 导入仍有 5 项已确认改前也失败的测试，详见 OPF 记录；原失败测试继续保留。
 证据：`/tmp/eig-generic-cleanup-20261027.ciga8gcp/`，before/after保存程序、样本和独立内存数据；matlab-formal.log、matlab-pf-repeat.log保存MATLAB两轮原始样本，summary.json为临时汇总。原始产物不提交。
