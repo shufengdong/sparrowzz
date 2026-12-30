@@ -3,17 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SparrowZz 面向微电网控制器厂商的软件产品体系，提供嵌入式控制、电力系统计算、工业通信及主配微一体化仿真验证。">
+  <meta name="description" content="SparrowZz 面向电力设备和微电网控制器厂商，融合 AOE 可编程控制、嵌入式优化求解、电网物理仿真与 AI 辅助开发。">
   <meta name="theme-color" content="#102a43">
-  <meta property="og:title" content="SparrowZz｜微电网控制器的软件技术底座">
-  <meta property="og:description" content="从电网模型、可编程控制策略，到真实控制器闭环。">
+  <meta property="og:title" content="SparrowZz｜微电网控制器的智能控制软件平台">
+  <meta property="og:description" content="可执行控制策略、嵌入式优化与电网物理反馈协同，贯通仿真验证和硬件部署。">
   <meta property="og:url" content="https://shufengdong.github.io/sparrowzz/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://shufengdong.github.io/sparrowzz/">
   <link rel="icon" href="index/assets/img/sparrowzz.png">
   <link rel="stylesheet" href="index/assets/css/portal.css">
   <link rel="stylesheet" href="index/assets/css/cases.css">
-  <title>SparrowZz｜微电网控制器的软件技术底座</title>
+  <title>SparrowZz｜微电网控制器的智能控制软件平台</title>
 </head>
 <body>
   <a class="skip-link" href="#main">跳至主要内容</a>
@@ -21,7 +21,7 @@
     <div class="shell header-inner">
       <a class="brand" href="index.html" aria-label="SparrowZz 首页"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a>
       <nav class="main-nav" aria-label="主导航">
-        <a href="#products">软件产品</a><a href="#grid">主配微仿真</a><a href="#cases">应用案例</a><a href="#reference">参考平台</a><a href="index/library/index.html">技术文档</a><a href="index/start.html#personal-editions">软件获取</a>
+        <a href="#advantages">核心优势</a><a href="#products">软件产品</a><a href="#grid">主配微仿真</a><a href="#cases">应用案例</a><a href="#reference">参考平台</a><a href="index/library/index.html">技术文档</a><a href="index/start.html#personal-editions">软件获取</a>
       </nav>
       <a class="github-link" href="https://github.com/shufengdong/sparrowzz"><img src="index/assets/img/github.svg" alt=""> GitHub <span aria-hidden="true">↗</span></a>
     </div>
@@ -31,27 +31,69 @@
       <div class="shell hero-layout">
         <div class="hero-copy">
           <p class="eyebrow">杭州极简物控科技有限公司 · 电力系统软件</p>
-          <h1>微电网控制器的<br><em>软件技术底座</em></h1>
-          <p class="hero-description">由网络计算、可编程控制、工业通信到主配微一体化仿真。让电力设备厂商将自主业务应用建立在统一的软件技术体系之上。</p>
-          <div class="hero-actions"><a class="button primary" href="#products">探索软件产品 <span aria-hidden="true">→</span></a><a class="button secondary" href="index/library/index.html">阅读技术文档</a></div>
-          <p class="hero-note">模块化 SDK · x86 / Arm / AArch64 / RISC-V · 控制器在环</p>
+          <h1>微电网控制器的<br><em>智能控制软件平台</em></h1>
+          <p class="hero-description">面向电力设备与控制器厂商，将 AOE 可编程控制、嵌入式优化求解和电网物理模型融入统一的运行体系。通过 AI 辅助设计、仿真验证和硬件部署，加快自有控制器产品的研发与迭代。</p>
+          <div class="hero-actions"><a class="button primary" href="#advantages">探索核心优势 <span aria-hidden="true">→</span></a><a class="button secondary" href="#products">软件产品</a></div>
+          <p class="hero-note">客户自有硬件 · 模块化软件授权与集成 · x86 / Arm / AArch64 / RISC-V</p>
         </div>
-        <div class="grid-visual" role="img" aria-label="主网 RSPower、配网 PSA DSA 和多个微网通过 PCC 双向交换电压与功率，连接独立控制器。示意图。">
-          <div class="visual-title"><strong>主配微一体化</strong><span>系统架构示意</span></div>
+        <div class="grid-visual" role="img" aria-label="AOE 控制策略调用电力计算与优化能力，应用于软件仿真与 PLCC 控制器部署，接收物理和设备反馈。系统架构示意。">
+          <div class="visual-title"><strong>模型驱动的智能控制</strong><span>运行体系示意</span></div>
           <div class="visual-diagram">
-            <div class="grid-node grid-top"><span class="node-icon" aria-hidden="true">T</span><div><strong>输电主网</strong><small>RSPower · TSA · PF / OPF</small></div></div>
-            <div class="vertical-link"><span>V / P / Q</span></div>
-            <div class="grid-node grid-middle"><span class="node-icon" aria-hidden="true">D</span><div><strong>三相配电网</strong><small>PSA · DSA · QSTS</small></div></div>
+            <div class="grid-node grid-top"><span class="node-icon" aria-hidden="true">A</span><div><strong>AOE 控制策略</strong><small>事件 · 状态 · 动作 · 测点</small></div></div>
+            <div class="vertical-link"><span>目标 / 约束</span></div>
+            <div class="grid-node grid-middle"><span class="node-icon" aria-hidden="true">∑</span><div><strong>电力计算与嵌入式优化</strong><small>Embedded-Solver · PSA · RSPower</small></div></div>
             <div class="branch-link" aria-hidden="true"></div>
-            <div class="micro-row"><div class="grid-node micro-node"><strong>微电网 A</strong><small>光伏 · 储能</small></div><div class="grid-node micro-node"><strong>微电网 B</strong><small>负荷 · 充电</small></div></div>
+            <div class="micro-row"><div class="grid-node micro-node"><strong>软件仿真</strong><small>TensorEval · HELICS</small></div><div class="grid-node micro-node"><strong>控制器执行</strong><small>HIL · PLCC · DPU</small></div></div>
             <div class="control-link" aria-hidden="true"></div>
-            <div class="grid-node controller-node"><span class="node-icon" aria-hidden="true">C</span><div><strong>参考控制器 / 客户控制器</strong><small>PLCC · AOE · NIO</small></div></div>
+            <div class="grid-node controller-node"><span class="node-icon" aria-hidden="true">↺</span><div><strong>物理响应 · 设备反馈 · 验证证据</strong><small>AI 辅助分析与策略迭代</small></div></div>
           </div>
-          <div class="visual-footer"><span><i></i> 电网模型</span><span><i></i> 电气边界</span><span><i></i> 控制闭环</span></div>
+          <div class="visual-footer"><span><i></i> 策略模型</span><span><i></i> 物理计算</span><span><i></i> 控制反馈</span></div>
         </div>
       </div>
     </section>
-    <section id="products" class="section shell">
+    <section id="advantages" class="section shell advantages-section">
+      <div class="section-title"><div><p class="eyebrow">核心优势</p><h2>策略、优化与物理模型协同</h2></div><p>让设备厂商将业务需求表达为可执行模型，在统一的软件环境中计算、验证并部署控制策略。</p></div>
+      <div class="advantage-grid">
+        <article class="advantage-card advantage-primary">
+          <span class="advantage-label">AOE · 模型驱动控制</span>
+          <h3>控制策略可配置、可演进</h3>
+          <p>以事件节点、动作和测点绑定表达控制逻辑，统一组织规则判断、状态管理、延时动作与优化任务。通过模型配置和版本管理，复用控制运行时，适应不同微网的设备与业务需求。</p>
+          <a class="text-link" href="index/library/products/control-runtime.html">可编程控制运行时 <span>→</span></a>
+        </article>
+        <article class="advantage-card advantage-primary">
+          <span class="advantage-label">Embedded-Solver · PSA</span>
+          <h3>把电力计算与优化嵌入控制器</h3>
+          <p>在控制策略中调用线性与非线性方程、混合整数优化及网络物理计算，结合实际电压、功率、SOC 和设备约束，进行功率分配、经济调度及候选动作验证。</p>
+          <a class="text-link" href="index/library/products/power-system-engine.html">电力系统计算引擎 <span>→</span></a>
+        </article>
+        <article class="advantage-card advantage-primary">
+          <span class="advantage-label">TensorEval · HIL · PLCC</span>
+          <h3>策略从仿真贯通产品部署</h3>
+          <p>复用 AOE 业务模型、测点映射和执行语义。从软件仿真、本地控制到独立 PLCC 协议闭环及目标硬件验证，减少控制逻辑重复实现，并保留物理及动作证据。</p>
+          <a class="text-link" href="index/library/products/simulation-validation.html">仿真与验证平台 <span>→</span></a>
+        </article>
+      </div>
+      <article class="ai-advantage"><div class="ai-intro"><div><h3>AI 全过程辅助开发与验证</h3><p>AI Agent 根据工程目标和约束生成可执行 AOE 策略及测点绑定，读取物理结果与动作证据，分析、修订并复验策略。经工程确认后进入半实物验证和硬件部署。</p></div><a class="text-link" href="index/library/products/README.html#ai-全过程辅助开发与验证">了解完整闭环 <span>→</span></a></div><ol class="ai-workflow" aria-label="AI 辅助控制策略研发闭环"><li><strong>控制策略生成</strong><small>目标、约束与 AOE</small></li><li><strong>仿真环境测试</strong><small>物理响应与场景</small></li><li><strong>结果分析与迭代</strong><small>诊断、修订与复验</small></li><li><strong>半实物验证</strong><small>核心板与真实设备</small></li><li><strong>硬件部署</strong><small>工程确认与反馈</small></li></ol><p class="ai-feedback">AOE 负责控制周期内的事件与动作执行，AI Agent 在研发层进行策略迭代。<a href="index/library/dss/strategies/ieee13_pv_voltage_control/README.html">查看 IEEE13 AI 策略验证案例 →</a></p></article>
+      <div class="advantage-grid advantage-support">
+        <article class="advantage-card">
+          <h3>主配微一体化仿真</h3>
+          <p>结合 RSPower 主网 PF/OPF、PSA 三相配微网物理模型与 HELICS 联合仿真，评价局部控制决策的全网反馈。</p>
+          <a class="text-link" href="#grid">主配微协同 <span>→</span></a>
+        </article>
+        <article class="advantage-card">
+          <h3>多 CPU 架构适配</h3>
+          <p>按算力、功耗和国产化需求选择客户自有硬件、运行时组件及数值后端。</p>
+          <div class="architecture-tags"><span>x86 / x86_64</span><span>Arm / ARM32</span><span>AArch64 / ARM64</span><span>RISC-V / RV64</span></div>
+        </article>
+        <article class="advantage-card">
+          <h3>可复现的工程验证</h3>
+          <p>将输入模型、策略版本、量测、设备动作、物理结果及判据形成可复核的验证记录，支撑方案比较和版本回归。</p>
+          <a class="text-link" href="#evidence">查看验证记录 <span>→</span></a>
+        </article>
+      </div>
+      <div class="section-link"><a class="text-link" href="index/library/products/README.html#产品体系优势">完整产品优势与技术依据 <span>→</span></a></div>
+    </section>
+    <section id="products" class="section shell products-section">
       <div class="section-title"><div><p class="eyebrow">软件产品</p><h2>模块化能力，灵活集成</h2></div><p>控制器厂商可以按产品定位选择运行时、算法、通信与验证组件，复用自有硬件与业务应用。</p></div>
       <div class="product-grid">
         <article class="product-card"><div class="product-mark mark-runtime" aria-hidden="true"><span></span><span></span><span></span></div><h3>嵌入式控制运行时</h3><p>从量测数据、可编程策略与优化调度，到设备指令及执行反馈。</p><div class="tags"><span>PLCC</span><span>AOE</span><span>MEMS</span></div><a class="text-link" href="index/library/products/control-runtime.html">产品介绍 <span>→</span></a></article>
@@ -59,8 +101,6 @@
         <article class="product-card"><div class="product-mark mark-io" aria-hidden="true"><span></span><span></span><span></span><span></span></div><h3>工业通信与数据接入</h3><p>统一组织不同厂家的设备、量测、通道以及控制命令。</p><div class="tags"><span>Modbus</span><span>IEC 104</span><span>NIO</span></div><a class="text-link" href="index/library/products/industrial-communication.html">产品介绍 <span>→</span></a></article>
         <article class="product-card"><div class="product-mark mark-simulation" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div><h3>电网仿真与验证平台</h3><p>从单网研究、多角色联合仿真到真实控制器与物理 I/O 在环。</p><div class="tags"><span>TensorEval</span><span>HIL</span><span>HELICS</span></div><a class="text-link" href="index/library/products/simulation-validation.html">产品介绍 <span>→</span></a></article>
       </div>
-      <div class="architecture-advantage"><div><h3>产品优势 · 多 CPU 架构适配</h3><p>面向主流处理器架构，便于客户复用现有硬件，并按算力、功耗和国产化需求选择平台。</p></div><div class="architecture-tags"><span>x86 / x86_64</span><span>Arm / ARM32</span><span>AArch64 / ARM64</span><span>RISC-V / RV64</span></div></div>
-      <article class="ai-advantage"><div class="ai-intro"><div><h3>产品优势 · AI 全过程辅助</h3><p>让 AI Agent 从工程目标出发，生成可执行的 AOE 策略，通过物理仿真、运行反馈和实物验证不断完善，并辅助目标硬件部署。</p></div><a class="text-link" href="index/library/products/README.html#ai-全过程辅助开发与验证">了解完整闭环 <span>→</span></a></div><ol class="ai-workflow" aria-label="AI 辅助控制策略研发闭环"><li><strong>控制策略生成</strong><small>目标、约束与 AOE</small></li><li><strong>仿真环境测试</strong><small>物理响应与场景</small></li><li><strong>结果分析与迭代</strong><small>诊断、修订与复验</small></li><li><strong>半实物验证</strong><small>核心板与真实设备</small></li><li><strong>硬件部署</strong><small>工程确认与反馈</small></li></ol><p class="ai-feedback">运行证据贯穿各阶段，通过结果反馈持续改进策略。</p></article>
       <div class="section-link"><a class="text-link" href="index/library/products/README.html">完整产品体系与合作方式 <span>→</span></a></div>
     </section>
     <section id="grid" class="section dark-section">
@@ -107,6 +147,17 @@
             <span class="text-link">查看案例详情 <span aria-hidden="true">→</span></span>
           </div>
         </a>
+      </div>
+    </section>
+    <section id="evidence" class="section evidence-section">
+      <div class="shell">
+        <div class="section-title"><div><p class="eyebrow">工程验证</p><h2>用实际数据验证技术能力</h2></div><p>数值基准、标准案例、策略执行与实机验收按各自条件评价，详细口径见对应报告。</p></div>
+        <div class="evidence-grid">
+          <article class="evidence-card"><strong class="evidence-metric">13 / 13</strong><h3>主网潮流基准通过</h3><p>与 MATPOWER 7.1 同口径测试，11 个算例的耗时中位数更低。</p><a class="text-link" href="index/library/rspower/bench/PF_PERFORMANCE.html">性能报告 <span>→</span></a></article>
+          <article class="evidence-card"><strong class="evidence-metric">261</strong><h3>OpenDSS 来源案例</h3><p>已转换并按各自研究类型、固定参考与适用验收条件发布。</p><a class="text-link" href="index/library/dss/rssbundle/docs/README.html">案例清单与证据 <span>→</span></a></article>
+          <article class="evidence-card"><strong class="evidence-metric">24</strong><h3>IEEE123 完整日轨迹</h3><p>12 场景 × 2 策略，34,560 次能量状态提交与实际逐相物理反馈经过核对。</p><a class="text-link" href="index/library/dss/strategies/ieee123_microgrid_aoe/README.html">双 AOE 策略案例 <span>→</span></a></article>
+          <article class="evidence-card evidence-pending"><strong class="evidence-status">实机数据待补充</strong><h3>硬件在环实机验收</h3><p>测试涵盖目标 CPU、控制周期、通信时延、物理 I/O 和异常恢复。</p><a class="text-link" href="index/library/docs/reference-platform.html#实机验收数据">实机验收项目 <span>→</span></a></article>
+        </div>
       </div>
     </section>
     <section id="reference" class="section reference-section">

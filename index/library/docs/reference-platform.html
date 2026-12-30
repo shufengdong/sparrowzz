@@ -1,8 +1,8 @@
 <!doctype html>
 <!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#102a43"><title>核心板参考与半实物验证平台技术说明 | SparrowZz</title><link rel="icon" href="../../assets/img/sparrowzz.png"><link rel="stylesheet" href="../../assets/css/portal.css"></head>
-<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a><a href="../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
-<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="../products/README.html">产品体系</a><a href="README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84">平台架构</a></li><li class="level-2"><a href="#%E7%A1%AC%E4%BB%B6%E9%80%89%E5%9E%8B">硬件选型</a></li><li class="level-2"><a href="#%E5%AE%9E%E9%AA%8C%E6%A8%A1%E5%BC%8F">实验模式</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%AF%81%E6%8D%AE">验证与交付证据</a></li><li class="level-2"><a href="#%E9%83%A8%E7%BD%B2%E4%B8%8E%E5%AE%9E%E9%AA%8C%E5%85%A5%E5%8F%A3">部署与实验入口</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/docs/reference-platform.md">GitHub 原文 ↗</a><span>docs/reference-platform.md</span></div><h1 id="核心板参考与半实物验证平台技术说明">核心板参考与半实物验证平台技术说明</h1>
+<body><a class="skip-link" href="#main">跳至主要内容</a><header class="site-header"><div class="shell header-inner"><a class="brand" href="../../../index.html"><span class="brand-symbol" aria-hidden="true"></span><strong>Sparrow<span>Zz</span></strong></a><nav class="main-nav" aria-label="主导航"><a href="../../../index.html#advantages">核心优势</a><a href="../../../index.html#products">软件产品</a><a href="../../../index.html#grid">主配微仿真</a><a href="../../../index.html#cases">应用案例</a><a href="../../../index.html#reference">参考平台</a><a href="../index.html">技术文档</a><a href="../../start.html#personal-editions">软件获取</a></nav><a class="github-link" href="https://github.com/shufengdong/sparrowzz">GitHub ↗</a></div></header>
+<main id="main" class="shell doc-layout"><aside class="doc-sidebar"><a href="../index.html">← 文档中心</a><a href="../products/README.html">产品体系</a><a href="README.html">技术与案例导航</a><h2>本页目录</h2><ul class="doc-toc"><li class="level-2"><a href="#%E5%B9%B3%E5%8F%B0%E6%9E%B6%E6%9E%84">平台架构</a></li><li class="level-2"><a href="#%E7%A1%AC%E4%BB%B6%E9%80%89%E5%9E%8B">硬件选型</a></li><li class="level-2"><a href="#%E5%AE%9E%E9%AA%8C%E6%A8%A1%E5%BC%8F">实验模式</a></li><li class="level-2"><a href="#%E9%AA%8C%E8%AF%81%E4%B8%8E%E4%BA%A4%E4%BB%98%E8%AF%81%E6%8D%AE">验证与交付证据</a></li><li class="level-2"><a href="#%E5%AE%9E%E6%9C%BA%E9%AA%8C%E6%94%B6%E6%95%B0%E6%8D%AE">实机验收数据</a></li><li class="level-2"><a href="#%E9%83%A8%E7%BD%B2%E4%B8%8E%E5%AE%9E%E9%AA%8C%E5%85%A5%E5%8F%A3">部署与实验入口</a></li></ul></aside><article class="doc-content"><div class="doc-meta"><a href="https://github.com/shufengdong/sparrowzz/blob/master/docs/reference-platform.md">GitHub 原文 ↗</a><span>docs/reference-platform.md</span></div><h1 id="核心板参考与半实物验证平台技术说明">核心板参考与半实物验证平台技术说明</h1>
 <p><a href="README.html">技术导航</a> · <a href="../products/reference-platform.html">核心板参考与半实物验证平台产品</a></p>
 <p>本页描述参考平台的技术架构、建议配置、实验组织及验证记录。具体板卡为选型参考，实际部署、接口匹配与验收依据目标设备和实验方案确定。</p>
 <h2 id="平台架构">平台架构</h2>
@@ -136,6 +136,60 @@
 </tr>
 </tbody>
 </table></div>
+<h2 id="实机验收数据">实机验收数据</h2>
+<p>本节预留硬件在环实际运行数据，待对应参考核心板、实物控制器和工业 I/O 台架完成验收后更新。每次验收按实际设备、软件版本、场景、周期配置及事先确定的判据记录。</p>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>实机验收项目</th>
+<th>记录内容</th>
+<th>实测结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目标硬件与运行环境</td>
+<td>核心板型号、CPU 架构、核数、内存、操作系统、运行库及软件版本</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>策略部署与电气结果</td>
+<td>AOE 策略身份、模拟与实机设备绑定、PCC 功率、SOC、电压、控制动作和反馈对照</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>嵌入式资源消耗</td>
+<td>典型与峰值 CPU 占用、内存峰值、长时间运行资源变化</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>实时运行</td>
+<td>仿真求解步长、控制周期、I/O 更新周期、端到端耗时、P50/P99/P99.9/最大值、抖动及超时次数</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>通信闭环</td>
+<td>IEC104、Modbus 或适用协议的量测更新率、命令回执、通信时延、重连及异常状态</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>物理 I/O</td>
+<td>实物型号、通道数量、量程与极性、物理回读、标定误差、截止时间及故障安全状态</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>系统协调与异常恢复</td>
+<td>并离网、负荷扰动、通信异常、设备故障及多终端配合过程的实际结果</td>
+<td>待补充</td>
+</tr>
+<tr>
+<td>验收证据</td>
+<td>原始数据、接线与配置说明、日志、报告、判据及结果</td>
+<td>待补充</td>
+</tr>
+</tbody>
+</table></div>
+<p>目前的软件仿真与外部控制器通信闭环记录参见 <a href="../dss/hil/plcc_ieee123/README.html">IEEE123 IEC104 案例</a>和<a href="../dss/hil/rss_controller/README.html">完整 RSS 控制器案例</a>，实机验收按以上项目记录。</p>
 <h2 id="部署与实验入口">部署与实验入口</h2>
 <ul>
 <li><a href="controller-integration.html">控制器集成与策略开发</a>，选择 PLCC、DPU、AOE 及现场协议的集成方式。</li>
