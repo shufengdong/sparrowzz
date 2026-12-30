@@ -13778,7 +13778,7 @@
       }
     },
     "dynamic_handoff_storage_state": {
-      "description": "最终成功 Snapshot 检查点的逐物理 GFM Storage 状态，按所有者身份匹配，行序不参与关联。",
+      "description": "最终成功 Snapshot 检查点的逐物理 GFM 所有者状态。修订1／2的七列用于Storage；修订3追加available_p及inverter_on，PV的SOC、能量和调度态必须为空，Storage的后两列为空。按类别和名称匹配。",
       "contract": {
         "kind": "data",
         "rowCount": "one_or_more",
@@ -13786,11 +13786,13 @@
         "columns": [
           { "name": "owner_class", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "owner_name", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
-          { "name": "soc", "dtype": "f64", "required": true, "nullable": false, "unit": "pu" },
-          { "name": "energy", "dtype": "f64", "required": true, "nullable": false, "unit": "J" },
-          { "name": "dispatch_state", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
+          { "name": "soc", "dtype": "f64", "required": true, "nullable": true, "unit": "pu" },
+          { "name": "energy", "dtype": "f64", "required": true, "nullable": true, "unit": "J" },
+          { "name": "dispatch_state", "dtype": "str", "required": true, "nullable": true, "unit": "not_applicable" },
           { "name": "previous_p", "dtype": "f64", "required": true, "nullable": false, "unit": "W" },
-          { "name": "previous_q", "dtype": "f64", "required": true, "nullable": false, "unit": "var" }
+          { "name": "previous_q", "dtype": "f64", "required": true, "nullable": false, "unit": "var" },
+          { "name": "available_p", "dtype": "f64", "required": false, "nullable": true, "unit": "W", "description": "修订3必需列，PV实际可用有功，Storage为空。修订1／2无此列。" },
+          { "name": "inverter_on", "dtype": "bool", "required": false, "nullable": true, "unit": "not_applicable", "description": "修订3必需列，PV已知实际On，未知或Storage为空。修订1／2无此列。" }
         ],
         "stableKeys": ["owner_class", "owner_name"],
         "sortKeys": ["owner_class", "owner_name"],
@@ -13802,7 +13804,7 @@
       }
     },
     "dynamic_handoff_control_state": {
-      "description": "最终成功 Snapshot 检查点的线路端子、开关、调压器和电容器状态；revision 2 完整列出每条物理线路的两个端子。",
+      "description": "最终成功 Snapshot 检查点的线路端子、开关、调压器和电容器状态；revision 2／3 完整列出每条物理线路的两个端子。",
       "contract": {
         "kind": "data",
         "rowCount": "zero_or_more",
@@ -13824,7 +13826,7 @@
       }
     },
     "dynamic_prelude_island_status": {
-      "description": "Dynamic 前两个 Snapshot 屏障的权威逐孤岛状态。",
+      "description": "Dynamic 前真实Snapshot屏障的权威逐孤岛状态，连续身份与最终接受检查点匹配。",
       "contract": {
         "kind": "data",
         "rowCount": "one_or_more",
@@ -13856,7 +13858,7 @@
       }
     },
     "dynamic_handoff": {
-      "description": "Snapshot 到 Dynamic 的逐所有者 V14 检查点和来源证书；新交接统一使用 revision=2，兼容已发布单所有者 revision=1；revision 2 完整列出线路两端状态，共享检查点字段必须逐行相同。",
+      "description": "Snapshot 到 Dynamic 的逐所有者 V14 检查点和来源证书；纯Storage新交接使用 revision=2，兼容已发布单所有者 revision=1，含PV的交接使用revision=3；revision 2／3 完整列出线路两端状态，共享检查点字段必须逐行相同。",
       "contract": {
         "kind": "data",
         "rowCount": "one_or_more",
@@ -20759,6 +20761,26 @@
         "shape": "uniform"
       }
     },
+    "network_dynamic_v14_island_status": {
+      "base_schema": "execution_outputs.island_status",
+      "description": "V14动态结果的逐岛状态与构网所有者集合，前奏保留原列和可空的动态归属。",
+      "contract": {
+        "kind": "result",
+        "rowCount": "zero_or_more",
+        "columnPolicy": { "mode": "closed", "unknownColumns": "forbidden" },
+        "columns": [
+          { "name": "gfm_owners", "dtype": "list<str>", "required": false, "nullable": true, "unit": "not_applicable", "description": "动态岛的实际期望构网所有者完整身份；前奏行为空，动态空列表表示无构网所有者。旧结果可缺列。" }
+        ],
+        "stableKeys": ["epoch", "step", "island"],
+        "sortKeys": ["epoch", "step", "island"],
+        "columnAliases": {},
+        "allowedConversions": [],
+        "rules": [],
+        "source": ["psa/src/dsa/dynamics/dataframe.rs::dynamic_v14_island_status"],
+        "baseMerge": { "order": "base_then_local", "override": "forbidden" },
+        "shape": "uniform"
+      }
+    },
     "network_dynamic_v14_gfm_state": {
       "description": "网络动态 V14 的 GFM 所有者、状态、限幅和来源证据。",
       "contract": {
@@ -20787,7 +20809,8 @@
           { "name": "electrical_model", "dtype": "str", "required": true, "nullable": false, "unit": "not_applicable" },
           { "name": "source_model", "dtype": "str", "required": true, "nullable": true, "unit": "not_applicable" },
           { "name": "numerical_parity", "dtype": "bool", "required": true, "nullable": true, "unit": "not_applicable" },
-          { "name": "locked_source_revision", "dtype": "str", "required": true, "nullable": true, "unit": "not_applicable" }
+          { "name": "locked_source_revision", "dtype": "str", "required": true, "nullable": true, "unit": "not_applicable" },
+          { "name": "island", "dtype": "u64", "required": false, "nullable": false, "unit": "not_applicable", "description": "新V14结果的实际岛归属，旧结果可缺列并走受限审计。" }
         ],
         "stableKeys": ["time_s", "owner_class", "owner_name"],
         "sortKeys": ["time_s", "owner_class", "owner_name"],
@@ -39971,7 +39994,7 @@
             "required": false,
             "nullable": true,
             "unit": "not_applicable",
-            "description": "可选、可为null的严格JSON String。旧格式恰含dispatch_state=idling|charging|discharging和有限逐分支p_nom、q_nom，保持旧安全声明前缀合同。版本2恰含version=2、dispatch_state、p_nom、q_nom、current、soc、energy、inverter_on八字段，逐分支current为[re,im]，只由显式执行的Snapshot接受点产生；必须同时携带spec.storage_snapshot_initialization完整封套，绑定同一网络、电压、端流、能量和开始时钟。后置动态命令保留，不以声明功率重建实际接受电流；活动StorageController仍未准入。"
+            "description": "可选、可为null的严格JSON String。旧格式恰含dispatch_state=idling|charging|discharging和有限逐分支p_nom、q_nom，保持旧安全声明前缀合同。版本2恰含version=2、dispatch_state、p_nom、q_nom、current、soc、energy、inverter_on八字段，逐分支current为[re,im]，只由显式执行的Snapshot接受点产生；必须同时携带spec.storage_snapshot_initialization完整封套，绑定同一网络、电压、端流、能量和开始时钟。后置动态命令保留，不以声明功率重建实际接受电流；已支持的无曲线与Loadshape StorageController使用版本2完整群控封套，保留实际成员与记忆；未表示组合继续明确诊断。"
           },
           {
             "name": "dynamic_control_mode",

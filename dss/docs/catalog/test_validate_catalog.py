@@ -465,6 +465,23 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         self.assertTrue(revision["required"])
         self.assertTrue(revision["nullable"], "未知来源必须以 null 表示，不能伪造固定发布提交")
 
+    def test_v14_owner_revision_and_dynamic_island_schema(self):
+        catalog = self.read("dataframes.json")
+        storage = catalog["analysis_inputs"]["dynamic_handoff_storage_state"]["contract"]["columns"]
+        self.assertEqual([column["name"] for column in storage[-2:]], ["available_p", "inverter_on"])
+        self.assertTrue(all(not column["required"] and column["nullable"] for column in storage[-2:]))
+        self.assertTrue(all(column["nullable"] for column in storage if column["name"] in {"soc", "energy", "dispatch_state"}))
+        # 普通执行保留原十五列；动态V14的新增归属来自独立继承合同。
+        original = self.validator.resolve_contract_columns(catalog, "execution_outputs.island_status")
+        dynamic = self.validator.resolve_contract_columns(catalog, "result_frames.network_dynamic_v14_island_status")
+        self.assertEqual(dynamic[:-1], original)
+        self.assertEqual(dynamic[-1]["name"], "gfm_owners")
+        self.assertEqual(dynamic[-1]["dtype"], "list<str>")
+        self.assertTrue(dynamic[-1]["nullable"])
+        facade = self.facade(self.read("study_facades.json"), "ds_network_dynamics")
+        island = next(result for result in facade["results"] if result["name"] == "island_status")
+        self.assertEqual(island["schemaRef"], "result_frames.network_dynamic_v14_island_status")
+
     def test_network_dynamics_catalog_publishes_unified_v14_additively(self):
         functions = self.read("functions.json")
         facades = self.read("study_facades.json")
@@ -1147,7 +1164,7 @@ pub(crate) fn monitor_output_frame() -> Result<DataFrame, PolarsError> {
         self.assertEqual(stats["facades"], len(facades["facades"]))
         self.assertEqual(stats["models"], 105)
         self.assertEqual(stats["structs"], 10)
-        self.assertEqual(stats["results"], 135)
+        self.assertEqual(stats["results"], 136)
         self.assertEqual(stats["diagnostics"], 0)
 
     def test_rejects_discriminated_schema_without_variants(self):

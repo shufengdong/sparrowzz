@@ -5385,8 +5385,8 @@
         {
           "id": "island_status",
           "name": "island_status",
-          "schemaRef": "execution_outputs.island_status",
-          "description": "Snapshot 前奏与 Dynamic 期间的权威逐孤岛结果和容量终止证据。",
+          "schemaRef": "result_frames.network_dynamic_v14_island_status",
+          "description": "Snapshot 前奏与 Dynamic 期间的权威逐孤岛结果、构网所有者归属和容量终止证据。",
           "recommended": false
         }
       ],

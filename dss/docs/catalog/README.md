@@ -548,7 +548,12 @@ Clear重建声明和控制状态，普通Solve续算；原位和独立改名搬�
 逆变器动态表达式继续使用原30表输入与16表结果。`frames.ibr/storage` 的可选 `dynamic_expression`
 采用严格JSON String，分别配对PV/Storage表达式标签；`ibr.dynamic_panel_profile` 保存固定Daily STEP，
 `load/storage.dynamic_snapshot_operating_point` 分离Snapshot初值与动态命令。固定序列v1的对应表保留这些
-可选列并兼容旧缺列。PV/Storage结果与Generator一样，仅有表达式设备时追加成对可选
+可选列并兼容旧缺列。V13 当前还支持内置 GFL 储能与独立 PV 的真实前奏接受包，使用可选
+`spec.storage_snapshot_initialization` 和逐设备 `dynamic_snapshot_operating_point`，绑定相同网络、时钟及实际状态。
+V14 纯 Storage 修订1／2保持原七列，含 PV 的修订3追加 `available_p/inverter_on`，PV 能量相关列为空；
+动态结果补充逐所有者 `island` 与逐岛 `gfm_owners`。实际版本与字段约束见
+[DataFrame schema](../dataframe_schema_reference.md#v14-snapshot-交接与增量结果)。
+PV/Storage结果与Generator一样，仅有表达式设备时追加成对可选
 `dynamic_variable_names/values`，内置行可为null；mode3读取接受快照。精确字段与约束以`dataframes.json`为准。
 
 ## PV 来源声明列

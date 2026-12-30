@@ -431,9 +431,10 @@ RSS 函数形式为：
 | V13 | 30 | `monitor` |
 | V14 | 35 | `monitor`、`handoff_bus_phase`、`handoff_storage_state`、`handoff_control_state`、`prelude_island_status`、`dynamic_handoff` |
 
-V14 的交接表用于已支持的 Snapshot/GFM 初始化续接，需要匹配对应合同；不能以任意零行表
-拼凑通过检查。当前 V14 交接消费端只接受 Storage owner，导入器能识别 PVSystem 激活不代表
-端到端动态求解已支持 PV owner。参数与结果版本应一致，基础 29 参数调用不能请求扩展版本独有的结果。
+V14 的交接表用于已支持的 Snapshot/GFM 初始化续接，支持匹配真实接受点的三相 Storage、PVSystem
+及混合所有者。纯 Storage 使用修订 2，保留旧单所有者修订 1；含 PV 使用修订 3。
+参数与结果版本应一致，基础 29 参数调用不能请求扩展版本独有的结果。V13 的内置 GFL 储能／独立 PV
+实际前奏使用其 `spec` 中的版本化接受包，参数数量仍为 30。
 
 逐列类型、事件 `kind` 对应的条件必需列、spec 默认值和完整网络顺序见
 [网络动态输入与结果](dataframe_schema_reference.md)。零行表只表示

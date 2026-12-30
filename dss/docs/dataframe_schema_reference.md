@@ -755,6 +755,13 @@ max_same_time_action_rounds=16`。
 `power_law`；省略的数值取 PSA `MotorNetworkDynamicSpec` 默认值。
 RSDss V12/V13 门面还读取 `initial_snapshot_solve:bool=false`，为 true 时先执行静态初始化；
 该字段不是第 21 位 timeline 的替代品。V14 直接消费已物化交接组，不再次进行此初始化。
+
+V13 对已有实际前奏的内置三相 GFL 储能或独立 PV，可在 `spec.storage_snapshot_initialization`
+中传递严格 JSON 接受封套。储能版本 1／2 保存完整母线电压、逐设备端流、SOC、能量、On 与网络身份，
+版本 2 额外携带真实群控记忆。`kind=pvsystem` 的独立版本 1 保存实际 PV 端流、可用有功、已知 On、
+接受控制观察和匹配网络；`pvsystem_snapshot_required=true` 表示来源前奏尚待执行。
+完成准备后由对应接受包消费实际状态。它们沿用 V13 的 30 参数，不增加 V14 的五张构网表。
+
 数值默认值为 `frequency_hz=60`、`stall_slip_threshold=0.95`、
 `max_corrector_iterations=20`、`tolerance=1e-10`、`max_network_iterations=40`、
 `voltage_tolerance=1e-8`、`relaxation=0.7`、`locked_rotor=false`；
@@ -835,30 +842,33 @@ V14 的五张交接表对应 `analysis_inputs.dynamic_handoff_bus_phase`、
 | `handoff_bus_phase` | `bus:str,phase:str,v_re:f64,v_im:f64,v_mag:f64,v_ang:f64` |
 | `handoff_storage_state` | `owner_class:str,owner_name:str,soc:f64,energy:f64,dispatch_state:str,previous_p:f64,previous_q:f64` |
 | `handoff_control_state` | `kind:str,name:str,state:str,position:i64,value:f64` |
-| `prelude_island_status` | 与下方 V14 `island_status` 完全相同 |
+| `prelude_island_status` | 下方 `island_status` 的原十五列，不含动态 `gfm_owners` |
 | `dynamic_handoff` | `revision:u32`；`final_snapshot_sequence,dynamic_solve_sequence,checkpoint_epoch,checkpoint_solve_event_sequence,checkpoint_step:u64`；`owner_class,owner_name,line_model,electrical_model,source_model:str`；`numerical_parity:bool`；`locked_source_revision:str`；`bus_phase_rows,storage_state_rows,control_state_rows,island_status_rows:u64`，按此顺序 |
 
-`dynamic_handoff.revision=1`、`line_model=exact`、`electrical_model=psa_gfm_approx_v1`、
-`source_model=opendss_builtin_gfm`、`numerical_parity=false`；四个行数必须与对应表一致，
-`para.line_model` 也必须为 `exact`。当前有界路径要求 `checkpoint_epoch=1`，前奏 epoch 为
-`0,1`，每个 epoch 的 step、每个 step 的 island 均从 0 连续编号且复合键唯一。
-最终检查点至少保留一个 `ENERGIZED_CONVERGED` 和一个 `DEENERGIZED_NO_REFERENCE`
-分量；交接证书、Storage 所有者和源修订版必须与网络设备来源一致。应使用投影器生成完整
-证据，不能手拼假定任意 GFM 网络都能通过这一有界合同。
+交接支持修订 1／2／3。修订 1 兼容旧单 Storage 所有者，纯 Storage 新交接使用修订 2，含 PVSystem 使用修订 3。
+修订 3 在 `handoff_storage_state` 原七列之后追加 `available_p:f64`、`inverter_on:bool`，两列均可空；
+PVSystem 行的 `soc/energy/dispatch_state` 必须为空，Storage 行的后两列为空。PV 的 `available_p` 必须有限且非负，
+`inverter_on` 记录已知实际状态。所有者按类别与名称匹配，跨类同名设备各自保存状态。
+
+各修订均要求 `line_model=exact`、`electrical_model=psa_gfm_approx_v1`、
+`source_model=opendss_builtin_gfm`、`numerical_parity=false`，四个行数必须与对应表一致，
+`para.line_model` 也必须为 `exact`。共享检查点身份在每行一致；前奏 epoch 及每个 epoch 的 step、
+每个 step 的 island 均从 0 连续编号，复合键唯一。最终检查点对应真实接受的最后一个 Snapshot Solve，
+并保留实际并网或失电岛分类。修订 2／3 完整核对线路端子状态。应使用投影器生成完整证据。
 
 V14 保留前 16 项结果，再追加下列两项；它们有自己的键和单位，不套用 V12 的
 `time_s,sequence` 前缀规则：
 
 | 结果 | 固定列（按顺序） |
 |---|---|
-| `gfm_state` | `owner_class,owner_name,time_s,mode,frequency_hz,angle_rad,internal_voltage_pu,power_command_w,accepted_p_w,accepted_q_var,terminal_voltage_v,terminal_current_a,stored_kwh,soc_pu,p_limited,q_limited,s_limited,i_limited,electrical_model,source_model,numerical_parity,locked_source_revision` |
-| `island_status` | `epoch,step,time,island,outcome,energized,converged,reference_kind,reference_devices,reason,p_limited,q_limited,s_limited,i_limited,model_identity` |
+| `gfm_state` | `owner_class,owner_name,time_s,mode,frequency_hz,angle_rad,internal_voltage_pu,power_command_w,accepted_p_w,accepted_q_var,terminal_voltage_v,terminal_current_a,stored_kwh,soc_pu,p_limited,q_limited,s_limited,i_limited,electrical_model,source_model,numerical_parity,locked_source_revision,island` |
+| `island_status` | `epoch,step,time,island,outcome,energized,converged,reference_kind,reference_devices,reason,p_limited,q_limited,s_limited,i_limited,model_identity,gfm_owners` |
 
 `gfm_state` 按所有者和 `time_s` 记录频率 Hz、角度 rad、有功 W、无功 var、电压 V、电流 A
 及储能 kWh/SOC。`source_model`、`locked_source_revision` 可空；容量终止行的无法定义数值
-可以为 NaN。它与静态/QSTS 的同名 `gfm_state` schema 不同。
+可以为 NaN。它与静态/QSTS 的同名 `gfm_state` schema 不同。 新动态结果追加 `island:u64`，与同一接受时刻的岛身份一致。PV 的储能能量和 SOC 为空。
 `island_status` 的 `epoch/step/island` 为 `u64`，`time:f64`，`reference_devices:list<str>`，
-`energized/converged` 与四个限幅标记为 bool，其他列为 str（`reason/model_identity` 可空）。
+`energized/converged` 与四个限幅标记为 bool，其他列为 str（`reason/model_identity` 可空）。 动态结果追加 `gfm_owners:list<str>`，使用完整类别与名称；前奏行为空值，动态空列表表示该岛没有期望的构网所有者。旧结果缺少这组列时仅具备受限兼容审计资格。
 它同时保留 Snapshot 前奏和后续动态 epoch，动态 epoch 从前奏最大 epoch 加 1 开始。
 `outcome` 可为 `ENERGIZED_CONVERGED`、`DEENERGIZED_NO_REFERENCE` 或
 `GFM_CAPACITY_INSUFFICIENT`。后两类分别表示无参考失电和 GFM 容量受限，不能仅由零电压

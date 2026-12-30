@@ -338,10 +338,12 @@ DG_Prot_Fdr 的完整验收同时检查实际故障首次投入第 2001 拍（0.
 V14 使用 35 参数，在上述 30 项之后追加
 `handoff_bus_phase,handoff_storage_state,handoff_control_state,prelude_island_status,dynamic_handoff`。
 这些表须来自受支持且身份匹配的 Snapshot/GFM 前序，不能手工拼接无来源的初始化值。
-当前 DSS GFM 动态入口要求恰好两个 Snapshot、其间一次已声明 `switch=yes` 的 Line terminal 1
-开合、最终 Snapshot 后一次三相 owner 的 GFM 激活，再接一次 Dynamic；当前 V14 交接消费端
-只接受 Storage owner，不能把导入器能识别 PVSystem 激活理解为完整动态求解已支持 PV owner。
-其余生命周期继续失败关闭。电气模型标识为 `psa_gfm_approx_v1`，有界支持不等于完整 OpenDSS GFM 数值复现。
+DSS GFM 动态入口已支持有真实接受 Snapshot 前奏的三相 Storage、PVSystem 及混合所有者，
+按类别和名称匹配物理设备。纯 Storage 使用修订 2，旧单所有者修订 1 仍兼容；含 PV 使用修订 3。
+激活后修改物理参数必须取得新的接受屏障。缺少真实前奏、未表示的端子及不相容生命周期仍明确拒绝。
+电气模型标识为 `psa_gfm_approx_v1`，保持 `numerical_parity=false`。
+普通内置 GFL 储能及独立 PV 实际前奏通过 V13 的 `spec.storage_snapshot_initialization` 交接；
+具体字段和版本要求见[动态表契约](dataframe_schema_reference.md#v14-snapshot-交接与增量结果)。
 发布此类 bundle 还需 `--locked-source-revision`，值与失败条件见
 [CLI 参考](tensoreval_cli_reference.md)。
 
