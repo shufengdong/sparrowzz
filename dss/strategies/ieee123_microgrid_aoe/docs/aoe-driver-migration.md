@@ -1,6 +1,6 @@
 # 第三版：AOE 策略与 PSA 通用快照事务驱动
 
-**验证状态：第三版24条完整日轨迹与全部独立验收通过。** 本文介绍当前实现的职责和执行语义；实测见 [第三版报告](results-report-v3.md)、[电气验收](../results/v3/validation.json) 和 [逐分钟迁移验收](../results/v3/strategy-migration.json)。第二版数据仍以 [第二版报告](history/results-report-v2.md) 和 `results/v2` 为准，两轮结果分目录保存。
+**历史验证状态：第三版24条完整日轨迹与全部独立验收通过。** 本文介绍第三版的职责和执行语义；当前运行入口及独立迁移验证见[案例说明](../README.md)和[原生入口迁移验证](../experiments/native-migration/verification.md)。第三版实测见[迁移验证记录](../experiments/aoe-migration/verification.md)及本地生成的 `docs/results-report-v3.md`、`results/v3/validation.json`、`results/v3/strategy-migration.json`；第二版数值仍保存在本地 `docs/history/results-report-v2.md` 和 `results/v2`，各轮输出分别保留。
 
 本轮迁移要回答一个具体问题：既然日前优化已经放进 AOE 的 MILP 动作，为什么 Rust 运行器还在选择时段、切换模式和修正功率？第三版把这些业务决定继续移入 CSV，让 PSA 通用驱动管理候选求解及事务，让设备适配器负责原生电气模型和独立验收。
 
@@ -147,6 +147,19 @@ $$
 | `summary.json` | `driver=psa.aoe_snapshot`、`strategy_location=aoe_csv`、能量提交次数及物理约束 |
 | `driver-failure.json` | 驱动失败原因及当时已提交步数、SOC |
 
-本次在同一输入下完成第二、三版96段目标、逐分钟实际功率、PCC、SOC、离散状态、切换时刻及费用比较：功率最大差8e-8 kW，SOC差为0，费用最大差约9.1e-12元，全部在记录容差内。核心、驱动、案例和输入正式检查共308项通过，覆盖多次试探、反馈中止、试算耗尽、模式切换、分段调用、初始化一次与规则零求解。24条完整日逐一核查各阶段和控制来源，共43,815次候选潮流、34,560次能量提交。逐轮案例见 [08:30控制解读](control-trace-walkthrough.md)。
+本次在同一输入下完成第二、三版96段目标、逐分钟实际功率、PCC、SOC、离散状态、切换时刻及费用比较：功率最大差8e-8 kW，SOC差为0，费用最大差约9.1e-12元，全部在记录容差内。核心、驱动、案例和输入正式检查共308项通过，覆盖多次试探、反馈中止、试算耗尽、模式切换、分段调用、初始化一次与规则零求解。24条完整日逐一核查各阶段和控制来源，共43,815次候选潮流、34,560次能量提交。逐轮案例见 08:30控制解读（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/control-trace-walkthrough.md`）。
 
 GFM继续标识为 `psa_gfm_approx_v1`、`numerical_parity=false`。它提供准稳态构网近似，不求解频率动态，也不能保证惯性响应、频率稳定、同步并网暂态或EMT开关过程。通过稳态潮流和调度约束验收，不等于获得这些动态保证。第三版通过的稳态控制与能量验收不包含上述动态保证；同样保留4个常规组合经济性退化及最低0.919137 pu电压的结果。
+
+<a id="historical-plan-archive"></a>
+## 早期实施计划归档与持续有效的决策
+
+2026-12-30 将 `docs/history/design.md`、`implementation-plan.md`、`milp-implementation-plan.md` 与 `aoe-migration-plan.md` 的完成计划提炼归档，原文可由 Sparrowzz Git 历史 `9b0e34b` 恢复。各版本的源模型、场景、反例、数据和验收记录继续按原身份使用。
+
+| 历史阶段 | 架构决策与验收经验 |
+| --- | --- |
+| 第一版 | 当时选择外部 HiGHS 日前优化、双真实 SyncAoe 与 Newton/exact 分钟物理快照。逐相禁止 PCC 反送，离网构网储能实际 P/Q 由网络平衡确定；按原额定值、能量账本、分级负荷和真实端口硬验收，不以线性预测代替实际交流潮流。24 条完整日轨迹保留经济性退化场景、开发压力场景与独立留出验证身份；详见[首版审查](history/review-and-validation.md)及[场景演化](history/scenario-evolution.md)。 |
+| 第二版 | MILP 迁入真实 SyncAoe 的显式求解动作，资源策略默认拒绝并限制权限、表达式和时间预算；求解不成功或结果非法时整轮回滚。日前规划一次，规则策略零求解，分钟重试不得重新求解全天计划。12 个 MILP 目标与首版固定预测的最大差为 4.55e-13 元，原 24 条日轨迹验收通过；详见[日前数学](milp-walkthrough.md)与[同步求解验证](../experiments/sync-solvers/verification.md)。 |
+| 第三版 | 显式四阶段和受限标量局部状态将计划选择、模式、恢复计时及反馈纠偏迁入 CSV，物理驱动保留通用事务、命令冲突检查和独立硬验收，候选失败不消费 SOC 或恢复计时。308 项正式检查、24 条日轨迹及电气、MILP 和迁移三类验收通过；详见[第三版迁移验证](../experiments/aoe-migration/verification.md)。 |
+
+后续原生 RSS 迁移由 `tensoreval` 直接求解和执行 AOE。历史专用 Rust 示例、旧分版本结果及本地生成的结果报告仅用于对应身份的复核，仍保留旧方法的失败与适用边界。当前案例身份、运行方式与本轮验收条件以[主说明](../README.md)为准。

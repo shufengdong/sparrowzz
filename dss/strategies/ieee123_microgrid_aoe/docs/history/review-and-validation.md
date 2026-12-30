@@ -1,6 +1,6 @@
 # 审查、验证和实施裁定
 
-> 版本说明：本文件保留首版的设计与实施记录；经济优化迁入SyncAoe及全部求解器扩展见 [后续实施计划](milp-implementation-plan.md)、[MILP过程](../milp-walkthrough.md) 和 [第二版结果报告](results-report-v2.md)。
+> 版本说明：本文件保留首版审查与验收记录；经济优化迁入 SyncAoe 及后续事务驱动的决策见 [实施计划归档](../aoe-driver-migration.md#historical-plan-archive)、[MILP 过程](../milp-walkthrough.md) 和 [同步求解验证](../../experiments/sync-solvers/verification.md)。第二版详细结果报告为历史本地生成文件 `results-report-v2.md`。
 
 ## 独立审查后的修复
 

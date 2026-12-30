@@ -2,7 +2,7 @@
 
 > **第二版历史说明。** 当前 `aoes/` 已迁移至第三版四阶段模型，本文的 `planning_requested`、`cmd_plan_ready` 及节点图对应 [第二版冻结并网CSV](../results/v2/_inputs/case/aoes/grid.csv)，不要用它们解释当前CSV。当前入口与职责请阅读 [第三版AOE及通用驱动迁移说明](aoe-driver-migration.md)。
 
-本文解释第二版案例的日前求解路径：真实 `SyncAoe.sample` 执行 `MILP` 动作，运行器负责预测注入、候选结果校验和分钟物理闭环。可结合 [第二版冻结运行器](../results/v2/_inputs/ieee123_microgrid_aoe.rs) 与 [冻结点表](../results/v2/_inputs/case/points.json) 阅读。第二版已完成12场景×两种策略的24条完整日运行，模型规模、求解状态和约束均由实际轨迹验收；第一版输出保留其原有实现身份。实测数据见 [第二版结果报告](history/results-report-v2.md)。
+本文解释第二版案例的日前求解路径：真实 `SyncAoe.sample` 执行 `MILP` 动作，运行器负责预测注入、候选结果校验和分钟物理闭环。可结合 [第二版冻结运行器](../results/v2/_inputs/ieee123_microgrid_aoe.rs) 与 [冻结点表](../results/v2/_inputs/case/points.json) 阅读。第二版已完成12场景×两种策略的24条完整日运行，模型规模、求解状态和约束均由实际轨迹验收；第一版输出保留其原有实现身份。实测数据见 第二版结果报告（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/history/results-report-v2.md`）。
 
 ## 1. 一次日前求解与后续分钟执行
 

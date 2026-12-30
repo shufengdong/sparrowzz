@@ -159,9 +159,9 @@ $$
 
 本节以下数据与图例均为第二版已完成实验。第三版完整日、压力场景及逐分钟等价性状态应另据新版本冻结输入和审计报告更新；当前不将第二版结果外推为第三版通过结论。
 
-第三版24条完整日轨迹已完成独立电气验收和第二版逐分钟等价性验收，全部业务策略位于CSV，执行由PSA通用事务驱动承担，详见 [第三版实测报告](results-report-v3.md) 与 [08:30逐轮控制实例](control-trace-walkthrough.md)。
+第三版24条完整日轨迹已完成独立电气验收和第二版逐分钟等价性验收，全部业务策略位于CSV，执行由PSA通用事务驱动承担，详见 第三版实测报告（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/results-report-v3.md`） 与 08:30逐轮控制实例（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/control-trace-walkthrough.md`）。
 
-第二版24条完整日轨迹及独立验收已完成，日前优化由SyncAoe内的MILP动作执行，详细数据、12场景费用表、模式交接快照和四次切复负荷动作见 [第二版实测结果报告](history/results-report-v2.md)。全批次逐相反送和储能容量越限样本均为0，关键负荷未失电；9个常规组合库存校正费用合计下降2.38%，其中5个改善、4个退化，保留了全部反例。存在低于0.95 pu的电压样本，不能把控制验收通过扩大为全天电压质量合格。
+第二版24条完整日轨迹及独立验收已完成，日前优化由SyncAoe内的MILP动作执行，详细数据、12场景费用表、模式交接快照和四次切复负荷动作见 第二版实测结果报告（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/history/results-report-v2.md`）。全批次逐相反送和储能容量越限样本均为0，关键负荷未失电；9个常规组合库存校正费用合计下降2.38%，其中5个改善、4个退化，保留了全部反例。存在低于0.95 pu的电压样本，不能把控制验收通过扩大为全天电压质量合格。
 
 第二版正常日和压力日的预检与正式批次逐文件字节一致，见 [复验记录](../experiments/sync-solvers/preflight-replay.json)。首版两条完整日复验另见 [历史记录](../experiments/standard-cargo-replay.json)。[独立GFL点检](../experiments/native_spot_check.json)中，OpenDSS与PSA的PCC最大逐相差约0.00202 W，全284母线相电压最大差约5.79微伏；该点检不包含GFM数值等价声明。
 

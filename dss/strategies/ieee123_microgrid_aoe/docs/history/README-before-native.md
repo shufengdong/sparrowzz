@@ -8,20 +8,20 @@
 
 完整理解两个模型可先读 [双AOE控制策略与流程图](../../docs/aoe-control-explained.md)，再读 [从场景理解运行效果](../../docs/scenario-control-effects.md)：前者说明MILP、三相纠偏、切复负荷和事务时序，后者结合正常日与扰动轨迹区分供电效果、经济收益及适用边界。
 
-当前代码入口说明见 [第三版 AOE 与 PSA 通用事务驱动迁移](../../docs/aoe-driver-migration.md)：业务策略已迁入双CSV，执行分为初始化、提案、反馈、提交四阶段。**第三版12场景×2策略的24条完整日轨迹、电气验收及与第二版逐分钟等价性均已通过。** 证据见 [第三版报告](../../docs/results-report-v3.md) 与 [迁移验收](../../results/v3/strategy-migration.json)。
+当前代码入口说明见 [第三版 AOE 与 PSA 通用事务驱动迁移](../../docs/aoe-driver-migration.md)：业务策略已迁入双CSV，执行分为初始化、提案、反馈、提交四阶段。**第三版12场景×2策略的24条完整日轨迹、电气验收及与第二版逐分钟等价性均已通过。** 证据见 第三版报告（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/results-report-v3.md`） 与 [迁移验收](../../results/v3/strategy-migration.json)。
 
-[一分钟真实控制解读](../../docs/control-trace-walkthrough.md) 逐轮展示08:30的14次试算，说明单相反送怎样触发纠偏，以及为什么SOC只提交一次。
+一分钟真实控制解读（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/control-trace-walkthrough.md`） 逐轮展示08:30的14次试算，说明单相反送怎样触发纠偏，以及为什么SOC只提交一次。
 
 电气背景可阅读 [详细技术介绍](../../docs/technical-guide.md)，日前数学可结合 [AOE 内 MILP 求解过程](../../docs/milp-walkthrough.md)，本轮过程和测试见 [迁移验证记录](../../experiments/aoe-migration/verification.md)。另有 [场景演化与失败记录](../../docs/history/scenario-evolution.md)、[原生物理点检](../../experiments/physics-probes.json) 与 [独立 OpenDSS 点检](../../experiments/native_spot_check.json)。
 
-第三版 `results/v3` 共34,560个接受分钟工作点，逐相反送、储能逐相容量越限和关键负荷失电样本均为0；12次优化均由AOE的MILP动作完成，规则求解次数为0。与第二版相比，SOC、离散状态和尝试次数一致，功率最大差8e-8 kW。9个常规组合库存校正费用合计下降2.38%，其中5个改善、4个退化；最低带电相电压0.919137 pu，不作全天电压质量合格或经济性普遍占优的声明。既有 `results/v1`、`results/v2` 数值结果及 [首版报告](../../docs/history/results-report.md)、[第二版报告](../../docs/history/results-report-v2.md) 保留。
+第三版 `results/v3` 共34,560个接受分钟工作点，逐相反送、储能逐相容量越限和关键负荷失电样本均为0；12次优化均由AOE的MILP动作完成，规则求解次数为0。与第二版相比，SOC、离散状态和尝试次数一致，功率最大差8e-8 kW。9个常规组合库存校正费用合计下降2.38%，其中5个改善、4个退化；最低带电相电压0.919137 pu，不作全天电压质量合格或经济性普遍占优的声明。既有 `results/v1`、`results/v2` 数值结果及 首版报告（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/history/results-report.md`）、第二版报告（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/history/results-report-v2.md`） 保留。
 
 ## 文件导航
 
 | 位置 | 内容 |
 |---|---|
 | `docs/` | 当前技术介绍、AOE迁移说明、逐轮控制解读和第三版报告 |
-| `docs/history/` | 前两版报告、已完成的设计计划及历史审查记录 |
+| `docs/history/` | 前两版生成报告、历史审查与场景演化；已完成设计计划见[归档决策](../aoe-driver-migration.md#historical-plan-archive) |
 | [scripts/](../../scripts/README.md) | 输入生成、批量运行、验收、绘图和报告工具及Python依赖 |
 | `aoes/`、`points.json` | 两个AOE模型与案例点表 |
 | `source/`、`templates/`、`scenarios/` | 电气来源、运行模板及多场景输入 |

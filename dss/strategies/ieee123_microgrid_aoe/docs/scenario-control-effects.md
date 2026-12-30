@@ -2,7 +2,7 @@
 
 第三版12场景展示了并离网交接、扰动下光储协调、分级保供和经济性变化。每个场景均运行优化与规则两种方案，共24条24小时轨迹。两组共用每相不反送、容量、SOC和离网控制逻辑，经济收益与保供效果分别评价。
 
-本文引用已完成第三版批次，原始轨迹为本地生成物，见 [结果报告](results-report-v3.md) 与 [场景比较表](../results/v3/comparison.csv)；不能把这些历史数字当作新检出后已经重新运行的证明。模型流程见 [双AOE控制说明](aoe-control-explained.md)。
+本文引用已完成第三版批次，原始轨迹为本地生成物，见 结果报告（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/results-report-v3.md`） 与 [场景比较表](../results/v3/comparison.csv)；不能把这些历史数字当作新检出后已经重新运行的证明。模型流程见 [双AOE控制说明](aoe-control-explained.md)。
 
 ## 1. 场景设置与评价口径
 
@@ -40,7 +40,7 @@
 | 期末SOC | 60.0001% | 78.5817% |
 | 库存校正费用/元 | 1586.28 | 1695.19 |
 
-购电费下降23.25%，但规则留下更多电量；统一校正后下降6.42%。08:30还出现14次同分钟候选试算，消除单相反送后仅提交一次能量，见 [逐轮实例](control-trace-walkthrough.md)。
+购电费下降23.25%，但规则留下更多电量；统一校正后下降6.42%。08:30还出现14次同分钟候选试算，消除单相反送后仅提交一次能量，见 逐轮实例（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/control-trace-walkthrough.md`）。
 
 ![正常日运行轨迹](../figures/v3/tou__normal.svg)
 
@@ -131,4 +131,4 @@
 
 全部24条轨迹共34560个接受工作点，每相反送、储能逐相容量越限、关键负荷失电样本均为0。最大储能单相242.677241 kVA，小于800/3 kVA边界。
 
-响应按一分钟快照观察，GFM为准稳态近似，结论不包含频率动态或同步并网暂态。原始证据和独立验收见 [第三版报告](results-report-v3.md)、[电气验收](../results/v3/validation.json)、[MILP验收](../results/v3/milp-migration.json) 与 [迁移验收](../results/v3/strategy-migration.json)。
+响应按一分钟快照观察，GFM为准稳态近似，结论不包含频率动态或同步并网暂态。原始证据和独立验收见 第三版报告（本地生成文件 `dss/strategies/ieee123_microgrid_aoe/docs/results-report-v3.md`）、[电气验收](../results/v3/validation.json)、[MILP验收](../results/v3/milp-migration.json) 与 [迁移验收](../results/v3/strategy-migration.json)。
