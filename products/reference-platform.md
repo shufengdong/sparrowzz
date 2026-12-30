@@ -33,6 +33,10 @@
 | IEEE118／IEEE34／ISource 主配微协同 | [主配微联合仿真案例](../dss/helics/transmission_distribution_microgrid/README.md) | 主网、配网、微网联合计算及真实控制器的多层级协调验证 |
 | 通信异常与物理回环 | [通信异常场景](../dss/hil/communication/README.md) | 命令超时、量测延迟、连接中断及物理 I/O 响应 |
 
+## 硬件在环实机验收
+
+参考平台以实际核心板、客户设备及工业 I/O 的验收结果展示策略执行、计算性能、通信质量和异常处理能力。实机验收数据将在对应实验完成后补充，具体记录项目见[实机验收数据](../docs/reference-platform.md#实机验收数据)。
+
 ## 面向控制器厂商的服务
 
 | 服务 | 交付价值 |
