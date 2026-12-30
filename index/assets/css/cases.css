@@ -1,5 +1,6 @@
 /* Engineering cases */
-#engineering{padding-top:0;scroll-margin-top:16px}
+#engineering{margin-top:clamp(32px,3.5vw,48px);scroll-margin-top:16px}
+#engineering .ec-card{background:white}
 .ec-card{color:var(--ink);transition:border-color .18s,box-shadow .18s;scroll-margin-top:18px}
 .ec-card:hover{color:var(--ink);border-color:#9ebbd0;box-shadow:0 6px 24px #0c3e6b15}
 .ec-card .text-link{color:var(--blue)}
