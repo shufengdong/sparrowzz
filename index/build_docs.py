@@ -2,10 +2,15 @@
 """从现有 Markdown 生成 GitHub Pages 可直接访问的静态文档。"""
 
 import argparse
+import hashlib
 import html
+import json
 import posixpath
 import re
+import shutil
 import subprocess
+import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
@@ -13,9 +18,61 @@ from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'index' / 'library'
+DIAGRAMS = ROOT / 'index' / 'assets' / 'diagrams'
 REPO_URL = 'https://github.com/shufengdong/sparrowzz'
 ENGINE_URL = 'https://github.com/shufengdong/eig-rc'
 MARKER = '<!-- 由 index/build_docs.py 生成；请编辑原始 Markdown。 -->'
+MERMAID_VERSION = '11.12.0'
+MERMAID_CONFIG = {
+    'theme': 'neutral',
+    'securityLevel': 'strict',
+    'fontFamily': 'Arial, "Noto Sans CJK SC", sans-serif',
+    # 外链 SVG 作为图片加载时不依赖 HTML 标签或远程字体。
+    'htmlLabels': False,
+    'flowchart': {'htmlLabels': False},
+    'deterministicIds': True,
+}
+
+
+def render_mermaid(code, source, check=False, puppeteer_config=None):
+    """按源码、配置与工具版本缓存 SVG；一致性检查只读已有产物。"""
+    identity = json.dumps([MERMAID_VERSION, MERMAID_CONFIG, code], ensure_ascii=False, sort_keys=True)
+    digest = hashlib.sha256(identity.encode()).hexdigest()[:24]
+    path = DIAGRAMS / f'mermaid-{digest}.svg'
+    if path.exists():
+        svg = path.read_text(encoding='utf-8')
+        if MARKER not in svg:
+            raise RuntimeError(f'拒绝覆盖手写流程图: {path}')
+    else:
+        if check:
+            raise RuntimeError(f'流程图缺失或源码已变化，请重新生成网站: {source.relative_to(ROOT)}')
+        command = shutil.which('mmdc')
+        if not command:
+            raise RuntimeError(f'生成流程图需要 Mermaid CLI {MERMAID_VERSION}；安装与用法见 index/README.md')
+        version = subprocess.check_output([command, '--version'], text=True).strip()
+        if version != MERMAID_VERSION:
+            raise RuntimeError(f'Mermaid CLI 版本应为 {MERMAID_VERSION}，当前为 {version}')
+        with tempfile.TemporaryDirectory(prefix='sparrowzz-mermaid-') as directory:
+            work = Path(directory)
+            (work / 'input.mmd').write_text(code, encoding='utf-8')
+            config = dict(MERMAID_CONFIG, deterministicIDSeed=digest)
+            (work / 'config.json').write_text(json.dumps(config), encoding='utf-8')
+            args = [command, '-i', str(work / 'input.mmd'), '-o', str(work / 'output.svg'),
+                    '-c', str(work / 'config.json'), '-I', f'diagram-{digest}', '-b', 'white', '-q']
+            if puppeteer_config:
+                args.extend(['-p', str(puppeteer_config)])
+            try:
+                subprocess.run(args, check=True, capture_output=True, text=True, timeout=90)
+            except subprocess.CalledProcessError as error:
+                raise RuntimeError(f'流程图生成失败: {source.relative_to(ROOT)}\n{error.stderr}') from error
+            svg = MARKER + '\n' + (work / 'output.svg').read_text(encoding='utf-8') + '\n'
+    try:
+        document = ET.fromstring(svg)
+    except ET.ParseError as error:
+        raise RuntimeError(f'流程图不是有效 SVG，请删除后重新生成: {path}') from error
+    if document.tag != '{http://www.w3.org/2000/svg}svg':
+        raise RuntimeError(f'流程图根元素不是 SVG: {path}')
+    return path, svg
 
 
 def published_files():
@@ -126,8 +183,23 @@ tensoreval --df \
     return document
 
 
-def render_source(source, current, selected, published):
+def render_source(source, current, selected, published, diagrams, check=False, puppeteer_config=None):
     md = MarkdownIt('commonmark', {'html': True}).enable('table')
+    default_fence = md.renderer.rules['fence']
+
+    def render_fence(tokens, idx, options, env):
+        token = tokens[idx]
+        if token.info.strip().split(maxsplit=1)[:1] != ['mermaid']:
+            return default_fence(tokens, idx, options, env)
+        path, svg = render_mermaid(token.content, source, check, puppeteer_config)
+        diagrams[path] = svg
+        url = relative(path, current)
+        label = html.escape(token.meta['diagram_title'], quote=True)
+        return (f'<figure class="doc-diagram"><img class="mermaid-diagram" src="{url}" '
+                f'alt="{label}流程图" loading="lazy"><figcaption>{label} · '
+                f'<a href="{url}">查看原图</a></figcaption></figure>\n')
+
+    md.renderer.rules['fence'] = render_fence
     # 允许技术文档中的显式锚点，其他原始 HTML 作为文本呈现。
     def safe_html(tokens, idx, options, env):
         value = tokens[idx].content.strip()
@@ -152,9 +224,11 @@ def render_source(source, current, selected, published):
     headings = []
     seen = {}
     title = source.stem
+    diagram_title = title
     for i, token in enumerate(tokens):
         if token.type == 'heading_open':
             label = heading_text(tokens[i + 1])
+            diagram_title = label
             base = slug(label) or 'section'
             number = seen.get(base, 0)
             seen[base] = number + 1
@@ -164,6 +238,8 @@ def render_source(source, current, selected, published):
                 title = label
             elif token.tag in ('h2', 'h3'):
                 headings.append((token.tag, anchor, label))
+        elif token.type == 'fence':
+            token.meta['diagram_title'] = diagram_title
         for child in token.children or []:
             attr = 'href' if child.type == 'link_open' else 'src' if child.type == 'image' else None
             if not attr or not child.attrGet(attr):
@@ -220,7 +296,7 @@ def page_frame(title, current, body, use_search=False):
 '''
 
 
-def build():
+def build(check=False, puppeteer_config=None):
     groups = source_groups()
     published = published_files()
     selected = {ROOT / name for names in groups.values() for name in names}
@@ -228,10 +304,11 @@ def build():
     if missing:
         raise RuntimeError(f'文档未纳管或不存在: {sorted(str(p) for p in missing)}')
     output = {}
+    diagrams = {}
     titles = {}
     for source in sorted(selected):
         current = page_path(source)
-        title, headings, article = render_source(source, current, selected, published)
+        title, headings, article = render_source(source, current, selected, published, diagrams, check, puppeteer_config)
         titles[source] = title
         toc = ''.join(f'<li class="level-{tag[-1]}"><a href="#{quote(anchor)}">{html.escape(label)}</a></li>' for tag, anchor, label in headings)
         source_url = f'{REPO_URL}/blob/master/{quote(str(source.relative_to(ROOT)), safe="/")}'
@@ -248,6 +325,7 @@ def build():
         sections.append(f'<section class="library-group"><h2>{html.escape(group)}</h2><ul class="library-list">{"".join(items)}</ul></section>')
     content = f'''<main id="main"><section class="library-hero"><div class="shell"><p class="eyebrow">SparrowZz 技术资源</p><h1>文档与案例中心</h1><p>从软件产品、开发技术到电网仿真与控制器闭环。技术文档包含软件运行说明、输入输出参考及案例资料。</p></div></section><div class="shell library-layout"><div class="library-filter"><label for="doc-search">搜索文档</label><input type="search" id="doc-search" placeholder="例如：RSPower、IEC104、主配微"><span id="search-status" role="status"></span></div>{''.join(sections)}</div></main>'''
     output[current] = page_frame('文档与案例中心', current, content, True)
+    output.update(diagrams)
     return output
 
 
@@ -262,6 +340,8 @@ def check_public_commands(output):
     for path in [ROOT / 'index.html', *(ROOT / 'index').glob('*.html')]:
         pages[path] = path.read_text(encoding='utf-8')
     for path, content in pages.items():
+        if path.suffix != '.html':
+            continue
         match = pattern.search(html.unescape(content))
         if match:
             raise RuntimeError(f'公开文档含内部编译指令: {path.relative_to(ROOT)}: {match.group()}')
@@ -270,15 +350,19 @@ def check_public_commands(output):
 def main():
     parser = argparse.ArgumentParser(description='生成静态文档中心')
     parser.add_argument('--check', action='store_true', help='校验已生成页面是否与 Markdown 一致')
+    parser.add_argument('--puppeteer-config', type=Path, help='生成流程图时使用的 Chromium 配置 JSON')
     args = parser.parse_args()
-    output = build()
+    output = build(args.check, args.puppeteer_config)
     check_public_commands(output)
     stale = [p for p in SITE.rglob('*.html') if p not in output and MARKER in p.read_text()]
+    stale.extend(p for p in DIAGRAMS.glob('*.svg') if p not in output and MARKER in p.read_text())
+    pages = sum(p.suffix == '.html' for p in output)
+    diagrams = sum(p.suffix == '.svg' for p in output)
     if args.check:
         mismatches = [p for p, text in output.items() if not p.exists() or p.read_text() != text]
         if stale or mismatches:
             raise SystemExit('静态文档需要重新生成: ' + ', '.join(str(p.relative_to(ROOT)) for p in stale+mismatches))
-        print(f'静态文档一致性检查通过: {len(output)-1} 份文档及 1 份索引')
+        print(f'静态文档一致性检查通过: {pages-1} 份文档、1 份索引及 {diagrams} 张流程图')
     else:
         for path in stale:
             path.unlink()
@@ -287,7 +371,7 @@ def main():
             if path.exists() and MARKER not in path.read_text():
                 raise RuntimeError(f'拒绝覆盖手写页面: {path}')
             path.write_text(text, encoding='utf-8')
-        print(f'生成 {len(output)-1} 份文档及 1 份索引')
+        print(f'生成 {pages-1} 份文档、1 份索引及 {diagrams} 张流程图')
 
 
 if __name__ == '__main__':

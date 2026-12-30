@@ -43,14 +43,7 @@
 </tbody>
 </table></div>
 <h2 id="典型控制流程">典型控制流程</h2>
-<pre><code class="language-mermaid">flowchart LR
-    A[现场量测] --&gt; B[DPU 测点运行时]
-    B --&gt; C[AOE 策略与优化]
-    C --&gt; D[功率或开关命令]
-    D --&gt; E[设备执行]
-    E --&gt; A
-    C &lt;--&gt;|按需计算| F[PSA 电网计算]
-</code></pre>
+<figure class="doc-diagram"><img class="mermaid-diagram" src="../../assets/diagrams/mermaid-2c7c965bf6b245b68e6d107d.svg" alt="典型控制流程流程图" loading="lazy"><figcaption>典型控制流程 · <a href="../../assets/diagrams/mermaid-2c7c965bf6b245b68e6d107d.svg">查看原图</a></figcaption></figure>
 <p>控制策略通过测点和设备命令表达。不同行业场景可以共享同一运行时，根据项目需求更换控制模型，并通过量测与执行反馈持续闭环。当现场操作需要评估全网潮流、设备容量、网络拓扑或电压约束时，可组合电力系统计算引擎。</p>
 <h2 id="应用场景">应用场景</h2>
 <ul>

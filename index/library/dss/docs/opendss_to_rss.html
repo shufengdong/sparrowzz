@@ -15,18 +15,7 @@
 ExecutionStudy 支持范围内的单个或多个 <code>Solve</code> 也可以由执行型入口直接导入和运行。</p>
 <h2 id="1-迁移后的执行模型">1. 迁移后的执行模型</h2>
 <p>OpenDSS 同时用一条命令流描述模型和执行过程。RSDss 把两者拆开：</p>
-<pre><code class="language-mermaid">flowchart LR
-    A[声明式 DSS 文件] --&gt;|import_dss| B[20 张网络表和 para]
-    B --&gt; C[RSDss 数据准备]
-    C --&gt; D[ds_pf / ds_radial_pf / ds_newton_raphson_pf]
-    C --&gt; E[ds_harmonic_study / ds_fault_study]
-    C --&gt; F[QSTS 和其他分析入口]
-    A --&gt;|ds_dss_execution_plan| F
-    D --&gt; G[具名 DataFrame 结果]
-    E --&gt; G
-    F --&gt; G
-    G --&gt; H[select / filter / join / 持久化]
-</code></pre>
+<figure class="doc-diagram"><img class="mermaid-diagram" src="../../../assets/diagrams/mermaid-c47a0ce7c7406cbf66664ead.svg" alt="1. 迁移后的执行模型流程图" loading="lazy"><figcaption>1. 迁移后的执行模型 · <a href="../../../assets/diagrams/mermaid-c47a0ce7c7406cbf66664ead.svg">查看原图</a></figcaption></figure>
 <p>对应关系如下。</p>
 <div class="table-scroll"><table>
 <thead>

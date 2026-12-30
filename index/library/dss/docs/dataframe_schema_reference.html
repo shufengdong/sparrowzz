@@ -1433,8 +1433,13 @@ current_re:list&lt;f64&gt;, current_im:list&lt;f64&gt;
 <code>mechanical_load</code> 接受 <code>constant_power/constant</code>、<code>speed_dependent_torque/torque</code> 或
 <code>power_law</code>；省略的数值取 PSA <code>MotorNetworkDynamicSpec</code> 默认值。
 RSDss V12/V13 门面还读取 <code>initial_snapshot_solve:bool=false</code>，为 true 时先执行静态初始化；
-该字段不是第 21 位 timeline 的替代品。V14 直接消费已物化交接组，不再次进行此初始化。
-数值默认值为 <code>frequency_hz=60</code>、<code>stall_slip_threshold=0.95</code>、
+该字段不是第 21 位 timeline 的替代品。V14 直接消费已物化交接组，不再次进行此初始化。</p>
+<p>V13 对已有实际前奏的内置三相 GFL 储能或独立 PV，可在 <code>spec.storage_snapshot_initialization</code>
+中传递严格 JSON 接受封套。储能版本 1／2 保存完整母线电压、逐设备端流、SOC、能量、On 与网络身份，
+版本 2 额外携带真实群控记忆。<code>kind=pvsystem</code> 的独立版本 1 保存实际 PV 端流、可用有功、已知 On、
+接受控制观察和匹配网络；<code>pvsystem_snapshot_required=true</code> 表示来源前奏尚待执行。
+完成准备后由对应接受包消费实际状态。它们沿用 V13 的 30 参数，不增加 V14 的五张构网表。</p>
+<p>数值默认值为 <code>frequency_hz=60</code>、<code>stall_slip_threshold=0.95</code>、
 <code>max_corrector_iterations=20</code>、<code>tolerance=1e-10</code>、<code>max_network_iterations=40</code>、
 <code>voltage_tolerance=1e-8</code>、<code>relaxation=0.7</code>、<code>locked_rotor=false</code>；
 <code>initial_slip/shaft_power_w</code> 缺省时由设备初始化决定。</p>
@@ -1574,7 +1579,7 @@ RMS 第五、第六个原生同名 <code>NA</code> 通道在长表中唯一化�
 </tr>
 <tr>
 <td><code>prelude_island_status</code></td>
-<td>与下方 V14 <code>island_status</code> 完全相同</td>
+<td>下方 <code>island_status</code> 的原十五列，不含动态 <code>gfm_owners</code></td>
 </tr>
 <tr>
 <td><code>dynamic_handoff</code></td>
@@ -1582,13 +1587,15 @@ RMS 第五、第六个原生同名 <code>NA</code> 通道在长表中唯一化�
 </tr>
 </tbody>
 </table></div>
-<p><code>dynamic_handoff.revision=1</code>、<code>line_model=exact</code>、<code>electrical_model=psa_gfm_approx_v1</code>、
-<code>source_model=opendss_builtin_gfm</code>、<code>numerical_parity=false</code>；四个行数必须与对应表一致，
-<code>para.line_model</code> 也必须为 <code>exact</code>。当前有界路径要求 <code>checkpoint_epoch=1</code>，前奏 epoch 为
-<code>0,1</code>，每个 epoch 的 step、每个 step 的 island 均从 0 连续编号且复合键唯一。
-最终检查点至少保留一个 <code>ENERGIZED_CONVERGED</code> 和一个 <code>DEENERGIZED_NO_REFERENCE</code>
-分量；交接证书、Storage 所有者和源修订版必须与网络设备来源一致。应使用投影器生成完整
-证据，不能手拼假定任意 GFM 网络都能通过这一有界合同。</p>
+<p>交接支持修订 1／2／3。修订 1 兼容旧单 Storage 所有者，纯 Storage 新交接使用修订 2，含 PVSystem 使用修订 3。
+修订 3 在 <code>handoff_storage_state</code> 原七列之后追加 <code>available_p:f64</code>、<code>inverter_on:bool</code>，两列均可空；
+PVSystem 行的 <code>soc/energy/dispatch_state</code> 必须为空，Storage 行的后两列为空。PV 的 <code>available_p</code> 必须有限且非负，
+<code>inverter_on</code> 记录已知实际状态。所有者按类别与名称匹配，跨类同名设备各自保存状态。</p>
+<p>各修订均要求 <code>line_model=exact</code>、<code>electrical_model=psa_gfm_approx_v1</code>、
+<code>source_model=opendss_builtin_gfm</code>、<code>numerical_parity=false</code>，四个行数必须与对应表一致，
+<code>para.line_model</code> 也必须为 <code>exact</code>。共享检查点身份在每行一致；前奏 epoch 及每个 epoch 的 step、
+每个 step 的 island 均从 0 连续编号，复合键唯一。最终检查点对应真实接受的最后一个 Snapshot Solve，
+并保留实际并网或失电岛分类。修订 2／3 完整核对线路端子状态。应使用投影器生成完整证据。</p>
 <p>V14 保留前 16 项结果，再追加下列两项；它们有自己的键和单位，不套用 V12 的
 <code>time_s,sequence</code> 前缀规则：</p>
 <div class="table-scroll"><table>
@@ -1601,19 +1608,19 @@ RMS 第五、第六个原生同名 <code>NA</code> 通道在长表中唯一化�
 <tbody>
 <tr>
 <td><code>gfm_state</code></td>
-<td><code>owner_class,owner_name,time_s,mode,frequency_hz,angle_rad,internal_voltage_pu,power_command_w,accepted_p_w,accepted_q_var,terminal_voltage_v,terminal_current_a,stored_kwh,soc_pu,p_limited,q_limited,s_limited,i_limited,electrical_model,source_model,numerical_parity,locked_source_revision</code></td>
+<td><code>owner_class,owner_name,time_s,mode,frequency_hz,angle_rad,internal_voltage_pu,power_command_w,accepted_p_w,accepted_q_var,terminal_voltage_v,terminal_current_a,stored_kwh,soc_pu,p_limited,q_limited,s_limited,i_limited,electrical_model,source_model,numerical_parity,locked_source_revision,island</code></td>
 </tr>
 <tr>
 <td><code>island_status</code></td>
-<td><code>epoch,step,time,island,outcome,energized,converged,reference_kind,reference_devices,reason,p_limited,q_limited,s_limited,i_limited,model_identity</code></td>
+<td><code>epoch,step,time,island,outcome,energized,converged,reference_kind,reference_devices,reason,p_limited,q_limited,s_limited,i_limited,model_identity,gfm_owners</code></td>
 </tr>
 </tbody>
 </table></div>
 <p><code>gfm_state</code> 按所有者和 <code>time_s</code> 记录频率 Hz、角度 rad、有功 W、无功 var、电压 V、电流 A
 及储能 kWh/SOC。<code>source_model</code>、<code>locked_source_revision</code> 可空；容量终止行的无法定义数值
-可以为 NaN。它与静态/QSTS 的同名 <code>gfm_state</code> schema 不同。
+可以为 NaN。它与静态/QSTS 的同名 <code>gfm_state</code> schema 不同。 新动态结果追加 <code>island:u64</code>，与同一接受时刻的岛身份一致。PV 的储能能量和 SOC 为空。
 <code>island_status</code> 的 <code>epoch/step/island</code> 为 <code>u64</code>，<code>time:f64</code>，<code>reference_devices:list&lt;str&gt;</code>，
-<code>energized/converged</code> 与四个限幅标记为 bool，其他列为 str（<code>reason/model_identity</code> 可空）。
+<code>energized/converged</code> 与四个限幅标记为 bool，其他列为 str（<code>reason/model_identity</code> 可空）。 动态结果追加 <code>gfm_owners:list&lt;str&gt;</code>，使用完整类别与名称；前奏行为空值，动态空列表表示该岛没有期望的构网所有者。旧结果缺少这组列时仅具备受限兼容审计资格。
 它同时保留 Snapshot 前奏和后续动态 epoch，动态 epoch 从前奏最大 epoch 加 1 开始。
 <code>outcome</code> 可为 <code>ENERGIZED_CONVERGED</code>、<code>DEENERGIZED_NO_REFERENCE</code> 或
 <code>GFM_CAPACITY_INSUFFICIENT</code>。后两类分别表示无参考失电和 GFM 容量受限，不能仅由零电压

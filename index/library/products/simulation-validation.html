@@ -46,29 +46,7 @@
 </table></div>
 <p>RSPower 是可编程的电力系统分析算法包，采用 MATPOWER 风格的母线、发电机、支路与成本数据模型，提供交流潮流、最优潮流和状态估计算法，并通过张量、稀疏矩阵及优化求解能力执行计算。PSA TSA 将主网数值计算组织为独立网络会话、时序研究和主配协同计算模块。PSA DSA 负责三相不平衡配电网及微电网的设备级建模和求解，两类网络通过明确的物理边界及时间合同连接。</p>
 <h2 id="主配微一体化仿真">主配微一体化仿真</h2>
-<pre><code class="language-mermaid">flowchart TB
-    OPF[主网计划与运行优化]
-    TSA[输电主网&lt;br/&gt;RSPower / PSA TSA]
-    DSA[三相配电网&lt;br/&gt;PSA DSA]
-    MG1[微电网 A&lt;br/&gt;光伏 / 储能 / 负荷]
-    MG2[微电网 B&lt;br/&gt;光储充 / 分布式电源]
-    Ctrl[AOE / PLCC / 客户控制器]
-    OPF --&gt;|计划与约束| TSA
-    TSA --&gt;|接口电压与运行约束| DSA
-    DSA --&gt;|聚合有功 / 无功| TSA
-    DSA --&gt;|PCC 电压| MG1
-    MG1 --&gt;|PCC 功率| DSA
-    DSA --&gt;|PCC 电压| MG2
-    MG2 --&gt;|PCC 功率| DSA
-    Ctrl &lt;--&gt;|量测与调节命令| MG1
-    Ctrl &lt;--&gt;|量测与调节命令| MG2
-    Ctrl &lt;--&gt;|量测与协调控制| DSA
-    Sync[联合仿真时间协调与结果管理&lt;br/&gt;TensorEval-HELICS]
-    Sync -.- TSA
-    Sync -.- DSA
-    Sync -.- MG1
-    Sync -.- MG2
-</code></pre>
+<figure class="doc-diagram"><img class="mermaid-diagram" src="../../assets/diagrams/mermaid-19cfd7721abebbab7e1d1f88.svg" alt="主配微一体化仿真流程图" loading="lazy"><figcaption>主配微一体化仿真 · <a href="../../assets/diagrams/mermaid-19cfd7721abebbab7e1d1f88.svg">查看原图</a></figcaption></figure>
 <p>主网采用平衡交流网络模型进行潮流、状态分析和优化调度，配电网采用完整的三相模型计算不平衡运行状态，微网根据设备及控制模型计算分布式能源、储能和负荷的响应。主配、配微网络通过公共连接点（PCC）交换物理边界与控制信息。</p>
 <p>上层网络向下层传递电压与运行约束，下层网络将实际有功、无功和运行状态反馈至上层，使多层级电网能够共同参与运行评价。具体接口映射、耦合算法和时间约定见<a href="../docs/grid-simulation.html">主配微仿真技术导航</a>。</p>
 <p>平台支持多馈线、多微网和多控制器的组合研究，在不同时间尺度上协调运行计划、配网 QSTS、微网本地控制及适用的 RMS 动态响应。主网优化与各层电气约束共同纳入系统运行评价，使局部微网策略的影响能够传递到配网和主网，主网运行状态的变化也能够反馈到微网。</p>
@@ -136,15 +114,7 @@
 </table></div>
 <p>工具套件提供一致的网络模型语义、可复现的场景配置和标准结果合同。主网使用 MATPOWER 风格的数据结构、RSPower 算法包与输电网数据表；配网及微网使用 DSS、RSS、rssbundle 或网络 Parquet 表。联合研究通过案例配置组织各层模型和连接关系，并复用准备好的模型资产。策略可在本地执行，也可委派给独立控制器，便于将仿真验证结果用于真实设备的开发和测试。</p>
 <h2 id="从软件仿真到实物验证">从软件仿真到实物验证</h2>
-<pre><code class="language-mermaid">flowchart LR
-    A[RSPower 主网 / PSA 配微网模型与策略] --&gt; B[独立电网计算及主配协同]
-    B --&gt; C[外部控制器协议闭环]
-    C --&gt; D[ARM 核心板实机运行]
-    D --&gt; E[真实 I/O 与控制器在环]
-    E --&gt; F[可复核的运行结果与实验报告]
-    B --&gt; G[HELICS 主配微一体化联合研究]
-    G --&gt; C
-</code></pre>
+<figure class="doc-diagram"><img class="mermaid-diagram" src="../../assets/diagrams/mermaid-607d07ec89819b06506fa4a8.svg" alt="从软件仿真到实物验证流程图" loading="lazy"><figcaption>从软件仿真到实物验证 · <a href="../../assets/diagrams/mermaid-607d07ec89819b06506fa4a8.svg">查看原图</a></figcaption></figure>
 <p>控制策略首先在标准或客户网络模型上进行软件验证。随后，可将策略委派给独立运行的 PLCC，或为客户设备配置适用的通信接口。真实控制器通过网络或物理 I/O 交换量测和命令，仿真系统推进模型并计算物理反馈。</p>
 <p>HELICS 用于角色之间的时间协调和边界交换，HIL 负责面向真实设备的实时推进与信号交互。两者通过明确的模型、时钟、通信和数据合同支持复杂的多控制器系统验证。</p>
 <h2 id="实验交付内容">实验交付内容</h2>

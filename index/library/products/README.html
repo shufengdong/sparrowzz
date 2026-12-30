@@ -91,22 +91,7 @@
 <p>系统形成两层闭环：AOE 在实际控制周期内读取量测、判断事件并执行动作，电网仿真或真实设备返回物理反馈；AI Agent 在研发与运维层根据运行证据分析、生成和修订策略。控制目标、验收条件和部署授权由工程人员确定，策略及场景版本、诊断和验证结果贯穿全过程。</p>
 <p>这种方式使自然语言定义的控制需求能够与可执行策略、物理仿真、实机验证和软件交付联系起来。可从<a href="../dss/strategies/ieee13_pv_voltage_control/README.html">IEEE13 光伏无功控制案例</a>了解基于运行反馈迭代策略的实践，再结合<a href="../dss/hil/README.html">外部控制器闭环</a>与<a href="reference-platform.html">核心板参考平台</a>开展实物验证。</p>
 <h2 id="软件架构">软件架构</h2>
-<pre><code class="language-mermaid">flowchart TB
-    subgraph Customer[客户控制器产品]
-        UI[客户业务应用与界面]
-        Runtime[嵌入式控制运行时 PLCC / AOE / MEMS]
-        Solver[电力系统计算引擎 RSPower / PSA / Embedded-Solver]
-        IO[工业通信与数据接入 NIO / DPU]
-        HW[客户硬件与操作系统]
-        UI --&gt; Runtime
-        Runtime --&gt; Solver
-        Runtime --&gt; IO
-        IO --&gt; HW
-    end
-    IO &lt;--&gt;|量测与控制| Assets[光伏、储能、电表、负荷与开关]
-    Sim[主配微一体化仿真与验证平台] &lt;--&gt;|模型与实验结果| Runtime
-    Sim &lt;--&gt;|通信与物理 I/O 闭环| IO
-</code></pre>
+<figure class="doc-diagram"><img class="mermaid-diagram" src="../../assets/diagrams/mermaid-5bb2ac846ef885651b61de9b.svg" alt="软件架构流程图" loading="lazy"><figcaption>软件架构 · <a href="../../assets/diagrams/mermaid-5bb2ac846ef885651b61de9b.svg">查看原图</a></figcaption></figure>
 <p>控制器应用从现场量测获取设备状态，通过 AOE 运行控制策略；需要网络约束或优化时调用数值计算能力，由 DPU 和对应通信组件下发控制命令。仿真验证工具为策略开发、回归验证及客户控制器测试提供统一的网络模型与实验场景。</p>
 <p>电网仿真平台将 RSPower 主网潮流与优化能力、PSA 三相配电网和微电网计算能力、主配微协同及 HELICS 联合仿真融为统一的研究体系。客户可以从全网运行条件出发评估微网控制策略对各级网络的影响，将局部设备控制、分布式能源协调与系统级优化联系起来，并通过半实物实验检验真实控制器的执行效果。</p>
 <h2 id="典型应用">典型应用</h2>
