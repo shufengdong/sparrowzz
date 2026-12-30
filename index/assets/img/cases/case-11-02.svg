@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="868" height="607" viewBox="0 0 868 607" text-rendering="geometricPrecision" stroke-miterlimit="10">
+  <style>
+    .panel {fill:#deebf7;stroke:#0070c0;stroke-width:1.85}
+    .cell {fill:white;stroke:#2e6d9e;stroke-width:2.7}
+    .dashed {stroke-dasharray:23.8 8}
+    .logic {fill:none;stroke:black;stroke-width:2.9}
+    .primary {fill:#000;font-weight:700;font-size:25.4px}
+    .secondary {font-weight:700;font-size:21.1px}
+    .large {font-size:20.65px}
+    text {font-family:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC","Source Han Sans SC",sans-serif}
+  </style>
+  <rect width="868" height="607" fill="white"/>
+  <g class="panel">
+    <rect x="2" y="7.3" width="858.8" height="166.4"/>
+    <rect x="2" y="210.7" width="380.1" height="128"/>
+    <rect x="409.6" y="210.7" width="451.2" height="128"/>
+    <rect x="1" y="355.6" width="859.8" height="117.5"/>
+    <rect x="2" y="488.8" width="860" height="117.2"/>
+  </g>
+  <g class="cell">
+    <rect x="142.7" y="19.9" width="326.6" height="41.5"/>
+    <rect x="482" y="19.9" width="354.6" height="41.5"/>
+    <rect x="314.4" y="124.7" width="326.8" height="41.2"/>
+    <rect x="102.3" y="221" width="122.3" height="45.2"/>
+    <rect x="235" y="221" width="122.2" height="45.2"/>
+    <rect x="102.3" y="280.5" width="122.3" height="45"/>
+    <rect x="235" y="280.5" width="122.2" height="45"/>
+    <rect x="434.2" y="221" width="146" height="45.2"/>
+    <rect x="591" y="221" width="132.6" height="45.2"/>
+    <rect x="434.2" y="280.5" width="291.2" height="45"/>
+    <rect class="dashed" x="124.2" y="364.1" width="91" height="40.3"/>
+    <rect class="dashed" x="124.2" y="418.3" width="91" height="41"/>
+    <rect x="350.8" y="384.3" width="290.4" height="32.7"/>
+    <rect x="350.8" y="421.8" width="137.2" height="32.7"/>
+    <rect x="496.8" y="421.8" width="144.4" height="32.7"/>
+    <rect class="dashed" x="717.2" y="379.6" width="129.9" height="71.6"/>
+    <rect class="dashed" x="116.2" y="497.3" width="99.6" height="101.6"/>
+    <rect x="461.5" y="517.6" width="221.7" height="32.6"/>
+    <rect x="461.5" y="554.7" width="221.7" height="32.6"/>
+    <rect class="dashed" x="736" y="513.1" width="111.8" height="71.3"/>
+  </g>
+  <g fill="#c00000" stroke="white" stroke-width="1.3">
+    <rect x="194.7" y="74.2" width="238.9" height="32.6"/>
+    <rect x="521.5" y="76.1" width="238.9" height="32.6"/>
+  </g>
+  <g fill="#b4c7e7" stroke="#5b9bd5" stroke-width="2.7">
+    <path d="M168 179H199.6V197H215.6L183.8 207L152 197H168Z"/>
+    <path d="M625.6 178.5H657V196.5H673L641.3 206.6L609.6 196.5H625.6Z"/>
+  </g>
+  <g class="logic">
+    <path d="M462.2 71.2H493.7V102.5H509.4L478 120.3L446.4 102.5H462.2Z"/>
+    <rect class="dashed" x="267.3" y="373.4" width="385" height="85.8"/>
+    <path d="M226 398.2H239.6V382.5L255.9 414L239.6 445.5V429.7H226Z"/>
+    <path d="M672.4 400.2H685.6V384.4L702.5 415.8L685.6 447.3V431.5H672.4Z"/>
+    <path d="M220.4 542H261V532.5L279.5 551.6L261 570.9V561.4H220.4Z"/>
+    <rect x="286.2" y="506.5" width="72" height="86"/>
+    <path d="M367 531.6H378V515.7L392.2 547.2L378 578.7V563H367Z"/>
+    <rect x="397.3" y="506.5" width="297.6" height="86"/>
+    <path d="M704.7 531.6H715.9V515.7L730 547.2L715.9 578.7V563H704.7Z"/>
+  </g>
+  <g text-anchor="middle" font-size="18.4" fill="#002060">
+    <g class="primary">
+      <text x="83" y="87">数据采集</text>
+      <text x="83" y="117.5">与处理</text>
+      <text x="54.7" y="268.1">状态</text>
+      <text x="54.7" y="298.6">分析</text>
+      <text x="787.3" y="268.1">短路电流</text>
+      <text x="787.3" y="298.6">计算</text>
+      <text x="58.4" y="407.4">自治</text>
+      <text x="58.4" y="438.1">调度</text>
+      <text x="58.4" y="540.9">故障</text>
+      <text x="58.4" y="571.6">重构</text>
+    </g>
+    <g class="large">
+      <text x="306" y="48.7"><tspan font-weight="700">调测数据</tspan>(母线电压、线路电流等)</text>
+      <text x="659.3" y="48.7"><tspan font-weight="700">遥信数据</tspan>(断路器开合、故障信息等)</text>
+      <text x="314.2" y="98.4" fill="white">不良数据处理</text>
+      <text x="641" y="100.4" fill="white">微网状态值初步计算</text>
+      <text x="477.8" y="153.4">直流环网运行状态数据</text>
+    </g>
+    <text x="163.4" y="250.7">节点电压</text>
+    <text x="296.1" y="250.7">线路电流</text>
+    <text x="163.4" y="310.2">线损功率</text>
+    <text x="296.1" y="310.2">......</text>
+    <text x="507.2" y="250.7">直流母线短路</text>
+    <text x="657.3" y="250.7">联络线短路</text>
+    <text x="579.8" y="310.2">交流母线三相短路、两相短路......</text>
+    <text x="169.7" y="391.5">拓扑数据</text>
+    <text x="169.7" y="446.1">负载功率</text>
+    <g class="secondary">
+      <text x="306.2" y="411.5">目标</text>
+      <text x="306.2" y="436.2">函数</text>
+      <text x="322.2" y="545.8">专家</text>
+      <text x="322.2" y="570.3">库</text>
+      <text x="430.3" y="543.5">重构</text>
+      <text x="430.3" y="568.2">算法</text>
+    </g>
+    <text x="496" y="407.6">两组电源输出功率差值最小</text>
+    <text x="419.4" y="445.2">线路损耗最小</text>
+    <text x="569" y="445.2">功率平衡</text>
+    <text x="782.2" y="411.6">调整两组</text>
+    <text x="782.2" y="433.7">电源输出电压</text>
+    <text x="166" y="528.8">母线故障</text>
+    <text x="166" y="555.3">线路故障</text>
+    <text x="166" y="581.7">电源故障</text>
+    <text x="242.4" y="533.7" font-size="15.5" font-weight="700" fill="black">触发</text>
+    <text x="572.4" y="541">最小操作开关数</text>
+    <text x="572.4" y="578.3">尽可能恢复重要负载供电</text>
+    <text x="792" y="542.6">断路器控制</text>
+    <text x="792" y="569.3">切负载</text>
+  </g>
+</svg>

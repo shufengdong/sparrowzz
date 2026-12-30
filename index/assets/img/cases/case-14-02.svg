@@ -1,0 +1,282 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1600" height="1092" viewBox="0 0 1600 1092" role="img" text-rendering="geometricPrecision" shape-rendering="geometricPrecision">
+<title>光伏、储能、供冷与锅炉房的设备接入</title>
+<defs>
+  <linearGradient id="edge" x2="0%" y2="100%">
+    <stop stop-color="#f7fbff"/><stop offset="1" stop-color="#bbd4e9"/>
+  </linearGradient>
+  <linearGradient id="unit" x1="0%" y1="0%" x2="100%" y2="50%">
+    <stop stop-color="#93d6ff"/><stop offset="1" stop-color="#327db5"/>
+  </linearGradient>
+  <g id="sw">
+    <path d="M-37-9l9-7h64v23l-9 7h-64z" fill="#779fac" stroke="#aacca8" stroke-width="1"/>
+    <path d="M-37-9h65l8-7h-64z" fill="#d6ecfc"/>
+    <rect x="-37" y="-9" width="65" height="23" rx="2" fill="#a5c1d9"/>
+    <rect x="-35" y="-7" width="61" height="19" rx="1" fill="#102c43"/>
+    <path d="M-30 3h7m3 0h7m3 0h7m3 0h7" stroke="#abcce0" stroke-width="8"/>
+    <path d="M-29 2h5m5 0h5m5 0h5m5 0h5" stroke="#051b30" stroke-width="4"/>
+    <path d="M11 0h4m3 0h4m-11 5h4m3 0h4" stroke="#63efbc" stroke-width="2.8"/>
+  </g>
+  <g id="network">
+    <path d="M-37-7l12-10h64V5L27 15h-64z" fill="#257ab8" stroke="#daf2ff" stroke-width="1.7"/>
+    <path d="M-37-7h64l12-10h-64z" fill="#72d3ff"/>
+    <path d="M-37-7h64v22h-64z" fill="#1787c4" stroke="#daf2ff" stroke-width="1.6"/>
+    <path d="M-27 4h4m3 0h4m3 0h4m3 0h4m3 0h4m3 0h4" stroke="#e5f7ff" stroke-width="5"/>
+    <circle cx="20" cy="4" r="2" fill="#f9cf60"/>
+  </g>
+  <g id="terminal">
+    <path fill="#7194b2" d="M-19-23l6-5h34v51l-6 5h-34z"/>
+    <rect x="-19" y="-23" width="34" height="51" rx="2" fill="url(#edge)" stroke="#d5ecff" stroke-width="1"/>
+    <rect x="-9" y="-18" width="18" height="12" rx="1.5" fill="#20384b"/>
+    <path d="M-6-12H6" stroke="#64d5a3" stroke-width="6"/>
+    <path d="M-15-4V7" stroke="#597d97" stroke-width="3"/>
+    <path d="M-10 17h6m5 0h6" stroke="#517994" stroke-width="6"/>
+  </g>
+  <g id="meter">
+    <rect x="-20" y="-21" width="40" height="42" rx="3" fill="url(#edge)" stroke="#def5ff"/>
+    <rect x="-17" y="-18" width="34" height="29" rx="2" fill="#183750"/>
+    <rect x="-12" y="-13" width="24" height="12" rx="1" fill="#92d9e7"/>
+    <circle cx="-8" cy="5" r="2" fill="#63d5b4"/><circle cx="0" cy="5" r="2" fill="#e4bb52"/>
+    <path d="M-10 16h20" stroke="#2d5068" stroke-width="3" stroke-dasharray="3 3"/>
+  </g>
+  <g id="convert">
+    <path d="M-32-10l5-4h60V9l-6 5h-59z" fill="#93b5c7"/>
+    <rect x="-32" y="-10" width="60" height="24" rx="3" fill="url(#edge)"/>
+    <rect x="-29" y="-7" width="54" height="18" rx="2" fill="#102a40"/>
+    <path d="M-23 2h16m6 0h9" stroke="#447399" stroke-width="7"/>
+    <circle cx="17" cy="2" r="2.6" fill="#63efbc"/>
+  </g>
+  <g id="gear">
+    <path fill="#8ca9c0" d="M-33-42l9-7h58v91l-9 7h-58z"/>
+    <rect x="-33" y="-42" width="59" height="91" rx="2" fill="url(#edge)"/>
+    <rect x="-29" y="-38" width="51" height="3" fill="#dd7251"/>
+    <rect x="-27" y="-29" width="16" height="70" rx="1" fill="#6086a4"/>
+    <path d="M-25-24h12m-12 11h12m-12 11h12m-12 11h12m-12 11h12m-12 11h12" stroke="#d6e8f5" stroke-width="6"/>
+    <rect x="-6" y="-28" width="24" height="68" rx="1" fill="#f1f7fc" stroke="#aac2d5"/>
+    <rect x="-2" y="-8" width="16" height="19" rx="1" fill="#2d526c"/>
+    <path d="M2 5v-8h8v8" fill="none" stroke="#79abc7" stroke-width="2"/>
+  </g>
+  <g id="high">
+    <path fill="#7495ae" d="M-29-43l8-6h50v92l-8 6h-50z"/>
+    <rect x="-29" y="-43" width="50" height="92" rx="2" fill="#adc4d4"/>
+    <rect x="-25" y="-39" width="42" height="24" rx="1" fill="#d9e6f0"/>
+    <rect x="-19" y="-34" width="13" height="12" fill="#233d56"/>
+    <circle cx="3" cy="-28" r="2.7" fill="#24a07b"/><circle cx="11" cy="-28" r="2.7" fill="#bd5e45"/>
+    <rect x="-25" y="-11" width="42" height="28" fill="#ccdae4"/>
+    <rect x="-19" y="-5" width="17" height="14" fill="#476984"/>
+    <rect x="-25" y="21" width="42" height="23" rx="1" fill="#d6e0e9"/>
+    <path d="M12-2v10m0 18v10" stroke="#41647b" stroke-width="3"/>
+  </g>
+  <g id="pc">
+    <rect x="-33" y="-25" width="65" height="40" rx="3" fill="#c6dce9"/>
+    <rect x="-29" y="-21" width="57" height="31" rx="1" fill="#14364e"/>
+    <path d="M-23 0h9l6-11L0 5l5-10h17" stroke="#70e3dc" stroke-width="2.5" fill="none"/>
+    <path d="M-6 14H5v6l9 4h-29l9-4z" fill="#b5cddf"/>
+    <path d="M-27 22h54l5 6h-64z" fill="#e9f2fa"/>
+  </g>
+  <g id="ipc">
+    <rect x="-48" y="-22" width="96" height="44" rx="4" fill="url(#edge)"/>
+    <rect x="-43" y="-17" width="40" height="34" rx="2" fill="#819cb3"/>
+    <path d="M-38-11h30m-30 6h30m-30 6h30m-30 6h30m-30 6h30" stroke="#46647b" stroke-width="2"/>
+    <path d="M5-11h34M5-3h34" stroke="#254961" stroke-width="5"/>
+    <circle cx="10" cy="10" r="3" fill="#21a57f"/><path d="M20 10h19" stroke="#64859c" stroke-width="4"/>
+  </g>
+  <g id="firewall">
+    <path d="M-32-21h64v42h-64z" fill="#f08a43" stroke="#fed9a0" stroke-width="2"/>
+    <path d="M-32-7h64M-32 7h64M-10-21v14m21-14v14M-21-7V7M0-7V7M21-7V7M-10 7v14M11 7v14" stroke="#fce5b9" stroke-width="2"/>
+  </g>
+  <g id="encrypt">
+    <rect x="-22" y="-22" width="44" height="46" rx="5" fill="url(#edge)"/>
+    <path d="M-9-1v-5a9 9 0 0 1 18 0v5" fill="none" stroke="#234e6f" stroke-width="4"/>
+    <rect x="-13" y="-2" width="26" height="17" rx="2" fill="#22466c"/>
+    <path d="M0 3v7" stroke="#8ad8e7" stroke-width="3"/>
+  </g>
+  <g id="gateway">
+    <rect x="-32" y="-14" width="64" height="28" rx="3" fill="url(#edge)"/>
+    <path d="M-25 3h8m4 0h8m4 0h8" stroke="#31536c" stroke-width="7"/>
+    <path d="M20-9l10 3v9q-1 8-10 11Q11 11 10 3v-9z" fill="#217d99"/>
+    <path d="M15 2l4 4 7-9" stroke="#d7f8ff" stroke-width="2.3" fill="none"/>
+  </g>
+  <g id="clock">
+    <path d="M-6 1l-9 21m9-21L8 22m-29 0h36" fill="none" stroke="#c5ddeb" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-31-19Q-37 22 14 16z" fill="#c5ddeb" stroke="#ecf8ff" stroke-width="2"/>
+    <path d="M-12-5L3-20m2 12a13 13 0 0 1 12 12M9-17a19 19 0 0 1 17 17" fill="none" stroke="#85dafa" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="3" cy="-20" r="4" fill="#ddf5ff"/>
+  </g>
+</defs>
+<rect x="0" y="0" width="1600" height="1092" rx="0" fill="#0d2346" stroke="#0d2346" stroke-width="1.4"/>
+<path d="M570 213H38Q24 213 24 227V443Q24 457 38 457H1562Q1576 457 1576 443V227Q1576 213 1562 213H764" fill="none" stroke="#84a8cb" stroke-dasharray="11 7 2 7" stroke-width="2"/>
+<rect x="157" y="23" width="633" height="59" rx="11" fill="#1c4676" stroke="#335987" stroke-width="1.4"/>
+<rect x="1316" y="22" width="260" height="224" rx="11" fill="#102c52" stroke="#335987" stroke-width="1.4"/>
+<rect x="820" y="23" width="229" height="165" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<rect x="842" y="76" width="185" height="40" rx="20" fill="#f7e9c9" stroke="#f7e9c9" stroke-width="1.4"/>
+<rect x="1066" y="23" width="229" height="165" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<rect x="1088" y="76" width="185" height="40" rx="20" fill="#f7e9c9" stroke="#f7e9c9" stroke-width="1.4"/>
+<rect x="24" y="487" width="219" height="571" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<rect x="257" y="487" width="219" height="571" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<rect x="490" y="487" width="366" height="571" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<rect x="881" y="487" width="320" height="224" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<rect x="1216" y="487" width="360" height="224" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<rect x="881" y="763" width="433" height="295" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<rect x="1329" y="763" width="247" height="129" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<rect x="1329" y="928" width="247" height="130" rx="11" fill="#183963" stroke="#335987" stroke-width="1.4"/>
+<g fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path class="line-opt" d="M1341 87h42" stroke="#ffd04b" stroke-width="4"/>
+<path class="line-net" d="M1341 121h42" stroke="#ff615b" stroke-width="4"/>
+<path class="line-serial" d="M1341 155h42" stroke="#40caff" stroke-width="4"/>
+<path class="line-ac" d="M1341 189h42" stroke="#c29aed" stroke-width="4"/>
+<path class="line-secondary" d="M1341 223h42" stroke="#a8d376" stroke-width="4"/>
+<path class="line-net" d="M130 398H1544M130 426H1544" stroke="#ff615b" stroke-width="4"/>
+<path d="M296 91h12v17h-12z" stroke="#80b0ff" fill="#213f7c" stroke-width="2"/>
+<path d="M290 92l12-10 12 10m-24 15l12 10 12-10" stroke="#91bcff" stroke-width="2.6"/>
+<path d="M296 172h12v48h-12z" stroke="#80b0ff" fill="#213f7c" stroke-width="2"/>
+<path d="M290 173l12-10 12 10m-24 46l12 10 12-10" stroke="#91bcff" stroke-width="2.6"/>
+<path class="line-opt" d="M612 82V206" stroke="#ffd04b" stroke-width="3.3"/>
+<path class="line-net" d="M612 220V260" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-net" d="M302 256V300H449V334M612 288V300H467V334" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-net" d="M449 365V426M467 365V398" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-net" d="M831 364V426M849 364V398" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-net" d="M986 365V426M1004 365V398" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-net" d="M981 116V140" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-opt" d="M981 164V239H1169V315" stroke="#ffd04b" stroke-width="3.3"/>
+<path class="line-net" d="M1227 116V140" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-opt" d="M1227 164V239H1193V315" stroke="#ffd04b" stroke-width="3.3"/>
+<path class="line-net" d="M1172 342V426M1190 342V398" stroke="#ff615b" stroke-width="3.3"/>
+<path d="M181 418v16" stroke="#0d2346" stroke-width="10"/>
+<path class="line-net" d="M181 398V471" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-net" d="M181 471H82V540" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-net" d="M82 553V647" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-serial" d="M82 657V759" stroke="#40caff" stroke-width="3.3"/>
+<path class="line-secondary" d="M82 778V889" stroke="#a8d376" stroke-width="3.3"/>
+<path d="M315 418v16" stroke="#0d2346" stroke-width="10"/>
+<path class="line-opt" d="M315 398V546" stroke="#ffd04b" stroke-width="3.3"/>
+<path class="line-net" d="M315 553V647" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-serial" d="M315 657V759" stroke="#40caff" stroke-width="3.3"/>
+<path class="line-secondary" d="M315 778V889" stroke="#a8d376" stroke-width="3.3"/>
+<path d="M790 418v16" stroke="#0d2346" stroke-width="10"/>
+<path class="line-opt" d="M790 398V539" stroke="#ffd04b" stroke-width="3.3"/>
+<path class="line-net" d="M790 550V801M790 653H691" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-secondary" d="M672 653H564" stroke="#a8d376" stroke-width="3.3"/>
+<path class="line-net" d="M790 815V905H764" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-serial" d="M724 905H651" stroke="#40caff" stroke-width="3.3"/>
+<path class="line-secondary" d="M631 905H562" stroke="#a8d376" stroke-width="3.3"/>
+<path d="M1126 418v16" stroke="#0d2346" stroke-width="10"/>
+<path class="line-opt" d="M1126 398V539" stroke="#ffd04b" stroke-width="3.3"/>
+<path class="line-net" d="M1126 550V654" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-ac" d="M1119 676V763" stroke="#c29aed" stroke-width="3.3"/>
+<path class="line-serial" d="M1133 676V763" stroke="#40caff" stroke-width="3.3"/>
+<path d="M1278 418v16" stroke="#0d2346" stroke-width="10"/>
+<path class="line-opt" d="M1278 398V539" stroke="#ffd04b" stroke-width="3.3"/>
+<path class="line-net" d="M1278 550V654" stroke="#ff615b" stroke-width="3.3"/>
+<path class="line-ac" d="M1271 676V763" stroke="#c29aed" stroke-width="3.3"/>
+<path class="line-serial" d="M1285 676V763" stroke="#40caff" stroke-width="3.3"/>
+<path class="line-opt" d="M1300 551L1338 734H1518V806" stroke="#ffd04b" stroke-width="3.3"/>
+<path class="line-serial" d="M1518 830V928" stroke="#40caff" stroke-width="3.3"/>
+</g>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<text x="473" y="61.8" font-size="28" font-weight="650" text-anchor="middle" fill="#ffcd54">园区能量管理系统安全接入区</text>
+<text x="1340" y="56.35" font-size="21" font-weight="650" text-anchor="start" fill="#8ac8ff">线路图例</text>
+<text x="1398" y="94.175" font-size="20.5" font-weight="500" text-anchor="start" fill="#f3f8ff">光纤</text>
+<text x="1398" y="128.175" font-size="20.5" font-weight="500" text-anchor="start" fill="#f3f8ff">网线</text>
+<text x="1398" y="162.175" font-size="20.5" font-weight="500" text-anchor="start" fill="#f3f8ff">485 电缆</text>
+<text x="1398" y="196.175" font-size="20.5" font-weight="500" text-anchor="start" fill="#f3f8ff">中央空调动力电缆</text>
+<text x="1398" y="230.175" font-size="20.5" font-weight="500" text-anchor="start" fill="#f3f8ff">开关柜二次电缆</text>
+<text x="140" y="282.4" font-size="24" font-weight="650" text-anchor="middle" fill="#ffcd54">一期低压配电房</text>
+<text x="106" y="358.7" font-size="22" font-weight="500" text-anchor="middle" fill="#f3f8ff">交换机 × 2</text>
+<use xlink:href="#network" transform="translate(98 398) scale(0.88)"/>
+<use xlink:href="#network" transform="translate(98 426) scale(0.88)"/>
+<rect x="230" y="117" width="144" height="46" rx="23" fill="#e4f2ff"/>
+<text x="302" y="148.05" font-size="23" font-weight="650" text-anchor="middle" fill="#0d2346">无线公网</text>
+<text x="184" y="135.175" font-size="20.5" font-weight="600" text-anchor="end" fill="#ffcd54">过渡方案</text>
+<text x="184" y="161.175" font-size="20.5" font-weight="600" text-anchor="end" fill="#ffcd54">（无线）</text>
+<use xlink:href="#gateway" transform="translate(302 242) scale(1)"/>
+<text x="351" y="237.85" font-size="21" font-weight="500" text-anchor="start" fill="#f3f8ff">公网安全</text>
+<text x="351" y="264.85" font-size="21" font-weight="500" text-anchor="start" fill="#f3f8ff">防护网关</text>
+<text x="640" y="134.175" font-size="20.5" font-weight="600" text-anchor="start" fill="#ffcd54">最终方案</text>
+<text x="640" y="160.175" font-size="20.5" font-weight="600" text-anchor="start" fill="#ffcd54">（光纤）</text>
+<use xlink:href="#network" transform="translate(612 210) scale(0.92)"/>
+<text x="663" y="197.85" font-size="21" font-weight="500" text-anchor="start" fill="#f3f8ff">光纤接入</text>
+<text x="663" y="224.85" font-size="21" font-weight="500" text-anchor="start" fill="#f3f8ff">交换机</text>
+<use xlink:href="#encrypt" transform="translate(612 268) scale(0.91)"/>
+<text x="659" y="259.85" font-size="21" font-weight="500" text-anchor="start" fill="#f3f8ff">纵向加密</text>
+<text x="659" y="286.85" font-size="21" font-weight="500" text-anchor="start" fill="#f3f8ff">装置</text>
+<use xlink:href="#ipc" transform="translate(458 348) scale(1)"/>
+<text x="388" y="355.7" font-size="22" font-weight="500" text-anchor="end" fill="#f3f8ff">应用工控机</text>
+<text x="840" y="294.7" font-size="22" font-weight="500" text-anchor="middle" fill="#f3f8ff">同步时钟</text>
+<use xlink:href="#clock" transform="translate(840 344) scale(1.05)"/>
+<text x="995" y="294.7" font-size="22" font-weight="500" text-anchor="middle" fill="#f3f8ff">用户工作站</text>
+<use xlink:href="#pc" transform="translate(995 343) scale(1)"/>
+<text x="934" y="59.875" font-size="22.5" font-weight="650" text-anchor="middle" fill="#ffcd54">三期低压配电房</text>
+<text x="934" y="103.35" font-size="21" font-weight="600" text-anchor="middle" fill="#0d2346">光伏发电系统</text>
+<text x="837" y="144" font-size="20" font-weight="500" text-anchor="start" fill="#f3f8ff">光纤接入</text>
+<text x="837" y="170" font-size="20" font-weight="500" text-anchor="start" fill="#f3f8ff">交换机</text>
+<use xlink:href="#sw" transform="translate(981 150) scale(0.96)"/>
+<text x="1180" y="59.875" font-size="22.5" font-weight="650" text-anchor="middle" fill="#ffcd54">大冷车间西侧</text>
+<text x="1180" y="103.35" font-size="21" font-weight="600" text-anchor="middle" fill="#0d2346">电储能系统</text>
+<text x="1083" y="144" font-size="20" font-weight="500" text-anchor="start" fill="#f3f8ff">光纤接入</text>
+<text x="1083" y="170" font-size="20" font-weight="500" text-anchor="start" fill="#f3f8ff">交换机</text>
+<use xlink:href="#sw" transform="translate(1227 150) scale(0.96)"/>
+<use xlink:href="#firewall" transform="translate(1181 324) scale(1.04)"/>
+<text x="1128" y="334.7" font-size="22" font-weight="500" text-anchor="end" fill="#f3f8ff">防火墙</text>
+<use xlink:href="#sw" transform="translate(82 540) scale(0.98)"/>
+<text x="133" y="531.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">光纤接入</text>
+<text x="133" y="559.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">交换机</text>
+<use xlink:href="#convert" transform="translate(82 647) scale(1)"/>
+<text x="133" y="640.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">接口</text>
+<text x="133" y="668.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">转换器</text>
+<use xlink:href="#meter" transform="translate(82 759) scale(0.95)"/>
+<text x="133" y="766.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">电表</text>
+<use xlink:href="#gear" transform="translate(82 889) scale(0.96)"/>
+<text x="133" y="882.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">380 V</text>
+<text x="133" y="910.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">开关柜</text>
+<text x="133.5" y="1026.05" font-size="23" font-weight="650" text-anchor="middle" fill="#ffcd54">一期低压配电房</text>
+<use xlink:href="#sw" transform="translate(315 540) scale(0.98)"/>
+<text x="366" y="531.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">光纤接入</text>
+<text x="366" y="559.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">交换机</text>
+<use xlink:href="#convert" transform="translate(315 647) scale(1)"/>
+<text x="366" y="640.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">接口</text>
+<text x="366" y="668.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">转换器</text>
+<use xlink:href="#meter" transform="translate(315 759) scale(0.95)"/>
+<text x="366" y="766.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">电表</text>
+<use xlink:href="#gear" transform="translate(315 889) scale(0.96)"/>
+<text x="366" y="882.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">380 V</text>
+<text x="366" y="910.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">开关柜</text>
+<text x="366.5" y="1026.05" font-size="23" font-weight="650" text-anchor="middle" fill="#ffcd54">二期低压配电房</text>
+<use xlink:href="#sw" transform="translate(790 539) scale(1)"/>
+<text x="725" y="548.525" font-size="21.5" font-weight="500" text-anchor="end" fill="#f3f8ff">光纤接入交换机</text>
+<use xlink:href="#terminal" transform="translate(691 653) scale(1.04)"/>
+<text x="691" y="732.525" font-size="21.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">配电终端</text>
+<use xlink:href="#high" transform="translate(564 652) scale(0.95)"/>
+<text x="564" y="731.825" font-size="19.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">10 kV 开关柜</text>
+<use xlink:href="#sw" transform="translate(790 803) scale(1)"/>
+<use xlink:href="#convert" transform="translate(755 905) scale(1)"/>
+<use xlink:href="#meter" transform="translate(651 905) scale(1)"/>
+<use xlink:href="#gear" transform="translate(562 904) scale(0.82)"/>
+<text x="562" y="974.475" font-size="18.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">380 V 开关柜</text>
+<text x="651" y="975" font-size="20" font-weight="500" text-anchor="middle" fill="#f3f8ff">电表</text>
+<text x="764" y="975" font-size="20" font-weight="500" text-anchor="middle" fill="#f3f8ff">接口转换器</text>
+<text x="673" y="1026.05" font-size="23" font-weight="650" text-anchor="middle" fill="#ffcd54">三期高低压配电房</text>
+<text x="968" y="534.55" font-size="23" font-weight="650" text-anchor="middle" fill="#ffcd54">办公楼</text>
+<text x="968" y="563.55" font-size="23" font-weight="650" text-anchor="middle" fill="#ffcd54">空调机房</text>
+<text x="1507" y="534.55" font-size="23" font-weight="650" text-anchor="middle" fill="#ffcd54">压缩机</text>
+<text x="1507" y="563.55" font-size="23" font-weight="650" text-anchor="middle" fill="#ffcd54">车间</text>
+<use xlink:href="#sw" transform="translate(1126 539) scale(1)"/>
+<use xlink:href="#terminal" transform="translate(1126 650) scale(1)"/>
+<text x="1080" y="661.7" font-size="22" font-weight="500" text-anchor="end" fill="#f3f8ff">冷热终端</text>
+<use xlink:href="#sw" transform="translate(1278 539) scale(1)"/>
+<use xlink:href="#terminal" transform="translate(1278 650) scale(1)"/>
+<text x="1358" y="661.7" font-size="22" font-weight="500" text-anchor="start" fill="#f3f8ff">冷热终端</text>
+<text x="1327" y="532.85" font-size="21" font-weight="500" text-anchor="start" fill="#f3f8ff">光纤接入</text>
+<text x="1327" y="559.85" font-size="21" font-weight="500" text-anchor="start" fill="#f3f8ff">交换机</text>
+<text x="1097" y="811.05" font-size="23" font-weight="650" text-anchor="middle" fill="#8ac8ff">办公楼、压缩机车间</text>
+<text x="1097" y="893.525" font-size="21.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">中央空调系统水管路温度、</text>
+<text x="1097" y="921.525" font-size="21.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">压力变送器，能量计，电表，</text>
+<text x="1097" y="949.525" font-size="21.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">互感器，室外温湿度传感器，</text>
+<text x="1097" y="977.525" font-size="21.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">空调主机，水泵，冷却塔风机接口</text>
+<use xlink:href="#terminal" transform="translate(1518 806) scale(1)"/>
+<text x="1405" y="811.525" font-size="21.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">供热采集箱</text>
+<text x="1431" y="871.875" font-size="22.5" font-weight="650" text-anchor="middle" fill="#ffcd54">二期锅炉房</text>
+<text x="1452" y="975.175" font-size="20.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">4 台燃气锅炉供热</text>
+<text x="1452" y="1001.175" font-size="20.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">蒸汽管道温度、</text>
+<text x="1452" y="1027.175" font-size="20.5" font-weight="500" text-anchor="middle" fill="#f3f8ff">压力变送器、流量计</text>
+</g>
+</svg>

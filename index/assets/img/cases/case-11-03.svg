@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1166" height="726" viewBox="0 0 1166 726">
+  <rect width="1166" height="726" fill="#fff"/>
+  <defs>
+    <marker id="arrow" markerWidth="19" markerHeight="19" refX="18.5" refY="9.5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 .5 18.5 9.5 0 18.5 2.2 9.5Z" fill="#171c22"/>
+    </marker>
+  </defs>
+  <g fill="none" stroke="#232a31" stroke-width="1.6">
+    <rect x="2.5" y="38.7" width="188.8" height="113.1"/>
+    <rect x="2.5" y="284" width="188.8" height="113.1"/>
+    <rect x="417.6" y="38.7" width="565.9" height="113.1"/>
+    <rect x="417.6" y="265" width="565.9" height="113.2"/>
+    <rect x="417.6" y="491.5" width="565.9" height="113"/>
+  </g>
+  <g stroke="#171c22" stroke-width="2.45" fill="none" marker-end="url(#arrow)">
+    <path d="M191.3 95.3H417.6"/>
+    <path d="M266.6 95.3V529.2H417.6"/>
+    <path d="M266.6 304.6H417.6"/>
+    <path d="M417.6 340.55H191.3"/>
+    <path d="M700.5 151.8V265"/>
+    <path d="M700.5 378.2V491.5"/>
+    <path d="M1096.8 321.6H983.5"/>
+    <path d="M1096.8 321.6V95.3H983.5"/>
+    <path d="M1096.8 321.6V529.2H983.5"/>
+    <path d="M983.5 566.8H1059V642.2H342.1V566.8H417.6"/>
+  </g>
+  <path d="M417.6 133H342.1V340.55" stroke="#171c22" stroke-width="2.4" fill="none"/>
+  <g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle" fill="#121a22" font-size="31">
+    <text x="97" y="84">主控系统调<tspan x="97" y="125">度员</tspan></text>
+    <text x="97" y="330">可视化监控<tspan x="97" y="371">系统</tspan></text>
+    <text x="700.5" y="106">最高决策与指挥层</text>
+    <text x="700.5" y="332">中层处理与操作层</text>
+    <text x="700.5" y="558">底层设备运行层</text>
+    <text x="304" y="50">控制指令</text>
+    <text x="443" y="219">控制指令</text>
+    <text x="443" y="441">控制指令</text>
+    <text x="1040" y="197">数据<tspan x="1040" y="238">信息</tspan></text>
+    <text x="1040" y="420">数据<tspan x="1040" y="461">信息</tspan></text>
+    <text x="1132" y="176">通<tspan x="1132" dy="38.5">信</tspan><tspan x="1132" dy="38.5">网</tspan><tspan x="1132" dy="38.5">路</tspan><tspan x="1132" dy="38.5">/</tspan><tspan x="1132" dy="38.5">高</tspan><tspan x="1132" dy="38.5">速</tspan><tspan x="1132" dy="38.5">光</tspan><tspan x="1132" dy="38.5">纤</tspan></text>
+    <text x="700.5" y="698">底层设备自身的反馈控制</text>
+  </g>
+</svg>
