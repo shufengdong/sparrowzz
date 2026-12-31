@@ -2,7 +2,7 @@
 
 [资源首页](../README.md) · [软件产品介绍](../products/README.md) · [技术文档与案例](../docs/README.md)
 
-SparrowZz 是杭州极简物控科技有限公司的软件产品与技术门户，面向微电网控制器及电力设备厂商。网站使用静态 HTML、CSS 和少量 JavaScript，可直接由 GitHub Pages 提供访问。
+SparrowZz 是[杭州极简物控科技有限公司](https://www.easiestiot.com/)的软件产品与技术门户，面向微电网控制器及电力设备厂商。网站使用静态 HTML、CSS 和少量 JavaScript，可直接由 GitHub Pages 提供访问。
 
 ## 页面与维护
 
