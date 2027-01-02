@@ -229,3 +229,13 @@ html:has(.ec-viewer[open]){overflow:hidden}
  .ec-page .ec-catalog .ec-text-grid{gap:12px}
  .ec-words .case-body{padding:16px 17px 14px}
 }
+
+#case-23 .ec-zoom{aspect-ratio:1.81}
+#case-23 .ec-gallery .ec-zoom{aspect-ratio:1.72}
+#case-23 .ec-unit{white-space:nowrap}
+#case-23 .ec-results strong{color:#007569;font-weight:690}
+#case-23 .ec-info .ec-intro + .ec-intro{margin-top:9px}
+#case-23 .ec-results p{line-height:1.9;text-wrap:pretty}
+#case-23 .ec-results p+p{margin-top:4px}
+#case-23 .ec-info .ec-intro{text-wrap:pretty}
+@media(max-width:730px){#case-23 .ec-results p+p{margin-top:8px}}
