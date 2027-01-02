@@ -86,6 +86,24 @@ def official_inventory():
             'entries': groups}
 
 
+def external_inventories():
+    """独立上游各自保留来源清单及相对路径命名空间。"""
+    root = DSS / 'rssbundle'
+    inventories = []
+    for report in sorted(root.rglob('conversion_report.csv')):
+        if report.parent == root or any(part.endswith('.rssbundle') for part in report.relative_to(root).parts):
+            continue
+        with report.open() as stream:
+            rows = list(csv.DictReader(stream))
+        groups = {key: [row for row in rows if row['status'] == key]
+                  for key in ['converted', 'unsupported', 'not_standalone_entry']}
+        inventories.append({'source': relative(report),
+                            'namespace': report.parent.relative_to(root).as_posix(),
+                            'counts': {key: len(value) for key, value in groups.items()},
+                            'acceptance': 'opendss_fixed_reference', 'entries': groups})
+    return inventories
+
+
 def basic_entries():
     rows = []
     for source in sorted((DSS / 'basic').glob('*.rss')):
@@ -194,6 +212,8 @@ def note_inventory():
 
 def make_catalog(execution_evidence):
     official, basic, strategies, helics, rust = official_inventory(), basic_entries(), strategy_entries(), helics_entries(), psa_examples()
+    external = external_inventories()
+    bundle_count = official['counts']['converted'] + sum(item['counts']['converted'] for item in external)
     notes = note_inventory()
     historical = {'root_rss_before_basic': 'sparrowzz/dss/docs/history/basic_examples/execution-before-move.json',
                   'basic_migration_runtime': 'sparrowzz/dss/docs/history/basic_examples/migration-runtime.json'}
@@ -230,18 +250,20 @@ def make_catalog(execution_evidence):
                                   'reference': '固定输入、OpenDSS参考数据、比较量及容差；不随候选引擎版本更新',
                                   'candidate_binary_identity': 'record_only',
                                   'documentation': 'sparrowzz/dss/docs/example_acceptance.md'},
-            'scope': f"目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的{official['counts']['converted']} bundle",
+            'scope': f"目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的{bundle_count} bundle",
             'evidence_levels': {'static': '本轮检查入口/显式依赖或声明的哈希；不证明数值',
                                 'previous_numeric': '已读取的前次实际完整验收；不能冒充本轮当前源码重跑',
                                 'execution': 'execution_evidence登记的实际CLI运行；退出成功与独立数值验收分别记录',
                                 'integration': '真实broker/federates协议验收，单体潮流不等价'},
-            'official_inventory': official, 'basic_rss': basic, 'strategies': strategies,
+            'official_inventory': official, 'external_inventories': external, 'basic_rss': basic, 'strategies': strategies,
             'helics_integration': helics, 'psa_cargo_examples': rust, 'psa_index': 'psa/examples/README.md',
             'notes': notes, 'historical_execution_evidence': historical, 'execution_evidence': execution_evidence, 'errors': errors}
 
 
 def render(data):
     official = data['official_inventory']
+    external = data['external_inventories']
+    bundle_count = official['counts']['converted'] + sum(item['counts']['converted'] for item in external)
     basic_runtime = data['execution_evidence'].get('basic_rss', {})
     basic_runtime_text = '基础案例后续成功运行尚未登记。'
     if basic_runtime.get('passed') is True:
@@ -261,7 +283,7 @@ def render(data):
     paper_text = ('历史登记的独立验收：' + '、'.join(paper_names) + '，原运行身份及报告见JSON。') if paper_names else '历史独立验收尚未登记。'
     lines = ['# 示例入口与证据目录', '', '本文件由 `dss/tools/audit_example_entrypoints.py --write` 生成，机器清单见 [example_entrypoints.json](example_entrypoints.json)。从 eig-rs 根目录执行：', '',
              '```bash', 'python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check', '```', '',
-             f"工具不构建、不执行仿真。{official['counts']['converted']} 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。{official['counts']['unsupported']} 个未支持入口和 {official['counts']['not_standalone_entry']} 个模型或片段仅分类，不自动运行或修复。", '',
+             f"工具不构建、不执行仿真。{bundle_count} 个 bundle 仅复用各来源报告与发布记录，不重新读取 manifest、核验哈希或投影。官方清单中的 {official['counts']['unsupported']} 个未支持入口和 {official['counts']['not_standalone_entry']} 个模型或片段仅分类，不自动运行或修复。", '',
              '## 当前验收规则', '',
              '只有 `rssbundle/` 要求固定 OpenDSS 参考数值对标；基础 RSS、策略等现有案例检查运行及有效结果。HELICS 继续检查联邦协议与结果交付。详见[案例验收规则](example_acceptance.md)。候选 tensoreval 的版本和 SHA 只记录，不作为准入条件；历史验收记录不随规则变更改写。', '',
              '[HIL 案例](../hil/README.md)由独立索引维护，按声明检查退出码、动作与通信证据，不计入本 JSON 的基础 RSS 数量。预期保护失败与实际保护通过分别记录；重新生成本目录不会运行 HIL 案例。', '',
@@ -272,8 +294,15 @@ def render(data):
              '| 分类 | 数量 | 证据 |', '|---|---:|---|']
     for key, title in [('converted', '已发布 bundle'), ('unsupported', '未支持入口'), ('not_standalone_entry', '模型或片段')]:
         lines.append('| ' + title + ' | ' + str(official['counts'][key]) + ' | [既有转换报告](../rssbundle/conversion_report.csv) |')
-    lines += ['', 'JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（' + str(official['standalone_count']) + '），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle 发布清单](../rssbundle/docs/README.md)。', '', official['numerical_boundary'], '',
-              '## basic 基础案例', '', '命令均从 eig-rs 根目录运行；运行前准备显式列出的资产和所需数值后端。', '',
+    lines += ['', 'JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（' + str(official['standalone_count']) + '），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle 发布清单](../rssbundle/docs/README.md)。', '', official['numerical_boundary'], '']
+    if external:
+        lines += ['## 独立来源清单', '', '| 来源 | 已发布 | 未发布 | 模型或片段 |', '|---|---:|---:|---:|']
+        for inventory in external:
+            counts = inventory['counts']
+            namespace = inventory['namespace']
+            lines.append(f"| [{namespace}](../rssbundle/{namespace}/conversion_report.csv) | {counts['converted']} | {counts['unsupported']} | {counts['not_standalone_entry']} |")
+        lines += ['', '独立来源的身份、参考及发布依据见 [rssbundle 发布清单](../rssbundle/docs/README.md)。', '']
+    lines += ['## basic 基础案例', '', '命令均从 eig-rs 根目录运行；运行前准备显式列出的资产和所需数值后端。', '',
               '| 入口 | 类型 | CLI | 证据/边界 |', '|---|---|---|---|']
     for item in data['basic_rss']:
         proof = '已登记CLI成功（原运行身份与独立数值证据另列）' if item.get('execution_status', {}).get('passed') else '本轮静态检查'

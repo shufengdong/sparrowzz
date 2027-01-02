@@ -6,7 +6,7 @@
 python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 ```
 
-工具不构建、不执行仿真。261 个 bundle 仅复用既有报告与发布记录，不重新读取 manifest、核验哈希或投影。46 个未支持入口和 545 个模型或片段仅分类，不自动运行或修复。
+工具不构建、不执行仿真。284 个 bundle 仅复用各来源报告与发布记录，不重新读取 manifest、核验哈希或投影。官方清单中的 46 个未支持入口和 545 个模型或片段仅分类，不自动运行或修复。
 
 ## 当前验收规则
 
@@ -31,6 +31,14 @@ python3 sparrowzz/dss/tools/audit_example_entrypoints.py --check
 JSON 的兼容字段 `standalone_count` 为 converted 与 unsupported 桶之和（307），不证明这些来源都具备独立 Circuit、Solve 或完整依赖。not_standalone_entry 同时包含可显式研究的完整模型和不能独立运行的片段；选择规则见 [研究类型选择](dss_to_rss.md#study-selection)。最新发布依据见 [rssbundle 发布清单](../rssbundle/docs/README.md)。
 
 既有审计记录 16 份 gfm_provenance.numerical_parity=false：固定十五例 GFM 集及 Microgrid/ISource/Master；psa_gfm_approx_v1 不代表 OpenDSS 全动态数值等价。本轮不重新核查。
+
+## 独立来源清单
+
+| 来源 | 已发布 | 未发布 | 模型或片段 |
+|---|---:|---:|---:|
+| [CSIRO/LVFT](../rssbundle/CSIRO/LVFT/conversion_report.csv) | 23 | 0 | 0 |
+
+独立来源的身份、参考及发布依据见 [rssbundle 发布清单](../rssbundle/docs/README.md)。
 
 ## basic 基础案例
 

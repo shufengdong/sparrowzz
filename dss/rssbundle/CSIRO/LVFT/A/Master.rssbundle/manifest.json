@@ -1,0 +1,77 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "static_power_flow",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Master.dss",
+    "root": "dss",
+    "tree_sha256": "5c0b5461819fcb517c4d45edadb0e69dee58e566ffd85539671586fd90d34f16"
+  },
+  "projection": {
+    "source_function": "ds_newton_raphson_pf",
+    "profile": "dss_static_newton_v1",
+    "projector": "project_dss_static_model",
+    "target_function": "ds_newton_raphson_pf",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/LineCodes.dss",
+      "role": "dss-source",
+      "sha256": "3b1663014150844439720cc8e14c1a10b527fdea6c2e1a21162727b20c15045a"
+    },
+    {
+      "path": "dss/Lines.dss",
+      "role": "dss-source",
+      "sha256": "890e15d46b57afd99584725d3a0842e7db5e8e0a0297d588c8fd8ab5111abb08"
+    },
+    {
+      "path": "dss/Loads.dss",
+      "role": "dss-source",
+      "sha256": "ebf080e4070fb23638f9dc033b4c6473c3e089a04f001f33d0ddf5542b568799"
+    },
+    {
+      "path": "dss/Master.dss",
+      "role": "dss-entry",
+      "sha256": "6c4f6da1cd10986a41db0dc0c50a5bc104df55a96a6f47219c3b7e7b94c0ba64"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "059ad863b7a29795a8371229e0d0a29566ad2ee27cbf947c4cd60562ee37441e"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "06b219dd6f4dc1f2d078fb12427ebe0cf8cf4ab722b4ef99b111b35e639056fd"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.csv",
+      "format": "csv",
+      "sha256": "45c91953499165dab4fba42825725aa4792135757c1cf71b3b6bcb148efa41ee",
+      "schema_sha256": "e021b223f17195fba0b6f001c2819abe2a4049319c83fd26e0186604feb4c272"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "schema_version": 2,
+  "artifact": "mems.dss-rss-bundle",
+  "generator": "mems/0.1.0",
+  "psa_contract_version": "0.1.0",
+  "entry": "main.rss",
+  "study": {
+    "kind": "static_power_flow",
+    "compatibility": "opendss-native",
+    "solver": "newton-raphson",
+    "results": [
+      "voltage"
+    ]
+  },
+  "source": {
+    "entry": "dss/Master.dss",
+    "root": "dss",
+    "tree_sha256": "7babac3bbbe328dadb3c76a0a761a4d96c6af325fe88a78c2efcd2c51411d989"
+  },
+  "projection": {
+    "source_function": "ds_newton_raphson_pf",
+    "profile": "dss_static_newton_v1",
+    "projector": "project_dss_static_model",
+    "target_function": "ds_newton_raphson_pf",
+    "managed_entry": "managed.rss",
+    "status": "enabled",
+    "stable_diagnostic": "PSA.DSS.PROJECTION.INVALID",
+    "results": [
+      {
+        "source": "voltage",
+        "target": "bus_phase",
+        "binding": "result_voltage"
+      }
+    ]
+  },
+  "files": [
+    {
+      "path": "dss/LineCodes.dss",
+      "role": "dss-source",
+      "sha256": "4778231d3dd158d0739c1ec31fd3bf98953d637a5e441da12a3597d2e15dcbb3"
+    },
+    {
+      "path": "dss/Lines.dss",
+      "role": "dss-source",
+      "sha256": "322fc73a89fef950340d89624b382c9577b0957683da6560a24f7075aac37d7e"
+    },
+    {
+      "path": "dss/Loads.dss",
+      "role": "dss-source",
+      "sha256": "c7ddf644845a94adcb3479f34c6c119dfc2886c82b25e110e94bc59e7dbc5eb9"
+    },
+    {
+      "path": "dss/Master.dss",
+      "role": "dss-entry",
+      "sha256": "960e247d6bebb8f6679bada529b9359f7053caf82d854b9be4061dce3aa2bd0b"
+    },
+    {
+      "path": "dss/Transformers.dss",
+      "role": "dss-source",
+      "sha256": "34a3e8a88d5931904624624fbbbd3cab11aad8a14bf1bb739c743a9720fd8d20"
+    },
+    {
+      "path": "main.rss",
+      "role": "main-rss",
+      "sha256": "c2eb28035b169cae0e707b5e0773fb72d65b73b2ccbe3352684cdd3c80b64bfc"
+    },
+    {
+      "path": "managed.rss",
+      "role": "managed-rss",
+      "sha256": "06b219dd6f4dc1f2d078fb12427ebe0cf8cf4ab722b4ef99b111b35e639056fd"
+    }
+  ],
+  "inputs": [
+    {
+      "name": "para",
+      "path": "inputs/para.csv",
+      "format": "csv",
+      "sha256": "45c91953499165dab4fba42825725aa4792135757c1cf71b3b6bcb148efa41ee",
+      "schema_sha256": "e021b223f17195fba0b6f001c2819abe2a4049319c83fd26e0186604feb4c272"
+    }
+  ]
+}

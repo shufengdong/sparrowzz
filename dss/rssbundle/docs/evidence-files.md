@@ -3,13 +3,13 @@
 [目录入口](README.md) · [发布与扫描规则](publication-reference.md) · [固定参考验收](../../docs/example_acceptance.md)
 
 机器证据保存在 `rssbundle/evidence/`，与 Markdown 说明和可运行的 `.rssbundle` 分开。
-各包内的 261 份 `manifest.json` 仍位于包内，用于运行、文件完整性和输入/研究合同检查，不能当作运行日志清理。
+各包内的 284 份 `manifest.json` 仍位于包内，用于运行、文件完整性和输入/研究合同检查，不能当作运行日志清理。
 
 ## 分类与读取基准
 
 | 位置 | 份数 | 维护职责 |
 |---|---:|---|
-| `evidence/publications/` | 16 | 发布、独立数值参考、兼容验证和停止依据；其中一份以 gzip 保存 |
+| `evidence/publications/` | 20 | 发布、独立数值参考、兼容验证和停止依据；含 CSIRO 原始数据与固定原生参考归档 |
 | `evidence/scans/` | 7 | 候选扫描、补充复核与当时的分类记录，不作为当前候选集合 |
 | `evidence/remaining_ordered_parity_2026-12-09.json` | 1 | 历史发布及排除记录与现行 `scan_inventory` 共存，不能整份标成过期报告 |
 
@@ -45,6 +45,17 @@ JSON 内的 `bundle` 等相对路径继续以 `rssbundle/` 为基准；归档位
 | `storage_invcontrol_publication_evidence.json` | [storage_invcontrol_publication_evidence.json](../evidence/publications/storage_invcontrol_publication_evidence.json) | 发布/兼容/数值证据 |
 | `transmission_recheck_evidence.json` | [transmission_recheck_evidence.json](../evidence/publications/transmission_recheck_evidence.json) | 发布/兼容/数值证据 |
 | `wattvar_singleton_publication_evidence.json` | [wattvar_singleton_publication_evidence.json](../evidence/publications/wattvar_singleton_publication_evidence.json) | 发布/兼容/数值证据 |
+
+## 独立来源证据
+
+| 文件 | 职责 |
+|---|---|
+| [csiro_lvft_sources_2027-01-02.tar.gz](../evidence/publications/csiro_lvft_sources_2027-01-02.tar.gz) | 23 个网络的原始文件与许可证 |
+| [csiro_lvft_native_reference_2027-01-02.json.gz](../evidence/publications/csiro_lvft_native_reference_2027-01-02.json.gz) | 23 个网络的原样及精确原生量测 |
+| [csiro_lvft_publication_2027-01-02.json](../evidence/publications/csiro_lvft_publication_2027-01-02.json) | 双求解器验收摘要、失败诊断、发布包及冻结文件哈希 |
+| [csiro_lvft_repair_acceptance_2027-01-02.json](../evidence/publications/csiro_lvft_repair_acceptance_2027-01-02.json) | 三类通用性修复后全 23 网络固定参考复测、8 个新增发布包及实际运行证据 |
+
+复测方式与量测合同见 [CSIRO 低压馈线验收](evidence/csiro-lvft.md)。
 
 ## 压缩格式与身份
 

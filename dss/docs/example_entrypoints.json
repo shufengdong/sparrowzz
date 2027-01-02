@@ -8,7 +8,7 @@
     "candidate_binary_identity": "record_only",
     "documentation": "sparrowzz/dss/docs/example_acceptance.md"
   },
-  "scope": "目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的261 bundle",
+  "scope": "目录分类与非 bundle 静态检查；不构建、不运行仿真，不重复已检查的284 bundle",
   "evidence_levels": {
     "static": "本轮检查入口/显式依赖或声明的哈希；不证明数值",
     "previous_numeric": "已读取的前次实际完整验收；不能冒充本轮当前源码重跑",
@@ -9409,6 +9409,277 @@
       ]
     }
   },
+  "external_inventories": [
+    {
+      "source": "sparrowzz/dss/rssbundle/CSIRO/LVFT/conversion_report.csv",
+      "namespace": "CSIRO/LVFT",
+      "counts": {
+        "converted": 23,
+        "unsupported": 0,
+        "not_standalone_entry": 0
+      },
+      "acceptance": "opendss_fixed_reference",
+      "entries": {
+        "converted": [
+          {
+            "source_path": "A/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "A",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "B/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "B",
+            "reason": "能力修复后，保持原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "C/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "C",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "D/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "D",
+            "reason": "能力修复后，保持原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "E/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "E",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "F/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "F",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "G/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "G",
+            "reason": "能力修复后，保持原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "H/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "H",
+            "reason": "能力修复后，保持原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "I/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "I",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "J/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "J",
+            "reason": "能力修复后，保持原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "K/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "K",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "L/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "L",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "M/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "M",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "N/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "N",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "O/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "O",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "P/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "P",
+            "reason": "能力修复后，保持原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "Q/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "Q",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "R/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "R",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "S/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "S",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "T/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "T",
+            "reason": "能力修复后，保持原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "U/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "U",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "V/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "V",
+            "reason": "原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          },
+          {
+            "source_path": "W/Master.dss",
+            "status": "converted",
+            "primary_diagnostic": "",
+            "all_diagnostic_codes": "",
+            "diagnostic_count": "0",
+            "source_root": "W",
+            "reason": "能力修复后，保持原样及精确原生参考、Normal/Newton、原位/搬移/受管输入门禁通过",
+            "native_status": "",
+            "scan_policy": ""
+          }
+        ],
+        "unsupported": [],
+        "not_standalone_entry": []
+      }
+    }
+  ],
   "basic_rss": [
     {
       "path": "sparrowzz/dss/basic/4bus_daily_qsts.rss",
@@ -10524,6 +10795,7 @@
   "notes": {
     "tracked_files": [
       "dss/notes/IEEE4节点DY案例设备模型与潮流计算.md",
+      "dss/notes/README.md",
       "dss/notes/carson方程.md",
       "dss/notes/distribution_simulation_intro/figures/char_blue.png",
       "dss/notes/distribution_simulation_intro/figures/char_grad.png",

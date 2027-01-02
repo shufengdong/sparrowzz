@@ -1,4 +1,4 @@
-# OpenDSS 官方发行文件转换清单
+# OpenDSS 便携研究发布清单
 
 父目录 `rssbundle/` 保存 `tensoreval` 严格转换并按各自合同验收的便携 `rssbundle`、来源清单与固定参考证据。
 正常运行使用已发布包；转换、参考采集与发布扫描属于开发维护。
@@ -10,6 +10,7 @@
 - 原发行树固定为 `dss-extensions/electricdss-tst` 的提交 `3b208397160213cae4a9e2d0a7d1aa3528ce26e1`，扫描根为 `Version8/Distrib`。
 - 补充来源为官方 SVN `r4174` 的 `trunk/Test` 四个入口：`PVSystemTest-Duty.dss`、`LoadTest.DSS`、`TestDDRegulator.dss` 与 `ODRegTest.dss`。
 - 原发行树和补充来源分别保留自己的修订、源文件字节与依赖；补充来源不表示重扫全部 `trunk/Test`。
+- 独立来源 CSIRO RepresentativeLVNetworks 的固定提交、原始数据、许可证和结果见[低压馈线验收](evidence/csiro-lvft.md)。
 - 发布包可按原目录结构或整体复制后运行，不需要取得上游源树或安装 Python/OpenDSS；仍须使用具备相应功能和数值后端的 `tensoreval`。
 
 ## 结果
@@ -26,6 +27,15 @@
 来源条目数不等于待发布包数；`unsupported` 不保证已具备完整 Circuit、Solve 与全部依赖。
 完整模型只有在调用方明确研究、依赖闭合且语义可表达时才能继续评估，不能给任意片段补 Solve 凑数。
 详细字段、首诊断解释和筛选规则见[发布与扫描参考](publication-reference.md)。
+
+## 独立来源
+
+| 来源 | 已发布 | 未发布 | 来源清单 |
+|---|---:|---:|---|
+| CSIRO 澳大利亚低压馈线 | 23 | 0 | [23 个独立入口](../CSIRO/LVFT/conversion_report.csv) |
+
+全部来源共发布 284 个 bundle；官方 852 条来源记录及其扫描策略保持各自的统计口径。
+CSIRO 的固定参考、门禁、23 个 Snapshot 的修复验收及其他研究的准入边界见[独立验收记录](evidence/csiro-lvft.md)。
 
 ## 运行一个包
 
@@ -109,10 +119,11 @@ JSON 解压内容、CSV、参考归档与 bundle 内容分别保留原身份，�
 | [GFM 与统一审计](evidence/gfm.md) | 5 | IEEE123/IEEE8500、多 epoch、限流与十五例审计；保留有界近似标记 |
 | [多研究与变压器](evidence/multi-study.md) | 2 | 自耦变压器八 epoch、多研究序列与既有包 schema-v3 提升 |
 | [馈线与微网](evidence/feeders.md) | 9 | CIM、北美低压、Civanlar/Civinlar、EPRI、IEEE30/8500 与 ISource |
+| [CSIRO 低压馈线](evidence/csiro-lvft.md) | 2 | 原样 Snapshot、固定原生参考及异基频/未供电分量/两相变压器边界 |
 | [批量入口发布](evidence/batches.md) | 5 | 五模型、三批五入口、最终小候选与终局扫描 |
 | [候选复核与停止依据](evidence/candidate-followup.md) | 5 | Celso、Transmission、剩余 60 项、RunVplot 与 SeasonTarget |
 
-主题合并不改变 37 份原记录的范围与结果。JSON 的现行位置见[机器证据索引](evidence-files.md)，
+主题合并不改变 37 份历史记录的范围与结果，CSIRO 独立来源新增 2 份验收记录。JSON 的现行位置见[机器证据索引](evidence-files.md)，
 CSV 与参考归档仍保留在 `rssbundle/` 根目录；裸文件名与嵌入脚本按历史身份和索引解释。
 归档内容和源文件字节不随 Markdown 合并重写。
 

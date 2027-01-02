@@ -1,0 +1,5541 @@
+{
+  "revision": "b715e88a9bf0c04892970a7adf6129b4d775adfc",
+  "reference_sha256": "3f4f6a15f3d88cc91a1f3de0b92e914978fe1531aa54e17bd815c67e5436e9ee",
+  "cli_sha256": "2731d9553b9ad91ae74e6e3bbb42e8616c67539bcde8efe6ce23131c9811ce16",
+  "tolerance": 0.001,
+  "networks": {
+    "A": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 12,
+              "line_voltage": 18,
+              "line_current": 18,
+              "line_power": 18,
+              "element_loss": 3,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 82,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "54.1",
+                "error": 3.3801527206625784e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.3801527206625784e-10
+              },
+              "line_current": {
+                "key": "line.line0:0",
+                "error": 3.3772759587035677e-10
+              },
+              "line_power": {
+                "key": "line.line2:4",
+                "error": 4.3107985752846e-09
+              },
+              "element_loss": {
+                "key": "line.line0",
+                "error": 3.659812986085347e-10
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801527206625784e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.384092341598182e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 3.671369327447954e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 3.633261286238285e-10
+              },
+              "load_power": {
+                "key": "load.load66",
+                "error": 8.336599183569936e-13
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 3.6597601962242867e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 12,
+              "line_voltage": 18,
+              "line_current": 18,
+              "line_power": 18,
+              "element_loss": 3,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 82,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "54.1",
+                "error": 3.4054153743474943e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.4054153743474943e-10
+              },
+              "line_current": {
+                "key": "line.line1:2",
+                "error": 8.336021763729787e-08
+              },
+              "line_power": {
+                "key": "line.line0:2",
+                "error": 8.335531145415098e-08
+              },
+              "element_loss": {
+                "key": "line.line0",
+                "error": 1.6671698333022333e-07
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.4054153743474943e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 8.335788357643705e-08
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 8.335352307229763e-08
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 8.335136850109714e-08
+              },
+              "load_power": {
+                "key": "load.load66",
+                "error": 4.364675215492256e-08
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.6671697259997363e-07
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 12,
+              "line_voltage": 18,
+              "line_current": 18,
+              "line_power": 18,
+              "element_loss": 3,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 82,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "54.1",
+                "error": 3.380154576338619e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.380154576338619e-10
+              },
+              "line_current": {
+                "key": "line.line1:0",
+                "error": 3.378887115083303e-10
+              },
+              "line_power": {
+                "key": "line.line2:4",
+                "error": 6.500933270865137e-09
+              },
+              "element_loss": {
+                "key": "line.line0",
+                "error": 3.7723367960931257e-10
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380154576338619e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.409451831953475e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 3.794171344565354e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 3.740086840481603e-10
+              },
+              "load_power": {
+                "key": "load.load66",
+                "error": 2.4116620165401987e-16
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 3.7719297314130426e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 12,
+              "line_voltage": 18,
+              "line_current": 18,
+              "line_power": 18,
+              "element_loss": 3,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 82,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "54.1",
+                "error": 3.405417299136939e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.405417299136939e-10
+              },
+              "line_current": {
+                "key": "line.line0:2",
+                "error": 8.336716678074752e-08
+              },
+              "line_power": {
+                "key": "line.line0:2",
+                "error": 8.336309710743351e-08
+              },
+              "element_loss": {
+                "key": "line.line0",
+                "error": 1.6672823571401205e-07
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.405417299136939e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 8.336793653109562e-08
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 8.336386571430693e-08
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 8.336204987654447e-08
+              },
+              "load_power": {
+                "key": "load.load66",
+                "error": 4.3645918382713176e-08
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.6672818955730814e-07
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "e1a0adeb05440f469fe6a95ce086a92010a6400c948cf84996d0c75dcd849fb1",
+      "bundle_source_tree_sha256": "5c0b5461819fcb517c4d45edadb0e69dee58e566ffd85539671586fd90d34f16",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 12
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "54.1",
+            "error": 3.3801527206625784e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/A/Master.rssbundle"
+    },
+    "B": {
+      "checks": {
+        "normal": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.LV_240AL_XLPE_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.unknown_linecode_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        },
+        "newton-raphson": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.LV_240AL_XLPE_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.unknown_linecode_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        }
+      },
+      "solvers": {}
+    },
+    "C": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 36,
+              "line_voltage": 66,
+              "line_current": 66,
+              "line_power": 66,
+              "element_loss": 11,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 9,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "41.1",
+                "error": 3.3801480796247173e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.3801480796247173e-10
+              },
+              "line_current": {
+                "key": "line.line9:0",
+                "error": 2.1965198991952006e-09
+              },
+              "line_power": {
+                "key": "line.line9:1",
+                "error": 5.232003569534149e-07
+              },
+              "element_loss": {
+                "key": "line.line5",
+                "error": 1.7444109110897481e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801480796247173e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.200525979789405e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 1.4604015833976546e-09
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.423173976541418e-09
+              },
+              "load_power": {
+                "key": "load.load2",
+                "error": 5.397936631373835e-12
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.4693241730525674e-09
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 36,
+              "line_voltage": 66,
+              "line_current": 66,
+              "line_power": 66,
+              "element_loss": 11,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 9,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "85.1",
+                "error": 9.065710979281052e-10
+              },
+              "line_voltage": {
+                "key": "line.line10:0",
+                "error": 9.065710979281052e-10
+              },
+              "line_current": {
+                "key": "line.line5:0",
+                "error": 2.8004481455457423e-07
+              },
+              "line_power": {
+                "key": "line.line9:0",
+                "error": 1.039921390522961e-06
+              },
+              "element_loss": {
+                "key": "line.line5",
+                "error": 5.600858416274369e-07
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.387801496858226e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 2.3171745617761905e-07
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 2.3171622205919208e-07
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.3166461826428383e-07
+              },
+              "load_power": {
+                "key": "load.load2",
+                "error": 1.408641317752843e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 4.7186876457638175e-07
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 36,
+              "line_voltage": 66,
+              "line_current": 66,
+              "line_power": 66,
+              "element_loss": 11,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 9,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "41.1",
+                "error": 3.3801482699171737e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.3801482699171737e-10
+              },
+              "line_current": {
+                "key": "line.line9:2",
+                "error": 3.725290298461914e-09
+              },
+              "line_power": {
+                "key": "line.line9:2",
+                "error": 1.4144460120337066e-06
+              },
+              "element_loss": {
+                "key": "line.line5",
+                "error": 1.7415421916572783e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801482699171737e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.322331625545234e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 1.4799454337279011e-09
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.3944094848645666e-09
+              },
+              "load_power": {
+                "key": "load.load7",
+                "error": 4.0194366942494797e-16
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.4297846618625139e-09
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 36,
+              "line_voltage": 66,
+              "line_current": 66,
+              "line_power": 66,
+              "element_loss": 11,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 9,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "76.1",
+                "error": 9.065305063365541e-10
+              },
+              "line_voltage": {
+                "key": "line.line10:3",
+                "error": 9.065305063365541e-10
+              },
+              "line_current": {
+                "key": "line.line5:2",
+                "error": 2.8004717617839673e-07
+              },
+              "line_power": {
+                "key": "line.line9:0",
+                "error": 5.199606954119874e-07
+              },
+              "element_loss": {
+                "key": "line.line5",
+                "error": 5.600829727924444e-07
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3878016914011486e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.3171189656396144e-07
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 2.3171074689511632e-07
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.3163592389795194e-07
+              },
+              "load_power": {
+                "key": "load.load2",
+                "error": 1.4085873395104353e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 4.718291945810446e-07
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "a90823c57d910d7d3ef08eb5ca7f7e72ed472549f348760eebf84e9658b1ca5f",
+      "bundle_source_tree_sha256": "a2c62d4848a5016d4756ff70c7fefc43c5584a24e4e950788f7124f8eccc9e80",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 36
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "41.1",
+            "error": 3.3801480796247173e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/C/Master.rssbundle"
+    },
+    "D": {
+      "checks": {
+        "normal": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.185_SQ_MM_CU_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.66_HDCU_(19/2.11)_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.7/4.4_Al_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.unknown_linecode_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        },
+        "newton-raphson": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.185_SQ_MM_CU_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.66_HDCU_(19/2.11)_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.7/4.4_Al_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.unknown_linecode_3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        }
+      },
+      "solvers": {}
+    },
+    "E": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 72,
+              "line_voltage": 138,
+              "line_current": 138,
+              "line_power": 138,
+              "element_loss": 23,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 38,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "129.1",
+                "error": 3.380427888130929e-10
+              },
+              "line_voltage": {
+                "key": "line.line10:3",
+                "error": 3.380427888130929e-10
+              },
+              "line_current": {
+                "key": "line.line22:2",
+                "error": 4.692851652099372e-10
+              },
+              "line_power": {
+                "key": "line.line20:5",
+                "error": 1.7466241028037938e-07
+              },
+              "element_loss": {
+                "key": "line.line8",
+                "error": 1.2749765162455718e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380153412176448e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.3856389389446287e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 8.692565394598154e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 8.660214775109588e-10
+              },
+              "load_power": {
+                "key": "load.load21",
+                "error": 1.9982926060408093e-11
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.032869266671012e-09
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 72,
+              "line_voltage": 138,
+              "line_current": 138,
+              "line_power": 138,
+              "element_loss": 23,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 38,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "43.1",
+                "error": 6.44930174611003e-07
+              },
+              "line_voltage": {
+                "key": "line.line10:0",
+                "error": 6.44930174611003e-07
+              },
+              "line_current": {
+                "key": "line.line9:0",
+                "error": 3.91503539998793e-05
+              },
+              "line_power": {
+                "key": "line.line9:2",
+                "error": 3.851786914127439e-05
+              },
+              "element_loss": {
+                "key": "line.line8",
+                "error": 7.714000641341567e-05
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 9.620408141424808e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 2.728413412221796e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 2.7283496020150653e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.728349366756199e-05
+              },
+              "load_power": {
+                "key": "load.load21",
+                "error": 1.9642106750396743e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 6.261117088379082e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 72,
+              "line_voltage": 138,
+              "line_current": 138,
+              "line_power": 138,
+              "element_loss": 23,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 38,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "33.1",
+                "error": 3.3801511274068984e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.3801511274068984e-10
+              },
+              "line_current": {
+                "key": "line.line20:2",
+                "error": 6.984919309616089e-10
+              },
+              "line_power": {
+                "key": "line.line20:4",
+                "error": 1.2700205971416065e-07
+              },
+              "element_loss": {
+                "key": "line.line8",
+                "error": 1.1969767678568956e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801511274068984e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.357178898778252e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 8.507831430888449e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 8.446514091880765e-10
+              },
+              "load_power": {
+                "key": "load.load21",
+                "error": 4.889855783411791e-16
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 9.796890801091002e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 72,
+              "line_voltage": 138,
+              "line_current": 138,
+              "line_power": 138,
+              "element_loss": 23,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 38,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "129.1",
+                "error": 6.44929709211808e-07
+              },
+              "line_voltage": {
+                "key": "line.line10:3",
+                "error": 6.44929709211808e-07
+              },
+              "line_current": {
+                "key": "line.line9:0",
+                "error": 3.91503181323249e-05
+              },
+              "line_power": {
+                "key": "line.line9:2",
+                "error": 3.8517833989020304e-05
+              },
+              "element_loss": {
+                "key": "line.line8",
+                "error": 7.713992840759225e-05
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 9.62040341591573e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.7284115255644013e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 2.728347703281044e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.7283472296904188e-05
+              },
+              "load_power": {
+                "key": "load.load21",
+                "error": 1.964208676669442e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 6.261111770041039e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "cf395e9e53b46faedc846003ea8ec5a431d326f21eeb1eaffe655d83708b052a",
+      "bundle_source_tree_sha256": "e8d917c9bc76d497af5a3abc743e11366ca0ce2feb44fc0556dbe00d0444adaf",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 72
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "129.1",
+            "error": 3.380427888130929e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/E/Master.rssbundle"
+    },
+    "F": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 48,
+              "line_voltage": 90,
+              "line_current": 90,
+              "line_power": 90,
+              "element_loss": 15,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 30,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "144.1",
+                "error": 3.380989581199215e-10
+              },
+              "line_voltage": {
+                "key": "line.line13:3",
+                "error": 3.380989581199215e-10
+              },
+              "line_current": {
+                "key": "line.line9:0",
+                "error": 3.3857066466960707e-10
+              },
+              "line_power": {
+                "key": "line.line13:5",
+                "error": 5.846390774759915e-10
+              },
+              "element_loss": {
+                "key": "line.line13",
+                "error": 1.2273475152457064e-07
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801514332613217e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.3390459258622044e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 3.158256063339832e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 3.1307489898214324e-10
+              },
+              "load_power": {
+                "key": "load.load18",
+                "error": 1.3481763373593348e-11
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 4.034979683351617e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 48,
+              "line_voltage": 90,
+              "line_current": 90,
+              "line_power": 90,
+              "element_loss": 15,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 30,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "145.3",
+                "error": 3.2223385881089054e-06
+              },
+              "line_voltage": {
+                "key": "line.line14:5",
+                "error": 3.2223385881089054e-06
+              },
+              "line_current": {
+                "key": "line.line14:2",
+                "error": 0.00010744035588832925
+              },
+              "line_power": {
+                "key": "line.line14:1",
+                "error": 0.00010482057941973163
+              },
+              "element_loss": {
+                "key": "line.line6",
+                "error": 0.0002141155129187595
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 1.808721170070866e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 7.389273674637954e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 7.389145294992484e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 7.38914468621538e-05
+              },
+              "load_power": {
+                "key": "load.load18",
+                "error": 6.74464923693156e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 0.00017779375482448553
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 48,
+              "line_voltage": 90,
+              "line_current": 90,
+              "line_power": 90,
+              "element_loss": 15,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 30,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "41.1",
+                "error": 3.380151011540114e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.380151011540114e-10
+              },
+              "line_current": {
+                "key": "line.line9:0",
+                "error": 3.3851981185040217e-10
+              },
+              "line_power": {
+                "key": "line.line13:5",
+                "error": 6.357278964648606e-10
+              },
+              "element_loss": {
+                "key": "line.line13",
+                "error": 6.047061023387923e-08
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380151011540114e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.4164640490545865e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 3.1797559948224037e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 3.138177584246875e-10
+              },
+              "load_power": {
+                "key": "load.load18",
+                "error": 2.0338730959887602e-13
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 3.78735343588189e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 48,
+              "line_voltage": 90,
+              "line_current": 90,
+              "line_power": 90,
+              "element_loss": 15,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 30,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "145.3",
+                "error": 3.222338376922959e-06
+              },
+              "line_voltage": {
+                "key": "line.line14:5",
+                "error": 3.222338376922959e-06
+              },
+              "line_current": {
+                "key": "line.line14:2",
+                "error": 0.0001074403436944085
+              },
+              "line_power": {
+                "key": "line.line14:0",
+                "error": 0.00010482056580649321
+              },
+              "element_loss": {
+                "key": "line.line6",
+                "error": 0.00021411589398035518
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 1.8087213077129901e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 7.389273164203926e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 7.389144877033411e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 7.38914476396851e-05
+              },
+              "load_power": {
+                "key": "load.load18",
+                "error": 6.74464790826268e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 0.00017779374765630306
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "05febc5fdc1184d3c9a733f8902cfdca8e8e7da11281807de1449ed7cc5850ea",
+      "bundle_source_tree_sha256": "1392e50fc162dc912ec0975c0c5c0d9c38ba3b8f34922e814dbd8f3d5b481479",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 48
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "144.1",
+            "error": 3.380989581199215e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/F/Master.rssbundle"
+    },
+    "G": {
+      "checks": {
+        "normal": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code2.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code0.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code1.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        },
+        "newton-raphson": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code2.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code0.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code1.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        }
+      },
+      "solvers": {}
+    },
+    "H": {
+      "checks": {
+        "normal": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot imported but the selected PSA solver failed\n- [TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED] source: network topology is unsupported by the selected power-flow method\n\n"
+        },
+        "newton-raphson": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot imported but the selected PSA solver failed\n- [TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED] source: network topology is unsupported by the selected power-flow method\n\n"
+        }
+      },
+      "solvers": {}
+    },
+    "I": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 123,
+              "line_voltage": 240,
+              "line_current": 240,
+              "line_power": 240,
+              "element_loss": 40,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 72,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "71.1",
+                "error": 3.380158937568732e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.380158937568732e-10
+              },
+              "line_current": {
+                "key": "line.line0:0",
+                "error": 3.3773387017413367e-10
+              },
+              "line_power": {
+                "key": "line.line39:1",
+                "error": 2.4667616341694738e-08
+              },
+              "element_loss": {
+                "key": "line.line20",
+                "error": 2.914215558946303e-10
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380158937568732e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.313440607405875e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 1.8858342738748087e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.840127596576514e-10
+              },
+              "load_power": {
+                "key": "load.load66",
+                "error": 1.1866989802987882e-11
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 2.2896952437821093e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 123,
+              "line_voltage": 240,
+              "line_current": 240,
+              "line_power": 240,
+              "element_loss": 40,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 72,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "91.1",
+                "error": 2.9782988725831738e-06
+              },
+              "line_voltage": {
+                "key": "line.line20:3",
+                "error": 2.9782988725831738e-06
+              },
+              "line_current": {
+                "key": "line.line20:1",
+                "error": 6.228011025800606e-05
+              },
+              "line_power": {
+                "key": "line.line20:2",
+                "error": 5.946283275634209e-05
+              },
+              "element_loss": {
+                "key": "line.line20",
+                "error": 0.0001245298639220441
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 2.4618289811514792e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 4.3073479101037433e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 4.3071446654012206e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 4.3071428749113254e-05
+              },
+              "load_power": {
+                "key": "load.load66",
+                "error": 3.216947299846211e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 9.782868393232798e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 123,
+              "line_voltage": 240,
+              "line_current": 240,
+              "line_power": 240,
+              "element_loss": 40,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 72,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "71.1",
+                "error": 3.380153507595222e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.380153507595222e-10
+              },
+              "line_current": {
+                "key": "line.line11:0",
+                "error": 3.382844312552683e-10
+              },
+              "line_power": {
+                "key": "line.line28:5",
+                "error": 3.614732106265732e-08
+              },
+              "element_loss": {
+                "key": "line.line20",
+                "error": 2.4712275982303826e-10
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380153507595222e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.2277188208314447e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 1.8717355477812943e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.6707414401549298e-10
+              },
+              "load_power": {
+                "key": "load.load51",
+                "error": 9.71340767296817e-16
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.9351309484401252e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 123,
+              "line_voltage": 240,
+              "line_current": 240,
+              "line_power": 240,
+              "element_loss": 40,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 72,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "91.1",
+                "error": 2.978297770209456e-06
+              },
+              "line_voltage": {
+                "key": "line.line20:3",
+                "error": 2.978297770209456e-06
+              },
+              "line_current": {
+                "key": "line.line20:1",
+                "error": 6.228008758861524e-05
+              },
+              "line_power": {
+                "key": "line.line20:2",
+                "error": 5.946281183116407e-05
+              },
+              "element_loss": {
+                "key": "line.line20",
+                "error": 0.00012452981960733321
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 2.4618270956222888e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:1",
+                "error": 4.307345482209652e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 4.3071425173198184e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 4.30714117750302e-05
+              },
+              "load_power": {
+                "key": "load.load66",
+                "error": 3.2169461130738564e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 9.782864846641339e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "0ae05b6f181643efa8b9b5b3317d33d5cce46ab1995efb0db29c16d2a88829f3",
+      "bundle_source_tree_sha256": "bd9f0db31d6ebeaa5ed366329e7314a80704bc225c124ca3e6e593961a8e8c87",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 123
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "71.1",
+            "error": 3.380158937568732e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/I/Master.rssbundle"
+    },
+    "J": {
+      "checks": {
+        "normal": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code4.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code0.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code1.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code2.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        },
+        "newton-raphson": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code4.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code0.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code1.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code2.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        }
+      },
+      "solvers": {}
+    },
+    "K": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 15,
+              "line_voltage": 24,
+              "line_current": 24,
+              "line_power": 24,
+              "element_loss": 4,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 2,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3.1",
+                "error": 3.380147233411852e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.380147233411852e-10
+              },
+              "line_current": {
+                "key": "line.line1:3",
+                "error": 3.3609559448187855e-10
+              },
+              "line_power": {
+                "key": "line.line3:0",
+                "error": 7.986891542105428e-09
+              },
+              "element_loss": {
+                "key": "line.line3",
+                "error": 7.102820364915482e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380147233411852e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.528729132938495e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 3.257459622750427e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.0502770116832128e-10
+              },
+              "load_power": {
+                "key": "load.load1",
+                "error": 2.0336919783401678e-15
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 2.4833473967507338e-09
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 15,
+              "line_voltage": 24,
+              "line_current": 24,
+              "line_power": 24,
+              "element_loss": 4,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 2,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3.1",
+                "error": 3.3801568965596826e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.3801568965596826e-10
+              },
+              "line_current": {
+                "key": "line.line2:3",
+                "error": 1.8670948268220658e-09
+              },
+              "line_power": {
+                "key": "line.line3:3",
+                "error": 1.4654853636227848e-08
+              },
+              "element_loss": {
+                "key": "line.line3",
+                "error": 6.0844829353158726e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801568965596826e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 1.5191579679635543e-09
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 1.5161296713900861e-09
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.3580915045788534e-09
+              },
+              "load_power": {
+                "key": "load.load1",
+                "error": 1.2219076430081422e-09
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 6.142275895767626e-09
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 15,
+              "line_voltage": 24,
+              "line_current": 24,
+              "line_power": 24,
+              "element_loss": 4,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 2,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3.1",
+                "error": 3.380147282917396e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.380147282917396e-10
+              },
+              "line_current": {
+                "key": "line.line0:3",
+                "error": 3.4030434061008825e-10
+              },
+              "line_power": {
+                "key": "line.line3:1",
+                "error": 1.4196772729042727e-08
+              },
+              "element_loss": {
+                "key": "line.line3",
+                "error": 1.8724441980457036e-08
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380147282917396e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 4.5409099343144043e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 1.6689862244410707e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 8.776711040639887e-11
+              },
+              "load_power": {
+                "key": "load.load1",
+                "error": 1.411108720773932e-12
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 4.487125404591198e-09
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 15,
+              "line_voltage": 24,
+              "line_current": 24,
+              "line_power": 24,
+              "element_loss": 4,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 2,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3.1",
+                "error": 3.380156946075934e-10
+              },
+              "line_voltage": {
+                "key": "line.line0:0",
+                "error": 3.380156946075934e-10
+              },
+              "line_current": {
+                "key": "line.line2:0",
+                "error": 1.8734706235595625e-09
+              },
+              "line_power": {
+                "key": "line.line3:3",
+                "error": 2.1603247202835437e-08
+              },
+              "element_loss": {
+                "key": "line.line3",
+                "error": 1.785025340278557e-08
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380156946075934e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 1.5719776505347971e-09
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 1.578966620988889e-09
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.4797359708834497e-09
+              },
+              "load_power": {
+                "key": "load.load1",
+                "error": 1.220494655437193e-09
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 8.584536271200908e-09
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "31c464c295d88e0f1bfd71c200128aceae28c283f81f0ac7f0b8679792a2cf48",
+      "bundle_source_tree_sha256": "b0579b0d5b8a3f522380dc46d3c41857956e3745dbf32be4d2979291c639aba9",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 15
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "3.1",
+            "error": 3.380147233411852e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/K/Master.rssbundle"
+    },
+    "L": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 92,
+              "line_voltage": 172,
+              "line_current": 172,
+              "line_power": 172,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 57,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 36,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.380169370943223e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75612071_8035_6367:1",
+                "error": 2.860181728584642e-10
+              },
+              "line_current": {
+                "key": "line.line_75612071_8035_6367:1",
+                "error": 2.894250791303879e-10
+              },
+              "line_power": {
+                "key": "line.line_75603237_5187_4554:4",
+                "error": 2.5972345664660913e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.380169370943223e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.487121222912327e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:0",
+                "error": 2.6760367314032874e-10
+              },
+              "element_loss": {
+                "key": "line.line_75612072_8036_5408",
+                "error": 7.936653373031492e-10
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380169370943223e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 2.3047674308552678e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 2.7449319851033905e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.7221140638368946e-11
+              },
+              "load_power": {
+                "key": "load.5",
+                "error": 1.7302547703560552e-11
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.850617942154506e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 6.499412165053112e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 3.9617038458948216e-11
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 92,
+              "line_voltage": 172,
+              "line_current": 172,
+              "line_power": 172,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 57,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 36,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "5763.1",
+                "error": 6.822775535917677e-07
+              },
+              "line_voltage": {
+                "key": "line.line_75603738_5763_4760:1",
+                "error": 6.822775535917677e-07
+              },
+              "line_current": {
+                "key": "line.line_75603738_5763_4760:0",
+                "error": 1.384006413890232e-05
+              },
+              "line_power": {
+                "key": "line.line_75604561_5187_4760:3",
+                "error": 1.343267275715078e-05
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 2.983834597994661e-07
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 2.2941996738616e-05
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 9.00462669853464e-06
+              },
+              "element_loss": {
+                "key": "line.line_75603738_5763_4760",
+                "error": 2.768051928981594e-05
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:1",
+                "error": 3.151661976347192e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 7.142423507050708e-06
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 7.142273416468404e-06
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.398270277866392e-06
+              },
+              "load_power": {
+                "key": "load.35",
+                "error": 9.554129318663803e-06
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 2.983834597994661e-07
+              },
+              "coil_current": {
+                "key": "('1', 1, '1')",
+                "error": 9.337669572245644e-06
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 4.216710911720127e-06
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 92,
+              "line_voltage": 172,
+              "line_current": 172,
+              "line_power": 172,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 57,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 36,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.380169387291158e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75612071_8035_6367:1",
+                "error": 2.851769320904881e-10
+              },
+              "line_current": {
+                "key": "line.line_75612071_8035_6367:0",
+                "error": 2.851722648592372e-10
+              },
+              "line_power": {
+                "key": "line.line_75603237_5187_4554:1",
+                "error": 6.301561462960264e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.380169387291158e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.4893028100592226e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:0",
+                "error": 2.5740950980512616e-10
+              },
+              "element_loss": {
+                "key": "line.line_75603963_4574_4953",
+                "error": 1.1663571535846954e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380169387291158e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 2.214126321003615e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 2.585077433440682e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.5502638806446212e-11
+              },
+              "load_power": {
+                "key": "load.27",
+                "error": 1.17349789882063e-14
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.8477699197973934e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 6.499524864777221e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 3.8303738497732106e-11
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 92,
+              "line_voltage": 172,
+              "line_current": 172,
+              "line_power": 172,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 57,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 36,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "5763.1",
+                "error": 6.822763530316018e-07
+              },
+              "line_voltage": {
+                "key": "line.line_75603738_5763_4760:1",
+                "error": 6.822763530316018e-07
+              },
+              "line_current": {
+                "key": "line.line_75603738_5763_4760:0",
+                "error": 1.3840040688443506e-05
+              },
+              "line_power": {
+                "key": "line.line_75604561_5187_4760:3",
+                "error": 1.3432650149493037e-05
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 2.983829362260712e-07
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 2.2941957041859776e-05
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 9.004610914367729e-06
+              },
+              "element_loss": {
+                "key": "line.line_75603738_5763_4760",
+                "error": 2.7680461536283322e-05
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:1",
+                "error": 3.1516594174650797e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 7.142410612246511e-06
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 7.142260521909072e-06
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.398268731709881e-06
+              },
+              "load_power": {
+                "key": "load.35",
+                "error": 9.554113587601254e-06
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 2.983829362260712e-07
+              },
+              "coil_current": {
+                "key": "('1', 1, '1')",
+                "error": 9.337653646802898e-06
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 4.2167096614442095e-06
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "421ca8b8b41148d71c92e19865fd016fccad0de4fafa061747c04cbc16171e20",
+      "bundle_source_tree_sha256": "406548a9f04a24f7c23ee3bde8633243734651c0a72fd358b4230f4cb05977e8",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 92
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "sourcebus_11000.1",
+            "error": 3.380169370943223e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/L/Master.rssbundle"
+    },
+    "M": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 194,
+              "line_voltage": 400,
+              "line_current": 400,
+              "line_power": 400,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 85,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 58,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.3801955820169404e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75590011_6353_5592:1",
+                "error": 2.913975069670114e-10
+              },
+              "line_current": {
+                "key": "line.line_75590012_6354_5022:1",
+                "error": 3.421086669251409e-10
+              },
+              "line_power": {
+                "key": "line.line_75585124_5174_4251:1",
+                "error": 2.239695862263914e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.3801955820169404e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.639799313516463e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 7.536299922526719e-10
+              },
+              "element_loss": {
+                "key": "line.line_75589841_6183_4924",
+                "error": 2.2190546872455255e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801955820169404e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 2.7465323989382525e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 5.01594121006556e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 5.821083920098082e-11
+              },
+              "load_power": {
+                "key": "load.56",
+                "error": 1.2930101614900477e-10
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.901718910761652e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 2.3024605905540632e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.4844333126453344e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 194,
+              "line_voltage": 400,
+              "line_current": 400,
+              "line_power": 400,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 85,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 58,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "6353.2",
+                "error": 1.0145615259318657e-05
+              },
+              "line_voltage": {
+                "key": "line.line_75590011_6353_5592:1",
+                "error": 1.0145615259318657e-05
+              },
+              "line_current": {
+                "key": "line.line_75585391_5328_4255:1",
+                "error": 0.00010059802587474737
+              },
+              "line_power": {
+                "key": "line.line_75585391_5328_4255:1",
+                "error": 9.393173594285857e-05
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:5",
+                "error": 2.619298275340008e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 0.0006160752845365776
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 4.9612867355591584e-05
+              },
+              "element_loss": {
+                "key": "line.line_75585823_5592_4635",
+                "error": 0.00019813088668250742
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:2",
+                "error": 2.758562357435866e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 3.389061111156884e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 3.38886718015448e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 6.323318886212674e-06
+              },
+              "load_power": {
+                "key": "load.55",
+                "error": 6.0561421243169956e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.619298275340008e-06
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 5.074901660994318e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 2.1491527802147214e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 194,
+              "line_voltage": 400,
+              "line_current": 400,
+              "line_power": 400,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 85,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 58,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.3801926878818014e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75584527_4253_4251:1",
+                "error": 2.8717188572195e-10
+              },
+              "line_current": {
+                "key": "line.line_75584803_4906_4226:1",
+                "error": 2.876690243852909e-10
+              },
+              "line_power": {
+                "key": "line.line_75585124_5174_4251:5",
+                "error": 3.4605482856764957e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.3801926878818014e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.582648468524496e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 6.292509265323345e-10
+              },
+              "element_loss": {
+                "key": "line.line_75589841_6183_4924",
+                "error": 3.400513059629988e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801926878818014e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:1",
+                "error": 2.264973491415535e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 4.3281240636161677e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 4.5703013238492826e-11
+              },
+              "load_power": {
+                "key": "load.51",
+                "error": 1.9932224617405945e-14
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.8717188572195e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 2.3028529086856383e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.0328480864625817e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 194,
+              "line_voltage": 400,
+              "line_current": 400,
+              "line_power": 400,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 85,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 58,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "6353.2",
+                "error": 1.0145626792276043e-05
+              },
+              "line_voltage": {
+                "key": "line.line_75590011_6353_5592:1",
+                "error": 1.0145626792276043e-05
+              },
+              "line_current": {
+                "key": "line.line_75585391_5328_4255:1",
+                "error": 0.00010059815690206061
+              },
+              "line_power": {
+                "key": "line.line_75585391_5328_4255:1",
+                "error": 9.393185343329187e-05
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:5",
+                "error": 2.619301317420126e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 0.0006160759672366792
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 4.9612925152171314e-05
+              },
+              "element_loss": {
+                "key": "line.line_75585823_5592_4635",
+                "error": 0.0001981323002549779
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:2",
+                "error": 2.758565980360361e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 3.389065582380294e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 3.3888716516743905e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 6.323331360707791e-06
+              },
+              "load_power": {
+                "key": "load.55",
+                "error": 6.056145888571825e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.619301317420126e-06
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 5.074907536530264e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 2.1491572721774965e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "0ceb0903783d6d0372b1dd0c90a050688d2f37557354079c5144375cb356a7b8",
+      "bundle_source_tree_sha256": "81c34c19a3b078948fc7cea66bda0c58861fd39a834e00e93460ff347aad1155",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 194
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "sourcebus_11000.1",
+            "error": 3.3801955820169404e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/M/Master.rssbundle"
+    },
+    "N": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 153,
+              "line_voltage": 308,
+              "line_current": 308,
+              "line_power": 308,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 104,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 63,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_22000.1",
+                "error": 3.3801987694656097e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75591946_8378_7512:1",
+                "error": 2.8631797825422725e-10
+              },
+              "line_current": {
+                "key": "line.line_75588022_6986_6660:1",
+                "error": 2.8703839268872937e-10
+              },
+              "line_power": {
+                "key": "line.line_75588041_7191_6679:1",
+                "error": 1.594426282222049e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.3801987694656097e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.4811688076176764e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 4.797728517942712e-10
+              },
+              "element_loss": {
+                "key": "line.line_75588041_7191_6679",
+                "error": 1.6955191066456893e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801987694656097e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.233857142068915e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 3.428597488451504e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.541617006534645e-10
+              },
+              "load_power": {
+                "key": "load.31",
+                "error": 5.2651792286872474e-11
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.858335040009136e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 3.388867212456344e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 3.1083819020643133e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 153,
+              "line_voltage": 308,
+              "line_current": 308,
+              "line_power": 308,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 104,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 63,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "8065.1",
+                "error": 9.856134580738936e-06
+              },
+              "line_voltage": {
+                "key": "line.line_75591633_8065_6952:1",
+                "error": 9.856134580738936e-06
+              },
+              "line_current": {
+                "key": "line.line_75591633_8065_6952:0",
+                "error": 0.00016834210272617385
+              },
+              "line_power": {
+                "key": "line.line_75591633_8065_6952:0",
+                "error": 0.00016072804791545512
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 4.312388065230922e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 0.00024252125721421146
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 7.07344308682365e-05
+              },
+              "element_loss": {
+                "key": "line.line_75588446_6694_6952",
+                "error": 0.00033335757782147757
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:2",
+                "error": 4.485813404326469e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 5.429076441573589e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 5.428991573991199e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.7116762593123936e-05
+              },
+              "load_power": {
+                "key": "load.31",
+                "error": 0.00010046124125745385
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 4.312388065230922e-06
+              },
+              "coil_current": {
+                "key": "('1', 2, '1')",
+                "error": 7.221657915723007e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 8.415885691198556e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 153,
+              "line_voltage": 308,
+              "line_current": 308,
+              "line_power": 308,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 104,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 63,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_22000.1",
+                "error": 3.380189169168449e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75591946_8378_7512:1",
+                "error": 2.86364519118067e-10
+              },
+              "line_current": {
+                "key": "line.line_75588022_6986_6660:1",
+                "error": 2.8739240812589226e-10
+              },
+              "line_power": {
+                "key": "line.line_75588041_7191_6679:5",
+                "error": 2.577795661182231e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.380189169168449e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.47220912371547e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 4.372102047695346e-10
+              },
+              "element_loss": {
+                "key": "line.line_75591585_8017_7432",
+                "error": 1.7249642559588e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380189169168449e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 2.266082344987717e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 3.126637663416371e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.332195181608864e-10
+              },
+              "load_power": {
+                "key": "load.37",
+                "error": 9.568651754290831e-15
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.8587077244882254e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 3.3888597204054745e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 2.556881715542736e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 153,
+              "line_voltage": 308,
+              "line_current": 308,
+              "line_power": 308,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 104,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 63,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "8065.1",
+                "error": 9.856129384072441e-06
+              },
+              "line_voltage": {
+                "key": "line.line_75591633_8065_6952:1",
+                "error": 9.856129384072441e-06
+              },
+              "line_current": {
+                "key": "line.line_75591633_8065_6952:0",
+                "error": 0.0001683420240353074
+              },
+              "line_power": {
+                "key": "line.line_75591633_8065_6952:0",
+                "error": 0.00016072797310427408
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 4.312385467836365e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 0.00024252115850833164
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 7.073438823944418e-05
+              },
+              "element_loss": {
+                "key": "line.line_75588446_6694_6952",
+                "error": 0.0003333573305014952
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:2",
+                "error": 4.4858108349067874e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 5.429073227375629e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 5.428988359831994e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.7116741856560146e-05
+              },
+              "load_power": {
+                "key": "load.31",
+                "error": 0.0001004611891043493
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 4.312385467836365e-06
+              },
+              "coil_current": {
+                "key": "('1', 2, '1')",
+                "error": 7.221653566331576e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 8.41588017715211e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "9a3a4194a34637faf06a7f12b2b309bfd6d72987f9db5526134a9c65994b8c14",
+      "bundle_source_tree_sha256": "2f2f8cc83857749383856b4c3674260b2211a395b60d046eb03971e8406df33b",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 153
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "sourcebus_22000.1",
+            "error": 3.3801987694656097e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/N/Master.rssbundle"
+    },
+    "O": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 153,
+              "line_voltage": 294,
+              "line_current": 294,
+              "line_power": 294,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 109,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 83,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.3801893961005116e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75604783_3105614_3104627:1",
+                "error": 2.8429639154886187e-10
+              },
+              "line_current": {
+                "key": "line.line_75591523_3104522_3103635:3",
+                "error": 2.862998816118612e-10
+              },
+              "line_power": {
+                "key": "line.line_75591773_3103707_3103812:1",
+                "error": 4.285471621364779e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.3801893961005116e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.491943668610444e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:0",
+                "error": 5.941382534269589e-10
+              },
+              "element_loss": {
+                "key": "line.line_75592135_3104705_3103635",
+                "error": 4.620677021759711e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801893961005116e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 2.2655313338903605e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 5.932057281493475e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 4.213154707781129e-10
+              },
+              "load_power": {
+                "key": "load.82",
+                "error": 3.958236267680995e-11
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.8421170819231895e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 1.1964271774422072e-06
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 4.999491625931037e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 153,
+              "line_voltage": 294,
+              "line_current": 294,
+              "line_power": 294,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 109,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 83,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3105839.1",
+                "error": 4.127845798344394e-06
+              },
+              "line_voltage": {
+                "key": "line.line_75605008_3105839_3103665:1",
+                "error": 4.127845798344394e-06
+              },
+              "line_current": {
+                "key": "line.line_75604785_3105616_3104475:0",
+                "error": 7.05440420048159e-05
+              },
+              "line_power": {
+                "key": "line.line_75604785_3105616_3104475:0",
+                "error": 6.847270201482167e-05
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 3.381578156024325e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:4",
+                "error": 5.6095936778382836e-05
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 5.517692395048396e-05
+              },
+              "element_loss": {
+                "key": "line.line_75604785_3105616_3104475",
+                "error": 0.0001409429934323021
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:2",
+                "error": 4.782773477839393e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 5.2580711055659565e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 5.25769106956219e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 3.388354255503299e-05
+              },
+              "load_power": {
+                "key": "load.82",
+                "error": 6.995911552723686e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 3.381578156024325e-06
+              },
+              "coil_current": {
+                "key": "('1', 1, '1')",
+                "error": 5.622575366660341e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 6.821370921436629e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 153,
+              "line_voltage": 294,
+              "line_current": 294,
+              "line_power": 294,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 109,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 83,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.3802008274515167e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75604783_3105614_3104627:1",
+                "error": 2.842975475861115e-10
+              },
+              "line_current": {
+                "key": "line.line_75591523_3104522_3103635:3",
+                "error": 2.8545004212945185e-10
+              },
+              "line_power": {
+                "key": "line.line_75592592_3104389_3104252:1",
+                "error": 8.409920170902585e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.3802008274515167e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.495369267723226e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:0",
+                "error": 5.660304892574656e-10
+              },
+              "element_loss": {
+                "key": "line.line_75592592_3104389_3104252",
+                "error": 6.8524540425817805e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3802008274515167e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 2.264494541654581e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 5.632179311003384e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 3.944687365550522e-10
+              },
+              "load_power": {
+                "key": "load.60",
+                "error": 1.3794925235232289e-14
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.8421209738839894e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '2')",
+                "error": 1.1964271260782074e-06
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 4.4292751342649556e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 153,
+              "line_voltage": 294,
+              "line_current": 294,
+              "line_power": 294,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 109,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 83,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3105839.1",
+                "error": 4.127843427792687e-06
+              },
+              "line_voltage": {
+                "key": "line.line_75605008_3105839_3103665:1",
+                "error": 4.127843427792687e-06
+              },
+              "line_current": {
+                "key": "line.line_75604785_3105616_3104475:0",
+                "error": 7.054399600660223e-05
+              },
+              "line_power": {
+                "key": "line.line_75604785_3105616_3104475:0",
+                "error": 6.84726572529649e-05
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 3.3815762694317955e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:4",
+                "error": 5.609590548530757e-05
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 5.5176893166263045e-05
+              },
+              "element_loss": {
+                "key": "line.line_75604785_3105616_3104475",
+                "error": 0.0001409429059179715
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:2",
+                "error": 4.782769810636556e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 5.2580680507927205e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 5.25768801502145e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 3.388351572167238e-05
+              },
+              "load_power": {
+                "key": "load.82",
+                "error": 6.99590760426224e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 3.3815762694317955e-06
+              },
+              "coil_current": {
+                "key": "('1', 1, '1')",
+                "error": 5.6225722377532274e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 6.821365211760878e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "343d02b07d84b4f2d6b52c6fb8c17edf7826d9ecc5abbdc052ba45c785ec5d4c",
+      "bundle_source_tree_sha256": "fd03d3054b52e3678a617959313968b958687c793519e8205d47efbda5b21974",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 153
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "sourcebus_11000.1",
+            "error": 3.3801893961005116e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/O/Master.rssbundle"
+    },
+    "P": {
+      "checks": {
+        "normal": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.1P_Code11.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.1P_Code12.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.1P_Code6.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.2P_Code10.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.2P_Code7.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code0.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code1.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code2.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code4.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code8.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code13.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code5.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code9.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        },
+        "newton-raphson": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot model contains unsupported content\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.1P_Code11.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.1P_Code12.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.1P_Code6.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.2P_Code10.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.2P_Code7.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code0.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code1.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code2.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code3.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code4.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_Code8.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code13.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code5.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n- [PSA.DSS.LINECODE.EARTH_BASE_FREQUENCY_UNSUPPORTED] LineCode.3P_OH_Code9.basefreq: bounded ordinary-LineCode earth return requires BaseFreq to equal the imported network base frequency\n\n"
+        }
+      },
+      "solvers": {}
+    },
+    "Q": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 294,
+              "line_voltage": 588,
+              "line_current": 588,
+              "line_power": 588,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 189,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 109,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_22000.1",
+                "error": 3.3803110728241763e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75625605_3108461_3105371:1",
+                "error": 2.8890475273039496e-10
+              },
+              "line_current": {
+                "key": "line.line_75625605_3108461_3105371:0",
+                "error": 2.892377815258954e-10
+              },
+              "line_power": {
+                "key": "line.line_75611368_3107524_3107340:5",
+                "error": 7.223277613681685e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.3803110728241763e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.471916449061235e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 1.3499610477280512e-10
+              },
+              "element_loss": {
+                "key": "line.line_75611368_3107524_3107340",
+                "error": 1.2226763990588605e-08
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3803110728241763e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.4237210602688086e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 1.1348783254529242e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 6.244645377058262e-11
+              },
+              "load_power": {
+                "key": "load.14",
+                "error": 1.3875889252634164e-10
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.8858066694045644e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '3')",
+                "error": 1.6413682959088412e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.171451139111555e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 294,
+              "line_voltage": 588,
+              "line_current": 588,
+              "line_power": 588,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 189,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 109,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3106644.1",
+                "error": 6.061004923290887e-05
+              },
+              "line_voltage": {
+                "key": "line.line_75615255_3106644_3103344:1",
+                "error": 6.061004923290887e-05
+              },
+              "line_current": {
+                "key": "line.line_75613709_3103344_3103791:0",
+                "error": 0.000142366658750494
+              },
+              "line_power": {
+                "key": "line.line_75615339_3106688_3103345:3",
+                "error": 0.00010571691842031849
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 3.6468628252095444e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 9.866293578591897e-05
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 3.409157143976665e-05
+              },
+              "element_loss": {
+                "key": "line.line_75613709_3103344_3103791",
+                "error": 0.0002899771779577476
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 5.256663411724042e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.748531315754549e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 2.748006848087069e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.823776679929372e-05
+              },
+              "load_power": {
+                "key": "load.16",
+                "error": 0.00019268108976138468
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 3.6468628252095444e-06
+              },
+              "coil_current": {
+                "key": "('1', 1, '1')",
+                "error": 3.528483129327541e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 7.748309161840513e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 294,
+              "line_voltage": 588,
+              "line_current": 588,
+              "line_power": 588,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 189,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 109,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_22000.1",
+                "error": 3.3803300450816597e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75613709_3103344_3103791:4",
+                "error": 2.944294278447834e-10
+              },
+              "line_current": {
+                "key": "line.line_75625809_3108665_3106688:1",
+                "error": 2.9390465702997303e-10
+              },
+              "line_power": {
+                "key": "line.line_75611368_3107524_3107340:2",
+                "error": 1.3319169009167664e-08
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.3803300450816597e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.478427054550246e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 1.598143778826142e-10
+              },
+              "element_loss": {
+                "key": "line.line_75625172_3108028_3105347",
+                "error": 6.6995994355367645e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3803300450816597e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.544727226885822e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 1.22611512327767e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 7.63043889700988e-11
+              },
+              "load_power": {
+                "key": "load.10",
+                "error": 2.100002976835215e-10
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.890708761703041e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '3')",
+                "error": 1.6413255745460185e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.7431429537563215e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 294,
+              "line_voltage": 588,
+              "line_current": 588,
+              "line_power": 588,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 189,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 109,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3106644.1",
+                "error": 6.061000448640412e-05
+              },
+              "line_voltage": {
+                "key": "line.line_75615255_3106644_3103344:1",
+                "error": 6.061000448640412e-05
+              },
+              "line_current": {
+                "key": "line.line_75613709_3103344_3103791:0",
+                "error": 0.00014236655368805414
+              },
+              "line_power": {
+                "key": "line.line_75615339_3106688_3103345:3",
+                "error": 0.00010571684040307766
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 3.6468601414166436e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 9.866286270290431e-05
+              },
+              "transformer_power": {
+                "key": "transformer.1:4",
+                "error": 3.4091546358192584e-05
+              },
+              "element_loss": {
+                "key": "line.line_75613709_3103344_3103791",
+                "error": 0.00028997695639140217
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 5.256659104569002e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.7485291178922416e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 2.748004650649812e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.8237753033185163e-05
+              },
+              "load_power": {
+                "key": "load.16",
+                "error": 0.00019268094774070032
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 3.6468601414166436e-06
+              },
+              "coil_current": {
+                "key": "('1', 1, '1')",
+                "error": 3.5284805376740257e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 7.7483034393028e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "2642b28b35352a9e08d33b5872fef77cc0c4b77e0fbeebaf1475e8f09c7fd5e5",
+      "bundle_source_tree_sha256": "8a8a358c90552383f4390386498f1492605b794e1dccace448f0b50e76313c62",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 294
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "sourcebus_22000.1",
+            "error": 3.3803110728241763e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/Q/Master.rssbundle"
+    },
+    "R": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 276,
+              "line_voltage": 540,
+              "line_current": 540,
+              "line_power": 540,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 218,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 144,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.380271433529094e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75635935_3110860_3104874:1",
+                "error": 2.959177988722562e-10
+              },
+              "line_current": {
+                "key": "line.line_75635935_3110860_3104874:0",
+                "error": 3.193813341435653e-10
+              },
+              "line_power": {
+                "key": "line.line_75610338_3102130_3108910:0",
+                "error": 6.502630476946382e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.380271433529094e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.465794391910502e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 2.9944487297366465e-10
+              },
+              "element_loss": {
+                "key": "line.line_75611323_3110296_3109436",
+                "error": 6.240264586093869e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380271433529094e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:1",
+                "error": 2.5406945656431976e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 2.8730875079278265e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.9463439108947523e-10
+              },
+              "load_power": {
+                "key": "load.26",
+                "error": 5.073197191544183e-11
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.87526178375813e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '3')",
+                "error": 4.081253456848269e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 2.7155810178483574e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 276,
+              "line_voltage": 540,
+              "line_current": 540,
+              "line_power": 540,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 218,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 144,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3110860.2",
+                "error": 1.4027344784202478e-05
+              },
+              "line_voltage": {
+                "key": "line.line_75635935_3110860_3104874:1",
+                "error": 1.4027344784202478e-05
+              },
+              "line_current": {
+                "key": "line.line_75635935_3110860_3104874:0",
+                "error": 0.00015629933981274518
+              },
+              "line_power": {
+                "key": "line.line_75615648_3102122_3102129:3",
+                "error": 0.00014551799166045537
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 2.7916232291600117e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 0.00024713486930140043
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 6.99755568173882e-05
+              },
+              "element_loss": {
+                "key": "line.line_75635935_3110860_3104874",
+                "error": 0.00031126419036441825
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 9.96623114054793e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 6.839573532683825e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 6.83896317201237e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 4.9624127144123176e-05
+              },
+              "load_power": {
+                "key": "load.26",
+                "error": 9.711406622290161e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 2.7916232291600117e-06
+              },
+              "coil_current": {
+                "key": "('1', 2, '2')",
+                "error": 7.107892219059156e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 0.0001360914963557301
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 276,
+              "line_voltage": 540,
+              "line_current": 540,
+              "line_power": 540,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 218,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 144,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.380232920623669e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75635935_3110860_3104874:1",
+                "error": 2.90517969522361e-10
+              },
+              "line_current": {
+                "key": "line.line_75635935_3110860_3104874:0",
+                "error": 2.9067003870926134e-10
+              },
+              "line_power": {
+                "key": "line.line_75610338_3102130_3108910:1",
+                "error": 6.5288226141441025e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.380232920623669e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.454839202450103e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 2.6222312913741004e-10
+              },
+              "element_loss": {
+                "key": "line.line_75610338_3102130_3108910",
+                "error": 9.277327873055799e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380232920623669e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:1",
+                "error": 2.4090062306546925e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 2.579103512464908e-10
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.709476932961022e-10
+              },
+              "load_power": {
+                "key": "load.29",
+                "error": 2.4756439643151658e-14
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.861220981570371e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '3')",
+                "error": 4.0812514897768827e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 2.0588234889619488e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 276,
+              "line_voltage": 540,
+              "line_current": 540,
+              "line_power": 540,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 218,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 144,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3110860.2",
+                "error": 1.4027337378246325e-05
+              },
+              "line_voltage": {
+                "key": "line.line_75635935_3110860_3104874:1",
+                "error": 1.4027337378246325e-05
+              },
+              "line_current": {
+                "key": "line.line_75635935_3110860_3104874:0",
+                "error": 0.00015629925780969594
+              },
+              "line_power": {
+                "key": "line.line_75615648_3102122_3102129:3",
+                "error": 0.00014551791512711732
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 2.7916219811052473e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 0.00024713475094250803
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 6.997551956974723e-05
+              },
+              "element_loss": {
+                "key": "line.line_75635935_3110860_3104874",
+                "error": 0.00031126405715305725
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 9.966226506278297e-09
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 6.839570247500404e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 6.838959887099962e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 4.96241034540533e-05
+              },
+              "load_power": {
+                "key": "load.26",
+                "error": 9.71140154854476e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 2.7916219811052473e-06
+              },
+              "coil_current": {
+                "key": "('1', 2, '2')",
+                "error": 7.107888435185145e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 0.00013609143036762245
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "df924e0e2bd7db98efb7a1142ec718aff5b7a03a80d0f2edc719b5ab4bce47fd",
+      "bundle_source_tree_sha256": "b68fb259ff973e07579a7e2a3e286294869d30ddaa40962a1789c9b47beaaaf0",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 276
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "sourcebus_11000.1",
+            "error": 3.380271433529094e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/R/Master.rssbundle"
+    },
+    "S": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 5,
+              "line_voltage": 4,
+              "line_current": 4,
+              "line_power": 4,
+              "element_loss": 2,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 1,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3104154.1",
+                "error": 3.3801480984542975e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75625428_3115553_3108995:1",
+                "error": 1.1267122273223109e-10
+              },
+              "line_current": {
+                "key": "line.line_75625428_3115553_3108995:1",
+                "error": 1.1271063761360522e-10
+              },
+              "line_power": {
+                "key": "line.line_75616329_3108995_3104154:0",
+                "error": 3.209532700084634e-10
+              },
+              "element_loss": {
+                "key": "line.line_75616329_3108995_3104154",
+                "error": 4.588983490549879e-10
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801480984542975e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 7.8680638642349e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 2.844466016460147e-07
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 4.3900250808417e-10
+              },
+              "load_power": {
+                "key": "load.1",
+                "error": 6.790137458446973e-13
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 3.7519207895823683e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 5,
+              "line_voltage": 4,
+              "line_current": 4,
+              "line_power": 4,
+              "element_loss": 2,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 1,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3104154.1",
+                "error": 3.3801921013194444e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75625428_3115553_3108995:1",
+                "error": 1.9642438564965974e-10
+              },
+              "line_current": {
+                "key": "line.line_75625428_3115553_3108995:1",
+                "error": 7.579661804056388e-08
+              },
+              "line_power": {
+                "key": "line.line_75616329_3108995_3104154:0",
+                "error": 7.579628265721042e-08
+              },
+              "element_loss": {
+                "key": "line.line_75616329_3108995_3104154",
+                "error": 1.5166723545400345e-07
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801921013194444e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 7.578639751519302e-08
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 2.8910502206557837e-07
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 7.580784539330479e-08
+              },
+              "load_power": {
+                "key": "load.1",
+                "error": 3.7898205446505155e-08
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.5160891441814578e-07
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 5,
+              "line_voltage": 4,
+              "line_current": 4,
+              "line_power": 4,
+              "element_loss": 2,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 1,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3104154.1",
+                "error": 3.3801470273513065e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75625428_3115553_3108995:1",
+                "error": 1.1267133837731566e-10
+              },
+              "line_current": {
+                "key": "line.line_75625428_3115553_3108995:1",
+                "error": 1.126876167723437e-10
+              },
+              "line_power": {
+                "key": "line.line_75616329_3108995_3104154:0",
+                "error": 3.2008452416649145e-10
+              },
+              "element_loss": {
+                "key": "line.line_75616329_3108995_3104154",
+                "error": 4.335992904984286e-10
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801470273513065e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:1",
+                "error": 6.27674063362836e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 1.871571725147258e-07
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 2.8832721088960365e-10
+              },
+              "load_power": {
+                "key": "load.1",
+                "error": 1.1332122218219527e-16
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 4.0544565503765493e-10
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 5,
+              "line_voltage": 4,
+              "line_current": 4,
+              "line_power": 4,
+              "element_loss": 2,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 1,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3104154.1",
+                "error": 3.3801910302729116e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75625428_3115553_3108995:1",
+                "error": 1.9642287114176274e-10
+              },
+              "line_current": {
+                "key": "line.line_75616329_3108995_3104154:0",
+                "error": 7.579557058027823e-08
+              },
+              "line_power": {
+                "key": "line.line_75616329_3108995_3104154:0",
+                "error": 7.57954139176711e-08
+              },
+              "element_loss": {
+                "key": "line.line_75616329_3108995_3104154",
+                "error": 1.5164569101642698e-07
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801910302729116e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 7.580657917171054e-08
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 1.4035882913323173e-07
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 7.584836217277502e-08
+              },
+              "load_power": {
+                "key": "load.1",
+                "error": 3.789752641041447e-08
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.5163709475812487e-07
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "e721d6c174c65a3a2552b0417bd6e6cdfc471619e56846074ee48799cd9a91e5",
+      "bundle_source_tree_sha256": "1ecf67234e24b34639e9d7f529c2c7b991c0352ede8ea9dd9905c1980063d039",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 5
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "3104154.1",
+            "error": 3.3801480984542975e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/S/Master.rssbundle"
+    },
+    "T": {
+      "checks": {
+        "normal": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot imported but the selected PSA solver failed\n- [TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED] source: network topology is unsupported by the selected power-flow method\n\n"
+        },
+        "newton-raphson": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot imported but the selected PSA solver failed\n- [TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED] source: network topology is unsupported by the selected power-flow method\n\n"
+        }
+      },
+      "solvers": {}
+    },
+    "U": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 17,
+              "line_voltage": 22,
+              "line_current": 22,
+              "line_power": 22,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 10,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 4,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_22000.1",
+                "error": 3.38010311932905e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75606632_3103233_3101840:1",
+                "error": 2.8297996306225966e-10
+              },
+              "line_current": {
+                "key": "line.line_75607879_3102702_3102359:0",
+                "error": 2.777889960340887e-08
+              },
+              "line_power": {
+                "key": "line.line_75607879_3102702_3102359:2",
+                "error": 7.2293177678734495e-06
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.38010311932905e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.789806918581108e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:6",
+                "error": 6.720793779372273e-06
+              },
+              "element_loss": {
+                "key": "line.line_75607879_3102702_3102359",
+                "error": 6.4337578187887615e-06
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.38010311932905e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.963740730965621e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:1",
+                "error": 3.0178011357002256e-09
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.391210946385933e-09
+              },
+              "load_power": {
+                "key": "load.3",
+                "error": 3.4543259392685344e-11
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 1, '2')",
+                "error": 2.835461570219208e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '3')",
+                "error": 1.611880901774643e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 7.50302069897222e-08
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 17,
+              "line_voltage": 22,
+              "line_current": 22,
+              "line_power": 22,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 10,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 4,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3103802.1",
+                "error": 1.3613412248184069e-07
+              },
+              "line_voltage": {
+                "key": "line.line_75607560_3103802_3102359:1",
+                "error": 1.3613412248184069e-07
+              },
+              "line_current": {
+                "key": "line.line_75607560_3103802_3102359:0",
+                "error": 8.741156160267277e-06
+              },
+              "line_power": {
+                "key": "line.line_75607560_3103802_3102359:0",
+                "error": 8.731222287698475e-06
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 1.284304656831428e-07
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 8.896741028985243e-06
+              },
+              "transformer_power": {
+                "key": "transformer.1:2",
+                "error": 8.742698983536513e-06
+              },
+              "element_loss": {
+                "key": "line.line_75607560_3103802_3102359",
+                "error": 1.7439655631173403e-05
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.093221940167902e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.0458358217411316e-06
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 8.742680401388203e-06
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 7.566389314360171e-06
+              },
+              "load_power": {
+                "key": "load.3",
+                "error": 1.246644837567331e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 1.284304656831428e-07
+              },
+              "coil_current": {
+                "key": "('1', 2, '1')",
+                "error": 8.741622378961436e-06
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.5960361209101105e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 17,
+              "line_voltage": 22,
+              "line_current": 22,
+              "line_power": 22,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 10,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 4,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_22000.1",
+                "error": 3.3801189282846386e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75608755_3104406_3102702:1",
+                "error": 2.8531009247239157e-10
+              },
+              "line_current": {
+                "key": "line.line_75607879_3102702_3102359:2",
+                "error": 2.6863450374185958e-08
+              },
+              "line_power": {
+                "key": "line.line_75607879_3102702_3102359:3",
+                "error": 1.0064486010073304e-05
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.3801189282846386e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.9621162802695676e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:6",
+                "error": 6.634308957712696e-06
+              },
+              "element_loss": {
+                "key": "line.line_75607879_3102702_3102359",
+                "error": 5.700937641498316e-06
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801189282846386e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:2",
+                "error": 3.2045747023829946e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 1.5497177396687119e-09
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 7.835201021178806e-10
+              },
+              "load_power": {
+                "key": "load.3",
+                "error": 2.4658106655878785e-11
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.8425995578094697e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '3')",
+                "error": 1.6117366269850842e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 6.807702086033174e-08
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 17,
+              "line_voltage": 22,
+              "line_current": 22,
+              "line_power": 22,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 10,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 4,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3103802.1",
+                "error": 1.361224547808513e-07
+              },
+              "line_voltage": {
+                "key": "line.line_75607560_3103802_3102359:1",
+                "error": 1.361224547808513e-07
+              },
+              "line_current": {
+                "key": "line.line_75607560_3103802_3102359:0",
+                "error": 8.74114086423358e-06
+              },
+              "line_power": {
+                "key": "line.line_75607560_3103802_3102359:0",
+                "error": 8.731207588432406e-06
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:4",
+                "error": 1.2841855741710757e-07
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 8.894962575336324e-06
+              },
+              "transformer_power": {
+                "key": "transformer.1:2",
+                "error": 8.741756734374568e-06
+              },
+              "element_loss": {
+                "key": "line.line_75607560_3103802_3102359",
+                "error": 1.7439631752158016e-05
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.093238397106032e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.0458011818065875e-06
+              },
+              "vsource_power": {
+                "key": "vsource.source:2",
+                "error": 8.741748249584813e-06
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 7.565870289662583e-06
+              },
+              "load_power": {
+                "key": "load.3",
+                "error": 1.2466434185405898e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '1')",
+                "error": 1.2841855741710757e-07
+              },
+              "coil_current": {
+                "key": "('1', 2, '1')",
+                "error": 8.740813058827976e-06
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.5968687380436737e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "5017373320c609f48f765ac992419dc45d200ec5813cf7236624f4ded182e398",
+      "bundle_source_tree_sha256": "0854aa4efbfb1981e9b4abc9950e6634269272c02ddd15a0fc72554de67900a3",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 17
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "sourcebus_22000.1",
+            "error": 3.38010311932905e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/U/Master.rssbundle"
+    },
+    "V": {
+      "checks": {
+        "normal": {
+          "exit_code": 0,
+          "diagnostic": ""
+        },
+        "newton-raphson": {
+          "exit_code": 0,
+          "diagnostic": ""
+        }
+      },
+      "solvers": {
+        "newton": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 28,
+              "line_voltage": 44,
+              "line_current": 44,
+              "line_power": 44,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 17,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 8,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.380144040263609e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75617068_3107901_3103686:1",
+                "error": 2.8339017530349804e-10
+              },
+              "line_current": {
+                "key": "line.line_75624144_3108561_3104767:0",
+                "error": 2.9107470870867217e-10
+              },
+              "line_power": {
+                "key": "line.line_75624144_3108561_3104767:0",
+                "error": 2.7504066134871927e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.380144040263609e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.499169750590187e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 2.0510625881541e-09
+              },
+              "element_loss": {
+                "key": "line.line_75624144_3108561_3104767",
+                "error": 3.0311765437097286e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.380144040263609e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.547703512419769e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 1.9290189851672373e-09
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.5151150948983153e-09
+              },
+              "load_power": {
+                "key": "load.4",
+                "error": 9.976765600663836e-11
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 1, '2')",
+                "error": 2.835501700241076e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '1')",
+                "error": 2.6034232472408365e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.965891370487756e-09
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 28,
+              "line_voltage": 44,
+              "line_current": 44,
+              "line_power": 44,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 17,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 8,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3108561.2",
+                "error": 2.3599627859353457e-06
+              },
+              "line_voltage": {
+                "key": "line.line_75624144_3108561_3104767:1",
+                "error": 2.3599627859353457e-06
+              },
+              "line_current": {
+                "key": "line.line_75624144_3108561_3104767:0",
+                "error": 6.004319490317275e-05
+              },
+              "line_power": {
+                "key": "line.line_75624144_3108561_3104767:0",
+                "error": 5.901617936237313e-05
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:5",
+                "error": 1.7374132955208593e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 5.5996240656560717e-05
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 4.768043131049343e-05
+              },
+              "element_loss": {
+                "key": "line.line_75624144_3108561_3104767",
+                "error": 0.00012009864335401766
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:1",
+                "error": 3.036604585036396e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.7275051152810725e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 4.5831218008213054e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 3.663687027362098e-05
+              },
+              "load_power": {
+                "key": "load.4",
+                "error": 6.306743358521477e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 1.7374132955208593e-06
+              },
+              "coil_current": {
+                "key": "('1', 2, '2')",
+                "error": 4.8034027602368824e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 9.310580963417642e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        },
+        "normal": {
+          "reference": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 28,
+              "line_voltage": 44,
+              "line_current": 44,
+              "line_power": 44,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 17,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 8,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "sourcebus_11000.1",
+                "error": 3.3801505346591697e-10
+              },
+              "line_voltage": {
+                "key": "line.line_75624144_3108561_3104767:1",
+                "error": 2.8636560581179214e-10
+              },
+              "line_current": {
+                "key": "line.line_75624144_3108561_3104767:0",
+                "error": 2.866139618235255e-10
+              },
+              "line_power": {
+                "key": "line.line_75624144_3108561_3104767:0",
+                "error": 2.6549206690628466e-09
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:0",
+                "error": 3.3801505346591697e-10
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 3.507575366114386e-08
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 1.979552702554106e-09
+              },
+              "element_loss": {
+                "key": "line.line_75624144_3108561_3104767",
+                "error": 2.8900352793794158e-09
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:0",
+                "error": 3.3801505346591697e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 2.351118257636574e-10
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 1.8461384707382773e-09
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 1.4535551473469902e-09
+              },
+              "load_power": {
+                "key": "load.1",
+                "error": 7.391882592767502e-15
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 2.8591738894127094e-10
+              },
+              "coil_current": {
+                "key": "('1', 1, '1')",
+                "error": 2.603422334379632e-07
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 1.8291284555330421e-09
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          },
+          "original": {
+            "passed": true,
+            "counts": {
+              "bus_voltage": 28,
+              "line_voltage": 44,
+              "line_current": 44,
+              "line_power": 44,
+              "transformer_voltage": 8,
+              "transformer_current": 8,
+              "transformer_power": 8,
+              "element_loss": 17,
+              "vsource_voltage": 6,
+              "vsource_current": 6,
+              "vsource_power": 6,
+              "source_total": 1,
+              "load_power": 8,
+              "winding_tap": 6,
+              "coil_voltage": 6,
+              "coil_current": 6,
+              "circuit_loss": 1
+            },
+            "maxima": {
+              "bus_voltage": {
+                "key": "3108561.2",
+                "error": 2.359959148843183e-06
+              },
+              "line_voltage": {
+                "key": "line.line_75624144_3108561_3104767:1",
+                "error": 2.359959148843183e-06
+              },
+              "line_current": {
+                "key": "line.line_75624144_3108561_3104767:0",
+                "error": 6.0043097758402563e-05
+              },
+              "line_power": {
+                "key": "line.line_75624144_3108561_3104767:0",
+                "error": 5.9016083828687995e-05
+              },
+              "transformer_voltage": {
+                "key": "transformer.1:5",
+                "error": 1.7374106876625994e-06
+              },
+              "transformer_current": {
+                "key": "transformer.1:7",
+                "error": 5.599615493464421e-05
+              },
+              "transformer_power": {
+                "key": "transformer.1:5",
+                "error": 4.768035976796273e-05
+              },
+              "element_loss": {
+                "key": "line.line_75624144_3108561_3104767",
+                "error": 0.00012009850085188964
+              },
+              "vsource_voltage": {
+                "key": "vsource.source:1",
+                "error": 3.036601698591602e-10
+              },
+              "vsource_current": {
+                "key": "vsource.source:0",
+                "error": 3.727498320929973e-05
+              },
+              "vsource_power": {
+                "key": "vsource.source:0",
+                "error": 4.5831134468791024e-05
+              },
+              "source_total": {
+                "key": "circuit",
+                "error": 3.6636808870924104e-05
+              },
+              "load_power": {
+                "key": "load.4",
+                "error": 6.30673338259476e-05
+              },
+              "winding_tap": {
+                "key": "('1', 1, '1')",
+                "error": 0.0
+              },
+              "coil_voltage": {
+                "key": "('1', 2, '2')",
+                "error": 1.7374106876625994e-06
+              },
+              "coil_current": {
+                "key": "('1', 2, '2')",
+                "error": 4.8033955513520926e-05
+              },
+              "circuit_loss": {
+                "key": "circuit",
+                "error": 9.3105672830643e-05
+              }
+            },
+            "failure_count": 0,
+            "failures": []
+          }
+        }
+      },
+      "manifest_sha256": "e4038b3cba1a5006465e539db96e548a2f3eec3869f97d665ef961e0bbdf4857",
+      "bundle_source_tree_sha256": "b6482eceb5aed8f86c68e4e840883dc554bc0d684966b245a524e808eabac4d5",
+      "bundle": {
+        "relocation_equal": true,
+        "passed": true,
+        "counts": {
+          "bus_voltage": 28
+        },
+        "maxima": {
+          "bus_voltage": {
+            "key": "sourcebus_11000.1",
+            "error": 3.380144040263609e-10
+          }
+        },
+        "failure_count": 0,
+        "failures": []
+      },
+      "managed": {
+        "input_count": 21,
+        "equal": true
+      },
+      "publication_ready": true,
+      "bundle_path": "CSIRO/LVFT/V/Master.rssbundle"
+    },
+    "W": {
+      "checks": {
+        "normal": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot imported but the selected PSA solver failed\n- [TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED] source: network topology is unsupported by the selected power-flow method\n\n"
+        },
+        "newton-raphson": {
+          "exit_code": 1,
+          "diagnostic": "DSS snapshot imported but the selected PSA solver failed\n- [TENSOREVAL.DSS.TRANSLATE.SOLVE_FAILED] source: network topology is unsupported by the selected power-flow method\n\n"
+        }
+      },
+      "solvers": {}
+    }
+  },
+  "source_archive_sha256": "04b5d397ae4bf5c7dd64f311f0a50ee04c523de7b19b89eba5af61a31d037086",
+  "reference_gzip_sha256": "578d6919c2733fa8ad6f480b478f5953a0f56ca7a88959fe312a6ba42aae27da",
+  "license_sha256": "3da6dd8761d001b6f16b0abca68a2e2f701b27ea0e80fcba50bdffb1a219e2ab",
+  "candidate_revision": "56d950d396b952a05be96c1ef601775490be225b",
+  "published_count": 15,
+  "strict_pass_count": 15,
+  "frozen_replay": {
+    "network_results_equal": true,
+    "reference_file_sha256": "578d6919c2733fa8ad6f480b478f5953a0f56ca7a88959fe312a6ba42aae27da",
+    "validation_script_sha256": "2741a46ebceb320f39cf9821dab88fa96fc8649f014c6e999a7caa3c87b5a40a",
+    "published_bundle_runtime_count": 15,
+    "published_bundle_voltage_equal": true,
+    "published_bundle_files_equal": true
+  }
+}

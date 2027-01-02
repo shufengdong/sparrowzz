@@ -57,6 +57,9 @@ python3 psa/ci/replay_dss_reference_acceptance.py \
 默认模式不执行 raw API 重采，也不把历史 raw API 失败转述为本次通过。
 此入口覆盖上述证据中支持的精修 Snapshot 集合，不代替动态、谐波等研究各自的比较器。
 
+独立来源 CSIRO 低压馈线的冻结参考重放使用 `psa/ci/validate_csiro_snapshot_bundles.py verify`，
+完整输入、原始与精确参考、固定门禁以及运行方式见[CSIRO 验收记录](../rssbundle/docs/evidence/csiro-lvft.md)。
+
 ## 普通案例运行检查
 
 正向案例按 README 启动并确认退出成功；预期拒绝和 HIL 负向案例按各自声明判定。

@@ -26,7 +26,7 @@ HELICS 分布式仿真案例与 API 文档见 [`helics/README.md`](helics/README
 AOE 自定义策略的控制模型目录采用 `aoes/`，策略包清单字段采用 `control_models`；
 模型格式及配置要求见 [AOE 自定义策略](docs/aoe_custom_strategy.md)。
 基础 RSS、策略等入口、离线工具、未支持项及证据等级见[示例入口目录](docs/example_entrypoints.md)。
-官方源树 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/docs/README.md)。
+各来源 bundle 的当前数量、运行合同与独立验收证据见[发布清单](rssbundle/docs/README.md)，其中独立来源 [CSIRO 澳大利亚低压馈线](rssbundle/docs/evidence/csiro-lvft.md) 使用单独的原始数据与固定参考清单。
 生成物分类及重新生成入口见[案例生成物与 Git 提交约定](docs/documentation_maintenance.md#案例资源与生成物)。
 历史数值证据保留原身份；CLI 运行成功与独立数值对标分别说明。
 `basic/` 集中保存基础 RSS、配套 TXT 和 DSS 电气网络模型，AOE 控制模型放在策略包的 `aoes/` 中。

@@ -1,0 +1,9 @@
+// dss2rss 生成文件。
+// dss2rss.mode=linked
+// dss2rss.study=static_power_flow
+// dss2rss.source-entry=dss/Master.dss
+// dss2rss.source-tree-sha256=1392e50fc162dc912ec0975c0c5c0d9c38ba3b8f34922e814dbd8f3d5b481479
+// dss2rss.psa-contract-version=0.1.0
+[bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, snapshot_model_para] = project_dss_static_model("dss/Master.dss");
+result_para = with_columns(alias(exact, line_model), alias(bus_phase, result), alias(newton, algorithm), para);
+voltage = ds_newton_raphson_pf(bus, line, linecode, load, transformer, voltage_source, motor, transformer_winding, transformer_impedance, current_source, generator, ibr, switch, shunt, capacitor, reactor, spectrum, control_profile, xy_curve, storage, result_para);

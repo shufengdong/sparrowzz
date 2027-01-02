@@ -19,10 +19,10 @@ OpenDSS 语言兼容。状态含义如下：
 | `Isource` | `current_source` | 有界 | 支持幅值、相角、频率、scan type 和 spectrum 的已声明子集 |
 | `VCCS` | `current_source.model=voltage_controlled` | 有界 | 稳态一相或三相额定换算及各相电压方向；可选 `rms_dynamics` 选择有界 RMS 动态，一相跟随本相、三相跟随正序，真实六状态与 Monitor 0/1/3；HWPLL/HWPLL3 原始完整轨迹固定 `1e-3` 通过并发布；三相整端单次 Voltage Relay 断开及 VI 16/32/48/residual 已由原样 DG_Prot_Fdr 完整9600步覆盖，用户授权的近零I0/I2复数验收边界见[发布记录](../rssbundle/docs/history/publication-2026-12.md#vccs-protection-publication)；互斥的`waveform_dynamics`支持已发布[HWDyn](../rssbundle/docs/history/publication-2026-12.md#vccs-waveform-publication)的单设备、单相、强外部参考；多设备/三相波形、波形保护、其他未验证保护/失电/孤岛/Independent混用、短路及谐波仍拒绝 |
 | `Bus` | `bus` | 直接 | 从设备连接生成端子和接地信息 |
-| `LineCode` | `linecode` | 直接/有界 | 相矩阵、单位和额定值；DSS 几何未显式指定时统一默认 Deri，公开 typed 几何默认仍为 FullCarson，不按端子标签/接线改变；显式模型选择保留；仅由开关引用的无单位纯序分量模型保留已解析线路快照；无法解析的几何/引用 fail-closed |
+| `LineCode` | `linecode` | 直接/有界 | 相矩阵、单位和额定值；普通异基频 LineCode 在可证明取回历史的范围内消费网络基频矩阵并保留原基频大地回流语义，见[频率合同](../../../psa/docs/linecode_earth_return_closure.md)；DSS 几何未显式指定时统一默认 Deri，公开 typed 几何默认仍为 FullCarson；显式模型选择保留；仅由开关引用的无单位纯序分量模型保留已解析线路快照；无法解析的几何/引用 fail-closed |
 | `Line` | `line` | 直接 | 显式线路、电缆参数和端子映射 |
 | `Line switch=yes` | `switch` | 有界 | 导入器识别开关线路并恢复为显式开关身份 |
-| `Transformer` | `transformer`, `transformer_winding`, `transformer_impedance` | 有界 | DSS 两绕组和受支持的多绕组约束；PSA owned DataFrame 另支持完整三相主绕组加 grounded-Wye 非空相子集，DSS 没有逐绕组相数语义 |
+| `Transformer` | `transformer`, `transformer_winding`, `transformer_impedance` | 有界 | DSS 两绕组和受支持的多绕组约束；两相双绕组标量漏阻抗模型支持静态 Normal/Newton 和真实第三导体，短路、谐波和动态仍按[两相合同](../../../psa/docs/two_phase_transformer_contract.md)准入；PSA owned DataFrame 另支持完整三相主绕组加 grounded-Wye 非空相子集，DSS 没有逐绕组相数语义 |
 | `Load` | `load` | 有界 | 支持已实现的负荷模型、电压边界、曲线和 spectrum 绑定 |
 | `Generator` | `generator` | 有界 | 已实现 operating model、Model 3 和 GenDispatcher 子集；组合限制会显式报错 |
 | `PVSystem` | `ibr`, `control_profile`, `xy_curve` | 有界 | DC operating point、曲线和 InvControl/ExpControl 的已声明子集；省略 `%CutIn/%CutOut` 时按 OpenDSS `20%/20%` 导入 |
@@ -74,7 +74,7 @@ OpenDSS 语言兼容。状态含义如下：
 | `Solve` | fail-closed | 单 Solve profile 和多 Solve execution plan 均有 PSA API | 单 Solve 可用 `import_dss_execution`；多 Solve 可投影到 `ds_execution_plan`，路径入口只负责首次导入 |
 | `Open`, `Close` | 静态最终状态必须可表示 | 已支持目标的整设备动作及 epoch mutation 有界支持；初始动作后可声明无关对象和设置 | 修改显式开关表或使用 QSTS 控制表 |
 | `Enable`, `Disable` | 已支持对象的最终静态状态必须可表示 | 单 execution profile 拒绝；execution plan 按源位置有界处理，并保留后写 enabled 覆盖 | 用执行计划保留生命周期，或显式构造设备表 |
-| `CalcVoltageBases` | fail-closed | 在已声明执行契约中有界支持 | 降低为网络基准计算，不产生独立结果表 |
+| `CalcVoltageBases` | fail-closed | 在已声明执行契约中有界支持；独立无源普通负荷分量按原生零电压规则选择首项基准 | 降低为网络基准计算，不产生独立结果表 |
 | `Show`, `Export`, `Plot`, bus-marker 命令 | fail-closed | 仅经审计的非电气副作用命令可作为 Warning 忽略 | 求解结果由 `tensoreval --result-dir` 导出 |
 | 未知命令/属性/对象 | fail-closed | fail-closed | 查看稳定 diagnostic code 后改写或补充 adapter |
 
